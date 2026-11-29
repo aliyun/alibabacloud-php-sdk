@@ -40,6 +40,11 @@ class meta extends Model
     public $elapsedMillisecond;
 
     /**
+     * @var int
+     */
+    public $failedRows;
+
+    /**
      * @var bool
      */
     public $hasSQL;
@@ -90,6 +95,11 @@ class meta extends Model
     public $schema;
 
     /**
+     * @var int
+     */
+    public $skippedRows;
+
+    /**
      * @var mixed[][]
      */
     public $terms;
@@ -105,6 +115,7 @@ class meta extends Model
         'cpuCores' => 'cpuCores',
         'cpuSec' => 'cpuSec',
         'elapsedMillisecond' => 'elapsedMillisecond',
+        'failedRows' => 'failedRows',
         'hasSQL' => 'hasSQL',
         'isAccurate' => 'isAccurate',
         'keys' => 'keys',
@@ -115,6 +126,7 @@ class meta extends Model
         'progress' => 'progress',
         'scanBytes' => 'scanBytes',
         'schema' => 'schema',
+        'skippedRows' => 'skippedRows',
         'terms' => 'terms',
         'whereQuery' => 'whereQuery',
     ];
@@ -170,6 +182,10 @@ class meta extends Model
             $res['elapsedMillisecond'] = $this->elapsedMillisecond;
         }
 
+        if (null !== $this->failedRows) {
+            $res['failedRows'] = $this->failedRows;
+        }
+
         if (null !== $this->hasSQL) {
             $res['hasSQL'] = $this->hasSQL;
         }
@@ -220,6 +236,10 @@ class meta extends Model
                     $res['schema'][$key1] = null !== $value1 ? $value1->toArray($noStream) : $value1;
                 }
             }
+        }
+
+        if (null !== $this->skippedRows) {
+            $res['skippedRows'] = $this->skippedRows;
         }
 
         if (null !== $this->terms) {
@@ -284,6 +304,10 @@ class meta extends Model
             $model->elapsedMillisecond = $map['elapsedMillisecond'];
         }
 
+        if (isset($map['failedRows'])) {
+            $model->failedRows = $map['failedRows'];
+        }
+
         if (isset($map['hasSQL'])) {
             $model->hasSQL = $map['hasSQL'];
         }
@@ -334,6 +358,10 @@ class meta extends Model
                     $model->schema[$key1] = MetaSchemaValue::fromMap($value1);
                 }
             }
+        }
+
+        if (isset($map['skippedRows'])) {
+            $model->skippedRows = $map['skippedRows'];
         }
 
         if (isset($map['terms'])) {

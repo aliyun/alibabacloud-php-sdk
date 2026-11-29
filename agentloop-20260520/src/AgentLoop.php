@@ -6,6 +6,8 @@ namespace AlibabaCloud\SDK\AgentLoop\V20260520;
 
 use AlibabaCloud\Dara\Models\RuntimeOptions;
 use AlibabaCloud\Dara\Url;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\AddAuditConversionSourceRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\AddAuditConversionSourceResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\AddDatasetDataRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\AddDatasetDataResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CancelPipelineRunRequest;
@@ -70,6 +72,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ExecuteQueryRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ExecuteQueryResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetAgentSpaceRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetAgentSpaceResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetAuditConversionSourceRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetAuditConversionSourceResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetContextStoreAPIKeyRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetContextStoreAPIKeyResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetContextStoreRequest;
@@ -137,6 +141,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\PausePipelineRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\PausePipelineResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\PreviewPipelineRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\PreviewPipelineResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\RemoveAuditConversionSourceRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\RemoveAuditConversionSourceResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ResumePipelineRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ResumePipelineResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\RunPipelineRequest;
@@ -217,6 +223,87 @@ class AgentLoop extends OpenApiClient
         }
 
         return Utils::getEndpointRules($productId, $regionId, $endpointRule, $network, $suffix);
+    }
+
+    /**
+     * Adds an audit transformation object to the list.
+     *
+     * @remarks
+     * ## Request description
+     * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.
+     * - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.
+     * - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.
+     * - Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.
+     * - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.
+     * - The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.
+     * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.
+     *
+     * @param request - AddAuditConversionSourceRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AddAuditConversionSourceResponse
+     *
+     * @param string                          $agentSpace
+     * @param string                          $type
+     * @param string                          $instanceID
+     * @param AddAuditConversionSourceRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return AddAuditConversionSourceResponse
+     */
+    public function addAuditConversionSourceWithOptions($agentSpace, $type, $instanceID, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'AddAuditConversionSource',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/audit/sources/' . Url::percentEncode($type) . '/' . Url::percentEncode($instanceID) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return AddAuditConversionSourceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Adds an audit transformation object to the list.
+     *
+     * @remarks
+     * ## Request description
+     * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.
+     * - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.
+     * - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.
+     * - Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.
+     * - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.
+     * - The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.
+     * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.
+     *
+     * @param request - AddAuditConversionSourceRequest
+     *
+     * @returns AddAuditConversionSourceResponse
+     *
+     * @param string                          $agentSpace
+     * @param string                          $type
+     * @param string                          $instanceID
+     * @param AddAuditConversionSourceRequest $request
+     *
+     * @return AddAuditConversionSourceResponse
+     */
+    public function addAuditConversionSource($agentSpace, $type, $instanceID, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->addAuditConversionSourceWithOptions($agentSpace, $type, $instanceID, $request, $headers, $runtime);
     }
 
     /**
@@ -1517,6 +1604,23 @@ class AgentLoop extends OpenApiClient
     /**
      * Creates a pipeline.
      *
+     * @remarks
+     * ## OSS import
+     * - When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit `source.inputFields`. When LeRobot has no processing nodes, you can pass `pipeline.nodes: []`. For MCAP, you must pass an empty array.
+     * - `sink.type` must be `dataset`, and `sink.dataset` must point to an existing dataset.
+     * - `executePolicy.mode` must be `RunOnce`. You can omit `runOnce`. OSS ignores time windows. If a time field is passed, the value must be an integer.
+     * - A successful creation indicates that the submission has been accepted. Call `ListPipelineRuns` by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.
+     * ### Sample OSS creation request
+     * ```json
+     * {
+     *   "pipelineName": "robot_import_example",
+     *   "pipeline": {"nodes": []},
+     *   "source": {"type": "oss", "oss": {"format": "lerobot", "region": "cn-beijing", "roleArn": "acs:ram::1234567890123456:role/oss-reader", "uri": "oss://example-bucket/robot-datasets/"}},
+     *   "sink": {"type": "dataset", "dataset": {"agentSpace": "my-agent-space", "dataset": "robot-import-target"}},
+     *   "executePolicy": {"mode": "RunOnce"}
+     * }
+     * ```
+     *
      * @param request - CreatePipelineRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1589,6 +1693,23 @@ class AgentLoop extends OpenApiClient
 
     /**
      * Creates a pipeline.
+     *
+     * @remarks
+     * ## OSS import
+     * - When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit `source.inputFields`. When LeRobot has no processing nodes, you can pass `pipeline.nodes: []`. For MCAP, you must pass an empty array.
+     * - `sink.type` must be `dataset`, and `sink.dataset` must point to an existing dataset.
+     * - `executePolicy.mode` must be `RunOnce`. You can omit `runOnce`. OSS ignores time windows. If a time field is passed, the value must be an integer.
+     * - A successful creation indicates that the submission has been accepted. Call `ListPipelineRuns` by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.
+     * ### Sample OSS creation request
+     * ```json
+     * {
+     *   "pipelineName": "robot_import_example",
+     *   "pipeline": {"nodes": []},
+     *   "source": {"type": "oss", "oss": {"format": "lerobot", "region": "cn-beijing", "roleArn": "acs:ram::1234567890123456:role/oss-reader", "uri": "oss://example-bucket/robot-datasets/"}},
+     *   "sink": {"type": "dataset", "dataset": {"agentSpace": "my-agent-space", "dataset": "robot-import-target"}},
+     *   "executePolicy": {"mode": "RunOnce"}
+     * }
+     * ```
      *
      * @param request - CreatePipelineRequest
      *
@@ -2664,6 +2785,83 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Queries whether an audit transformation object is selected.
+     *
+     * @remarks
+     * ## Request description
+     * - GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.
+     * - Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.
+     * - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
+     * - An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.
+     * - The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+     *
+     * @param request - GetAuditConversionSourceRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAuditConversionSourceResponse
+     *
+     * @param string                          $agentSpace
+     * @param string                          $type
+     * @param string                          $instanceID
+     * @param GetAuditConversionSourceRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return GetAuditConversionSourceResponse
+     */
+    public function getAuditConversionSourceWithOptions($agentSpace, $type, $instanceID, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetAuditConversionSource',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/audit/sources/' . Url::percentEncode($type) . '/' . Url::percentEncode($instanceID) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAuditConversionSourceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries whether an audit transformation object is selected.
+     *
+     * @remarks
+     * ## Request description
+     * - GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.
+     * - Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.
+     * - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
+     * - An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.
+     * - The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+     *
+     * @param request - GetAuditConversionSourceRequest
+     *
+     * @returns GetAuditConversionSourceResponse
+     *
+     * @param string                          $agentSpace
+     * @param string                          $type
+     * @param string                          $instanceID
+     * @param GetAuditConversionSourceRequest $request
+     *
+     * @return GetAuditConversionSourceResponse
+     */
+    public function getAuditConversionSource($agentSpace, $type, $instanceID, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getAuditConversionSourceWithOptions($agentSpace, $type, $instanceID, $request, $headers, $runtime);
+    }
+
+    /**
      * Queries the context store.
      *
      * @param request - GetContextStoreRequest
@@ -3416,10 +3614,12 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the details of a single run, including the data window, execute status, retry information, run statistics, and the error message for the fault.
+     * Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.
      *
      * @remarks
-     * Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and the error message for the fault.
+     * Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.
+     * - For OSS imports, use `status` to query the run status, and use `work_total`, `work_success`, `work_failed`, and `work_skipped` under `stats` to view the processed row counts and results.
+     * - If an import fails, check `errorCode` and `errorMessage`. The `errorMessage` can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, `work_failed` may still be 0.
      *
      * @param request - GetPipelineRunRequest
      * @param headers - map
@@ -3458,10 +3658,12 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the details of a single run, including the data window, execute status, retry information, run statistics, and the error message for the fault.
+     * Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.
      *
      * @remarks
-     * Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and the error message for the fault.
+     * Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.
+     * - For OSS imports, use `status` to query the run status, and use `work_total`, `work_success`, `work_failed`, and `work_skipped` under `stats` to view the processed row counts and results.
+     * - If an import fails, check `errorCode` and `errorMessage`. The `errorMessage` can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, `work_failed` may still be 0.
      *
      * @param request - GetPipelineRunRequest
      *
@@ -3714,7 +3916,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the list of context stores.
+     * Queries a list of context stores.
      *
      * @param request - ListContextStoresRequest
      * @param headers - map
@@ -3773,7 +3975,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the list of context stores.
+     * Queries a list of context stores.
      *
      * @param request - ListContextStoresRequest
      *
@@ -4607,7 +4809,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
+     * Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.
      *
      * @remarks
      * Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
@@ -4674,7 +4876,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
+     * Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.
      *
      * @remarks
      * Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
@@ -4698,7 +4900,10 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
+     * Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.
+     *
+     * @remarks
+     * Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.
      *
      * @param request - ListPipelinesRequest
      * @param headers - map
@@ -4765,7 +4970,10 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
+     * Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.
+     *
+     * @remarks
+     * Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.
      *
      * @param request - ListPipelinesRequest
      *
@@ -4937,11 +5145,11 @@ class AgentLoop extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - **agentSpace** must be an existing AgentSpace instance under the current account.
-     * - **source.type** currently supports only the `logstore` type. The `logstore.project` and `logstore.logstore` must be authorized within the AgentSpace and reside in the same region.
-     * - **pipeline.nodes** must contain at least one `Source` node and cannot be empty.
-     * - **fromTime** and **toTime** are UNIX timestamps in seconds. **fromTime** must be earlier than **toTime**.
-     * - A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.
+     * - agentSpace must be an AgentSpace created under the current account.
+     * - source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
+     * - If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.
+     * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.
+     * - The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.
      *
      * @param request - PreviewPipelineRequest
      * @param headers - map
@@ -5000,11 +5208,11 @@ class AgentLoop extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - **agentSpace** must be an existing AgentSpace instance under the current account.
-     * - **source.type** currently supports only the `logstore` type. The `logstore.project` and `logstore.logstore` must be authorized within the AgentSpace and reside in the same region.
-     * - **pipeline.nodes** must contain at least one `Source` node and cannot be empty.
-     * - **fromTime** and **toTime** are UNIX timestamps in seconds. **fromTime** must be earlier than **toTime**.
-     * - A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.
+     * - agentSpace must be an AgentSpace created under the current account.
+     * - source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
+     * - If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.
+     * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.
+     * - The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.
      *
      * @param request - PreviewPipelineRequest
      *
@@ -5021,6 +5229,85 @@ class AgentLoop extends OpenApiClient
         $headers = [];
 
         return $this->previewPipelineWithOptions($agentSpace, $request, $headers, $runtime);
+    }
+
+    /**
+     * Removes an audit transformation object from the list.
+     *
+     * @remarks
+     * ## Request description
+     * - The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.
+     * - Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+     * - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.
+     * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
+     * - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
+     * - The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+     *
+     * @param request - RemoveAuditConversionSourceRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RemoveAuditConversionSourceResponse
+     *
+     * @param string                             $agentSpace
+     * @param string                             $type
+     * @param string                             $instanceID
+     * @param RemoveAuditConversionSourceRequest $request
+     * @param string[]                           $headers
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return RemoveAuditConversionSourceResponse
+     */
+    public function removeAuditConversionSourceWithOptions($agentSpace, $type, $instanceID, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'RemoveAuditConversionSource',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/audit/sources/' . Url::percentEncode($type) . '/' . Url::percentEncode($instanceID) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return RemoveAuditConversionSourceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Removes an audit transformation object from the list.
+     *
+     * @remarks
+     * ## Request description
+     * - The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.
+     * - Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+     * - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.
+     * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
+     * - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
+     * - The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+     *
+     * @param request - RemoveAuditConversionSourceRequest
+     *
+     * @returns RemoveAuditConversionSourceResponse
+     *
+     * @param string                             $agentSpace
+     * @param string                             $type
+     * @param string                             $instanceID
+     * @param RemoveAuditConversionSourceRequest $request
+     *
+     * @return RemoveAuditConversionSourceResponse
+     */
+    public function removeAuditConversionSource($agentSpace, $type, $instanceID, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->removeAuditConversionSourceWithOptions($agentSpace, $type, $instanceID, $request, $headers, $runtime);
     }
 
     /**

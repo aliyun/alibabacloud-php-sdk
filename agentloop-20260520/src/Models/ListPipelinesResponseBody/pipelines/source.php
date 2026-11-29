@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListPipelinesResponseBody\pipeli
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListPipelinesResponseBody\pipelines\source\inputFields;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListPipelinesResponseBody\pipelines\source\logstore;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListPipelinesResponseBody\pipelines\source\trajectory;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\PipelineOssSource;
 
 class source extends Model
 {
@@ -28,6 +29,11 @@ class source extends Model
     public $logstore;
 
     /**
+     * @var PipelineOssSource
+     */
+    public $oss;
+
+    /**
      * @var trajectory
      */
     public $trajectory;
@@ -40,6 +46,7 @@ class source extends Model
         'dataset' => 'dataset',
         'inputFields' => 'inputFields',
         'logstore' => 'logstore',
+        'oss' => 'oss',
         'trajectory' => 'trajectory',
         'type' => 'type',
     ];
@@ -54,6 +61,9 @@ class source extends Model
         }
         if (null !== $this->logstore) {
             $this->logstore->validate();
+        }
+        if (null !== $this->oss) {
+            $this->oss->validate();
         }
         if (null !== $this->trajectory) {
             $this->trajectory->validate();
@@ -81,6 +91,10 @@ class source extends Model
 
         if (null !== $this->logstore) {
             $res['logstore'] = null !== $this->logstore ? $this->logstore->toArray($noStream) : $this->logstore;
+        }
+
+        if (null !== $this->oss) {
+            $res['oss'] = null !== $this->oss ? $this->oss->toArray($noStream) : $this->oss;
         }
 
         if (null !== $this->trajectory) {
@@ -119,6 +133,10 @@ class source extends Model
 
         if (isset($map['logstore'])) {
             $model->logstore = logstore::fromMap($map['logstore']);
+        }
+
+        if (isset($map['oss'])) {
+            $model->oss = PipelineOssSource::fromMap($map['oss']);
         }
 
         if (isset($map['trajectory'])) {
