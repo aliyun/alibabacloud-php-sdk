@@ -21,10 +21,16 @@ class GetLatestThirdAppAccessTokenShrinkRequest extends Model
     /**
      * @var string
      */
+    public $endUserId;
+
+    /**
+     * @var string
+     */
     public $resourceShrink;
     protected $_name = [
         'authorizerId' => 'AuthorizerId',
         'businessChannel' => 'BusinessChannel',
+        'endUserId' => 'EndUserId',
         'resourceShrink' => 'Resource',
     ];
 
@@ -42,6 +48,10 @@ class GetLatestThirdAppAccessTokenShrinkRequest extends Model
 
         if (null !== $this->businessChannel) {
             $res['BusinessChannel'] = $this->businessChannel;
+        }
+
+        if (null !== $this->endUserId) {
+            $res['EndUserId'] = $this->endUserId;
         }
 
         if (null !== $this->resourceShrink) {
@@ -65,6 +75,10 @@ class GetLatestThirdAppAccessTokenShrinkRequest extends Model
 
         if (isset($map['BusinessChannel'])) {
             $model->businessChannel = $map['BusinessChannel'];
+        }
+
+        if (isset($map['EndUserId'])) {
+            $model->endUserId = $map['EndUserId'];
         }
 
         if (isset($map['Resource'])) {

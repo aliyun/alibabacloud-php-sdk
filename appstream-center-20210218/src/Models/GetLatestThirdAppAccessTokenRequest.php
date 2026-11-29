@@ -20,12 +20,18 @@ class GetLatestThirdAppAccessTokenRequest extends Model
     public $businessChannel;
 
     /**
+     * @var string
+     */
+    public $endUserId;
+
+    /**
      * @var resource
      */
     public $resource;
     protected $_name = [
         'authorizerId' => 'AuthorizerId',
         'businessChannel' => 'BusinessChannel',
+        'endUserId' => 'EndUserId',
         'resource' => 'Resource',
     ];
 
@@ -46,6 +52,10 @@ class GetLatestThirdAppAccessTokenRequest extends Model
 
         if (null !== $this->businessChannel) {
             $res['BusinessChannel'] = $this->businessChannel;
+        }
+
+        if (null !== $this->endUserId) {
+            $res['EndUserId'] = $this->endUserId;
         }
 
         if (null !== $this->resource) {
@@ -69,6 +79,10 @@ class GetLatestThirdAppAccessTokenRequest extends Model
 
         if (isset($map['BusinessChannel'])) {
             $model->businessChannel = $map['BusinessChannel'];
+        }
+
+        if (isset($map['EndUserId'])) {
+            $model->endUserId = $map['EndUserId'];
         }
 
         if (isset($map['Resource'])) {

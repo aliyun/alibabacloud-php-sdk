@@ -20,6 +20,11 @@ class CreateThirdAppAccessTokenRequest extends Model
     public $businessChannel;
 
     /**
+     * @var string
+     */
+    public $endUserId;
+
+    /**
      * @var int
      */
     public $expiration;
@@ -31,6 +36,7 @@ class CreateThirdAppAccessTokenRequest extends Model
     protected $_name = [
         'authorizerId' => 'AuthorizerId',
         'businessChannel' => 'BusinessChannel',
+        'endUserId' => 'EndUserId',
         'expiration' => 'Expiration',
         'resource' => 'Resource',
     ];
@@ -52,6 +58,10 @@ class CreateThirdAppAccessTokenRequest extends Model
 
         if (null !== $this->businessChannel) {
             $res['BusinessChannel'] = $this->businessChannel;
+        }
+
+        if (null !== $this->endUserId) {
+            $res['EndUserId'] = $this->endUserId;
         }
 
         if (null !== $this->expiration) {
@@ -79,6 +89,10 @@ class CreateThirdAppAccessTokenRequest extends Model
 
         if (isset($map['BusinessChannel'])) {
             $model->businessChannel = $map['BusinessChannel'];
+        }
+
+        if (isset($map['EndUserId'])) {
+            $model->endUserId = $map['EndUserId'];
         }
 
         if (isset($map['Expiration'])) {
