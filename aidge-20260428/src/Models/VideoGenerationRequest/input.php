@@ -27,11 +27,17 @@ class input extends Model
     /**
      * @var string
      */
+    public $orbitProfile;
+
+    /**
+     * @var string
+     */
     public $title;
     protected $_name = [
         'assetBindings' => 'AssetBindings',
         'extra' => 'Extra',
         'images' => 'Images',
+        'orbitProfile' => 'OrbitProfile',
         'title' => 'Title',
     ];
 
@@ -83,6 +89,10 @@ class input extends Model
             }
         }
 
+        if (null !== $this->orbitProfile) {
+            $res['OrbitProfile'] = $this->orbitProfile;
+        }
+
         if (null !== $this->title) {
             $res['Title'] = $this->title;
         }
@@ -127,6 +137,10 @@ class input extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['OrbitProfile'])) {
+            $model->orbitProfile = $map['OrbitProfile'];
         }
 
         if (isset($map['Title'])) {
