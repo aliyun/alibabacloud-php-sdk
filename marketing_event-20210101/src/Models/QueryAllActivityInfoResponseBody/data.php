@@ -24,6 +24,11 @@ class data extends Model
     public $companyName;
 
     /**
+     * @var string[]
+     */
+    public $customerLabels;
+
+    /**
      * @var string
      */
     public $customerName;
@@ -61,6 +66,7 @@ class data extends Model
         'activityId' => 'ActivityId',
         'channelName' => 'ChannelName',
         'companyName' => 'CompanyName',
+        'customerLabels' => 'CustomerLabels',
         'customerName' => 'CustomerName',
         'email' => 'Email',
         'id' => 'Id',
@@ -72,6 +78,9 @@ class data extends Model
 
     public function validate()
     {
+        if (\is_array($this->customerLabels)) {
+            Model::validateArray($this->customerLabels);
+        }
         parent::validate();
     }
 
@@ -88,6 +97,17 @@ class data extends Model
 
         if (null !== $this->companyName) {
             $res['CompanyName'] = $this->companyName;
+        }
+
+        if (null !== $this->customerLabels) {
+            if (\is_array($this->customerLabels)) {
+                $res['CustomerLabels'] = [];
+                $n1 = 0;
+                foreach ($this->customerLabels as $item1) {
+                    $res['CustomerLabels'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->customerName) {
@@ -139,6 +159,17 @@ class data extends Model
 
         if (isset($map['CompanyName'])) {
             $model->companyName = $map['CompanyName'];
+        }
+
+        if (isset($map['CustomerLabels'])) {
+            if (!empty($map['CustomerLabels'])) {
+                $model->customerLabels = [];
+                $n1 = 0;
+                foreach ($map['CustomerLabels'] as $item1) {
+                    $model->customerLabels[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['CustomerName'])) {
