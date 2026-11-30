@@ -10,6 +10,8 @@ use AlibabaCloud\SDK\Sandbox\V20260820\Models\CreateApiKeyRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\CreateApiKeyResponse;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\CreateCustomDomainRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\CreateCustomDomainResponse;
+use AlibabaCloud\SDK\Sandbox\V20260820\Models\CreateSnapshotRequest;
+use AlibabaCloud\SDK\Sandbox\V20260820\Models\CreateSnapshotResponse;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\CreateTeamRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\CreateTeamResponse;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\CreateTemplateCacheRequest;
@@ -26,6 +28,8 @@ use AlibabaCloud\SDK\Sandbox\V20260820\Models\DeleteCustomDomainRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\DeleteCustomDomainResponse;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\DeleteQuotaRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\DeleteQuotaResponse;
+use AlibabaCloud\SDK\Sandbox\V20260820\Models\DeleteSnapshotRequest;
+use AlibabaCloud\SDK\Sandbox\V20260820\Models\DeleteSnapshotResponse;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\DeleteTeamRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\DeleteTeamResponse;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\DeleteTemplateCacheRequest;
@@ -52,6 +56,8 @@ use AlibabaCloud\SDK\Sandbox\V20260820\Models\GetMetricDataShrinkRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\GetResourceUsageRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\GetResourceUsageResponse;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\GetResourceUsageShrinkRequest;
+use AlibabaCloud\SDK\Sandbox\V20260820\Models\GetSnapshotRequest;
+use AlibabaCloud\SDK\Sandbox\V20260820\Models\GetSnapshotResponse;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\GetTeamRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\GetTeamResponse;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\GetTemplateRequest;
@@ -64,6 +70,9 @@ use AlibabaCloud\SDK\Sandbox\V20260820\Models\ListCustomDomainsRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\ListCustomDomainsResponse;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\ListQuotaRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\ListQuotaResponse;
+use AlibabaCloud\SDK\Sandbox\V20260820\Models\ListSnapshotsRequest;
+use AlibabaCloud\SDK\Sandbox\V20260820\Models\ListSnapshotsResponse;
+use AlibabaCloud\SDK\Sandbox\V20260820\Models\ListSnapshotsShrinkRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\ListTeamsRequest;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\ListTeamsResponse;
 use AlibabaCloud\SDK\Sandbox\V20260820\Models\ListTemplateCacheRequest;
@@ -244,6 +253,68 @@ class Sandbox extends OpenApiClient
         $headers = [];
 
         return $this->createCustomDomainWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a snapshot from a running sandbox.
+     *
+     * @remarks
+     * Creates a snapshot for a sandbox in a snapshot-ready state under a specified team. This operation is supported only by the micro-sandbox runtime. The name parameter is optional. If omitted, an unnamed snapshot is created. The combination of the short name and tag must be unique within the same team. A 409 error is returned if a conflict occurs. The request is not rejected in advance due to the OTS projection state. The backend determines whether a snapshot can be created. The snapshot details are returned upon success.
+     *
+     * @param request - CreateSnapshotRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateSnapshotResponse
+     *
+     * @param CreateSnapshotRequest $request
+     * @param string[]              $headers
+     * @param RuntimeOptions        $runtime
+     *
+     * @return CreateSnapshotResponse
+     */
+    public function createSnapshotWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($request->body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateSnapshot',
+            'version' => '2026-08-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/pop/2026-08-20/snapshots',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateSnapshotResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a snapshot from a running sandbox.
+     *
+     * @remarks
+     * Creates a snapshot for a sandbox in a snapshot-ready state under a specified team. This operation is supported only by the micro-sandbox runtime. The name parameter is optional. If omitted, an unnamed snapshot is created. The combination of the short name and tag must be unique within the same team. A 409 error is returned if a conflict occurs. The request is not rejected in advance due to the OTS projection state. The backend determines whether a snapshot can be created. The snapshot details are returned upon success.
+     *
+     * @param request - CreateSnapshotRequest
+     *
+     * @returns CreateSnapshotResponse
+     *
+     * @param CreateSnapshotRequest $request
+     *
+     * @return CreateSnapshotResponse
+     */
+    public function createSnapshot($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createSnapshotWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -707,6 +778,75 @@ class Sandbox extends OpenApiClient
         $headers = [];
 
         return $this->deleteQuotaWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes a snapshot in a specified team.
+     *
+     * @remarks
+     * Deletes a snapshot in a specified team. The teamID parameter is required. If the snapshot is still in use by a sandbox restored from it, a 409 error is returned. If the snapshot does not exist or has been deleted, a 404 error is returned. Expired snapshots that still exist can be deleted. The source sandbox or source template is not deleted.
+     *
+     * @param request - DeleteSnapshotRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteSnapshotResponse
+     *
+     * @param string                $snapshotID
+     * @param DeleteSnapshotRequest $request
+     * @param string[]              $headers
+     * @param RuntimeOptions        $runtime
+     *
+     * @return DeleteSnapshotResponse
+     */
+    public function deleteSnapshotWithOptions($snapshotID, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->teamID) {
+            @$query['teamID'] = $request->teamID;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteSnapshot',
+            'version' => '2026-08-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/pop/2026-08-20/snapshots/' . Url::percentEncode($snapshotID) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteSnapshotResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a snapshot in a specified team.
+     *
+     * @remarks
+     * Deletes a snapshot in a specified team. The teamID parameter is required. If the snapshot is still in use by a sandbox restored from it, a 409 error is returned. If the snapshot does not exist or has been deleted, a 404 error is returned. Expired snapshots that still exist can be deleted. The source sandbox or source template is not deleted.
+     *
+     * @param request - DeleteSnapshotRequest
+     *
+     * @returns DeleteSnapshotResponse
+     *
+     * @param string                $snapshotID
+     * @param DeleteSnapshotRequest $request
+     *
+     * @return DeleteSnapshotResponse
+     */
+    public function deleteSnapshot($snapshotID, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteSnapshotWithOptions($snapshotID, $request, $headers, $runtime);
     }
 
     /**
@@ -1534,6 +1674,75 @@ class Sandbox extends OpenApiClient
     }
 
     /**
+     * Queries the details of a specified snapshot.
+     *
+     * @remarks
+     * Queries the details of a snapshot in a specified team by snapshot ID. The team ID is required. The snapshot must belong to the specified team, and must not be soft-deleted or expired. Otherwise, a 404 error is returned.
+     *
+     * @param request - GetSnapshotRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSnapshotResponse
+     *
+     * @param string             $snapshotID
+     * @param GetSnapshotRequest $request
+     * @param string[]           $headers
+     * @param RuntimeOptions     $runtime
+     *
+     * @return GetSnapshotResponse
+     */
+    public function getSnapshotWithOptions($snapshotID, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->teamID) {
+            @$query['teamID'] = $request->teamID;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetSnapshot',
+            'version' => '2026-08-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/pop/2026-08-20/snapshots/' . Url::percentEncode($snapshotID) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSnapshotResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a specified snapshot.
+     *
+     * @remarks
+     * Queries the details of a snapshot in a specified team by snapshot ID. The team ID is required. The snapshot must belong to the specified team, and must not be soft-deleted or expired. Otherwise, a 404 error is returned.
+     *
+     * @param request - GetSnapshotRequest
+     *
+     * @returns GetSnapshotResponse
+     *
+     * @param string             $snapshotID
+     * @param GetSnapshotRequest $request
+     *
+     * @return GetSnapshotResponse
+     */
+    public function getSnapshot($snapshotID, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getSnapshotWithOptions($snapshotID, $request, $headers, $runtime);
+    }
+
+    /**
      * Queries the details of a specified team.
      *
      * @param request - GetTeamRequest
@@ -1929,6 +2138,103 @@ class Sandbox extends OpenApiClient
         $headers = [];
 
         return $this->listQuotaWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paged query for snapshots under an account or a specified team by using paging.
+     *
+     * @remarks
+     * Lists snapshots that are visible to the current account, not soft-deleted, and not expired. You can filter the snapshots by teamID, source sandbox sandboxID, name, resource group resourceGroupID, and resource tags. The default value of maxResults is 20, and the maximum value is 100. nextToken is a keyset cursor. resourceGroupID cannot be used without teamID. totalCount may be omitted when filtering by name.
+     *
+     * @param tmpReq - ListSnapshotsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSnapshotsResponse
+     *
+     * @param ListSnapshotsRequest $tmpReq
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return ListSnapshotsResponse
+     */
+    public function listSnapshotsWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListSnapshotsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->resourceTags) {
+            $request->resourceTagsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->resourceTags, 'resourceTags', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->name) {
+            @$query['name'] = $request->name;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->resourceGroupID) {
+            @$query['resourceGroupID'] = $request->resourceGroupID;
+        }
+
+        if (null !== $request->resourceTagsShrink) {
+            @$query['resourceTags'] = $request->resourceTagsShrink;
+        }
+
+        if (null !== $request->sandboxID) {
+            @$query['sandboxID'] = $request->sandboxID;
+        }
+
+        if (null !== $request->teamID) {
+            @$query['teamID'] = $request->teamID;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSnapshots',
+            'version' => '2026-08-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/pop/2026-08-20/snapshots',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSnapshotsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paged query for snapshots under an account or a specified team by using paging.
+     *
+     * @remarks
+     * Lists snapshots that are visible to the current account, not soft-deleted, and not expired. You can filter the snapshots by teamID, source sandbox sandboxID, name, resource group resourceGroupID, and resource tags. The default value of maxResults is 20, and the maximum value is 100. nextToken is a keyset cursor. resourceGroupID cannot be used without teamID. totalCount may be omitted when filtering by name.
+     *
+     * @param request - ListSnapshotsRequest
+     *
+     * @returns ListSnapshotsResponse
+     *
+     * @param ListSnapshotsRequest $request
+     *
+     * @return ListSnapshotsResponse
+     */
+    public function listSnapshots($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listSnapshotsWithOptions($request, $headers, $runtime);
     }
 
     /**
