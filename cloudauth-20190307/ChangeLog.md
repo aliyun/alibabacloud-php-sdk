@@ -1,3 +1,6 @@
+2026-11-30 Version: 3.14.4
+- Generated php 2019-03-07 for Cloudauth.
+
 2026-11-26 Version: 3.14.3
 - Update API InitFaceVerify: add request parameters RetryCount.
 - Update API InitFaceVerify: add request parameters RetryMode.
