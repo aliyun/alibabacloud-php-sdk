@@ -47,6 +47,11 @@ class asrConfig extends Model
      * @var int
      */
     public $vadLevel;
+
+    /**
+     * @var string
+     */
+    public $vadModel;
     protected $_name = [
         'asrContext' => 'AsrContext',
         'asrHotWords' => 'AsrHotWords',
@@ -56,6 +61,7 @@ class asrConfig extends Model
         'customParams' => 'CustomParams',
         'vadDuration' => 'VadDuration',
         'vadLevel' => 'VadLevel',
+        'vadModel' => 'VadModel',
     ];
 
     public function validate()
@@ -108,6 +114,10 @@ class asrConfig extends Model
             $res['VadLevel'] = $this->vadLevel;
         }
 
+        if (null !== $this->vadModel) {
+            $res['VadModel'] = $this->vadModel;
+        }
+
         return $res;
     }
 
@@ -156,6 +166,10 @@ class asrConfig extends Model
 
         if (isset($map['VadLevel'])) {
             $model->vadLevel = $map['VadLevel'];
+        }
+
+        if (isset($map['VadModel'])) {
+            $model->vadModel = $map['VadModel'];
         }
 
         return $model;
