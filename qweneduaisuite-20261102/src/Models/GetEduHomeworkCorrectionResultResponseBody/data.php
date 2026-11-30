@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\QwenEduAiSuite\V20261102\Models\GetEduHomeworkCorrect
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\QwenEduAiSuite\V20261102\Models\GetEduHomeworkCorrectionResultResponseBody\data\questionResults;
+use AlibabaCloud\SDK\QwenEduAiSuite\V20261102\Models\GetEduHomeworkCorrectionResultResponseBody\data\usage;
 
 class data extends Model
 {
@@ -33,18 +34,27 @@ class data extends Model
      * @var string
      */
     public $taskId;
+
+    /**
+     * @var usage
+     */
+    public $usage;
     protected $_name = [
         'angle' => 'angle',
         'dewarpUrl' => 'dewarpUrl',
         'questionResults' => 'questionResults',
         'status' => 'status',
         'taskId' => 'taskId',
+        'usage' => 'usage',
     ];
 
     public function validate()
     {
         if (\is_array($this->questionResults)) {
             Model::validateArray($this->questionResults);
+        }
+        if (null !== $this->usage) {
+            $this->usage->validate();
         }
         parent::validate();
     }
@@ -77,6 +87,10 @@ class data extends Model
 
         if (null !== $this->taskId) {
             $res['taskId'] = $this->taskId;
+        }
+
+        if (null !== $this->usage) {
+            $res['usage'] = null !== $this->usage ? $this->usage->toArray($noStream) : $this->usage;
         }
 
         return $res;
@@ -115,6 +129,10 @@ class data extends Model
 
         if (isset($map['taskId'])) {
             $model->taskId = $map['taskId'];
+        }
+
+        if (isset($map['usage'])) {
+            $model->usage = usage::fromMap($map['usage']);
         }
 
         return $model;
