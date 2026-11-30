@@ -36,6 +36,8 @@ use AlibabaCloud\SDK\Green\V20220302\Models\MultiModalAgentRequest;
 use AlibabaCloud\SDK\Green\V20220302\Models\MultiModalAgentResponse;
 use AlibabaCloud\SDK\Green\V20220302\Models\MultiModalAgentSSERequest;
 use AlibabaCloud\SDK\Green\V20220302\Models\MultiModalAgentSSEResponse;
+use AlibabaCloud\SDK\Green\V20220302\Models\MultiModalAsyncCancelRequest;
+use AlibabaCloud\SDK\Green\V20220302\Models\MultiModalAsyncCancelResponse;
 use AlibabaCloud\SDK\Green\V20220302\Models\MultimodalAsyncModerationRequest;
 use AlibabaCloud\SDK\Green\V20220302\Models\MultimodalAsyncModerationResponse;
 use AlibabaCloud\SDK\Green\V20220302\Models\MultiModalGuardAsyncRequest;
@@ -1226,6 +1228,67 @@ class Green extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->multiModalAgentSSEWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs asynchronous multimodal detection.
+     *
+     * @param request - MultiModalAsyncCancelRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns MultiModalAsyncCancelResponse
+     *
+     * @param MultiModalAsyncCancelRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return MultiModalAsyncCancelResponse
+     */
+    public function multiModalAsyncCancelWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->service) {
+            @$query['Service'] = $request->service;
+        }
+
+        if (null !== $request->serviceParameters) {
+            @$query['ServiceParameters'] = $request->serviceParameters;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'MultiModalAsyncCancel',
+            'version' => '2022-03-02',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return MultiModalAsyncCancelResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs asynchronous multimodal detection.
+     *
+     * @param request - MultiModalAsyncCancelRequest
+     *
+     * @returns MultiModalAsyncCancelResponse
+     *
+     * @param MultiModalAsyncCancelRequest $request
+     *
+     * @return MultiModalAsyncCancelResponse
+     */
+    public function multiModalAsyncCancel($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->multiModalAsyncCancelWithOptions($request, $runtime);
     }
 
     /**
