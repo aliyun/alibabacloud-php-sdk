@@ -29,6 +29,11 @@ class connections extends Model
     public $displayName;
 
     /**
+     * @var string[]
+     */
+    public $egressAllowlist;
+
+    /**
      * @var string
      */
     public $id;
@@ -61,6 +66,11 @@ class connections extends Model
     /**
      * @var string
      */
+    public $sourceDomain;
+
+    /**
+     * @var string
+     */
     public $updatedAt;
 
     /**
@@ -72,18 +82,23 @@ class connections extends Model
         'authState' => 'AuthState',
         'createdAt' => 'CreatedAt',
         'displayName' => 'DisplayName',
+        'egressAllowlist' => 'EgressAllowlist',
         'id' => 'Id',
         'pluginId' => 'PluginId',
         'remediation' => 'Remediation',
         'scopeReport' => 'ScopeReport',
         'secretFingerprint' => 'SecretFingerprint',
         'secretUpdatedAt' => 'SecretUpdatedAt',
+        'sourceDomain' => 'SourceDomain',
         'updatedAt' => 'UpdatedAt',
         'verifiedAt' => 'VerifiedAt',
     ];
 
     public function validate()
     {
+        if (\is_array($this->egressAllowlist)) {
+            Model::validateArray($this->egressAllowlist);
+        }
         if (\is_array($this->scopeReport)) {
             Model::validateArray($this->scopeReport);
         }
@@ -107,6 +122,17 @@ class connections extends Model
 
         if (null !== $this->displayName) {
             $res['DisplayName'] = $this->displayName;
+        }
+
+        if (null !== $this->egressAllowlist) {
+            if (\is_array($this->egressAllowlist)) {
+                $res['EgressAllowlist'] = [];
+                $n1 = 0;
+                foreach ($this->egressAllowlist as $item1) {
+                    $res['EgressAllowlist'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->id) {
@@ -136,6 +162,10 @@ class connections extends Model
 
         if (null !== $this->secretUpdatedAt) {
             $res['SecretUpdatedAt'] = $this->secretUpdatedAt;
+        }
+
+        if (null !== $this->sourceDomain) {
+            $res['SourceDomain'] = $this->sourceDomain;
         }
 
         if (null !== $this->updatedAt) {
@@ -173,6 +203,17 @@ class connections extends Model
             $model->displayName = $map['DisplayName'];
         }
 
+        if (isset($map['EgressAllowlist'])) {
+            if (!empty($map['EgressAllowlist'])) {
+                $model->egressAllowlist = [];
+                $n1 = 0;
+                foreach ($map['EgressAllowlist'] as $item1) {
+                    $model->egressAllowlist[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['Id'])) {
             $model->id = $map['Id'];
         }
@@ -200,6 +241,10 @@ class connections extends Model
 
         if (isset($map['SecretUpdatedAt'])) {
             $model->secretUpdatedAt = $map['SecretUpdatedAt'];
+        }
+
+        if (isset($map['SourceDomain'])) {
+            $model->sourceDomain = $map['SourceDomain'];
         }
 
         if (isset($map['UpdatedAt'])) {

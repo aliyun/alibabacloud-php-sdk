@@ -24,9 +24,19 @@ class CreateContextDatabaseSyncConnectionRequest extends Model
     public $displayName;
 
     /**
+     * @var string[]
+     */
+    public $egressAllowlist;
+
+    /**
      * @var string
      */
     public $pluginId;
+
+    /**
+     * @var string
+     */
+    public $sourceDomain;
 
     /**
      * @var string
@@ -36,12 +46,17 @@ class CreateContextDatabaseSyncConnectionRequest extends Model
         'authKind' => 'AuthKind',
         'clientToken' => 'ClientToken',
         'displayName' => 'DisplayName',
+        'egressAllowlist' => 'EgressAllowlist',
         'pluginId' => 'PluginId',
+        'sourceDomain' => 'SourceDomain',
         'workspaceId' => 'WorkspaceId',
     ];
 
     public function validate()
     {
+        if (\is_array($this->egressAllowlist)) {
+            Model::validateArray($this->egressAllowlist);
+        }
         parent::validate();
     }
 
@@ -60,8 +75,23 @@ class CreateContextDatabaseSyncConnectionRequest extends Model
             $res['DisplayName'] = $this->displayName;
         }
 
+        if (null !== $this->egressAllowlist) {
+            if (\is_array($this->egressAllowlist)) {
+                $res['EgressAllowlist'] = [];
+                $n1 = 0;
+                foreach ($this->egressAllowlist as $item1) {
+                    $res['EgressAllowlist'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->pluginId) {
             $res['PluginId'] = $this->pluginId;
+        }
+
+        if (null !== $this->sourceDomain) {
+            $res['SourceDomain'] = $this->sourceDomain;
         }
 
         if (null !== $this->workspaceId) {
@@ -91,8 +121,23 @@ class CreateContextDatabaseSyncConnectionRequest extends Model
             $model->displayName = $map['DisplayName'];
         }
 
+        if (isset($map['EgressAllowlist'])) {
+            if (!empty($map['EgressAllowlist'])) {
+                $model->egressAllowlist = [];
+                $n1 = 0;
+                foreach ($map['EgressAllowlist'] as $item1) {
+                    $model->egressAllowlist[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['PluginId'])) {
             $model->pluginId = $map['PluginId'];
+        }
+
+        if (isset($map['SourceDomain'])) {
+            $model->sourceDomain = $map['SourceDomain'];
         }
 
         if (isset($map['WorkspaceId'])) {

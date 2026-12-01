@@ -48,6 +48,11 @@ class ModifyAppInstanceRequest extends Model
      * @var string
      */
     public $regionId;
+
+    /**
+     * @var string
+     */
+    public $vSwitchId;
     protected $_name = [
         'branchName' => 'BranchName',
         'clientToken' => 'ClientToken',
@@ -57,6 +62,7 @@ class ModifyAppInstanceRequest extends Model
         'instanceName' => 'InstanceName',
         'migrationMode' => 'MigrationMode',
         'regionId' => 'RegionId',
+        'vSwitchId' => 'VSwitchId',
     ];
 
     public function validate()
@@ -109,6 +115,10 @@ class ModifyAppInstanceRequest extends Model
             $res['RegionId'] = $this->regionId;
         }
 
+        if (null !== $this->vSwitchId) {
+            $res['VSwitchId'] = $this->vSwitchId;
+        }
+
         return $res;
     }
 
@@ -157,6 +167,10 @@ class ModifyAppInstanceRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['VSwitchId'])) {
+            $model->vSwitchId = $map['VSwitchId'];
         }
 
         return $model;

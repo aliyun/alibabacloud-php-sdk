@@ -39,6 +39,16 @@ class data extends Model
     public $sourceConfig;
 
     /**
+     * @var bool
+     */
+    public $userEgressAllowlist;
+
+    /**
+     * @var bool
+     */
+    public $userSourceDomain;
+
+    /**
      * @var string
      */
     public $version;
@@ -49,6 +59,8 @@ class data extends Model
         'id' => 'Id',
         'kind' => 'Kind',
         'sourceConfig' => 'SourceConfig',
+        'userEgressAllowlist' => 'UserEgressAllowlist',
+        'userSourceDomain' => 'UserSourceDomain',
         'version' => 'Version',
     ];
 
@@ -82,6 +94,14 @@ class data extends Model
 
         if (null !== $this->sourceConfig) {
             $res['SourceConfig'] = $this->sourceConfig;
+        }
+
+        if (null !== $this->userEgressAllowlist) {
+            $res['UserEgressAllowlist'] = $this->userEgressAllowlist;
+        }
+
+        if (null !== $this->userSourceDomain) {
+            $res['UserSourceDomain'] = $this->userSourceDomain;
         }
 
         if (null !== $this->version) {
@@ -121,6 +141,14 @@ class data extends Model
 
         if (isset($map['SourceConfig'])) {
             $model->sourceConfig = $map['SourceConfig'];
+        }
+
+        if (isset($map['UserEgressAllowlist'])) {
+            $model->userEgressAllowlist = $map['UserEgressAllowlist'];
+        }
+
+        if (isset($map['UserSourceDomain'])) {
+            $model->userSourceDomain = $map['UserSourceDomain'];
         }
 
         if (isset($map['Version'])) {

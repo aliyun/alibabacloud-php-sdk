@@ -24,6 +24,11 @@ class UpdateContextDatabaseSyncConnectionRequest extends Model
     public $displayName;
 
     /**
+     * @var string[]
+     */
+    public $egressAllowlist;
+
+    /**
      * @var string
      */
     public $workspaceId;
@@ -31,11 +36,15 @@ class UpdateContextDatabaseSyncConnectionRequest extends Model
         'clientToken' => 'ClientToken',
         'connectionId' => 'ConnectionId',
         'displayName' => 'DisplayName',
+        'egressAllowlist' => 'EgressAllowlist',
         'workspaceId' => 'WorkspaceId',
     ];
 
     public function validate()
     {
+        if (\is_array($this->egressAllowlist)) {
+            Model::validateArray($this->egressAllowlist);
+        }
         parent::validate();
     }
 
@@ -52,6 +61,17 @@ class UpdateContextDatabaseSyncConnectionRequest extends Model
 
         if (null !== $this->displayName) {
             $res['DisplayName'] = $this->displayName;
+        }
+
+        if (null !== $this->egressAllowlist) {
+            if (\is_array($this->egressAllowlist)) {
+                $res['EgressAllowlist'] = [];
+                $n1 = 0;
+                foreach ($this->egressAllowlist as $item1) {
+                    $res['EgressAllowlist'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->workspaceId) {
@@ -79,6 +99,17 @@ class UpdateContextDatabaseSyncConnectionRequest extends Model
 
         if (isset($map['DisplayName'])) {
             $model->displayName = $map['DisplayName'];
+        }
+
+        if (isset($map['EgressAllowlist'])) {
+            if (!empty($map['EgressAllowlist'])) {
+                $model->egressAllowlist = [];
+                $n1 = 0;
+                foreach ($map['EgressAllowlist'] as $item1) {
+                    $model->egressAllowlist[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['WorkspaceId'])) {

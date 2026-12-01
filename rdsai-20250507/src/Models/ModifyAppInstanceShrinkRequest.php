@@ -47,6 +47,11 @@ class ModifyAppInstanceShrinkRequest extends Model
      * @var string
      */
     public $regionId;
+
+    /**
+     * @var string
+     */
+    public $vSwitchId;
     protected $_name = [
         'branchName' => 'BranchName',
         'clientToken' => 'ClientToken',
@@ -56,6 +61,7 @@ class ModifyAppInstanceShrinkRequest extends Model
         'instanceName' => 'InstanceName',
         'migrationMode' => 'MigrationMode',
         'regionId' => 'RegionId',
+        'vSwitchId' => 'VSwitchId',
     ];
 
     public function validate()
@@ -96,6 +102,10 @@ class ModifyAppInstanceShrinkRequest extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->vSwitchId) {
+            $res['VSwitchId'] = $this->vSwitchId;
         }
 
         return $res;
@@ -139,6 +149,10 @@ class ModifyAppInstanceShrinkRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['VSwitchId'])) {
+            $model->vSwitchId = $map['VSwitchId'];
         }
 
         return $model;
