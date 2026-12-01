@@ -14,11 +14,17 @@ class network extends Model
     public $enableExternalIpAddress;
 
     /**
+     * @var string
+     */
+    public $vpcConnectionId;
+
+    /**
      * @var string[]
      */
     public $vswitch;
     protected $_name = [
         'enableExternalIpAddress' => 'EnableExternalIpAddress',
+        'vpcConnectionId' => 'VpcConnectionId',
         'vswitch' => 'Vswitch',
     ];
 
@@ -35,6 +41,10 @@ class network extends Model
         $res = [];
         if (null !== $this->enableExternalIpAddress) {
             $res['EnableExternalIpAddress'] = $this->enableExternalIpAddress;
+        }
+
+        if (null !== $this->vpcConnectionId) {
+            $res['VpcConnectionId'] = $this->vpcConnectionId;
         }
 
         if (null !== $this->vswitch) {
@@ -61,6 +71,10 @@ class network extends Model
         $model = new self();
         if (isset($map['EnableExternalIpAddress'])) {
             $model->enableExternalIpAddress = $map['EnableExternalIpAddress'];
+        }
+
+        if (isset($map['VpcConnectionId'])) {
+            $model->vpcConnectionId = $map['VpcConnectionId'];
         }
 
         if (isset($map['Vswitch'])) {

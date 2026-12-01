@@ -1,3 +1,16 @@
+2026-12-01 Version: 4.1.1
+- Update API CreateJob: add request parameters DeploymentPolicy.Network.VpcConnectionId.
+- Update API CreateJob: add request parameters SecurityPolicy.FireWallPolicy.
+- Update API CreateJobTemplate: add request parameters JobTemplateConfig.DeploymentPolicy.Network.VpcConnectionId.
+- Update API CreateJobTemplate: add request parameters JobTemplateConfig.SecurityPolicy.FireWallPolicy.
+- Update API GetJob: add response parameters Body.JobInfo.DeploymentPolicy.Network.VpcConnectionId.
+- Update API GetJob: add response parameters Body.JobInfo.SecurityPolicy.FireWallPolicy.
+- Update API GetJobTemplate: add response parameters Body.JobTemplateConfig.DeploymentPolicy.Network.VpcConnectionId.
+- Update API GetJobTemplate: add response parameters Body.JobTemplateConfig.SecurityPolicy.FireWallPolicy.
+- Update API UpdateJobTemplate: add request parameters JobTemplateConfig.DeploymentPolicy.Network.VpcConnectionId.
+- Update API UpdateJobTemplate: add request parameters JobTemplateConfig.SecurityPolicy.FireWallPolicy.
+
+
 2026-11-18 Version: 4.1.0
 - Support API CreateJobTemplate.
 - Support API DeleteJobTemplate.
