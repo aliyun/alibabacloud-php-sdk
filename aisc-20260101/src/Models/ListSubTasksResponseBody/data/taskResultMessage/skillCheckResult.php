@@ -10,11 +10,35 @@ use AlibabaCloud\SDK\AISC\V20260101\Models\ListSubTasksResponseBody\data\taskRes
 class skillCheckResult extends Model
 {
     /**
+     * @var string
+     */
+    public $enReportUrl;
+
+    /**
+     * @var string
+     */
+    public $enRiskName;
+
+    /**
      * @var riskInfo[]
      */
     public $riskInfo;
+
+    /**
+     * @var int
+     */
+    public $score;
+
+    /**
+     * @var string
+     */
+    public $zhReportUrl;
     protected $_name = [
+        'enReportUrl' => 'EnReportUrl',
+        'enRiskName' => 'EnRiskName',
         'riskInfo' => 'RiskInfo',
+        'score' => 'Score',
+        'zhReportUrl' => 'ZhReportUrl',
     ];
 
     public function validate()
@@ -28,6 +52,14 @@ class skillCheckResult extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->enReportUrl) {
+            $res['EnReportUrl'] = $this->enReportUrl;
+        }
+
+        if (null !== $this->enRiskName) {
+            $res['EnRiskName'] = $this->enRiskName;
+        }
+
         if (null !== $this->riskInfo) {
             if (\is_array($this->riskInfo)) {
                 $res['RiskInfo'] = [];
@@ -37,6 +69,14 @@ class skillCheckResult extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->score) {
+            $res['Score'] = $this->score;
+        }
+
+        if (null !== $this->zhReportUrl) {
+            $res['ZhReportUrl'] = $this->zhReportUrl;
         }
 
         return $res;
@@ -50,6 +90,14 @@ class skillCheckResult extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['EnReportUrl'])) {
+            $model->enReportUrl = $map['EnReportUrl'];
+        }
+
+        if (isset($map['EnRiskName'])) {
+            $model->enRiskName = $map['EnRiskName'];
+        }
+
         if (isset($map['RiskInfo'])) {
             if (!empty($map['RiskInfo'])) {
                 $model->riskInfo = [];
@@ -59,6 +107,14 @@ class skillCheckResult extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['Score'])) {
+            $model->score = $map['Score'];
+        }
+
+        if (isset($map['ZhReportUrl'])) {
+            $model->zhReportUrl = $map['ZhReportUrl'];
         }
 
         return $model;
