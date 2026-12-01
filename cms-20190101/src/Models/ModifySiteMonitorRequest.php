@@ -24,6 +24,11 @@ class ModifySiteMonitorRequest extends Model
     public $customSchedule;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $interval;
@@ -61,6 +66,7 @@ class ModifySiteMonitorRequest extends Model
         'address' => 'Address',
         'alertIds' => 'AlertIds',
         'customSchedule' => 'CustomSchedule',
+        'dryRun' => 'DryRun',
         'interval' => 'Interval',
         'intervalUnit' => 'IntervalUnit',
         'ispCities' => 'IspCities',
@@ -88,6 +94,10 @@ class ModifySiteMonitorRequest extends Model
 
         if (null !== $this->customSchedule) {
             $res['CustomSchedule'] = $this->customSchedule;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->interval) {
@@ -139,6 +149,10 @@ class ModifySiteMonitorRequest extends Model
 
         if (isset($map['CustomSchedule'])) {
             $model->customSchedule = $map['CustomSchedule'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['Interval'])) {

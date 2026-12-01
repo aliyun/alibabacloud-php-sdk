@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class DisableSiteMonitorsRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $regionId;
@@ -18,6 +23,7 @@ class DisableSiteMonitorsRequest extends Model
      */
     public $taskIds;
     protected $_name = [
+        'dryRun' => 'DryRun',
         'regionId' => 'RegionId',
         'taskIds' => 'TaskIds',
     ];
@@ -30,6 +36,10 @@ class DisableSiteMonitorsRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
+        }
+
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
         }
@@ -49,6 +59,10 @@ class DisableSiteMonitorsRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
+        }
+
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
         }
