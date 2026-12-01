@@ -17,6 +17,7 @@ use AlibabaCloud\SDK\Appstreamcenter\V20210220\Models\GetStsTokenRequest;
 use AlibabaCloud\SDK\Appstreamcenter\V20210220\Models\GetStsTokenResponse;
 use AlibabaCloud\SDK\Appstreamcenter\V20210220\Models\RefreshLoginTokenRequest;
 use AlibabaCloud\SDK\Appstreamcenter\V20210220\Models\RefreshLoginTokenResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -27,7 +28,10 @@ class Appstreamcenter extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
-        $this->_endpointRule = '';
+        $this->_productId = 'appstream-center';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
+        $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('appstream-center', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
     }
@@ -57,7 +61,7 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * 终端用户登出.
+     * Logs out the client and destroys the logon credential.
      *
      * @param request - ClientUserLogoutRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -112,7 +116,7 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * 终端用户登出.
+     * Logs out the client and destroys the logon credential.
      *
      * @param request - ClientUserLogoutRequest
      *
@@ -130,7 +134,7 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * Queries the information about identity providers by logon identifier.
+     * Queries the logon configuration information of an office network or enterprise identifier for a client.
      *
      * @param tmpReq - FindIdpListByLoginIdentifierRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -209,7 +213,7 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * Queries the information about identity providers by logon identifier.
+     * Queries the logon configuration information of an office network or enterprise identifier for a client.
      *
      * @param request - FindIdpListByLoginIdentifierRequest
      *
@@ -227,7 +231,7 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * Queries a logon token using an enterprise identifier.
+     * Retrieves logon credentials by using an enterprise identifier.
      *
      * @param tmpReq - GetLoginTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -295,6 +299,10 @@ class Appstreamcenter extends OpenApiClient
 
         if (null !== $request->currentStage) {
             @$query['CurrentStage'] = $request->currentStage;
+        }
+
+        if (null !== $request->deviceInvitationCode) {
+            @$query['DeviceInvitationCode'] = $request->deviceInvitationCode;
         }
 
         if (null !== $request->directoryId) {
@@ -428,7 +436,7 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * Queries a logon token using an enterprise identifier.
+     * Retrieves logon credentials by using an enterprise identifier.
      *
      * @param request - GetLoginTokenRequest
      *
@@ -446,7 +454,7 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * Obtains an STS token.
+     * Retrieves the Wuying STS token (temporary identity credential).
      *
      * @param request - GetStsTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -505,7 +513,7 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * Obtains an STS token.
+     * Retrieves the Wuying STS token (temporary identity credential).
      *
      * @param request - GetStsTokenRequest
      *
@@ -523,7 +531,10 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * Refreshes a logon token.
+     * Refreshes a logon credential.
+     *
+     * @remarks
+     * A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.
      *
      * @param request - RefreshLoginTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -594,7 +605,10 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * Refreshes a logon token.
+     * Refreshes a logon credential.
+     *
+     * @remarks
+     * A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.
      *
      * @param request - RefreshLoginTokenRequest
      *

@@ -71,6 +71,11 @@ class GetLoginTokenRequest extends Model
     /**
      * @var string
      */
+    public $deviceInvitationCode;
+
+    /**
+     * @var string
+     */
     public $directoryId;
 
     /**
@@ -220,6 +225,7 @@ class GetLoginTokenRequest extends Model
         'clientType' => 'ClientType',
         'clientVersion' => 'ClientVersion',
         'currentStage' => 'CurrentStage',
+        'deviceInvitationCode' => 'DeviceInvitationCode',
         'directoryId' => 'DirectoryId',
         'encryptedFingerPrintData' => 'EncryptedFingerPrintData',
         'encryptedKey' => 'EncryptedKey',
@@ -312,6 +318,10 @@ class GetLoginTokenRequest extends Model
 
         if (null !== $this->currentStage) {
             $res['CurrentStage'] = $this->currentStage;
+        }
+
+        if (null !== $this->deviceInvitationCode) {
+            $res['DeviceInvitationCode'] = $this->deviceInvitationCode;
         }
 
         if (null !== $this->directoryId) {
@@ -488,6 +498,10 @@ class GetLoginTokenRequest extends Model
 
         if (isset($map['CurrentStage'])) {
             $model->currentStage = $map['CurrentStage'];
+        }
+
+        if (isset($map['DeviceInvitationCode'])) {
+            $model->deviceInvitationCode = $map['DeviceInvitationCode'];
         }
 
         if (isset($map['DirectoryId'])) {
