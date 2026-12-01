@@ -24,6 +24,11 @@ class UnbindUserDesktopRequest extends Model
     public $desktopIds;
 
     /**
+     * @var string
+     */
+    public $endUserId;
+
+    /**
      * @var bool
      */
     public $force;
@@ -41,6 +46,7 @@ class UnbindUserDesktopRequest extends Model
         'desktopAgentIds' => 'DesktopAgentIds',
         'desktopGroupId' => 'DesktopGroupId',
         'desktopIds' => 'DesktopIds',
+        'endUserId' => 'EndUserId',
         'force' => 'Force',
         'reason' => 'Reason',
         'userDesktopIds' => 'UserDesktopIds',
@@ -87,6 +93,10 @@ class UnbindUserDesktopRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->endUserId) {
+            $res['EndUserId'] = $this->endUserId;
         }
 
         if (null !== $this->force) {
@@ -143,6 +153,10 @@ class UnbindUserDesktopRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['EndUserId'])) {
+            $model->endUserId = $map['EndUserId'];
         }
 
         if (isset($map['Force'])) {

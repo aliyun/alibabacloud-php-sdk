@@ -1,3 +1,24 @@
+2026-12-01 Version: 5.11.0
+- Support API ApproveFotaImageUpdate.
+- Support API CheckUserTags.
+- Support API CreateBlindWatermarkBucket.
+- Support API CreatePostTransferLogToSls.
+- Support API CreateServiceLinkedRole.
+- Support API DeleteRecordFile.
+- Support API DeleteUserTags.
+- Support API DescribeDesktopStatus.
+- Support API DescribeEndUserApplyCoordinate.
+- Support API DescribeUserSlsProject.
+- Support API EnableDeliveryUserLog.
+- Support API MigratePolicyGroup.
+- Support API RebootDesktopsInGroup.
+- Support API StartDesktopsInGroup.
+- Support API StopDesktopsInGroup.
+- Support API StopPostUserAuditLog.
+- Support API UpdatePeripheralDriverSwitchStatus.
+- Update API UnbindUserDesktop: add request parameters EndUserId.
+
+
 2026-11-30 Version: 5.10.0
 - Support API DescribeVulDetails.
 - Support API ModifyCloudDriveService.
