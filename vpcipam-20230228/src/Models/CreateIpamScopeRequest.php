@@ -73,6 +73,11 @@ class CreateIpamScopeRequest extends Model
      * @var tag[]
      */
     public $tag;
+
+    /**
+     * @var bool
+     */
+    public $vSwitchConflictDetection;
     protected $_name = [
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
@@ -87,6 +92,7 @@ class CreateIpamScopeRequest extends Model
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
         'tag' => 'Tag',
+        'vSwitchConflictDetection' => 'VSwitchConflictDetection',
     ];
 
     public function validate()
@@ -159,6 +165,10 @@ class CreateIpamScopeRequest extends Model
             }
         }
 
+        if (null !== $this->vSwitchConflictDetection) {
+            $res['VSwitchConflictDetection'] = $this->vSwitchConflictDetection;
+        }
+
         return $res;
     }
 
@@ -227,6 +237,10 @@ class CreateIpamScopeRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['VSwitchConflictDetection'])) {
+            $model->vSwitchConflictDetection = $map['VSwitchConflictDetection'];
         }
 
         return $model;

@@ -57,6 +57,11 @@ class UpdateIpamScopeRequest extends Model
      * @var int
      */
     public $resourceOwnerId;
+
+    /**
+     * @var bool
+     */
+    public $vSwitchConflictDetection;
     protected $_name = [
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
@@ -68,6 +73,7 @@ class UpdateIpamScopeRequest extends Model
         'regionId' => 'RegionId',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
+        'vSwitchConflictDetection' => 'VSwitchConflictDetection',
     ];
 
     public function validate()
@@ -116,6 +122,10 @@ class UpdateIpamScopeRequest extends Model
 
         if (null !== $this->resourceOwnerId) {
             $res['ResourceOwnerId'] = $this->resourceOwnerId;
+        }
+
+        if (null !== $this->vSwitchConflictDetection) {
+            $res['VSwitchConflictDetection'] = $this->vSwitchConflictDetection;
         }
 
         return $res;
@@ -167,6 +177,10 @@ class UpdateIpamScopeRequest extends Model
 
         if (isset($map['ResourceOwnerId'])) {
             $model->resourceOwnerId = $map['ResourceOwnerId'];
+        }
+
+        if (isset($map['VSwitchConflictDetection'])) {
+            $model->vSwitchConflictDetection = $map['VSwitchConflictDetection'];
         }
 
         return $model;

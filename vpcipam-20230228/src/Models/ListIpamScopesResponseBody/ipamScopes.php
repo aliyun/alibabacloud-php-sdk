@@ -73,6 +73,11 @@ class ipamScopes extends Model
      * @var tags[]
      */
     public $tags;
+
+    /**
+     * @var bool
+     */
+    public $vSwitchConflictDetection;
     protected $_name = [
         'createTime' => 'CreateTime',
         'ipamId' => 'IpamId',
@@ -87,6 +92,7 @@ class ipamScopes extends Model
         'resourceGroupId' => 'ResourceGroupId',
         'status' => 'Status',
         'tags' => 'Tags',
+        'vSwitchConflictDetection' => 'VSwitchConflictDetection',
     ];
 
     public function validate()
@@ -159,6 +165,10 @@ class ipamScopes extends Model
             }
         }
 
+        if (null !== $this->vSwitchConflictDetection) {
+            $res['VSwitchConflictDetection'] = $this->vSwitchConflictDetection;
+        }
+
         return $res;
     }
 
@@ -227,6 +237,10 @@ class ipamScopes extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['VSwitchConflictDetection'])) {
+            $model->vSwitchConflictDetection = $map['VSwitchConflictDetection'];
         }
 
         return $model;
