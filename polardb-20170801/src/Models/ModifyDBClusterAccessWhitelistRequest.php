@@ -11,6 +11,11 @@ class ModifyDBClusterAccessWhitelistRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $DBClusterIPArrayAttribute;
 
     /**
@@ -22,6 +27,11 @@ class ModifyDBClusterAccessWhitelistRequest extends Model
      * @var string
      */
     public $DBClusterId;
+
+    /**
+     * @var bool
+     */
+    public $dryRun;
 
     /**
      * @var string
@@ -73,9 +83,11 @@ class ModifyDBClusterAccessWhitelistRequest extends Model
      */
     public $whiteListType;
     protected $_name = [
+        'clientToken' => 'ClientToken',
         'DBClusterIPArrayAttribute' => 'DBClusterIPArrayAttribute',
         'DBClusterIPArrayName' => 'DBClusterIPArrayName',
         'DBClusterId' => 'DBClusterId',
+        'dryRun' => 'DryRun',
         'modifyMode' => 'ModifyMode',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
@@ -96,6 +108,10 @@ class ModifyDBClusterAccessWhitelistRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->DBClusterIPArrayAttribute) {
             $res['DBClusterIPArrayAttribute'] = $this->DBClusterIPArrayAttribute;
         }
@@ -106,6 +122,10 @@ class ModifyDBClusterAccessWhitelistRequest extends Model
 
         if (null !== $this->DBClusterId) {
             $res['DBClusterId'] = $this->DBClusterId;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->modifyMode) {
@@ -159,6 +179,10 @@ class ModifyDBClusterAccessWhitelistRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['DBClusterIPArrayAttribute'])) {
             $model->DBClusterIPArrayAttribute = $map['DBClusterIPArrayAttribute'];
         }
@@ -169,6 +193,10 @@ class ModifyDBClusterAccessWhitelistRequest extends Model
 
         if (isset($map['DBClusterId'])) {
             $model->DBClusterId = $map['DBClusterId'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['ModifyMode'])) {

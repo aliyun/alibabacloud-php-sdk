@@ -44,6 +44,11 @@ class items extends Model
     public $sourceDir;
 
     /**
+     * @var string
+     */
+    public $sourceType;
+
+    /**
      * @var int
      */
     public $syncIntervalMinutes;
@@ -60,6 +65,7 @@ class items extends Model
         'linkId' => 'LinkId',
         'linkName' => 'LinkName',
         'sourceDir' => 'SourceDir',
+        'sourceType' => 'SourceType',
         'syncIntervalMinutes' => 'SyncIntervalMinutes',
         'syncStatus' => 'SyncStatus',
     ];
@@ -98,6 +104,10 @@ class items extends Model
 
         if (null !== $this->sourceDir) {
             $res['SourceDir'] = $this->sourceDir;
+        }
+
+        if (null !== $this->sourceType) {
+            $res['SourceType'] = $this->sourceType;
         }
 
         if (null !== $this->syncIntervalMinutes) {
@@ -145,6 +155,10 @@ class items extends Model
 
         if (isset($map['SourceDir'])) {
             $model->sourceDir = $map['SourceDir'];
+        }
+
+        if (isset($map['SourceType'])) {
+            $model->sourceType = $map['SourceType'];
         }
 
         if (isset($map['SyncIntervalMinutes'])) {

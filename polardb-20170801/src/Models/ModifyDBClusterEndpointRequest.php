@@ -16,6 +16,11 @@ class ModifyDBClusterEndpointRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $DBClusterId;
 
     /**
@@ -27,6 +32,11 @@ class ModifyDBClusterEndpointRequest extends Model
      * @var string
      */
     public $DBEndpointId;
+
+    /**
+     * @var bool
+     */
+    public $dryRun;
 
     /**
      * @var string
@@ -79,9 +89,11 @@ class ModifyDBClusterEndpointRequest extends Model
     public $sccMode;
     protected $_name = [
         'autoAddNewNodes' => 'AutoAddNewNodes',
+        'clientToken' => 'ClientToken',
         'DBClusterId' => 'DBClusterId',
         'DBEndpointDescription' => 'DBEndpointDescription',
         'DBEndpointId' => 'DBEndpointId',
+        'dryRun' => 'DryRun',
         'endpointConfig' => 'EndpointConfig',
         'nodes' => 'Nodes',
         'ownerAccount' => 'OwnerAccount',
@@ -106,6 +118,10 @@ class ModifyDBClusterEndpointRequest extends Model
             $res['AutoAddNewNodes'] = $this->autoAddNewNodes;
         }
 
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->DBClusterId) {
             $res['DBClusterId'] = $this->DBClusterId;
         }
@@ -116,6 +132,10 @@ class ModifyDBClusterEndpointRequest extends Model
 
         if (null !== $this->DBEndpointId) {
             $res['DBEndpointId'] = $this->DBEndpointId;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->endpointConfig) {
@@ -173,6 +193,10 @@ class ModifyDBClusterEndpointRequest extends Model
             $model->autoAddNewNodes = $map['AutoAddNewNodes'];
         }
 
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['DBClusterId'])) {
             $model->DBClusterId = $map['DBClusterId'];
         }
@@ -183,6 +207,10 @@ class ModifyDBClusterEndpointRequest extends Model
 
         if (isset($map['DBEndpointId'])) {
             $model->DBEndpointId = $map['DBEndpointId'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['EndpointConfig'])) {

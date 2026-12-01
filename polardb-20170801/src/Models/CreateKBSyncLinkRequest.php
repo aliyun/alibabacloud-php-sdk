@@ -74,6 +74,11 @@ class CreateKBSyncLinkRequest extends Model
     public $sheetMcpEndpoint;
 
     /**
+     * @var string
+     */
+    public $sourceConfig;
+
+    /**
      * @var bool
      */
     public $sourceDeleteSyncEnabled;
@@ -126,6 +131,7 @@ class CreateKBSyncLinkRequest extends Model
         'selectionMode' => 'SelectionMode',
         'selectionRules' => 'SelectionRules',
         'sheetMcpEndpoint' => 'SheetMcpEndpoint',
+        'sourceConfig' => 'SourceConfig',
         'sourceDeleteSyncEnabled' => 'SourceDeleteSyncEnabled',
         'sourceDir' => 'SourceDir',
         'sourceType' => 'SourceType',
@@ -194,6 +200,10 @@ class CreateKBSyncLinkRequest extends Model
 
         if (null !== $this->sheetMcpEndpoint) {
             $res['SheetMcpEndpoint'] = $this->sheetMcpEndpoint;
+        }
+
+        if (null !== $this->sourceConfig) {
+            $res['SourceConfig'] = $this->sourceConfig;
         }
 
         if (null !== $this->sourceDeleteSyncEnabled) {
@@ -289,6 +299,10 @@ class CreateKBSyncLinkRequest extends Model
 
         if (isset($map['SheetMcpEndpoint'])) {
             $model->sheetMcpEndpoint = $map['SheetMcpEndpoint'];
+        }
+
+        if (isset($map['SourceConfig'])) {
+            $model->sourceConfig = $map['SourceConfig'];
         }
 
         if (isset($map['SourceDeleteSyncEnabled'])) {

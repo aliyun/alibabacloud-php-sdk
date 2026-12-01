@@ -24,6 +24,11 @@ class CreateBackupRequest extends Model
     public $DBClusterId;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $ownerAccount;
@@ -46,6 +51,7 @@ class CreateBackupRequest extends Model
         'clientToken' => 'ClientToken',
         'comment' => 'Comment',
         'DBClusterId' => 'DBClusterId',
+        'dryRun' => 'DryRun',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
@@ -70,6 +76,10 @@ class CreateBackupRequest extends Model
 
         if (null !== $this->DBClusterId) {
             $res['DBClusterId'] = $this->DBClusterId;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->ownerAccount) {
@@ -109,6 +119,10 @@ class CreateBackupRequest extends Model
 
         if (isset($map['DBClusterId'])) {
             $model->DBClusterId = $map['DBClusterId'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['OwnerAccount'])) {

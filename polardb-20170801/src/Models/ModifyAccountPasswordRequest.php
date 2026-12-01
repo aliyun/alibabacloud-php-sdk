@@ -16,7 +16,17 @@ class ModifyAccountPasswordRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $DBClusterId;
+
+    /**
+     * @var bool
+     */
+    public $dryRun;
 
     /**
      * @var string
@@ -49,7 +59,9 @@ class ModifyAccountPasswordRequest extends Model
     public $resourceOwnerId;
     protected $_name = [
         'accountName' => 'AccountName',
+        'clientToken' => 'ClientToken',
         'DBClusterId' => 'DBClusterId',
+        'dryRun' => 'DryRun',
         'newAccountPassword' => 'NewAccountPassword',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
@@ -70,8 +82,16 @@ class ModifyAccountPasswordRequest extends Model
             $res['AccountName'] = $this->accountName;
         }
 
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->DBClusterId) {
             $res['DBClusterId'] = $this->DBClusterId;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->newAccountPassword) {
@@ -113,8 +133,16 @@ class ModifyAccountPasswordRequest extends Model
             $model->accountName = $map['AccountName'];
         }
 
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['DBClusterId'])) {
             $model->DBClusterId = $map['DBClusterId'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['NewAccountPassword'])) {

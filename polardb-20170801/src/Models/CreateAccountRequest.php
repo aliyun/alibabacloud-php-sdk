@@ -49,6 +49,11 @@ class CreateAccountRequest extends Model
     public $DBName;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $nodeType;
@@ -86,6 +91,7 @@ class CreateAccountRequest extends Model
         'clientToken' => 'ClientToken',
         'DBClusterId' => 'DBClusterId',
         'DBName' => 'DBName',
+        'dryRun' => 'DryRun',
         'nodeType' => 'NodeType',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
@@ -132,6 +138,10 @@ class CreateAccountRequest extends Model
 
         if (null !== $this->DBName) {
             $res['DBName'] = $this->DBName;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->nodeType) {
@@ -199,6 +209,10 @@ class CreateAccountRequest extends Model
 
         if (isset($map['DBName'])) {
             $model->DBName = $map['DBName'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['NodeType'])) {

@@ -16,12 +16,22 @@ class ModifyDBClusterAndNodesParametersRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $DBClusterId;
 
     /**
      * @var string
      */
     public $DBNodeIds;
+
+    /**
+     * @var bool
+     */
+    public $dryRun;
 
     /**
      * @var bool
@@ -74,8 +84,10 @@ class ModifyDBClusterAndNodesParametersRequest extends Model
     public $standbyClusterIdListNeedToSync;
     protected $_name = [
         'clearBinlog' => 'ClearBinlog',
+        'clientToken' => 'ClientToken',
         'DBClusterId' => 'DBClusterId',
         'DBNodeIds' => 'DBNodeIds',
+        'dryRun' => 'DryRun',
         'fromTimeService' => 'FromTimeService',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
@@ -100,12 +112,20 @@ class ModifyDBClusterAndNodesParametersRequest extends Model
             $res['ClearBinlog'] = $this->clearBinlog;
         }
 
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->DBClusterId) {
             $res['DBClusterId'] = $this->DBClusterId;
         }
 
         if (null !== $this->DBNodeIds) {
             $res['DBNodeIds'] = $this->DBNodeIds;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->fromTimeService) {
@@ -163,12 +183,20 @@ class ModifyDBClusterAndNodesParametersRequest extends Model
             $model->clearBinlog = $map['ClearBinlog'];
         }
 
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['DBClusterId'])) {
             $model->DBClusterId = $map['DBClusterId'];
         }
 
         if (isset($map['DBNodeIds'])) {
             $model->DBNodeIds = $map['DBNodeIds'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['FromTimeService'])) {

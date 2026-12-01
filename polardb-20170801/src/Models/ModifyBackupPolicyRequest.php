@@ -32,6 +32,11 @@ class ModifyBackupPolicyRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $DBClusterId;
 
     /**
@@ -75,6 +80,11 @@ class ModifyBackupPolicyRequest extends Model
     public $dataLevel2BackupRetentionPeriod;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $ownerAccount;
@@ -108,6 +118,7 @@ class ModifyBackupPolicyRequest extends Model
         'backupFrequency' => 'BackupFrequency',
         'backupPolicyLevel' => 'BackupPolicyLevel',
         'backupRetentionPolicyOnClusterDeletion' => 'BackupRetentionPolicyOnClusterDeletion',
+        'clientToken' => 'ClientToken',
         'DBClusterId' => 'DBClusterId',
         'dataLevel1BackupFrequency' => 'DataLevel1BackupFrequency',
         'dataLevel1BackupPeriod' => 'DataLevel1BackupPeriod',
@@ -117,6 +128,7 @@ class ModifyBackupPolicyRequest extends Model
         'dataLevel2BackupAnotherRegionRetentionPeriod' => 'DataLevel2BackupAnotherRegionRetentionPeriod',
         'dataLevel2BackupPeriod' => 'DataLevel2BackupPeriod',
         'dataLevel2BackupRetentionPeriod' => 'DataLevel2BackupRetentionPeriod',
+        'dryRun' => 'DryRun',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
         'preferredBackupPeriod' => 'PreferredBackupPeriod',
@@ -159,6 +171,10 @@ class ModifyBackupPolicyRequest extends Model
             $res['BackupRetentionPolicyOnClusterDeletion'] = $this->backupRetentionPolicyOnClusterDeletion;
         }
 
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->DBClusterId) {
             $res['DBClusterId'] = $this->DBClusterId;
         }
@@ -193,6 +209,10 @@ class ModifyBackupPolicyRequest extends Model
 
         if (null !== $this->dataLevel2BackupRetentionPeriod) {
             $res['DataLevel2BackupRetentionPeriod'] = $this->dataLevel2BackupRetentionPeriod;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->ownerAccount) {
@@ -253,6 +273,10 @@ class ModifyBackupPolicyRequest extends Model
             $model->backupRetentionPolicyOnClusterDeletion = $map['BackupRetentionPolicyOnClusterDeletion'];
         }
 
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['DBClusterId'])) {
             $model->DBClusterId = $map['DBClusterId'];
         }
@@ -287,6 +311,10 @@ class ModifyBackupPolicyRequest extends Model
 
         if (isset($map['DataLevel2BackupRetentionPeriod'])) {
             $model->dataLevel2BackupRetentionPeriod = $map['DataLevel2BackupRetentionPeriod'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['OwnerAccount'])) {

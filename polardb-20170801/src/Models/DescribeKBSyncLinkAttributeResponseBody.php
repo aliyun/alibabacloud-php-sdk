@@ -60,6 +60,11 @@ class DescribeKBSyncLinkAttributeResponseBody extends Model
     public $selectionRules;
 
     /**
+     * @var string
+     */
+    public $sourceConfig;
+
+    /**
      * @var bool
      */
     public $sourceDeleteSyncEnabled;
@@ -68,6 +73,11 @@ class DescribeKBSyncLinkAttributeResponseBody extends Model
      * @var string
      */
     public $sourceDir;
+
+    /**
+     * @var string
+     */
+    public $sourceType;
 
     /**
      * @var int
@@ -89,8 +99,10 @@ class DescribeKBSyncLinkAttributeResponseBody extends Model
         'requestId' => 'RequestId',
         'selectionMode' => 'SelectionMode',
         'selectionRules' => 'SelectionRules',
+        'sourceConfig' => 'SourceConfig',
         'sourceDeleteSyncEnabled' => 'SourceDeleteSyncEnabled',
         'sourceDir' => 'SourceDir',
+        'sourceType' => 'SourceType',
         'syncIntervalMinutes' => 'SyncIntervalMinutes',
         'syncStatus' => 'SyncStatus',
     ];
@@ -146,12 +158,20 @@ class DescribeKBSyncLinkAttributeResponseBody extends Model
             $res['SelectionRules'] = $this->selectionRules;
         }
 
+        if (null !== $this->sourceConfig) {
+            $res['SourceConfig'] = $this->sourceConfig;
+        }
+
         if (null !== $this->sourceDeleteSyncEnabled) {
             $res['SourceDeleteSyncEnabled'] = $this->sourceDeleteSyncEnabled;
         }
 
         if (null !== $this->sourceDir) {
             $res['SourceDir'] = $this->sourceDir;
+        }
+
+        if (null !== $this->sourceType) {
+            $res['SourceType'] = $this->sourceType;
         }
 
         if (null !== $this->syncIntervalMinutes) {
@@ -213,12 +233,20 @@ class DescribeKBSyncLinkAttributeResponseBody extends Model
             $model->selectionRules = $map['SelectionRules'];
         }
 
+        if (isset($map['SourceConfig'])) {
+            $model->sourceConfig = $map['SourceConfig'];
+        }
+
         if (isset($map['SourceDeleteSyncEnabled'])) {
             $model->sourceDeleteSyncEnabled = $map['SourceDeleteSyncEnabled'];
         }
 
         if (isset($map['SourceDir'])) {
             $model->sourceDir = $map['SourceDir'];
+        }
+
+        if (isset($map['SourceType'])) {
+            $model->sourceType = $map['SourceType'];
         }
 
         if (isset($map['SyncIntervalMinutes'])) {

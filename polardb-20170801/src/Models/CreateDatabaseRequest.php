@@ -26,6 +26,11 @@ class CreateDatabaseRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $collate;
 
     /**
@@ -47,6 +52,11 @@ class CreateDatabaseRequest extends Model
      * @var string
      */
     public $DBName;
+
+    /**
+     * @var bool
+     */
+    public $dryRun;
 
     /**
      * @var string
@@ -71,11 +81,13 @@ class CreateDatabaseRequest extends Model
         'accountName' => 'AccountName',
         'accountPrivilege' => 'AccountPrivilege',
         'characterSetName' => 'CharacterSetName',
+        'clientToken' => 'ClientToken',
         'collate' => 'Collate',
         'ctype' => 'Ctype',
         'DBClusterId' => 'DBClusterId',
         'DBDescription' => 'DBDescription',
         'DBName' => 'DBName',
+        'dryRun' => 'DryRun',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
@@ -102,6 +114,10 @@ class CreateDatabaseRequest extends Model
             $res['CharacterSetName'] = $this->characterSetName;
         }
 
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->collate) {
             $res['Collate'] = $this->collate;
         }
@@ -120,6 +136,10 @@ class CreateDatabaseRequest extends Model
 
         if (null !== $this->DBName) {
             $res['DBName'] = $this->DBName;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->ownerAccount) {
@@ -161,6 +181,10 @@ class CreateDatabaseRequest extends Model
             $model->characterSetName = $map['CharacterSetName'];
         }
 
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['Collate'])) {
             $model->collate = $map['Collate'];
         }
@@ -179,6 +203,10 @@ class CreateDatabaseRequest extends Model
 
         if (isset($map['DBName'])) {
             $model->DBName = $map['DBName'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['OwnerAccount'])) {

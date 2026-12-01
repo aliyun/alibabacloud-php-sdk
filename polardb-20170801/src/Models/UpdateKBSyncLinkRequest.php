@@ -69,6 +69,11 @@ class UpdateKBSyncLinkRequest extends Model
     public $sheetMcpEndpoint;
 
     /**
+     * @var string
+     */
+    public $sourceConfig;
+
+    /**
      * @var bool
      */
     public $sourceDeleteSyncEnabled;
@@ -110,6 +115,7 @@ class UpdateKBSyncLinkRequest extends Model
         'selectionMode' => 'SelectionMode',
         'selectionRules' => 'SelectionRules',
         'sheetMcpEndpoint' => 'SheetMcpEndpoint',
+        'sourceConfig' => 'SourceConfig',
         'sourceDeleteSyncEnabled' => 'SourceDeleteSyncEnabled',
         'syncEnabled' => 'SyncEnabled',
         'syncIntervalMinutes' => 'SyncIntervalMinutes',
@@ -172,6 +178,10 @@ class UpdateKBSyncLinkRequest extends Model
 
         if (null !== $this->sheetMcpEndpoint) {
             $res['SheetMcpEndpoint'] = $this->sheetMcpEndpoint;
+        }
+
+        if (null !== $this->sourceConfig) {
+            $res['SourceConfig'] = $this->sourceConfig;
         }
 
         if (null !== $this->sourceDeleteSyncEnabled) {
@@ -255,6 +265,10 @@ class UpdateKBSyncLinkRequest extends Model
 
         if (isset($map['SheetMcpEndpoint'])) {
             $model->sheetMcpEndpoint = $map['SheetMcpEndpoint'];
+        }
+
+        if (isset($map['SourceConfig'])) {
+            $model->sourceConfig = $map['SourceConfig'];
         }
 
         if (isset($map['SourceDeleteSyncEnabled'])) {

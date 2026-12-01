@@ -21,12 +21,22 @@ class GrantAccountPrivilegeRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $DBClusterId;
 
     /**
      * @var string
      */
     public $DBName;
+
+    /**
+     * @var bool
+     */
+    public $dryRun;
 
     /**
      * @var string
@@ -50,8 +60,10 @@ class GrantAccountPrivilegeRequest extends Model
     protected $_name = [
         'accountName' => 'AccountName',
         'accountPrivilege' => 'AccountPrivilege',
+        'clientToken' => 'ClientToken',
         'DBClusterId' => 'DBClusterId',
         'DBName' => 'DBName',
+        'dryRun' => 'DryRun',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
@@ -74,12 +86,20 @@ class GrantAccountPrivilegeRequest extends Model
             $res['AccountPrivilege'] = $this->accountPrivilege;
         }
 
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->DBClusterId) {
             $res['DBClusterId'] = $this->DBClusterId;
         }
 
         if (null !== $this->DBName) {
             $res['DBName'] = $this->DBName;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->ownerAccount) {
@@ -117,12 +137,20 @@ class GrantAccountPrivilegeRequest extends Model
             $model->accountPrivilege = $map['AccountPrivilege'];
         }
 
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['DBClusterId'])) {
             $model->DBClusterId = $map['DBClusterId'];
         }
 
         if (isset($map['DBName'])) {
             $model->DBName = $map['DBName'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['OwnerAccount'])) {
