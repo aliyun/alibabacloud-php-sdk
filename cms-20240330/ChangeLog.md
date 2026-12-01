@@ -1,3 +1,13 @@
+2026-12-01 Version: 10.12.0
+- Support API DeleteEntityPortrait.
+- Support API GetEntityPortrait.
+- Support API GetEntityPortraitGraph.
+- Support API GetEntityPortraitStatus.
+- Support API QueryEntityPortrait.
+- Support API ReflectEntityPortrait.
+- Support API WriteEntityPortrait.
+
+
 2026-11-27 Version: 10.11.0
 - Support API DeleteRumSymbolFiles.
 - Support API GetRumSymbolFileParams.

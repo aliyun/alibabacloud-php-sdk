@@ -116,6 +116,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDatasetRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDatasetResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDeliveryTaskRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDeliveryTaskResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEntityPortraitRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEntityPortraitResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEntityStoreRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEntityStoreResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteIntegrationPolicyRequest;
@@ -209,6 +211,12 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\GetDatasetRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetDatasetResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetDeliveryTaskRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetDeliveryTaskResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetEntityPortraitGraphRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetEntityPortraitGraphResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetEntityPortraitRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetEntityPortraitResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetEntityPortraitStatusRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetEntityPortraitStatusResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetEntityStoreDataHeaders;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetEntityStoreDataRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetEntityStoreDataResponse;
@@ -376,6 +384,10 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\PutWorkspaceResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\QueryAlertRulesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\QueryAlertRulesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\QueryAlertRulesShrinkRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\QueryEntityPortraitRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\QueryEntityPortraitResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ReflectEntityPortraitRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ReflectEntityPortraitResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ResendVerifyActivateRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ResendVerifyActivateResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\SearchContextRequest;
@@ -453,6 +465,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\UpsertUmodelDataRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpsertUmodelDataResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ViewOncallScheduleRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ViewOncallScheduleResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\WriteEntityPortraitRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\WriteEntityPortraitResponse;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -4585,6 +4599,77 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Deletes an architecture document from the entity portrait.
+     *
+     * @remarks
+     * Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+     *
+     * @param request - DeleteEntityPortraitRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteEntityPortraitResponse
+     *
+     * @param string                      $workspace
+     * @param string                      $entityType
+     * @param string                      $entityId
+     * @param string                      $dimension
+     * @param string                      $docSlug
+     * @param DeleteEntityPortraitRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return DeleteEntityPortraitResponse
+     */
+    public function deleteEntityPortraitWithOptions($workspace, $entityType, $entityId, $dimension, $docSlug, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteEntityPortrait',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/workspaces/' . Url::percentEncode($workspace) . '/entities/' . Url::percentEncode($entityType) . '/' . Url::percentEncode($entityId) . '/portrait/' . Url::percentEncode($dimension) . '/' . Url::percentEncode($docSlug) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteEntityPortraitResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes an architecture document from the entity portrait.
+     *
+     * @remarks
+     * Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+     *
+     * @param request - DeleteEntityPortraitRequest
+     *
+     * @returns DeleteEntityPortraitResponse
+     *
+     * @param string                      $workspace
+     * @param string                      $entityType
+     * @param string                      $entityId
+     * @param string                      $dimension
+     * @param string                      $docSlug
+     * @param DeleteEntityPortraitRequest $request
+     *
+     * @return DeleteEntityPortraitResponse
+     */
+    public function deleteEntityPortrait($workspace, $entityType, $entityId, $dimension, $docSlug, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteEntityPortraitWithOptions($workspace, $entityType, $entityId, $dimension, $docSlug, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes an EntityStore.
      *
      * @param request - DeleteEntityStoreRequest
@@ -7665,6 +7750,231 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->getDeliveryTaskWithOptions($taskId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the cognitive profile of an entity.
+     *
+     * @remarks
+     * Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.
+     *
+     * @param request - GetEntityPortraitRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetEntityPortraitResponse
+     *
+     * @param string                   $workspace
+     * @param string                   $entityType
+     * @param string                   $entityId
+     * @param GetEntityPortraitRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetEntityPortraitResponse
+     */
+    public function getEntityPortraitWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dims) {
+            @$query['dims'] = $request->dims;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetEntityPortrait',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/workspaces/' . Url::percentEncode($workspace) . '/entities/' . Url::percentEncode($entityType) . '/' . Url::percentEncode($entityId) . '/portrait',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetEntityPortraitResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the cognitive profile of an entity.
+     *
+     * @remarks
+     * Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.
+     *
+     * @param request - GetEntityPortraitRequest
+     *
+     * @returns GetEntityPortraitResponse
+     *
+     * @param string                   $workspace
+     * @param string                   $entityType
+     * @param string                   $entityId
+     * @param GetEntityPortraitRequest $request
+     *
+     * @return GetEntityPortraitResponse
+     */
+    public function getEntityPortrait($workspace, $entityType, $entityId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getEntityPortraitWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the fact graph of an entity portrait.
+     *
+     * @remarks
+     * Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+     *
+     * @param request - GetEntityPortraitGraphRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetEntityPortraitGraphResponse
+     *
+     * @param string                        $workspace
+     * @param string                        $entityType
+     * @param string                        $entityId
+     * @param GetEntityPortraitGraphRequest $request
+     * @param string[]                      $headers
+     * @param RuntimeOptions                $runtime
+     *
+     * @return GetEntityPortraitGraphResponse
+     */
+    public function getEntityPortraitGraphWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dimension) {
+            @$query['dimension'] = $request->dimension;
+        }
+
+        if (null !== $request->factType) {
+            @$query['factType'] = $request->factType;
+        }
+
+        if (null !== $request->limit) {
+            @$query['limit'] = $request->limit;
+        }
+
+        if (null !== $request->q) {
+            @$query['q'] = $request->q;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetEntityPortraitGraph',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/workspaces/' . Url::percentEncode($workspace) . '/entities/' . Url::percentEncode($entityType) . '/' . Url::percentEncode($entityId) . '/portrait/graph',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetEntityPortraitGraphResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the fact graph of an entity portrait.
+     *
+     * @remarks
+     * Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+     *
+     * @param request - GetEntityPortraitGraphRequest
+     *
+     * @returns GetEntityPortraitGraphResponse
+     *
+     * @param string                        $workspace
+     * @param string                        $entityType
+     * @param string                        $entityId
+     * @param GetEntityPortraitGraphRequest $request
+     *
+     * @return GetEntityPortraitGraphResponse
+     */
+    public function getEntityPortraitGraph($workspace, $entityType, $entityId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getEntityPortraitGraphWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the status of an entity portrait.
+     *
+     * @remarks
+     * Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.
+     *
+     * @param request - GetEntityPortraitStatusRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetEntityPortraitStatusResponse
+     *
+     * @param string                         $workspace
+     * @param string                         $entityType
+     * @param string                         $entityId
+     * @param GetEntityPortraitStatusRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return GetEntityPortraitStatusResponse
+     */
+    public function getEntityPortraitStatusWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetEntityPortraitStatus',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/workspaces/' . Url::percentEncode($workspace) . '/entities/' . Url::percentEncode($entityType) . '/' . Url::percentEncode($entityId) . '/portrait/status',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetEntityPortraitStatusResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the status of an entity portrait.
+     *
+     * @remarks
+     * Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.
+     *
+     * @param request - GetEntityPortraitStatusRequest
+     *
+     * @returns GetEntityPortraitStatusResponse
+     *
+     * @param string                         $workspace
+     * @param string                         $entityType
+     * @param string                         $entityId
+     * @param GetEntityPortraitStatusRequest $request
+     *
+     * @return GetEntityPortraitStatusResponse
+     */
+    public function getEntityPortraitStatus($workspace, $entityType, $entityId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getEntityPortraitStatusWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime);
     }
 
     /**
@@ -13619,6 +13929,184 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Queries evidence for an entity profile.
+     *
+     * @remarks
+     * Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+     *
+     * @param request - QueryEntityPortraitRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns QueryEntityPortraitResponse
+     *
+     * @param string                     $workspace
+     * @param string                     $entityType
+     * @param string                     $entityId
+     * @param QueryEntityPortraitRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return QueryEntityPortraitResponse
+     */
+    public function queryEntityPortraitWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dimension) {
+            @$body['dimension'] = $request->dimension;
+        }
+
+        if (null !== $request->lookbackDays) {
+            @$body['lookbackDays'] = $request->lookbackDays;
+        }
+
+        if (null !== $request->needRawEvidence) {
+            @$body['needRawEvidence'] = $request->needRawEvidence;
+        }
+
+        if (null !== $request->strictTimeFilter) {
+            @$body['strictTimeFilter'] = $request->strictTimeFilter;
+        }
+
+        if (null !== $request->symptom) {
+            @$body['symptom'] = $request->symptom;
+        }
+
+        if (null !== $request->tokenBudget) {
+            @$body['tokenBudget'] = $request->tokenBudget;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'QueryEntityPortrait',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/workspaces/' . Url::percentEncode($workspace) . '/entities/' . Url::percentEncode($entityType) . '/' . Url::percentEncode($entityId) . '/portrait/query',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryEntityPortraitResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries evidence for an entity profile.
+     *
+     * @remarks
+     * Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+     *
+     * @param request - QueryEntityPortraitRequest
+     *
+     * @returns QueryEntityPortraitResponse
+     *
+     * @param string                     $workspace
+     * @param string                     $entityType
+     * @param string                     $entityId
+     * @param QueryEntityPortraitRequest $request
+     *
+     * @return QueryEntityPortraitResponse
+     */
+    public function queryEntityPortrait($workspace, $entityType, $entityId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->queryEntityPortraitWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Performs inference based on an entity portrait.
+     *
+     * @remarks
+     * Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.
+     *
+     * @param request - ReflectEntityPortraitRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ReflectEntityPortraitResponse
+     *
+     * @param string                       $workspace
+     * @param string                       $entityType
+     * @param string                       $entityId
+     * @param ReflectEntityPortraitRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return ReflectEntityPortraitResponse
+     */
+    public function reflectEntityPortraitWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dimension) {
+            @$body['dimension'] = $request->dimension;
+        }
+
+        if (null !== $request->maxTokens) {
+            @$body['maxTokens'] = $request->maxTokens;
+        }
+
+        if (null !== $request->question) {
+            @$body['question'] = $request->question;
+        }
+
+        if (null !== $request->responseSchema) {
+            @$body['responseSchema'] = $request->responseSchema;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ReflectEntityPortrait',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/workspaces/' . Url::percentEncode($workspace) . '/entities/' . Url::percentEncode($entityType) . '/' . Url::percentEncode($entityId) . '/portrait/reflect',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ReflectEntityPortraitResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs inference based on an entity portrait.
+     *
+     * @remarks
+     * Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.
+     *
+     * @param request - ReflectEntityPortraitRequest
+     *
+     * @returns ReflectEntityPortraitResponse
+     *
+     * @param string                       $workspace
+     * @param string                       $entityType
+     * @param string                       $entityId
+     * @param ReflectEntityPortraitRequest $request
+     *
+     * @return ReflectEntityPortraitResponse
+     */
+    public function reflectEntityPortrait($workspace, $entityType, $entityId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->reflectEntityPortraitWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime);
+    }
+
+    /**
      * Resends the activation link.
      *
      * @param request - ResendVerifyActivateRequest
@@ -16646,5 +17134,106 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->viewOncallScheduleWithOptions($oncallScheduleId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Writes entity profile materials.
+     *
+     * @remarks
+     * Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.
+     *
+     * @param request - WriteEntityPortraitRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns WriteEntityPortraitResponse
+     *
+     * @param string                     $workspace
+     * @param string                     $entityType
+     * @param string                     $entityId
+     * @param WriteEntityPortraitRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return WriteEntityPortraitResponse
+     */
+    public function writeEntityPortraitWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->content) {
+            @$body['content'] = $request->content;
+        }
+
+        if (null !== $request->dimension) {
+            @$body['dimension'] = $request->dimension;
+        }
+
+        if (null !== $request->docSlug) {
+            @$body['docSlug'] = $request->docSlug;
+        }
+
+        if (null !== $request->kind) {
+            @$body['kind'] = $request->kind;
+        }
+
+        if (null !== $request->occurredAt) {
+            @$body['occurredAt'] = $request->occurredAt;
+        }
+
+        if (null !== $request->source) {
+            @$body['source'] = $request->source;
+        }
+
+        if (null !== $request->syncIngest) {
+            @$body['syncIngest'] = $request->syncIngest;
+        }
+
+        if (null !== $request->title) {
+            @$body['title'] = $request->title;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'WriteEntityPortrait',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/workspaces/' . Url::percentEncode($workspace) . '/entities/' . Url::percentEncode($entityType) . '/' . Url::percentEncode($entityId) . '/portrait',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return WriteEntityPortraitResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Writes entity profile materials.
+     *
+     * @remarks
+     * Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.
+     *
+     * @param request - WriteEntityPortraitRequest
+     *
+     * @returns WriteEntityPortraitResponse
+     *
+     * @param string                     $workspace
+     * @param string                     $entityType
+     * @param string                     $entityId
+     * @param WriteEntityPortraitRequest $request
+     *
+     * @return WriteEntityPortraitResponse
+     */
+    public function writeEntityPortrait($workspace, $entityType, $entityId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->writeEntityPortraitWithOptions($workspace, $entityType, $entityId, $request, $headers, $runtime);
     }
 }
