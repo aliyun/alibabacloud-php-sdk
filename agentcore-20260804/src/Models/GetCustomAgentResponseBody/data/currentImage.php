@@ -12,6 +12,11 @@ class currentImage extends Model
     /**
      * @var string
      */
+    public $digest;
+
+    /**
+     * @var string
+     */
     public $image;
 
     /**
@@ -54,6 +59,7 @@ class currentImage extends Model
      */
     public $username;
     protected $_name = [
+        'digest' => 'digest',
         'image' => 'image',
         'instanceId' => 'instanceId',
         'namespace' => 'namespace',
@@ -76,6 +82,10 @@ class currentImage extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->digest) {
+            $res['digest'] = $this->digest;
+        }
+
         if (null !== $this->image) {
             $res['image'] = $this->image;
         }
@@ -123,6 +133,10 @@ class currentImage extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['digest'])) {
+            $model->digest = $map['digest'];
+        }
+
         if (isset($map['image'])) {
             $model->image = $map['image'];
         }

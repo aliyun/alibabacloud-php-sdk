@@ -11,7 +11,17 @@ class container extends Model
     /**
      * @var string
      */
+    public $accountType;
+
+    /**
+     * @var string
+     */
     public $entrypoint;
+
+    /**
+     * @var string
+     */
+    public $image;
 
     /**
      * @var string
@@ -38,7 +48,9 @@ class container extends Model
      */
     public $type;
     protected $_name = [
+        'accountType' => 'accountType',
         'entrypoint' => 'entrypoint',
+        'image' => 'image',
         'instanceId' => 'instanceId',
         'namespace' => 'namespace',
         'repo' => 'repo',
@@ -54,8 +66,16 @@ class container extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->accountType) {
+            $res['accountType'] = $this->accountType;
+        }
+
         if (null !== $this->entrypoint) {
             $res['entrypoint'] = $this->entrypoint;
+        }
+
+        if (null !== $this->image) {
+            $res['image'] = $this->image;
         }
 
         if (null !== $this->instanceId) {
@@ -89,8 +109,16 @@ class container extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['accountType'])) {
+            $model->accountType = $map['accountType'];
+        }
+
         if (isset($map['entrypoint'])) {
             $model->entrypoint = $map['entrypoint'];
+        }
+
+        if (isset($map['image'])) {
+            $model->image = $map['image'];
         }
 
         if (isset($map['instanceId'])) {

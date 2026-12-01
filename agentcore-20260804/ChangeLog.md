@@ -1,3 +1,35 @@
+2026-12-01 Version: 2.12.0
+- Support API CreateWorkspaceCrossAccountAcrConfig.
+- Support API DeleteWorkspaceCrossAccountAcrConfig.
+- Support API ListWorkspaceCrossAccountAcrConfigAgents.
+- Support API ListWorkspaceCrossAccountAcrConfigs.
+- Support API UpdateWorkspaceCrossAccountAcrConfig.
+- Update API CreateCustomAgent: add request parameters body.artifact.container.accountType.
+- Update API CreateCustomAgent: add request parameters body.artifact.container.image.
+- Update API CreateCustomAgent: add response parameters Body.data.artifact.container.accountType.
+- Update API CreateCustomAgent: add response parameters Body.data.artifact.container.image.
+- Update API CreateCustomAgent: add response parameters Body.data.artifact.container.instanceName.
+- Update API CreateCustomAgent: add response parameters Body.data.artifact.container.pullRoleArn.
+- Update API CreateCustomAgent: add response parameters Body.data.artifact.container.resolvedDigest.
+- Update API CreateCustomAgent: add response parameters Body.data.currentImage.digest.
+- Update API GetCustomAgent: add response parameters Body.data.artifact.container.accountType.
+- Update API GetCustomAgent: add response parameters Body.data.artifact.container.image.
+- Update API GetCustomAgent: add response parameters Body.data.artifact.container.instanceName.
+- Update API GetCustomAgent: add response parameters Body.data.artifact.container.pullRoleArn.
+- Update API GetCustomAgent: add response parameters Body.data.artifact.container.resolvedDigest.
+- Update API GetCustomAgent: add response parameters Body.data.currentImage.digest.
+- Update API ListCustomAgents: add response parameters Body.items.$.artifact.container.accountType.
+- Update API ListCustomAgents: add response parameters Body.items.$.artifact.container.image.
+- Update API UpdateCustomAgent: add request parameters body.artifact.container.accountType.
+- Update API UpdateCustomAgent: add request parameters body.artifact.container.image.
+- Update API UpdateCustomAgent: add response parameters Body.data.artifact.container.accountType.
+- Update API UpdateCustomAgent: add response parameters Body.data.artifact.container.image.
+- Update API UpdateCustomAgent: add response parameters Body.data.artifact.container.instanceName.
+- Update API UpdateCustomAgent: add response parameters Body.data.artifact.container.pullRoleArn.
+- Update API UpdateCustomAgent: add response parameters Body.data.artifact.container.resolvedDigest.
+- Update API UpdateCustomAgent: add response parameters Body.data.currentImage.digest.
+
+
 2026-11-27 Version: 2.11.0
 - Support API BatchValidateVirtualMcpTools.
 - Support API GetVirtualMcpToolValidation.
