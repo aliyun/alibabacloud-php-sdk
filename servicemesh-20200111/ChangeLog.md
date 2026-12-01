@@ -1,3 +1,7 @@
+2026-12-01 Version: 3.4.1
+- Update API DescribeClustersInServiceMesh: add response parameters Body.Clusters.$.GuestClusterEndpoints.
+
+
 2025-11-24 Version: 3.4.0
 - Support API DescribeMeshMultiClusterNetwork.
 - Support API ModifyPilotEipResource.

@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\Servicemesh\V20200111\Models\DescribeClustersInServic
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Servicemesh\V20200111\Models\DescribeClustersInServiceMeshResponseBody\clusters\accessLogDashboards;
 use AlibabaCloud\SDK\Servicemesh\V20200111\Models\DescribeClustersInServiceMeshResponseBody\clusters\guestClusterConfig;
+use AlibabaCloud\SDK\Servicemesh\V20200111\Models\DescribeClustersInServiceMeshResponseBody\clusters\guestClusterEndpoints;
 
 class clusters extends Model
 {
@@ -44,6 +45,11 @@ class clusters extends Model
      * @var guestClusterConfig
      */
     public $guestClusterConfig;
+
+    /**
+     * @var guestClusterEndpoints
+     */
+    public $guestClusterEndpoints;
 
     /**
      * @var string
@@ -92,6 +98,7 @@ class clusters extends Model
         'creationTime' => 'CreationTime',
         'errorMessage' => 'ErrorMessage',
         'guestClusterConfig' => 'GuestClusterConfig',
+        'guestClusterEndpoints' => 'GuestClusterEndpoints',
         'logtailInstalledState' => 'LogtailInstalledState',
         'name' => 'Name',
         'regionId' => 'RegionId',
@@ -109,6 +116,9 @@ class clusters extends Model
         }
         if (null !== $this->guestClusterConfig) {
             $this->guestClusterConfig->validate();
+        }
+        if (null !== $this->guestClusterEndpoints) {
+            $this->guestClusterEndpoints->validate();
         }
         parent::validate();
     }
@@ -149,6 +159,10 @@ class clusters extends Model
 
         if (null !== $this->guestClusterConfig) {
             $res['GuestClusterConfig'] = null !== $this->guestClusterConfig ? $this->guestClusterConfig->toArray($noStream) : $this->guestClusterConfig;
+        }
+
+        if (null !== $this->guestClusterEndpoints) {
+            $res['GuestClusterEndpoints'] = null !== $this->guestClusterEndpoints ? $this->guestClusterEndpoints->toArray($noStream) : $this->guestClusterEndpoints;
         }
 
         if (null !== $this->logtailInstalledState) {
@@ -227,6 +241,10 @@ class clusters extends Model
 
         if (isset($map['GuestClusterConfig'])) {
             $model->guestClusterConfig = guestClusterConfig::fromMap($map['GuestClusterConfig']);
+        }
+
+        if (isset($map['GuestClusterEndpoints'])) {
+            $model->guestClusterEndpoints = guestClusterEndpoints::fromMap($map['GuestClusterEndpoints']);
         }
 
         if (isset($map['LogtailInstalledState'])) {

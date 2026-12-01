@@ -197,6 +197,7 @@ use AlibabaCloud\SDK\Servicemesh\V20200111\Models\UpgradeMeshEditionPartiallyReq
 use AlibabaCloud\SDK\Servicemesh\V20200111\Models\UpgradeMeshEditionPartiallyResponse;
 use AlibabaCloud\SDK\Servicemesh\V20200111\Models\UpgradeMeshVersionRequest;
 use AlibabaCloud\SDK\Servicemesh\V20200111\Models\UpgradeMeshVersionResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -207,7 +208,14 @@ class Servicemesh extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'servicemesh';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'central';
+        $this->_endpointMap = [
+            'us-west-1' => 'servicemesh.us-west-1.aliyuncs.com',
+            'us-east-1' => 'servicemesh.us-east-1.aliyuncs.com',
+        ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('servicemesh', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
     }
@@ -237,7 +245,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Adds a cluster to an ASM instance.
+     * Adds a cluster to a service mesh.
      *
      * @param request - AddClusterIntoServiceMeshRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -292,7 +300,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Adds a cluster to an ASM instance.
+     * Adds a cluster to a service mesh.
      *
      * @param request - AddClusterIntoServiceMeshRequest
      *
@@ -310,7 +318,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Adds a virtual machine (VM) to a Service Mesh (ASM) instance.
+     * Call AddVMIntoServiceMesh to add a virtual machine to the service mesh.
      *
      * @deprecated OpenAPI AddVMIntoServiceMesh is deprecated
      *
@@ -356,7 +364,7 @@ class Servicemesh extends OpenApiClient
 
     // Deprecated
     /**
-     * Adds a virtual machine (VM) to a Service Mesh (ASM) instance.
+     * Call AddVMIntoServiceMesh to add a virtual machine to the service mesh.
      *
      * @deprecated OpenAPI AddVMIntoServiceMesh is deprecated
      *
@@ -376,7 +384,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a Service Mesh (ASM) gateway.
+     * Creates an ASM gateway.
      *
      * @param request - CreateASMGatewayRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -423,7 +431,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a Service Mesh (ASM) gateway.
+     * Creates an ASM gateway.
      *
      * @param request - CreateASMGatewayRequest
      *
@@ -441,7 +449,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a secret for a Service Mesh (ASM) gateway.
+     * Creates a gateway secret.
      *
      * @param request - CreateGatewaySecretRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -496,7 +504,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a secret for a Service Mesh (ASM) gateway.
+     * Creates a gateway secret.
      *
      * @param request - CreateGatewaySecretRequest
      *
@@ -514,7 +522,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Adds domain names for a Service Mesh (ASM) gateway.
+     * Creates a domain name certificate for a gateway.
      *
      * @param request - CreateIstioGatewayDomainsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -589,7 +597,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Adds domain names for a Service Mesh (ASM) gateway.
+     * Creates a domain name certificate for a gateway.
      *
      * @param request - CreateIstioGatewayDomainsRequest
      *
@@ -607,7 +615,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a routing rule for a Service Mesh (ASM) gateway.
+     * Creates routes for an ASM gateway.
      *
      * @param tmpReq - CreateIstioGatewayRoutesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -672,7 +680,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a routing rule for a Service Mesh (ASM) gateway.
+     * Creates routes for an ASM gateway.
      *
      * @param request - CreateIstioGatewayRoutesRequest
      *
@@ -690,7 +698,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a Service Mesh (ASM) instance.
+     * Creates a Service Mesh instance.
      *
      * @param request - CreateServiceMeshRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1039,7 +1047,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a Service Mesh (ASM) instance.
+     * Creates a Service Mesh instance.
      *
      * @param request - CreateServiceMeshRequest
      *
@@ -1057,7 +1065,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a lane.
+     * Creates a swimlane.
      *
      * @param request - CreateSwimLaneRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1116,7 +1124,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a lane.
+     * Creates a swimlane.
      *
      * @param request - CreateSwimLaneRequest
      *
@@ -1134,7 +1142,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a lane group.
+     * Creates a traffic lane group.
      *
      * @param request - CreateSwimLaneGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1205,7 +1213,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Creates a lane group.
+     * Creates a traffic lane group.
      *
      * @param request - CreateSwimLaneGroupRequest
      *
@@ -1223,7 +1231,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 创建Waypoint.
+     * Creates a waypoint.
      *
      * @param request - CreateWaypointRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1318,7 +1326,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 创建Waypoint.
+     * Creates a waypoint.
      *
      * @param request - CreateWaypointRequest
      *
@@ -1336,7 +1344,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes a routing rule for a Service Mesh (ASM) gateway.
+     * Deletes a gateway route.
      *
      * @param request - DeleteGatewayRouteRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1383,7 +1391,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes a routing rule for a Service Mesh (ASM) gateway.
+     * Deletes a gateway route.
      *
      * @param request - DeleteGatewayRouteRequest
      *
@@ -1401,7 +1409,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes a secret for a Service Mesh (ASM) gateway.
+     * Deletes a gateway key.
      *
      * @param request - DeleteGatewaySecretRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1448,7 +1456,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes a secret for a Service Mesh (ASM) gateway.
+     * Deletes a gateway key.
      *
      * @param request - DeleteGatewaySecretRequest
      *
@@ -1466,7 +1474,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes one or more domain names for a Service Mesh (ASM) gateway.
+     * Deletes domains from an Istio gateway.
      *
      * @param request - DeleteIstioGatewayDomainsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1525,7 +1533,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes one or more domain names for a Service Mesh (ASM) gateway.
+     * Deletes domains from an Istio gateway.
      *
      * @param request - DeleteIstioGatewayDomainsRequest
      *
@@ -1543,7 +1551,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes a Service Mesh (ASM) instance.
+     * Deletes a Service Mesh instance.
      *
      * @param request - DeleteServiceMeshRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1590,7 +1598,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes a Service Mesh (ASM) instance.
+     * Deletes a Service Mesh instance.
      *
      * @param request - DeleteServiceMeshRequest
      *
@@ -1608,7 +1616,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes a lane.
+     * Deletes a specified swim lane.
      *
      * @param request - DeleteSwimLaneRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1655,7 +1663,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes a lane.
+     * Deletes a specified swim lane.
      *
      * @param request - DeleteSwimLaneRequest
      *
@@ -1673,7 +1681,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes a lane group. If a lane group is deleted, the lanes in the group and the traffic routing rules attached to the lanes are deleted.
+     * Deletes a specific swim lane group. This operation also deletes the swim lanes and traffic routing rules within that group.
      *
      * @param request - DeleteSwimLaneGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1716,7 +1724,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes a lane group. If a lane group is deleted, the lanes in the group and the traffic routing rules attached to the lanes are deleted.
+     * Deletes a specific swim lane group. This operation also deletes the swim lanes and traffic routing rules within that group.
      *
      * @param request - DeleteSwimLaneGroupRequest
      *
@@ -1734,7 +1742,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 删除Waypoint资源.
+     * Deletes a Waypoint resource.
      *
      * @param request - DeleteWaypointRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1785,7 +1793,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 删除Waypoint资源.
+     * Deletes a Waypoint resource.
      *
      * @param request - DeleteWaypointRequest
      *
@@ -1803,7 +1811,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the information about imported services on a Service Mesh (ASM) gateway.
+     * Retrieves information about services imported into an ASM gateway.
      *
      * @param request - DescribeASMGatewayImportedServicesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1850,7 +1858,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the information about imported services on a Service Mesh (ASM) gateway.
+     * Retrieves information about services imported into an ASM gateway.
      *
      * @param request - DescribeASMGatewayImportedServicesRequest
      *
@@ -1868,7 +1876,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the versions of the Cloud Controller Manager (CCM) component.
+     * Queries the CCM component version.
      *
      * @param request - DescribeCCMVersionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1907,7 +1915,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the versions of the Cloud Controller Manager (CCM) component.
+     * Queries the CCM component version.
      *
      * @param request - DescribeCCMVersionRequest
      *
@@ -1925,7 +1933,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the network connectivity between clusters that are deployed across virtual private clouds (VPCs) in a Service Mesh (ASM) instance.
+     * DescribeCens retrieves the results of a network connectivity test for multiple clusters across different VPCs in the same service mesh.
      *
      * @param request - DescribeCensRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1964,7 +1972,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the network connectivity between clusters that are deployed across virtual private clouds (VPCs) in a Service Mesh (ASM) instance.
+     * DescribeCens retrieves the results of a network connectivity test for multiple clusters across different VPCs in the same service mesh.
      *
      * @param request - DescribeCensRequest
      *
@@ -1982,7 +1990,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the information about Grafana dashboards of a cluster in a Service Mesh (ASM) instance.
+     * Retrieves information about Grafana reports for a cluster in a service mesh.
      *
      * @param request - DescribeClusterGrafanaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2029,7 +2037,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the information about Grafana dashboards of a cluster in a Service Mesh (ASM) instance.
+     * Retrieves information about Grafana reports for a cluster in a service mesh.
      *
      * @param request - DescribeClusterGrafanaRequest
      *
@@ -2047,7 +2055,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the public endpoint of the Prometheus service that is used to monitor a cluster in an Alibaba Cloud Service Mesh (ASM) instance.
+     * You can call the DescribeClusterPrometheus operation to retrieve the public endpoint of Prometheus for a cluster in a Service Mesh instance.
      *
      * @param request - DescribeClusterPrometheusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2094,7 +2102,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the public endpoint of the Prometheus service that is used to monitor a cluster in an Alibaba Cloud Service Mesh (ASM) instance.
+     * You can call the DescribeClusterPrometheus operation to retrieve the public endpoint of Prometheus for a cluster in a Service Mesh instance.
      *
      * @param request - DescribeClusterPrometheusRequest
      *
@@ -2112,7 +2120,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the information about clusters in a Service Mesh (ASM) instance.
+     * Queries the list of clusters in a service mesh.
      *
      * @param request - DescribeClustersInServiceMeshRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2151,7 +2159,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the information about clusters in a Service Mesh (ASM) instance.
+     * Queries the list of clusters in a service mesh.
      *
      * @param request - DescribeClustersInServiceMeshRequest
      *
@@ -2169,7 +2177,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the common YAML templates of Istio resources used by Service Mesh (ASM) instances.
+     * Call the DescribeCrTemplates operation to query YAML templates for Istio resources that are used in common scenarios in a service mesh.
      *
      * @param request - DescribeCrTemplatesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2212,7 +2220,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the common YAML templates of Istio resources used by Service Mesh (ASM) instances.
+     * Call the DescribeCrTemplates operation to query YAML templates for Istio resources that are used in common scenarios in a service mesh.
      *
      * @param request - DescribeCrTemplatesRequest
      *
@@ -2230,7 +2238,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * DescribeEipResources.
+     * Queries a list of Elastic IP Address (EIP) resources.
      *
      * @param request - DescribeEipResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2277,7 +2285,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * DescribeEipResources.
+     * Queries a list of Elastic IP Address (EIP) resources.
      *
      * @param request - DescribeEipResourcesRequest
      *
@@ -2295,7 +2303,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the detailed information about a secret of a Service Mesh (ASM) gateway.
+     * Queries the details of the certificate and key for a gateway.
      *
      * @param request - DescribeGatewaySecretDetailsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2338,7 +2346,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the detailed information about a secret of a Service Mesh (ASM) gateway.
+     * Queries the details of the certificate and key for a gateway.
      *
      * @param request - DescribeGatewaySecretDetailsRequest
      *
@@ -2356,7 +2364,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the access log dashboards of a cluster on the data plane.
+     * Retrieves the access log reports of a data plane cluster.
      *
      * @param request - DescribeGuestClusterAccessLogDashboardsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2395,7 +2403,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the access log dashboards of a cluster on the data plane.
+     * Retrieves the access log reports of a data plane cluster.
      *
      * @param request - DescribeGuestClusterAccessLogDashboardsRequest
      *
@@ -2413,7 +2421,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of the namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.
+     * Call DescribeGuestClusterNamespaces to retrieve a list of namespaces from a Kubernetes cluster that is added to a service mesh.
      *
      * @param request - DescribeGuestClusterNamespacesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2460,7 +2468,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of the namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.
+     * Call DescribeGuestClusterNamespaces to retrieve a list of namespaces from a Kubernetes cluster that is added to a service mesh.
      *
      * @param request - DescribeGuestClusterNamespacesRequest
      *
@@ -2478,7 +2486,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of the pods in a specified namespace of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.
+     * Retrieves the pods in a specified namespace of a Kubernetes cluster.
      *
      * @param request - DescribeGuestClusterPodsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2525,7 +2533,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of the pods in a specified namespace of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.
+     * Retrieves the pods in a specified namespace of a Kubernetes cluster.
      *
      * @param request - DescribeGuestClusterPodsRequest
      *
@@ -2543,7 +2551,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the details of the imported services on a Service Mesh (ASM) gateway.
+     * Queries the details of services imported into an ASM gateway.
      *
      * @param request - DescribeImportedServicesDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2590,7 +2598,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the details of the imported services on a Service Mesh (ASM) gateway.
+     * Queries the details of services imported into an ASM gateway.
      *
      * @param request - DescribeImportedServicesDetailRequest
      *
@@ -2608,7 +2616,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of the domain names that are exposed by a Service Mesh (ASM) gateway.
+     * Returns a list of gateway domain names.
      *
      * @param request - DescribeIstioGatewayDomainsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2659,7 +2667,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of the domain names that are exposed by a Service Mesh (ASM) gateway.
+     * Returns a list of gateway domain names.
      *
      * @param request - DescribeIstioGatewayDomainsRequest
      *
@@ -2677,7 +2685,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the detailed information about a routing rule of an Alibaba Cloud Service Mesh (ASM) gateway.
+     * Queries the details of a gateway routing rule.
      *
      * @param request - DescribeIstioGatewayRouteDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2724,7 +2732,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the detailed information about a routing rule of an Alibaba Cloud Service Mesh (ASM) gateway.
+     * Queries the details of a gateway routing rule.
      *
      * @param request - DescribeIstioGatewayRouteDetailRequest
      *
@@ -2742,7 +2750,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the routing rules for a Service Mesh (ASM) gateway.
+     * Queries the routes of a gateway in a Service Mesh (ASM) instance.
      *
      * @param request - DescribeIstioGatewayRoutesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2785,7 +2793,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the routing rules for a Service Mesh (ASM) gateway.
+     * Queries the routes of a gateway in a Service Mesh (ASM) instance.
      *
      * @param request - DescribeIstioGatewayRoutesRequest
      *
@@ -2803,7 +2811,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 获取ASM网格网络分区设置.
+     * Describes the network partition configurations for multiple Kubernetes clusters in a Service Mesh instance.
      *
      * @param request - DescribeMeshMultiClusterNetworkRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2842,7 +2850,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 获取ASM网格网络分区设置.
+     * Describes the network partition configurations for multiple Kubernetes clusters in a Service Mesh instance.
      *
      * @param request - DescribeMeshMultiClusterNetworkRequest
      *
@@ -2860,9 +2868,8 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries basic information about a Service Mesh (ASM) instance.
+     * Retrieves the basic information about a Service Mesh (ASM) instance.
      *
-     * @param request - DescribeMetadataRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeMetadataResponse
@@ -2890,7 +2897,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries basic information about a Service Mesh (ASM) instance.
+     * Retrieves the basic information about a Service Mesh (ASM) instance.
      *
      * @returns DescribeMetadataResponse
      *
@@ -2904,7 +2911,10 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of sidecar proxies at the namespace level.
+     * Call `DescribeNamespaceScopeSidecarConfig` to query the namespace-level sidecar configuration.
+     *
+     * @remarks
+     * Use DescribeASMSidecarExpectedVersion to query the expected version of a sidecar in the Service Mesh (ASM) data plane. For example, say a Pod has a v1.11 sidecar. You then upgrade the Service Mesh (ASM) instance to v1.12 but do not restart the Pod. Although the sidecar continues to run its actual version (v1.11), the DescribeASMSidecarExpectedVersion API returns the expected version: v1.12.
      *
      * @param request - DescribeNamespaceScopeSidecarConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2947,7 +2957,10 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of sidecar proxies at the namespace level.
+     * Call `DescribeNamespaceScopeSidecarConfig` to query the namespace-level sidecar configuration.
+     *
+     * @remarks
+     * Use DescribeASMSidecarExpectedVersion to query the expected version of a sidecar in the Service Mesh (ASM) data plane. For example, say a Pod has a v1.11 sidecar. You then upgrade the Service Mesh (ASM) instance to v1.12 but do not restart the Pod. Although the sidecar continues to run its actual version (v1.11), the DescribeASMSidecarExpectedVersion API returns the expected version: v1.12.
      *
      * @param request - DescribeNamespaceScopeSidecarConfigRequest
      *
@@ -2965,7 +2978,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the instance types of nodes on the data plane and whether the instance types support Multi-Buffer acceleration.
+     * You can call the DescribeNodesInstanceType operation to query the types of data plane nodes and determine whether MultiBuffer performance acceleration is supported.
      *
      * @param request - DescribeNodesInstanceTypeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3004,7 +3017,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the instance types of nodes on the data plane and whether the instance types support Multi-Buffer acceleration.
+     * You can call the DescribeNodesInstanceType operation to query the types of data plane nodes and determine whether MultiBuffer performance acceleration is supported.
      *
      * @param request - DescribeNodesInstanceTypeRequest
      *
@@ -3022,7 +3035,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the Server Load Balancer (SLB) instances that can be reused.
+     * Retrieves reusable Classic Load Balancer (CLB) instances.
      *
      * @param request - DescribeReusableSlbRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3073,7 +3086,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the Server Load Balancer (SLB) instances that can be reused.
+     * Retrieves reusable Classic Load Balancer (CLB) instances.
      *
      * @param request - DescribeReusableSlbRequest
      *
@@ -3091,7 +3104,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the check results of a Service Mesh (ASM) instance.
+     * Call DescribeServiceMeshAdditionalStatus to query information about additional checks for an ASM instance.
      *
      * @param request - DescribeServiceMeshAdditionalStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3134,7 +3147,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the check results of a Service Mesh (ASM) instance.
+     * Call DescribeServiceMeshAdditionalStatus to query information about additional checks for an ASM instance.
      *
      * @param request - DescribeServiceMeshAdditionalStatusRequest
      *
@@ -3152,7 +3165,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the clusters that can be added to a Service Mesh (ASM) instance.
+     * Queries the available clusters in a service mesh.
      *
      * @param request - DescribeServiceMeshClustersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3201,7 +3214,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the clusters that can be added to a Service Mesh (ASM) instance.
+     * Queries the available clusters in a service mesh.
      *
      * @param request - DescribeServiceMeshClustersRequest
      *
@@ -3219,7 +3232,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the details of a Service Mesh (ASM) instance.
+     * Call DescribeServiceMeshDetail to retrieve the details of a service mesh.
      *
      * @param request - DescribeServiceMeshDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3258,7 +3271,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the details of a Service Mesh (ASM) instance.
+     * Call DescribeServiceMeshDetail to retrieve the details of a service mesh.
      *
      * @param request - DescribeServiceMeshDetailRequest
      *
@@ -3276,7 +3289,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the content of the kubeconfig file of a Service Mesh (ASM) instance.
+     * Retrieves the KubeConfig configuration for a Service Mesh instance.
      *
      * @param request - DescribeServiceMeshKubeconfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3319,7 +3332,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the content of the kubeconfig file of a Service Mesh (ASM) instance.
+     * Retrieves the KubeConfig configuration for a Service Mesh instance.
      *
      * @param request - DescribeServiceMeshKubeconfigRequest
      *
@@ -3337,7 +3350,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the logs of a Service Mesh (ASM) instance.
+     * Retrieves service mesh logs.
      *
      * @param request - DescribeServiceMeshLogsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3376,7 +3389,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the logs of a Service Mesh (ASM) instance.
+     * Retrieves service mesh logs.
      *
      * @param request - DescribeServiceMeshLogsRequest
      *
@@ -3394,7 +3407,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the status of proxies on the data plane of a Service Mesh (ASM) instance.
+     * Queries the status of an Istio proxy.
      *
      * @param request - DescribeServiceMeshProxyStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3433,7 +3446,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the status of proxies on the data plane of a Service Mesh (ASM) instance.
+     * Queries the status of an Istio proxy.
      *
      * @param request - DescribeServiceMeshProxyStatusRequest
      *
@@ -3451,7 +3464,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the upgrade details of a Service Mesh (ASM) instance and its ingress gateways.
+     * Queries the upgrade status of an ASM instance and its ASM gateways.
      *
      * @param request - DescribeServiceMeshUpgradeStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3500,7 +3513,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the upgrade details of a Service Mesh (ASM) instance and its ingress gateways.
+     * Queries the upgrade status of an ASM instance and its ASM gateways.
      *
      * @param request - DescribeServiceMeshUpgradeStatusRequest
      *
@@ -3518,7 +3531,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the Elastic Compute Service (ECS) instances that reside in the same virtual private cloud (VPC) as a Service Mesh (ASM) instance.
+     * Calls DescribeServiceMeshVMs to obtain the ECS instances that reside in the same VPC as the Service Mesh.
      *
      * @deprecated OpenAPI DescribeServiceMeshVMs is deprecated
      *
@@ -3560,7 +3573,7 @@ class Servicemesh extends OpenApiClient
 
     // Deprecated
     /**
-     * Queries the Elastic Compute Service (ECS) instances that reside in the same virtual private cloud (VPC) as a Service Mesh (ASM) instance.
+     * Calls DescribeServiceMeshVMs to obtain the ECS instances that reside in the same VPC as the Service Mesh.
      *
      * @deprecated OpenAPI DescribeServiceMeshVMs is deprecated
      *
@@ -3580,7 +3593,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries ASM instances.
+     * Queries a list of service meshes.
      *
      * @param request - DescribeServiceMeshesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3615,7 +3628,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries ASM instances.
+     * Queries a list of service meshes.
      *
      * @param request - DescribeServiceMeshesRequest
      *
@@ -3633,7 +3646,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the update status of a Service Mesh (ASM) instance.
+     * Call DescribeUpgradeVersion to retrieve the available upgrade versions for a Service Mesh instance.
      *
      * @param request - DescribeUpgradeVersionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3672,7 +3685,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the update status of a Service Mesh (ASM) instance.
+     * Call DescribeUpgradeVersion to retrieve the available upgrade versions for a Service Mesh instance.
      *
      * @param request - DescribeUpgradeVersionRequest
      *
@@ -3690,7 +3703,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Obtains role-based access control (RBAC) permissions.
+     * Obtains the authorizations for a RAM user.
      *
      * @param request - DescribeUserPermissionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3729,7 +3742,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Obtains role-based access control (RBAC) permissions.
+     * Obtains the authorizations for a RAM user.
      *
      * @param request - DescribeUserPermissionsRequest
      *
@@ -3747,7 +3760,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the IDs of all RAM users or RAM roles to which a Role-based Access Control (RBAC) role is assigned.
+     * Call DescribeUsersWithPermissions to retrieve the IDs of all Resource Access Management (RAM) users or RAM roles that have Role-Based Access Control (RBAC) permissions.
      *
      * @param request - DescribeUsersWithPermissionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3786,7 +3799,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the IDs of all RAM users or RAM roles to which a Role-based Access Control (RBAC) role is assigned.
+     * Call DescribeUsersWithPermissions to retrieve the IDs of all Resource Access Management (RAM) users or RAM roles that have Role-Based Access Control (RBAC) permissions.
      *
      * @param request - DescribeUsersWithPermissionsRequest
      *
@@ -3804,7 +3817,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the virtual machines (VMs) that are added to a Service Mesh (ASM) instance.
+     * Retrieves the virtual machines that have been added to a service mesh.
      *
      * @deprecated OpenAPI DescribeVMsInServiceMesh is deprecated
      *
@@ -3846,7 +3859,7 @@ class Servicemesh extends OpenApiClient
 
     // Deprecated
     /**
-     * Queries the virtual machines (VMs) that are added to a Service Mesh (ASM) instance.
+     * Retrieves the virtual machines that have been added to a service mesh.
      *
      * @deprecated OpenAPI DescribeVMsInServiceMesh is deprecated
      *
@@ -3866,7 +3879,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of vSwitches that are deployed in a specified virtual private cloud (VPC) in a region.
+     * Retrieves a list of vSwitches in a specified region and VPC.
      *
      * @param request - DescribeVSwitchesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3909,7 +3922,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of vSwitches that are deployed in a specified virtual private cloud (VPC) in a region.
+     * Retrieves a list of vSwitches in a specified region and VPC.
      *
      * @param request - DescribeVSwitchesRequest
      *
@@ -3927,9 +3940,8 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries available Service Mesh (ASM) versions when you create an ASM instance.
+     * Call DescribeVersions to retrieve the available ASM versions for creating a service mesh.
      *
-     * @param request - DescribeVersionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeVersionsResponse
@@ -3957,7 +3969,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries available Service Mesh (ASM) versions when you create an ASM instance.
+     * Call DescribeVersions to retrieve the available ASM versions for creating a service mesh.
      *
      * @returns DescribeVersionsResponse
      *
@@ -3971,7 +3983,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the virtual private clouds (VPCs) that are available in a specified region.
+     * Call DescribeVpcs to retrieve available VPCs in a specified region.
      *
      * @param request - DescribeVpcsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4010,7 +4022,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the virtual private clouds (VPCs) that are available in a specified region.
+     * Call DescribeVpcs to retrieve available VPCs in a specified region.
      *
      * @param request - DescribeVpcsRequest
      *
@@ -4028,7 +4040,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Obtains a certificate issued by a certificate authority (CA).
+     * Obtains the CA certificate.
      *
      * @param request - GetCaCertRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4067,7 +4079,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Obtains a certificate issued by a certificate authority (CA).
+     * Obtains the CA certificate.
      *
      * @param request - GetCaCertRequest
      *
@@ -4085,7 +4097,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of workloads specified by a label selector.
+     * Retrieves a list of workloads that are specified by a selector.
      *
      * @param tmpReq - GetDeploymentBySelectorRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4150,7 +4162,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of workloads specified by a label selector.
+     * Retrieves a list of workloads that are specified by a selector.
      *
      * @param request - GetDeploymentBySelectorRequest
      *
@@ -4168,7 +4180,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the Grafana dashboard URL from Application Real-Time Monitoring Service (ARMS).
+     * Retrieves a Grafana dashboard URL from ARMS.
      *
      * @param request - GetGrafanaDashboardUrlRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4215,7 +4227,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the Grafana dashboard URL from Application Real-Time Monitoring Service (ARMS).
+     * Retrieves a Grafana dashboard URL from ARMS.
      *
      * @param request - GetGrafanaDashboardUrlRequest
      *
@@ -4233,7 +4245,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 描述ServiceEndpoints信息.
+     * You can call GetRegisteredServiceEndpoints to retrieve information about registered service endpoints.
      *
      * @param request - GetRegisteredServiceEndpointsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4288,7 +4300,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 描述ServiceEndpoints信息.
+     * You can call GetRegisteredServiceEndpoints to retrieve information about registered service endpoints.
      *
      * @param request - GetRegisteredServiceEndpointsRequest
      *
@@ -4306,6 +4318,8 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
+     * Call GetRegisteredServiceNamespaces to retrieve a list of namespaces for registered services.
+     *
      * @param request - GetRegisteredServiceNamespacesRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -4343,6 +4357,8 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
+     * Call GetRegisteredServiceNamespaces to retrieve a list of namespaces for registered services.
+     *
      * @param request - GetRegisteredServiceNamespacesRequest
      *
      * @returns GetRegisteredServiceNamespacesResponse
@@ -4359,7 +4375,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries detailed information about a lane.
+     * You can call GetSwimLaneDetail to retrieve the details of a specific swimlane.
      *
      * @param request - GetSwimLaneDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4406,7 +4422,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries detailed information about a lane.
+     * You can call GetSwimLaneDetail to retrieve the details of a specific swimlane.
      *
      * @param request - GetSwimLaneDetailRequest
      *
@@ -4424,7 +4440,10 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of all lane groups in an Alibaba Cloud Service Mesh (ASM) instance.
+     * Lists all traffic lane groups in a Service Mesh (ASM) instance.
+     *
+     * @remarks
+     * You can call the **DescribeASMSidecarExpectedVersion** API to query the **expected version** of sidecars in the ASM **data plane**. For example, if a sidecar is injected with version v1.11 prior to an ASM upgrade, and the ASM instance is then upgraded to v1.12, the **actual version** of the sidecar will remain v1.11 as long as the Pod is not restarted. However, invoking this API will return v1.12 as the expected version.
      *
      * @param request - GetSwimLaneGroupListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4463,7 +4482,10 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of all lane groups in an Alibaba Cloud Service Mesh (ASM) instance.
+     * Lists all traffic lane groups in a Service Mesh (ASM) instance.
+     *
+     * @remarks
+     * You can call the **DescribeASMSidecarExpectedVersion** API to query the **expected version** of sidecars in the ASM **data plane**. For example, if a sidecar is injected with version v1.11 prior to an ASM upgrade, and the ASM instance is then upgraded to v1.12, the **actual version** of the sidecar will remain v1.11 as long as the Pod is not restarted. However, invoking this API will return v1.12 as the expected version.
      *
      * @param request - GetSwimLaneGroupListRequest
      *
@@ -4481,7 +4503,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of all the lanes in a lane group.
+     * Call GetSwimLaneList to retrieve a list of all swimlanes in a swimlane group.
      *
      * @param request - GetSwimLaneListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4524,7 +4546,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries a list of all the lanes in a lane group.
+     * Call GetSwimLaneList to retrieve a list of all swimlanes in a swimlane group.
      *
      * @param request - GetSwimLaneListRequest
      *
@@ -4542,7 +4564,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the information about VMs that are added to a Service Mesh (ASM) instance.
+     * Call GetVmAppMeshInfo to retrieve a list of mesh information for VMs.
      *
      * @deprecated OpenAPI GetVmAppMeshInfo is deprecated
      *
@@ -4580,7 +4602,7 @@ class Servicemesh extends OpenApiClient
 
     // Deprecated
     /**
-     * Queries the information about VMs that are added to a Service Mesh (ASM) instance.
+     * Call GetVmAppMeshInfo to retrieve a list of mesh information for VMs.
      *
      * @deprecated OpenAPI GetVmAppMeshInfo is deprecated
      *
@@ -4600,7 +4622,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the metadata that is required to add a non-containerized application to a Service Mesh (ASM) instance.
+     * Calls the GetVmMeta operation to obtain the metadata required for adding a VM to the mesh.
      *
      * @deprecated OpenAPI GetVmMeta is deprecated
      *
@@ -4638,7 +4660,7 @@ class Servicemesh extends OpenApiClient
 
     // Deprecated
     /**
-     * Queries the metadata that is required to add a non-containerized application to a Service Mesh (ASM) instance.
+     * Calls the GetVmMeta operation to obtain the metadata required for adding a VM to the mesh.
      *
      * @deprecated OpenAPI GetVmMeta is deprecated
      *
@@ -4658,7 +4680,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Grants permissions to a Resource Access Management (RAM) user.
+     * Updates the permissions of a RAM user.
      *
      * @param tmpReq - GrantUserPermissionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4711,7 +4733,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Grants permissions to a Resource Access Management (RAM) user.
+     * Updates the permissions of a RAM user.
      *
      * @param request - GrantUserPermissionsRequest
      *
@@ -4729,7 +4751,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 列举所有服务账号.
+     * This operation retrieves a list of all service accounts.
      *
      * @param request - ListServiceAccountsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4776,7 +4798,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 列举所有服务账号.
+     * This operation retrieves a list of all service accounts.
      *
      * @param request - ListServiceAccountsRequest
      *
@@ -4794,7 +4816,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries user tags on a Service Mesh (ASM) instance.
+     * Queries user tags for one or more instances.
      *
      * @param request - ListTagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4849,7 +4871,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries user tags on a Service Mesh (ASM) instance.
+     * Queries user tags for one or more instances.
      *
      * @param request - ListTagResourcesRequest
      *
@@ -4867,7 +4889,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of all waypoint proxies in a namespace of a cluster on the data plane.
+     * Retrieves all Waypoint configurations in a namespace of a data plane cluster.
      *
      * @param request - ListWaypointsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4926,7 +4948,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of all waypoint proxies in a namespace of a cluster on the data plane.
+     * Retrieves all Waypoint configurations in a namespace of a data plane cluster.
      *
      * @param request - ListWaypointsRequest
      *
@@ -4944,7 +4966,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * ModifyApiServerEipResource.
+     * Attach or detach an EIP from an API server.
      *
      * @param request - ModifyApiServerEipResourceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4991,7 +5013,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * ModifyApiServerEipResource.
+     * Attach or detach an EIP from an API server.
      *
      * @param request - ModifyApiServerEipResourceRequest
      *
@@ -5009,7 +5031,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * ModifyPilotEipResource.
+     * Modifies the elastic IP address (EIP) of a pilot instance.
      *
      * @param request - ModifyPilotEipResourceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5060,7 +5082,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * ModifyPilotEipResource.
+     * Modifies the elastic IP address (EIP) of a pilot instance.
      *
      * @param request - ModifyPilotEipResourceRequest
      *
@@ -5078,7 +5100,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Modifies the name of a Service Mesh (ASM) instance.
+     * Changes the name of a Service Mesh instance.
      *
      * @param request - ModifyServiceMeshNameRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5121,7 +5143,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Modifies the name of a Service Mesh (ASM) instance.
+     * Changes the name of a Service Mesh instance.
      *
      * @param request - ModifyServiceMeshNameRequest
      *
@@ -5139,10 +5161,10 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Recreates a project that is used to store audit logs. After mesh audit is enabled, if you delete the log project that stores audit logs by mistake, you can recreate a project for storing audit logs.
+     * Recreates a mesh audit log. If you accidentally delete the SLS project that stores audit logs after enabling mesh audit, you can call this operation to recreate an empty mesh audit log.
      *
      * @remarks
-     * Before you call this operation, make sure that you understand the billing methods of Simple Log Service. For more information, visit the [pricing page](https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1\\&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl).
+     * Before you call this operation, make sure you understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product?spm=5176.10695662.1119587.4.194c6a67rcPWQH#/sls/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1\\&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl) of SLS.
      *
      * @param request - ReActivateAuditRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5185,10 +5207,10 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Recreates a project that is used to store audit logs. After mesh audit is enabled, if you delete the log project that stores audit logs by mistake, you can recreate a project for storing audit logs.
+     * Recreates a mesh audit log. If you accidentally delete the SLS project that stores audit logs after enabling mesh audit, you can call this operation to recreate an empty mesh audit log.
      *
      * @remarks
-     * Before you call this operation, make sure that you understand the billing methods of Simple Log Service. For more information, visit the [pricing page](https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1\\&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl).
+     * Before you call this operation, make sure you understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product?spm=5176.10695662.1119587.4.194c6a67rcPWQH#/sls/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/pricing-calculator?_p_lc=1\\&spm=a2796.7960336.3034855210.1.44e6b91aaSp2M7#/commodity/vm_intl) of SLS.
      *
      * @param request - ReActivateAuditRequest
      *
@@ -5206,7 +5228,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Removes a cluster from a Service Mesh (ASM) instance.
+     * Deletes a cluster from a service mesh.
      *
      * @param request - RemoveClusterFromServiceMeshRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5253,7 +5275,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Removes a cluster from a Service Mesh (ASM) instance.
+     * Deletes a cluster from a service mesh.
      *
      * @param request - RemoveClusterFromServiceMeshRequest
      *
@@ -5271,7 +5293,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Removes a virtual machine (VM) from a Service Mesh (ASM) instance.
+     * Calls RemoveVMFromServiceMesh to remove a virtual machine from a service mesh.
      *
      * @deprecated OpenAPI RemoveVMFromServiceMesh is deprecated
      *
@@ -5317,7 +5339,7 @@ class Servicemesh extends OpenApiClient
 
     // Deprecated
     /**
-     * Removes a virtual machine (VM) from a Service Mesh (ASM) instance.
+     * Calls RemoveVMFromServiceMesh to remove a virtual machine from a service mesh.
      *
      * @deprecated OpenAPI RemoveVMFromServiceMesh is deprecated
      *
@@ -5337,7 +5359,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Revokes the kubeconfig file of a Service Mesh (ASM) instance and generates a new kubeconfig file.
+     * Revokes the Kubeconfig for an ASM instance and generates a new Kubeconfig.
      *
      * @param request - RevokeKubeconfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5380,7 +5402,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Revokes the kubeconfig file of a Service Mesh (ASM) instance and generates a new kubeconfig file.
+     * Revokes the Kubeconfig for an ASM instance and generates a new Kubeconfig.
      *
      * @param request - RevokeKubeconfigRequest
      *
@@ -5398,7 +5420,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Adds or modifies user tags on a resource.
+     * Adds or modifies tags for one or more resources.
      *
      * @param request - TagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5449,7 +5471,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Adds or modifies user tags on a resource.
+     * Adds or modifies tags for one or more resources.
      *
      * @param request - TagResourcesRequest
      *
@@ -5467,7 +5489,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes user tags on a Service Mesh (ASM) instance.
+     * Deletes user tags from an instance.
      *
      * @param request - UntagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5522,7 +5544,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Deletes user tags on a Service Mesh (ASM) instance.
+     * Deletes user tags from an instance.
      *
      * @param request - UntagResourcesRequest
      *
@@ -5540,7 +5562,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates a Service Mesh (ASM) gateway.
+     * Updates an ASM gateway.
      *
      * @param request - UpdateASMGatewayRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5587,7 +5609,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates a Service Mesh (ASM) gateway.
+     * Updates an ASM gateway.
      *
      * @param request - UpdateASMGatewayRequest
      *
@@ -5605,7 +5627,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates imported services on a Service Mesh (ASM) gateway to import or delete upstream services associated with the gateway.
+     * Call UpdateASMGatewayImportedServices to update the services imported into an ASM gateway. You can import or delete upstream services that are associated with the gateway.
      *
      * @param request - UpdateASMGatewayImportedServicesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5656,7 +5678,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates imported services on a Service Mesh (ASM) gateway to import or delete upstream services associated with the gateway.
+     * Call UpdateASMGatewayImportedServices to update the services imported into an ASM gateway. You can import or delete upstream services that are associated with the gateway.
      *
      * @param request - UpdateASMGatewayImportedServicesRequest
      *
@@ -5674,7 +5696,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Synchronizes namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.
+     * Synchronizes namespace information from a Kubernetes cluster that is added to a service mesh.
      *
      * @param request - UpdateASMNamespaceFromGuestClusterRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5717,7 +5739,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Synchronizes namespaces of a Kubernetes cluster that is added to a Service Mesh (ASM) instance.
+     * Synchronizes namespace information from a Kubernetes cluster that is added to a service mesh.
      *
      * @param request - UpdateASMNamespaceFromGuestClusterRequest
      *
@@ -5735,7 +5757,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Modifies the configuration for collecting control plane logs.
+     * Updates the log collection configuration for the control plane.
      *
      * @param request - UpdateControlPlaneLogConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5786,7 +5808,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Modifies the configuration for collecting control plane logs.
+     * Updates the log collection configuration for the control plane.
      *
      * @param request - UpdateControlPlaneLogConfigRequest
      *
@@ -5804,7 +5826,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 更新Guest Cluster配置.
+     * Updates the configuration of a guest cluster.
      *
      * @param request - UpdateGuestClusterConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5851,7 +5873,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 更新Guest Cluster配置.
+     * Updates the configuration of a guest cluster.
      *
      * @param request - UpdateGuestClusterConfigRequest
      *
@@ -5869,7 +5891,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates a routing rule for a Service Mesh (ASM) gateway.
+     * The UpdateIstioGatewayRoutes operation updates a gateway route.
      *
      * @param tmpReq - UpdateIstioGatewayRoutesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5934,7 +5956,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates a routing rule for a Service Mesh (ASM) gateway.
+     * The UpdateIstioGatewayRoutes operation updates a gateway route.
      *
      * @param request - UpdateIstioGatewayRoutesRequest
      *
@@ -5952,6 +5974,8 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
+     * Modifies the injection settings for a service mesh.
+     *
      * @param request - UpdateIstioInjectionConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -6009,6 +6033,8 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
+     * Modifies the injection settings for a service mesh.
+     *
      * @param request - UpdateIstioInjectionConfigRequest
      *
      * @returns UpdateIstioInjectionConfigResponse
@@ -6025,7 +6051,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the information about a routing rule for a Service Mesh (ASM) gateway.
+     * Updates the additional information for a route.
      *
      * @param request - UpdateIstioRouteAdditionalStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6086,7 +6112,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the information about a routing rule for a Service Mesh (ASM) gateway.
+     * Updates the additional information for a route.
      *
      * @param request - UpdateIstioRouteAdditionalStatusRequest
      *
@@ -6104,7 +6130,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the settings of whether to enable the Kubernetes API on the data plane to access Istio resources.
+     * Updates the status of the feature that allows the data plane to access Istio resources using the KubeAPI.
      *
      * @param request - UpdateMeshCRAggregationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6167,7 +6193,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the settings of whether to enable the Kubernetes API on the data plane to access Istio resources.
+     * Updates the status of the feature that allows the data plane to access Istio resources using the KubeAPI.
      *
      * @param request - UpdateMeshCRAggregationRequest
      *
@@ -6185,7 +6211,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the configuration of a Service Mesh (ASM) instance.
+     * Updates the features of a service mesh.
      *
      * @param request - UpdateMeshFeatureRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6650,7 +6676,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the configuration of a Service Mesh (ASM) instance.
+     * Updates the features of a service mesh.
      *
      * @param request - UpdateMeshFeatureRequest
      *
@@ -6668,7 +6694,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the network configurations of multiple Kubernetes clusters in a Service Mesh (ASM) instance.
+     * Updates the network partition configuration for multiple Kubernetes clusters in a service mesh.
      *
      * @param tmpReq - UpdateMeshMultiClusterNetworkRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6717,7 +6743,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the network configurations of multiple Kubernetes clusters in a Service Mesh (ASM) instance.
+     * Updates the network partition configuration for multiple Kubernetes clusters in a service mesh.
      *
      * @param request - UpdateMeshMultiClusterNetworkRequest
      *
@@ -6735,7 +6761,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the configurations of sidecar proxies at the namespace level.
+     * Updates the namespace-scoped sidecar configuration.
      *
      * @param tmpReq - UpdateNamespaceScopeSidecarConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6952,7 +6978,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the configurations of sidecar proxies at the namespace level.
+     * Updates the namespace-scoped sidecar configuration.
      *
      * @param request - UpdateNamespaceScopeSidecarConfigRequest
      *
@@ -6970,7 +6996,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the information about a lane.
+     * Updates the information for a specified swim lane.
      *
      * @param request - UpdateSwimLaneRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7029,7 +7055,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the information about a lane.
+     * Updates the information for a specified swim lane.
      *
      * @param request - UpdateSwimLaneRequest
      *
@@ -7047,7 +7073,10 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the information of a lane group.
+     * Updates a swim lane group.
+     *
+     * @remarks
+     * Call the DescribeASMSidecarExpectedVersion API to query the expected version of a sidecar proxy on the Service Mesh (ASM) data plane. For example, after an ASM instance is upgraded to v1.12, the actual version of a v1.11 sidecar proxy remains v1.11 until its pod is restarted. However, a call to the DescribeASMSidecarExpectedVersion API returns the new expected version, v1.12.
      *
      * @param request - UpdateSwimLaneGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7110,7 +7139,10 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the information of a lane group.
+     * Updates a swim lane group.
+     *
+     * @remarks
+     * Call the DescribeASMSidecarExpectedVersion API to query the expected version of a sidecar proxy on the Service Mesh (ASM) data plane. For example, after an ASM instance is upgraded to v1.12, the actual version of a v1.11 sidecar proxy remains v1.11 until its pod is restarted. However, a call to the DescribeASMSidecarExpectedVersion API returns the new expected version, v1.12.
      *
      * @param request - UpdateSwimLaneGroupRequest
      *
@@ -7128,7 +7160,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 更新Waypoint.
+     * Updates a specified waypoint.
      *
      * @param request - UpdateWaypointRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7223,7 +7255,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * 更新Waypoint.
+     * Updates a specified waypoint.
      *
      * @param request - UpdateWaypointRequest
      *
@@ -7241,7 +7273,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Upgrades a Service Mesh (ASM) instance to Professional Edition that is commercially released.
+     * Upgrade an ASM instance or switch it to the Professional Edition.
      *
      * @param request - UpgradeMeshEditionPartiallyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7300,7 +7332,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Upgrades a Service Mesh (ASM) instance to Professional Edition that is commercially released.
+     * Upgrade an ASM instance or switch it to the Professional Edition.
      *
      * @param request - UpgradeMeshEditionPartiallyRequest
      *
@@ -7318,7 +7350,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the version of a Service Mesh (ASM) instance.
+     * Upgrades a Service Mesh instance.
      *
      * @param request - UpgradeMeshVersionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7361,7 +7393,7 @@ class Servicemesh extends OpenApiClient
     }
 
     /**
-     * Updates the version of a Service Mesh (ASM) instance.
+     * Upgrades a Service Mesh instance.
      *
      * @param request - UpgradeMeshVersionRequest
      *
