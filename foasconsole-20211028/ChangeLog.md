@@ -1,3 +1,10 @@
+2026-12-01 Version: 2.5.0
+- Support API CreateFlussInstance.
+- Support API DescribeFlussInstances.
+- Support API ModifyFlussInstanceSpec.
+- Support API TerminateHybridInstance.
+
+
 2026-11-27 Version: 2.4.2
 - Generated php 2021-10-28 for foasconsole.
 

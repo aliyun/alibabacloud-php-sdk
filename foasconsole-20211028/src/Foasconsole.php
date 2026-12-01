@@ -17,6 +17,9 @@ use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ConvertInstanceResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ConvertInstanceShrinkRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ConvertPrepayInstanceRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ConvertPrepayInstanceResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CreateFlussInstanceRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CreateFlussInstanceResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CreateFlussInstanceShrinkRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CreateInstanceRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CreateInstanceResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CreateInstanceShrinkRequest;
@@ -27,6 +30,8 @@ use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DeleteInstanceRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DeleteInstanceResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DeleteNamespaceRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DeleteNamespaceResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DescribeFlussInstancesRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DescribeFlussInstancesResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DescribeInstancesRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DescribeInstancesResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DescribeInstancesShrinkRequest;
@@ -47,6 +52,9 @@ use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyAiServiceProtectionRespo
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyElasticResourceSpecRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyElasticResourceSpecResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyElasticResourceSpecShrinkRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyFlussInstanceSpecRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyFlussInstanceSpecResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyFlussInstanceSpecShrinkRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyInstanceSpecRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyInstanceSpecResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyInstanceSpecShrinkRequest;
@@ -81,6 +89,8 @@ use AlibabaCloud\SDK\Foasconsole\V20211028\Models\RenewInstanceRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\RenewInstanceResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\TagResourcesRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\TagResourcesResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\TerminateHybridInstanceRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\TerminateHybridInstanceResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\UntagResourcesRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\UntagResourcesResponse;
 use Darabonba\GatewayPop\Client;
@@ -518,6 +528,113 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
+     * Creates a Fluss instance.
+     *
+     * @param tmpReq - CreateFlussInstanceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateFlussInstanceResponse
+     *
+     * @param CreateFlussInstanceRequest $tmpReq
+     * @param RuntimeOptions             $runtime
+     *
+     * @return CreateFlussInstanceResponse
+     */
+    public function createFlussInstanceWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateFlussInstanceShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->flussResourceSpec) {
+            $request->flussResourceSpecShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->flussResourceSpec, 'FlussResourceSpec', 'json');
+        }
+
+        if (null !== $tmpReq->vSwitchIds) {
+            $request->vSwitchIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->vSwitchIds, 'VSwitchIds', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->autoRenew) {
+            @$body['AutoRenew'] = $request->autoRenew;
+        }
+
+        if (null !== $request->duration) {
+            @$body['Duration'] = $request->duration;
+        }
+
+        if (null !== $request->flussResourceSpecShrink) {
+            @$body['FlussResourceSpec'] = $request->flussResourceSpecShrink;
+        }
+
+        if (null !== $request->ha) {
+            @$body['Ha'] = $request->ha;
+        }
+
+        if (null !== $request->instanceName) {
+            @$body['InstanceName'] = $request->instanceName;
+        }
+
+        if (null !== $request->pricingCycle) {
+            @$body['PricingCycle'] = $request->pricingCycle;
+        }
+
+        if (null !== $request->promotionCode) {
+            @$body['PromotionCode'] = $request->promotionCode;
+        }
+
+        if (null !== $request->region) {
+            @$body['Region'] = $request->region;
+        }
+
+        if (null !== $request->usePromotionCode) {
+            @$body['UsePromotionCode'] = $request->usePromotionCode;
+        }
+
+        if (null !== $request->vSwitchIdsShrink) {
+            @$body['VSwitchIds'] = $request->vSwitchIdsShrink;
+        }
+
+        if (null !== $request->vpcId) {
+            @$body['VpcId'] = $request->vpcId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateFlussInstance',
+            'version' => '2021-10-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateFlussInstanceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a Fluss instance.
+     *
+     * @param request - CreateFlussInstanceRequest
+     *
+     * @returns CreateFlussInstanceResponse
+     *
+     * @param CreateFlussInstanceRequest $request
+     *
+     * @return CreateFlussInstanceResponse
+     */
+    public function createFlussInstance($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createFlussInstanceWithOptions($request, $runtime);
+    }
+
+    /**
      * Creates a subscription or pay-as-you-go fully managed Flink workspace.
      *
      * @remarks
@@ -917,6 +1034,83 @@ class Foasconsole extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteNamespaceWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+     *
+     * @param request - DescribeFlussInstancesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeFlussInstancesResponse
+     *
+     * @param DescribeFlussInstancesRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return DescribeFlussInstancesResponse
+     */
+    public function describeFlussInstancesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->pageIndex) {
+            @$query['PageIndex'] = $request->pageIndex;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->region) {
+            @$query['Region'] = $request->region;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeFlussInstances',
+            'version' => '2021-10-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeFlussInstancesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+     *
+     * @param request - DescribeFlussInstancesRequest
+     *
+     * @returns DescribeFlussInstancesResponse
+     *
+     * @param DescribeFlussInstancesRequest $request
+     *
+     * @return DescribeFlussInstancesResponse
+     */
+    public function describeFlussInstances($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeFlussInstancesWithOptions($request, $runtime);
     }
 
     /**
@@ -1520,6 +1714,85 @@ class Foasconsole extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->modifyElasticResourceSpecWithOptions($request, $runtime);
+    }
+
+    /**
+     * Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+     *
+     * @param tmpReq - ModifyFlussInstanceSpecRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyFlussInstanceSpecResponse
+     *
+     * @param ModifyFlussInstanceSpecRequest $tmpReq
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ModifyFlussInstanceSpecResponse
+     */
+    public function modifyFlussInstanceSpecWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ModifyFlussInstanceSpecShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->flussResourceSpec) {
+            $request->flussResourceSpecShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->flussResourceSpec, 'FlussResourceSpec', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->flussResourceSpecShrink) {
+            @$body['FlussResourceSpec'] = $request->flussResourceSpecShrink;
+        }
+
+        if (null !== $request->instanceId) {
+            @$body['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->promotionCode) {
+            @$body['PromotionCode'] = $request->promotionCode;
+        }
+
+        if (null !== $request->region) {
+            @$body['Region'] = $request->region;
+        }
+
+        if (null !== $request->usePromotionCode) {
+            @$body['UsePromotionCode'] = $request->usePromotionCode;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyFlussInstanceSpec',
+            'version' => '2021-10-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyFlussInstanceSpecResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+     *
+     * @param request - ModifyFlussInstanceSpecRequest
+     *
+     * @returns ModifyFlussInstanceSpecResponse
+     *
+     * @param ModifyFlussInstanceSpecRequest $request
+     *
+     * @return ModifyFlussInstanceSpecResponse
+     */
+    public function modifyFlussInstanceSpec($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyFlussInstanceSpecWithOptions($request, $runtime);
     }
 
     /**
@@ -2672,6 +2945,67 @@ class Foasconsole extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->tagResourcesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+     *
+     * @param request - TerminateHybridInstanceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TerminateHybridInstanceResponse
+     *
+     * @param TerminateHybridInstanceRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return TerminateHybridInstanceResponse
+     */
+    public function terminateHybridInstanceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->region) {
+            @$query['Region'] = $request->region;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'TerminateHybridInstance',
+            'version' => '2021-10-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TerminateHybridInstanceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+     *
+     * @param request - TerminateHybridInstanceRequest
+     *
+     * @returns TerminateHybridInstanceResponse
+     *
+     * @param TerminateHybridInstanceRequest $request
+     *
+     * @return TerminateHybridInstanceResponse
+     */
+    public function terminateHybridInstance($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->terminateHybridInstanceWithOptions($request, $runtime);
     }
 
     /**
