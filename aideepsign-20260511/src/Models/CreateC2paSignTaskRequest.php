@@ -26,6 +26,11 @@ class CreateC2paSignTaskRequest extends Model
     /**
      * @var string
      */
+    public $cawgCredentialId;
+
+    /**
+     * @var string
+     */
     public $customAssertions;
 
     /**
@@ -66,6 +71,7 @@ class CreateC2paSignTaskRequest extends Model
         'allowOverwrite' => 'AllowOverwrite',
         'bucketName' => 'BucketName',
         'bucketRegionId' => 'BucketRegionId',
+        'cawgCredentialId' => 'CawgCredentialId',
         'customAssertions' => 'CustomAssertions',
         'fileUrl' => 'FileUrl',
         'objectKey' => 'ObjectKey',
@@ -94,6 +100,10 @@ class CreateC2paSignTaskRequest extends Model
 
         if (null !== $this->bucketRegionId) {
             $res['BucketRegionId'] = $this->bucketRegionId;
+        }
+
+        if (null !== $this->cawgCredentialId) {
+            $res['CawgCredentialId'] = $this->cawgCredentialId;
         }
 
         if (null !== $this->customAssertions) {
@@ -149,6 +159,10 @@ class CreateC2paSignTaskRequest extends Model
 
         if (isset($map['BucketRegionId'])) {
             $model->bucketRegionId = $map['BucketRegionId'];
+        }
+
+        if (isset($map['CawgCredentialId'])) {
+            $model->cawgCredentialId = $map['CawgCredentialId'];
         }
 
         if (isset($map['CustomAssertions'])) {
