@@ -1,3 +1,9 @@
+2026-12-02 Version: 1.1.4
+- Update API CreateDocParserJob: add request parameters Reserved.
+- Update API WebFetch: add request parameters Reserved.
+- Update API WebSearch: add request parameters Reserved.
+
+
 2026-11-05 Version: 1.1.3
 - Update API CreateDocParserJob: add request parameters DocumentStructure.
 

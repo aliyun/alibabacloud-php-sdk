@@ -19,14 +19,17 @@ use AlibabaCloud\SDK\DtsAI\V20260401\Models\AuthorizeFileUploadResponse;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\CreateDocParserJobAdvanceRequest;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\CreateDocParserJobRequest;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\CreateDocParserJobResponse;
+use AlibabaCloud\SDK\DtsAI\V20260401\Models\CreateDocParserJobShrinkRequest;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\DescribeDocParserJobResultRequest;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\DescribeDocParserJobResultResponse;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\DescribeDocParserJobStatusRequest;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\DescribeDocParserJobStatusResponse;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\WebFetchRequest;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\WebFetchResponse;
+use AlibabaCloud\SDK\DtsAI\V20260401\Models\WebFetchShrinkRequest;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\WebSearchRequest;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\WebSearchResponse;
+use AlibabaCloud\SDK\DtsAI\V20260401\Models\WebSearchShrinkRequest;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Exceptions\ClientException;
 use Darabonba\OpenApi\Models\Config;
@@ -170,7 +173,7 @@ class DtsAI extends OpenApiClient
     }
 
     /**
-     * Grants OSS PostObject direct upload authorization for callers to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
+     * Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
      *
      * @param Request - AuthorizeFileUploadRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -221,7 +224,7 @@ class DtsAI extends OpenApiClient
     }
 
     /**
-     * Grants OSS PostObject direct upload authorization for callers to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
+     * Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
      *
      * @param Request - AuthorizeFileUploadRequest
      *
@@ -242,22 +245,28 @@ class DtsAI extends OpenApiClient
      * Creates a document parsing task.
      *
      * @remarks
-     * - Region: Only China (Beijing) is supported.
+     * - Region: Only the China (Beijing) region is supported.
      * - Billing: Free to use during the public preview. No fees are charged.
      *
-     * @param Request - CreateDocParserJobRequest
+     * @param tmpReq - CreateDocParserJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns CreateDocParserJobResponse
      *
-     * @param CreateDocParserJobRequest $request
+     * @param CreateDocParserJobRequest $tmpReq
      * @param RuntimeOptions            $runtime
      *
      * @return CreateDocParserJobResponse
      */
-    public function createDocParserJobWithOptions($request, $runtime)
+    public function createDocParserJobWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new CreateDocParserJobShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->reserved) {
+            $request->reservedShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->reserved, 'Reserved', 'json');
+        }
+
         $query = [];
         if (null !== $request->agentName) {
             @$query['AgentName'] = $request->agentName;
@@ -347,6 +356,10 @@ class DtsAI extends OpenApiClient
             @$query['RegionId'] = $request->regionId;
         }
 
+        if (null !== $request->reservedShrink) {
+            @$query['Reserved'] = $request->reservedShrink;
+        }
+
         if (null !== $request->responseMode) {
             @$query['ResponseMode'] = $request->responseMode;
         }
@@ -381,7 +394,7 @@ class DtsAI extends OpenApiClient
      * Creates a document parsing task.
      *
      * @remarks
-     * - Region: Only China (Beijing) is supported.
+     * - Region: Only the China (Beijing) region is supported.
      * - Billing: Free to use during the public preview. No fees are charged.
      *
      * @param Request - CreateDocParserJobRequest
@@ -476,7 +489,7 @@ class DtsAI extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -484,7 +497,7 @@ class DtsAI extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $createDocParserJobReq->fileUrl = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -495,9 +508,9 @@ class DtsAI extends OpenApiClient
      * Retrieves the result of a document parsing task.
      *
      * @remarks
-     * - Region: Only China (Beijing) is supported.
-     * - Fees: Free of charge during the public preview period.
-     * - Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.
+     * - Region: Only the China (Beijing) region is supported.
+     * - Billing: Free to use during the public preview. No fees are charged.
+     * - Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.
      *
      * @param Request - DescribeDocParserJobResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -551,9 +564,9 @@ class DtsAI extends OpenApiClient
      * Retrieves the result of a document parsing task.
      *
      * @remarks
-     * - Region: Only China (Beijing) is supported.
-     * - Fees: Free of charge during the public preview period.
-     * - Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.
+     * - Region: Only the China (Beijing) region is supported.
+     * - Billing: Free to use during the public preview. No fees are charged.
+     * - Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.
      *
      * @param Request - DescribeDocParserJobResultRequest
      *
@@ -575,7 +588,7 @@ class DtsAI extends OpenApiClient
      *
      * @remarks
      * - Region: Only China (Beijing) is supported.
-     * - Fees: The service is free of charge during the public preview period.
+     * - Billing: Free of charge during the public preview.
      *
      * @param Request - DescribeDocParserJobStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -626,7 +639,7 @@ class DtsAI extends OpenApiClient
      *
      * @remarks
      * - Region: Only China (Beijing) is supported.
-     * - Fees: The service is free of charge during the public preview period.
+     * - Billing: Free of charge during the public preview.
      *
      * @param Request - DescribeDocParserJobStatusRequest
      *
@@ -647,28 +660,34 @@ class DtsAI extends OpenApiClient
      * Retrieves web page content.
      *
      * @remarks
-     * - Region: Only China (Beijing) is supported.
-     * - Fees: The service is free of charge during the public preview period.
+     * - Region: Only China North 2 (Beijing) is supported.
+     * - Billing: Free during the public preview. No fees are charged.
      * General notes:
-     * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instruction intent. Understanding deviations, omissions, or errors may occur.
-     * - The information returned by both features is sourced from third-party public networks. DTS does not verify, review, or endorse such content. The content does not represent the views or positions of DTS. The original source is responsible for its authenticity, accuracy, completeness, timeliness, and legality.
-     * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and retrieval results. DTS does not guarantee that the service is always available, uninterrupted, or error-free.
-     * - You are responsible for evaluating and assuming the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content independently and comply with applicable laws, regulations, and the terms and intellectual property requirements of third-party websites. You assume all liability for any losses or disputes arising from the use of the results.
-     * - The results do not constitute opinions or advice in professional fields such as law, medicine, finance, or investment. For significant matters, consult qualified professionals.
+     * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur.
+     * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality.
+     * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free.
+     * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+     * - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
      *
-     * @param Request - WebFetchRequest
+     * @param tmpReq - WebFetchRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns WebFetchResponse
      *
-     * @param WebFetchRequest $request
+     * @param WebFetchRequest $tmpReq
      * @param RuntimeOptions  $runtime
      *
      * @return WebFetchResponse
      */
-    public function webFetchWithOptions($request, $runtime)
+    public function webFetchWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new WebFetchShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->reserved) {
+            $request->reservedShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->reserved, 'Reserved', 'json');
+        }
+
         $query = [];
         if (null !== $request->agentName) {
             @$query['AgentName'] = $request->agentName;
@@ -680,6 +699,10 @@ class DtsAI extends OpenApiClient
 
         if (null !== $request->regionId) {
             @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->reservedShrink) {
+            @$query['Reserved'] = $request->reservedShrink;
         }
 
         if (null !== $request->url) {
@@ -708,14 +731,14 @@ class DtsAI extends OpenApiClient
      * Retrieves web page content.
      *
      * @remarks
-     * - Region: Only China (Beijing) is supported.
-     * - Fees: The service is free of charge during the public preview period.
+     * - Region: Only China North 2 (Beijing) is supported.
+     * - Billing: Free during the public preview. No fees are charged.
      * General notes:
-     * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instruction intent. Understanding deviations, omissions, or errors may occur.
-     * - The information returned by both features is sourced from third-party public networks. DTS does not verify, review, or endorse such content. The content does not represent the views or positions of DTS. The original source is responsible for its authenticity, accuracy, completeness, timeliness, and legality.
-     * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and retrieval results. DTS does not guarantee that the service is always available, uninterrupted, or error-free.
-     * - You are responsible for evaluating and assuming the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content independently and comply with applicable laws, regulations, and the terms and intellectual property requirements of third-party websites. You assume all liability for any losses or disputes arising from the use of the results.
-     * - The results do not constitute opinions or advice in professional fields such as law, medicine, finance, or investment. For significant matters, consult qualified professionals.
+     * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur.
+     * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality.
+     * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free.
+     * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+     * - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
      *
      * @param Request - WebFetchRequest
      *
@@ -733,32 +756,38 @@ class DtsAI extends OpenApiClient
     }
 
     /**
-     * Performs a web search.
+     * Searches the web.
      *
      * @remarks
-     * - Region: Only China (Beijing) is supported.
-     * - Fees: This feature is free of charge during the public preview period.
-     * - SLA: This feature is not covered by the DTS Service Level Agreement (SLA).
+     * - Region: Only China North 2 (Beijing) is supported.
+     * - Billing: Free to use during the public preview. No fees are charged.
+     * - SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
      * General notes:
-     * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on the intent of your instructions. Understanding deviations, omissions, or errors may occur.
-     * - The information returned by both features is sourced from third-party public networks. DTS does not verify, review, or endorse the information. The content does not represent the views or positions of DTS. The original source is responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content.
-     * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and retrieval results. DTS does not guarantee that the service is always available, uninterrupted, or error-free.
-     * - You are responsible for evaluating and assuming the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with applicable laws, regulations, and the terms and intellectual property requirements of third-party websites. You assume all liability for any losses or disputes arising from the use of the results.
-     * - The results do not constitute opinions or advice in professional fields such as law, medicine, finance, or investment. For significant matters, consult qualified professionals.
+     * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur.
+     * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content.
+     * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free.
+     * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+     * - The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
      *
-     * @param Request - WebSearchRequest
+     * @param tmpReq - WebSearchRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns WebSearchResponse
      *
-     * @param WebSearchRequest $request
+     * @param WebSearchRequest $tmpReq
      * @param RuntimeOptions   $runtime
      *
      * @return WebSearchResponse
      */
-    public function webSearchWithOptions($request, $runtime)
+    public function webSearchWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new WebSearchShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->reserved) {
+            $request->reservedShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->reserved, 'Reserved', 'json');
+        }
+
         $query = [];
         if (null !== $request->agentName) {
             @$query['AgentName'] = $request->agentName;
@@ -774,6 +803,10 @@ class DtsAI extends OpenApiClient
 
         if (null !== $request->regionId) {
             @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->reservedShrink) {
+            @$query['Reserved'] = $request->reservedShrink;
         }
 
         if (null !== $request->urlScopeDomains) {
@@ -803,18 +836,18 @@ class DtsAI extends OpenApiClient
     }
 
     /**
-     * Performs a web search.
+     * Searches the web.
      *
      * @remarks
-     * - Region: Only China (Beijing) is supported.
-     * - Fees: This feature is free of charge during the public preview period.
-     * - SLA: This feature is not covered by the DTS Service Level Agreement (SLA).
+     * - Region: Only China North 2 (Beijing) is supported.
+     * - Billing: Free to use during the public preview. No fees are charged.
+     * - SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
      * General notes:
-     * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on the intent of your instructions. Understanding deviations, omissions, or errors may occur.
-     * - The information returned by both features is sourced from third-party public networks. DTS does not verify, review, or endorse the information. The content does not represent the views or positions of DTS. The original source is responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content.
-     * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and retrieval results. DTS does not guarantee that the service is always available, uninterrupted, or error-free.
-     * - You are responsible for evaluating and assuming the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with applicable laws, regulations, and the terms and intellectual property requirements of third-party websites. You assume all liability for any losses or disputes arising from the use of the results.
-     * - The results do not constitute opinions or advice in professional fields such as law, medicine, finance, or investment. For significant matters, consult qualified professionals.
+     * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur.
+     * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content.
+     * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free.
+     * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+     * - The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
      *
      * @param Request - WebSearchRequest
      *
@@ -829,5 +862,25 @@ class DtsAI extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->webSearchWithOptions($request, $runtime);
+    }
+
+    /**
+     * @param string         $bucketName
+     * @param mixed[]        $form
+     * @param bool           $useAccelerate
+     * @param RuntimeOptions $runtime
+     *
+     * @return mixed[]
+     */
+    public function _uploadOSSObject($bucketName, $form, $useAccelerate, $runtime)
+    {
+        $ossPrivateUrl = $this->getOSSPrivateUrl($runtime);
+        if (null !== $ossPrivateUrl && '' != $ossPrivateUrl) {
+            return $this->postOSSObjectWithURL($ossPrivateUrl, $bucketName, $form, $runtime);
+        }
+
+        @$form['host'] = Utils::getEndpoint('' . @$form['host'], $useAccelerate, $this->_endpointType);
+
+        return $this->_postOSSObject($bucketName, $form, $runtime);
     }
 }

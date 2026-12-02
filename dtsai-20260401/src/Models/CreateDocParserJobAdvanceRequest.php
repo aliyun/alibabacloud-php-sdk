@@ -120,6 +120,11 @@ class CreateDocParserJobAdvanceRequest extends Model
     public $regionId;
 
     /**
+     * @var mixed[]
+     */
+    public $reserved;
+
+    /**
      * @var string
      */
     public $responseMode;
@@ -156,6 +161,7 @@ class CreateDocParserJobAdvanceRequest extends Model
         'outputFormat' => 'OutputFormat',
         'parseScene' => 'ParseScene',
         'regionId' => 'RegionId',
+        'reserved' => 'Reserved',
         'responseMode' => 'ResponseMode',
         'resultType' => 'ResultType',
         'tableFormat' => 'TableFormat',
@@ -163,6 +169,9 @@ class CreateDocParserJobAdvanceRequest extends Model
 
     public function validate()
     {
+        if (\is_array($this->reserved)) {
+            Model::validateArray($this->reserved);
+        }
         parent::validate();
     }
 
@@ -255,6 +264,15 @@ class CreateDocParserJobAdvanceRequest extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->reserved) {
+            if (\is_array($this->reserved)) {
+                $res['Reserved'] = [];
+                foreach ($this->reserved as $key1 => $value1) {
+                    $res['Reserved'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->responseMode) {
@@ -366,6 +384,15 @@ class CreateDocParserJobAdvanceRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['Reserved'])) {
+            if (!empty($map['Reserved'])) {
+                $model->reserved = [];
+                foreach ($map['Reserved'] as $key1 => $value1) {
+                    $model->reserved[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['ResponseMode'])) {
