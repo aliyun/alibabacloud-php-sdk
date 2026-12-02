@@ -68,6 +68,11 @@ class ModifyReplicationJobAttributeRequest extends Model
     /**
      * @var string
      */
+    public $launchParameters;
+
+    /**
+     * @var string
+     */
     public $launchTemplateId;
 
     /**
@@ -151,6 +156,7 @@ class ModifyReplicationJobAttributeRequest extends Model
         'instanceRamRole' => 'InstanceRamRole',
         'instanceType' => 'InstanceType',
         'jobId' => 'JobId',
+        'launchParameters' => 'LaunchParameters',
         'launchTemplateId' => 'LaunchTemplateId',
         'launchTemplateVersion' => 'LaunchTemplateVersion',
         'maxNumberOfImageToKeep' => 'MaxNumberOfImageToKeep',
@@ -231,6 +237,10 @@ class ModifyReplicationJobAttributeRequest extends Model
 
         if (null !== $this->jobId) {
             $res['JobId'] = $this->jobId;
+        }
+
+        if (null !== $this->launchParameters) {
+            $res['LaunchParameters'] = $this->launchParameters;
         }
 
         if (null !== $this->launchTemplateId) {
@@ -360,6 +370,10 @@ class ModifyReplicationJobAttributeRequest extends Model
 
         if (isset($map['JobId'])) {
             $model->jobId = $map['JobId'];
+        }
+
+        if (isset($map['LaunchParameters'])) {
+            $model->launchParameters = $map['LaunchParameters'];
         }
 
         if (isset($map['LaunchTemplateId'])) {

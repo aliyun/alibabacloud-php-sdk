@@ -53,6 +53,7 @@ use AlibabaCloud\SDK\Smc\V20190601\Models\TagResourcesRequest;
 use AlibabaCloud\SDK\Smc\V20190601\Models\TagResourcesResponse;
 use AlibabaCloud\SDK\Smc\V20190601\Models\UntagResourcesRequest;
 use AlibabaCloud\SDK\Smc\V20190601\Models\UntagResourcesResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -63,6 +64,9 @@ class Smc extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'smc';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'central';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('smc', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -93,7 +97,7 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Associates multiple migration sources with a workgroup.
+     * Associates a migration source with a workgroup.
      *
      * @remarks
      * A migration source can be associated with only one workgroup.
@@ -147,7 +151,7 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Associates multiple migration sources with a workgroup.
+     * Associates a migration source with a workgroup.
      *
      * @remarks
      * A migration source can be associated with only one workgroup.
@@ -171,7 +175,7 @@ class Smc extends OpenApiClient
      * Creates an activation code.
      *
      * @remarks
-     * If you want to import the information of migration sources by using an activation code, you can call this operation to create one.
+     * If you need an activation code to import a migration source, call this operation to create one.
      *
      * @param request - CreateAccessTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -233,7 +237,7 @@ class Smc extends OpenApiClient
      * Creates an activation code.
      *
      * @remarks
-     * If you want to import the information of migration sources by using an activation code, you can call this operation to create one.
+     * If you need an activation code to import a migration source, call this operation to create one.
      *
      * @param request - CreateAccessTokenRequest
      *
@@ -251,10 +255,10 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.
+     * Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.
      *
      * @remarks
-     * For more information about the limits and impacts of cross-zone migration, see [Cross-zone ECS instance migration](https://help.aliyun.com/document_detail/476797.html).
+     * For more information about the limits and effects of cross-zone migration, see [Cross-zone migration](https://help.aliyun.com/document_detail/476797.html).
      *
      * @param request - CreateCrossZoneMigrationJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -333,10 +337,10 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.
+     * Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.
      *
      * @remarks
-     * For more information about the limits and impacts of cross-zone migration, see [Cross-zone ECS instance migration](https://help.aliyun.com/document_detail/476797.html).
+     * For more information about the limits and effects of cross-zone migration, see [Cross-zone migration](https://help.aliyun.com/document_detail/476797.html).
      *
      * @param request - CreateCrossZoneMigrationJobRequest
      *
@@ -354,16 +358,16 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Creates a migration job for a source server.
+     * Creates a migration task for a migration source.
      *
      * @remarks
-     * ## Usage notes
-     * *   You can create migration jobs only for source servers that are in the Available state.
-     * *   Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.
-     * *   You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.
-     * *   If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
-     * *   If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.
-     * *   Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.
+     * ## Operation description
+     * - You can only create a migration task for a migration source that is in the Available state.
+     * - Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.
+     * - Each Alibaba Cloud account can create up to 1,000 migration tasks.
+     * - If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
+     * - If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.
+     * - The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.
      *
      * @param request - CreateReplicationJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -429,6 +433,10 @@ class Smc extends OpenApiClient
 
         if (null !== $request->jobType) {
             @$query['JobType'] = $request->jobType;
+        }
+
+        if (null !== $request->launchParameters) {
+            @$query['LaunchParameters'] = $request->launchParameters;
         }
 
         if (null !== $request->launchTemplateId) {
@@ -534,16 +542,16 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Creates a migration job for a source server.
+     * Creates a migration task for a migration source.
      *
      * @remarks
-     * ## Usage notes
-     * *   You can create migration jobs only for source servers that are in the Available state.
-     * *   Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.
-     * *   You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.
-     * *   If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
-     * *   If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.
-     * *   Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.
+     * ## Operation description
+     * - You can only create a migration task for a migration source that is in the Available state.
+     * - Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.
+     * - Each Alibaba Cloud account can create up to 1,000 migration tasks.
+     * - If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
+     * - If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.
+     * - The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.
      *
      * @param request - CreateReplicationJobRequest
      *
@@ -561,12 +569,12 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.
+     * Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.
      *
      * @remarks
-     *   You can create up to 50 workgroups within an Alibaba Cloud account.
-     * *   A workgroup can be associated with a maximum of 50 migration sources.
-     * *   A migration source can be associated with only one workgroup.
+     * - Each Alibaba Cloud account can create up to 50 workgroups.
+     * - A workgroup can be associated with up to 50 migration sources.
+     * - A migration source can be associated with only one workgroup.
      *
      * @param request - CreateWorkgroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -625,12 +633,12 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.
+     * Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.
      *
      * @remarks
-     *   You can create up to 50 workgroups within an Alibaba Cloud account.
-     * *   A workgroup can be associated with a maximum of 50 migration sources.
-     * *   A migration source can be associated with only one workgroup.
+     * - Each Alibaba Cloud account can create up to 50 workgroups.
+     * - A workgroup can be associated with up to 50 migration sources.
+     * - A migration source can be associated with only one workgroup.
      *
      * @param request - CreateWorkgroupRequest
      *
@@ -648,12 +656,12 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.
+     * Stops the periodic execution of a specified incremental migration job and completes the migration.
      *
      * @remarks
-     * ## Usage notes
-     * *   The incremental migration job must be in the Waiting state.
-     * *   After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the `SyncData` parameter. If you set the SyncData parameter to `false`, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to `true`, SMC performs a full data migration and releases intermediate resources before the migration job is complete.
+     * ## Description
+     * - The incremental migration job must be in the Waiting state.
+     * - When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is `false`, no more data is migrated. If `SyncData` is `true`, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.
      *
      * @param request - CutOverReplicationJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -704,12 +712,12 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.
+     * Stops the periodic execution of a specified incremental migration job and completes the migration.
      *
      * @remarks
-     * ## Usage notes
-     * *   The incremental migration job must be in the Waiting state.
-     * *   After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the `SyncData` parameter. If you set the SyncData parameter to `false`, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to `true`, SMC performs a full data migration and releases intermediate resources before the migration job is complete.
+     * ## Description
+     * - The incremental migration job must be in the Waiting state.
+     * - When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is `false`, no more data is migrated. If `SyncData` is `true`, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.
      *
      * @param request - CutOverReplicationJobRequest
      *
@@ -730,7 +738,7 @@ class Smc extends OpenApiClient
      * Deletes an activation code.
      *
      * @remarks
-     * You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.
+     * You can delete an activation code when it is no longer needed for importing migration sources or has expired.
      *
      * @param request - DeleteAccessTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -780,7 +788,7 @@ class Smc extends OpenApiClient
      * Deletes an activation code.
      *
      * @remarks
-     * You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.
+     * You can delete an activation code when it is no longer needed for importing migration sources or has expired.
      *
      * @param request - DeleteAccessTokenRequest
      *
@@ -798,12 +806,12 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Deletes a migration job.
+     * Deletes a migration task.
      *
      * @remarks
-     * ## Usage notes
-     * *   Deleted migration jobs cannot be restored.
-     * *   After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.
+     * ## Operation description
+     * - Deleted migration nodes cannot be recovered.
+     * - After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.
      *
      * @param request - DeleteReplicationJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -850,12 +858,12 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Deletes a migration job.
+     * Deletes a migration task.
      *
      * @remarks
-     * ## Usage notes
-     * *   Deleted migration jobs cannot be restored.
-     * *   After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.
+     * ## Operation description
+     * - Deleted migration nodes cannot be recovered.
+     * - After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.
      *
      * @param request - DeleteReplicationJobRequest
      *
@@ -876,9 +884,9 @@ class Smc extends OpenApiClient
      * Deletes a migration source.
      *
      * @remarks
-     * ## Usage notes
-     * *   If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.
-     * *   If a migration job is created for the migration source but the migration job is not in the Running state, you can set the `Force` parameter to true to delete the migration source.
+     * ## Operation description
+     * - You cannot delete a migration source if it is associated with a migration task in the Running state.
+     * - If a migration source is associated with a migration task in a state other than Running, you must set `Force=true` to delete the migration source.
      *
      * @param request - DeleteSourceServerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -932,9 +940,9 @@ class Smc extends OpenApiClient
      * Deletes a migration source.
      *
      * @remarks
-     * ## Usage notes
-     * *   If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.
-     * *   If a migration job is created for the migration source but the migration job is not in the Running state, you can set the `Force` parameter to true to delete the migration source.
+     * ## Operation description
+     * - You cannot delete a migration source if it is associated with a migration task in the Running state.
+     * - If a migration source is associated with a migration task in a state other than Running, you must set `Force=true` to delete the migration source.
      *
      * @param request - DeleteSourceServerRequest
      *
@@ -952,10 +960,10 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Deletes a workgroup.
+     * Deletes a workgroup if it is no longer needed.
      *
      * @remarks
-     * To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see [DeleteSourceServer](https://help.aliyun.com/document_detail/2402124.html).
+     * Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see [Delete a migration source](https://help.aliyun.com/document_detail/2402124.html).
      *
      * @param request - DeleteWorkgroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1002,10 +1010,10 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Deletes a workgroup.
+     * Deletes a workgroup if it is no longer needed.
      *
      * @remarks
-     * To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see [DeleteSourceServer](https://help.aliyun.com/document_detail/2402124.html).
+     * Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see [Delete a migration source](https://help.aliyun.com/document_detail/2402124.html).
      *
      * @param request - DeleteWorkgroupRequest
      *
@@ -1023,12 +1031,12 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Queries the details of migration jobs.
+     * Queries the details of one or more migration tasks.
      *
      * @remarks
-     * ## Usage notes
-     * *   You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.
-     * *   Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+     * ## Operation description
+     * - Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.
+     * - The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
      *
      * @param request - DescribeReplicationJobsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1119,12 +1127,12 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Queries the details of migration jobs.
+     * Queries the details of one or more migration tasks.
      *
      * @remarks
-     * ## Usage notes
-     * *   You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.
-     * *   Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+     * ## Operation description
+     * - Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.
+     * - The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
      *
      * @param request - DescribeReplicationJobsRequest
      *
@@ -1142,11 +1150,11 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Queries the information about one or more source servers.
+     * Queries the details of one or more migration sources.
      *
      * @remarks
-     * ## [](#)Usage notes
-     * You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.
+     * ## Operation description
+     * Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.
      *
      * @param request - DescribeSourceServersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1229,11 +1237,11 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Queries the information about one or more source servers.
+     * Queries the details of one or more migration sources.
      *
      * @remarks
-     * ## [](#)Usage notes
-     * You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.
+     * ## Operation description
+     * Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.
      *
      * @param request - DescribeSourceServersRequest
      *
@@ -1251,7 +1259,7 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.
+     * Queries the details of workgroups, including the workgroup names, descriptions, and alert information.
      *
      * @param request - DescribeWorkgroupsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1318,7 +1326,7 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.
+     * Queries the details of workgroups, including the workgroup names, descriptions, and alert information.
      *
      * @param request - DescribeWorkgroupsRequest
      *
@@ -1336,10 +1344,10 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Disables an activation code.
+     * You can call the DisableAccessToken operation to disable an activation code.
      *
      * @remarks
-     * To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.
+     * If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.
      *
      * @param request - DisableAccessTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1386,10 +1394,10 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Disables an activation code.
+     * You can call the DisableAccessToken operation to disable an activation code.
      *
      * @remarks
-     * To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.
+     * If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.
      *
      * @param request - DisableAccessTokenRequest
      *
@@ -1407,7 +1415,7 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.
+     * Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.
      *
      * @param request - DisassociateSourceServersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1458,7 +1466,7 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.
+     * Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.
      *
      * @param request - DisassociateSourceServersRequest
      *
@@ -1476,10 +1484,11 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Queries activation codes and the usage details of the activation codes.
+     * Queries the created activation codes and their usage.
      *
      * @remarks
-     * You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.
+     * Queries the created activation codes and their usage.
+     * The status of an activation code can be activated, unactivated, or expired.
      *
      * @param request - ListAccessTokensRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1534,10 +1543,11 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Queries activation codes and the usage details of the activation codes.
+     * Queries the created activation codes and their usage.
      *
      * @remarks
-     * You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.
+     * Queries the created activation codes and their usage.
+     * The status of an activation code can be activated, unactivated, or expired.
      *
      * @param request - ListAccessTokensRequest
      *
@@ -1555,7 +1565,7 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.
+     * Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.
      *
      * @param request - ListTagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1614,7 +1624,7 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.
+     * Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.
      *
      * @param request - ListTagResourcesRequest
      *
@@ -1632,14 +1642,14 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Modifies the parameters of a migration job.
+     * Modifies the attributes of a migration task.
      *
      * @remarks
-     * ## Usage notes
-     * Before you modify the parameters of a migration job, take note of the following information:
-     * *   The `Name` and `Description` parameters can be modified during the lifecycle of the migration job.
-     * *   The `Frequency` and `MaxNumberOfImageToKeep` parameters can be modified only before the migration job is executed or when the migration job is in the `Waiting` state.
-     * *   Other parameters can be modified only before the migration job is executed.
+     * ## Operation description
+     * Before you modify a migration task, read the following precautions:
+     * - You can modify the `Name` and `Description` parameters throughout the lifecycle of the migration task.
+     * - You can modify the `Frequency` and `MaxNumberOfImageToKeep` parameters only before the migration task is executed or when the task is in the `Waiting` state.
+     * - You can modify other parameters only before the migration task is executed.
      *
      * @param request - ModifyReplicationJobAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1697,6 +1707,10 @@ class Smc extends OpenApiClient
 
         if (null !== $request->jobId) {
             @$query['JobId'] = $request->jobId;
+        }
+
+        if (null !== $request->launchParameters) {
+            @$query['LaunchParameters'] = $request->launchParameters;
         }
 
         if (null !== $request->launchTemplateId) {
@@ -1778,14 +1792,14 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Modifies the parameters of a migration job.
+     * Modifies the attributes of a migration task.
      *
      * @remarks
-     * ## Usage notes
-     * Before you modify the parameters of a migration job, take note of the following information:
-     * *   The `Name` and `Description` parameters can be modified during the lifecycle of the migration job.
-     * *   The `Frequency` and `MaxNumberOfImageToKeep` parameters can be modified only before the migration job is executed or when the migration job is in the `Waiting` state.
-     * *   Other parameters can be modified only before the migration job is executed.
+     * ## Operation description
+     * Before you modify a migration task, read the following precautions:
+     * - You can modify the `Name` and `Description` parameters throughout the lifecycle of the migration task.
+     * - You can modify the `Frequency` and `MaxNumberOfImageToKeep` parameters only before the migration task is executed or when the task is in the `Waiting` state.
+     * - You can modify other parameters only before the migration task is executed.
      *
      * @param request - ModifyReplicationJobAttributeRequest
      *
@@ -1803,11 +1817,11 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Modifies the name and description of a migration source.
+     * The ModifySourceServerAttribute operation modifies the name and description of a migration source.
      *
      * @remarks
-     * ## Usage notes
-     * You can call this operation regardless of the status of the migration source.
+     * ## Description
+     * You can modify the name and description of a migration source regardless of its status.
      *
      * @param request - ModifySourceServerAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1862,11 +1876,11 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Modifies the name and description of a migration source.
+     * The ModifySourceServerAttribute operation modifies the name and description of a migration source.
      *
      * @remarks
-     * ## Usage notes
-     * You can call this operation regardless of the status of the migration source.
+     * ## Description
+     * You can modify the name and description of a migration source regardless of its status.
      *
      * @param request - ModifySourceServerAttributeRequest
      *
@@ -1957,11 +1971,11 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Starts a migration job.
+     * Starts a migration task.
      *
      * @remarks
-     * ## Usage notes
-     * This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.
+     * ## Operation description
+     * You can call this API operation to start a migration task only when the task is in the **Ready**, **Stopped**, or **InError** state.
      *
      * @param request - StartReplicationJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2008,11 +2022,11 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Starts a migration job.
+     * Starts a migration task.
      *
      * @remarks
-     * ## Usage notes
-     * This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.
+     * ## Operation description
+     * You can call this API operation to start a migration task only when the task is in the **Ready**, **Stopped**, or **InError** state.
      *
      * @param request - StartReplicationJobRequest
      *
@@ -2030,11 +2044,11 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Pauses a migration job.
+     * Stops a migration task.
      *
      * @remarks
-     * ## Usage notes
-     * You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.
+     * ## Operation description
+     * You can use this API operation to stop a migration task only when it is in the Running and Syncing state.
      *
      * @param request - StopReplicationJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2081,11 +2095,11 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Pauses a migration job.
+     * Stops a migration task.
      *
      * @remarks
-     * ## Usage notes
-     * You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.
+     * ## Operation description
+     * You can use this API operation to stop a migration task only when it is in the Running and Syncing state.
      *
      * @param request - StopReplicationJobRequest
      *
@@ -2103,12 +2117,12 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+     * Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
      *
      * @remarks
-     * ## Usage notes
-     * Up to 20 tags can be added to each SMC resource.
-     * Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.
+     * ## Operation description
+     * You can attach up to 20 tags to each SMC resource.
+     * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.
      *
      * @param request - TagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2163,12 +2177,12 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+     * Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
      *
      * @remarks
-     * ## Usage notes
-     * Up to 20 tags can be added to each SMC resource.
-     * Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.
+     * ## Operation description
+     * You can attach up to 20 tags to each SMC resource.
+     * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.
      *
      * @param request - TagResourcesRequest
      *
@@ -2186,10 +2200,10 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+     * Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
      *
      * @remarks
-     * You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.
+     * If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.
      *
      * @param request - UntagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2248,10 +2262,10 @@ class Smc extends OpenApiClient
     }
 
     /**
-     * Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+     * Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
      *
      * @remarks
-     * You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.
+     * If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.
      *
      * @param request - UntagResourcesRequest
      *

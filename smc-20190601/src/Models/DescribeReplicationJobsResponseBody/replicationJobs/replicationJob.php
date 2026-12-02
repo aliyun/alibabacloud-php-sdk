@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\Smc\V20190601\Models\DescribeReplicationJobsResponseB
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Smc\V20190601\Models\DescribeReplicationJobsResponseBody\replicationJobs\replicationJob\dataDisks;
 use AlibabaCloud\SDK\Smc\V20190601\Models\DescribeReplicationJobsResponseBody\replicationJobs\replicationJob\disks;
+use AlibabaCloud\SDK\Smc\V20190601\Models\DescribeReplicationJobsResponseBody\replicationJobs\replicationJob\launchCheckInstances;
 use AlibabaCloud\SDK\Smc\V20190601\Models\DescribeReplicationJobsResponseBody\replicationJobs\replicationJob\replicationJobRuns;
 use AlibabaCloud\SDK\Smc\V20190601\Models\DescribeReplicationJobsResponseBody\replicationJobs\replicationJob\systemDiskParts;
 use AlibabaCloud\SDK\Smc\V20190601\Models\DescribeReplicationJobsResponseBody\replicationJobs\replicationJob\tags;
@@ -102,6 +103,11 @@ class replicationJob extends Model
      * @var int
      */
     public $jobType;
+
+    /**
+     * @var launchCheckInstances
+     */
+    public $launchCheckInstances;
 
     /**
      * @var string
@@ -251,6 +257,7 @@ class replicationJob extends Model
         'instanceType' => 'InstanceType',
         'jobId' => 'JobId',
         'jobType' => 'JobType',
+        'launchCheckInstances' => 'LaunchCheckInstances',
         'launchTemplateId' => 'LaunchTemplateId',
         'launchTemplateVersion' => 'LaunchTemplateVersion',
         'licenseType' => 'LicenseType',
@@ -286,6 +293,9 @@ class replicationJob extends Model
         }
         if (null !== $this->disks) {
             $this->disks->validate();
+        }
+        if (null !== $this->launchCheckInstances) {
+            $this->launchCheckInstances->validate();
         }
         if (null !== $this->replicationJobRuns) {
             $this->replicationJobRuns->validate();
@@ -372,6 +382,10 @@ class replicationJob extends Model
 
         if (null !== $this->jobType) {
             $res['JobType'] = $this->jobType;
+        }
+
+        if (null !== $this->launchCheckInstances) {
+            $res['LaunchCheckInstances'] = null !== $this->launchCheckInstances ? $this->launchCheckInstances->toArray($noStream) : $this->launchCheckInstances;
         }
 
         if (null !== $this->launchTemplateId) {
@@ -559,6 +573,10 @@ class replicationJob extends Model
 
         if (isset($map['JobType'])) {
             $model->jobType = $map['JobType'];
+        }
+
+        if (isset($map['LaunchCheckInstances'])) {
+            $model->launchCheckInstances = launchCheckInstances::fromMap($map['LaunchCheckInstances']);
         }
 
         if (isset($map['LaunchTemplateId'])) {

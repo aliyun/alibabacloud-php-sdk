@@ -1,3 +1,9 @@
+2026-12-02 Version: 1.0.4
+- Update API CreateReplicationJob: add request parameters LaunchParameters.
+- Update API DescribeReplicationJobs: add response parameters Body.ReplicationJobs.$.LaunchCheckInstances.
+- Update API ModifyReplicationJobAttribute: add request parameters LaunchParameters.
+
+
 2025-09-17 Version: 1.0.3
 - Update API DescribeReplicationJobs: add response parameters Body.ReplicationJobs.$.WorkgroupId.
 

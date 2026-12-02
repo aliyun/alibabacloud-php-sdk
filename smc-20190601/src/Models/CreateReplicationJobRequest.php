@@ -80,6 +80,11 @@ class CreateReplicationJobRequest extends Model
     /**
      * @var string
      */
+    public $launchParameters;
+
+    /**
+     * @var string
+     */
     public $launchTemplateId;
 
     /**
@@ -195,6 +200,7 @@ class CreateReplicationJobRequest extends Model
         'instanceRamRole' => 'InstanceRamRole',
         'instanceType' => 'InstanceType',
         'jobType' => 'JobType',
+        'launchParameters' => 'LaunchParameters',
         'launchTemplateId' => 'LaunchTemplateId',
         'launchTemplateVersion' => 'LaunchTemplateVersion',
         'licenseType' => 'LicenseType',
@@ -295,6 +301,10 @@ class CreateReplicationJobRequest extends Model
 
         if (null !== $this->jobType) {
             $res['JobType'] = $this->jobType;
+        }
+
+        if (null !== $this->launchParameters) {
+            $res['LaunchParameters'] = $this->launchParameters;
         }
 
         if (null !== $this->launchTemplateId) {
@@ -463,6 +473,10 @@ class CreateReplicationJobRequest extends Model
 
         if (isset($map['JobType'])) {
             $model->jobType = $map['JobType'];
+        }
+
+        if (isset($map['LaunchParameters'])) {
+            $model->launchParameters = $map['LaunchParameters'];
         }
 
         if (isset($map['LaunchTemplateId'])) {
