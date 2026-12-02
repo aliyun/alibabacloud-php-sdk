@@ -17,9 +17,15 @@ class data extends Model
      * @var string
      */
     public $serialNumber;
+
+    /**
+     * @var string
+     */
+    public $uuid;
     protected $_name = [
         'errorCode' => 'ErrorCode',
         'serialNumber' => 'SerialNumber',
+        'uuid' => 'Uuid',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class data extends Model
 
         if (null !== $this->serialNumber) {
             $res['SerialNumber'] = $this->serialNumber;
+        }
+
+        if (null !== $this->uuid) {
+            $res['Uuid'] = $this->uuid;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class data extends Model
 
         if (isset($map['SerialNumber'])) {
             $model->serialNumber = $map['SerialNumber'];
+        }
+
+        if (isset($map['Uuid'])) {
+            $model->uuid = $map['Uuid'];
         }
 
         return $model;

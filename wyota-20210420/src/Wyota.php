@@ -13,10 +13,18 @@ use AlibabaCloud\SDK\Wyota\V20210420\Models\BindAccountLessLoginUserRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\BindAccountLessLoginUserResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\BindPasswordFreeLoginUserRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\BindPasswordFreeLoginUserResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\CloseFeedbackIssueRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\CloseFeedbackIssueResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\CreateUserInvitationCodeRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\CreateUserInvitationCodeResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteClientsRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteClientsResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteCustomResourceRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteCustomResourceResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteTerminalGroupRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteTerminalGroupResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteTerminalPolicyRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteTerminalPolicyResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DescribeClientsRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DescribeClientsResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\GetCustomResourceStatsRequest;
@@ -31,10 +39,15 @@ use AlibabaCloud\SDK\Wyota\V20210420\Models\ListVersionDistributionRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListVersionDistributionResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\SendOpsMessageToTerminalsRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\SendOpsMessageToTerminalsResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\SetLocationInfoRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\SetLocationInfoResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindAccountLessLoginUserRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindAccountLessLoginUserResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindCustomDomainRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindCustomDomainResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindPasswordFreeLoginUserRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindPasswordFreeLoginUserResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -45,6 +58,9 @@ class Wyota extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'wyota';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('wyota', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -350,14 +366,75 @@ class Wyota extends OpenApiClient
     }
 
     /**
+     * Closes a feedback record by issue ID and specifies the reason for closing.
+     *
+     * @param request - CloseFeedbackIssueRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CloseFeedbackIssueResponse
+     *
+     * @param CloseFeedbackIssueRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return CloseFeedbackIssueResponse
+     */
+    public function closeFeedbackIssueWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->closeReason) {
+            @$body['CloseReason'] = $request->closeReason;
+        }
+
+        if (null !== $request->issueId) {
+            @$body['IssueId'] = $request->issueId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CloseFeedbackIssue',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CloseFeedbackIssueResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Closes a feedback record by issue ID and specifies the reason for closing.
+     *
+     * @param request - CloseFeedbackIssueRequest
+     *
+     * @returns CloseFeedbackIssueResponse
+     *
+     * @param CloseFeedbackIssueRequest $request
+     *
+     * @return CloseFeedbackIssueResponse
+     */
+    public function closeFeedbackIssue($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->closeFeedbackIssueWithOptions($request, $runtime);
+    }
+
+    /**
      * Creates dedicated terminal management invitation codes for one or more users under the current Alibaba Cloud account, generates an eight-digit code for each user, and uniformly specifies the terminal group and validity period.
      *
      * @remarks
      * ## Usage notes
-     * - Call this operation over HTTPS POST, sign the request with an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
+     * - Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
      * - You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.
-     * - Users in a single request share the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
-     * - Both users and groups must already exist and belong to the current account. The group cannot be in a deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
+     * - Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
+     * - Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
      * - A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.
      * - The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.
      * - Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.
@@ -416,10 +493,10 @@ class Wyota extends OpenApiClient
      *
      * @remarks
      * ## Usage notes
-     * - Call this operation over HTTPS POST, sign the request with an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
+     * - Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
      * - You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.
-     * - Users in a single request share the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
-     * - Both users and groups must already exist and belong to the current account. The group cannot be in a deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
+     * - Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
+     * - Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
      * - A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.
      * - The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.
      * - Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.
@@ -441,7 +518,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Removes managed terminal devices by UUID.
+     * Removes endpoint devices from management based on their UUIDs.
      *
      * @param request - DeleteClientsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -493,7 +570,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Removes managed terminal devices by UUID.
+     * Removes endpoint devices from management based on their UUIDs.
      *
      * @param request - DeleteClientsRequest
      *
@@ -511,7 +588,186 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Queries information about all managed clients.
+     * Deletes a custom resource.
+     *
+     * @param request - DeleteCustomResourceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteCustomResourceResponse
+     *
+     * @param DeleteCustomResourceRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return DeleteCustomResourceResponse
+     */
+    public function deleteCustomResourceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->customResourceId) {
+            @$body['CustomResourceId'] = $request->customResourceId;
+        }
+
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteCustomResource',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteCustomResourceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a custom resource.
+     *
+     * @param request - DeleteCustomResourceRequest
+     *
+     * @returns DeleteCustomResourceResponse
+     *
+     * @param DeleteCustomResourceRequest $request
+     *
+     * @return DeleteCustomResourceResponse
+     */
+    public function deleteCustomResource($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteCustomResourceWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes a specified terminal group by terminal group ID.
+     *
+     * @param request - DeleteTerminalGroupRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteTerminalGroupResponse
+     *
+     * @param DeleteTerminalGroupRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return DeleteTerminalGroupResponse
+     */
+    public function deleteTerminalGroupWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        if (null !== $request->terminalGroupId) {
+            @$body['TerminalGroupId'] = $request->terminalGroupId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteTerminalGroup',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteTerminalGroupResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a specified terminal group by terminal group ID.
+     *
+     * @param request - DeleteTerminalGroupRequest
+     *
+     * @returns DeleteTerminalGroupResponse
+     *
+     * @param DeleteTerminalGroupRequest $request
+     *
+     * @return DeleteTerminalGroupResponse
+     */
+    public function deleteTerminalGroup($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteTerminalGroupWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes an endpoint policy.
+     *
+     * @param request - DeleteTerminalPolicyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteTerminalPolicyResponse
+     *
+     * @param DeleteTerminalPolicyRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return DeleteTerminalPolicyResponse
+     */
+    public function deleteTerminalPolicyWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->terminalPolicyId) {
+            @$body['TerminalPolicyId'] = $request->terminalPolicyId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteTerminalPolicy',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteTerminalPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes an endpoint policy.
+     *
+     * @param request - DeleteTerminalPolicyRequest
+     *
+     * @returns DeleteTerminalPolicyResponse
+     *
+     * @param DeleteTerminalPolicyRequest $request
+     *
+     * @return DeleteTerminalPolicyResponse
+     */
+    public function deleteTerminalPolicy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteTerminalPolicyWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the information of all managed clients.
      *
      * @param request - DescribeClientsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -611,7 +867,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Queries information about all managed clients.
+     * Queries the information of all managed clients.
      *
      * @param request - DescribeClientsRequest
      *
@@ -686,9 +942,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Retrieves or creates an invitation code for desktop device enrollment.
-     * Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
-     * Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.
+     * Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.
      *
      * @param request - GetOrCreateInvitationCodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -739,9 +993,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Retrieves or creates an invitation code for desktop device enrollment.
-     * Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
-     * Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.
+     * Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.
      *
      * @param request - GetOrCreateInvitationCodeRequest
      *
@@ -921,7 +1173,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Queries the version distribution of terminals.
+     * Queries the distribution of endpoint versions.
      *
      * @param request - ListVersionDistributionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -976,7 +1228,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Queries the version distribution of terminals.
+     * Queries the distribution of endpoint versions.
      *
      * @param request - ListVersionDistributionRequest
      *
@@ -1076,6 +1328,67 @@ class Wyota extends OpenApiClient
     }
 
     /**
+     * Sets the location remark.
+     *
+     * @param request - SetLocationInfoRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SetLocationInfoResponse
+     *
+     * @param SetLocationInfoRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return SetLocationInfoResponse
+     */
+    public function setLocationInfoWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->locationInfo) {
+            @$body['LocationInfo'] = $request->locationInfo;
+        }
+
+        if (null !== $request->serialNumber) {
+            @$body['SerialNumber'] = $request->serialNumber;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'SetLocationInfo',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SetLocationInfoResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Sets the location remark.
+     *
+     * @param request - SetLocationInfoRequest
+     *
+     * @returns SetLocationInfoResponse
+     *
+     * @param SetLocationInfoRequest $request
+     *
+     * @return SetLocationInfoResponse
+     */
+    public function setLocationInfo($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->setLocationInfoWithOptions($request, $runtime);
+    }
+
+    /**
      * 解绑免账号登录用户.
      *
      * @param request - UnbindAccountLessLoginUserRequest
@@ -1134,6 +1447,67 @@ class Wyota extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->unbindAccountLessLoginUserWithOptions($request, $runtime);
+    }
+
+    /**
+     * Dissociates the specified custom access domain name.
+     *
+     * @param request - UnbindCustomDomainRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UnbindCustomDomainResponse
+     *
+     * @param UnbindCustomDomainRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return UnbindCustomDomainResponse
+     */
+    public function unbindCustomDomainWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->customDomain) {
+            @$body['CustomDomain'] = $request->customDomain;
+        }
+
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UnbindCustomDomain',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UnbindCustomDomainResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Dissociates the specified custom access domain name.
+     *
+     * @param request - UnbindCustomDomainRequest
+     *
+     * @returns UnbindCustomDomainResponse
+     *
+     * @param UnbindCustomDomainRequest $request
+     *
+     * @return UnbindCustomDomainResponse
+     */
+    public function unbindCustomDomain($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->unbindCustomDomainWithOptions($request, $runtime);
     }
 
     /**

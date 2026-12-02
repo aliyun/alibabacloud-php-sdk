@@ -1,3 +1,13 @@
+2026-12-02 Version: 3.3.0
+- Support API CloseFeedbackIssue.
+- Support API DeleteCustomResource.
+- Support API DeleteTerminalGroup.
+- Support API DeleteTerminalPolicy.
+- Support API SetLocationInfo.
+- Support API UnbindCustomDomain.
+- Update API AddTerminals: add response parameters Body.Data.$.Uuid.
+
+
 2026-10-15 Version: 3.2.0
 - Support API CreateUserInvitationCode.
 
