@@ -30,6 +30,7 @@ use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\SubmitTranslationTask
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\UploadTranslationFileAdvanceRequest;
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\UploadTranslationFileRequest;
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\UploadTranslationFileResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Exceptions\ClientException;
 use Darabonba\OpenApi\Models\Config;
 use Darabonba\OpenApi\Models\OpenApiRequest;
@@ -42,6 +43,9 @@ class RealTranslationAgent extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'RealTranslationAgent';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->_endpointMap = [
             'public' => 'realtranslationagent.aliyuncs.com',
@@ -529,18 +533,18 @@ class RealTranslationAgent extends OpenApiClient
     }
 
     /**
-     * Submits a translation task. You can submit a new translation task by passing in a TaskId, or resubmit a historical task for translation by passing in a BaseTaskId. After successful submission, the translation task ID and current task status are returned. You can use the task ID to call subsequent operations to query translation progress and results.
+     * Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.
      *
      * @remarks
-     * *Billing description**
-     * This operation involves Credits consumption. Before submitting a translation task, ensure that your account has sufficient Credits balance. After calling `UploadTranslationFile`, you can check the `CreditsAvailable` field in the response to confirm whether your current balance meets the requirements of this translation task. For detailed billing information, refer to the `CreditBreakdown` field.
-     * **Task submission description**
-     * - To submit a new translation task, pass in the `TaskId` returned by the `UploadTranslationFile` operation.
-     * - To resubmit a historical task for translation, pass in the task ID of a previously submitted translation task, which is the `BaseTaskId`.
-     * - You must pass in either `TaskId` or `BaseTaskId`. You cannot pass in both at the same time.
+     * *Billing**
+     * This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call `UploadTranslationFile`, you can check the `CreditsAvailable` field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the `CreditBreakdown` field.
+     * **Task submission**
+     * - To submit a new translation task, specify the `TaskId` returned by the `UploadTranslationFile` operation.
+     * - To resubmit a historical task, specify the ID of a previously submitted translation task, which is `BaseTaskId`.
+     * - You must specify either `TaskId` or `BaseTaskId`, but not both.
      * **Precautions**
-     * - The `Style` parameter takes effect only when the translation file is a PPT file. Passing in this parameter for files in other formats has no effect.
-     * - For new tasks, you can obtain the list of available fonts from the `Fonts` field in the response of `UploadTranslationFile`. For retranslation of historical tasks, you can obtain the list of available fonts by calling the `GetTranslationTask` operation.
+     * - The `Style` parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.
+     * - For a new task, you can obtain the list of available fonts from the `Fonts` field in the response of `UploadTranslationFile`. For a resubmitted historical task, you can obtain the list of available fonts by calling the `GetTranslationTask` operation.
      *
      * @param tmpReq - SubmitTranslationTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -607,18 +611,18 @@ class RealTranslationAgent extends OpenApiClient
     }
 
     /**
-     * Submits a translation task. You can submit a new translation task by passing in a TaskId, or resubmit a historical task for translation by passing in a BaseTaskId. After successful submission, the translation task ID and current task status are returned. You can use the task ID to call subsequent operations to query translation progress and results.
+     * Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.
      *
      * @remarks
-     * *Billing description**
-     * This operation involves Credits consumption. Before submitting a translation task, ensure that your account has sufficient Credits balance. After calling `UploadTranslationFile`, you can check the `CreditsAvailable` field in the response to confirm whether your current balance meets the requirements of this translation task. For detailed billing information, refer to the `CreditBreakdown` field.
-     * **Task submission description**
-     * - To submit a new translation task, pass in the `TaskId` returned by the `UploadTranslationFile` operation.
-     * - To resubmit a historical task for translation, pass in the task ID of a previously submitted translation task, which is the `BaseTaskId`.
-     * - You must pass in either `TaskId` or `BaseTaskId`. You cannot pass in both at the same time.
+     * *Billing**
+     * This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call `UploadTranslationFile`, you can check the `CreditsAvailable` field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the `CreditBreakdown` field.
+     * **Task submission**
+     * - To submit a new translation task, specify the `TaskId` returned by the `UploadTranslationFile` operation.
+     * - To resubmit a historical task, specify the ID of a previously submitted translation task, which is `BaseTaskId`.
+     * - You must specify either `TaskId` or `BaseTaskId`, but not both.
      * **Precautions**
-     * - The `Style` parameter takes effect only when the translation file is a PPT file. Passing in this parameter for files in other formats has no effect.
-     * - For new tasks, you can obtain the list of available fonts from the `Fonts` field in the response of `UploadTranslationFile`. For retranslation of historical tasks, you can obtain the list of available fonts by calling the `GetTranslationTask` operation.
+     * - The `Style` parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.
+     * - For a new task, you can obtain the list of available fonts from the `Fonts` field in the response of `UploadTranslationFile`. For a resubmitted historical task, you can obtain the list of available fonts by calling the `GetTranslationTask` operation.
      *
      * @param Request - SubmitTranslationTaskRequest
      *
@@ -805,7 +809,7 @@ class RealTranslationAgent extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -813,10 +817,30 @@ class RealTranslationAgent extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $uploadTranslationFileReq->file = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
         return $this->uploadTranslationFileWithOptions($uploadTranslationFileReq, $runtime);
+    }
+
+    /**
+     * @param string         $bucketName
+     * @param mixed[]        $form
+     * @param bool           $useAccelerate
+     * @param RuntimeOptions $runtime
+     *
+     * @return mixed[]
+     */
+    public function _uploadOSSObject($bucketName, $form, $useAccelerate, $runtime)
+    {
+        $ossPrivateUrl = $this->getOSSPrivateUrl($runtime);
+        if (null !== $ossPrivateUrl && '' != $ossPrivateUrl) {
+            return $this->postOSSObjectWithURL($ossPrivateUrl, $bucketName, $form, $runtime);
+        }
+
+        @$form['host'] = Utils::getEndpoint('' . @$form['host'], $useAccelerate, $this->_endpointType);
+
+        return $this->_postOSSObject($bucketName, $form, $runtime);
     }
 }
