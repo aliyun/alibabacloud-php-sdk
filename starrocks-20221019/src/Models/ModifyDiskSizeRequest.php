@@ -14,6 +14,11 @@ class ModifyDiskSizeRequest extends Model
     public $autoPay;
 
     /**
+     * @var string
+     */
+    public $diskRole;
+
+    /**
      * @var bool
      */
     public $fastMode;
@@ -37,13 +42,20 @@ class ModifyDiskSizeRequest extends Model
      * @var int
      */
     public $target;
+
+    /**
+     * @var int
+     */
+    public $walTarget;
     protected $_name = [
         'autoPay' => 'AutoPay',
+        'diskRole' => 'DiskRole',
         'fastMode' => 'FastMode',
         'instanceId' => 'InstanceId',
         'nodeGroupId' => 'NodeGroupId',
         'promotionOptionNo' => 'PromotionOptionNo',
         'target' => 'Target',
+        'walTarget' => 'WalTarget',
     ];
 
     public function validate()
@@ -56,6 +68,10 @@ class ModifyDiskSizeRequest extends Model
         $res = [];
         if (null !== $this->autoPay) {
             $res['AutoPay'] = $this->autoPay;
+        }
+
+        if (null !== $this->diskRole) {
+            $res['DiskRole'] = $this->diskRole;
         }
 
         if (null !== $this->fastMode) {
@@ -78,6 +94,10 @@ class ModifyDiskSizeRequest extends Model
             $res['Target'] = $this->target;
         }
 
+        if (null !== $this->walTarget) {
+            $res['WalTarget'] = $this->walTarget;
+        }
+
         return $res;
     }
 
@@ -91,6 +111,10 @@ class ModifyDiskSizeRequest extends Model
         $model = new self();
         if (isset($map['AutoPay'])) {
             $model->autoPay = $map['AutoPay'];
+        }
+
+        if (isset($map['DiskRole'])) {
+            $model->diskRole = $map['DiskRole'];
         }
 
         if (isset($map['FastMode'])) {
@@ -111,6 +135,10 @@ class ModifyDiskSizeRequest extends Model
 
         if (isset($map['Target'])) {
             $model->target = $map['Target'];
+        }
+
+        if (isset($map['WalTarget'])) {
+            $model->walTarget = $map['WalTarget'];
         }
 
         return $model;

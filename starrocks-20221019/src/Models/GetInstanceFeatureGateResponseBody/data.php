@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Starrocks\V20221019\Models\GetInstanceFeatureGateResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Starrocks\V20221019\Models\GetInstanceFeatureGateResponseBody\data\managedKvVolumeSets;
 
 class data extends Model
 {
@@ -109,6 +110,21 @@ class data extends Model
     public $useComputeNode;
 
     /**
+     * @var string
+     */
+    public $kvComputeGroupUnavailableReason;
+
+    /**
+     * @var managedKvVolumeSets[]
+     */
+    public $managedKvVolumeSets;
+
+    /**
+     * @var string
+     */
+    public $multimodalComputeGroupUnavailableReason;
+
+    /**
      * @var bool
      */
     public $supportCompactionService;
@@ -121,7 +137,27 @@ class data extends Model
     /**
      * @var bool
      */
+    public $supportKvComputeGroup;
+
+    /**
+     * @var bool
+     */
     public $supportLoadBasedAutoScaling;
+
+    /**
+     * @var bool
+     */
+    public $supportMultimodalComputeGroup;
+
+    /**
+     * @var bool
+     */
+    public $supportSplitKvDisks;
+
+    /**
+     * @var string[]
+     */
+    public $supportedWarehouseTypes;
     protected $_name = [
         'consoleControlRestart' => 'ConsoleControlRestart',
         'enableManageMv' => 'EnableManageMv',
@@ -143,15 +179,28 @@ class data extends Model
         'supportModifyTimezone' => 'SupportModifyTimezone',
         'supportMultiAZ' => 'SupportMultiAZ',
         'useComputeNode' => 'UseComputeNode',
+        'kvComputeGroupUnavailableReason' => 'kvComputeGroupUnavailableReason',
+        'managedKvVolumeSets' => 'managedKvVolumeSets',
+        'multimodalComputeGroupUnavailableReason' => 'multimodalComputeGroupUnavailableReason',
         'supportCompactionService' => 'supportCompactionService',
         'supportCompactionServiceWhiteList' => 'supportCompactionServiceWhiteList',
+        'supportKvComputeGroup' => 'supportKvComputeGroup',
         'supportLoadBasedAutoScaling' => 'supportLoadBasedAutoScaling',
+        'supportMultimodalComputeGroup' => 'supportMultimodalComputeGroup',
+        'supportSplitKvDisks' => 'supportSplitKvDisks',
+        'supportedWarehouseTypes' => 'supportedWarehouseTypes',
     ];
 
     public function validate()
     {
         if (\is_array($this->supportAddConfigTypes)) {
             Model::validateArray($this->supportAddConfigTypes);
+        }
+        if (\is_array($this->managedKvVolumeSets)) {
+            Model::validateArray($this->managedKvVolumeSets);
+        }
+        if (\is_array($this->supportedWarehouseTypes)) {
+            Model::validateArray($this->supportedWarehouseTypes);
         }
         parent::validate();
     }
@@ -246,6 +295,25 @@ class data extends Model
             $res['UseComputeNode'] = $this->useComputeNode;
         }
 
+        if (null !== $this->kvComputeGroupUnavailableReason) {
+            $res['kvComputeGroupUnavailableReason'] = $this->kvComputeGroupUnavailableReason;
+        }
+
+        if (null !== $this->managedKvVolumeSets) {
+            if (\is_array($this->managedKvVolumeSets)) {
+                $res['managedKvVolumeSets'] = [];
+                $n1 = 0;
+                foreach ($this->managedKvVolumeSets as $item1) {
+                    $res['managedKvVolumeSets'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->multimodalComputeGroupUnavailableReason) {
+            $res['multimodalComputeGroupUnavailableReason'] = $this->multimodalComputeGroupUnavailableReason;
+        }
+
         if (null !== $this->supportCompactionService) {
             $res['supportCompactionService'] = $this->supportCompactionService;
         }
@@ -254,8 +322,31 @@ class data extends Model
             $res['supportCompactionServiceWhiteList'] = $this->supportCompactionServiceWhiteList;
         }
 
+        if (null !== $this->supportKvComputeGroup) {
+            $res['supportKvComputeGroup'] = $this->supportKvComputeGroup;
+        }
+
         if (null !== $this->supportLoadBasedAutoScaling) {
             $res['supportLoadBasedAutoScaling'] = $this->supportLoadBasedAutoScaling;
+        }
+
+        if (null !== $this->supportMultimodalComputeGroup) {
+            $res['supportMultimodalComputeGroup'] = $this->supportMultimodalComputeGroup;
+        }
+
+        if (null !== $this->supportSplitKvDisks) {
+            $res['supportSplitKvDisks'] = $this->supportSplitKvDisks;
+        }
+
+        if (null !== $this->supportedWarehouseTypes) {
+            if (\is_array($this->supportedWarehouseTypes)) {
+                $res['supportedWarehouseTypes'] = [];
+                $n1 = 0;
+                foreach ($this->supportedWarehouseTypes as $item1) {
+                    $res['supportedWarehouseTypes'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         return $res;
@@ -356,6 +447,25 @@ class data extends Model
             $model->useComputeNode = $map['UseComputeNode'];
         }
 
+        if (isset($map['kvComputeGroupUnavailableReason'])) {
+            $model->kvComputeGroupUnavailableReason = $map['kvComputeGroupUnavailableReason'];
+        }
+
+        if (isset($map['managedKvVolumeSets'])) {
+            if (!empty($map['managedKvVolumeSets'])) {
+                $model->managedKvVolumeSets = [];
+                $n1 = 0;
+                foreach ($map['managedKvVolumeSets'] as $item1) {
+                    $model->managedKvVolumeSets[$n1] = managedKvVolumeSets::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['multimodalComputeGroupUnavailableReason'])) {
+            $model->multimodalComputeGroupUnavailableReason = $map['multimodalComputeGroupUnavailableReason'];
+        }
+
         if (isset($map['supportCompactionService'])) {
             $model->supportCompactionService = $map['supportCompactionService'];
         }
@@ -364,8 +474,31 @@ class data extends Model
             $model->supportCompactionServiceWhiteList = $map['supportCompactionServiceWhiteList'];
         }
 
+        if (isset($map['supportKvComputeGroup'])) {
+            $model->supportKvComputeGroup = $map['supportKvComputeGroup'];
+        }
+
         if (isset($map['supportLoadBasedAutoScaling'])) {
             $model->supportLoadBasedAutoScaling = $map['supportLoadBasedAutoScaling'];
+        }
+
+        if (isset($map['supportMultimodalComputeGroup'])) {
+            $model->supportMultimodalComputeGroup = $map['supportMultimodalComputeGroup'];
+        }
+
+        if (isset($map['supportSplitKvDisks'])) {
+            $model->supportSplitKvDisks = $map['supportSplitKvDisks'];
+        }
+
+        if (isset($map['supportedWarehouseTypes'])) {
+            if (!empty($map['supportedWarehouseTypes'])) {
+                $model->supportedWarehouseTypes = [];
+                $n1 = 0;
+                foreach ($map['supportedWarehouseTypes'] as $item1) {
+                    $model->supportedWarehouseTypes[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         return $model;

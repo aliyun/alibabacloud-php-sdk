@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeInstancesResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeInstancesResponseBody\data\storageVolumes;
 use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeInstancesResponseBody\data\tags;
 use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeInstancesResponseBody\data\vSwitches;
 
@@ -171,6 +172,11 @@ class data extends Model
     public $sgId;
 
     /**
+     * @var storageVolumes[]
+     */
+    public $storageVolumes;
+
+    /**
      * @var tags[]
      */
     public $tags;
@@ -227,6 +233,7 @@ class data extends Model
         'runningTime' => 'RunningTime',
         'securityGroupManaged' => 'SecurityGroupManaged',
         'sgId' => 'SgId',
+        'storageVolumes' => 'StorageVolumes',
         'tags' => 'Tags',
         'vSwitches' => 'VSwitches',
         'version' => 'Version',
@@ -236,6 +243,9 @@ class data extends Model
 
     public function validate()
     {
+        if (\is_array($this->storageVolumes)) {
+            Model::validateArray($this->storageVolumes);
+        }
         if (\is_array($this->tags)) {
             Model::validateArray($this->tags);
         }
@@ -374,6 +384,17 @@ class data extends Model
 
         if (null !== $this->sgId) {
             $res['SgId'] = $this->sgId;
+        }
+
+        if (null !== $this->storageVolumes) {
+            if (\is_array($this->storageVolumes)) {
+                $res['StorageVolumes'] = [];
+                $n1 = 0;
+                foreach ($this->storageVolumes as $item1) {
+                    $res['StorageVolumes'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->tags) {
@@ -547,6 +568,17 @@ class data extends Model
 
         if (isset($map['SgId'])) {
             $model->sgId = $map['SgId'];
+        }
+
+        if (isset($map['StorageVolumes'])) {
+            if (!empty($map['StorageVolumes'])) {
+                $model->storageVolumes = [];
+                $n1 = 0;
+                foreach ($map['StorageVolumes'] as $item1) {
+                    $model->storageVolumes[$n1] = storageVolumes::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['Tags'])) {

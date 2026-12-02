@@ -11,6 +11,11 @@ class QueryModifyDiskNumberPriceRequest extends Model
     /**
      * @var string
      */
+    public $diskRole;
+
+    /**
+     * @var string
+     */
     public $instanceId;
 
     /**
@@ -28,6 +33,7 @@ class QueryModifyDiskNumberPriceRequest extends Model
      */
     public $target;
     protected $_name = [
+        'diskRole' => 'DiskRole',
         'instanceId' => 'InstanceId',
         'nodeGroupId' => 'NodeGroupId',
         'promotionOptionNo' => 'PromotionOptionNo',
@@ -42,6 +48,10 @@ class QueryModifyDiskNumberPriceRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->diskRole) {
+            $res['DiskRole'] = $this->diskRole;
+        }
+
         if (null !== $this->instanceId) {
             $res['InstanceId'] = $this->instanceId;
         }
@@ -69,6 +79,10 @@ class QueryModifyDiskNumberPriceRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DiskRole'])) {
+            $model->diskRole = $map['DiskRole'];
+        }
+
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
         }

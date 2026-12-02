@@ -6,6 +6,8 @@ namespace AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeNodeGroupsResponse
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeNodeGroupsResponseBody\data\nodeInfo;
+use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeNodeGroupsResponseBody\data\preferredScaleOutZone;
+use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeNodeGroupsResponseBody\data\scaleOutZones;
 use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeNodeGroupsResponseBody\data\tags;
 
 class data extends Model
@@ -171,9 +173,54 @@ class data extends Model
     public $targetElasticNodeNumber;
 
     /**
+     * @var int
+     */
+    public $walDiskNumber;
+
+    /**
+     * @var string
+     */
+    public $walStoragePerformanceLevel;
+
+    /**
+     * @var int
+     */
+    public $walStorageSize;
+
+    /**
      * @var string
      */
     public $zoneId;
+
+    /**
+     * @var string
+     */
+    public $dataStorageVolumeId;
+
+    /**
+     * @var bool
+     */
+    public $managedKvStorage;
+
+    /**
+     * @var preferredScaleOutZone
+     */
+    public $preferredScaleOutZone;
+
+    /**
+     * @var scaleOutZones[]
+     */
+    public $scaleOutZones;
+
+    /**
+     * @var string
+     */
+    public $walStorageVolumeId;
+
+    /**
+     * @var string
+     */
+    public $warehouseType;
     protected $_name = [
         'accountStatus' => 'AccountStatus',
         'architecture' => 'Architecture',
@@ -207,7 +254,16 @@ class data extends Model
         'storageSize' => 'StorageSize',
         'tags' => 'Tags',
         'targetElasticNodeNumber' => 'TargetElasticNodeNumber',
+        'walDiskNumber' => 'WalDiskNumber',
+        'walStoragePerformanceLevel' => 'WalStoragePerformanceLevel',
+        'walStorageSize' => 'WalStorageSize',
         'zoneId' => 'ZoneId',
+        'dataStorageVolumeId' => 'dataStorageVolumeId',
+        'managedKvStorage' => 'managedKvStorage',
+        'preferredScaleOutZone' => 'preferredScaleOutZone',
+        'scaleOutZones' => 'scaleOutZones',
+        'walStorageVolumeId' => 'walStorageVolumeId',
+        'warehouseType' => 'warehouseType',
     ];
 
     public function validate()
@@ -217,6 +273,12 @@ class data extends Model
         }
         if (\is_array($this->tags)) {
             Model::validateArray($this->tags);
+        }
+        if (null !== $this->preferredScaleOutZone) {
+            $this->preferredScaleOutZone->validate();
+        }
+        if (\is_array($this->scaleOutZones)) {
+            Model::validateArray($this->scaleOutZones);
         }
         parent::validate();
     }
@@ -366,8 +428,51 @@ class data extends Model
             $res['TargetElasticNodeNumber'] = $this->targetElasticNodeNumber;
         }
 
+        if (null !== $this->walDiskNumber) {
+            $res['WalDiskNumber'] = $this->walDiskNumber;
+        }
+
+        if (null !== $this->walStoragePerformanceLevel) {
+            $res['WalStoragePerformanceLevel'] = $this->walStoragePerformanceLevel;
+        }
+
+        if (null !== $this->walStorageSize) {
+            $res['WalStorageSize'] = $this->walStorageSize;
+        }
+
         if (null !== $this->zoneId) {
             $res['ZoneId'] = $this->zoneId;
+        }
+
+        if (null !== $this->dataStorageVolumeId) {
+            $res['dataStorageVolumeId'] = $this->dataStorageVolumeId;
+        }
+
+        if (null !== $this->managedKvStorage) {
+            $res['managedKvStorage'] = $this->managedKvStorage;
+        }
+
+        if (null !== $this->preferredScaleOutZone) {
+            $res['preferredScaleOutZone'] = null !== $this->preferredScaleOutZone ? $this->preferredScaleOutZone->toArray($noStream) : $this->preferredScaleOutZone;
+        }
+
+        if (null !== $this->scaleOutZones) {
+            if (\is_array($this->scaleOutZones)) {
+                $res['scaleOutZones'] = [];
+                $n1 = 0;
+                foreach ($this->scaleOutZones as $item1) {
+                    $res['scaleOutZones'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->walStorageVolumeId) {
+            $res['walStorageVolumeId'] = $this->walStorageVolumeId;
+        }
+
+        if (null !== $this->warehouseType) {
+            $res['warehouseType'] = $this->warehouseType;
         }
 
         return $res;
@@ -523,8 +628,51 @@ class data extends Model
             $model->targetElasticNodeNumber = $map['TargetElasticNodeNumber'];
         }
 
+        if (isset($map['WalDiskNumber'])) {
+            $model->walDiskNumber = $map['WalDiskNumber'];
+        }
+
+        if (isset($map['WalStoragePerformanceLevel'])) {
+            $model->walStoragePerformanceLevel = $map['WalStoragePerformanceLevel'];
+        }
+
+        if (isset($map['WalStorageSize'])) {
+            $model->walStorageSize = $map['WalStorageSize'];
+        }
+
         if (isset($map['ZoneId'])) {
             $model->zoneId = $map['ZoneId'];
+        }
+
+        if (isset($map['dataStorageVolumeId'])) {
+            $model->dataStorageVolumeId = $map['dataStorageVolumeId'];
+        }
+
+        if (isset($map['managedKvStorage'])) {
+            $model->managedKvStorage = $map['managedKvStorage'];
+        }
+
+        if (isset($map['preferredScaleOutZone'])) {
+            $model->preferredScaleOutZone = preferredScaleOutZone::fromMap($map['preferredScaleOutZone']);
+        }
+
+        if (isset($map['scaleOutZones'])) {
+            if (!empty($map['scaleOutZones'])) {
+                $model->scaleOutZones = [];
+                $n1 = 0;
+                foreach ($map['scaleOutZones'] as $item1) {
+                    $model->scaleOutZones[$n1] = scaleOutZones::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['walStorageVolumeId'])) {
+            $model->walStorageVolumeId = $map['walStorageVolumeId'];
+        }
+
+        if (isset($map['warehouseType'])) {
+            $model->warehouseType = $map['warehouseType'];
         }
 
         return $model;

@@ -11,6 +11,11 @@ class QueryModifyDiskSizePriceRequest extends Model
     /**
      * @var string
      */
+    public $diskRole;
+
+    /**
+     * @var string
+     */
     public $instanceId;
 
     /**
@@ -27,11 +32,18 @@ class QueryModifyDiskSizePriceRequest extends Model
      * @var int
      */
     public $target;
+
+    /**
+     * @var int
+     */
+    public $walTarget;
     protected $_name = [
+        'diskRole' => 'DiskRole',
         'instanceId' => 'InstanceId',
         'nodeGroupId' => 'NodeGroupId',
         'promotionOptionNo' => 'PromotionOptionNo',
         'target' => 'Target',
+        'walTarget' => 'WalTarget',
     ];
 
     public function validate()
@@ -42,6 +54,10 @@ class QueryModifyDiskSizePriceRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->diskRole) {
+            $res['DiskRole'] = $this->diskRole;
+        }
+
         if (null !== $this->instanceId) {
             $res['InstanceId'] = $this->instanceId;
         }
@@ -58,6 +74,10 @@ class QueryModifyDiskSizePriceRequest extends Model
             $res['Target'] = $this->target;
         }
 
+        if (null !== $this->walTarget) {
+            $res['WalTarget'] = $this->walTarget;
+        }
+
         return $res;
     }
 
@@ -69,6 +89,10 @@ class QueryModifyDiskSizePriceRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DiskRole'])) {
+            $model->diskRole = $map['DiskRole'];
+        }
+
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
         }
@@ -83,6 +107,10 @@ class QueryModifyDiskSizePriceRequest extends Model
 
         if (isset($map['Target'])) {
             $model->target = $map['Target'];
+        }
+
+        if (isset($map['WalTarget'])) {
+            $model->walTarget = $map['WalTarget'];
         }
 
         return $model;

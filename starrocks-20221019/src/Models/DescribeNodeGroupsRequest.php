@@ -15,6 +15,11 @@ class DescribeNodeGroupsRequest extends Model
     public $clusterId;
 
     /**
+     * @var bool
+     */
+    public $includeStorageVolumeIds;
+
+    /**
      * @var int
      */
     public $pageNumber;
@@ -55,6 +60,7 @@ class DescribeNodeGroupsRequest extends Model
     public $tags;
     protected $_name = [
         'clusterId' => 'ClusterId',
+        'includeStorageVolumeIds' => 'IncludeStorageVolumeIds',
         'pageNumber' => 'PageNumber',
         'pageSize' => 'PageSize',
         'componentType' => 'componentType',
@@ -81,6 +87,10 @@ class DescribeNodeGroupsRequest extends Model
         $res = [];
         if (null !== $this->clusterId) {
             $res['ClusterId'] = $this->clusterId;
+        }
+
+        if (null !== $this->includeStorageVolumeIds) {
+            $res['IncludeStorageVolumeIds'] = $this->includeStorageVolumeIds;
         }
 
         if (null !== $this->pageNumber) {
@@ -142,6 +152,10 @@ class DescribeNodeGroupsRequest extends Model
         $model = new self();
         if (isset($map['ClusterId'])) {
             $model->clusterId = $map['ClusterId'];
+        }
+
+        if (isset($map['IncludeStorageVolumeIds'])) {
+            $model->includeStorageVolumeIds = $map['IncludeStorageVolumeIds'];
         }
 
         if (isset($map['PageNumber'])) {

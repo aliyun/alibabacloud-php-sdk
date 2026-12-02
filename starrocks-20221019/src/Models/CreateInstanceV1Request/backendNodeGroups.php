@@ -24,6 +24,11 @@ class backendNodeGroups extends Model
     public $localStorageInstanceType;
 
     /**
+     * @var string
+     */
+    public $nodeGroupName;
+
+    /**
      * @var int
      */
     public $residentNodeNumber;
@@ -44,6 +49,26 @@ class backendNodeGroups extends Model
     public $storageSize;
 
     /**
+     * @var int
+     */
+    public $walDiskNumber;
+
+    /**
+     * @var string
+     */
+    public $walStoragePerformanceLevel;
+
+    /**
+     * @var int
+     */
+    public $walStorageSize;
+
+    /**
+     * @var string
+     */
+    public $warehouseType;
+
+    /**
      * @var string
      */
     public $zoneId;
@@ -51,10 +76,15 @@ class backendNodeGroups extends Model
         'cu' => 'cu',
         'diskNumber' => 'diskNumber',
         'localStorageInstanceType' => 'localStorageInstanceType',
+        'nodeGroupName' => 'nodeGroupName',
         'residentNodeNumber' => 'residentNodeNumber',
         'specType' => 'specType',
         'storagePerformanceLevel' => 'storagePerformanceLevel',
         'storageSize' => 'storageSize',
+        'walDiskNumber' => 'walDiskNumber',
+        'walStoragePerformanceLevel' => 'walStoragePerformanceLevel',
+        'walStorageSize' => 'walStorageSize',
+        'warehouseType' => 'warehouseType',
         'zoneId' => 'zoneId',
     ];
 
@@ -78,6 +108,10 @@ class backendNodeGroups extends Model
             $res['localStorageInstanceType'] = $this->localStorageInstanceType;
         }
 
+        if (null !== $this->nodeGroupName) {
+            $res['nodeGroupName'] = $this->nodeGroupName;
+        }
+
         if (null !== $this->residentNodeNumber) {
             $res['residentNodeNumber'] = $this->residentNodeNumber;
         }
@@ -92,6 +126,22 @@ class backendNodeGroups extends Model
 
         if (null !== $this->storageSize) {
             $res['storageSize'] = $this->storageSize;
+        }
+
+        if (null !== $this->walDiskNumber) {
+            $res['walDiskNumber'] = $this->walDiskNumber;
+        }
+
+        if (null !== $this->walStoragePerformanceLevel) {
+            $res['walStoragePerformanceLevel'] = $this->walStoragePerformanceLevel;
+        }
+
+        if (null !== $this->walStorageSize) {
+            $res['walStorageSize'] = $this->walStorageSize;
+        }
+
+        if (null !== $this->warehouseType) {
+            $res['warehouseType'] = $this->warehouseType;
         }
 
         if (null !== $this->zoneId) {
@@ -121,6 +171,10 @@ class backendNodeGroups extends Model
             $model->localStorageInstanceType = $map['localStorageInstanceType'];
         }
 
+        if (isset($map['nodeGroupName'])) {
+            $model->nodeGroupName = $map['nodeGroupName'];
+        }
+
         if (isset($map['residentNodeNumber'])) {
             $model->residentNodeNumber = $map['residentNodeNumber'];
         }
@@ -135,6 +189,22 @@ class backendNodeGroups extends Model
 
         if (isset($map['storageSize'])) {
             $model->storageSize = $map['storageSize'];
+        }
+
+        if (isset($map['walDiskNumber'])) {
+            $model->walDiskNumber = $map['walDiskNumber'];
+        }
+
+        if (isset($map['walStoragePerformanceLevel'])) {
+            $model->walStoragePerformanceLevel = $map['walStoragePerformanceLevel'];
+        }
+
+        if (isset($map['walStorageSize'])) {
+            $model->walStorageSize = $map['walStorageSize'];
+        }
+
+        if (isset($map['warehouseType'])) {
+            $model->warehouseType = $map['warehouseType'];
         }
 
         if (isset($map['zoneId'])) {

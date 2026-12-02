@@ -14,6 +14,11 @@ class ModifyDiskNumberRequest extends Model
     public $autoPay;
 
     /**
+     * @var string
+     */
+    public $diskRole;
+
+    /**
      * @var bool
      */
     public $fastMode;
@@ -39,6 +44,7 @@ class ModifyDiskNumberRequest extends Model
     public $target;
     protected $_name = [
         'autoPay' => 'AutoPay',
+        'diskRole' => 'DiskRole',
         'fastMode' => 'FastMode',
         'instanceId' => 'InstanceId',
         'nodeGroupId' => 'NodeGroupId',
@@ -56,6 +62,10 @@ class ModifyDiskNumberRequest extends Model
         $res = [];
         if (null !== $this->autoPay) {
             $res['AutoPay'] = $this->autoPay;
+        }
+
+        if (null !== $this->diskRole) {
+            $res['DiskRole'] = $this->diskRole;
         }
 
         if (null !== $this->fastMode) {
@@ -91,6 +101,10 @@ class ModifyDiskNumberRequest extends Model
         $model = new self();
         if (isset($map['AutoPay'])) {
             $model->autoPay = $map['AutoPay'];
+        }
+
+        if (isset($map['DiskRole'])) {
+            $model->diskRole = $map['DiskRole'];
         }
 
         if (isset($map['FastMode'])) {
