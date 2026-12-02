@@ -11,6 +11,11 @@ class ListNodeTypesResponseBody extends Model
     /**
      * @var NodeType[]
      */
+    public $hyperNodeTypes;
+
+    /**
+     * @var NodeType[]
+     */
     public $nodeTypes;
 
     /**
@@ -23,6 +28,7 @@ class ListNodeTypesResponseBody extends Model
      */
     public $statistics;
     protected $_name = [
+        'hyperNodeTypes' => 'HyperNodeTypes',
         'nodeTypes' => 'NodeTypes',
         'requestId' => 'RequestId',
         'statistics' => 'Statistics',
@@ -30,6 +36,9 @@ class ListNodeTypesResponseBody extends Model
 
     public function validate()
     {
+        if (\is_array($this->hyperNodeTypes)) {
+            Model::validateArray($this->hyperNodeTypes);
+        }
         if (\is_array($this->nodeTypes)) {
             Model::validateArray($this->nodeTypes);
         }
@@ -42,6 +51,17 @@ class ListNodeTypesResponseBody extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->hyperNodeTypes) {
+            if (\is_array($this->hyperNodeTypes)) {
+                $res['HyperNodeTypes'] = [];
+                $n1 = 0;
+                foreach ($this->hyperNodeTypes as $item1) {
+                    $res['HyperNodeTypes'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->nodeTypes) {
             if (\is_array($this->nodeTypes)) {
                 $res['NodeTypes'] = [];
@@ -79,6 +99,17 @@ class ListNodeTypesResponseBody extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['HyperNodeTypes'])) {
+            if (!empty($map['HyperNodeTypes'])) {
+                $model->hyperNodeTypes = [];
+                $n1 = 0;
+                foreach ($map['HyperNodeTypes'] as $item1) {
+                    $model->hyperNodeTypes[$n1] = NodeType::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['NodeTypes'])) {
             if (!empty($map['NodeTypes'])) {
                 $model->nodeTypes = [];

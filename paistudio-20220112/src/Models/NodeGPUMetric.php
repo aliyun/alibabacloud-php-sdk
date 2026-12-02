@@ -29,6 +29,16 @@ class NodeGPUMetric extends Model
     public $GPUType;
 
     /**
+     * @var string
+     */
+    public $hyperNodeName;
+
+    /**
+     * @var string
+     */
+    public $hyperNodeType;
+
+    /**
      * @var float
      */
     public $memoryUtil;
@@ -41,7 +51,17 @@ class NodeGPUMetric extends Model
     /**
      * @var string
      */
+    public $nodeName;
+
+    /**
+     * @var string
+     */
     public $nodeType;
+
+    /**
+     * @var int
+     */
+    public $podNum;
 
     /**
      * @var float
@@ -57,9 +77,13 @@ class NodeGPUMetric extends Model
         'GPUCount' => 'GPUCount',
         'GPUMetrics' => 'GPUMetrics',
         'GPUType' => 'GPUType',
+        'hyperNodeName' => 'HyperNodeName',
+        'hyperNodeType' => 'HyperNodeType',
         'memoryUtil' => 'MemoryUtil',
         'nodeId' => 'NodeId',
+        'nodeName' => 'NodeName',
         'nodeType' => 'NodeType',
+        'podNum' => 'PodNum',
         'totalMemory' => 'TotalMemory',
         'usedMemory' => 'UsedMemory',
     ];
@@ -98,6 +122,14 @@ class NodeGPUMetric extends Model
             $res['GPUType'] = $this->GPUType;
         }
 
+        if (null !== $this->hyperNodeName) {
+            $res['HyperNodeName'] = $this->hyperNodeName;
+        }
+
+        if (null !== $this->hyperNodeType) {
+            $res['HyperNodeType'] = $this->hyperNodeType;
+        }
+
         if (null !== $this->memoryUtil) {
             $res['MemoryUtil'] = $this->memoryUtil;
         }
@@ -106,8 +138,16 @@ class NodeGPUMetric extends Model
             $res['NodeId'] = $this->nodeId;
         }
 
+        if (null !== $this->nodeName) {
+            $res['NodeName'] = $this->nodeName;
+        }
+
         if (null !== $this->nodeType) {
             $res['NodeType'] = $this->nodeType;
+        }
+
+        if (null !== $this->podNum) {
+            $res['PodNum'] = $this->podNum;
         }
 
         if (null !== $this->totalMemory) {
@@ -152,6 +192,14 @@ class NodeGPUMetric extends Model
             $model->GPUType = $map['GPUType'];
         }
 
+        if (isset($map['HyperNodeName'])) {
+            $model->hyperNodeName = $map['HyperNodeName'];
+        }
+
+        if (isset($map['HyperNodeType'])) {
+            $model->hyperNodeType = $map['HyperNodeType'];
+        }
+
         if (isset($map['MemoryUtil'])) {
             $model->memoryUtil = $map['MemoryUtil'];
         }
@@ -160,8 +208,16 @@ class NodeGPUMetric extends Model
             $model->nodeId = $map['NodeId'];
         }
 
+        if (isset($map['NodeName'])) {
+            $model->nodeName = $map['NodeName'];
+        }
+
         if (isset($map['NodeType'])) {
             $model->nodeType = $map['NodeType'];
+        }
+
+        if (isset($map['PodNum'])) {
+            $model->podNum = $map['PodNum'];
         }
 
         if (isset($map['TotalMemory'])) {

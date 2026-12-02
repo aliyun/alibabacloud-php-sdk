@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\PaiStudio\V20220112\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\PaiStudio\V20220112\Models\CacheService\settings;
 
 class CacheService extends Model
 {
@@ -49,12 +50,17 @@ class CacheService extends Model
     public $quotaId;
 
     /**
+     * @var settings
+     */
+    public $settings;
+
+    /**
      * @var string
      */
     public $status;
 
     /**
-     * @var string
+     * @var bool
      */
     public $supportRDMA;
 
@@ -86,6 +92,7 @@ class CacheService extends Model
         'isSharded' => 'IsSharded',
         'networkType' => 'NetworkType',
         'quotaId' => 'QuotaId',
+        'settings' => 'Settings',
         'status' => 'Status',
         'supportRDMA' => 'SupportRDMA',
         'supportedClientQuotaIds' => 'SupportedClientQuotaIds',
@@ -98,6 +105,9 @@ class CacheService extends Model
     {
         if (\is_array($this->cacheInfos)) {
             Model::validateArray($this->cacheInfos);
+        }
+        if (null !== $this->settings) {
+            $this->settings->validate();
         }
         if (\is_array($this->supportedClientQuotaIds)) {
             Model::validateArray($this->supportedClientQuotaIds);
@@ -148,6 +158,10 @@ class CacheService extends Model
 
         if (null !== $this->quotaId) {
             $res['QuotaId'] = $this->quotaId;
+        }
+
+        if (null !== $this->settings) {
+            $res['Settings'] = null !== $this->settings ? $this->settings->toArray($noStream) : $this->settings;
         }
 
         if (null !== $this->status) {
@@ -229,6 +243,10 @@ class CacheService extends Model
 
         if (isset($map['QuotaId'])) {
             $model->quotaId = $map['QuotaId'];
+        }
+
+        if (isset($map['Settings'])) {
+            $model->settings = settings::fromMap($map['Settings']);
         }
 
         if (isset($map['Status'])) {

@@ -21,6 +21,11 @@ class GPUMetric extends Model
     /**
      * @var int
      */
+    public $podNum;
+
+    /**
+     * @var int
+     */
     public $status;
 
     /**
@@ -30,6 +35,7 @@ class GPUMetric extends Model
     protected $_name = [
         'index' => 'Index',
         'model' => 'Model',
+        'podNum' => 'PodNum',
         'status' => 'Status',
         'usageRate' => 'UsageRate',
     ];
@@ -48,6 +54,10 @@ class GPUMetric extends Model
 
         if (null !== $this->model) {
             $res['Model'] = $this->model;
+        }
+
+        if (null !== $this->podNum) {
+            $res['PodNum'] = $this->podNum;
         }
 
         if (null !== $this->status) {
@@ -75,6 +85,10 @@ class GPUMetric extends Model
 
         if (isset($map['Model'])) {
             $model->model = $map['Model'];
+        }
+
+        if (isset($map['PodNum'])) {
+            $model->podNum = $map['PodNum'];
         }
 
         if (isset($map['Status'])) {
