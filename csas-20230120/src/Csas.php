@@ -13652,7 +13652,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Updates a device label.
+     * Updates a device tag.
      *
      * @param tmpReq - UpdateDeviceGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13713,7 +13713,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Updates a device label.
+     * Updates a device tag.
      *
      * @param request - UpdateDeviceGroupRequest
      *

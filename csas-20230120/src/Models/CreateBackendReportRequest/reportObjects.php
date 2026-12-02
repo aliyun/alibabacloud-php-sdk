@@ -16,6 +16,11 @@ class reportObjects extends Model
     /**
      * @var string
      */
+    public $channelId;
+
+    /**
+     * @var string
+     */
     public $devType;
 
     /**
@@ -44,6 +49,7 @@ class reportObjects extends Model
     public $softwareId;
     protected $_name = [
         'applicationId' => 'ApplicationId',
+        'channelId' => 'ChannelId',
         'devType' => 'DevType',
         'deviceType' => 'DeviceType',
         'fileMd5' => 'FileMd5',
@@ -62,6 +68,10 @@ class reportObjects extends Model
         $res = [];
         if (null !== $this->applicationId) {
             $res['ApplicationId'] = $this->applicationId;
+        }
+
+        if (null !== $this->channelId) {
+            $res['ChannelId'] = $this->channelId;
         }
 
         if (null !== $this->devType) {
@@ -101,6 +111,10 @@ class reportObjects extends Model
         $model = new self();
         if (isset($map['ApplicationId'])) {
             $model->applicationId = $map['ApplicationId'];
+        }
+
+        if (isset($map['ChannelId'])) {
+            $model->channelId = $map['ChannelId'];
         }
 
         if (isset($map['DevType'])) {
