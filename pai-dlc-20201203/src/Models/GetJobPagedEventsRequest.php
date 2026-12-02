@@ -1,0 +1,146 @@
+<?php
+
+// This file is auto-generated, don't edit it. Thanks.
+
+namespace AlibabaCloud\SDK\Paidlc\V20201203\Models;
+
+use AlibabaCloud\Dara\Model;
+
+class GetJobPagedEventsRequest extends Model
+{
+    /**
+     * @var string
+     */
+    public $endTime;
+
+    /**
+     * @var string
+     */
+    public $keyWords;
+
+    /**
+     * @var int
+     */
+    public $maxLines;
+
+    /**
+     * @var int
+     */
+    public $offset;
+
+    /**
+     * @var string
+     */
+    public $pods;
+
+    /**
+     * @var bool
+     */
+    public $reverse;
+
+    /**
+     * @var string
+     */
+    public $startTime;
+
+    /**
+     * @var string
+     */
+    public $token;
+    protected $_name = [
+        'endTime' => 'EndTime',
+        'keyWords' => 'KeyWords',
+        'maxLines' => 'MaxLines',
+        'offset' => 'Offset',
+        'pods' => 'Pods',
+        'reverse' => 'Reverse',
+        'startTime' => 'StartTime',
+        'token' => 'Token',
+    ];
+
+    public function validate()
+    {
+        parent::validate();
+    }
+
+    public function toArray($noStream = false)
+    {
+        $res = [];
+        if (null !== $this->endTime) {
+            $res['EndTime'] = $this->endTime;
+        }
+
+        if (null !== $this->keyWords) {
+            $res['KeyWords'] = $this->keyWords;
+        }
+
+        if (null !== $this->maxLines) {
+            $res['MaxLines'] = $this->maxLines;
+        }
+
+        if (null !== $this->offset) {
+            $res['Offset'] = $this->offset;
+        }
+
+        if (null !== $this->pods) {
+            $res['Pods'] = $this->pods;
+        }
+
+        if (null !== $this->reverse) {
+            $res['Reverse'] = $this->reverse;
+        }
+
+        if (null !== $this->startTime) {
+            $res['StartTime'] = $this->startTime;
+        }
+
+        if (null !== $this->token) {
+            $res['Token'] = $this->token;
+        }
+
+        return $res;
+    }
+
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
+    public static function fromMap($map = [])
+    {
+        $model = new self();
+        if (isset($map['EndTime'])) {
+            $model->endTime = $map['EndTime'];
+        }
+
+        if (isset($map['KeyWords'])) {
+            $model->keyWords = $map['KeyWords'];
+        }
+
+        if (isset($map['MaxLines'])) {
+            $model->maxLines = $map['MaxLines'];
+        }
+
+        if (isset($map['Offset'])) {
+            $model->offset = $map['Offset'];
+        }
+
+        if (isset($map['Pods'])) {
+            $model->pods = $map['Pods'];
+        }
+
+        if (isset($map['Reverse'])) {
+            $model->reverse = $map['Reverse'];
+        }
+
+        if (isset($map['StartTime'])) {
+            $model->startTime = $map['StartTime'];
+        }
+
+        if (isset($map['Token'])) {
+            $model->token = $map['Token'];
+        }
+
+        return $model;
+    }
+}

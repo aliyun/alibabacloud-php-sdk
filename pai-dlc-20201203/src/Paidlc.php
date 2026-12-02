@@ -29,6 +29,10 @@ use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobEventsRequest;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobEventsResponse;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobMetricsRequest;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobMetricsResponse;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobPagedEventsRequest;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobPagedEventsResponse;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobPagedLogsRequest;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobPagedLogsResponse;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobRequest;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobResponse;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobSanityCheckResultRequest;
@@ -37,10 +41,18 @@ use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobTemplateRequest;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobTemplateResponse;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetMetricsRequest;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetMetricsResponse;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodContextEventsRequest;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodContextEventsResponse;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodContextLogsRequest;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodContextLogsResponse;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodEventsRequest;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodEventsResponse;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodLogsRequest;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodLogsResponse;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodPagedEventsRequest;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodPagedEventsResponse;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodPagedLogsRequest;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetPodPagedLogsResponse;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetRayDashboardRequest;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetRayDashboardResponse;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetRayHistoryServerRequest;
@@ -619,7 +631,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Creates a TensorBoard by using a node or a specified datasource config.
+     * Creates a TensorBoard instance by using a node or a specified datasource config.
      *
      * @param request - CreateTensorboardRequest
      * @param headers - map
@@ -737,7 +749,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Creates a TensorBoard by using a node or a specified datasource config.
+     * Creates a TensorBoard instance by using a node or a specified datasource config.
      *
      * @param request - CreateTensorboardRequest
      *
@@ -995,7 +1007,7 @@ class Paidlc extends OpenApiClient
      * Retrieves the dashboard URL of a DLC job if it exists.
      *
      * @remarks
-     * Before you call this API operation, make sure that you fully understand the billing method and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+     * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
      *
      * @param request - GetDashboardRequest
      * @param headers - map
@@ -1045,7 +1057,7 @@ class Paidlc extends OpenApiClient
      * Retrieves the dashboard URL of a DLC job if it exists.
      *
      * @remarks
-     * Before you call this API operation, make sure that you fully understand the billing method and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+     * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
      *
      * @param request - GetDashboardRequest
      *
@@ -1128,7 +1140,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves system events for a job.
+     * Retrieves the system events of a job.
      *
      * @param request - GetJobEventsRequest
      * @param headers - map
@@ -1179,7 +1191,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves system events for a job.
+     * Retrieves the system events of a job.
      *
      * @param request - GetJobEventsRequest
      *
@@ -1280,7 +1292,209 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the results of a specific computing power health check for a DLC job.
+     * Queries the system events of a job by page.
+     *
+     * @param request - GetJobPagedEventsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetJobPagedEventsResponse
+     *
+     * @param string                   $JobId
+     * @param GetJobPagedEventsRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetJobPagedEventsResponse
+     */
+    public function getJobPagedEventsWithOptions($JobId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->keyWords) {
+            @$query['KeyWords'] = $request->keyWords;
+        }
+
+        if (null !== $request->maxLines) {
+            @$query['MaxLines'] = $request->maxLines;
+        }
+
+        if (null !== $request->offset) {
+            @$query['Offset'] = $request->offset;
+        }
+
+        if (null !== $request->pods) {
+            @$query['Pods'] = $request->pods;
+        }
+
+        if (null !== $request->reverse) {
+            @$query['Reverse'] = $request->reverse;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->token) {
+            @$query['Token'] = $request->token;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetJobPagedEvents',
+            'version' => '2020-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/jobs/' . Url::percentEncode($JobId) . '/pagedevents',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetJobPagedEventsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the system events of a job by page.
+     *
+     * @param request - GetJobPagedEventsRequest
+     *
+     * @returns GetJobPagedEventsResponse
+     *
+     * @param string                   $JobId
+     * @param GetJobPagedEventsRequest $request
+     *
+     * @return GetJobPagedEventsResponse
+     */
+    public function getJobPagedEvents($JobId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getJobPagedEventsWithOptions($JobId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves paginated task-level aggregated logs.
+     *
+     * @remarks
+     * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+     * >Notice: The total length of parameters for the CreateJob operation (including system-generated parameters) must not exceed 65,536 bytes.
+     *
+     * @param request - GetJobPagedLogsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetJobPagedLogsResponse
+     *
+     * @param string                 $JobId
+     * @param GetJobPagedLogsRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetJobPagedLogsResponse
+     */
+    public function getJobPagedLogsWithOptions($JobId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->containers) {
+            @$query['Containers'] = $request->containers;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->ignoreTruncate) {
+            @$query['IgnoreTruncate'] = $request->ignoreTruncate;
+        }
+
+        if (null !== $request->keyWords) {
+            @$query['KeyWords'] = $request->keyWords;
+        }
+
+        if (null !== $request->maxLines) {
+            @$query['MaxLines'] = $request->maxLines;
+        }
+
+        if (null !== $request->offset) {
+            @$query['Offset'] = $request->offset;
+        }
+
+        if (null !== $request->pods) {
+            @$query['Pods'] = $request->pods;
+        }
+
+        if (null !== $request->reverse) {
+            @$query['Reverse'] = $request->reverse;
+        }
+
+        if (null !== $request->source) {
+            @$query['Source'] = $request->source;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->token) {
+            @$query['Token'] = $request->token;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetJobPagedLogs',
+            'version' => '2020-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/jobs/' . Url::percentEncode($JobId) . '/pagedlogs',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetJobPagedLogsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves paginated task-level aggregated logs.
+     *
+     * @remarks
+     * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+     * >Notice: The total length of parameters for the CreateJob operation (including system-generated parameters) must not exceed 65,536 bytes.
+     *
+     * @param request - GetJobPagedLogsRequest
+     *
+     * @returns GetJobPagedLogsResponse
+     *
+     * @param string                 $JobId
+     * @param GetJobPagedLogsRequest $request
+     *
+     * @return GetJobPagedLogsResponse
+     */
+    public function getJobPagedLogs($JobId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getJobPagedLogsWithOptions($JobId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves a specific computing power health check result for a DLC job.
      *
      * @param request - GetJobSanityCheckResultRequest
      * @param headers - map
@@ -1331,7 +1545,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the results of a specific computing power health check for a DLC job.
+     * Retrieves a specific computing power health check result for a DLC job.
      *
      * @param request - GetJobSanityCheckResultRequest
      *
@@ -1529,7 +1743,165 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves system events for a specific node in a job to locate and troubleshoot issues.
+     * Retrieves the context of a specific event.
+     *
+     * @param request - GetPodContextEventsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetPodContextEventsResponse
+     *
+     * @param string                     $JobId
+     * @param string                     $PodId
+     * @param GetPodContextEventsRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return GetPodContextEventsResponse
+     */
+    public function getPodContextEventsWithOptions($JobId, $PodId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->backLines) {
+            @$query['BackLines'] = $request->backLines;
+        }
+
+        if (null !== $request->forwardLines) {
+            @$query['ForwardLines'] = $request->forwardLines;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->token) {
+            @$query['Token'] = $request->token;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetPodContextEvents',
+            'version' => '2020-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/jobs/' . Url::percentEncode($JobId) . '/pods/' . Url::percentEncode($PodId) . '/contextevents',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetPodContextEventsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the context of a specific event.
+     *
+     * @param request - GetPodContextEventsRequest
+     *
+     * @returns GetPodContextEventsResponse
+     *
+     * @param string                     $JobId
+     * @param string                     $PodId
+     * @param GetPodContextEventsRequest $request
+     *
+     * @return GetPodContextEventsResponse
+     */
+    public function getPodContextEvents($JobId, $PodId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getPodContextEventsWithOptions($JobId, $PodId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the context logs of a specific log entry.
+     *
+     * @param request - GetPodContextLogsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetPodContextLogsResponse
+     *
+     * @param string                   $JobId
+     * @param string                   $PodId
+     * @param GetPodContextLogsRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetPodContextLogsResponse
+     */
+    public function getPodContextLogsWithOptions($JobId, $PodId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->backLines) {
+            @$query['BackLines'] = $request->backLines;
+        }
+
+        if (null !== $request->forwardLines) {
+            @$query['ForwardLines'] = $request->forwardLines;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->ignoreTruncate) {
+            @$query['IgnoreTruncate'] = $request->ignoreTruncate;
+        }
+
+        if (null !== $request->token) {
+            @$query['Token'] = $request->token;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetPodContextLogs',
+            'version' => '2020-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/jobs/' . Url::percentEncode($JobId) . '/pods/' . Url::percentEncode($PodId) . '/contextlogs',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetPodContextLogsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the context logs of a specific log entry.
+     *
+     * @param request - GetPodContextLogsRequest
+     *
+     * @returns GetPodContextLogsResponse
+     *
+     * @param string                   $JobId
+     * @param string                   $PodId
+     * @param GetPodContextLogsRequest $request
+     *
+     * @return GetPodContextLogsResponse
+     */
+    public function getPodContextLogs($JobId, $PodId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getPodContextLogsWithOptions($JobId, $PodId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves system events of a specific node in a job to locate and troubleshoot issues.
      *
      * @param request - GetPodEventsRequest
      * @param headers - map
@@ -1585,7 +1957,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves system events for a specific node in a job to locate and troubleshoot issues.
+     * Retrieves system events of a specific node in a job to locate and troubleshoot issues.
      *
      * @param request - GetPodEventsRequest
      *
@@ -1606,7 +1978,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.
+     * Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.
      *
      * @param request - GetPodLogsRequest
      * @param headers - map
@@ -1670,7 +2042,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.
+     * Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.
      *
      * @param request - GetPodLogsRequest
      *
@@ -1688,6 +2060,204 @@ class Paidlc extends OpenApiClient
         $headers = [];
 
         return $this->getPodLogsWithOptions($JobId, $PodId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the system events of a specific node in a job by page.
+     *
+     * @param request - GetPodPagedEventsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetPodPagedEventsResponse
+     *
+     * @param string                   $JobId
+     * @param string                   $PodId
+     * @param GetPodPagedEventsRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetPodPagedEventsResponse
+     */
+    public function getPodPagedEventsWithOptions($JobId, $PodId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->keyWords) {
+            @$query['KeyWords'] = $request->keyWords;
+        }
+
+        if (null !== $request->maxLines) {
+            @$query['MaxLines'] = $request->maxLines;
+        }
+
+        if (null !== $request->offset) {
+            @$query['Offset'] = $request->offset;
+        }
+
+        if (null !== $request->podUids) {
+            @$query['PodUids'] = $request->podUids;
+        }
+
+        if (null !== $request->reverse) {
+            @$query['Reverse'] = $request->reverse;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->token) {
+            @$query['Token'] = $request->token;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetPodPagedEvents',
+            'version' => '2020-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/jobs/' . Url::percentEncode($JobId) . '/pods/' . Url::percentEncode($PodId) . '/pagedevents',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetPodPagedEventsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the system events of a specific node in a job by page.
+     *
+     * @param request - GetPodPagedEventsRequest
+     *
+     * @returns GetPodPagedEventsResponse
+     *
+     * @param string                   $JobId
+     * @param string                   $PodId
+     * @param GetPodPagedEventsRequest $request
+     *
+     * @return GetPodPagedEventsResponse
+     */
+    public function getPodPagedEvents($JobId, $PodId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getPodPagedEventsWithOptions($JobId, $PodId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves a paginated segment of logs for a specified pod.
+     *
+     * @param request - GetPodPagedLogsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetPodPagedLogsResponse
+     *
+     * @param string                 $JobId
+     * @param string                 $PodId
+     * @param GetPodPagedLogsRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetPodPagedLogsResponse
+     */
+    public function getPodPagedLogsWithOptions($JobId, $PodId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->containers) {
+            @$query['Containers'] = $request->containers;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->ignoreTruncate) {
+            @$query['IgnoreTruncate'] = $request->ignoreTruncate;
+        }
+
+        if (null !== $request->keyWords) {
+            @$query['KeyWords'] = $request->keyWords;
+        }
+
+        if (null !== $request->maxLines) {
+            @$query['MaxLines'] = $request->maxLines;
+        }
+
+        if (null !== $request->offset) {
+            @$query['Offset'] = $request->offset;
+        }
+
+        if (null !== $request->podUids) {
+            @$query['PodUids'] = $request->podUids;
+        }
+
+        if (null !== $request->reverse) {
+            @$query['Reverse'] = $request->reverse;
+        }
+
+        if (null !== $request->source) {
+            @$query['Source'] = $request->source;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->token) {
+            @$query['Token'] = $request->token;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetPodPagedLogs',
+            'version' => '2020-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/jobs/' . Url::percentEncode($JobId) . '/pods/' . Url::percentEncode($PodId) . '/pagedlogs',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetPodPagedLogsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves a paginated segment of logs for a specified pod.
+     *
+     * @param request - GetPodPagedLogsRequest
+     *
+     * @returns GetPodPagedLogsResponse
+     *
+     * @param string                 $JobId
+     * @param string                 $PodId
+     * @param GetPodPagedLogsRequest $request
+     *
+     * @return GetPodPagedLogsResponse
+     */
+    public function getPodPagedLogs($JobId, $PodId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getPodPagedLogsWithOptions($JobId, $PodId, $request, $headers, $runtime);
     }
 
     /**
@@ -2650,7 +3220,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves all computing power health check results for a DLC job.
+     * Retrieves all computing power health check results for a specific DLC job.
      *
      * @param request - ListJobSanityCheckResultsRequest
      * @param headers - map
@@ -2693,7 +3263,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves all computing power health check results for a DLC job.
+     * Retrieves all computing power health check results for a specific DLC job.
      *
      * @param request - ListJobSanityCheckResultsRequest
      *
@@ -2806,7 +3376,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+     * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
      *
      * @param tmpReq - ListJobsRequest
      * @param headers - map
@@ -2998,7 +3568,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+     * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
      *
      * @param request - ListJobsRequest
      *
@@ -3405,7 +3975,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries the list of created TensorBoard instances.
+     * Queries a list of created Tensorboards.
      *
      * @param request - ListTensorboardsRequest
      * @param headers - map
@@ -3523,7 +4093,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries the list of created TensorBoard instances.
+     * Queries a list of created Tensorboards.
      *
      * @param request - ListTensorboardsRequest
      *
@@ -3912,10 +4482,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Creates and attaches tags to specified resources.
+     * Adds tags to resources.
      *
      * @remarks
-     * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
+     * Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
      *
      * @param request - TagResourcesRequest
      * @param headers - map
@@ -3969,10 +4539,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Creates and attaches tags to specified resources.
+     * Adds tags to resources.
      *
      * @remarks
-     * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
+     * Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
      *
      * @param request - TagResourcesRequest
      *
