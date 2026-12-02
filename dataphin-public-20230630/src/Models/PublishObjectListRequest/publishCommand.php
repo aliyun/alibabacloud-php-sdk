@@ -14,6 +14,11 @@ class publishCommand extends Model
     public $comment;
 
     /**
+     * @var bool
+     */
+    public $openPublishApprove;
+
+    /**
      * @var int
      */
     public $projectId;
@@ -24,6 +29,7 @@ class publishCommand extends Model
     public $submitIdList;
     protected $_name = [
         'comment' => 'Comment',
+        'openPublishApprove' => 'OpenPublishApprove',
         'projectId' => 'ProjectId',
         'submitIdList' => 'SubmitIdList',
     ];
@@ -41,6 +47,10 @@ class publishCommand extends Model
         $res = [];
         if (null !== $this->comment) {
             $res['Comment'] = $this->comment;
+        }
+
+        if (null !== $this->openPublishApprove) {
+            $res['OpenPublishApprove'] = $this->openPublishApprove;
         }
 
         if (null !== $this->projectId) {
@@ -71,6 +81,10 @@ class publishCommand extends Model
         $model = new self();
         if (isset($map['Comment'])) {
             $model->comment = $map['Comment'];
+        }
+
+        if (isset($map['OpenPublishApprove'])) {
+            $model->openPublishApprove = $map['OpenPublishApprove'];
         }
 
         if (isset($map['ProjectId'])) {
