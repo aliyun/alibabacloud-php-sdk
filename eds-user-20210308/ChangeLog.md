@@ -1,3 +1,24 @@
+2026-12-02 Version: 2.5.0
+- Support API AttachUserLoginPolicyUserGroups.
+- Support API AuthorizeSase.
+- Support API CheckSasePermission.
+- Support API DeleteSamlIdpMetadata.
+- Support API DescribeBoundRamUsers.
+- Support API DescribeThirdApps.
+- Support API DetachUserLoginPolicyUserGroups.
+- Support API GetTenantPasswordStrategy.
+- Support API ModifyIdpStatus.
+- Support API ModifyLoginMethodStatus.
+- Support API ModifyUserBasicInfo.
+- Support API ModifyUserLoginPolicyOrder.
+- Support API RemoveOrgChildren.
+- Support API RemoveThirdApps.
+- Support API RemoveWaIds.
+- Support API SetManagerUser.
+- Support API SwitchOfficeSiteLogin.
+- Support API VerifyResourceOwnershipUnique.
+
+
 2026-11-10 Version: 2.4.0
 - Support API DescribeUserLoginPolicies.
 - Support API ModifyUserPolicyBasicInfo.
