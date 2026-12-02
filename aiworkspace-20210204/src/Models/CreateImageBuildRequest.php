@@ -39,6 +39,11 @@ class CreateImageBuildRequest extends Model
     public $imageBuildJobName;
 
     /**
+     * @var mixed[]
+     */
+    public $imageBuildJobTags;
+
+    /**
      * @var bool
      */
     public $overwriteImageTag;
@@ -73,6 +78,7 @@ class CreateImageBuildRequest extends Model
         'buildConfig' => 'BuildConfig',
         'image' => 'Image',
         'imageBuildJobName' => 'ImageBuildJobName',
+        'imageBuildJobTags' => 'ImageBuildJobTags',
         'overwriteImageTag' => 'OverwriteImageTag',
         'regionId' => 'RegionId',
         'resource' => 'Resource',
@@ -88,6 +94,9 @@ class CreateImageBuildRequest extends Model
         }
         if (null !== $this->image) {
             $this->image->validate();
+        }
+        if (\is_array($this->imageBuildJobTags)) {
+            Model::validateArray($this->imageBuildJobTags);
         }
         if (null !== $this->resource) {
             $this->resource->validate();
@@ -122,6 +131,15 @@ class CreateImageBuildRequest extends Model
 
         if (null !== $this->imageBuildJobName) {
             $res['ImageBuildJobName'] = $this->imageBuildJobName;
+        }
+
+        if (null !== $this->imageBuildJobTags) {
+            if (\is_array($this->imageBuildJobTags)) {
+                $res['ImageBuildJobTags'] = [];
+                foreach ($this->imageBuildJobTags as $key1 => $value1) {
+                    $res['ImageBuildJobTags'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->overwriteImageTag) {
@@ -177,6 +195,15 @@ class CreateImageBuildRequest extends Model
 
         if (isset($map['ImageBuildJobName'])) {
             $model->imageBuildJobName = $map['ImageBuildJobName'];
+        }
+
+        if (isset($map['ImageBuildJobTags'])) {
+            if (!empty($map['ImageBuildJobTags'])) {
+                $model->imageBuildJobTags = [];
+                foreach ($map['ImageBuildJobTags'] as $key1 => $value1) {
+                    $model->imageBuildJobTags[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['OverwriteImageTag'])) {

@@ -130,6 +130,8 @@ use AlibabaCloud\SDK\AIWorkSpace\V20210204\Models\GetDefaultWorkspaceRequest;
 use AlibabaCloud\SDK\AIWorkSpace\V20210204\Models\GetDefaultWorkspaceResponse;
 use AlibabaCloud\SDK\AIWorkSpace\V20210204\Models\GetExperimentRequest;
 use AlibabaCloud\SDK\AIWorkSpace\V20210204\Models\GetExperimentResponse;
+use AlibabaCloud\SDK\AIWorkSpace\V20210204\Models\GetImageBuildRequest;
+use AlibabaCloud\SDK\AIWorkSpace\V20210204\Models\GetImageBuildResponse;
 use AlibabaCloud\SDK\AIWorkSpace\V20210204\Models\GetImageRequest;
 use AlibabaCloud\SDK\AIWorkSpace\V20210204\Models\GetImageResponse;
 use AlibabaCloud\SDK\AIWorkSpace\V20210204\Models\GetInstanceJobRequest;
@@ -725,7 +727,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.
+     * Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.
      *
      * @param request - CreateCodeSourceRequest
      * @param headers - map
@@ -807,7 +809,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.
+     * Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.
      *
      * @param request - CreateCodeSourceRequest
      *
@@ -1653,7 +1655,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.
+     * Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.
      *
      * @remarks
      * ## Request description.
@@ -1693,6 +1695,10 @@ class AIWorkSpace extends OpenApiClient
 
         if (null !== $request->imageBuildJobName) {
             @$body['ImageBuildJobName'] = $request->imageBuildJobName;
+        }
+
+        if (null !== $request->imageBuildJobTags) {
+            @$body['ImageBuildJobTags'] = $request->imageBuildJobTags;
         }
 
         if (null !== $request->overwriteImageTag) {
@@ -1740,7 +1746,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.
+     * Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.
      *
      * @remarks
      * ## Request description.
@@ -2956,7 +2962,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Deletes a dataset Job.
+     * Deletes a dataset task.
      *
      * @param request - DeleteDatasetJobRequest
      * @param headers - map
@@ -2994,7 +3000,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Deletes a dataset Job.
+     * Deletes a dataset task.
      *
      * @param request - DeleteDatasetJobRequest
      *
@@ -4149,7 +4155,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a code source configuration.
+     * Retrieves the details of a code configuration.
      *
      * @param request - GetCodeSourceRequest
      * @param headers - map
@@ -4186,7 +4192,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a code source configuration.
+     * Retrieves the details of a code configuration.
      *
      * @param request - GetCodeSourceRequest
      *
@@ -4206,7 +4212,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Retrieves the workspace configuration.
+     * Retrieves workspace configurations.
      *
      * @param request - GetConfigRequest
      * @param headers - map
@@ -4257,7 +4263,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Retrieves the workspace configuration.
+     * Retrieves workspace configurations.
      *
      * @param request - GetConfigRequest
      *
@@ -4924,6 +4930,63 @@ class AIWorkSpace extends OpenApiClient
         $headers = [];
 
         return $this->getImageWithOptions($ImageId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the details of an image build.
+     *
+     * @param request - GetImageBuildRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetImageBuildResponse
+     *
+     * @param string               $ImageBuildId
+     * @param GetImageBuildRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return GetImageBuildResponse
+     */
+    public function getImageBuildWithOptions($ImageBuildId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetImageBuild',
+            'version' => '2021-02-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/imagebuilds/' . Url::percentEncode($ImageBuildId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetImageBuildResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the details of an image build.
+     *
+     * @param request - GetImageBuildRequest
+     *
+     * @returns GetImageBuildResponse
+     *
+     * @param string               $ImageBuildId
+     * @param GetImageBuildRequest $request
+     *
+     * @return GetImageBuildResponse
+     */
+    public function getImageBuild($ImageBuildId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getImageBuildWithOptions($ImageBuildId, $request, $headers, $runtime);
     }
 
     /**
@@ -6527,7 +6590,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of features.
+     * Lists attributes.
      *
      * @param request - ListFeaturesRequest
      * @param headers - map
@@ -6569,7 +6632,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of features.
+     * Lists attributes.
      *
      * @param request - ListFeaturesRequest
      *
@@ -6588,7 +6651,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Queries a list of image labels.
+     * Retrieves a list of image labels.
      *
      * @param request - ListImageLabelsRequest
      * @param headers - map
@@ -6646,7 +6709,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Queries a list of image labels.
+     * Retrieves a list of image labels.
      *
      * @param request - ListImageLabelsRequest
      *
@@ -7083,7 +7146,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of user permissions in a workspace.
+     * Queries the permissions of a user in a workspace.
      *
      * @param request - ListPermissionsRequest
      * @param headers - map
@@ -7120,7 +7183,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of user permissions in a workspace.
+     * Queries the permissions of a user in a workspace.
      *
      * @param request - ListPermissionsRequest
      *
@@ -7351,7 +7414,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Lists resources associated with a workspace.
+     * Lists the resources associated with a workspace.
      *
      * @param request - ListResourcesRequest
      * @param headers - map
@@ -7437,7 +7500,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Lists resources associated with a workspace.
+     * Lists the resources associated with a workspace.
      *
      * @param request - ListResourcesRequest
      *
@@ -8610,7 +8673,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Updates the code configuration.
+     * Updates a code configuration.
      *
      * @param request - UpdateCodeSourceRequest
      * @param headers - map
@@ -8685,7 +8748,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Updates the code configuration.
+     * Updates a code configuration.
      *
      * @param request - UpdateCodeSourceRequest
      *
@@ -9084,7 +9147,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Updates a dataset job.
+     * Updates a dataset task.
      *
      * @param request - UpdateDatasetJobRequest
      * @param headers - map
@@ -9136,7 +9199,7 @@ class AIWorkSpace extends OpenApiClient
     }
 
     /**
-     * Updates a dataset job.
+     * Updates a dataset task.
      *
      * @param request - UpdateDatasetJobRequest
      *

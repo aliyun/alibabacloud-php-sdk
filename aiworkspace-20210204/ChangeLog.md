@@ -1,3 +1,8 @@
+2026-12-02 Version: 6.4.0
+- Support API GetImageBuild.
+- Update API CreateImageBuild: add request parameters body.ImageBuildJobTags.
+
+
 2026-11-23 Version: 6.3.7
 - Update API CreateImageBuild: add request parameters body.BuildConfig.DataSources.
 - Update API CreateImageBuild: add request parameters body.BuildConfig.DockerfilePath.
