@@ -42,6 +42,16 @@ class ListInstancesShrinkRequest extends Model
      * @var string
      */
     public $tagShrink;
+
+    /**
+     * @var string
+     */
+    public $dbVersion;
+
+    /**
+     * @var string
+     */
+    public $excludeDbVersion;
     protected $_name = [
         'clusterId' => 'ClusterId',
         'clusterName' => 'ClusterName',
@@ -50,6 +60,8 @@ class ListInstancesShrinkRequest extends Model
         'regionId' => 'RegionId',
         'resourceGroupId' => 'ResourceGroupId',
         'tagShrink' => 'Tag',
+        'dbVersion' => 'dbVersion',
+        'excludeDbVersion' => 'excludeDbVersion',
     ];
 
     public function validate()
@@ -86,6 +98,14 @@ class ListInstancesShrinkRequest extends Model
 
         if (null !== $this->tagShrink) {
             $res['Tag'] = $this->tagShrink;
+        }
+
+        if (null !== $this->dbVersion) {
+            $res['dbVersion'] = $this->dbVersion;
+        }
+
+        if (null !== $this->excludeDbVersion) {
+            $res['excludeDbVersion'] = $this->excludeDbVersion;
         }
 
         return $res;
@@ -125,6 +145,14 @@ class ListInstancesShrinkRequest extends Model
 
         if (isset($map['Tag'])) {
             $model->tagShrink = $map['Tag'];
+        }
+
+        if (isset($map['dbVersion'])) {
+            $model->dbVersion = $map['dbVersion'];
+        }
+
+        if (isset($map['excludeDbVersion'])) {
+            $model->excludeDbVersion = $map['excludeDbVersion'];
         }
 
         return $model;

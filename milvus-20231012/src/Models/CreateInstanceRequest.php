@@ -13,6 +13,11 @@ use AlibabaCloud\SDK\Milvus\V20231012\Models\CreateInstanceRequest\vSwitchIds;
 class CreateInstanceRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $regionId;
@@ -152,6 +157,7 @@ class CreateInstanceRequest extends Model
      */
     public $clientToken;
     protected $_name = [
+        'dryRun' => 'DryRun',
         'regionId' => 'RegionId',
         'aiFunction' => 'aiFunction',
         'autoBackup' => 'autoBackup',
@@ -202,6 +208,10 @@ class CreateInstanceRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
+        }
+
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
         }
@@ -346,6 +356,10 @@ class CreateInstanceRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
+        }
+
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
         }

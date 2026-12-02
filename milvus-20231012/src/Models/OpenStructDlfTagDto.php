@@ -16,6 +16,11 @@ class OpenStructDlfTagDto extends Model
     /**
      * @var string
      */
+    public $snapshotIdString;
+
+    /**
+     * @var string
+     */
     public $tagName;
 
     /**
@@ -29,6 +34,7 @@ class OpenStructDlfTagDto extends Model
     public $totalRecordCount;
     protected $_name = [
         'snapshotId' => 'snapshotId',
+        'snapshotIdString' => 'snapshotIdString',
         'tagName' => 'tagName',
         'timeMillis' => 'timeMillis',
         'totalRecordCount' => 'totalRecordCount',
@@ -44,6 +50,10 @@ class OpenStructDlfTagDto extends Model
         $res = [];
         if (null !== $this->snapshotId) {
             $res['snapshotId'] = $this->snapshotId;
+        }
+
+        if (null !== $this->snapshotIdString) {
+            $res['snapshotIdString'] = $this->snapshotIdString;
         }
 
         if (null !== $this->tagName) {
@@ -71,6 +81,10 @@ class OpenStructDlfTagDto extends Model
         $model = new self();
         if (isset($map['snapshotId'])) {
             $model->snapshotId = $map['snapshotId'];
+        }
+
+        if (isset($map['snapshotIdString'])) {
+            $model->snapshotIdString = $map['snapshotIdString'];
         }
 
         if (isset($map['tagName'])) {

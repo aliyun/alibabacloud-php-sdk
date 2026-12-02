@@ -1,3 +1,11 @@
+2026-12-02 Version: 1.3.5
+- Update API CreateInstance: add request parameters DryRun.
+- Update API GetInstanceDetail: add response parameters Body.Data.resourceOwnerId.
+- Update API GetInstanceDetail: add response parameters Body.Data.ClusterInfo.MilvusResourceInfoList.$.serviceLocalDisk.
+- Update API ListInstances: add request parameters dbVersion.
+- Update API ListInstances: add request parameters excludeDbVersion.
+
+
 2026-10-15 Version: 1.3.4
 - Update API ListInstances: add response parameters Body.Data.$.ResourceOwnerId.
 - Update API ListInstances: add response parameters Body.Data.$.ClusterInfo.ResourceOwnerId.

@@ -68,6 +68,11 @@ class milvusResourceInfoList extends Model
      * @var podsList[]
      */
     public $podsList;
+
+    /**
+     * @var bool
+     */
+    public $serviceLocalDisk;
     protected $_name = [
         'componentType' => 'ComponentType',
         'cuNum' => 'CuNum',
@@ -81,6 +86,7 @@ class milvusResourceInfoList extends Model
         'dataDiskSize' => 'dataDiskSize',
         'dataDiskStorageClass' => 'dataDiskStorageClass',
         'podsList' => 'podsList',
+        'serviceLocalDisk' => 'serviceLocalDisk',
     ];
 
     public function validate()
@@ -149,6 +155,10 @@ class milvusResourceInfoList extends Model
             }
         }
 
+        if (null !== $this->serviceLocalDisk) {
+            $res['serviceLocalDisk'] = $this->serviceLocalDisk;
+        }
+
         return $res;
     }
 
@@ -213,6 +223,10 @@ class milvusResourceInfoList extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['serviceLocalDisk'])) {
+            $model->serviceLocalDisk = $map['serviceLocalDisk'];
         }
 
         return $model;

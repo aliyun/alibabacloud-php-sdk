@@ -43,6 +43,16 @@ class ListInstancesRequest extends Model
      * @var tag[]
      */
     public $tag;
+
+    /**
+     * @var string
+     */
+    public $dbVersion;
+
+    /**
+     * @var string
+     */
+    public $excludeDbVersion;
     protected $_name = [
         'clusterId' => 'ClusterId',
         'clusterName' => 'ClusterName',
@@ -51,6 +61,8 @@ class ListInstancesRequest extends Model
         'regionId' => 'RegionId',
         'resourceGroupId' => 'ResourceGroupId',
         'tag' => 'Tag',
+        'dbVersion' => 'dbVersion',
+        'excludeDbVersion' => 'excludeDbVersion',
     ];
 
     public function validate()
@@ -99,6 +111,14 @@ class ListInstancesRequest extends Model
             }
         }
 
+        if (null !== $this->dbVersion) {
+            $res['dbVersion'] = $this->dbVersion;
+        }
+
+        if (null !== $this->excludeDbVersion) {
+            $res['excludeDbVersion'] = $this->excludeDbVersion;
+        }
+
         return $res;
     }
 
@@ -143,6 +163,14 @@ class ListInstancesRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['dbVersion'])) {
+            $model->dbVersion = $map['dbVersion'];
+        }
+
+        if (isset($map['excludeDbVersion'])) {
+            $model->excludeDbVersion = $map['excludeDbVersion'];
         }
 
         return $model;

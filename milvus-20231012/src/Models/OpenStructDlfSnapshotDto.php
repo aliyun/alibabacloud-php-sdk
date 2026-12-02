@@ -34,6 +34,11 @@ class OpenStructDlfSnapshotDto extends Model
     public $snapshotId;
 
     /**
+     * @var string
+     */
+    public $snapshotIdString;
+
+    /**
      * @var int
      */
     public $timeMillis;
@@ -48,6 +53,7 @@ class OpenStructDlfSnapshotDto extends Model
         'deltaRecordCount' => 'deltaRecordCount',
         'schemaId' => 'schemaId',
         'snapshotId' => 'snapshotId',
+        'snapshotIdString' => 'snapshotIdString',
         'timeMillis' => 'timeMillis',
         'totalRecordCount' => 'totalRecordCount',
     ];
@@ -78,6 +84,10 @@ class OpenStructDlfSnapshotDto extends Model
 
         if (null !== $this->snapshotId) {
             $res['snapshotId'] = $this->snapshotId;
+        }
+
+        if (null !== $this->snapshotIdString) {
+            $res['snapshotIdString'] = $this->snapshotIdString;
         }
 
         if (null !== $this->timeMillis) {
@@ -117,6 +127,10 @@ class OpenStructDlfSnapshotDto extends Model
 
         if (isset($map['snapshotId'])) {
             $model->snapshotId = $map['snapshotId'];
+        }
+
+        if (isset($map['snapshotIdString'])) {
+            $model->snapshotIdString = $map['snapshotIdString'];
         }
 
         if (isset($map['timeMillis'])) {

@@ -48,6 +48,7 @@ use AlibabaCloud\SDK\Milvus\V20231012\Models\UpdateInstanceRequest;
 use AlibabaCloud\SDK\Milvus\V20231012\Models\UpdateInstanceResponse;
 use AlibabaCloud\SDK\Milvus\V20231012\Models\UpdatePublicNetworkStatusRequest;
 use AlibabaCloud\SDK\Milvus\V20231012\Models\UpdatePublicNetworkStatusResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -58,6 +59,9 @@ class Milvus extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'milvus';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('milvus', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -88,7 +92,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Changes the resource group of a resource.
+     * Transfers a resource to another resource group.
      *
      * @param request - ChangeResourceGroupRequest
      * @param headers - map
@@ -146,7 +150,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Changes the resource group of a resource.
+     * Transfers a resource to another resource group.
      *
      * @param request - ChangeResourceGroupRequest
      *
@@ -165,7 +169,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Creates an ACL group.
+     * Creates an access control list (ACL) group.
      *
      * @param request - CreateAclGroupRequest
      * @param headers - map
@@ -219,7 +223,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Creates an ACL group.
+     * Creates an access control list (ACL) group.
      *
      * @param request - CreateAclGroupRequest
      *
@@ -238,7 +242,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Creates the service role required by Milvus to access other cloud products.
+     * Creates the service role required for Milvus to access other Alibaba Cloud services.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -271,7 +275,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Creates the service role required by Milvus to access other cloud products.
+     * Creates the service role required for Milvus to access other Alibaba Cloud services.
      *
      * @returns CreateDefaultRoleResponse
      *
@@ -304,6 +308,10 @@ class Milvus extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
         if (null !== $request->regionId) {
             @$query['RegionId'] = $request->regionId;
         }
@@ -522,7 +530,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Get the public IP address whitelist of a Milvus instance.
+     * Retrieves the public network access IP whitelist for a Milvus instance.
      *
      * @param request - DescribeAccessControlListRequest
      * @param headers - map
@@ -564,7 +572,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Get the public IP address whitelist of a Milvus instance.
+     * Retrieves the public network access IP whitelist for a Milvus instance.
      *
      * @param request - DescribeAccessControlListRequest
      *
@@ -835,7 +843,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of Milvus instances under the current account.
+     * Queries the Milvus instances under the current account.
      *
      * @param tmpReq - ListInstancesRequest
      * @param headers - map
@@ -887,6 +895,14 @@ class Milvus extends OpenApiClient
             @$query['Tag'] = $request->tagShrink;
         }
 
+        if (null !== $request->dbVersion) {
+            @$query['dbVersion'] = $request->dbVersion;
+        }
+
+        if (null !== $request->excludeDbVersion) {
+            @$query['excludeDbVersion'] = $request->excludeDbVersion;
+        }
+
         $req = new OpenApiRequest([
             'headers' => $headers,
             'query' => Utils::query($query),
@@ -907,7 +923,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of Milvus instances under the current account.
+     * Queries the Milvus instances under the current account.
      *
      * @param request - ListInstancesRequest
      *
@@ -926,7 +942,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Searches for clusters by cluster ID or name.
+     * Queries clusters by cluster ID or name.
      *
      * @param tmpReq - ListInstancesV2Request
      * @param headers - map
@@ -1006,7 +1022,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Searches for clusters by cluster ID or name.
+     * Queries clusters by cluster ID or name.
      *
      * @param request - ListInstancesV2Request
      *
@@ -1106,7 +1122,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Adds tags to resources.
+     * Tags specified resources.
      *
      * @param request - TagResourcesRequest
      * @param headers - map
@@ -1160,7 +1176,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Adds tags to resources.
+     * Tags specified resources.
      *
      * @param request - TagResourcesRequest
      *
@@ -1179,7 +1195,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Remove resource tags.
+     * Deletes tags.
      *
      * @param tmpReq - UnTagResourcesRequest
      * @param headers - map
@@ -1247,7 +1263,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Remove resource tags.
+     * Deletes tags.
      *
      * @param request - UnTagResourcesRequest
      *
@@ -1266,7 +1282,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Sets the IP address whitelist for public access to a Milvus instance.
+     * Configures the IP address whitelist for public network access to Milvus.
      *
      * @param request - UpdateAccessControlListRequest
      * @param headers - map
@@ -1316,7 +1332,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Sets the IP address whitelist for public access to a Milvus instance.
+     * Configures the IP address whitelist for public network access to Milvus.
      *
      * @param request - UpdateAccessControlListRequest
      *
@@ -1335,7 +1351,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Modifies the CIDR blocks in a specified allow list group.
+     * Modifies the whitelist in a group.
      *
      * @param request - UpdateAclGroupCidrsRequest
      * @param headers - map
@@ -1385,7 +1401,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Modifies the CIDR blocks in a specified allow list group.
+     * Modifies the whitelist in a group.
      *
      * @param request - UpdateAclGroupCidrsRequest
      *
@@ -1499,7 +1515,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Changes the name of an instance.
+     * Modifies the name of an instance.
      *
      * @param request - UpdateInstanceNameRequest
      * @param headers - map
@@ -1545,7 +1561,7 @@ class Milvus extends OpenApiClient
     }
 
     /**
-     * Changes the name of an instance.
+     * Modifies the name of an instance.
      *
      * @param request - UpdateInstanceNameRequest
      *

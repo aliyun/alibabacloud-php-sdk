@@ -182,6 +182,11 @@ class data extends Model
      * @var string
      */
     public $maintainablePeriodTimeZone;
+
+    /**
+     * @var int
+     */
+    public $resourceOwnerId;
     protected $_name = [
         'aclId' => 'AclId',
         'beginTime' => 'BeginTime',
@@ -217,6 +222,7 @@ class data extends Model
         'vswId' => 'VswId',
         'zoneId' => 'ZoneId',
         'maintainablePeriodTimeZone' => 'maintainablePeriodTimeZone',
+        'resourceOwnerId' => 'resourceOwnerId',
     ];
 
     public function validate()
@@ -392,6 +398,10 @@ class data extends Model
             $res['maintainablePeriodTimeZone'] = $this->maintainablePeriodTimeZone;
         }
 
+        if (null !== $this->resourceOwnerId) {
+            $res['resourceOwnerId'] = $this->resourceOwnerId;
+        }
+
         return $res;
     }
 
@@ -551,6 +561,10 @@ class data extends Model
 
         if (isset($map['maintainablePeriodTimeZone'])) {
             $model->maintainablePeriodTimeZone = $map['maintainablePeriodTimeZone'];
+        }
+
+        if (isset($map['resourceOwnerId'])) {
+            $model->resourceOwnerId = $map['resourceOwnerId'];
         }
 
         return $model;
