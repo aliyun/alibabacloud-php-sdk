@@ -1,3 +1,7 @@
+2026-12-02 Version: 2.15.0
+- Support API ListConnector2Instance.
+
+
 2026-10-20 Version: 2.14.4
 - Update API DescribeFile: add response parameters Body.Data.OriginFileDownloadUrl.
 - Update API ListIndices: add response parameters Body.Data.Indices.$.PipelineCommercialCu.
