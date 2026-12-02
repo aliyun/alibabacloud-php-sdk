@@ -1,29 +1,5 @@
-2026-12-02 Version: 5.0.0
-- Support API AddTemplateSignRel.
-- Support API CreateRCSAsset.
-- Support API DeleteRCSAsset.
-- Support API DeleteTemplateSignRel.
-- Support API QueryRCSAssetDetail.
-- Support API QueryRCSAssetList.
-- Support API SendTestVerification.
-- Update API CreateSmsTemplate: add request parameters SaleSkuCode.
-- Update API GetRCSSignature: delete response parameters Body.Data.BackgroundImage.
-- Update API GetRCSSignature: delete response parameters Body.Data.BubbleColor.
-- Update API GetSmsTemplate: add response parameters Body.SignInfoList.
-- Update API QuerySendDetails: add response parameters Body.SmsSendDetailDTOs.$.ServiceItemStatus.
-- Update API QuerySendDetails: add response parameters Body.SmsSendDetailDTOs.$.SkuCode.
-- Update API QuerySendStatistics: add request parameters SkuCode.
-- Update API QuerySmsTemplateList: add request parameters SkuCode.
-- Update API QuerySmsTemplateList: add response parameters Body.SmsTemplateList.$.SaleSkuCode.
-- Update API QuerySmsTemplateList: add response parameters Body.SmsTemplateList.$.SkuName.
-- Update API SendRCS: delete response parameters Body.Data.
-- Update API SendRCSReply: delete response parameters Body.Data.
-- Update API UpdateRCSSignature: delete request parameters BackgroundImage.
-- Update API UpdateRCSSignature: delete request parameters BubbleColor.
-- Update API UpdateSmsTemplate: add request parameters SaleSkuCode.
-- Update API UpgradeToRCSSignature: delete request parameters BackgroundImage.
-- Update API UpgradeToRCSSignature: delete request parameters BubbleColor.
-
+2026-12-02 Version: 4.6.1
+- Generated php 2017-05-25 for Dysmsapi.
 
 2026-07-01 Version: 4.6.0
 - Support API AddRcsSignMenu.
