@@ -12,8 +12,14 @@ class features extends Model
      * @var bool
      */
     public $fineGrainedAuthz;
+
+    /**
+     * @var bool
+     */
+    public $systemComponentMetering;
     protected $_name = [
         'fineGrainedAuthz' => 'fineGrainedAuthz',
+        'systemComponentMetering' => 'systemComponentMetering',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class features extends Model
         $res = [];
         if (null !== $this->fineGrainedAuthz) {
             $res['fineGrainedAuthz'] = $this->fineGrainedAuthz;
+        }
+
+        if (null !== $this->systemComponentMetering) {
+            $res['systemComponentMetering'] = $this->systemComponentMetering;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class features extends Model
         $model = new self();
         if (isset($map['fineGrainedAuthz'])) {
             $model->fineGrainedAuthz = $map['fineGrainedAuthz'];
+        }
+
+        if (isset($map['systemComponentMetering'])) {
+            $model->systemComponentMetering = $map['systemComponentMetering'];
         }
 
         return $model;

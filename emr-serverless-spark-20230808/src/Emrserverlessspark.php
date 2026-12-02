@@ -152,6 +152,10 @@ use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\QueryApmGrafanaDataResp
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\QueryApmGrafanaDataShrinkRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\RefreshLivyComputeTokenRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\RefreshLivyComputeTokenResponse;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\RemoveMemberRequest;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\RemoveMemberResponse;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\RevokeRoleFromUsersRequest;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\RevokeRoleFromUsersResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\StartCacheClusterRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\StartCacheClusterResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\StartJobRunRequest;
@@ -2174,7 +2178,7 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
-     * Deletes a ciphertext.
+     * Deletes the ciphertext.
      *
      * @param request - DeleteSecretValueRequest
      * @param headers - map
@@ -2212,7 +2216,7 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
-     * Deletes a ciphertext.
+     * Deletes the ciphertext.
      *
      * @param request - DeleteSecretValueRequest
      *
@@ -2722,7 +2726,7 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a job run.
+     * Queries the details of a job run.
      *
      * @param request - GetJobRunRequest
      * @param headers - map
@@ -2766,7 +2770,7 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a job run.
+     * Queries the details of a job run.
      *
      * @param request - GetJobRunRequest
      *
@@ -3092,7 +3096,7 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
-     * Retrieves Ray Job information.
+     * Retrieves Ray job information.
      *
      * @param request - GetRayJobRequest
      * @param headers - map
@@ -3130,7 +3134,7 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
-     * Retrieves Ray Job information.
+     * Retrieves Ray job information.
      *
      * @param request - GetRayJobRequest
      *
@@ -5734,6 +5738,142 @@ class Emrserverlessspark extends OpenApiClient
         $headers = [];
 
         return $this->refreshLivyComputeTokenWithOptions($workspaceBizId, $livyComputeId, $tokenId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes a user.
+     *
+     * @param request - RemoveMemberRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RemoveMemberResponse
+     *
+     * @param RemoveMemberRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return RemoveMemberResponse
+     */
+    public function removeMemberWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->memberArn) {
+            @$query['memberArn'] = $request->memberArn;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['regionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'RemoveMember',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/auth/member',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return RemoveMemberResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a user.
+     *
+     * @param request - RemoveMemberRequest
+     *
+     * @returns RemoveMemberResponse
+     *
+     * @param RemoveMemberRequest $request
+     *
+     * @return RemoveMemberResponse
+     */
+    public function removeMember($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->removeMemberWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Revokes a list of roles from a user.
+     *
+     * @param request - RevokeRoleFromUsersRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RevokeRoleFromUsersResponse
+     *
+     * @param RevokeRoleFromUsersRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return RevokeRoleFromUsersResponse
+     */
+    public function revokeRoleFromUsersWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->regionId) {
+            @$query['regionId'] = $request->regionId;
+        }
+
+        $body = [];
+        if (null !== $request->roleArn) {
+            @$body['roleArn'] = $request->roleArn;
+        }
+
+        if (null !== $request->userArns) {
+            @$body['userArns'] = $request->userArns;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'RevokeRoleFromUsers',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/auth/roles/revoke',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return RevokeRoleFromUsersResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Revokes a list of roles from a user.
+     *
+     * @param request - RevokeRoleFromUsersRequest
+     *
+     * @returns RevokeRoleFromUsersResponse
+     *
+     * @param RevokeRoleFromUsersRequest $request
+     *
+     * @return RevokeRoleFromUsersResponse
+     */
+    public function revokeRoleFromUsers($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->revokeRoleFromUsersWithOptions($request, $headers, $runtime);
     }
 
     /**

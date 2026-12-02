@@ -1,3 +1,6 @@
+2026-12-02 Version: 2.5.1
+- Generated php 2023-08-08 for emr-serverless-spark.
+
 2026-11-23 Version: 2.5.0
 - Support API CreateSecretValue.
 - Support API DeleteSecretValue.
