@@ -1,3 +1,14 @@
+2026-12-02 Version: 2.12.0
+- Support API GetModuleVersionCode.
+- Update API CreateParameterSet: add request parameters body.parameters.$.description.
+- Update API GetParameterSet: add response parameters Body.parameterSet.parameters.$.description.
+- Update API GetStackDeployments: add response parameters Body.deployments.$.codeSource.
+- Update API GetStackDeployments: add response parameters Body.deployments.$.codeSourcePath.
+- Update API GetStackDeployments: add response parameters Body.deployments.$.codeVersion.
+- Update API ListParameterSets: add response parameters Body.parameterSets.$.parameters.$.description.
+- Update API UpdateParameterSetAttribute: add request parameters body.parameters.$.description.
+
+
 2026-11-10 Version: 2.11.2
 - Update API CreateStack: add request parameters body.skipPropertyValidation.
 - Update API GetStack: add response parameters Body.stack.skipPropertyValidation.

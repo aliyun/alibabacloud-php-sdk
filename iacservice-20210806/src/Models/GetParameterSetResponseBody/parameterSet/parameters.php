@@ -11,6 +11,11 @@ class parameters extends Model
     /**
      * @var string
      */
+    public $description;
+
+    /**
+     * @var string
+     */
     public $name;
 
     /**
@@ -33,6 +38,7 @@ class parameters extends Model
      */
     public $value;
     protected $_name = [
+        'description' => 'description',
         'name' => 'name',
         'secret' => 'secret',
         'status' => 'status',
@@ -48,6 +54,10 @@ class parameters extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->description) {
+            $res['description'] = $this->description;
+        }
+
         if (null !== $this->name) {
             $res['name'] = $this->name;
         }
@@ -79,6 +89,10 @@ class parameters extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['description'])) {
+            $model->description = $map['description'];
+        }
+
         if (isset($map['name'])) {
             $model->name = $map['name'];
         }

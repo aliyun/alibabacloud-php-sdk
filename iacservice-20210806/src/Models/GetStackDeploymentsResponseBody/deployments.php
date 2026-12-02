@@ -13,6 +13,21 @@ use AlibabaCloud\SDK\IaCService\V20210806\Models\GetStackDeploymentsResponseBody
 class deployments extends Model
 {
     /**
+     * @var string
+     */
+    public $codeSource;
+
+    /**
+     * @var string
+     */
+    public $codeSourcePath;
+
+    /**
+     * @var string
+     */
+    public $codeVersion;
+
+    /**
      * @var config
      */
     public $config;
@@ -92,6 +107,9 @@ class deployments extends Model
      */
     public $taskId;
     protected $_name = [
+        'codeSource' => 'codeSource',
+        'codeSourcePath' => 'codeSourcePath',
+        'codeVersion' => 'codeVersion',
         'config' => 'config',
         'configVersion' => 'configVersion',
         'createTime' => 'createTime',
@@ -130,6 +148,18 @@ class deployments extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->codeSource) {
+            $res['codeSource'] = $this->codeSource;
+        }
+
+        if (null !== $this->codeSourcePath) {
+            $res['codeSourcePath'] = $this->codeSourcePath;
+        }
+
+        if (null !== $this->codeVersion) {
+            $res['codeVersion'] = $this->codeVersion;
+        }
+
         if (null !== $this->config) {
             $res['config'] = null !== $this->config ? $this->config->toArray($noStream) : $this->config;
         }
@@ -226,6 +256,18 @@ class deployments extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['codeSource'])) {
+            $model->codeSource = $map['codeSource'];
+        }
+
+        if (isset($map['codeSourcePath'])) {
+            $model->codeSourcePath = $map['codeSourcePath'];
+        }
+
+        if (isset($map['codeVersion'])) {
+            $model->codeVersion = $map['codeVersion'];
+        }
+
         if (isset($map['config'])) {
             $model->config = config::fromMap($map['config']);
         }

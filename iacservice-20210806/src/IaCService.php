@@ -105,6 +105,8 @@ use AlibabaCloud\SDK\IaCService\V20210806\Models\GetJobRequest;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetJobResponse;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetModuleRequest;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetModuleResponse;
+use AlibabaCloud\SDK\IaCService\V20210806\Models\GetModuleVersionCodeRequest;
+use AlibabaCloud\SDK\IaCService\V20210806\Models\GetModuleVersionCodeResponse;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetModuleVersionRequest;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetModuleVersionResponse;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetParameterSetRequest;
@@ -596,8 +598,8 @@ class IaCService extends OpenApiClient
      *
      * @remarks
      * After you create a parameter set, you must associate it with a resource. Valid values for the resource type:
-     * - Module: template
-     * - ModuleVersion: template version
+     * - Module: template.
+     * - ModuleVersion: template version.
      * - Task: task.
      *
      * @param Request - AssociateParameterSetRequest
@@ -652,8 +654,8 @@ class IaCService extends OpenApiClient
      *
      * @remarks
      * After you create a parameter set, you must associate it with a resource. Valid values for the resource type:
-     * - Module: template
-     * - ModuleVersion: template version
+     * - Module: template.
+     * - ModuleVersion: template version.
      * - Task: task.
      *
      * @param Request - AssociateParameterSetRequest
@@ -745,11 +747,11 @@ class IaCService extends OpenApiClient
      * Creates a drift detection configuration that supports manual or scheduled triggering.
      *
      * @remarks
-     * ## Request Description
-     * - When `triggerType` is set to `Cron`, a valid `cronExpression` must be provided.
-     * - Each element in the `alarmConfigs` list must specify the alerting method `type` and the corresponding alerting address `address`.
-     * - If the `enabled` parameter is not explicitly set, its default value is `true`, meaning newly created detection configurations are enabled by default.
-     * - It is recommended to use a UUID as the value of `clientToken` to ensure request idempotence.
+     * ## Request notes
+     * - If triggerType is set to Cron, a valid cronExpression must be provided.
+     * - Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.
+     * - If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.
+     * - Use a UUID as the value of clientToken to ensure the idempotence of the request.
      *
      * @param Request - CreateDetectConfigRequest
      * @param headers - map
@@ -818,11 +820,11 @@ class IaCService extends OpenApiClient
      * Creates a drift detection configuration that supports manual or scheduled triggering.
      *
      * @remarks
-     * ## Request Description
-     * - When `triggerType` is set to `Cron`, a valid `cronExpression` must be provided.
-     * - Each element in the `alarmConfigs` list must specify the alerting method `type` and the corresponding alerting address `address`.
-     * - If the `enabled` parameter is not explicitly set, its default value is `true`, meaning newly created detection configurations are enabled by default.
-     * - It is recommended to use a UUID as the value of `clientToken` to ensure request idempotence.
+     * ## Request notes
+     * - If triggerType is set to Cron, a valid cronExpression must be provided.
+     * - Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.
+     * - If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.
+     * - Use a UUID as the value of clientToken to ensure the idempotence of the request.
      *
      * @param Request - CreateDetectConfigRequest
      *
@@ -1219,14 +1221,14 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Adds a new parameter set. You can set the name, description, and parameter list.
+     * Creates a parameter set.
      *
      * @remarks
      * ## Operation description
-     * - This operation creates a new parameter set.
+     * - This operation creates a parameter set.
      * - The `name` field is required and can be up to 128 characters in length.
      * - Each element in the `parameters` array must contain the `name` field. Other fields are optional.
-     * - Use the `clientToken` field to ensure idempotence of the request.
+     * - You can use the `clientToken` field to ensure the idempotence of the request.
      * - The request header must contain authentication information to ensure secure access.
      *
      * @param Request - CreateParameterSetRequest
@@ -1281,14 +1283,14 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Adds a new parameter set. You can set the name, description, and parameter list.
+     * Creates a parameter set.
      *
      * @remarks
      * ## Operation description
-     * - This operation creates a new parameter set.
+     * - This operation creates a parameter set.
      * - The `name` field is required and can be up to 128 characters in length.
      * - Each element in the `parameters` array must contain the `name` field. Other fields are optional.
-     * - Use the `clientToken` field to ensure idempotence of the request.
+     * - You can use the `clientToken` field to ensure the idempotence of the request.
      * - The request header must contain authentication information to ensure secure access.
      *
      * @param Request - CreateParameterSetRequest
@@ -2140,7 +2142,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Deletes a specified parameter set by its ID.
+     * Deletes a specified parameter set by parameter set ID.
      *
      * @remarks
      * Deletes a parameter set.
@@ -2180,7 +2182,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Deletes a specified parameter set by its ID.
+     * Deletes a specified parameter set by parameter set ID.
      *
      * @remarks
      * Deletes a parameter set.
@@ -2941,7 +2943,7 @@ class IaCService extends OpenApiClient
      * Executes an official Alibaba Cloud Terraform module.
      *
      * @remarks
-     * This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.
+     * This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.
      *
      * @param Request - ExecuteRegistryModuleRequest
      * @param headers - map
@@ -2992,7 +2994,7 @@ class IaCService extends OpenApiClient
      * Executes an official Alibaba Cloud Terraform module.
      *
      * @remarks
-     * This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.
+     * This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.
      *
      * @param Request - ExecuteRegistryModuleRequest
      *
@@ -3392,7 +3394,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Retrieve drift detection configuration.
+     * Retrieves the drift detection configuration.
      *
      * @param Request - GetDetectConfigRequest
      * @param headers - map
@@ -3429,7 +3431,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Retrieve drift detection configuration.
+     * Retrieves the drift detection configuration.
      *
      * @param Request - GetDetectConfigRequest
      *
@@ -3627,7 +3629,7 @@ class IaCService extends OpenApiClient
      * Retrieves job information.
      *
      * @remarks
-     * Rate limit per user: 100 calls per second.
+     * The rate limit per user is 100 calls per second.
      *
      * @param Request - GetJobRequest
      * @param headers - map
@@ -3674,7 +3676,7 @@ class IaCService extends OpenApiClient
      * Retrieves job information.
      *
      * @remarks
-     * Rate limit per user: 100 calls per second.
+     * The rate limit per user is 100 calls per second.
      *
      * @param Request - GetJobRequest
      *
@@ -3764,7 +3766,7 @@ class IaCService extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
+     * You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
      *
      * @param Request - GetModuleVersionRequest
      * @param headers - map
@@ -3806,7 +3808,7 @@ class IaCService extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
+     * You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
      *
      * @param Request - GetModuleVersionRequest
      *
@@ -3827,11 +3829,70 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a parameter set by parameter set ID.
+     * Queries the download URL for the code of a template version.
+     *
+     * @param Request - GetModuleVersionCodeRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetModuleVersionCodeResponse
+     *
+     * @param string                      $moduleId
+     * @param string                      $moduleVersion
+     * @param GetModuleVersionCodeRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return GetModuleVersionCodeResponse
+     */
+    public function getModuleVersionCodeWithOptions($moduleId, $moduleVersion, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetModuleVersionCode',
+            'version' => '2021-08-06',
+            'protocol' => 'HTTPS',
+            'pathname' => '/modules/' . Url::percentEncode($moduleId) . '/versions/' . Url::percentEncode($moduleVersion) . '/code',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetModuleVersionCodeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the download URL for the code of a template version.
+     *
+     * @param Request - GetModuleVersionCodeRequest
+     *
+     * @returns GetModuleVersionCodeResponse
+     *
+     * @param string                      $moduleId
+     * @param string                      $moduleVersion
+     * @param GetModuleVersionCodeRequest $request
+     *
+     * @return GetModuleVersionCodeResponse
+     */
+    public function getModuleVersionCode($moduleId, $moduleVersion, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getModuleVersionCodeWithOptions($moduleId, $moduleVersion, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the details of a single parameter set based on the parameter set ID.
      *
      * @remarks
      * ## Request description
-     * - This operation retrieves detailed parameter set information by specifying a `parameterSetId`.
+     * - This operation retrieves detailed parameter set information by using the specified `parameterSetId`.
      * - Authentication is required to access this operation.
      * - If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.
      *
@@ -3870,11 +3931,11 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a parameter set by parameter set ID.
+     * Retrieves the details of a single parameter set based on the parameter set ID.
      *
      * @remarks
      * ## Request description
-     * - This operation retrieves detailed parameter set information by specifying a `parameterSetId`.
+     * - This operation retrieves detailed parameter set information by using the specified `parameterSetId`.
      * - Authentication is required to access this operation.
      * - If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.
      *
@@ -3953,7 +4014,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Retrieves the Terraform provider resource document.
+     * Retrieves the Terraform provider resource documentation.
      *
      * @param Request - GetProviderDocumentRequest
      * @param headers - map
@@ -3999,7 +4060,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Retrieves the Terraform provider resource document.
+     * Retrieves the Terraform provider resource documentation.
      *
      * @param Request - GetProviderDocumentRequest
      *
@@ -4505,7 +4566,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Retrieves the stack trigger results.
+     * Retrieves the trigger results of a stack.
      *
      * @param Request - GetStackExecutionResultRequest
      * @param headers - map
@@ -4542,7 +4603,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Retrieves the stack trigger results.
+     * Retrieves the trigger results of a stack.
      *
      * @param Request - GetStackExecutionResultRequest
      *
@@ -4625,10 +4686,10 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Retrieves the state file detection results.
+     * Retrieves the detection results of state files.
      *
      * @remarks
-     * Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.
+     * This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.
      *
      * @param Request - GetTerraformStateDetectionRequest
      * @param headers - map
@@ -4665,10 +4726,10 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Retrieves the state file detection results.
+     * Retrieves the detection results of state files.
      *
      * @remarks
-     * Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.
+     * This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.
      *
      * @param Request - GetTerraformStateDetectionRequest
      *
@@ -4688,7 +4749,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * List drift detection associations.
+     * Lists the associations for drift detection.
      *
      * @param Request - ListDetectConfigRelationsRequest
      * @param headers - map
@@ -4738,7 +4799,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * List drift detection associations.
+     * Lists the associations for drift detection.
      *
      * @param Request - ListDetectConfigRelationsRequest
      *
@@ -4757,7 +4818,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * List drift detection configurations.
+     * Lists drift detection configurations.
      *
      * @param Request - ListDetectConfigsRequest
      * @param headers - map
@@ -4807,7 +4868,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * List drift detection configurations.
+     * Lists drift detection configurations.
      *
      * @param Request - ListDetectConfigsRequest
      *
@@ -5216,10 +5277,10 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Queries a list of jobs.
+     * Queries the list of jobs.
      *
      * @remarks
-     * Single-user call frequency: 100 calls per second.
+     * The rate limit per user is 100 calls per second.
      *
      * @param Request - ListJobsRequest
      * @param headers - map
@@ -5278,10 +5339,10 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Queries a list of jobs.
+     * Queries the list of jobs.
      *
      * @remarks
-     * Single-user call frequency: 100 calls per second.
+     * The rate limit per user is 100 calls per second.
      *
      * @param Request - ListJobsRequest
      *
@@ -5489,7 +5550,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Lists the parameter sets associated with a resource.
+     * Queries the parameter sets associated with a resource.
      *
      * @param Request - ListParameterSetRelationRequest
      * @param headers - map
@@ -5535,7 +5596,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Lists the parameter sets associated with a resource.
+     * Queries the parameter sets associated with a resource.
      *
      * @param Request - ListParameterSetRelationRequest
      *
@@ -5554,14 +5615,14 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Queries and retrieves a paginated list of parameter sets with keyword search support.
+     * Queries a paginated list of parameter sets and supports keyword search.
      *
      * @remarks
-     * ## Operation description
-     * This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.
-     * ### Notes
+     * ## Request description
+     * This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.
+     * ### Special notes
      * - The `keyword` parameter can be used to fuzzy match parameter sets by name or description.
-     * - Pagination is controlled by `pageNumber` and `pageSize`. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.
+     * - Pagination is controlled by `pageNumber` and `pageSize`. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.
      *
      * @param Request - ListParameterSetsRequest
      * @param headers - map
@@ -5615,14 +5676,14 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Queries and retrieves a paginated list of parameter sets with keyword search support.
+     * Queries a paginated list of parameter sets and supports keyword search.
      *
      * @remarks
-     * ## Operation description
-     * This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.
-     * ### Notes
+     * ## Request description
+     * This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.
+     * ### Special notes
      * - The `keyword` parameter can be used to fuzzy match parameter sets by name or description.
-     * - Pagination is controlled by `pageNumber` and `pageSize`. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.
+     * - Pagination is controlled by `pageNumber` and `pageSize`. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.
      *
      * @param Request - ListParameterSetsRequest
      *
@@ -6228,11 +6289,11 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Queries a list of resource types by filter conditions with pagination support.
+     * Retrieves a paginated list of resource types based on specified filter conditions.
      *
      * @remarks
-     * ## Operation description
-     * This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.
+     * ## Request description
+     * This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.
      *
      * @param tmpReq - ListResourceTypesRequest
      * @param headers - map
@@ -6320,11 +6381,11 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Queries a list of resource types by filter conditions with pagination support.
+     * Retrieves a paginated list of resource types based on specified filter conditions.
      *
      * @remarks
-     * ## Operation description
-     * This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.
+     * ## Request description
+     * This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.
      *
      * @param Request - ListResourceTypesRequest
      *
@@ -6420,7 +6481,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Queries stack configurations.
+     * Queries the stack configurations.
      *
      * @param Request - ListStackConfigsRequest
      * @param headers - map
@@ -6475,7 +6536,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Queries stack configurations.
+     * Queries the stack configurations.
      *
      * @param Request - ListStackConfigsRequest
      *
@@ -6765,8 +6826,8 @@ class IaCService extends OpenApiClient
      * Imports and removes resources from state files.
      *
      * @remarks
-     * This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-     * Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
+     * This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+     * Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
      *
      * @param Request - ManageTerraformStateRequest
      * @param headers - map
@@ -6831,8 +6892,8 @@ class IaCService extends OpenApiClient
      * Imports and removes resources from state files.
      *
      * @remarks
-     * This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-     * Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
+     * This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+     * Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
      *
      * @param Request - ManageTerraformStateRequest
      *
@@ -7641,10 +7702,10 @@ class IaCService extends OpenApiClient
      * @remarks
      * ## Operation description
      * - This operation allows you to modify the basic information of an existing parameter set, including the name and description.
-     * - If the request includes the `parameters` field, the parameter list in the parameter set is updated.
-     * - The `clientToken` field can be used to ensure the idempotence of the request.
+     * - If the request contains the `parameters` field, the parameter list in the parameter set is updated.
+     * - You can use the `clientToken` field to ensure the idempotence of the request.
      * - The update operation requires a valid `parameterSetId` as a path parameter.
-     * - The request must include authentication information to pass identity verification.
+     * - The request must carry authentication information to pass identity verification.
      *
      * @param Request - UpdateParameterSetAttributeRequest
      * @param headers - map
@@ -7700,10 +7761,10 @@ class IaCService extends OpenApiClient
      * @remarks
      * ## Operation description
      * - This operation allows you to modify the basic information of an existing parameter set, including the name and description.
-     * - If the request includes the `parameters` field, the parameter list in the parameter set is updated.
-     * - The `clientToken` field can be used to ensure the idempotence of the request.
+     * - If the request contains the `parameters` field, the parameter list in the parameter set is updated.
+     * - You can use the `clientToken` field to ensure the idempotence of the request.
      * - The update operation requires a valid `parameterSetId` as a path parameter.
-     * - The request must include authentication information to pass identity verification.
+     * - The request must carry authentication information to pass identity verification.
      *
      * @param Request - UpdateParameterSetAttributeRequest
      *
@@ -8055,7 +8116,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Updates a stack and triggers stack deployment when configuration changes occur.
+     * Updates a stack and triggers stack deployment when configurations change.
      *
      * @param Request - UpdateStackRequest
      * @param headers - map
@@ -8122,7 +8183,7 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Updates a stack and triggers stack deployment when configuration changes occur.
+     * Updates a stack and triggers stack deployment when configurations change.
      *
      * @param Request - UpdateStackRequest
      *
@@ -8430,7 +8491,7 @@ class IaCService extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -8438,7 +8499,7 @@ class IaCService extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $uploadModuleReq->url = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -8600,5 +8661,25 @@ class IaCService extends OpenApiClient
         $headers = [];
 
         return $this->validateModuleWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @param string         $bucketName
+     * @param mixed[]        $form
+     * @param bool           $useAccelerate
+     * @param RuntimeOptions $runtime
+     *
+     * @return mixed[]
+     */
+    public function _uploadOSSObject($bucketName, $form, $useAccelerate, $runtime)
+    {
+        $ossPrivateUrl = $this->getOSSPrivateUrl($runtime);
+        if (null !== $ossPrivateUrl && '' != $ossPrivateUrl) {
+            return $this->postOSSObjectWithURL($ossPrivateUrl, $bucketName, $form, $runtime);
+        }
+
+        @$form['host'] = Utils::getEndpoint('' . @$form['host'], $useAccelerate, $this->_endpointType);
+
+        return $this->_postOSSObject($bucketName, $form, $runtime);
     }
 }
