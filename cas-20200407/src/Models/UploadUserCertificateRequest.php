@@ -32,6 +32,11 @@ class UploadUserCertificateRequest extends Model
     /**
      * @var string
      */
+    public $instanceId;
+
+    /**
+     * @var string
+     */
     public $key;
 
     /**
@@ -63,6 +68,7 @@ class UploadUserCertificateRequest extends Model
         'clientToken' => 'ClientToken',
         'encryptCert' => 'EncryptCert',
         'encryptPrivateKey' => 'EncryptPrivateKey',
+        'instanceId' => 'InstanceId',
         'key' => 'Key',
         'name' => 'Name',
         'resourceGroupId' => 'ResourceGroupId',
@@ -96,6 +102,10 @@ class UploadUserCertificateRequest extends Model
 
         if (null !== $this->encryptPrivateKey) {
             $res['EncryptPrivateKey'] = $this->encryptPrivateKey;
+        }
+
+        if (null !== $this->instanceId) {
+            $res['InstanceId'] = $this->instanceId;
         }
 
         if (null !== $this->key) {
@@ -154,6 +164,10 @@ class UploadUserCertificateRequest extends Model
 
         if (isset($map['EncryptPrivateKey'])) {
             $model->encryptPrivateKey = $map['EncryptPrivateKey'];
+        }
+
+        if (isset($map['InstanceId'])) {
+            $model->instanceId = $map['InstanceId'];
         }
 
         if (isset($map['Key'])) {

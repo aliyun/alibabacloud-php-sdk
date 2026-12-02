@@ -22,10 +22,22 @@ class UploadUserCertificateResponseBody extends Model
      * @var string
      */
     public $resourceId;
+
+    /**
+     * @var int
+     */
+    public $uploadInstanceId;
+
+    /**
+     * @var string
+     */
+    public $uploadInstanceInstanceId;
     protected $_name = [
         'certId' => 'CertId',
         'requestId' => 'RequestId',
         'resourceId' => 'ResourceId',
+        'uploadInstanceId' => 'UploadInstanceId',
+        'uploadInstanceInstanceId' => 'UploadInstanceInstanceId',
     ];
 
     public function validate()
@@ -46,6 +58,14 @@ class UploadUserCertificateResponseBody extends Model
 
         if (null !== $this->resourceId) {
             $res['ResourceId'] = $this->resourceId;
+        }
+
+        if (null !== $this->uploadInstanceId) {
+            $res['UploadInstanceId'] = $this->uploadInstanceId;
+        }
+
+        if (null !== $this->uploadInstanceInstanceId) {
+            $res['UploadInstanceInstanceId'] = $this->uploadInstanceInstanceId;
         }
 
         return $res;
@@ -69,6 +89,14 @@ class UploadUserCertificateResponseBody extends Model
 
         if (isset($map['ResourceId'])) {
             $model->resourceId = $map['ResourceId'];
+        }
+
+        if (isset($map['UploadInstanceId'])) {
+            $model->uploadInstanceId = $map['UploadInstanceId'];
+        }
+
+        if (isset($map['UploadInstanceInstanceId'])) {
+            $model->uploadInstanceInstanceId = $map['UploadInstanceInstanceId'];
         }
 
         return $model;

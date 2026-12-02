@@ -1,3 +1,9 @@
+2026-12-02 Version: 3.9.6
+- Update API UploadUserCertificate: add request parameters InstanceId.
+- Update API UploadUserCertificate: add response parameters Body.UploadInstanceId.
+- Update API UploadUserCertificate: add response parameters Body.UploadInstanceInstanceId.
+
+
 2026-11-02 Version: 3.9.5
 - Update API GetInstanceDetail: add response parameters Body.AutoRenewalStatus.
 - Update API ListInstances: add response parameters Body.InstanceList.$.AutoRenewalStatus.
