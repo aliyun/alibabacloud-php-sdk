@@ -1,3 +1,6 @@
+2026-12-02 Version: 7.4.3
+- Generated php 2015-12-15 for CS.
+
 2026-12-02 Version: 7.4.2
 - Update API CreateClusterNodePool: add request parameters body.auto_scaling.priority_policy.
 - Update API CreateClusterNodePool: add request parameters body.auto_scaling.scaling_config.
