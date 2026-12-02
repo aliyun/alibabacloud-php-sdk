@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\CS\V20151215\Models\DescribeClusterNodePoolDetailResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\CS\V20151215\Models\DescribeClusterNodePoolDetailResponseBody\autoScaling\scalingConfig;
 
 class autoScaling extends Model
 {
@@ -41,6 +42,21 @@ class autoScaling extends Model
     /**
      * @var string
      */
+    public $priorityPolicy;
+
+    /**
+     * @var scalingConfig
+     */
+    public $scalingConfig;
+
+    /**
+     * @var bool
+     */
+    public $scalingConfigEnabled;
+
+    /**
+     * @var string
+     */
     public $type;
     protected $_name = [
         'eipBandwidth' => 'eip_bandwidth',
@@ -49,11 +65,17 @@ class autoScaling extends Model
         'isBondEip' => 'is_bond_eip',
         'maxInstances' => 'max_instances',
         'minInstances' => 'min_instances',
+        'priorityPolicy' => 'priority_policy',
+        'scalingConfig' => 'scaling_config',
+        'scalingConfigEnabled' => 'scaling_config_enabled',
         'type' => 'type',
     ];
 
     public function validate()
     {
+        if (null !== $this->scalingConfig) {
+            $this->scalingConfig->validate();
+        }
         parent::validate();
     }
 
@@ -82,6 +104,18 @@ class autoScaling extends Model
 
         if (null !== $this->minInstances) {
             $res['min_instances'] = $this->minInstances;
+        }
+
+        if (null !== $this->priorityPolicy) {
+            $res['priority_policy'] = $this->priorityPolicy;
+        }
+
+        if (null !== $this->scalingConfig) {
+            $res['scaling_config'] = null !== $this->scalingConfig ? $this->scalingConfig->toArray($noStream) : $this->scalingConfig;
+        }
+
+        if (null !== $this->scalingConfigEnabled) {
+            $res['scaling_config_enabled'] = $this->scalingConfigEnabled;
         }
 
         if (null !== $this->type) {
@@ -121,6 +155,18 @@ class autoScaling extends Model
 
         if (isset($map['min_instances'])) {
             $model->minInstances = $map['min_instances'];
+        }
+
+        if (isset($map['priority_policy'])) {
+            $model->priorityPolicy = $map['priority_policy'];
+        }
+
+        if (isset($map['scaling_config'])) {
+            $model->scalingConfig = scalingConfig::fromMap($map['scaling_config']);
+        }
+
+        if (isset($map['scaling_config_enabled'])) {
+            $model->scalingConfigEnabled = $map['scaling_config_enabled'];
         }
 
         if (isset($map['type'])) {

@@ -1,3 +1,18 @@
+2026-12-02 Version: 7.4.2
+- Update API CreateClusterNodePool: add request parameters body.auto_scaling.priority_policy.
+- Update API CreateClusterNodePool: add request parameters body.auto_scaling.scaling_config.
+- Update API CreateClusterNodePool: add request parameters body.auto_scaling.scaling_config_enabled.
+- Update API DescribeClusterNodePoolDetail: add response parameters Body.auto_scaling.priority_policy.
+- Update API DescribeClusterNodePoolDetail: add response parameters Body.auto_scaling.scaling_config.
+- Update API DescribeClusterNodePoolDetail: add response parameters Body.auto_scaling.scaling_config_enabled.
+- Update API DescribeClusterNodePools: add response parameters Body.nodepools.$.auto_scaling.priority_policy.
+- Update API DescribeClusterNodePools: add response parameters Body.nodepools.$.auto_scaling.scaling_config.
+- Update API DescribeClusterNodePools: add response parameters Body.nodepools.$.auto_scaling.scaling_config_enabled.
+- Update API ModifyClusterNodePool: add request parameters body.auto_scaling.priority_policy.
+- Update API ModifyClusterNodePool: add request parameters body.auto_scaling.scaling_config.
+- Update API ModifyClusterNodePool: add request parameters body.auto_scaling.scaling_config_enabled.
+
+
 2026-11-25 Version: 7.4.1
 - Update API AttachInstances: add request parameters body.format_disk_option.
 - Update API AttachInstancesToNodePool: add request parameters body.format_disk_option.
