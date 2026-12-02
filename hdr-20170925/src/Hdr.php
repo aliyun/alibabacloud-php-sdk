@@ -5,6 +5,8 @@
 namespace AlibabaCloud\SDK\Hdr\V20170925;
 
 use AlibabaCloud\Dara\Models\RuntimeOptions;
+use AlibabaCloud\SDK\Hdr\V20170925\Models\AddProtectionEntitiesIntoGroupRequest;
+use AlibabaCloud\SDK\Hdr\V20170925\Models\AddProtectionEntitiesIntoGroupResponse;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\ChangeRecoveryPointRequest;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\ChangeRecoveryPointResponse;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\CommitFailoverRequest;
@@ -45,6 +47,8 @@ use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeInfrastructuresRequest;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeInfrastructuresResponse;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeNetworkMappingsRequest;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeNetworkMappingsResponse;
+use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeProtectionEntitiesRequest;
+use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeProtectionEntitiesResponse;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeProtectionGroupsRequest;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeProtectionGroupsResponse;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeRecoveryPlanRequest;
@@ -85,6 +89,8 @@ use AlibabaCloud\SDK\Hdr\V20170925\Models\ForcedFailoverRequest;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\ForcedFailoverResponse;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\RegisterServersRequest;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\RegisterServersResponse;
+use AlibabaCloud\SDK\Hdr\V20170925\Models\RemoveProtectionEntitiesFromGroupRequest;
+use AlibabaCloud\SDK\Hdr\V20170925\Models\RemoveProtectionEntitiesFromGroupResponse;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\ReversedDisableReplicationRequest;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\ReversedDisableReplicationResponse;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\ReversedEnableReplicationRequest;
@@ -150,6 +156,83 @@ class Hdr extends OpenApiClient
         }
 
         return Utils::getEndpointRules($productId, $regionId, $endpointRule, $network, $suffix);
+    }
+
+    /**
+     * Adds instances to a protection group.
+     *
+     * @param request - AddProtectionEntitiesIntoGroupRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AddProtectionEntitiesIntoGroupResponse
+     *
+     * @param AddProtectionEntitiesIntoGroupRequest $request
+     * @param RuntimeOptions                        $runtime
+     *
+     * @return AddProtectionEntitiesIntoGroupResponse
+     */
+    public function addProtectionEntitiesIntoGroupWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->agentPort) {
+            @$body['AgentPort'] = $request->agentPort;
+        }
+
+        if (null !== $request->deletionProtection) {
+            @$body['DeletionProtection'] = $request->deletionProtection;
+        }
+
+        if (null !== $request->groupId) {
+            @$body['GroupId'] = $request->groupId;
+        }
+
+        if (null !== $request->instanceIds) {
+            @$body['InstanceIds'] = $request->instanceIds;
+        }
+
+        if (null !== $request->storageSetId) {
+            @$body['StorageSetId'] = $request->storageSetId;
+        }
+
+        if (null !== $request->storageSetPartitionNumber) {
+            @$body['StorageSetPartitionNumber'] = $request->storageSetPartitionNumber;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'AddProtectionEntitiesIntoGroup',
+            'version' => '2017-09-25',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return AddProtectionEntitiesIntoGroupResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Adds instances to a protection group.
+     *
+     * @param request - AddProtectionEntitiesIntoGroupRequest
+     *
+     * @returns AddProtectionEntitiesIntoGroupResponse
+     *
+     * @param AddProtectionEntitiesIntoGroupRequest $request
+     *
+     * @return AddProtectionEntitiesIntoGroupResponse
+     */
+    public function addProtectionEntitiesIntoGroup($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->addProtectionEntitiesIntoGroupWithOptions($request, $runtime);
     }
 
     /**
@@ -341,9 +424,6 @@ class Hdr extends OpenApiClient
     /**
      * Creates a site pair.
      *
-     * @remarks
-     * The disaster recovery site type.
-     *
      * @param request - CreateDrSitePairRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -439,9 +519,6 @@ class Hdr extends OpenApiClient
     /**
      * Creates a site pair.
      *
-     * @remarks
-     * The disaster recovery site type.
-     *
      * @param request - CreateDrSitePairRequest
      *
      * @returns CreateDrSitePairResponse
@@ -459,9 +536,6 @@ class Hdr extends OpenApiClient
 
     /**
      * Creates a network mapping.
-     *
-     * @remarks
-     * The resource mapping type. Valid values: DR (production to disaster recovery), DRILL (production to drill), and PRODUCT (non-cloud to Alibaba Cloud). Default value: DR.
      *
      * @param request - CreateNetworkMappingRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -526,9 +600,6 @@ class Hdr extends OpenApiClient
     /**
      * Creates a network mapping.
      *
-     * @remarks
-     * The resource mapping type. Valid values: DR (production to disaster recovery), DRILL (production to drill), and PRODUCT (non-cloud to Alibaba Cloud). Default value: DR.
-     *
      * @param request - CreateNetworkMappingRequest
      *
      * @returns CreateNetworkMappingResponse
@@ -545,7 +616,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Creates a protection group.
+     * Create a protection group.
      *
      * @param request - CreateProtectionGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -620,7 +691,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Creates a protection group.
+     * Create a protection group.
      *
      * @param request - CreateProtectionGroupRequest
      *
@@ -709,9 +780,6 @@ class Hdr extends OpenApiClient
     /**
      * Creates a security group mapping.
      *
-     * @remarks
-     * The resource mapping type. Valid values: DR (production to disaster recovery), DRILL (production to drill), and PRODUCT (non-cloud to Alibaba Cloud). Default value: DR.
-     *
      * @param request - CreateSecurityGroupMappingRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -786,9 +854,6 @@ class Hdr extends OpenApiClient
 
     /**
      * Creates a security group mapping.
-     *
-     * @remarks
-     * The resource mapping type. Valid values: DR (production to disaster recovery), DRILL (production to drill), and PRODUCT (non-cloud to Alibaba Cloud). Default value: DR.
      *
      * @param request - CreateSecurityGroupMappingRequest
      *
@@ -909,9 +974,6 @@ class Hdr extends OpenApiClient
     /**
      * Creates a zone mapping.
      *
-     * @remarks
-     * The zone ID of the production site.
-     *
      * @param request - CreateZoneMappingRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -958,9 +1020,6 @@ class Hdr extends OpenApiClient
 
     /**
      * Creates a zone mapping.
-     *
-     * @remarks
-     * The zone ID of the production site.
      *
      * @param request - CreateZoneMappingRequest
      *
@@ -1037,9 +1096,6 @@ class Hdr extends OpenApiClient
     /**
      * Deletes a network mapping.
      *
-     * @remarks
-     * The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
-     *
      * @param request - DeleteNetworkMappingRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -1086,9 +1142,6 @@ class Hdr extends OpenApiClient
 
     /**
      * Deletes a network mapping.
-     *
-     * @remarks
-     * The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
      *
      * @param request - DeleteNetworkMappingRequest
      *
@@ -1222,9 +1275,6 @@ class Hdr extends OpenApiClient
     /**
      * Deletes a security group mapping.
      *
-     * @remarks
-     * The resource mapping type. DR: production to disaster recovery; DRILL: production to drill; PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
-     *
      * @param request - DeleteSecurityGroupMappingRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -1271,9 +1321,6 @@ class Hdr extends OpenApiClient
 
     /**
      * Deletes a security group mapping.
-     *
-     * @remarks
-     * The resource mapping type. DR: production to disaster recovery; DRILL: production to drill; PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
      *
      * @param request - DeleteSecurityGroupMappingRequest
      *
@@ -1518,10 +1565,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the disaster recovery site pairs.
-     *
-     * @remarks
-     * The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery; hdr_cdp: continuous replication-based disaster recovery.
+     * Queries the list of disaster recovery site pairs.
      *
      * @param request - DescribeDrSitePairsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1576,10 +1620,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the disaster recovery site pairs.
-     *
-     * @remarks
-     * The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery; hdr_cdp: continuous replication-based disaster recovery.
+     * Queries the list of disaster recovery site pairs.
      *
      * @param request - DescribeDrSitePairsRequest
      *
@@ -1666,10 +1707,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the network mapping list.
-     *
-     * @remarks
-     * The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.
+     * Queries network mappings.
      *
      * @param request - DescribeNetworkMappingsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1716,10 +1754,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the network mapping list.
-     *
-     * @remarks
-     * The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.
+     * Queries network mappings.
      *
      * @param request - DescribeNetworkMappingsRequest
      *
@@ -1737,10 +1772,93 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries protection groups.
+     * Queries a list of protected instances.
      *
-     * @remarks
-     * The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.
+     * @deprecated openAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead
+     *
+     * @param request - DescribeProtectionEntitiesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeProtectionEntitiesResponse
+     *
+     * @param DescribeProtectionEntitiesRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return DescribeProtectionEntitiesResponse
+     */
+    public function describeProtectionEntitiesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->groupId) {
+            @$body['GroupId'] = $request->groupId;
+        }
+
+        if (null !== $request->instanceId) {
+            @$body['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->instanceName) {
+            @$body['InstanceName'] = $request->instanceName;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$body['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->protectionInstanceId) {
+            @$body['ProtectionInstanceId'] = $request->protectionInstanceId;
+        }
+
+        if (null !== $request->statuses) {
+            @$body['Statuses'] = $request->statuses;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeProtectionEntities',
+            'version' => '2017-09-25',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeProtectionEntitiesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    // Deprecated
+    /**
+     * Queries a list of protected instances.
+     *
+     * @deprecated openAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead
+     *
+     * @param request - DescribeProtectionEntitiesRequest
+     *
+     * @returns DescribeProtectionEntitiesResponse
+     *
+     * @param DescribeProtectionEntitiesRequest $request
+     *
+     * @return DescribeProtectionEntitiesResponse
+     */
+    public function describeProtectionEntities($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeProtectionEntitiesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries protection groups.
      *
      * @param request - DescribeProtectionGroupsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1816,9 +1934,6 @@ class Hdr extends OpenApiClient
 
     /**
      * Queries protection groups.
-     *
-     * @remarks
-     * The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.
      *
      * @param request - DescribeProtectionGroupsRequest
      *
@@ -2271,14 +2386,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the security group mappings of a site pair.
-     *
-     * @remarks
-     * The resource mapping type. Valid values:
-     * - DR: Production to disaster recovery.
-     * - DRILL: Production to drill.
-     * - PRODUCT: Non-cloud to Alibaba Cloud.
-     * Default value: DR.
+     * Queries the list of security group mappings for a site pair.
      *
      * @param request - DescribeSitePairSecurityGroupMappingsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2321,14 +2429,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the security group mappings of a site pair.
-     *
-     * @remarks
-     * The resource mapping type. Valid values:
-     * - DR: Production to disaster recovery.
-     * - DRILL: Production to drill.
-     * - PRODUCT: Non-cloud to Alibaba Cloud.
-     * Default value: DR.
+     * Queries the list of security group mappings for a site pair.
      *
      * @param request - DescribeSitePairSecurityGroupMappingsRequest
      *
@@ -2659,7 +2760,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the list of zone mappings.
+     * Queries the zone mapping list.
      *
      * @param request - DescribeZoneMappingsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2698,7 +2799,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the list of zone mappings.
+     * Queries the zone mapping list.
      *
      * @param request - DescribeZoneMappingsRequest
      *
@@ -3149,6 +3250,71 @@ class Hdr extends OpenApiClient
     }
 
     /**
+     * Removes protected instances from a protection group.
+     *
+     * @param request - RemoveProtectionEntitiesFromGroupRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RemoveProtectionEntitiesFromGroupResponse
+     *
+     * @param RemoveProtectionEntitiesFromGroupRequest $request
+     * @param RuntimeOptions                           $runtime
+     *
+     * @return RemoveProtectionEntitiesFromGroupResponse
+     */
+    public function removeProtectionEntitiesFromGroupWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->deletionProtection) {
+            @$body['DeletionProtection'] = $request->deletionProtection;
+        }
+
+        if (null !== $request->entityIds) {
+            @$body['EntityIds'] = $request->entityIds;
+        }
+
+        if (null !== $request->groupId) {
+            @$body['GroupId'] = $request->groupId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'RemoveProtectionEntitiesFromGroup',
+            'version' => '2017-09-25',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return RemoveProtectionEntitiesFromGroupResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Removes protected instances from a protection group.
+     *
+     * @param request - RemoveProtectionEntitiesFromGroupRequest
+     *
+     * @returns RemoveProtectionEntitiesFromGroupResponse
+     *
+     * @param RemoveProtectionEntitiesFromGroupRequest $request
+     *
+     * @return RemoveProtectionEntitiesFromGroupResponse
+     */
+    public function removeProtectionEntitiesFromGroup($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->removeProtectionEntitiesFromGroupWithOptions($request, $runtime);
+    }
+
+    /**
      * Stops reverse replication.
      *
      * @param request - ReversedDisableReplicationRequest
@@ -3331,7 +3497,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Reverse-registers a protected instance.
+     * Reverses the registration of a protected instance.
      *
      * @param request - ReversedRegisterServerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3422,7 +3588,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Reverse-registers a protected instance.
+     * Reverses the registration of a protected instance.
      *
      * @param request - ReversedRegisterServerRequest
      *
@@ -3811,9 +3977,6 @@ class Hdr extends OpenApiClient
     /**
      * Updates a network mapping.
      *
-     * @remarks
-     * The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
-     *
      * @param request - UpdateNetworkMappingRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -3876,9 +4039,6 @@ class Hdr extends OpenApiClient
 
     /**
      * Updates a network mapping.
-     *
-     * @remarks
-     * The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
      *
      * @param request - UpdateNetworkMappingRequest
      *
@@ -4038,10 +4198,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Updates a security group mapping.
-     *
-     * @remarks
-     * The resource mapping type. Valid values: DR: production to disaster recovery; DRILL: production to drill; PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+     * Updates the security group mapping.
      *
      * @param request - UpdateSecurityGroupMappingRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4116,10 +4273,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Updates a security group mapping.
-     *
-     * @remarks
-     * The resource mapping type. Valid values: DR: production to disaster recovery; DRILL: production to drill; PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
+     * Updates the security group mapping.
      *
      * @param request - UpdateSecurityGroupMappingRequest
      *
