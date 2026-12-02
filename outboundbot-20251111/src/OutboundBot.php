@@ -95,6 +95,9 @@ use AlibabaCloud\SDK\OutboundBot\V20251111\Models\GetTrialDataChannelCredentialR
 use AlibabaCloud\SDK\OutboundBot\V20251111\Models\GetTrialDataChannelCredentialResponse;
 use AlibabaCloud\SDK\OutboundBot\V20251111\Models\ListAsrModelsRequest;
 use AlibabaCloud\SDK\OutboundBot\V20251111\Models\ListAsrModelsResponse;
+use AlibabaCloud\SDK\OutboundBot\V20251111\Models\ListCallDetailRecordsRequest;
+use AlibabaCloud\SDK\OutboundBot\V20251111\Models\ListCallDetailRecordsResponse;
+use AlibabaCloud\SDK\OutboundBot\V20251111\Models\ListCallDetailRecordsShrinkRequest;
 use AlibabaCloud\SDK\OutboundBot\V20251111\Models\ListCampaignsRequest;
 use AlibabaCloud\SDK\OutboundBot\V20251111\Models\ListCampaignsResponse;
 use AlibabaCloud\SDK\OutboundBot\V20251111\Models\ListCasesRequest;
@@ -3289,6 +3292,161 @@ class OutboundBot extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listAsrModelsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves the details of an instance.
+     *
+     * @param tmpReq - ListCallDetailRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListCallDetailRecordsResponse
+     *
+     * @param ListCallDetailRecordsRequest $tmpReq
+     * @param RuntimeOptions               $runtime
+     *
+     * @return ListCallDetailRecordsResponse
+     */
+    public function listCallDetailRecordsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListCallDetailRecordsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->dispositionCodes) {
+            $request->dispositionCodesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->dispositionCodes, 'DispositionCodes', 'json');
+        }
+
+        if (null !== $tmpReq->dispositionReasons) {
+            $request->dispositionReasonsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->dispositionReasons, 'DispositionReasons', 'json');
+        }
+
+        if (null !== $tmpReq->labelSearch) {
+            $request->labelSearchShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->labelSearch, 'LabelSearch', 'json');
+        }
+
+        if (null !== $tmpReq->sessionIds) {
+            $request->sessionIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->sessionIds, 'SessionIds', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->accessChannelId) {
+            @$query['AccessChannelId'] = $request->accessChannelId;
+        }
+
+        if (null !== $request->accessChannelType) {
+            @$query['AccessChannelType'] = $request->accessChannelType;
+        }
+
+        if (null !== $request->callee) {
+            @$query['Callee'] = $request->callee;
+        }
+
+        if (null !== $request->caller) {
+            @$query['Caller'] = $request->caller;
+        }
+
+        if (null !== $request->caseId) {
+            @$query['CaseId'] = $request->caseId;
+        }
+
+        if (null !== $request->dispositionCodesShrink) {
+            @$query['DispositionCodes'] = $request->dispositionCodesShrink;
+        }
+
+        if (null !== $request->dispositionReasonsShrink) {
+            @$query['DispositionReasons'] = $request->dispositionReasonsShrink;
+        }
+
+        if (null !== $request->draftVersion) {
+            @$query['DraftVersion'] = $request->draftVersion;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->includeTranscripts) {
+            @$query['IncludeTranscripts'] = $request->includeTranscripts;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->labelSearchShrink) {
+            @$query['LabelSearch'] = $request->labelSearchShrink;
+        }
+
+        if (null !== $request->maxTalkTurns) {
+            @$query['MaxTalkTurns'] = $request->maxTalkTurns;
+        }
+
+        if (null !== $request->minTalkTurns) {
+            @$query['MinTalkTurns'] = $request->minTalkTurns;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->productCode) {
+            @$query['ProductCode'] = $request->productCode;
+        }
+
+        if (null !== $request->scriptId) {
+            @$query['ScriptId'] = $request->scriptId;
+        }
+
+        if (null !== $request->sessionIdsShrink) {
+            @$query['SessionIds'] = $request->sessionIdsShrink;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->taskCompleted) {
+            @$query['TaskCompleted'] = $request->taskCompleted;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListCallDetailRecords',
+            'version' => '2025-11-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListCallDetailRecordsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the details of an instance.
+     *
+     * @param request - ListCallDetailRecordsRequest
+     *
+     * @returns ListCallDetailRecordsResponse
+     *
+     * @param ListCallDetailRecordsRequest $request
+     *
+     * @return ListCallDetailRecordsResponse
+     */
+    public function listCallDetailRecords($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listCallDetailRecordsWithOptions($request, $runtime);
     }
 
     /**
