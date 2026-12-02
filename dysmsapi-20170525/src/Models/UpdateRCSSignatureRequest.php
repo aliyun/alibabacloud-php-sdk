@@ -9,16 +9,6 @@ use AlibabaCloud\Dara\Model;
 class UpdateRCSSignatureRequest extends Model
 {
     /**
-     * @var string
-     */
-    public $backgroundImage;
-
-    /**
-     * @var string
-     */
-    public $bubbleColor;
-
-    /**
      * @var int
      */
     public $category;
@@ -73,8 +63,6 @@ class UpdateRCSSignatureRequest extends Model
      */
     public $signName;
     protected $_name = [
-        'backgroundImage' => 'BackgroundImage',
-        'bubbleColor' => 'BubbleColor',
         'category' => 'Category',
         'description' => 'Description',
         'latitude' => 'Latitude',
@@ -96,14 +84,6 @@ class UpdateRCSSignatureRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
-        if (null !== $this->backgroundImage) {
-            $res['BackgroundImage'] = $this->backgroundImage;
-        }
-
-        if (null !== $this->bubbleColor) {
-            $res['BubbleColor'] = $this->bubbleColor;
-        }
-
         if (null !== $this->category) {
             $res['Category'] = $this->category;
         }
@@ -159,14 +139,6 @@ class UpdateRCSSignatureRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
-        if (isset($map['BackgroundImage'])) {
-            $model->backgroundImage = $map['BackgroundImage'];
-        }
-
-        if (isset($map['BubbleColor'])) {
-            $model->bubbleColor = $map['BubbleColor'];
-        }
-
         if (isset($map['Category'])) {
             $model->category = $map['Category'];
         }

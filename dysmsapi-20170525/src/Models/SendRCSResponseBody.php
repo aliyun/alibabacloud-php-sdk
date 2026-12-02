@@ -5,7 +5,6 @@
 namespace AlibabaCloud\SDK\Dysmsapi\V20170525\Models;
 
 use AlibabaCloud\Dara\Model;
-use AlibabaCloud\SDK\Dysmsapi\V20170525\Models\SendRCSResponseBody\data;
 
 class SendRCSResponseBody extends Model
 {
@@ -20,7 +19,7 @@ class SendRCSResponseBody extends Model
     public $code;
 
     /**
-     * @var data
+     * @var mixed[]
      */
     public $data;
 
@@ -49,8 +48,8 @@ class SendRCSResponseBody extends Model
 
     public function validate()
     {
-        if (null !== $this->data) {
-            $this->data->validate();
+        if (\is_array($this->data)) {
+            Model::validateArray($this->data);
         }
         parent::validate();
     }
@@ -67,7 +66,12 @@ class SendRCSResponseBody extends Model
         }
 
         if (null !== $this->data) {
-            $res['Data'] = null !== $this->data ? $this->data->toArray($noStream) : $this->data;
+            if (\is_array($this->data)) {
+                $res['Data'] = [];
+                foreach ($this->data as $key1 => $value1) {
+                    $res['Data'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->message) {
@@ -102,7 +106,12 @@ class SendRCSResponseBody extends Model
         }
 
         if (isset($map['Data'])) {
-            $model->data = data::fromMap($map['Data']);
+            if (!empty($map['Data'])) {
+                $model->data = [];
+                foreach ($map['Data'] as $key1 => $value1) {
+                    $model->data[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['Message'])) {

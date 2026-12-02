@@ -46,6 +46,16 @@ class smsSendDetailDTO extends Model
     /**
      * @var string
      */
+    public $serviceItemStatus;
+
+    /**
+     * @var string
+     */
+    public $skuCode;
+
+    /**
+     * @var string
+     */
     public $templateCode;
     protected $_name = [
         'content' => 'Content',
@@ -55,6 +65,8 @@ class smsSendDetailDTO extends Model
         'receiveDate' => 'ReceiveDate',
         'sendDate' => 'SendDate',
         'sendStatus' => 'SendStatus',
+        'serviceItemStatus' => 'ServiceItemStatus',
+        'skuCode' => 'SkuCode',
         'templateCode' => 'TemplateCode',
     ];
 
@@ -92,6 +104,14 @@ class smsSendDetailDTO extends Model
 
         if (null !== $this->sendStatus) {
             $res['SendStatus'] = $this->sendStatus;
+        }
+
+        if (null !== $this->serviceItemStatus) {
+            $res['ServiceItemStatus'] = $this->serviceItemStatus;
+        }
+
+        if (null !== $this->skuCode) {
+            $res['SkuCode'] = $this->skuCode;
         }
 
         if (null !== $this->templateCode) {
@@ -135,6 +155,14 @@ class smsSendDetailDTO extends Model
 
         if (isset($map['SendStatus'])) {
             $model->sendStatus = $map['SendStatus'];
+        }
+
+        if (isset($map['ServiceItemStatus'])) {
+            $model->serviceItemStatus = $map['ServiceItemStatus'];
+        }
+
+        if (isset($map['SkuCode'])) {
+            $model->skuCode = $map['SkuCode'];
         }
 
         if (isset($map['TemplateCode'])) {

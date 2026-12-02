@@ -51,6 +51,11 @@ class UpdateSmsTemplateShrinkRequest extends Model
     /**
      * @var string
      */
+    public $saleSkuCode;
+
+    /**
+     * @var string
+     */
     public $templateCode;
 
     /**
@@ -86,6 +91,7 @@ class UpdateSmsTemplateShrinkRequest extends Model
         'remark' => 'Remark',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
+        'saleSkuCode' => 'SaleSkuCode',
         'templateCode' => 'TemplateCode',
         'templateContent' => 'TemplateContent',
         'templateName' => 'TemplateName',
@@ -132,6 +138,10 @@ class UpdateSmsTemplateShrinkRequest extends Model
 
         if (null !== $this->resourceOwnerId) {
             $res['ResourceOwnerId'] = $this->resourceOwnerId;
+        }
+
+        if (null !== $this->saleSkuCode) {
+            $res['SaleSkuCode'] = $this->saleSkuCode;
         }
 
         if (null !== $this->templateCode) {
@@ -199,6 +209,10 @@ class UpdateSmsTemplateShrinkRequest extends Model
 
         if (isset($map['ResourceOwnerId'])) {
             $model->resourceOwnerId = $map['ResourceOwnerId'];
+        }
+
+        if (isset($map['SaleSkuCode'])) {
+            $model->saleSkuCode = $map['SaleSkuCode'];
         }
 
         if (isset($map['TemplateCode'])) {

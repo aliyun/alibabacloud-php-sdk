@@ -8,6 +8,7 @@ use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Dysmsapi\V20170525\Models\GetSmsTemplateResponseBody\auditInfo;
 use AlibabaCloud\SDK\Dysmsapi\V20170525\Models\GetSmsTemplateResponseBody\fileUrlList;
 use AlibabaCloud\SDK\Dysmsapi\V20170525\Models\GetSmsTemplateResponseBody\moreDataFileUrlList;
+use AlibabaCloud\SDK\Dysmsapi\V20170525\Models\GetSmsTemplateResponseBody\signInfoList;
 use AlibabaCloud\SDK\Dysmsapi\V20170525\Models\GetSmsTemplateResponseBody\signList;
 
 class GetSmsTemplateResponseBody extends Model
@@ -73,6 +74,11 @@ class GetSmsTemplateResponseBody extends Model
     public $requestId;
 
     /**
+     * @var signInfoList
+     */
+    public $signInfoList;
+
+    /**
      * @var signList
      */
     public $signList;
@@ -129,6 +135,7 @@ class GetSmsTemplateResponseBody extends Model
         'relatedSignName' => 'RelatedSignName',
         'remark' => 'Remark',
         'requestId' => 'RequestId',
+        'signInfoList' => 'SignInfoList',
         'signList' => 'SignList',
         'templateCode' => 'TemplateCode',
         'templateContent' => 'TemplateContent',
@@ -150,6 +157,9 @@ class GetSmsTemplateResponseBody extends Model
         }
         if (null !== $this->moreDataFileUrlList) {
             $this->moreDataFileUrlList->validate();
+        }
+        if (null !== $this->signInfoList) {
+            $this->signInfoList->validate();
         }
         if (null !== $this->signList) {
             $this->signList->validate();
@@ -209,6 +219,10 @@ class GetSmsTemplateResponseBody extends Model
 
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->signInfoList) {
+            $res['SignInfoList'] = null !== $this->signInfoList ? $this->signInfoList->toArray($noStream) : $this->signInfoList;
         }
 
         if (null !== $this->signList) {
@@ -309,6 +323,10 @@ class GetSmsTemplateResponseBody extends Model
 
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['SignInfoList'])) {
+            $model->signInfoList = signInfoList::fromMap($map['SignInfoList']);
         }
 
         if (isset($map['SignList'])) {

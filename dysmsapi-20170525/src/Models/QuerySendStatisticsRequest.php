@@ -51,6 +51,11 @@ class QuerySendStatisticsRequest extends Model
     /**
      * @var string
      */
+    public $skuCode;
+
+    /**
+     * @var string
+     */
     public $startDate;
 
     /**
@@ -66,6 +71,7 @@ class QuerySendStatisticsRequest extends Model
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
         'signName' => 'SignName',
+        'skuCode' => 'SkuCode',
         'startDate' => 'StartDate',
         'templateType' => 'TemplateType',
     ];
@@ -108,6 +114,10 @@ class QuerySendStatisticsRequest extends Model
 
         if (null !== $this->signName) {
             $res['SignName'] = $this->signName;
+        }
+
+        if (null !== $this->skuCode) {
+            $res['SkuCode'] = $this->skuCode;
         }
 
         if (null !== $this->startDate) {
@@ -159,6 +169,10 @@ class QuerySendStatisticsRequest extends Model
 
         if (isset($map['SignName'])) {
             $model->signName = $map['SignName'];
+        }
+
+        if (isset($map['SkuCode'])) {
+            $model->skuCode = $map['SkuCode'];
         }
 
         if (isset($map['StartDate'])) {

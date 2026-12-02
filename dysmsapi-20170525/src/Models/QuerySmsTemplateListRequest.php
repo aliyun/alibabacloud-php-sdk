@@ -32,12 +32,18 @@ class QuerySmsTemplateListRequest extends Model
      * @var int
      */
     public $resourceOwnerId;
+
+    /**
+     * @var string
+     */
+    public $skuCode;
     protected $_name = [
         'ownerId' => 'OwnerId',
         'pageIndex' => 'PageIndex',
         'pageSize' => 'PageSize',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
+        'skuCode' => 'SkuCode',
     ];
 
     public function validate()
@@ -66,6 +72,10 @@ class QuerySmsTemplateListRequest extends Model
 
         if (null !== $this->resourceOwnerId) {
             $res['ResourceOwnerId'] = $this->resourceOwnerId;
+        }
+
+        if (null !== $this->skuCode) {
+            $res['SkuCode'] = $this->skuCode;
         }
 
         return $res;
@@ -97,6 +107,10 @@ class QuerySmsTemplateListRequest extends Model
 
         if (isset($map['ResourceOwnerId'])) {
             $model->resourceOwnerId = $map['ResourceOwnerId'];
+        }
+
+        if (isset($map['SkuCode'])) {
+            $model->skuCode = $map['SkuCode'];
         }
 
         return $model;

@@ -37,7 +37,17 @@ class smsTemplateList extends Model
     /**
      * @var string
      */
+    public $saleSkuCode;
+
+    /**
+     * @var string
+     */
     public $signatureName;
+
+    /**
+     * @var string
+     */
+    public $skuName;
 
     /**
      * @var string
@@ -69,7 +79,9 @@ class smsTemplateList extends Model
         'orderId' => 'OrderId',
         'outerTemplateType' => 'OuterTemplateType',
         'reason' => 'Reason',
+        'saleSkuCode' => 'SaleSkuCode',
         'signatureName' => 'SignatureName',
+        'skuName' => 'SkuName',
         'templateCode' => 'TemplateCode',
         'templateContent' => 'TemplateContent',
         'templateName' => 'TemplateName',
@@ -108,8 +120,16 @@ class smsTemplateList extends Model
             $res['Reason'] = null !== $this->reason ? $this->reason->toArray($noStream) : $this->reason;
         }
 
+        if (null !== $this->saleSkuCode) {
+            $res['SaleSkuCode'] = $this->saleSkuCode;
+        }
+
         if (null !== $this->signatureName) {
             $res['SignatureName'] = $this->signatureName;
+        }
+
+        if (null !== $this->skuName) {
+            $res['SkuName'] = $this->skuName;
         }
 
         if (null !== $this->templateCode) {
@@ -163,8 +183,16 @@ class smsTemplateList extends Model
             $model->reason = reason::fromMap($map['Reason']);
         }
 
+        if (isset($map['SaleSkuCode'])) {
+            $model->saleSkuCode = $map['SaleSkuCode'];
+        }
+
         if (isset($map['SignatureName'])) {
             $model->signatureName = $map['SignatureName'];
+        }
+
+        if (isset($map['SkuName'])) {
+            $model->skuName = $map['SkuName'];
         }
 
         if (isset($map['TemplateCode'])) {
