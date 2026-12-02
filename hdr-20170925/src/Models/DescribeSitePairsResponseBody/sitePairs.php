@@ -4,8 +4,8 @@
 
 namespace AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeSitePairsResponseBody;
 
+use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeSitePairsResponseBody\sitePairs\sitePair;
-use AlibabaCloud\Tea\Model;
 
 class sitePairs extends Model
 {
@@ -19,17 +19,22 @@ class sitePairs extends Model
 
     public function validate()
     {
+        if (\is_array($this->sitePair)) {
+            Model::validateArray($this->sitePair);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->sitePair) {
-            $res['sitePair'] = [];
-            if (null !== $this->sitePair && \is_array($this->sitePair)) {
-                $n = 0;
-                foreach ($this->sitePair as $item) {
-                    $res['sitePair'][$n++] = null !== $item ? $item->toMap() : $item;
+            if (\is_array($this->sitePair)) {
+                $res['sitePair'] = [];
+                $n1 = 0;
+                foreach ($this->sitePair as $item1) {
+                    $res['sitePair'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
                 }
             }
         }
@@ -37,20 +42,21 @@ class sitePairs extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return sitePairs
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['sitePair'])) {
             if (!empty($map['sitePair'])) {
                 $model->sitePair = [];
-                $n               = 0;
-                foreach ($map['sitePair'] as $item) {
-                    $model->sitePair[$n++] = null !== $item ? sitePair::fromMap($item) : $item;
+                $n1 = 0;
+                foreach ($map['sitePair'] as $item1) {
+                    $model->sitePair[$n1] = sitePair::fromMap($item1);
+                    ++$n1;
                 }
             }
         }

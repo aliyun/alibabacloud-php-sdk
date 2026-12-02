@@ -4,7 +4,7 @@
 
 namespace AlibabaCloud\SDK\Hdr\V20170925\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class TriggerReversedRegisterRequest extends Model
 {
@@ -14,26 +14,26 @@ class TriggerReversedRegisterRequest extends Model
     public $securityToken;
 
     /**
-     * @example sr-0007rvzart0bneyhl4q1
-     *
      * @var string
      */
     public $serverId;
     protected $_name = [
         'securityToken' => 'SecurityToken',
-        'serverId'      => 'ServerId',
+        'serverId' => 'ServerId',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
+
         if (null !== $this->serverId) {
             $res['ServerId'] = $this->serverId;
         }
@@ -41,17 +41,18 @@ class TriggerReversedRegisterRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return TriggerReversedRegisterRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }
+
         if (isset($map['ServerId'])) {
             $model->serverId = $map['ServerId'];
         }

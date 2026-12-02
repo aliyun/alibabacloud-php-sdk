@@ -4,8 +4,8 @@
 
 namespace AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeSitePairStatisticsResponseBody;
 
+use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeSitePairStatisticsResponseBody\secondarySiteServers\server;
-use AlibabaCloud\Tea\Model;
 
 class secondarySiteServers extends Model
 {
@@ -19,17 +19,22 @@ class secondarySiteServers extends Model
 
     public function validate()
     {
+        if (\is_array($this->server)) {
+            Model::validateArray($this->server);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->server) {
-            $res['server'] = [];
-            if (null !== $this->server && \is_array($this->server)) {
-                $n = 0;
-                foreach ($this->server as $item) {
-                    $res['server'][$n++] = null !== $item ? $item->toMap() : $item;
+            if (\is_array($this->server)) {
+                $res['server'] = [];
+                $n1 = 0;
+                foreach ($this->server as $item1) {
+                    $res['server'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
                 }
             }
         }
@@ -37,20 +42,21 @@ class secondarySiteServers extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return secondarySiteServers
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['server'])) {
             if (!empty($map['server'])) {
                 $model->server = [];
-                $n             = 0;
-                foreach ($map['server'] as $item) {
-                    $model->server[$n++] = null !== $item ? server::fromMap($item) : $item;
+                $n1 = 0;
+                foreach ($map['server'] as $item1) {
+                    $model->server[$n1] = server::fromMap($item1);
+                    ++$n1;
                 }
             }
         }

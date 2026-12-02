@@ -4,7 +4,7 @@
 
 namespace AlibabaCloud\SDK\Hdr\V20170925\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class DescribeRecoveryPointsRequest extends Model
 {
@@ -14,37 +14,36 @@ class DescribeRecoveryPointsRequest extends Model
     public $securityToken;
 
     /**
-     * @example sr-0008fj9dbe1xzlg6805i
-     *
      * @var string
      */
     public $serverId;
 
     /**
-     * @example 1633503912
-     *
      * @var int
      */
     public $startTime;
     protected $_name = [
         'securityToken' => 'SecurityToken',
-        'serverId'      => 'ServerId',
-        'startTime'     => 'StartTime',
+        'serverId' => 'ServerId',
+        'startTime' => 'StartTime',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
+
         if (null !== $this->serverId) {
             $res['ServerId'] = $this->serverId;
         }
+
         if (null !== $this->startTime) {
             $res['StartTime'] = $this->startTime;
         }
@@ -52,20 +51,22 @@ class DescribeRecoveryPointsRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return DescribeRecoveryPointsRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }
+
         if (isset($map['ServerId'])) {
             $model->serverId = $map['ServerId'];
         }
+
         if (isset($map['StartTime'])) {
             $model->startTime = $map['StartTime'];
         }

@@ -4,7 +4,7 @@
 
 namespace AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeAvailableInstanceTypesResponseBody;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class instanceTypes extends Model
 {
@@ -18,29 +18,45 @@ class instanceTypes extends Model
 
     public function validate()
     {
+        if (\is_array($this->instanceType)) {
+            Model::validateArray($this->instanceType);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->instanceType) {
-            $res['instanceType'] = $this->instanceType;
+            if (\is_array($this->instanceType)) {
+                $res['instanceType'] = [];
+                $n1 = 0;
+                foreach ($this->instanceType as $item1) {
+                    $res['instanceType'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return instanceTypes
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['instanceType'])) {
             if (!empty($map['instanceType'])) {
-                $model->instanceType = $map['instanceType'];
+                $model->instanceType = [];
+                $n1 = 0;
+                foreach ($map['instanceType'] as $item1) {
+                    $model->instanceType[$n1] = $item1;
+                    ++$n1;
+                }
             }
         }
 

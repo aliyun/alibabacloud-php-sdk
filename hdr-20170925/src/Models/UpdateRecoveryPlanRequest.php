@@ -4,49 +4,46 @@
 
 namespace AlibabaCloud\SDK\Hdr\V20170925\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class UpdateRecoveryPlanRequest extends Model
 {
     /**
-     * @example {
-     * }
      * @var string
      */
     public $content;
 
     /**
-     * @example test-1
-     *
      * @var string
      */
     public $name;
 
     /**
-     * @example rp-xxxxxxxxxxxxxxxx
-     *
      * @var string
      */
     public $recoveryPlanId;
     protected $_name = [
-        'content'        => 'Content',
-        'name'           => 'Name',
+        'content' => 'Content',
+        'name' => 'Name',
         'recoveryPlanId' => 'RecoveryPlanId',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->content) {
             $res['Content'] = $this->content;
         }
+
         if (null !== $this->name) {
             $res['Name'] = $this->name;
         }
+
         if (null !== $this->recoveryPlanId) {
             $res['RecoveryPlanId'] = $this->recoveryPlanId;
         }
@@ -54,20 +51,22 @@ class UpdateRecoveryPlanRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return UpdateRecoveryPlanRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['Content'])) {
             $model->content = $map['Content'];
         }
+
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
         }
+
         if (isset($map['RecoveryPlanId'])) {
             $model->recoveryPlanId = $map['RecoveryPlanId'];
         }

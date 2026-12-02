@@ -4,8 +4,8 @@
 
 namespace AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeSummaryResponseBody\replicationDetails;
 
+use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeSummaryResponseBody\replicationDetails\criticalServers\criticalServer;
-use AlibabaCloud\Tea\Model;
 
 class criticalServers extends Model
 {
@@ -19,17 +19,22 @@ class criticalServers extends Model
 
     public function validate()
     {
+        if (\is_array($this->criticalServer)) {
+            Model::validateArray($this->criticalServer);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->criticalServer) {
-            $res['criticalServer'] = [];
-            if (null !== $this->criticalServer && \is_array($this->criticalServer)) {
-                $n = 0;
-                foreach ($this->criticalServer as $item) {
-                    $res['criticalServer'][$n++] = null !== $item ? $item->toMap() : $item;
+            if (\is_array($this->criticalServer)) {
+                $res['criticalServer'] = [];
+                $n1 = 0;
+                foreach ($this->criticalServer as $item1) {
+                    $res['criticalServer'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
                 }
             }
         }
@@ -37,20 +42,21 @@ class criticalServers extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return criticalServers
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['criticalServer'])) {
             if (!empty($map['criticalServer'])) {
                 $model->criticalServer = [];
-                $n                     = 0;
-                foreach ($map['criticalServer'] as $item) {
-                    $model->criticalServer[$n++] = null !== $item ? criticalServer::fromMap($item) : $item;
+                $n1 = 0;
+                foreach ($map['criticalServer'] as $item1) {
+                    $model->criticalServer[$n1] = criticalServer::fromMap($item1);
+                    ++$n1;
                 }
             }
         }

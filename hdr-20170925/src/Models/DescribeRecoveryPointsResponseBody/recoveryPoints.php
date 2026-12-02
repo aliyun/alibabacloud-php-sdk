@@ -4,8 +4,8 @@
 
 namespace AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeRecoveryPointsResponseBody;
 
+use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeRecoveryPointsResponseBody\recoveryPoints\recoveryPoint;
-use AlibabaCloud\Tea\Model;
 
 class recoveryPoints extends Model
 {
@@ -19,17 +19,22 @@ class recoveryPoints extends Model
 
     public function validate()
     {
+        if (\is_array($this->recoveryPoint)) {
+            Model::validateArray($this->recoveryPoint);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->recoveryPoint) {
-            $res['recoveryPoint'] = [];
-            if (null !== $this->recoveryPoint && \is_array($this->recoveryPoint)) {
-                $n = 0;
-                foreach ($this->recoveryPoint as $item) {
-                    $res['recoveryPoint'][$n++] = null !== $item ? $item->toMap() : $item;
+            if (\is_array($this->recoveryPoint)) {
+                $res['recoveryPoint'] = [];
+                $n1 = 0;
+                foreach ($this->recoveryPoint as $item1) {
+                    $res['recoveryPoint'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
                 }
             }
         }
@@ -37,20 +42,21 @@ class recoveryPoints extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return recoveryPoints
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['recoveryPoint'])) {
             if (!empty($map['recoveryPoint'])) {
                 $model->recoveryPoint = [];
-                $n                    = 0;
-                foreach ($map['recoveryPoint'] as $item) {
-                    $model->recoveryPoint[$n++] = null !== $item ? recoveryPoint::fromMap($item) : $item;
+                $n1 = 0;
+                foreach ($map['recoveryPoint'] as $item1) {
+                    $model->recoveryPoint[$n1] = recoveryPoint::fromMap($item1);
+                    ++$n1;
                 }
             }
         }

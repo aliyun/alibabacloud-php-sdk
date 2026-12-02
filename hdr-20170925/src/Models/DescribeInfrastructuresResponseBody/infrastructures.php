@@ -4,8 +4,8 @@
 
 namespace AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeInfrastructuresResponseBody;
 
+use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Hdr\V20170925\Models\DescribeInfrastructuresResponseBody\infrastructures\infrastructure;
-use AlibabaCloud\Tea\Model;
 
 class infrastructures extends Model
 {
@@ -19,17 +19,22 @@ class infrastructures extends Model
 
     public function validate()
     {
+        if (\is_array($this->infrastructure)) {
+            Model::validateArray($this->infrastructure);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->infrastructure) {
-            $res['infrastructure'] = [];
-            if (null !== $this->infrastructure && \is_array($this->infrastructure)) {
-                $n = 0;
-                foreach ($this->infrastructure as $item) {
-                    $res['infrastructure'][$n++] = null !== $item ? $item->toMap() : $item;
+            if (\is_array($this->infrastructure)) {
+                $res['infrastructure'] = [];
+                $n1 = 0;
+                foreach ($this->infrastructure as $item1) {
+                    $res['infrastructure'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
                 }
             }
         }
@@ -37,20 +42,21 @@ class infrastructures extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return infrastructures
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['infrastructure'])) {
             if (!empty($map['infrastructure'])) {
                 $model->infrastructure = [];
-                $n                     = 0;
-                foreach ($map['infrastructure'] as $item) {
-                    $model->infrastructure[$n++] = null !== $item ? infrastructure::fromMap($item) : $item;
+                $n1 = 0;
+                foreach ($map['infrastructure'] as $item1) {
+                    $model->infrastructure[$n1] = infrastructure::fromMap($item1);
+                    ++$n1;
                 }
             }
         }
