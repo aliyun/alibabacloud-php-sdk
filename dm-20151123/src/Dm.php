@@ -177,6 +177,7 @@ use AlibabaCloud\SDK\Dm\V20151123\Models\UpdateUserResponse;
 use AlibabaCloud\SDK\Dm\V20151123\Models\UpdateUserShrinkRequest;
 use AlibabaCloud\SDK\Dm\V20151123\Models\ValidateEmailRequest;
 use AlibabaCloud\SDK\Dm\V20151123\Models\ValidateEmailResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Exceptions\ClientException;
 use Darabonba\OpenApi\Models\Config;
 use Darabonba\OpenApi\Models\OpenApiRequest;
@@ -189,13 +190,12 @@ class Dm extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'Dm';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->_endpointMap = [
-            'ap-southeast-1' => 'dm.ap-southeast-1.aliyuncs.com',
-            'ap-southeast-2' => 'dm.ap-southeast-2.aliyuncs.com',
             'cn-hangzhou' => 'dm.aliyuncs.com',
-            'us-east-1' => 'dm.us-east-1.aliyuncs.com',
-            'eu-central-1' => 'dm.eu-central-1.aliyuncs.com',
         ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('dm', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -323,7 +323,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Add IP Protection Information.
+     * Adds an IP address whitelist.
      *
      * @param Request - AddIpfilterRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -374,7 +374,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Add IP Protection Information.
+     * Adds an IP address whitelist.
      *
      * @param Request - AddIpfilterRequest
      *
@@ -392,7 +392,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Verify Reply Address.
+     * Verifies a reply-to address.
      *
      * @param Request - ApproveReplyMailAddressRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -443,7 +443,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Verify Reply Address.
+     * Verifies a reply-to address.
      *
      * @param Request - ApproveReplyMailAddressRequest
      *
@@ -461,7 +461,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Sends emails in batches.
+     * Sends bulk emails.
      *
      * @param tmpReq - BatchSendMailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -580,7 +580,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Sends emails in batches.
+     * Sends bulk emails.
      *
      * @param Request - BatchSendMailRequest
      *
@@ -691,6 +691,10 @@ class Dm extends OpenApiClient
             @$query['Email'] = $request->email;
         }
 
+        if (null !== $request->timeout) {
+            @$query['Timeout'] = $request->timeout;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -728,7 +732,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Check Domain Status.
+     * Verifies a domain name.
      *
      * @param Request - CheckDomainRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -779,7 +783,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Check Domain Status.
+     * Verifies a domain name.
      *
      * @param Request - CheckDomainRequest
      *
@@ -797,7 +801,9 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Validate Reply-To Address.
+     * Verifies a reply-to address by sending an email.
+     *
+     * @deprecated OpenAPI CheckReplyToMailAddress is deprecated
      *
      * @param Request - CheckReplyToMailAddressRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -855,8 +861,11 @@ class Dm extends OpenApiClient
         return CheckReplyToMailAddressResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
+    // Deprecated
     /**
-     * Validate Reply-To Address.
+     * Verifies a reply-to address by sending an email.
+     *
+     * @deprecated OpenAPI CheckReplyToMailAddress is deprecated
      *
      * @param Request - CheckReplyToMailAddressRequest
      *
@@ -874,7 +883,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Disassociates a sender address from a configuration set.
+     * Dissociates a sender address from a configuration set.
      *
      * @param Request - ConfigSetCancelRelationFromAddressRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -917,7 +926,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Disassociates a sender address from a configuration set.
+     * Dissociates a sender address from a configuration set.
      *
      * @param Request - ConfigSetCancelRelationFromAddressRequest
      *
@@ -935,7 +944,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Creates a configuration set. A maximum of 100 configuration sets can be created.
+     * Creates a configuration set. The maximum number of configuration sets is 100.
      *
      * @param tmpReq - ConfigSetCreateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -996,7 +1005,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Creates a configuration set. A maximum of 100 configuration sets can be created.
+     * Creates a configuration set. The maximum number of configuration sets is 100.
      *
      * @param Request - ConfigSetCreateRequest
      *
@@ -1014,7 +1023,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Deletes configuration sets.
+     * Deletes one or more configuration sets.
      *
      * @param Request - ConfigSetDeleteRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1057,7 +1066,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Deletes configuration sets.
+     * Deletes one or more configuration sets.
      *
      * @param Request - ConfigSetDeleteRequest
      *
@@ -1132,7 +1141,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Lists configuration sets.
+     * Lists the configuration sets.
      *
      * @param Request - ConfigSetListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1183,7 +1192,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Lists configuration sets.
+     * Lists the configuration sets.
      *
      * @param Request - ConfigSetListRequest
      *
@@ -1345,7 +1354,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Create Domain.
+     * Creates a domain name.
      *
      * @param Request - CreateDomainRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1400,7 +1409,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Create Domain.
+     * Creates a domain name.
      *
      * @param Request - CreateDomainRequest
      *
@@ -1499,7 +1508,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Create Receiver List.
+     * Creates a recipient list.
      *
      * @param Request - CreateReceiverRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1558,7 +1567,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Create Receiver List.
+     * Creates a recipient list.
      *
      * @param Request - CreateReceiverRequest
      *
@@ -1649,14 +1658,14 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Creates a new mail template in DirectMail.
+     * Creates a new email template in DirectMail.
      *
      * @remarks
-     * ## Description
-     * - Set the **templateType** parameter to `0` to create a mail template.
-     * - For a mail template, specify `templateSubject` (email subject), `templateNickName` (sender name), and `templateText` (email HTML body).
-     * - The template name (`templateName`) must be unique within an account.
-     * - Newly created templates have a default status of `pending approval`.
+     * ## Request description
+     * - The **templateType** field specifies the type of the template to create. A value of 0 indicates an email template.
+     * - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
+     * - The template name (`templateName`) must be unique within the same account.
+     * - The default status of a newly created template is Pending Review.
      *
      * @param Request - CreateTemplateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1739,14 +1748,14 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Creates a new mail template in DirectMail.
+     * Creates a new email template in DirectMail.
      *
      * @remarks
-     * ## Description
-     * - Set the **templateType** parameter to `0` to create a mail template.
-     * - For a mail template, specify `templateSubject` (email subject), `templateNickName` (sender name), and `templateText` (email HTML body).
-     * - The template name (`templateName`) must be unique within an account.
-     * - Newly created templates have a default status of `pending approval`.
+     * ## Request description
+     * - The **templateType** field specifies the type of the template to create. A value of 0 indicates an email template.
+     * - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
+     * - The template name (`templateName`) must be unique within the same account.
+     * - The default status of a newly created template is Pending Review.
      *
      * @param Request - CreateTemplateRequest
      *
@@ -1833,7 +1842,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Sets auto-renewal for a dedicated IP address.
+     * Configures auto-renewal for an IP address.
      *
      * @param Request - DedicatedIpAutoRenewalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1876,7 +1885,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Sets auto-renewal for a dedicated IP address.
+     * Configures auto-renewal for an IP address.
      *
      * @param Request - DedicatedIpAutoRenewalRequest
      *
@@ -1894,7 +1903,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Updates the prefetch method for a dedicated IP address.
+     * Updates the warm-up method for a purchased IP address.
      *
      * @param Request - DedicatedIpChangeWarmupTypeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1937,7 +1946,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Updates the prefetch method for a dedicated IP address.
+     * Updates the warm-up method for a purchased IP address.
      *
      * @param Request - DedicatedIpChangeWarmupTypeRequest
      *
@@ -1955,7 +1964,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Lists purchased IPs.
+     * Lists the purchased IP addresses.
      *
      * @param Request - DedicatedIpListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2002,7 +2011,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Lists purchased IPs.
+     * Lists the purchased IP addresses.
      *
      * @param Request - DedicatedIpListRequest
      *
@@ -2020,7 +2029,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.
+     * Lists the IP addresses that are not added to the IP pool for IP pool configuration.
      *
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -2049,7 +2058,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.
+     * Lists the IP addresses that are not added to the IP pool for IP pool configuration.
      *
      * @returns DedicatedIpNonePoolListResponse
      *
@@ -2063,7 +2072,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Creates a dedicated IP pool.
+     * Creates an IP address pool.
      *
      * @param Request - DedicatedIpPoolCreateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2106,7 +2115,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Creates a dedicated IP pool.
+     * Creates an IP address pool.
      *
      * @param Request - DedicatedIpPoolCreateRequest
      *
@@ -2124,7 +2133,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Deletes a dedicated IP pool.
+     * Deletes an IP pool.
      *
      * @param Request - DedicatedIpPoolDeleteRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2163,7 +2172,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Deletes a dedicated IP pool.
+     * Deletes an IP pool.
      *
      * @param Request - DedicatedIpPoolDeleteRequest
      *
@@ -2254,7 +2263,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Updates an IP pool.
+     * Updates an IP address pool.
      *
      * @param Request - DedicatedIpPoolUpdateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2301,7 +2310,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Updates an IP pool.
+     * Updates an IP address pool.
      *
      * @param Request - DedicatedIpPoolUpdateRequest
      *
@@ -2457,7 +2466,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Delete IP Protection Information.
+     * Deletes IP protection information.
      *
      * @param Request - DeleteIpfilterByEdmIdRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2512,7 +2521,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Delete IP Protection Information.
+     * Deletes IP protection information.
      *
      * @param Request - DeleteIpfilterByEdmIdRequest
      *
@@ -2883,7 +2892,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Deletes the verification file after the verification process is complete.
+     * Deletes the check file after the check is complete.
      *
      * @param Request - DeleteValidateFileRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2922,7 +2931,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Deletes the verification file after the verification process is complete.
+     * Deletes the check file after the check is complete.
      *
      * @param Request - DeleteValidateFileRequest
      *
@@ -3005,7 +3014,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Configure the domain name.
+     * Configures a domain name.
      *
      * @param Request - DescDomainRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3060,7 +3069,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Configure the domain name.
+     * Configures a domain name.
      *
      * @param Request - DescDomainRequest
      *
@@ -3564,7 +3573,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Email Tracking retrieves data on sent emails.
+     * Retrieves sending data for email tracking.
      *
      * @param Request - GetTrackListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3671,7 +3680,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Email Tracking retrieves data on sent emails.
+     * Retrieves sending data for email tracking.
      *
      * @param Request - GetTrackListRequest
      *
@@ -3689,7 +3698,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Retrieves email tracking data that meets specified conditions.
+     * Retrieves the sending data for email tracking under specified conditions.
      *
      * @param Request - GetTrackListByMailFromAndTagNameRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3792,7 +3801,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Retrieves email tracking data that meets specified conditions.
+     * Retrieves the sending data for email tracking under specified conditions.
      *
      * @param Request - GetTrackListByMailFromAndTagNameRequest
      *
@@ -4715,10 +4724,10 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * NextStart changed to string.
+     * Retrieves invalid address information.
      *
      * @remarks
-     * Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.
+     * Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.
      *
      * @param Request - QueryInvalidAddressRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4785,10 +4794,10 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * NextStart changed to string.
+     * Retrieves invalid address information.
      *
      * @remarks
-     * Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.
+     * Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.
      *
      * @param Request - QueryInvalidAddressRequest
      *
@@ -5049,7 +5058,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Call QueryTagByParam to retrieve tags.
+     * Retrieves tags.
      *
      * @param Request - QueryTagByParamRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5108,7 +5117,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Call QueryTagByParam to retrieve tags.
+     * Retrieves tags.
      *
      * @param Request - QueryTagByParamRequest
      *
@@ -5126,7 +5135,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Queries tasks based on specified parameters.
+     * Queries tasks.
      *
      * @param Request - QueryTaskByParamRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5189,7 +5198,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Queries tasks based on specified parameters.
+     * Queries tasks.
      *
      * @param Request - QueryTaskByParamRequest
      *
@@ -5207,10 +5216,10 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Queries template list information by paging.
+     * Queries the template list information by using paging.
      *
      * @remarks
-     * Queries template list information by paging.
+     * Queries the template list information by using paging.
      *
      * @param Request - QueryTemplateByParamRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5277,10 +5286,10 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Queries template list information by paging.
+     * Queries the template list information by using paging.
      *
      * @remarks
-     * Queries template list information by paging.
+     * Queries the template list information by using paging.
      *
      * @param Request - QueryTemplateByParamRequest
      *
@@ -5298,7 +5307,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Deletes system-identified and manually added addresses from the user-level suppression list.
+     * Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).
      *
      * @param Request - RemoveUserSuppressionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5349,7 +5358,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Deletes system-identified and manually added addresses from the user-level suppression list.
+     * Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).
      *
      * @param Request - RemoveUserSuppressionRequest
      *
@@ -5367,7 +5376,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Create a single recipient.
+     * Creates a single recipient.
      *
      * @param Request - SaveReceiverDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5426,7 +5435,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Create a single recipient.
+     * Creates a single recipient.
      *
      * @param Request - SaveReceiverDetailRequest
      *
@@ -5694,7 +5703,7 @@ class Dm extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -5702,7 +5711,7 @@ class Dm extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $sendValidateFileReq->fileUrl = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -5807,7 +5816,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Queries sending details.
+     * Retrieves email sending details.
      *
      * @param Request - SenderStatisticsDetailByParamRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5894,7 +5903,7 @@ class Dm extends OpenApiClient
     }
 
     /**
-     * Queries sending details.
+     * Retrieves email sending details.
      *
      * @param Request - SenderStatisticsDetailByParamRequest
      *
@@ -6214,7 +6223,7 @@ class Dm extends OpenApiClient
                         'contentType' => '',
                     ]);
                     $ossHeader = [
-                        'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                        'host' => @$authResponseBody['Endpoint'],
                         'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                         'policy' => @$authResponseBody['EncodedPolicy'],
                         'Signature' => @$authResponseBody['Signature'],
@@ -6222,7 +6231,7 @@ class Dm extends OpenApiClient
                         'file' => $fileObj,
                         'success_action_status' => '201',
                     ];
-                    $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+                    $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
                     $tmpObj = @$singleSendMailReq->attachments[$i0];
                     $tmpObj->attachmentUrl = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
                     ++$i0;
@@ -6497,5 +6506,25 @@ class Dm extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->validateEmailWithOptions($request, $runtime);
+    }
+
+    /**
+     * @param string         $bucketName
+     * @param mixed[]        $form
+     * @param bool           $useAccelerate
+     * @param RuntimeOptions $runtime
+     *
+     * @return mixed[]
+     */
+    public function _uploadOSSObject($bucketName, $form, $useAccelerate, $runtime)
+    {
+        $ossPrivateUrl = $this->getOSSPrivateUrl($runtime);
+        if (null !== $ossPrivateUrl && '' != $ossPrivateUrl) {
+            return $this->postOSSObjectWithURL($ossPrivateUrl, $bucketName, $form, $runtime);
+        }
+
+        @$form['host'] = Utils::getEndpoint('' . @$form['host'], $useAccelerate, $this->_endpointType);
+
+        return $this->_postOSSObject($bucketName, $form, $runtime);
     }
 }
