@@ -1,3 +1,7 @@
+2026-12-03 Version: 2.7.0
+- Support API ListStorageAccessPoints.
+
+
 2026-12-02 Version: 2.6.4
 - Update API ListNodeTypes: add response parameters Body.HyperNodeTypes.
 
