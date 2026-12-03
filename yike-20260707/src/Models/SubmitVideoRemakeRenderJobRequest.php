@@ -6,7 +6,7 @@ namespace AlibabaCloud\SDK\Yike\V20260707\Models;
 
 use AlibabaCloud\Dara\Model;
 
-class SubmitVideoRemakeJobRequest extends Model
+class SubmitVideoRemakeRenderJobRequest extends Model
 {
     /**
      * @var string
@@ -21,10 +21,22 @@ class SubmitVideoRemakeJobRequest extends Model
     /**
      * @var string
      */
+    public $remakeType;
+
+    /**
+     * @var string
+     */
+    public $renderParams;
+
+    /**
+     * @var string
+     */
     public $userData;
     protected $_name = [
         'input' => 'Input',
         'remakeParams' => 'RemakeParams',
+        'remakeType' => 'RemakeType',
+        'renderParams' => 'RenderParams',
         'userData' => 'UserData',
     ];
 
@@ -42,6 +54,14 @@ class SubmitVideoRemakeJobRequest extends Model
 
         if (null !== $this->remakeParams) {
             $res['RemakeParams'] = $this->remakeParams;
+        }
+
+        if (null !== $this->remakeType) {
+            $res['RemakeType'] = $this->remakeType;
+        }
+
+        if (null !== $this->renderParams) {
+            $res['RenderParams'] = $this->renderParams;
         }
 
         if (null !== $this->userData) {
@@ -65,6 +85,14 @@ class SubmitVideoRemakeJobRequest extends Model
 
         if (isset($map['RemakeParams'])) {
             $model->remakeParams = $map['RemakeParams'];
+        }
+
+        if (isset($map['RemakeType'])) {
+            $model->remakeType = $map['RemakeType'];
+        }
+
+        if (isset($map['RenderParams'])) {
+            $model->renderParams = $map['RenderParams'];
         }
 
         if (isset($map['UserData'])) {

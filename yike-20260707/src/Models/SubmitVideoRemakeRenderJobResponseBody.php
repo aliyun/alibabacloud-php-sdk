@@ -2,24 +2,24 @@
 
 // This file is auto-generated, don't edit it. Thanks.
 
-namespace AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRemakeJobResponseBody\job;
+namespace AlibabaCloud\SDK\Yike\V20260707\Models;
 
 use AlibabaCloud\Dara\Model;
 
-class jobResult extends Model
+class SubmitVideoRemakeRenderJobResponseBody extends Model
 {
     /**
      * @var string
      */
-    public $aiResult;
+    public $jobId;
 
     /**
      * @var string
      */
-    public $script;
+    public $requestId;
     protected $_name = [
-        'aiResult' => 'AiResult',
-        'script' => 'Script',
+        'jobId' => 'JobId',
+        'requestId' => 'RequestId',
     ];
 
     public function validate()
@@ -30,12 +30,12 @@ class jobResult extends Model
     public function toArray($noStream = false)
     {
         $res = [];
-        if (null !== $this->aiResult) {
-            $res['AiResult'] = $this->aiResult;
+        if (null !== $this->jobId) {
+            $res['JobId'] = $this->jobId;
         }
 
-        if (null !== $this->script) {
-            $res['Script'] = $this->script;
+        if (null !== $this->requestId) {
+            $res['RequestId'] = $this->requestId;
         }
 
         return $res;
@@ -49,12 +49,12 @@ class jobResult extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
-        if (isset($map['AiResult'])) {
-            $model->aiResult = $map['AiResult'];
+        if (isset($map['JobId'])) {
+            $model->jobId = $map['JobId'];
         }
 
-        if (isset($map['Script'])) {
-            $model->script = $map['Script'];
+        if (isset($map['RequestId'])) {
+            $model->requestId = $map['RequestId'];
         }
 
         return $model;

@@ -6,7 +6,7 @@ namespace AlibabaCloud\SDK\Yike\V20260707\Models;
 
 use AlibabaCloud\Dara\Model;
 
-class GetRemakeScriptJobRequest extends Model
+class GetStoryboardTaskStatusRequest extends Model
 {
     /**
      * @var string

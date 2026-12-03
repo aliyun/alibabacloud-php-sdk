@@ -21,6 +21,8 @@ use AlibabaCloud\SDK\Yike\V20260707\Models\CreateOssUploadRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\CreateOssUploadResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\CreateProjectRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\CreateProjectResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\CreateStoryboardRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\CreateStoryboardResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\CreateUploadMediaRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\CreateUploadMediaResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\CreateWorkspaceRequest;
@@ -51,8 +53,8 @@ use AlibabaCloud\SDK\Yike\V20260707\Models\GetMediaRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetMediaResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetProjectRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetProjectResponse;
-use AlibabaCloud\SDK\Yike\V20260707\Models\GetRemakeScriptJobRequest;
-use AlibabaCloud\SDK\Yike\V20260707\Models\GetRemakeScriptJobResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\GetStoryboardTaskStatusRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\GetStoryboardTaskStatusResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoCharacterReplaceJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoCharacterReplaceJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoCreativeGenerationJobRequest;
@@ -61,10 +63,8 @@ use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoDetextJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoDetextJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoGenerationJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoGenerationJobResponse;
-use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRemakeJobRequest;
-use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRemakeJobResponse;
-use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRenderJobRequest;
-use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRenderJobResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRemakeRenderJobRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRemakeRenderJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoTranslationJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoTranslationJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetYikeAccountCreditRequest;
@@ -95,8 +95,8 @@ use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitImageGenerationJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitImageGenerationJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitMediaComprehensionJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitMediaComprehensionJobResponse;
-use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitRemakeScriptJobRequest;
-use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitRemakeScriptJobResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitStoryboardScriptGenerateRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitStoryboardScriptGenerateResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoCharacterReplaceJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoCharacterReplaceJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoCreativeGenerationJobRequest;
@@ -105,10 +105,8 @@ use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoDetextJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoDetextJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoGenerationJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoGenerationJobResponse;
-use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoRemakeJobRequest;
-use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoRemakeJobResponse;
-use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoRenderJobRequest;
-use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoRenderJobResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoRemakeRenderJobRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoRemakeRenderJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoTranslationJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoTranslationJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\UpdateAssetCategoryRequest;
@@ -727,6 +725,103 @@ class Yike extends OpenApiClient
     }
 
     /**
+     * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+     *
+     * @param request - CreateStoryboardRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateStoryboardResponse
+     *
+     * @param CreateStoryboardRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return CreateStoryboardResponse
+     */
+    public function createStoryboardWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->aspectRatio) {
+            @$query['AspectRatio'] = $request->aspectRatio;
+        }
+
+        if (null !== $request->customParams) {
+            @$query['CustomParams'] = $request->customParams;
+        }
+
+        if (null !== $request->language) {
+            @$query['Language'] = $request->language;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->resolution) {
+            @$query['Resolution'] = $request->resolution;
+        }
+
+        if (null !== $request->scriptType) {
+            @$query['ScriptType'] = $request->scriptType;
+        }
+
+        if (null !== $request->scriptUrl) {
+            @$query['ScriptUrl'] = $request->scriptUrl;
+        }
+
+        if (null !== $request->storyboardType) {
+            @$query['StoryboardType'] = $request->storyboardType;
+        }
+
+        if (null !== $request->style) {
+            @$query['Style'] = $request->style;
+        }
+
+        if (null !== $request->userData) {
+            @$query['UserData'] = $request->userData;
+        }
+
+        if (null !== $request->videoModel) {
+            @$query['VideoModel'] = $request->videoModel;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateStoryboard',
+            'version' => '2026-07-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateStoryboardResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+     *
+     * @param request - CreateStoryboardRequest
+     *
+     * @returns CreateStoryboardResponse
+     *
+     * @param CreateStoryboardRequest $request
+     *
+     * @return CreateStoryboardResponse
+     */
+    public function createStoryboard($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createStoryboardWithOptions($request, $runtime);
+    }
+
+    /**
      * Creates or overwrites a media asset for upload and obtains upload credentials.
      *
      * @remarks
@@ -1250,7 +1345,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Retrieves an intelligent workflow task.
+     * Retrieves an AI workflow task.
      *
      * @param request - GetAIAppJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1293,7 +1388,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Retrieves an intelligent workflow task.
+     * Retrieves an AI workflow task.
      *
      * @param request - GetAIAppJobRequest
      *
@@ -1752,19 +1847,19 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Queries a creative script generation task.
+     * Queries the status of storyboard generation tasks.
      *
-     * @param request - GetRemakeScriptJobRequest
+     * @param request - GetStoryboardTaskStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @returns GetRemakeScriptJobResponse
+     * @returns GetStoryboardTaskStatusResponse
      *
-     * @param GetRemakeScriptJobRequest $request
-     * @param RuntimeOptions            $runtime
+     * @param GetStoryboardTaskStatusRequest $request
+     * @param RuntimeOptions                 $runtime
      *
-     * @return GetRemakeScriptJobResponse
+     * @return GetStoryboardTaskStatusResponse
      */
-    public function getRemakeScriptJobWithOptions($request, $runtime)
+    public function getStoryboardTaskStatusWithOptions($request, $runtime)
     {
         $request->validate();
         $query = [];
@@ -1776,7 +1871,7 @@ class Yike extends OpenApiClient
             'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action' => 'GetRemakeScriptJob',
+            'action' => 'GetStoryboardTaskStatus',
             'version' => '2026-07-07',
             'protocol' => 'HTTPS',
             'pathname' => '/',
@@ -1787,25 +1882,25 @@ class Yike extends OpenApiClient
             'bodyType' => 'json',
         ]);
 
-        return GetRemakeScriptJobResponse::fromMap($this->callApi($params, $req, $runtime));
+        return GetStoryboardTaskStatusResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * Queries a creative script generation task.
+     * Queries the status of storyboard generation tasks.
      *
-     * @param request - GetRemakeScriptJobRequest
+     * @param request - GetStoryboardTaskStatusRequest
      *
-     * @returns GetRemakeScriptJobResponse
+     * @returns GetStoryboardTaskStatusResponse
      *
-     * @param GetRemakeScriptJobRequest $request
+     * @param GetStoryboardTaskStatusRequest $request
      *
-     * @return GetRemakeScriptJobResponse
+     * @return GetStoryboardTaskStatusResponse
      */
-    public function getRemakeScriptJob($request)
+    public function getStoryboardTaskStatus($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getRemakeScriptJobWithOptions($request, $runtime);
+        return $this->getStoryboardTaskStatusWithOptions($request, $runtime);
     }
 
     /**
@@ -2055,22 +2150,22 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Queries a content understanding and creative script generation task.
+     * Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
      *
      * @remarks
-     * Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.
+     * Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
      *
-     * @param request - GetVideoRemakeJobRequest
+     * @param request - GetVideoRemakeRenderJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @returns GetVideoRemakeJobResponse
+     * @returns GetVideoRemakeRenderJobResponse
      *
-     * @param GetVideoRemakeJobRequest $request
-     * @param RuntimeOptions           $runtime
+     * @param GetVideoRemakeRenderJobRequest $request
+     * @param RuntimeOptions                 $runtime
      *
-     * @return GetVideoRemakeJobResponse
+     * @return GetVideoRemakeRenderJobResponse
      */
-    public function getVideoRemakeJobWithOptions($request, $runtime)
+    public function getVideoRemakeRenderJobWithOptions($request, $runtime)
     {
         $request->validate();
         $query = [];
@@ -2082,7 +2177,7 @@ class Yike extends OpenApiClient
             'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action' => 'GetVideoRemakeJob',
+            'action' => 'GetVideoRemakeRenderJob',
             'version' => '2026-07-07',
             'protocol' => 'HTTPS',
             'pathname' => '/',
@@ -2093,85 +2188,28 @@ class Yike extends OpenApiClient
             'bodyType' => 'json',
         ]);
 
-        return GetVideoRemakeJobResponse::fromMap($this->callApi($params, $req, $runtime));
+        return GetVideoRemakeRenderJobResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * Queries a content understanding and creative script generation task.
+     * Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
      *
      * @remarks
-     * Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.
+     * Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
      *
-     * @param request - GetVideoRemakeJobRequest
+     * @param request - GetVideoRemakeRenderJobRequest
      *
-     * @returns GetVideoRemakeJobResponse
+     * @returns GetVideoRemakeRenderJobResponse
      *
-     * @param GetVideoRemakeJobRequest $request
+     * @param GetVideoRemakeRenderJobRequest $request
      *
-     * @return GetVideoRemakeJobResponse
+     * @return GetVideoRemakeRenderJobResponse
      */
-    public function getVideoRemakeJob($request)
+    public function getVideoRemakeRenderJob($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getVideoRemakeJobWithOptions($request, $runtime);
-    }
-
-    /**
-     * Submits a video rendering and compositing job.
-     *
-     * @param request - GetVideoRenderJobRequest
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns GetVideoRenderJobResponse
-     *
-     * @param GetVideoRenderJobRequest $request
-     * @param RuntimeOptions           $runtime
-     *
-     * @return GetVideoRenderJobResponse
-     */
-    public function getVideoRenderJobWithOptions($request, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->jobId) {
-            @$query['JobId'] = $request->jobId;
-        }
-
-        $req = new OpenApiRequest([
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'GetVideoRenderJob',
-            'version' => '2026-07-07',
-            'protocol' => 'HTTPS',
-            'pathname' => '/',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType' => 'json',
-        ]);
-
-        return GetVideoRenderJobResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * Submits a video rendering and compositing job.
-     *
-     * @param request - GetVideoRenderJobRequest
-     *
-     * @returns GetVideoRenderJobResponse
-     *
-     * @param GetVideoRenderJobRequest $request
-     *
-     * @return GetVideoRenderJobResponse
-     */
-    public function getVideoRenderJob($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->getVideoRenderJobWithOptions($request, $runtime);
+        return $this->getVideoRemakeRenderJobWithOptions($request, $runtime);
     }
 
     /**
@@ -2987,7 +3025,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Starts an intelligent workflow.
+     * Starts an AI application task.
      *
      * @param request - SubmitAIAppJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3005,6 +3043,10 @@ class Yike extends OpenApiClient
         $query = [];
         if (null !== $request->appId) {
             @$query['AppId'] = $request->appId;
+        }
+
+        if (null !== $request->appVersion) {
+            @$query['AppVersion'] = $request->appVersion;
         }
 
         if (null !== $request->clientToken) {
@@ -3040,7 +3082,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Starts an intelligent workflow.
+     * Starts an AI application task.
      *
      * @param request - SubmitAIAppJobRequest
      *
@@ -3305,42 +3347,67 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Submits a creative script generation task.
+     * Submits a storyboard shot script generation task.
      *
-     * @remarks
-     * This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.
-     *
-     * @param request - SubmitRemakeScriptJobRequest
+     * @param request - SubmitStoryboardScriptGenerateRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @returns SubmitRemakeScriptJobResponse
+     * @returns SubmitStoryboardScriptGenerateResponse
      *
-     * @param SubmitRemakeScriptJobRequest $request
-     * @param RuntimeOptions               $runtime
+     * @param SubmitStoryboardScriptGenerateRequest $request
+     * @param RuntimeOptions                        $runtime
      *
-     * @return SubmitRemakeScriptJobResponse
+     * @return SubmitStoryboardScriptGenerateResponse
      */
-    public function submitRemakeScriptJobWithOptions($request, $runtime)
+    public function submitStoryboardScriptGenerateWithOptions($request, $runtime)
     {
         $request->validate();
         $query = [];
-        if (null !== $request->remakeParams) {
-            @$query['RemakeParams'] = $request->remakeParams;
+        if (null !== $request->avatarPortrait) {
+            @$query['AvatarPortrait'] = $request->avatarPortrait;
         }
 
-        if (null !== $request->remakeType) {
-            @$query['RemakeType'] = $request->remakeType;
+        if (null !== $request->durationTargetSeconds) {
+            @$query['DurationTargetSeconds'] = $request->durationTargetSeconds;
         }
 
-        if (null !== $request->userData) {
-            @$query['UserData'] = $request->userData;
+        if (null !== $request->enableAvatar) {
+            @$query['EnableAvatar'] = $request->enableAvatar;
+        }
+
+        if (null !== $request->overwriteShots) {
+            @$query['OverwriteShots'] = $request->overwriteShots;
+        }
+
+        if (null !== $request->scriptParams) {
+            @$query['ScriptParams'] = $request->scriptParams;
+        }
+
+        if (null !== $request->scriptType) {
+            @$query['ScriptType'] = $request->scriptType;
+        }
+
+        if (null !== $request->storyboardId) {
+            @$query['StoryboardId'] = $request->storyboardId;
+        }
+
+        if (null !== $request->textContent) {
+            @$query['TextContent'] = $request->textContent;
+        }
+
+        if (null !== $request->textType) {
+            @$query['TextType'] = $request->textType;
+        }
+
+        if (null !== $request->userMaterials) {
+            @$query['UserMaterials'] = $request->userMaterials;
         }
 
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action' => 'SubmitRemakeScriptJob',
+            'action' => 'SubmitStoryboardScriptGenerate',
             'version' => '2026-07-07',
             'protocol' => 'HTTPS',
             'pathname' => '/',
@@ -3351,28 +3418,25 @@ class Yike extends OpenApiClient
             'bodyType' => 'json',
         ]);
 
-        return SubmitRemakeScriptJobResponse::fromMap($this->callApi($params, $req, $runtime));
+        return SubmitStoryboardScriptGenerateResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * Submits a creative script generation task.
+     * Submits a storyboard shot script generation task.
      *
-     * @remarks
-     * This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.
+     * @param request - SubmitStoryboardScriptGenerateRequest
      *
-     * @param request - SubmitRemakeScriptJobRequest
+     * @returns SubmitStoryboardScriptGenerateResponse
      *
-     * @returns SubmitRemakeScriptJobResponse
+     * @param SubmitStoryboardScriptGenerateRequest $request
      *
-     * @param SubmitRemakeScriptJobRequest $request
-     *
-     * @return SubmitRemakeScriptJobResponse
+     * @return SubmitStoryboardScriptGenerateResponse
      */
-    public function submitRemakeScriptJob($request)
+    public function submitStoryboardScriptGenerate($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->submitRemakeScriptJobWithOptions($request, $runtime);
+        return $this->submitStoryboardScriptGenerateWithOptions($request, $runtime);
     }
 
     /**
@@ -3722,22 +3786,22 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Submits a content understanding and creative script generation task.
+     * Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
      *
      * @remarks
-     * Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.
+     * Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
      *
-     * @param request - SubmitVideoRemakeJobRequest
+     * @param request - SubmitVideoRemakeRenderJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @returns SubmitVideoRemakeJobResponse
+     * @returns SubmitVideoRemakeRenderJobResponse
      *
-     * @param SubmitVideoRemakeJobRequest $request
-     * @param RuntimeOptions              $runtime
+     * @param SubmitVideoRemakeRenderJobRequest $request
+     * @param RuntimeOptions                    $runtime
      *
-     * @return SubmitVideoRemakeJobResponse
+     * @return SubmitVideoRemakeRenderJobResponse
      */
-    public function submitVideoRemakeJobWithOptions($request, $runtime)
+    public function submitVideoRemakeRenderJobWithOptions($request, $runtime)
     {
         $request->validate();
         $query = [];
@@ -3749,72 +3813,12 @@ class Yike extends OpenApiClient
             @$query['RemakeParams'] = $request->remakeParams;
         }
 
-        if (null !== $request->userData) {
-            @$query['UserData'] = $request->userData;
+        if (null !== $request->remakeType) {
+            @$query['RemakeType'] = $request->remakeType;
         }
 
-        $req = new OpenApiRequest([
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'SubmitVideoRemakeJob',
-            'version' => '2026-07-07',
-            'protocol' => 'HTTPS',
-            'pathname' => '/',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType' => 'json',
-        ]);
-
-        return SubmitVideoRemakeJobResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * Submits a content understanding and creative script generation task.
-     *
-     * @remarks
-     * Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.
-     *
-     * @param request - SubmitVideoRemakeJobRequest
-     *
-     * @returns SubmitVideoRemakeJobResponse
-     *
-     * @param SubmitVideoRemakeJobRequest $request
-     *
-     * @return SubmitVideoRemakeJobResponse
-     */
-    public function submitVideoRemakeJob($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->submitVideoRemakeJobWithOptions($request, $runtime);
-    }
-
-    /**
-     * Submits a video rendering and compositing task.
-     *
-     * @param request - SubmitVideoRenderJobRequest
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns SubmitVideoRenderJobResponse
-     *
-     * @param SubmitVideoRenderJobRequest $request
-     * @param RuntimeOptions              $runtime
-     *
-     * @return SubmitVideoRenderJobResponse
-     */
-    public function submitVideoRenderJobWithOptions($request, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->script) {
-            @$query['Script'] = $request->script;
-        }
-
-        if (null !== $request->settings) {
-            @$query['Settings'] = $request->settings;
+        if (null !== $request->renderParams) {
+            @$query['RenderParams'] = $request->renderParams;
         }
 
         if (null !== $request->userData) {
@@ -3825,7 +3829,7 @@ class Yike extends OpenApiClient
             'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action' => 'SubmitVideoRenderJob',
+            'action' => 'SubmitVideoRemakeRenderJob',
             'version' => '2026-07-07',
             'protocol' => 'HTTPS',
             'pathname' => '/',
@@ -3836,32 +3840,35 @@ class Yike extends OpenApiClient
             'bodyType' => 'json',
         ]);
 
-        return SubmitVideoRenderJobResponse::fromMap($this->callApi($params, $req, $runtime));
+        return SubmitVideoRemakeRenderJobResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * Submits a video rendering and compositing task.
+     * Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
      *
-     * @param request - SubmitVideoRenderJobRequest
+     * @remarks
+     * Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
      *
-     * @returns SubmitVideoRenderJobResponse
+     * @param request - SubmitVideoRemakeRenderJobRequest
      *
-     * @param SubmitVideoRenderJobRequest $request
+     * @returns SubmitVideoRemakeRenderJobResponse
      *
-     * @return SubmitVideoRenderJobResponse
+     * @param SubmitVideoRemakeRenderJobRequest $request
+     *
+     * @return SubmitVideoRemakeRenderJobResponse
      */
-    public function submitVideoRenderJob($request)
+    public function submitVideoRemakeRenderJob($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->submitVideoRenderJobWithOptions($request, $runtime);
+        return $this->submitVideoRemakeRenderJobWithOptions($request, $runtime);
     }
 
     /**
-     * Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.
+     * Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.
      *
      * @remarks
-     * Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.
+     * Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.
      *
      * @param request - SubmitVideoTranslationJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3928,10 +3935,10 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.
+     * Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.
      *
      * @remarks
-     * Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.
+     * Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.
      *
      * @param request - SubmitVideoTranslationJobRequest
      *

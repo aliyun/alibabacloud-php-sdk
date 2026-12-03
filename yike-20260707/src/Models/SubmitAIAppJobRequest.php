@@ -16,6 +16,11 @@ class SubmitAIAppJobRequest extends Model
     /**
      * @var string
      */
+    public $appVersion;
+
+    /**
+     * @var string
+     */
     public $clientToken;
 
     /**
@@ -29,6 +34,7 @@ class SubmitAIAppJobRequest extends Model
     public $userData;
     protected $_name = [
         'appId' => 'AppId',
+        'appVersion' => 'AppVersion',
         'clientToken' => 'ClientToken',
         'inputs' => 'Inputs',
         'userData' => 'UserData',
@@ -44,6 +50,10 @@ class SubmitAIAppJobRequest extends Model
         $res = [];
         if (null !== $this->appId) {
             $res['AppId'] = $this->appId;
+        }
+
+        if (null !== $this->appVersion) {
+            $res['AppVersion'] = $this->appVersion;
         }
 
         if (null !== $this->clientToken) {
@@ -71,6 +81,10 @@ class SubmitAIAppJobRequest extends Model
         $model = new self();
         if (isset($map['AppId'])) {
             $model->appId = $map['AppId'];
+        }
+
+        if (isset($map['AppVersion'])) {
+            $model->appVersion = $map['AppVersion'];
         }
 
         if (isset($map['ClientToken'])) {

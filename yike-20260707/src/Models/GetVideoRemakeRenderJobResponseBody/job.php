@@ -2,10 +2,10 @@
 
 // This file is auto-generated, don't edit it. Thanks.
 
-namespace AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRemakeJobResponseBody;
+namespace AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRemakeRenderJobResponseBody;
 
 use AlibabaCloud\Dara\Model;
-use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRemakeJobResponseBody\job\jobResult;
+use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRemakeRenderJobResponseBody\job\jobResult;
 
 class job extends Model
 {
@@ -30,9 +30,14 @@ class job extends Model
     public $jobResult;
 
     /**
-     * @var string[]
+     * @var string
      */
-    public $mediaIds;
+    public $remakeType;
+
+    /**
+     * @var string
+     */
+    public $stage;
 
     /**
      * @var string
@@ -48,7 +53,8 @@ class job extends Model
         'errorMessage' => 'ErrorMessage',
         'jobId' => 'JobId',
         'jobResult' => 'JobResult',
-        'mediaIds' => 'MediaIds',
+        'remakeType' => 'RemakeType',
+        'stage' => 'Stage',
         'status' => 'Status',
         'userData' => 'UserData',
     ];
@@ -57,9 +63,6 @@ class job extends Model
     {
         if (null !== $this->jobResult) {
             $this->jobResult->validate();
-        }
-        if (\is_array($this->mediaIds)) {
-            Model::validateArray($this->mediaIds);
         }
         parent::validate();
     }
@@ -83,15 +86,12 @@ class job extends Model
             $res['JobResult'] = null !== $this->jobResult ? $this->jobResult->toArray($noStream) : $this->jobResult;
         }
 
-        if (null !== $this->mediaIds) {
-            if (\is_array($this->mediaIds)) {
-                $res['MediaIds'] = [];
-                $n1 = 0;
-                foreach ($this->mediaIds as $item1) {
-                    $res['MediaIds'][$n1] = $item1;
-                    ++$n1;
-                }
-            }
+        if (null !== $this->remakeType) {
+            $res['RemakeType'] = $this->remakeType;
+        }
+
+        if (null !== $this->stage) {
+            $res['Stage'] = $this->stage;
         }
 
         if (null !== $this->status) {
@@ -129,15 +129,12 @@ class job extends Model
             $model->jobResult = jobResult::fromMap($map['JobResult']);
         }
 
-        if (isset($map['MediaIds'])) {
-            if (!empty($map['MediaIds'])) {
-                $model->mediaIds = [];
-                $n1 = 0;
-                foreach ($map['MediaIds'] as $item1) {
-                    $model->mediaIds[$n1] = $item1;
-                    ++$n1;
-                }
-            }
+        if (isset($map['RemakeType'])) {
+            $model->remakeType = $map['RemakeType'];
+        }
+
+        if (isset($map['Stage'])) {
+            $model->stage = $map['Stage'];
         }
 
         if (isset($map['Status'])) {

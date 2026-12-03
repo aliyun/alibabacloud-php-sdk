@@ -6,14 +6,20 @@ namespace AlibabaCloud\SDK\Yike\V20260707\Models;
 
 use AlibabaCloud\Dara\Model;
 
-class GetVideoRemakeJobRequest extends Model
+class CreateStoryboardResponseBody extends Model
 {
     /**
      * @var string
      */
-    public $jobId;
+    public $requestId;
+
+    /**
+     * @var string
+     */
+    public $storyboardId;
     protected $_name = [
-        'jobId' => 'JobId',
+        'requestId' => 'RequestId',
+        'storyboardId' => 'StoryboardId',
     ];
 
     public function validate()
@@ -24,8 +30,12 @@ class GetVideoRemakeJobRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
-        if (null !== $this->jobId) {
-            $res['JobId'] = $this->jobId;
+        if (null !== $this->requestId) {
+            $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->storyboardId) {
+            $res['StoryboardId'] = $this->storyboardId;
         }
 
         return $res;
@@ -39,8 +49,12 @@ class GetVideoRemakeJobRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
-        if (isset($map['JobId'])) {
-            $model->jobId = $map['JobId'];
+        if (isset($map['RequestId'])) {
+            $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['StoryboardId'])) {
+            $model->storyboardId = $map['StoryboardId'];
         }
 
         return $model;

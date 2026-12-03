@@ -6,7 +6,7 @@ namespace AlibabaCloud\SDK\Yike\V20260707\Models;
 
 use AlibabaCloud\Dara\Model;
 
-class GetVideoRenderJobResponse extends Model
+class GetStoryboardTaskStatusResponse extends Model
 {
     /**
      * @var string[]
@@ -19,7 +19,7 @@ class GetVideoRenderJobResponse extends Model
     public $statusCode;
 
     /**
-     * @var GetVideoRenderJobResponseBody
+     * @var GetStoryboardTaskStatusResponseBody
      */
     public $body;
     protected $_name = [
@@ -84,7 +84,7 @@ class GetVideoRenderJobResponse extends Model
         }
 
         if (isset($map['body'])) {
-            $model->body = GetVideoRenderJobResponseBody::fromMap($map['body']);
+            $model->body = GetStoryboardTaskStatusResponseBody::fromMap($map['body']);
         }
 
         return $model;

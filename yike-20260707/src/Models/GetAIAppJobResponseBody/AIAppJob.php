@@ -41,6 +41,11 @@ class AIAppJob extends Model
     /**
      * @var string
      */
+    public $usage;
+
+    /**
+     * @var string
+     */
     public $userData;
 
     /**
@@ -54,6 +59,7 @@ class AIAppJob extends Model
         'nodeResults' => 'NodeResults',
         'outputs' => 'Outputs',
         'status' => 'Status',
+        'usage' => 'Usage',
         'userData' => 'UserData',
         'version' => 'Version',
     ];
@@ -88,6 +94,10 @@ class AIAppJob extends Model
 
         if (null !== $this->status) {
             $res['Status'] = $this->status;
+        }
+
+        if (null !== $this->usage) {
+            $res['Usage'] = $this->usage;
         }
 
         if (null !== $this->userData) {
@@ -131,6 +141,10 @@ class AIAppJob extends Model
 
         if (isset($map['Status'])) {
             $model->status = $map['Status'];
+        }
+
+        if (isset($map['Usage'])) {
+            $model->usage = $map['Usage'];
         }
 
         if (isset($map['UserData'])) {

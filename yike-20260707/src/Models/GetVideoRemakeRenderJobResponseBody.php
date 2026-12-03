@@ -5,9 +5,9 @@
 namespace AlibabaCloud\SDK\Yike\V20260707\Models;
 
 use AlibabaCloud\Dara\Model;
-use AlibabaCloud\SDK\Yike\V20260707\Models\GetRemakeScriptJobResponseBody\job;
+use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRemakeRenderJobResponseBody\job;
 
-class GetRemakeScriptJobResponseBody extends Model
+class GetVideoRemakeRenderJobResponseBody extends Model
 {
     /**
      * @var job
