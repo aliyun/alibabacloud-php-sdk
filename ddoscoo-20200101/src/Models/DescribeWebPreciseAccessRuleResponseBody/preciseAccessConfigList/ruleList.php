@@ -15,6 +15,11 @@ class ruleList extends Model
     public $action;
 
     /**
+     * @var bool
+     */
+    public $caseInsensitive;
+
+    /**
      * @var conditionList[]
      */
     public $conditionList;
@@ -40,6 +45,7 @@ class ruleList extends Model
     public $owner;
     protected $_name = [
         'action' => 'Action',
+        'caseInsensitive' => 'CaseInsensitive',
         'conditionList' => 'ConditionList',
         'expirePeriod' => 'ExpirePeriod',
         'expires' => 'Expires',
@@ -60,6 +66,10 @@ class ruleList extends Model
         $res = [];
         if (null !== $this->action) {
             $res['Action'] = $this->action;
+        }
+
+        if (null !== $this->caseInsensitive) {
+            $res['CaseInsensitive'] = $this->caseInsensitive;
         }
 
         if (null !== $this->conditionList) {
@@ -102,6 +112,10 @@ class ruleList extends Model
         $model = new self();
         if (isset($map['Action'])) {
             $model->action = $map['Action'];
+        }
+
+        if (isset($map['CaseInsensitive'])) {
+            $model->caseInsensitive = $map['CaseInsensitive'];
         }
 
         if (isset($map['ConditionList'])) {
