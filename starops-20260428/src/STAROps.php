@@ -17,6 +17,10 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateDigitalEmployeeSkillRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateDigitalEmployeeSkillResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateMcpServiceRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateMcpServiceResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateSatelliteExtensionRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateSatelliteExtensionResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateSatelliteRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateSatelliteResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateThreadRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateThreadResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateTicketRequest;
@@ -29,10 +33,16 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteDigitalEmployeeUmodelCommonS
 use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteDigitalEmployeeUmodelCommonSchemaRefResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteMcpServiceRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteMcpServiceResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteSatelliteExtensionRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteSatelliteExtensionResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteSatelliteRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteSatelliteResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteThreadRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteThreadResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\FetchRemoteMcpToolsRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\FetchRemoteMcpToolsResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\FetchSatelliteExtensionToolsRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\FetchSatelliteExtensionToolsResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetArtifactDownloadUrlRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetArtifactDownloadUrlResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetArtifactRequest;
@@ -47,6 +57,10 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\GetDigitalEmployeeUmodelRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetDigitalEmployeeUmodelResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetMcpServiceRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetMcpServiceResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\GetSatelliteExtensionRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\GetSatelliteExtensionResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\GetSatelliteRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\GetSatelliteResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetThreadDataRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetThreadDataResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetThreadRequest;
@@ -62,9 +76,19 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\ListDigitalEmployeesResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListDigitalEmployeesShrinkRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListMcpServicesRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListMcpServicesResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatelliteExtensionsRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatelliteExtensionsResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatelliteMachinesRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatelliteMachinesResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatellitesRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatellitesResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListThreadsRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListThreadsResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListThreadsShrinkRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\RecheckSatelliteExtensionRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\RecheckSatelliteExtensionResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\UnbindSatelliteMachineRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\UnbindSatelliteMachineResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateDigitalEmployeeRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateDigitalEmployeeResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateDigitalEmployeeSkillRequest;
@@ -73,6 +97,10 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateDigitalEmployeeUmodelRequest
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateDigitalEmployeeUmodelResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateMcpServiceRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateMcpServiceResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateSatelliteExtensionRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateSatelliteExtensionResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateSatelliteRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateSatelliteResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateThreadRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateThreadResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpsertDigitalEmployeeUmodelCommonSchemaRefRequest;
@@ -640,6 +668,178 @@ class STAROps extends OpenApiClient
     }
 
     /**
+     * Creates an environment agent.
+     *
+     * @remarks
+     * Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+     *
+     * @param request - CreateSatelliteRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateSatelliteResponse
+     *
+     * @param string                 $name
+     * @param CreateSatelliteRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return CreateSatelliteResponse
+     */
+    public function createSatelliteWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->satelliteName) {
+            @$body['satelliteName'] = $request->satelliteName;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateSatellite',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateSatelliteResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an environment agent.
+     *
+     * @remarks
+     * Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+     *
+     * @param request - CreateSatelliteRequest
+     *
+     * @returns CreateSatelliteResponse
+     *
+     * @param string                 $name
+     * @param CreateSatelliteRequest $request
+     *
+     * @return CreateSatelliteResponse
+     */
+    public function createSatellite($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createSatelliteWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Creates an environment agent extension.
+     *
+     * @remarks
+     * Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.
+     *
+     * @param request - CreateSatelliteExtensionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateSatelliteExtensionResponse
+     *
+     * @param string                          $name
+     * @param string                          $satelliteId
+     * @param CreateSatelliteExtensionRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return CreateSatelliteExtensionResponse
+     */
+    public function createSatelliteExtensionWithOptions($name, $satelliteId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->defaultToolMode) {
+            @$body['defaultToolMode'] = $request->defaultToolMode;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->enabled) {
+            @$body['enabled'] = $request->enabled;
+        }
+
+        if (null !== $request->extensionName) {
+            @$body['extensionName'] = $request->extensionName;
+        }
+
+        if (null !== $request->mcp) {
+            @$body['mcp'] = $request->mcp;
+        }
+
+        if (null !== $request->toolPolicies) {
+            @$body['toolPolicies'] = $request->toolPolicies;
+        }
+
+        if (null !== $request->type) {
+            @$body['type'] = $request->type;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateSatelliteExtension',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '/extensions',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateSatelliteExtensionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an environment agent extension.
+     *
+     * @remarks
+     * Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.
+     *
+     * @param request - CreateSatelliteExtensionRequest
+     *
+     * @returns CreateSatelliteExtensionResponse
+     *
+     * @param string                          $name
+     * @param string                          $satelliteId
+     * @param CreateSatelliteExtensionRequest $request
+     *
+     * @return CreateSatelliteExtensionResponse
+     */
+    public function createSatelliteExtension($name, $satelliteId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createSatelliteExtensionWithOptions($name, $satelliteId, $request, $headers, $runtime);
+    }
+
+    /**
      * Creates a thread.
      *
      * @remarks
@@ -1028,6 +1228,138 @@ class STAROps extends OpenApiClient
     }
 
     /**
+     * Deletes an environment agent.
+     *
+     * @remarks
+     * Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+     *
+     * @param request - DeleteSatelliteRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteSatelliteResponse
+     *
+     * @param string                 $name
+     * @param string                 $satelliteId
+     * @param DeleteSatelliteRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return DeleteSatelliteResponse
+     */
+    public function deleteSatelliteWithOptions($name, $satelliteId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteSatellite',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteSatelliteResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes an environment agent.
+     *
+     * @remarks
+     * Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+     *
+     * @param request - DeleteSatelliteRequest
+     *
+     * @returns DeleteSatelliteResponse
+     *
+     * @param string                 $name
+     * @param string                 $satelliteId
+     * @param DeleteSatelliteRequest $request
+     *
+     * @return DeleteSatelliteResponse
+     */
+    public function deleteSatellite($name, $satelliteId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteSatelliteWithOptions($name, $satelliteId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes an environment agent extension.
+     *
+     * @remarks
+     * Deletes the extension configuration and tool policies under a specified environment agent.
+     *
+     * @param request - DeleteSatelliteExtensionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteSatelliteExtensionResponse
+     *
+     * @param string                          $name
+     * @param string                          $satelliteId
+     * @param string                          $extensionName
+     * @param DeleteSatelliteExtensionRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return DeleteSatelliteExtensionResponse
+     */
+    public function deleteSatelliteExtensionWithOptions($name, $satelliteId, $extensionName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteSatelliteExtension',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '/extension/' . Url::percentEncode($extensionName) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteSatelliteExtensionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes an environment agent extension.
+     *
+     * @remarks
+     * Deletes the extension configuration and tool policies under a specified environment agent.
+     *
+     * @param request - DeleteSatelliteExtensionRequest
+     *
+     * @returns DeleteSatelliteExtensionResponse
+     *
+     * @param string                          $name
+     * @param string                          $satelliteId
+     * @param string                          $extensionName
+     * @param DeleteSatelliteExtensionRequest $request
+     *
+     * @return DeleteSatelliteExtensionResponse
+     */
+    public function deleteSatelliteExtension($name, $satelliteId, $extensionName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteSatelliteExtensionWithOptions($name, $satelliteId, $extensionName, $request, $headers, $runtime);
+    }
+
+    /**
      * This operation deletes a thread.
      *
      * @remarks
@@ -1161,6 +1493,81 @@ class STAROps extends OpenApiClient
         $headers = [];
 
         return $this->fetchRemoteMcpToolsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+     *
+     * @remarks
+     * Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+     *
+     * @param request - FetchSatelliteExtensionToolsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns FetchSatelliteExtensionToolsResponse
+     *
+     * @param string                              $name
+     * @param string                              $satelliteId
+     * @param FetchSatelliteExtensionToolsRequest $request
+     * @param string[]                            $headers
+     * @param RuntimeOptions                      $runtime
+     *
+     * @return FetchSatelliteExtensionToolsResponse
+     */
+    public function fetchSatelliteExtensionToolsWithOptions($name, $satelliteId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->mcp) {
+            @$body['mcp'] = $request->mcp;
+        }
+
+        if (null !== $request->type) {
+            @$body['type'] = $request->type;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'FetchSatelliteExtensionTools',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '/extensionTools',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return FetchSatelliteExtensionToolsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+     *
+     * @remarks
+     * Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+     *
+     * @param request - FetchSatelliteExtensionToolsRequest
+     *
+     * @returns FetchSatelliteExtensionToolsResponse
+     *
+     * @param string                              $name
+     * @param string                              $satelliteId
+     * @param FetchSatelliteExtensionToolsRequest $request
+     *
+     * @return FetchSatelliteExtensionToolsResponse
+     */
+    public function fetchSatelliteExtensionTools($name, $satelliteId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->fetchSatelliteExtensionToolsWithOptions($name, $satelliteId, $request, $headers, $runtime);
     }
 
     /**
@@ -1651,6 +2058,138 @@ class STAROps extends OpenApiClient
     }
 
     /**
+     * Queries the details of a specified environment agent.
+     *
+     * @remarks
+     * Queries the configuration information and binding token of an environment agent under a specified digital worker.
+     *
+     * @param request - GetSatelliteRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSatelliteResponse
+     *
+     * @param string              $name
+     * @param string              $satelliteId
+     * @param GetSatelliteRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return GetSatelliteResponse
+     */
+    public function getSatelliteWithOptions($name, $satelliteId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetSatellite',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSatelliteResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a specified environment agent.
+     *
+     * @remarks
+     * Queries the configuration information and binding token of an environment agent under a specified digital worker.
+     *
+     * @param request - GetSatelliteRequest
+     *
+     * @returns GetSatelliteResponse
+     *
+     * @param string              $name
+     * @param string              $satelliteId
+     * @param GetSatelliteRequest $request
+     *
+     * @return GetSatelliteResponse
+     */
+    public function getSatellite($name, $satelliteId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getSatelliteWithOptions($name, $satelliteId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the details of a Satellite extension.
+     *
+     * @remarks
+     * Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+     *
+     * @param request - GetSatelliteExtensionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSatelliteExtensionResponse
+     *
+     * @param string                       $name
+     * @param string                       $satelliteId
+     * @param string                       $extensionName
+     * @param GetSatelliteExtensionRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return GetSatelliteExtensionResponse
+     */
+    public function getSatelliteExtensionWithOptions($name, $satelliteId, $extensionName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetSatelliteExtension',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '/extension/' . Url::percentEncode($extensionName) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSatelliteExtensionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the details of a Satellite extension.
+     *
+     * @remarks
+     * Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+     *
+     * @param request - GetSatelliteExtensionRequest
+     *
+     * @returns GetSatelliteExtensionResponse
+     *
+     * @param string                       $name
+     * @param string                       $satelliteId
+     * @param string                       $extensionName
+     * @param GetSatelliteExtensionRequest $request
+     *
+     * @return GetSatelliteExtensionResponse
+     */
+    public function getSatelliteExtension($name, $satelliteId, $extensionName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getSatelliteExtensionWithOptions($name, $satelliteId, $extensionName, $request, $headers, $runtime);
+    }
+
+    /**
      * Retrieves a session.
      *
      * @remarks
@@ -1791,10 +2330,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Lists artifacts.
+     * Lists the artifacts.
      *
      * @remarks
-     * Lists the artifacts for a specified digital employee.
+     * Lists the artifacts.
      *
      * @param request - ListArtifactsRequest
      * @param headers - map
@@ -1845,10 +2384,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Lists artifacts.
+     * Lists the artifacts.
      *
      * @remarks
-     * Lists the artifacts for a specified digital employee.
+     * Lists the artifacts.
      *
      * @param request - ListArtifactsRequest
      *
@@ -2184,6 +2723,219 @@ class STAROps extends OpenApiClient
     }
 
     /**
+     * Lists all extensions under the environment agent.
+     *
+     * @remarks
+     * Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.
+     *
+     * @param request - ListSatelliteExtensionsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSatelliteExtensionsResponse
+     *
+     * @param string                         $name
+     * @param string                         $satelliteId
+     * @param ListSatelliteExtensionsRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ListSatelliteExtensionsResponse
+     */
+    public function listSatelliteExtensionsWithOptions($name, $satelliteId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'ListSatelliteExtensions',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '/extensions',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSatelliteExtensionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists all extensions under the environment agent.
+     *
+     * @remarks
+     * Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.
+     *
+     * @param request - ListSatelliteExtensionsRequest
+     *
+     * @returns ListSatelliteExtensionsResponse
+     *
+     * @param string                         $name
+     * @param string                         $satelliteId
+     * @param ListSatelliteExtensionsRequest $request
+     *
+     * @return ListSatelliteExtensionsResponse
+     */
+    public function listSatelliteExtensions($name, $satelliteId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listSatelliteExtensionsWithOptions($name, $satelliteId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Lists the machines bound to an environment agent.
+     *
+     * @remarks
+     * Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+     *
+     * @param request - ListSatelliteMachinesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSatelliteMachinesResponse
+     *
+     * @param string                       $name
+     * @param string                       $satelliteId
+     * @param ListSatelliteMachinesRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return ListSatelliteMachinesResponse
+     */
+    public function listSatelliteMachinesWithOptions($name, $satelliteId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSatelliteMachines',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '/machines',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSatelliteMachinesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the machines bound to an environment agent.
+     *
+     * @remarks
+     * Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+     *
+     * @param request - ListSatelliteMachinesRequest
+     *
+     * @returns ListSatelliteMachinesResponse
+     *
+     * @param string                       $name
+     * @param string                       $satelliteId
+     * @param ListSatelliteMachinesRequest $request
+     *
+     * @return ListSatelliteMachinesResponse
+     */
+    public function listSatelliteMachines($name, $satelliteId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listSatelliteMachinesWithOptions($name, $satelliteId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Lists the environment agents of a digital worker.
+     *
+     * @remarks
+     * Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+     *
+     * @param request - ListSatellitesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSatellitesResponse
+     *
+     * @param string                $name
+     * @param ListSatellitesRequest $request
+     * @param string[]              $headers
+     * @param RuntimeOptions        $runtime
+     *
+     * @return ListSatellitesResponse
+     */
+    public function listSatellitesWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSatellites',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSatellitesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the environment agents of a digital worker.
+     *
+     * @remarks
+     * Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+     *
+     * @param request - ListSatellitesRequest
+     *
+     * @returns ListSatellitesResponse
+     *
+     * @param string                $name
+     * @param ListSatellitesRequest $request
+     *
+     * @return ListSatellitesResponse
+     */
+    public function listSatellites($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listSatellitesWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
      * Lists sessions.
      *
      * @remarks
@@ -2276,6 +3028,140 @@ class STAROps extends OpenApiClient
         $headers = [];
 
         return $this->listThreadsWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Triggers a recheck of the environment agent extension.
+     *
+     * @remarks
+     * Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.
+     *
+     * @param request - RecheckSatelliteExtensionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RecheckSatelliteExtensionResponse
+     *
+     * @param string                           $name
+     * @param string                           $satelliteId
+     * @param string                           $extensionName
+     * @param RecheckSatelliteExtensionRequest $request
+     * @param string[]                         $headers
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return RecheckSatelliteExtensionResponse
+     */
+    public function recheckSatelliteExtensionWithOptions($name, $satelliteId, $extensionName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'RecheckSatelliteExtension',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '/extension/' . Url::percentEncode($extensionName) . '/recheck',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return RecheckSatelliteExtensionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Triggers a recheck of the environment agent extension.
+     *
+     * @remarks
+     * Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.
+     *
+     * @param request - RecheckSatelliteExtensionRequest
+     *
+     * @returns RecheckSatelliteExtensionResponse
+     *
+     * @param string                           $name
+     * @param string                           $satelliteId
+     * @param string                           $extensionName
+     * @param RecheckSatelliteExtensionRequest $request
+     *
+     * @return RecheckSatelliteExtensionResponse
+     */
+    public function recheckSatelliteExtension($name, $satelliteId, $extensionName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->recheckSatelliteExtensionWithOptions($name, $satelliteId, $extensionName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Dissociates a machine from an environment proxy.
+     *
+     * @remarks
+     * Dissociates the specified machine from the environment proxy.
+     *
+     * @param request - UnbindSatelliteMachineRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UnbindSatelliteMachineResponse
+     *
+     * @param string                        $name
+     * @param string                        $satelliteId
+     * @param string                        $machineId
+     * @param UnbindSatelliteMachineRequest $request
+     * @param string[]                      $headers
+     * @param RuntimeOptions                $runtime
+     *
+     * @return UnbindSatelliteMachineResponse
+     */
+    public function unbindSatelliteMachineWithOptions($name, $satelliteId, $machineId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'UnbindSatelliteMachine',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '/machine/' . Url::percentEncode($machineId) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UnbindSatelliteMachineResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Dissociates a machine from an environment proxy.
+     *
+     * @remarks
+     * Dissociates the specified machine from the environment proxy.
+     *
+     * @param request - UnbindSatelliteMachineRequest
+     *
+     * @returns UnbindSatelliteMachineResponse
+     *
+     * @param string                        $name
+     * @param string                        $satelliteId
+     * @param string                        $machineId
+     * @param UnbindSatelliteMachineRequest $request
+     *
+     * @return UnbindSatelliteMachineResponse
+     */
+    public function unbindSatelliteMachine($name, $satelliteId, $machineId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->unbindSatelliteMachineWithOptions($name, $satelliteId, $machineId, $request, $headers, $runtime);
     }
 
     /**
@@ -2614,6 +3500,182 @@ class STAROps extends OpenApiClient
         $headers = [];
 
         return $this->updateMcpServiceWithOptions($name, $mcpServiceName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates the name and description of an environment agent.
+     *
+     * @remarks
+     * Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+     *
+     * @param request - UpdateSatelliteRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateSatelliteResponse
+     *
+     * @param string                 $name
+     * @param string                 $satelliteId
+     * @param UpdateSatelliteRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return UpdateSatelliteResponse
+     */
+    public function updateSatelliteWithOptions($name, $satelliteId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->satelliteName) {
+            @$body['satelliteName'] = $request->satelliteName;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateSatellite',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateSatelliteResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the name and description of an environment agent.
+     *
+     * @remarks
+     * Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+     *
+     * @param request - UpdateSatelliteRequest
+     *
+     * @returns UpdateSatelliteResponse
+     *
+     * @param string                 $name
+     * @param string                 $satelliteId
+     * @param UpdateSatelliteRequest $request
+     *
+     * @return UpdateSatelliteResponse
+     */
+    public function updateSatellite($name, $satelliteId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateSatelliteWithOptions($name, $satelliteId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Fully updates the configuration of an environment agent extension.
+     *
+     * @remarks
+     * Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+     *
+     * @param request - UpdateSatelliteExtensionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateSatelliteExtensionResponse
+     *
+     * @param string                          $name
+     * @param string                          $satelliteId
+     * @param string                          $extensionName
+     * @param UpdateSatelliteExtensionRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return UpdateSatelliteExtensionResponse
+     */
+    public function updateSatelliteExtensionWithOptions($name, $satelliteId, $extensionName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->defaultToolMode) {
+            @$body['defaultToolMode'] = $request->defaultToolMode;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->enabled) {
+            @$body['enabled'] = $request->enabled;
+        }
+
+        if (null !== $request->extensionName) {
+            @$body['extensionName'] = $request->extensionName;
+        }
+
+        if (null !== $request->mcp) {
+            @$body['mcp'] = $request->mcp;
+        }
+
+        if (null !== $request->toolPolicies) {
+            @$body['toolPolicies'] = $request->toolPolicies;
+        }
+
+        if (null !== $request->type) {
+            @$body['type'] = $request->type;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateSatelliteExtension',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/satellites/' . Url::percentEncode($satelliteId) . '/extension/' . Url::percentEncode($extensionName) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateSatelliteExtensionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Fully updates the configuration of an environment agent extension.
+     *
+     * @remarks
+     * Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+     *
+     * @param request - UpdateSatelliteExtensionRequest
+     *
+     * @returns UpdateSatelliteExtensionResponse
+     *
+     * @param string                          $name
+     * @param string                          $satelliteId
+     * @param string                          $extensionName
+     * @param UpdateSatelliteExtensionRequest $request
+     *
+     * @return UpdateSatelliteExtensionResponse
+     */
+    public function updateSatelliteExtension($name, $satelliteId, $extensionName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateSatelliteExtensionWithOptions($name, $satelliteId, $extensionName, $request, $headers, $runtime);
     }
 
     /**
