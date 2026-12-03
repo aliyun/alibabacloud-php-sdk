@@ -1,3 +1,36 @@
+2026-12-03 Version: 3.15.0
+- Support API CreateTunnelRoute.
+- Support API CreateVpcTunnel.
+- Support API DeleteTunnelRoute.
+- Support API DeleteVpcTunnel.
+- Support API DescribeStaticIPPrice.
+- Support API GetTunnelRoute.
+- Support API GetVpcTunnel.
+- Support API ListTunnelRoutes.
+- Support API ListVpcTunnels.
+- Support API PurchaseStaticIPInstance.
+- Support API UpdateTunnelRoute.
+- Support API UpdateVpcTunnel.
+- Update API BatchCreateRecords: add request parameters RecordList.$.Data.TunnelRouteId.
+- Update API BatchCreateRecords: add response parameters Body.RecordResultList.Failed.$.Data.TunnelRouteId.
+- Update API BatchCreateRecords: add response parameters Body.RecordResultList.Failed.$.Data.VpcTunnelId.
+- Update API BatchCreateRecords: add response parameters Body.RecordResultList.Success.$.Data.TunnelRouteId.
+- Update API BatchCreateRecords: add response parameters Body.RecordResultList.Success.$.Data.VpcTunnelId.
+- Update API CreateRecord: add request parameters Data.TunnelRouteId.
+- Update API GetOriginPool: add response parameters Body.Origins.$.InnerType.
+- Update API GetOriginPool: add response parameters Body.Origins.$.SourceInfo.
+- Update API GetRecord: add response parameters Body.RecordModel.Data.Endpoint.
+- Update API GetRecord: add response parameters Body.RecordModel.Data.TunnelRouteId.
+- Update API GetRecord: add response parameters Body.RecordModel.Data.VpcTunnelId.
+- Update API ListOriginPools: add response parameters Body.OriginPools.$.Origins.$.InnerType.
+- Update API ListOriginPools: add response parameters Body.OriginPools.$.Origins.$.SourceInfo.
+- Update API ListRecords: add response parameters Body.Records.$.Data.Endpoint.
+- Update API ListRecords: add response parameters Body.Records.$.Data.TunnelRouteId.
+- Update API ListRecords: add response parameters Body.Records.$.Data.VpcTunnelId.
+- Update API ListSiteFunctions: add response parameters Body.Configs.URLAuthRules.
+- Update API UpdateRecord: add request parameters Data.TunnelRouteId.
+
+
 2026-12-03 Version: 3.14.3
 - Generated php 2024-09-10 for ESA.
 
