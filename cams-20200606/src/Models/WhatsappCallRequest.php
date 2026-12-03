@@ -37,6 +37,11 @@ class WhatsappCallRequest extends Model
     /**
      * @var string
      */
+    public $recipientType;
+
+    /**
+     * @var string
+     */
     public $resourceOwnerAccount;
 
     /**
@@ -59,6 +64,7 @@ class WhatsappCallRequest extends Model
         'callId' => 'CallId',
         'custSpaceId' => 'CustSpaceId',
         'ownerId' => 'OwnerId',
+        'recipientType' => 'RecipientType',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
         'session' => 'Session',
@@ -94,6 +100,10 @@ class WhatsappCallRequest extends Model
 
         if (null !== $this->ownerId) {
             $res['OwnerId'] = $this->ownerId;
+        }
+
+        if (null !== $this->recipientType) {
+            $res['RecipientType'] = $this->recipientType;
         }
 
         if (null !== $this->resourceOwnerAccount) {
@@ -141,6 +151,10 @@ class WhatsappCallRequest extends Model
 
         if (isset($map['OwnerId'])) {
             $model->ownerId = $map['OwnerId'];
+        }
+
+        if (isset($map['RecipientType'])) {
+            $model->recipientType = $map['RecipientType'];
         }
 
         if (isset($map['ResourceOwnerAccount'])) {

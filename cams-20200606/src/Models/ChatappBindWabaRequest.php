@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class ChatappBindWabaRequest extends Model
 {
     /**
+     * @var string
+     */
+    public $currency;
+
+    /**
      * @var int
      */
     public $ownerId;
@@ -28,6 +33,7 @@ class ChatappBindWabaRequest extends Model
      */
     public $wabaId;
     protected $_name = [
+        'currency' => 'Currency',
         'ownerId' => 'OwnerId',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
@@ -42,6 +48,10 @@ class ChatappBindWabaRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->currency) {
+            $res['Currency'] = $this->currency;
+        }
+
         if (null !== $this->ownerId) {
             $res['OwnerId'] = $this->ownerId;
         }
@@ -69,6 +79,10 @@ class ChatappBindWabaRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['Currency'])) {
+            $model->currency = $map['Currency'];
+        }
+
         if (isset($map['OwnerId'])) {
             $model->ownerId = $map['OwnerId'];
         }

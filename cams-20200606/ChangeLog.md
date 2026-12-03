@@ -1,3 +1,10 @@
+2026-12-03 Version: 5.4.1
+- Update API ChatappBindWaba: add request parameters Currency.
+- Update API ListChatappMessage: add request parameters MessageItem.
+- Update API QueryChatappBindWaba: add response parameters Body.Data.CanSyncTemplate.
+- Update API WhatsappCall: add request parameters RecipientType.
+
+
 2026-11-16 Version: 5.4.0
 - Support API GetInstagramUserInfo.
 - Support API GetMessengerUserInfo.

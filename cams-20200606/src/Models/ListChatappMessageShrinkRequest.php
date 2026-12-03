@@ -51,6 +51,11 @@ class ListChatappMessageShrinkRequest extends Model
     /**
      * @var string
      */
+    public $messageItem;
+
+    /**
+     * @var string
+     */
     public $messageStatus;
 
     /**
@@ -101,6 +106,7 @@ class ListChatappMessageShrinkRequest extends Model
         'endTimeStr' => 'EndTimeStr',
         'eventAction' => 'EventAction',
         'groupMessageId' => 'GroupMessageId',
+        'messageItem' => 'MessageItem',
         'messageStatus' => 'MessageStatus',
         'ownerId' => 'OwnerId',
         'pageShrink' => 'Page',
@@ -150,6 +156,10 @@ class ListChatappMessageShrinkRequest extends Model
 
         if (null !== $this->groupMessageId) {
             $res['GroupMessageId'] = $this->groupMessageId;
+        }
+
+        if (null !== $this->messageItem) {
+            $res['MessageItem'] = $this->messageItem;
         }
 
         if (null !== $this->messageStatus) {
@@ -229,6 +239,10 @@ class ListChatappMessageShrinkRequest extends Model
 
         if (isset($map['GroupMessageId'])) {
             $model->groupMessageId = $map['GroupMessageId'];
+        }
+
+        if (isset($map['MessageItem'])) {
+            $model->messageItem = $map['MessageItem'];
         }
 
         if (isset($map['MessageStatus'])) {

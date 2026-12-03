@@ -29,6 +29,11 @@ class data extends Model
     public $businessName;
 
     /**
+     * @var bool
+     */
+    public $canSyncTemplate;
+
+    /**
      * @var string
      */
     public $currency;
@@ -67,6 +72,7 @@ class data extends Model
         'authInternationalRateEligibility' => 'AuthInternationalRateEligibility',
         'businessId' => 'BusinessId',
         'businessName' => 'BusinessName',
+        'canSyncTemplate' => 'CanSyncTemplate',
         'currency' => 'Currency',
         'id' => 'Id',
         'isOnBizApp' => 'IsOnBizApp',
@@ -106,6 +112,10 @@ class data extends Model
 
         if (null !== $this->businessName) {
             $res['BusinessName'] = $this->businessName;
+        }
+
+        if (null !== $this->canSyncTemplate) {
+            $res['CanSyncTemplate'] = $this->canSyncTemplate;
         }
 
         if (null !== $this->currency) {
@@ -166,6 +176,10 @@ class data extends Model
 
         if (isset($map['BusinessName'])) {
             $model->businessName = $map['BusinessName'];
+        }
+
+        if (isset($map['CanSyncTemplate'])) {
+            $model->canSyncTemplate = $map['CanSyncTemplate'];
         }
 
         if (isset($map['Currency'])) {
