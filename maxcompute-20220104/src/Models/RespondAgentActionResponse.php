@@ -6,7 +6,7 @@ namespace AlibabaCloud\SDK\MaxCompute\V20220104\Models;
 
 use AlibabaCloud\Dara\Model;
 
-class UpdateTunnelQuotaTimerResponse extends Model
+class RespondAgentActionResponse extends Model
 {
     /**
      * @var string[]
@@ -19,7 +19,7 @@ class UpdateTunnelQuotaTimerResponse extends Model
     public $statusCode;
 
     /**
-     * @var UpdateTunnelQuotaTimerResponseBody
+     * @var RespondAgentActionResponseBody
      */
     public $body;
     protected $_name = [
@@ -84,7 +84,7 @@ class UpdateTunnelQuotaTimerResponse extends Model
         }
 
         if (isset($map['body'])) {
-            $model->body = UpdateTunnelQuotaTimerResponseBody::fromMap($map['body']);
+            $model->body = RespondAgentActionResponseBody::fromMap($map['body']);
         }
 
         return $model;

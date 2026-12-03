@@ -6,7 +6,7 @@ namespace AlibabaCloud\SDK\MaxCompute\V20220104\Models;
 
 use AlibabaCloud\Dara\Model;
 
-class ListTunnelQuotaTimerResponse extends Model
+class GetProgressResponse extends Model
 {
     /**
      * @var string[]
@@ -19,7 +19,7 @@ class ListTunnelQuotaTimerResponse extends Model
     public $statusCode;
 
     /**
-     * @var ListTunnelQuotaTimerResponseBody
+     * @var GetProgressResponseBody
      */
     public $body;
     protected $_name = [
@@ -84,7 +84,7 @@ class ListTunnelQuotaTimerResponse extends Model
         }
 
         if (isset($map['body'])) {
-            $model->body = ListTunnelQuotaTimerResponseBody::fromMap($map['body']);
+            $model->body = GetProgressResponseBody::fromMap($map['body']);
         }
 
         return $model;

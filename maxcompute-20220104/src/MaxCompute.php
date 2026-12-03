@@ -7,6 +7,11 @@ namespace AlibabaCloud\SDK\MaxCompute\V20220104;
 use AlibabaCloud\Dara\Models\RuntimeOptions;
 use AlibabaCloud\Dara\Url;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ApplyComputeQuotaPlanResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\CancelAgentChatRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\CancelAgentChatResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ChatSseHeaders;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ChatSseRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ChatSseResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\CreateComputeQuotaPlanRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\CreateComputeQuotaPlanResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\CreateMmsDataSourceRequest;
@@ -41,6 +46,8 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetComputeEffectivePlanResponse
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetComputeQuotaPlanResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetComputeQuotaScheduleRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetComputeQuotaScheduleResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetConversationMessagesRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetConversationMessagesResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetJobInfoResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetJobResourceUsageRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetJobResourceUsageResponse;
@@ -53,12 +60,16 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMmsDataSourceResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMmsDbResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMmsFetchMetadataJobResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMmsJobResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMmsNetworkBandwidthRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMmsNetworkBandwidthResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMmsPartitionResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMmsTableResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMmsTaskResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMmsTimerResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetPackageRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetPackageResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetProgressRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetProgressResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetProjectRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetProjectResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetQuotaPlanRequest;
@@ -77,6 +88,8 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetRolePolicyResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetRunningJobsRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetRunningJobsResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetRunningJobsShrinkRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetSpeedRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetSpeedResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetStorageAmountSummaryRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetStorageAmountSummaryResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetStorageSizeSummaryRequest;
@@ -89,11 +102,15 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetTableInfoResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetTrustedProjectsResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\KillJobsRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\KillJobsResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListArtifactsRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListArtifactsResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListComputeMetricsByInstanceRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListComputeMetricsByInstanceResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListComputeMetricsBySignatureRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListComputeMetricsBySignatureResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListComputeQuotaPlanResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListConversationsRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListConversationsResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListFunctionsRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListFunctionsResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListInstancesRequest;
@@ -147,10 +164,11 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListStorageTablesInfoResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListStorageTablesInfoShrinkRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListTablesRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListTablesResponse;
-use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListTunnelQuotaTimerResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListUsersByRoleResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListUsersRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListUsersResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\QueryDataAnalysisGraphRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\QueryDataAnalysisGraphResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\QueryQuotaMetricRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\QueryQuotaMetricResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\QueryQuotaRequest;
@@ -161,6 +179,8 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\QueryTunnelMetricDetailRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\QueryTunnelMetricDetailResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\QueryTunnelMetricRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\QueryTunnelMetricResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\RespondAgentActionRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\RespondAgentActionResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\RetryMmsJobResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\RetryMmsTaskRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\RetryMmsTaskResponse;
@@ -211,10 +231,9 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\UpdateQuotaPlanRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\UpdateQuotaPlanResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\UpdateQuotaScheduleRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\UpdateQuotaScheduleResponse;
-use AlibabaCloud\SDK\MaxCompute\V20220104\Models\UpdateTunnelQuotaTimerRequest;
-use AlibabaCloud\SDK\MaxCompute\V20220104\Models\UpdateTunnelQuotaTimerResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\UpdateUsersToRoleRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\UpdateUsersToRoleResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -225,6 +244,9 @@ class MaxCompute extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'MaxCompute';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->_endpointMap = [
             'ap-northeast-1' => 'maxcompute.aliyuncs.com',
@@ -311,11 +333,11 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Activate a Quota Plan Immediately.
+     * Immediately activates a quota plan.
      *
      * @remarks
-     * Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-     * <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+     * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -350,11 +372,11 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Activate a Quota Plan Immediately.
+     * Immediately activates a quota plan.
      *
      * @remarks
-     * Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-     * <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+     * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
      *
      * @returns ApplyComputeQuotaPlanResponse
      *
@@ -372,11 +394,334 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a quota plan.
+     * Stops the ongoing agent generation in a specified conversation and clears pending confirmation operations.
+     *
+     * @param request - CancelAgentChatRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CancelAgentChatResponse
+     *
+     * @param CancelAgentChatRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return CancelAgentChatResponse
+     */
+    public function cancelAgentChatWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->agentType) {
+            @$body['agentType'] = $request->agentType;
+        }
+
+        if (null !== $request->conversationId) {
+            @$body['conversationId'] = $request->conversationId;
+        }
+
+        if (null !== $request->expectedTurnId) {
+            @$body['expectedTurnId'] = $request->expectedTurnId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CancelAgentChat',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/ai/chat/cancel',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CancelAgentChatResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Stops the ongoing agent generation in a specified conversation and clears pending confirmation operations.
+     *
+     * @param request - CancelAgentChatRequest
+     *
+     * @returns CancelAgentChatResponse
+     *
+     * @param CancelAgentChatRequest $request
+     *
+     * @return CancelAgentChatResponse
+     */
+    public function cancelAgentChat($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->cancelAgentChatWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Provides the public endpoint for the MaxAgent service.
      *
      * @remarks
-     * Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-     * <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+     * Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+     *
+     * @param request - ChatSseRequest
+     * @param headers - ChatSseHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ChatSseResponse
+     *
+     * @param ChatSseRequest $request
+     * @param ChatSseHeaders $headers
+     * @param RuntimeOptions $runtime
+     *
+     * @return ChatSseResponse
+     */
+    public function chatSseWithSSE($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->agentType) {
+            @$query['agentType'] = $request->agentType;
+        }
+
+        if (null !== $request->analysisMode) {
+            @$query['analysisMode'] = $request->analysisMode;
+        }
+
+        if (null !== $request->analysisRunId) {
+            @$query['analysisRunId'] = $request->analysisRunId;
+        }
+
+        if (null !== $request->chatId) {
+            @$query['chatId'] = $request->chatId;
+        }
+
+        if (null !== $request->commandId) {
+            @$query['commandId'] = $request->commandId;
+        }
+
+        if (null !== $request->dashboardContext) {
+            @$query['dashboardContext'] = $request->dashboardContext;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->projectSchemaModel) {
+            @$query['projectSchemaModel'] = $request->projectSchemaModel;
+        }
+
+        if (null !== $request->prompt) {
+            @$query['prompt'] = $request->prompt;
+        }
+
+        if (null !== $request->reportOnCompletion) {
+            @$query['reportOnCompletion'] = $request->reportOnCompletion;
+        }
+
+        if (null !== $request->schemaName) {
+            @$query['schemaName'] = $request->schemaName;
+        }
+
+        if (null !== $request->semanticPackId) {
+            @$query['semanticPackId'] = $request->semanticPackId;
+        }
+
+        if (null !== $request->source) {
+            @$query['source'] = $request->source;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->akProven) {
+            @$realHeaders['AkProven'] = '' . $headers->akProven;
+        }
+
+        if (null !== $headers->xAcsAcceptLanguage) {
+            @$realHeaders['x-acs-accept-language'] = '' . $headers->xAcsAcceptLanguage;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ChatSse',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/ai/chat/sse',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'string',
+        ]);
+        $sseResp = $this->callSSEApi($params, $req, $runtime);
+
+        foreach ($sseResp as $resp) {
+            if (null !== $resp->event && null !== $resp->event->data) {
+                $data = $resp->event->data;
+
+                yield ChatSseResponse::fromMap([
+                    'statusCode' => $resp->statusCode,
+                    'headers' => $resp->headers,
+                    'id' => $resp->event->id,
+                    'event' => $resp->event->event,
+                    'body' => $data,
+                ]);
+            }
+        }
+    }
+
+    /**
+     * Provides the public endpoint for the MaxAgent service.
+     *
+     * @remarks
+     * Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+     *
+     * @param request - ChatSseRequest
+     * @param headers - ChatSseHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ChatSseResponse
+     *
+     * @param ChatSseRequest $request
+     * @param ChatSseHeaders $headers
+     * @param RuntimeOptions $runtime
+     *
+     * @return ChatSseResponse
+     */
+    public function chatSseWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->agentType) {
+            @$query['agentType'] = $request->agentType;
+        }
+
+        if (null !== $request->analysisMode) {
+            @$query['analysisMode'] = $request->analysisMode;
+        }
+
+        if (null !== $request->analysisRunId) {
+            @$query['analysisRunId'] = $request->analysisRunId;
+        }
+
+        if (null !== $request->chatId) {
+            @$query['chatId'] = $request->chatId;
+        }
+
+        if (null !== $request->commandId) {
+            @$query['commandId'] = $request->commandId;
+        }
+
+        if (null !== $request->dashboardContext) {
+            @$query['dashboardContext'] = $request->dashboardContext;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->projectSchemaModel) {
+            @$query['projectSchemaModel'] = $request->projectSchemaModel;
+        }
+
+        if (null !== $request->prompt) {
+            @$query['prompt'] = $request->prompt;
+        }
+
+        if (null !== $request->reportOnCompletion) {
+            @$query['reportOnCompletion'] = $request->reportOnCompletion;
+        }
+
+        if (null !== $request->schemaName) {
+            @$query['schemaName'] = $request->schemaName;
+        }
+
+        if (null !== $request->semanticPackId) {
+            @$query['semanticPackId'] = $request->semanticPackId;
+        }
+
+        if (null !== $request->source) {
+            @$query['source'] = $request->source;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->akProven) {
+            @$realHeaders['AkProven'] = '' . $headers->akProven;
+        }
+
+        if (null !== $headers->xAcsAcceptLanguage) {
+            @$realHeaders['x-acs-accept-language'] = '' . $headers->xAcsAcceptLanguage;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ChatSse',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/ai/chat/sse',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'string',
+        ]);
+
+        return ChatSseResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Provides the public endpoint for the MaxAgent service.
+     *
+     * @remarks
+     * Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+     *
+     * @param request - ChatSseRequest
+     *
+     * @returns ChatSseResponse
+     *
+     * @param ChatSseRequest $request
+     *
+     * @return ChatSseResponse
+     */
+    public function chatSse($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ChatSseHeaders([]);
+
+        return $this->chatSseWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a named plan for an existing compute level-1 quota to save the compute unit (CU) allocation for the level-1 quota and all existing level-2 quotas. After the plan is created, you can use the associated scheduling operation to configure the execution time.
+     *
+     * @remarks
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of elastic reserved CUs in MaxCompute.
+     * ## Error codes and troubleshooting.
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause** The level-2 quota CU configuration in the request failed validation.
+     * **Solution** The sum of `minCU` for all level-2 quotas must equal the `minCU` of the level-1 quota, and the `maxCU` of each level-2 quota must be greater than or equal to its `minCU`. Modify the request based on the specific values in the `Message` and try again.
+     * ### `QUOTA_PLAN_DUPLICATE` (HTTP 400)
+     * **Cause** The sub-quota configuration of the plan to be created duplicates an existing plan.
+     * **Solution** The `Message` provides the names of the existing plan and the plan to be created. Call `ListComputeQuotaPlan` to query the plans under the same quota and compare the corresponding sub-quota configurations. If an existing plan meets your requirements, you can reuse it. Changing only the plan name does not resolve the configuration duplication. After using `UpdateComputeSubQuota`, re-query the Default plan and compare again.
      *
      * @param request - CreateComputeQuotaPlanRequest
      * @param headers - map
@@ -423,11 +768,18 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a quota plan.
+     * Creates a named plan for an existing compute level-1 quota to save the compute unit (CU) allocation for the level-1 quota and all existing level-2 quotas. After the plan is created, you can use the associated scheduling operation to configure the execution time.
      *
      * @remarks
-     * Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-     * <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of elastic reserved CUs in MaxCompute.
+     * ## Error codes and troubleshooting.
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause** The level-2 quota CU configuration in the request failed validation.
+     * **Solution** The sum of `minCU` for all level-2 quotas must equal the `minCU` of the level-1 quota, and the `maxCU` of each level-2 quota must be greater than or equal to its `minCU`. Modify the request based on the specific values in the `Message` and try again.
+     * ### `QUOTA_PLAN_DUPLICATE` (HTTP 400)
+     * **Cause** The sub-quota configuration of the plan to be created duplicates an existing plan.
+     * **Solution** The `Message` provides the names of the existing plan and the plan to be created. Call `ListComputeQuotaPlan` to query the plans under the same quota and compare the corresponding sub-quota configurations. If an existing plan meets your requirements, you can reuse it. Changing only the plan name does not resolve the configuration duplication. After using `UpdateComputeSubQuota`, re-query the Default plan and compare again.
      *
      * @param request - CreateComputeQuotaPlanRequest
      *
@@ -447,7 +799,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a data source to perform data migration from the data source to MaxCompute through Migration Service (MMA 4.0).
+     * Creates a data source for data migration from the data source to MaxCompute by using MMA.
      *
      * @param request - CreateMmsDataSourceRequest
      * @param headers - map
@@ -501,7 +853,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a data source to perform data migration from the data source to MaxCompute through Migration Service (MMA 4.0).
+     * Creates a data source for data migration from the data source to MaxCompute by using MMA.
      *
      * @param request - CreateMmsDataSourceRequest
      *
@@ -520,7 +872,13 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a job to pull metadata from a data source.
+     * Pulls the metadata of a data source.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause** The JSON request body is missing or fails validation.
+     * **Solution** Send a JSON object. If you do not need to limit the scan scope, use an empty object `{}`. If you specify `dbName` or `tableNames`, make sure that the former is a string and the latter is an array of strings.
      *
      * @param request - CreateMmsFetchMetadataJobRequest
      * @param headers - map
@@ -567,7 +925,13 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a job to pull metadata from a data source.
+     * Pulls the metadata of a data source.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause** The JSON request body is missing or fails validation.
+     * **Solution** Send a JSON object. If you do not need to limit the scan scope, use an empty object `{}`. If you specify `dbName` or `tableNames`, make sure that the former is a string and the latter is an array of strings.
      *
      * @param request - CreateMmsFetchMetadataJobRequest
      *
@@ -588,6 +952,12 @@ class MaxCompute extends OpenApiClient
 
     /**
      * Creates a data migration task.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause** The migration job parameters failed validation. For example, the source objects referenced in `srcDbName` or `tables` are not within the visible scope of the current data source.
+     * **Solution** If `Message` is a JSON string, parse the `errors` field to view the specific fields and causes. Verify the databases and tables based on `sourceId`. If necessary, use `ListMmsDbs` and `ListMmsTables` to query the currently visible objects, correct the parameters, and retry.
      *
      * @param request - CreateMmsJobRequest
      * @param headers - map
@@ -716,6 +1086,12 @@ class MaxCompute extends OpenApiClient
     /**
      * Creates a data migration task.
      *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause** The migration job parameters failed validation. For example, the source objects referenced in `srcDbName` or `tables` are not within the visible scope of the current data source.
+     * **Solution** If `Message` is a JSON string, parse the `errors` field to view the specific fields and causes. Verify the databases and tables based on `sourceId`. If necessary, use `ListMmsDbs` and `ListMmsTables` to query the currently visible objects, correct the parameters, and retry.
+     *
      * @param request - CreateMmsJobRequest
      *
      * @returns CreateMmsJobResponse
@@ -734,10 +1110,17 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a scheduled data migration task.
+     * Creates a scheduled task for data migration.
      *
      * @remarks
-     * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transfer service.
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+     * ## Prerequisites
+     * `srcDbName` must be the name of a database that has been imported under the data source `sourceId`. First, call UpdateMmsDataSource (`action=START`) to start the data source. Then, call CreateMmsFetchMetadataJob to trigger a metadata scan, and use GetMmsFetchMetadataJob to confirm that the scan is complete. After the scan results are imported, call ListMmsDbs to obtain the available `srcDbName`.
+     * ## Error codes and troubleshooting.
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause** The parameters of the scheduled migration task failed validation. For example, `srcDbName` is missing, or the referenced database or table cannot be found in the specified data source.
+     * **Solution** If `Message` is a JSON string, parse the `errors` field to locate the specific field. Check whether the database and table referenced by `srcDbName` have completed metadata import based on the preceding prerequisites, and then retry.
      *
      * @param request - CreateMmsTimerRequest
      * @param headers - map
@@ -840,10 +1223,17 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a scheduled data migration task.
+     * Creates a scheduled task for data migration.
      *
      * @remarks
-     * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transfer service.
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+     * ## Prerequisites
+     * `srcDbName` must be the name of a database that has been imported under the data source `sourceId`. First, call UpdateMmsDataSource (`action=START`) to start the data source. Then, call CreateMmsFetchMetadataJob to trigger a metadata scan, and use GetMmsFetchMetadataJob to confirm that the scan is complete. After the scan results are imported, call ListMmsDbs to obtain the available `srcDbName`.
+     * ## Error codes and troubleshooting.
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause** The parameters of the scheduled migration task failed validation. For example, `srcDbName` is missing, or the referenced database or table cannot be found in the specified data source.
+     * **Solution** If `Message` is a JSON string, parse the `errors` field to locate the specific field. Check whether the database and table referenced by `srcDbName` have completed metadata import based on the preceding prerequisites, and then retry.
      *
      * @param request - CreateMmsTimerRequest
      *
@@ -983,10 +1373,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, automatic payment is deducted.
+     * Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, fees are automatically deducted.
      *
      * @remarks
-     * *Before using this operation, make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute.**
+     * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute.**
      *
      * @param request - CreateQuotaRequest
      * @param headers - map
@@ -1040,10 +1430,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, automatic payment is deducted.
+     * Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, fees are automatically deducted.
      *
      * @remarks
-     * *Before using this operation, make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute.**
+     * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute.**
      *
      * @param request - CreateQuotaRequest
      *
@@ -1130,7 +1520,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a role at the MaxCompute project level.
+     * Creates a project-level role in MaxCompute.
      *
      * @param request - CreateRoleRequest
      * @param headers - map
@@ -1168,7 +1558,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a role at the MaxCompute project level.
+     * Creates a project-level role in MaxCompute.
      *
      * @param request - CreateRoleRequest
      *
@@ -1188,7 +1578,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes a MaxCompute quota plan.
+     * Deletes a MaxCompute compute quota plan.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1223,7 +1613,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes a MaxCompute quota plan.
+     * Deletes a MaxCompute compute quota plan.
      *
      * @returns DeleteComputeQuotaPlanResponse
      *
@@ -1241,7 +1631,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes a MaxCompute Migration Assist (MMA) data source and its associated migration plans and metadata.
+     * Deletes an MMA data source, including its migration plans and metadata.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1275,7 +1665,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes a MaxCompute Migration Assist (MMA) data source and its associated migration plans and metadata.
+     * Deletes an MMA data source, including its migration plans and metadata.
      *
      * @returns DeleteMmsDataSourceResponse
      *
@@ -1292,7 +1682,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes a MaxCompute Migration Assist (MMA) data migration plan.
+     * Deletes an MMA data migration plan.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1327,7 +1717,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes a MaxCompute Migration Assist (MMA) data migration plan.
+     * Deletes an MMA data migration plan.
      *
      * @returns DeleteMmsJobResponse
      *
@@ -1345,11 +1735,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes a timer from a specified data source.
+     * Deletes a scheduled task.
      *
      * @remarks
-     * Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for exclusive resource groups and elastic reserved computing resources of the Data Transfer Service.
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1384,11 +1773,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes a timer from a specified data source.
+     * Deletes a scheduled task.
      *
      * @remarks
-     * Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for exclusive resource groups and elastic reserved computing resources of the Data Transfer Service.
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission.
      *
      * @returns DeleteMmsTimerResponse
      *
@@ -1406,7 +1794,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes a MaxCompute project. This operation is irreversible. Use this API with caution.
+     * Deletes a MaxCompute project. This operation is irreversible. Use caution when calling this API.
      *
      * @param request - DeleteProjectRequest
      * @param headers - map
@@ -1449,7 +1837,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes a MaxCompute project. This operation is irreversible. Use this API with caution.
+     * Deletes a MaxCompute project. This operation is irreversible. Use caution when calling this API.
      *
      * @param request - DeleteProjectRequest
      *
@@ -1597,7 +1985,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * GetComputeEffectivePlan.
+     * Retrieves the active compute quota plan.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1631,7 +2019,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * GetComputeEffectivePlan.
+     * Retrieves the active compute quota plan.
      *
      * @returns GetComputeEffectivePlanResponse
      *
@@ -1648,7 +2036,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Get detailed information of a single compute quota plan.
+     * Queries the details of a single compute quota plan.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1683,7 +2071,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Get detailed information of a single compute quota plan.
+     * Queries the details of a single compute quota plan.
      *
      * @returns GetComputeQuotaPlanResponse
      *
@@ -1764,7 +2152,78 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries basic information about a job.
+     * Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+     *
+     * @param request - GetConversationMessagesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetConversationMessagesResponse
+     *
+     * @param string                         $conversationId
+     * @param GetConversationMessagesRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return GetConversationMessagesResponse
+     */
+    public function getConversationMessagesWithOptions($conversationId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->refreshRuns) {
+            @$query['refreshRuns'] = $request->refreshRuns;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetConversationMessages',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/ai/conversations/' . Url::percentEncode($conversationId) . '/messages',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetConversationMessagesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+     *
+     * @param request - GetConversationMessagesRequest
+     *
+     * @returns GetConversationMessagesResponse
+     *
+     * @param string                         $conversationId
+     * @param GetConversationMessagesRequest $request
+     *
+     * @return GetConversationMessagesResponse
+     */
+    public function getConversationMessages($conversationId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getConversationMessagesWithOptions($conversationId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the basic information of a single job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1798,7 +2257,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries basic information about a job.
+     * Retrieves the basic information of a single job.
      *
      * @returns GetJobInfoResponse
      *
@@ -1902,20 +2361,20 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time it is generated.
+     * Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time of generation.
      *
      * @remarks
-     * Generates the offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.
+     * Generates an offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.
      * ## Procedure
-     * 1. Specify the project name by using the project path parameter and the instance ID in the project by using the instance parameter.
-     * 2. Select useVpcEndpoint based on the download environment: If this parameter is not specified or is set to false, the default OSS endpoint is used. If this parameter is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.
-     * 3. Obtain the URL from the data field in the success response and download the file before the link expires. The link expires 10 minutes after it is generated. If the link expires, call this operation again to obtain a new link.
+     * 1. Specify the project name by using the project path parameter, and specify the instance ID in the project by using the instance parameter.
+     * 2. Set useVpcEndpoint based on the download environment. If this parameter is not specified or is set to false, the default OSS endpoint is used. If it is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.
+     * 3. Obtain the URL from the data field in the success response, and download the file within the validity period of the URL. The URL expires 10 minutes after it is generated. If the URL expires, call this operation again to obtain a new URL.
      * ## File and usage instructions
-     * - The downloaded file is named logview_detail_{project}_{instance}.txt. The file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.
+     * - The downloaded file is named logview_detail_{project}_{instance}.txt, and the file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.
      * - Each call rebuilds and uploads the offline Logview data. The same file object path is used for the same project and instance, and a subsequent upload overwrites the previous content.
-     * - This operation returns a download URL instead of a file stream upon success. A success response identifies the request by using requestId and returns the download link in the data field. The httpCode, errorCode, and errorMsg fields are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.
-     * - If useVpcEndpoint is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back to the default endpoint.
-     * - The sample URL in the data field is desensitized and is used only to illustrate the format. It cannot be used for actual downloads.
+     * - This operation returns a download URL upon success and does not directly return a file stream. A success response identifies the request by using requestId and returns the download URL in data. httpCode, errorCode, and errorMsg are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.
+     * - If useVpcEndpoint is set to true and the server does not have an OSS VPC endpoint configured, URL generation fails and does not automatically fall back to the default endpoint.
+     * - The sample URL in data is masked and is used only to illustrate the format. It cannot be used for actual downloads.
      *
      * @param request - GetLogviewDownloadUrlRequest
      * @param headers - map
@@ -1959,20 +2418,20 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time it is generated.
+     * Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time of generation.
      *
      * @remarks
-     * Generates the offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.
+     * Generates an offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.
      * ## Procedure
-     * 1. Specify the project name by using the project path parameter and the instance ID in the project by using the instance parameter.
-     * 2. Select useVpcEndpoint based on the download environment: If this parameter is not specified or is set to false, the default OSS endpoint is used. If this parameter is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.
-     * 3. Obtain the URL from the data field in the success response and download the file before the link expires. The link expires 10 minutes after it is generated. If the link expires, call this operation again to obtain a new link.
+     * 1. Specify the project name by using the project path parameter, and specify the instance ID in the project by using the instance parameter.
+     * 2. Set useVpcEndpoint based on the download environment. If this parameter is not specified or is set to false, the default OSS endpoint is used. If it is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.
+     * 3. Obtain the URL from the data field in the success response, and download the file within the validity period of the URL. The URL expires 10 minutes after it is generated. If the URL expires, call this operation again to obtain a new URL.
      * ## File and usage instructions
-     * - The downloaded file is named logview_detail_{project}_{instance}.txt. The file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.
+     * - The downloaded file is named logview_detail_{project}_{instance}.txt, and the file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.
      * - Each call rebuilds and uploads the offline Logview data. The same file object path is used for the same project and instance, and a subsequent upload overwrites the previous content.
-     * - This operation returns a download URL instead of a file stream upon success. A success response identifies the request by using requestId and returns the download link in the data field. The httpCode, errorCode, and errorMsg fields are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.
-     * - If useVpcEndpoint is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back to the default endpoint.
-     * - The sample URL in the data field is desensitized and is used only to illustrate the format. It cannot be used for actual downloads.
+     * - This operation returns a download URL upon success and does not directly return a file stream. A success response identifies the request by using requestId and returns the download URL in data. httpCode, errorCode, and errorMsg are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.
+     * - If useVpcEndpoint is set to true and the server does not have an OSS VPC endpoint configured, URL generation fails and does not automatically fall back to the default endpoint.
+     * - The sample URL in data is masked and is used only to illustrate the format. It cannot be used for actual downloads.
      *
      * @param request - GetLogviewDownloadUrlRequest
      *
@@ -1993,7 +2452,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a single asynchronous task in MMA.
+     * Retrieves a single MMA asynchronous task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2028,7 +2487,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a single asynchronous task in MMA.
+     * Retrieves a single MMA asynchronous task.
      *
      * @returns GetMmsAsyncTaskResponse
      *
@@ -2046,7 +2505,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a single MaxCompute Migration Assist (MMA) data source.
+     * Retrieves the details of a single MMA data source.
      *
      * @param request - GetMmsDataSourceRequest
      * @param headers - map
@@ -2093,7 +2552,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a single MaxCompute Migration Assist (MMA) data source.
+     * Retrieves the details of a single MMA data source.
      *
      * @param request - GetMmsDataSourceRequest
      *
@@ -2113,7 +2572,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a database from a MaxCompute Migration Assist (MMA) data source.
+     * Retrieves a database in an MMA data source.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2148,7 +2607,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a database from a MaxCompute Migration Assist (MMA) data source.
+     * Retrieves a database in an MMA data source.
      *
      * @returns GetMmsDbResponse
      *
@@ -2166,7 +2625,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a MaxCompute Migration Assist (MMA) job that fetches metadata.
+     * Retrieves the details of a single MMA metadata retrieval task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2201,7 +2660,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a MaxCompute Migration Assist (MMA) job that fetches metadata.
+     * Retrieves the details of a single MMA metadata retrieval task.
      *
      * @returns GetMmsFetchMetadataJobResponse
      *
@@ -2220,6 +2679,12 @@ class MaxCompute extends OpenApiClient
 
     /**
      * Retrieves the details of a single MMA migration plan.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The requested migration job is not found under the specified data source, or the job is not visible to the current caller.
+     * **Solution** Verify the sourceId, and then call ListMmsJobs to query the visible jobs under the data source. Correct the jobId based on the job ID in the Message and retry.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2256,6 +2721,12 @@ class MaxCompute extends OpenApiClient
     /**
      * Retrieves the details of a single MMA migration plan.
      *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The requested migration job is not found under the specified data source, or the job is not visible to the current caller.
+     * **Solution** Verify the sourceId, and then call ListMmsJobs to query the visible jobs under the data source. Correct the jobId based on the job ID in the Message and retry.
+     *
      * @returns GetMmsJobResponse
      *
      * @param string $sourceId
@@ -2272,7 +2743,82 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a partition from a MaxCompute Migration Assist (MMA) data source.
+     * Queries the average bandwidth, per-minute bandwidth details, and effective maximum bandwidth of a specified NetworkLink for the current user within a given time range.
+     *
+     * @param request - GetMmsNetworkBandwidthRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetMmsNetworkBandwidthResponse
+     *
+     * @param GetMmsNetworkBandwidthRequest $request
+     * @param string[]                      $headers
+     * @param RuntimeOptions                $runtime
+     *
+     * @return GetMmsNetworkBandwidthResponse
+     */
+    public function getMmsNetworkBandwidthWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->endTime) {
+            @$query['endTime'] = $request->endTime;
+        }
+
+        if (null !== $request->networklink) {
+            @$query['networklink'] = $request->networklink;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['startTime'] = $request->startTime;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetMmsNetworkBandwidth',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/mms/observation/networkBandwidth',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetMmsNetworkBandwidthResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the average bandwidth, per-minute bandwidth details, and effective maximum bandwidth of a specified NetworkLink for the current user within a given time range.
+     *
+     * @param request - GetMmsNetworkBandwidthRequest
+     *
+     * @returns GetMmsNetworkBandwidthResponse
+     *
+     * @param GetMmsNetworkBandwidthRequest $request
+     *
+     * @return GetMmsNetworkBandwidthResponse
+     */
+    public function getMmsNetworkBandwidth($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getMmsNetworkBandwidthWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves a partition in an MMA data source.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The requested partition is not found under the specified data source, or the partition is invisible to the current caller.
+     * **Solution** Verify the `sourceId` and `partitionId` values. Call `ListMmsPartitions` under the corresponding table to query visible partitions, and confirm the partition ID before querying.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2307,7 +2853,13 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a partition from a MaxCompute Migration Assist (MMA) data source.
+     * Retrieves a partition in an MMA data source.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The requested partition is not found under the specified data source, or the partition is invisible to the current caller.
+     * **Solution** Verify the `sourceId` and `partitionId` values. Call `ListMmsPartitions` under the corresponding table to query visible partitions, and confirm the partition ID before querying.
      *
      * @returns GetMmsPartitionResponse
      *
@@ -2325,7 +2877,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a table from a MaxCompute Migration Assist (MMA) data source.
+     * Retrieves a specific table in an MMA data source.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2360,7 +2912,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a table from a MaxCompute Migration Assist (MMA) data source.
+     * Retrieves a specific table in an MMA data source.
      *
      * @returns GetMmsTableResponse
      *
@@ -2378,7 +2930,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a specific migration task.
+     * Retrieves the details of a single migration task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2413,7 +2965,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a specific migration task.
+     * Retrieves the details of a single migration task.
      *
      * @returns GetMmsTaskResponse
      *
@@ -2431,10 +2983,15 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * GetMmsTimer.
+     * Queries the configuration and status of a specified data migration scheduled task.
      *
      * @remarks
-     * Before using this API, review the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for dedicated resource groups and elastic reserved computing resources used for data transfer.
+     * Before calling this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+     * ## Error codes and troubleshooting.
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The specified data source or scheduled task cannot be found in the current call scope.
+     * **Solution** First, check Message to determine whether the missing item is a data source or a scheduled task. Use ListMmsDataSources to verify sourceId, and then use ListMmsTimers to verify timerId under the data source.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2469,10 +3026,15 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * GetMmsTimer.
+     * Queries the configuration and status of a specified data migration scheduled task.
      *
      * @remarks
-     * Before using this API, review the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for dedicated resource groups and elastic reserved computing resources used for data transfer.
+     * Before calling this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+     * ## Error codes and troubleshooting.
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The specified data source or scheduled task cannot be found in the current call scope.
+     * **Solution** First, check Message to determine whether the missing item is a data source or a scheduled task. Use ListMmsDataSources to verify sourceId, and then use ListMmsTimers to verify timerId under the data source.
      *
      * @returns GetMmsTimerResponse
      *
@@ -2555,7 +3117,72 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries the basic information about a MaxCompute project.
+     * Queries the migration partitions, data volume, and node progress for each data source of the current user in the current region by using paging.
+     *
+     * @param request - GetProgressRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetProgressResponse
+     *
+     * @param GetProgressRequest $request
+     * @param string[]           $headers
+     * @param RuntimeOptions     $runtime
+     *
+     * @return GetProgressResponse
+     */
+    public function getProgressWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->pageNum) {
+            @$query['pageNum'] = $request->pageNum;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetProgress',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/mms/observation/progress',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetProgressResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the migration partitions, data volume, and node progress for each data source of the current user in the current region by using paging.
+     *
+     * @param request - GetProgressRequest
+     *
+     * @returns GetProgressResponse
+     *
+     * @param GetProgressRequest $request
+     *
+     * @return GetProgressResponse
+     */
+    public function getProgress($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getProgressWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the basic information of a MaxCompute project.
      *
      * @param request - GetProjectRequest
      * @param headers - map
@@ -2606,7 +3233,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries the basic information about a MaxCompute project.
+     * Queries the basic information of a MaxCompute project.
      *
      * @param request - GetProjectRequest
      *
@@ -2626,7 +3253,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieve information for the specified level-1 quota group. Warning: This operation will be decommissioned on July 31, 2024. It will be replaced by the `QueryQuota` operation. The request parameters, response parameters, and features of the two operations are the same.
+     * Queries the information of a specified first-level quota group. Note: This API operation will be retired on July 31, 2024. The QueryQuota API operation will be provided as a replacement, with identical request parameters, response elements, and features.
      *
      * @param request - GetQuotaRequest
      * @param headers - map
@@ -2681,7 +3308,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieve information for the specified level-1 quota group. Warning: This operation will be decommissioned on July 31, 2024. It will be replaced by the `QueryQuota` operation. The request parameters, response parameters, and features of the two operations are the same.
+     * Queries the information of a specified first-level quota group. Note: This API operation will be retired on July 31, 2024. The QueryQuota API operation will be provided as a replacement, with identical request parameters, response elements, and features.
      *
      * @param request - GetQuotaRequest
      *
@@ -2701,7 +3328,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains the information of a quota plan.
+     * Retrieves quota plan information.
      *
      * @param request - GetQuotaPlanRequest
      * @param headers - map
@@ -2749,7 +3376,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains the information of a quota plan.
+     * Retrieves quota plan information.
      *
      * @param request - GetQuotaPlanRequest
      *
@@ -3068,7 +3695,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains the policy that is attached to a project-level role.
+     * Retrieves the policy authorization content of a project-level role.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3103,7 +3730,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains the policy that is attached to a project-level role.
+     * Retrieves the policy authorization content of a project-level role.
      *
      * @returns GetRolePolicyResponse
      *
@@ -3212,6 +3839,75 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
+     * Queries the statistics on the data volume of completed migration tasks for each data source in the current region by day or hour.
+     *
+     * @param request - GetSpeedRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSpeedResponse
+     *
+     * @param GetSpeedRequest $request
+     * @param string[]        $headers
+     * @param RuntimeOptions  $runtime
+     *
+     * @return GetSpeedResponse
+     */
+    public function getSpeedWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->end) {
+            @$query['end'] = $request->end;
+        }
+
+        if (null !== $request->interval) {
+            @$query['interval'] = $request->interval;
+        }
+
+        if (null !== $request->start) {
+            @$query['start'] = $request->start;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetSpeed',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/mms/observation/speed',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSpeedResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the statistics on the data volume of completed migration tasks for each data source in the current region by day or hour.
+     *
+     * @param request - GetSpeedRequest
+     *
+     * @returns GetSpeedResponse
+     *
+     * @param GetSpeedRequest $request
+     *
+     * @return GetSpeedResponse
+     */
+    public function getSpeed($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getSpeedWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Retrieves the total storage information.
      *
      * @param request - GetStorageAmountSummaryRequest
@@ -3281,7 +3977,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a summary of storage usage.
+     * Retrieves storage usage information.
      *
      * @param request - GetStorageSizeSummaryRequest
      * @param headers - map
@@ -3331,7 +4027,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a summary of storage usage.
+     * Retrieves storage usage information.
      *
      * @param request - GetStorageSizeSummaryRequest
      *
@@ -3350,7 +4046,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the year-on-year (YoY) change in storage usage.
+     * Retrieves the year-over-year changes in storage trends.
      *
      * @param tmpReq - GetStorageSummaryComparedRequest
      * @param headers - map
@@ -3415,7 +4111,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the year-on-year (YoY) change in storage usage.
+     * Retrieves the year-over-year changes in storage trends.
      *
      * @param request - GetStorageSummaryComparedRequest
      *
@@ -3435,7 +4131,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries the information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
+     * Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
      *
      * @param request - GetTableInfoRequest
      * @param headers - map
@@ -3483,7 +4179,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries the information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
+     * Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
      *
      * @param request - GetTableInfoRequest
      *
@@ -3555,7 +4251,13 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Terminates a running job.
+     * Stops multiple specified MaxCompute job instances in batches. Each item requires both the instance ID and the project name. Multiple instances in a single request are processed independently. If one item fails, other instances may have already been stopped.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause**: The `instanceId` in the request did not pass the MaxQA job validation.
+     * **Solution**: If you receive `invalid MaxQA job`, use `ListJobInfos` to verify the `instanceId` and job status. Confirm that the job to be stopped is the target job and is still running before you retry.
      *
      * @param request - KillJobsRequest
      * @param headers - map
@@ -3602,7 +4304,13 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Terminates a running job.
+     * Stops multiple specified MaxCompute job instances in batches. Each item requires both the instance ID and the project name. Multiple instances in a single request are processed independently. If one item fails, other instances may have already been stopped.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause**: The `instanceId` in the request did not pass the MaxQA job validation.
+     * **Solution**: If you receive `invalid MaxQA job`, use `ListJobInfos` to verify the `instanceId` and job status. Confirm that the job to be stopped is the target job and is still running before you retry.
      *
      * @param request - KillJobsRequest
      *
@@ -3618,6 +4326,91 @@ class MaxCompute extends OpenApiClient
         $headers = [];
 
         return $this->killJobsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.
+     *
+     * @param request - ListArtifactsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListArtifactsResponse
+     *
+     * @param ListArtifactsRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return ListArtifactsResponse
+     */
+    public function listArtifactsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->archived) {
+            @$query['archived'] = $request->archived;
+        }
+
+        if (null !== $request->conversationId) {
+            @$query['conversationId'] = $request->conversationId;
+        }
+
+        if (null !== $request->managedOnly) {
+            @$query['managedOnly'] = $request->managedOnly;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->search) {
+            @$query['search'] = $request->search;
+        }
+
+        if (null !== $request->type) {
+            @$query['type'] = $request->type;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListArtifacts',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/ai/artifacts',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListArtifactsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.
+     *
+     * @param request - ListArtifactsRequest
+     *
+     * @returns ListArtifactsResponse
+     *
+     * @param ListArtifactsRequest $request
+     *
+     * @return ListArtifactsResponse
+     */
+    public function listArtifacts($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listArtifactsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3718,10 +4511,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * View detailed compute usage for jobs by Signature.
+     * Queries the details of job compute usage by signature.
      *
      * @remarks
-     * Gets job details by signature.
+     * Queries the details of jobs by signature.
      *
      * @param request - ListComputeMetricsBySignatureRequest
      * @param headers - map
@@ -3795,10 +4588,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * View detailed compute usage for jobs by Signature.
+     * Queries the details of job compute usage by signature.
      *
      * @remarks
-     * Gets job details by signature.
+     * Queries the details of jobs by signature.
      *
      * @param request - ListComputeMetricsBySignatureRequest
      *
@@ -3865,6 +4658,87 @@ class MaxCompute extends OpenApiClient
         $headers = [];
 
         return $this->listComputeQuotaPlanWithOptions($nickname, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paging query on the agent session list for the current account. You can filter the results by status, agent type, keyword, and session ID.
+     *
+     * @param request - ListConversationsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListConversationsResponse
+     *
+     * @param ListConversationsRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return ListConversationsResponse
+     */
+    public function listConversationsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->agentType) {
+            @$query['agentType'] = $request->agentType;
+        }
+
+        if (null !== $request->conversationId) {
+            @$query['conversationId'] = $request->conversationId;
+        }
+
+        if (null !== $request->keyword) {
+            @$query['keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->status) {
+            @$query['status'] = $request->status;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListConversations',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/ai/conversations',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListConversationsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query on the agent session list for the current account. You can filter the results by status, agent type, keyword, and session ID.
+     *
+     * @param request - ListConversationsRequest
+     *
+     * @returns ListConversationsResponse
+     *
+     * @param ListConversationsRequest $request
+     *
+     * @return ListConversationsResponse
+     */
+    public function listConversations($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listConversationsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3943,10 +4817,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of projects for cost analysis over a specified time period.
+     * Retrieves the list of instances that require cost analysis for a specific time period.
      *
      * @remarks
-     * Retrieves the projects for which cost analysis is required.
+     * Retrieves the projects that require cost analysis.
      *
      * @param request - ListInstancesRequest
      * @param headers - map
@@ -3992,10 +4866,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of projects for cost analysis over a specified time period.
+     * Retrieves the list of instances that require cost analysis for a specific time period.
      *
      * @remarks
-     * Retrieves the projects for which cost analysis is required.
+     * Retrieves the projects that require cost analysis.
      *
      * @param request - ListInstancesRequest
      *
@@ -4014,7 +4888,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists jobs.
+     * Queries a list of jobs.
      *
      * @param request - ListJobInfosRequest
      * @param headers - map
@@ -4142,7 +5016,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists jobs.
+     * Queries a list of jobs.
      *
      * @param request - ListJobInfosRequest
      *
@@ -4390,8 +5264,7 @@ class MaxCompute extends OpenApiClient
      * Lists the configuration items for a specified data source type.
      *
      * @remarks
-     * Before calling this operation, ensure you understand the <props="china">[billing methods and price](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-     * <props="intl">[billing methods and price](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) for MaxCompute Reserved CUs.
+     * Before calling this API operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
      *
      * @param request - ListMmsDataSourceConfigItemsRequest
      * @param headers - map
@@ -4440,8 +5313,7 @@ class MaxCompute extends OpenApiClient
      * Lists the configuration items for a specified data source type.
      *
      * @remarks
-     * Before calling this operation, ensure you understand the <props="china">[billing methods and price](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-     * <props="intl">[billing methods and price](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) for MaxCompute Reserved CUs.
+     * Before calling this API operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
      *
      * @param request - ListMmsDataSourceConfigItemsRequest
      *
@@ -4622,7 +5494,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists migration jobs.
+     * Queries the list of migration jobs.
      *
      * @param request - ListMmsJobsRequest
      * @param headers - map
@@ -4705,7 +5577,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists migration jobs.
+     * Queries the list of migration jobs.
      *
      * @param request - ListMmsJobsRequest
      *
@@ -4725,7 +5597,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists the partitions in a MaxCompute Migration Assist (MMA) data source.
+     * Lists the partitions in an MMA data source.
      *
      * @param tmpReq - ListMmsPartitionsRequest
      * @param headers - map
@@ -4818,7 +5690,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists the partitions in a MaxCompute Migration Assist (MMA) data source.
+     * Lists the partitions in an MMA data source.
      *
      * @param request - ListMmsPartitionsRequest
      *
@@ -4963,7 +5835,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists the execution logs of a single migration task.
+     * Lists the execution logs for a single migration task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4998,7 +5870,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists the execution logs of a single migration task.
+     * Lists the execution logs for a single migration task.
      *
      * @returns ListMmsTaskLogsResponse
      *
@@ -5016,7 +5888,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries the list of migration tasks.
+     * Retrieves a list of migration tasks.
      *
      * @param request - ListMmsTasksRequest
      * @param headers - map
@@ -5099,7 +5971,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries the list of migration tasks.
+     * Retrieves a list of migration tasks.
      *
      * @param request - ListMmsTasksRequest
      *
@@ -5119,10 +5991,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists the logs of scheduled tasks.
+     * ListMmsTimerLogs.
      *
      * @remarks
-     * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for data transfer.
+     * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for data transfer.
      *
      * @param request - ListMmsTimerLogsRequest
      * @param headers - map
@@ -5170,10 +6042,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists the logs of scheduled tasks.
+     * ListMmsTimerLogs.
      *
      * @remarks
-     * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for data transfer.
+     * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for data transfer.
      *
      * @param request - ListMmsTimerLogsRequest
      *
@@ -5194,10 +6066,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists scheduled tasks for data migration.
+     * ListMmsTimers.
      *
      * @remarks
-     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
      *
      * @param request - ListMmsTimersRequest
      * @param headers - map
@@ -5260,10 +6132,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists scheduled tasks for data migration.
+     * ListMmsTimers.
      *
      * @remarks
-     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
      *
      * @param request - ListMmsTimersRequest
      *
@@ -5334,7 +6206,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries a list of users in a project.
+     * Retrieves the list of users in a project.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5368,7 +6240,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries a list of users in a project.
+     * Retrieves the list of users in a project.
      *
      * @returns ListProjectUsersResponse
      *
@@ -5385,7 +6257,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists MaxCompute projects.
+     * Retrieves a list of MaxCompute projects.
      *
      * @param request - ListProjectsRequest
      * @param headers - map
@@ -5471,7 +6343,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Lists MaxCompute projects.
+     * Retrieves a list of MaxCompute projects.
      *
      * @param request - ListProjectsRequest
      *
@@ -5575,7 +6447,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains quota plans.
+     * Queries existing plans under a specified quota and returns the plan names, creation time, and quota configurations. You can use the returned plan names to update plans or configure scheduling.
      *
      * @param request - ListQuotasPlansRequest
      * @param headers - map
@@ -5622,7 +6494,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains quota plans.
+     * Queries existing plans under a specified quota and returns the plan names, creation time, and quota configurations. You can use the returned plan names to update plans or configure scheduling.
      *
      * @param request - ListQuotasPlansRequest
      *
@@ -5717,7 +6589,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains MaxCompute project-level roles.
+     * Retrieves the list of project-level roles in a MaxCompute project.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5751,7 +6623,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains MaxCompute project-level roles.
+     * Retrieves the list of project-level roles in a MaxCompute project.
      *
      * @returns ListRolesResponse
      *
@@ -5875,7 +6747,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the storage details of MaxCompute projects.
+     * Retrieves the storage details of a project.
      *
      * @param request - ListStorageProjectsInfoRequest
      * @param headers - map
@@ -5949,7 +6821,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves the storage details of MaxCompute projects.
+     * Retrieves the storage details of a project.
      *
      * @param request - ListStorageProjectsInfoRequest
      *
@@ -5968,7 +6840,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries the table storage details of a MaxCompute project.
+     * Queries the table storage details within a MaxCompute project and schema for a specified statistical date. Supports filtering by table name and storage type, and returns paginated results. The response includes storage usage, file count, access volume, and the storage change rate compared to historical snapshots.
      *
      * @param tmpReq - ListStorageTablesInfoRequest
      * @param headers - map
@@ -6057,7 +6929,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries the table storage details of a MaxCompute project.
+     * Queries the table storage details within a MaxCompute project and schema for a specified statistical date. Supports filtering by table name and storage type, and returns paginated results. The response includes storage usage, file count, access volume, and the storage change rate compared to historical snapshots.
      *
      * @param request - ListStorageTablesInfoRequest
      *
@@ -6077,7 +6949,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains tables in a MaxCompute project.
+     * Retrieves a list of tables in a MaxCompute project.
      *
      * @param request - ListTablesRequest
      * @param headers - map
@@ -6136,7 +7008,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains tables in a MaxCompute project.
+     * Retrieves a list of tables in a MaxCompute project.
      *
      * @param request - ListTablesRequest
      *
@@ -6156,58 +7028,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Displays the time-specific configuration of an exclusive resource group for Tunnel (referred to as Tunnel quota).
-     *
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns ListTunnelQuotaTimerResponse
-     *
-     * @param string         $nickname
-     * @param string[]       $headers
-     * @param RuntimeOptions $runtime
-     *
-     * @return ListTunnelQuotaTimerResponse
-     */
-    public function listTunnelQuotaTimerWithOptions($nickname, $headers, $runtime)
-    {
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-        ]);
-        $params = new Params([
-            'action' => 'ListTunnelQuotaTimer',
-            'version' => '2022-01-04',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/tunnel/' . Url::percentEncode($nickname) . '/timers',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return ListTunnelQuotaTimerResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * Displays the time-specific configuration of an exclusive resource group for Tunnel (referred to as Tunnel quota).
-     *
-     * @returns ListTunnelQuotaTimerResponse
-     *
-     * @param string $nickname
-     *
-     * @return ListTunnelQuotaTimerResponse
-     */
-    public function listTunnelQuotaTimer($nickname)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->listTunnelQuotaTimerWithOptions($nickname, $headers, $runtime);
-    }
-
-    /**
-     * Obtains users in a MaxCompute project.
+     * Retrieves all users under a tenant.
      *
      * @param request - ListUsersRequest
      * @param headers - map
@@ -6253,7 +7074,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains users in a MaxCompute project.
+     * Retrieves all users under a tenant.
      *
      * @param request - ListUsersRequest
      *
@@ -6272,7 +7093,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains information about the users who are assigned a project-level role.
+     * Retrieves the list of users bound to a project-level role.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6307,7 +7128,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Obtains information about the users who are assigned a project-level role.
+     * Retrieves the list of users bound to a project-level role.
      *
      * @returns ListUsersByRoleResponse
      *
@@ -6322,6 +7143,175 @@ class MaxCompute extends OpenApiClient
         $headers = [];
 
         return $this->listUsersByRoleWithOptions($projectName, $roleName, $headers, $runtime);
+    }
+
+    /**
+     * Queries the data analytics graph. If the operation parameter is not specified, the full graph is returned based on the data source. If the operation parameter is specified, the corresponding incremental graph operation is executed, such as business domain query, node expansion, search, and data source directory.
+     *
+     * @param request - QueryDataAnalysisGraphRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns QueryDataAnalysisGraphResponse
+     *
+     * @param QueryDataAnalysisGraphRequest $request
+     * @param string[]                      $headers
+     * @param RuntimeOptions                $runtime
+     *
+     * @return QueryDataAnalysisGraphResponse
+     */
+    public function queryDataAnalysisGraphWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->datasourceId) {
+            @$body['datasourceId'] = $request->datasourceId;
+        }
+
+        if (null !== $request->datasourceName) {
+            @$body['datasourceName'] = $request->datasourceName;
+        }
+
+        if (null !== $request->datasourceType) {
+            @$body['datasourceType'] = $request->datasourceType;
+        }
+
+        if (null !== $request->direction) {
+            @$body['direction'] = $request->direction;
+        }
+
+        if (null !== $request->domain) {
+            @$body['domain'] = $request->domain;
+        }
+
+        if (null !== $request->domainRootsOnly) {
+            @$body['domainRootsOnly'] = $request->domainRootsOnly;
+        }
+
+        if (null !== $request->hops) {
+            @$body['hops'] = $request->hops;
+        }
+
+        if (null !== $request->key) {
+            @$body['key'] = $request->key;
+        }
+
+        if (null !== $request->label) {
+            @$body['label'] = $request->label;
+        }
+
+        if (null !== $request->limit) {
+            @$body['limit'] = $request->limit;
+        }
+
+        if (null !== $request->matchMode) {
+            @$body['matchMode'] = $request->matchMode;
+        }
+
+        if (null !== $request->maxEdges) {
+            @$body['maxEdges'] = $request->maxEdges;
+        }
+
+        if (null !== $request->maxNodes) {
+            @$body['maxNodes'] = $request->maxNodes;
+        }
+
+        if (null !== $request->maxTaskRoots) {
+            @$body['maxTaskRoots'] = $request->maxTaskRoots;
+        }
+
+        if (null !== $request->operation) {
+            @$body['operation'] = $request->operation;
+        }
+
+        if (null !== $request->page) {
+            @$body['page'] = $request->page;
+        }
+
+        if (null !== $request->query) {
+            @$body['query'] = $request->query;
+        }
+
+        if (null !== $request->relationType) {
+            @$body['relationType'] = $request->relationType;
+        }
+
+        if (null !== $request->scope) {
+            @$body['scope'] = $request->scope;
+        }
+
+        if (null !== $request->size) {
+            @$body['size'] = $request->size;
+        }
+
+        if (null !== $request->skeleton) {
+            @$body['skeleton'] = $request->skeleton;
+        }
+
+        if (null !== $request->sourceKey) {
+            @$body['sourceKey'] = $request->sourceKey;
+        }
+
+        if (null !== $request->targetKey) {
+            @$body['targetKey'] = $request->targetKey;
+        }
+
+        if (null !== $request->taskRoots) {
+            @$body['taskRoots'] = $request->taskRoots;
+        }
+
+        if (null !== $request->usageFilter) {
+            @$body['usageFilter'] = $request->usageFilter;
+        }
+
+        if (null !== $request->view) {
+            @$body['view'] = $request->view;
+        }
+
+        if (null !== $request->zone) {
+            @$body['zone'] = $request->zone;
+        }
+
+        if (null !== $request->zoneMode) {
+            @$body['zoneMode'] = $request->zoneMode;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'QueryDataAnalysisGraph',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/ai/data-graphs/global-graph',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryDataAnalysisGraphResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the data analytics graph. If the operation parameter is not specified, the full graph is returned based on the data source. If the operation parameter is specified, the corresponding incremental graph operation is executed, such as business domain query, node expansion, search, and data source directory.
+     *
+     * @param request - QueryDataAnalysisGraphRequest
+     *
+     * @returns QueryDataAnalysisGraphResponse
+     *
+     * @param QueryDataAnalysisGraphRequest $request
+     *
+     * @return QueryDataAnalysisGraphResponse
+     */
+    public function queryDataAnalysisGraph($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->queryDataAnalysisGraphWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -6489,7 +7479,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries time-series metrics of data storage.
+     * Retrieves the time series metrics for storage data.
      *
      * @param request - QueryStorageMetricRequest
      * @param headers - map
@@ -6546,7 +7536,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries time-series metrics of data storage.
+     * Retrieves the time series metrics for storage data.
      *
      * @param request - QueryStorageMetricRequest
      *
@@ -6566,16 +7556,17 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries metric data for the Tunnel Data Transmission Service within a specified time range.
+     * Queries the metric data of the Tunnel data transfer service within a specified time range.
      *
      * @remarks
-     * - You can use this API to query various Tunnel metrics, such as slot usage (`slot_usage`), slot usage limit (`slot_max`), throughput (`throughput`), throughput rate (`throughput_speed`), and number of requests (`request`).
-     * - The `startTime` and `endTime` parameters are required. They specify the start and end of the time range for the query. The values are UNIX timestamps in seconds.
-     * - The `metric` parameter is also required. It specifies the type of metric to query.
-     * - Depending on the value of `metric`, you may need to specify additional parameters for filtering to refine your query. These parameters include `quotaNickname`, `project`, `tableList`, `operationList`, `codeList`, `groupList`, and `topN`.
-     * - For some `metric` values, you must specify other parameters. For example, if `groupList` contains `table` or `ip`, you must specify the `project` parameter and other required parameters. In this case, the system returns only the top N results.
-     * - The `strategy` parameter defines the data aggregation logic. This logic is used when the automatic step size exceeds 60 seconds over a long time range. The default value is `max`.
-     * - Ensure all parameters meet the requirements in this document to prevent request failures.
+     * ## Request description
+     * - This API supports querying various Tunnel metrics, including slot usage (slot_usage), maximum slot limit (slot_max), throughput (throughput), throughput speed (throughput_speed), and request count (request).
+     * - startTime and endTime are required parameters, representing the start and end timestamps (in seconds) of the query time range, respectively.
+     * - The metric parameter is also required and is used to specify the exact metric type to query.
+     * - Depending on the metric value, additional filter parameters such as quotaNickname, project, tableList, operationList, codeList, groupList, and topN may be required to further refine the query conditions.
+     * - Note that for certain specific metric values (for example, when groupList includes table or ip), you must specify the related project (project) and other required parameters, and the system will forcibly return the Top N results.
+     * - The strategy parameter defines the data aggregation logic when the adaptive step size exceeds 60 seconds over a long time range. The default value is max.
+     * - Make sure all provided parameters meet the requirements listed in the documentation to avoid request failures.
      *
      * @param request - QueryTunnelMetricRequest
      * @param headers - map
@@ -6656,16 +7647,17 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries metric data for the Tunnel Data Transmission Service within a specified time range.
+     * Queries the metric data of the Tunnel data transfer service within a specified time range.
      *
      * @remarks
-     * - You can use this API to query various Tunnel metrics, such as slot usage (`slot_usage`), slot usage limit (`slot_max`), throughput (`throughput`), throughput rate (`throughput_speed`), and number of requests (`request`).
-     * - The `startTime` and `endTime` parameters are required. They specify the start and end of the time range for the query. The values are UNIX timestamps in seconds.
-     * - The `metric` parameter is also required. It specifies the type of metric to query.
-     * - Depending on the value of `metric`, you may need to specify additional parameters for filtering to refine your query. These parameters include `quotaNickname`, `project`, `tableList`, `operationList`, `codeList`, `groupList`, and `topN`.
-     * - For some `metric` values, you must specify other parameters. For example, if `groupList` contains `table` or `ip`, you must specify the `project` parameter and other required parameters. In this case, the system returns only the top N results.
-     * - The `strategy` parameter defines the data aggregation logic. This logic is used when the automatic step size exceeds 60 seconds over a long time range. The default value is `max`.
-     * - Ensure all parameters meet the requirements in this document to prevent request failures.
+     * ## Request description
+     * - This API supports querying various Tunnel metrics, including slot usage (slot_usage), maximum slot limit (slot_max), throughput (throughput), throughput speed (throughput_speed), and request count (request).
+     * - startTime and endTime are required parameters, representing the start and end timestamps (in seconds) of the query time range, respectively.
+     * - The metric parameter is also required and is used to specify the exact metric type to query.
+     * - Depending on the metric value, additional filter parameters such as quotaNickname, project, tableList, operationList, codeList, groupList, and topN may be required to further refine the query conditions.
+     * - Note that for certain specific metric values (for example, when groupList includes table or ip), you must specify the related project (project) and other required parameters, and the system will forcibly return the Top N results.
+     * - The strategy parameter defines the data aggregation logic when the adaptive step size exceeds 60 seconds over a long time range. The default value is max.
+     * - Make sure all provided parameters meet the requirements listed in the documentation to avoid request failures.
      *
      * @param request - QueryTunnelMetricRequest
      *
@@ -6685,16 +7677,16 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries details about the Tunnel Data Transmission Service for a specified time range.
+     * Queries the detailed data of the Tunnel data transfer service within a specified time range.
      *
      * @remarks
-     * ## Usage notes
-     * - You can use this API to query Tunnel metrics, including slot usage details (`slot_usage_detail`), throughput details (`throughput_detail`), and a throughput summary (`throughput_summary`).
-     * - The `quotaNickname` and `project` parameters cannot both be empty.
-     * - If the `groupList` parameter includes `table` or `ip`, the `project` parameter is required. If groupList includes `ip`, the `tableList` parameter is also required.
-     * - The `orderColumn` parameter supports `maxValue`, `minValue`, `avgValue`, and `sumValue` (only for `throughput_summary`). If this parameter is omitted, the results are not sorted.
-     * - The `ascOrder` parameter defaults to `false` (descending order).
-     * - The `limit` parameter specifies the number of results to return, with a default of 10 and a maximum of 100.
+     * ## Request description
+     * - This API supports querying various Tunnel metrics, including slot usage details (`slot_usage_detail`), throughput details (`throughput_detail`), and throughput summary (`throughput_summary`).
+     * - The `quotaNickname` and `project` parameters cannot be empty at the same time.
+     * - When `groupList` contains `table` or `ip`, the `project` parameter must be specified. If it contains `ip`, the `tableList` parameter must also be specified.
+     * - `orderColumn` supports `maxValue`, `minValue`, `avgValue`, and `sumValue` (only applicable to `throughput_summary`). The default value is empty, which means no sorting is applied.
+     * - The default value of `ascOrder` is `false`, which indicates descending order.
+     * - The `limit` parameter defines the maximum number of returned results. The default value is 10, and the maximum value is 100.
      *
      * @param request - QueryTunnelMetricDetailRequest
      * @param headers - map
@@ -6779,16 +7771,16 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries details about the Tunnel Data Transmission Service for a specified time range.
+     * Queries the detailed data of the Tunnel data transfer service within a specified time range.
      *
      * @remarks
-     * ## Usage notes
-     * - You can use this API to query Tunnel metrics, including slot usage details (`slot_usage_detail`), throughput details (`throughput_detail`), and a throughput summary (`throughput_summary`).
-     * - The `quotaNickname` and `project` parameters cannot both be empty.
-     * - If the `groupList` parameter includes `table` or `ip`, the `project` parameter is required. If groupList includes `ip`, the `tableList` parameter is also required.
-     * - The `orderColumn` parameter supports `maxValue`, `minValue`, `avgValue`, and `sumValue` (only for `throughput_summary`). If this parameter is omitted, the results are not sorted.
-     * - The `ascOrder` parameter defaults to `false` (descending order).
-     * - The `limit` parameter specifies the number of results to return, with a default of 10 and a maximum of 100.
+     * ## Request description
+     * - This API supports querying various Tunnel metrics, including slot usage details (`slot_usage_detail`), throughput details (`throughput_detail`), and throughput summary (`throughput_summary`).
+     * - The `quotaNickname` and `project` parameters cannot be empty at the same time.
+     * - When `groupList` contains `table` or `ip`, the `project` parameter must be specified. If it contains `ip`, the `tableList` parameter must also be specified.
+     * - `orderColumn` supports `maxValue`, `minValue`, `avgValue`, and `sumValue` (only applicable to `throughput_summary`). The default value is empty, which means no sorting is applied.
+     * - The default value of `ascOrder` is `false`, which indicates descending order.
+     * - The `limit` parameter defines the maximum number of returned results. The default value is 10, and the maximum value is 100.
      *
      * @param request - QueryTunnelMetricDetailRequest
      *
@@ -6808,7 +7800,102 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
+     * Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.
+     *
+     * @param request - RespondAgentActionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RespondAgentActionResponse
+     *
+     * @param RespondAgentActionRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return RespondAgentActionResponse
+     */
+    public function respondAgentActionWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->actionId) {
+            @$body['actionId'] = $request->actionId;
+        }
+
+        if (null !== $request->actionKind) {
+            @$body['actionKind'] = $request->actionKind;
+        }
+
+        if (null !== $request->agentType) {
+            @$body['agentType'] = $request->agentType;
+        }
+
+        if (null !== $request->conversationId) {
+            @$body['conversationId'] = $request->conversationId;
+        }
+
+        if (null !== $request->decision) {
+            @$body['decision'] = $request->decision;
+        }
+
+        if (null !== $request->freeText) {
+            @$body['freeText'] = $request->freeText;
+        }
+
+        if (null !== $request->optionIds) {
+            @$body['optionIds'] = $request->optionIds;
+        }
+
+        if (null !== $request->responseText) {
+            @$body['responseText'] = $request->responseText;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'RespondAgentAction',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/ai/chat/respond',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return RespondAgentActionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.
+     *
+     * @param request - RespondAgentActionRequest
+     *
+     * @returns RespondAgentActionResponse
+     *
+     * @param RespondAgentActionRequest $request
+     *
+     * @return RespondAgentActionResponse
+     */
+    public function respondAgentAction($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->respondAgentActionWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Retries a data migration job.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The migration job to be retried is not found under the specified data source, or the job is not visible to the current caller.
+     * **Solution** Use `ListMmsJobs` to verify that the `jobId` belongs to the current `sourceId`. Check the job status and destination before calling the retry operation.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6845,6 +7932,12 @@ class MaxCompute extends OpenApiClient
     /**
      * Retries a data migration job.
      *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The migration job to be retried is not found under the specified data source, or the job is not visible to the current caller.
+     * **Solution** Use `ListMmsJobs` to verify that the `jobId` belongs to the current `sourceId`. Check the job status and destination before calling the retry operation.
+     *
      * @returns RetryMmsJobResponse
      *
      * @param string $sourceId
@@ -6861,11 +7954,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retries a migration task.
+     * Retries a data migration task.
      *
      * @remarks
-     * Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for the data transfer service, dedicated resource groups, and elastic reserved compute resources.
+     * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
      *
      * @param request - RetryMmsTaskRequest
      * @param headers - map
@@ -6903,11 +7995,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retries a migration task.
+     * Retries a data migration task.
      *
      * @remarks
-     * Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for the data transfer service, dedicated resource groups, and elastic reserved compute resources.
+     * Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
      *
      * @param request - RetryMmsTaskRequest
      *
@@ -6929,6 +8020,12 @@ class MaxCompute extends OpenApiClient
 
     /**
      * Starts a data migration job.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The specified data source or the migration job to be started cannot be found in the current call scope.
+     * **Solution** Identify the object to check based on the `Message`. First, verify the `sourceId`, and then use `ListMmsJobs` to confirm that the `jobId` belongs to the data source.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6964,6 +8061,12 @@ class MaxCompute extends OpenApiClient
 
     /**
      * Starts a data migration job.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The specified data source or the migration job to be started cannot be found in the current call scope.
+     * **Solution** Identify the object to check based on the `Message`. First, verify the `sourceId`, and then use `ListMmsJobs` to confirm that the `jobId` belongs to the data source.
      *
      * @returns StartMmsJobResponse
      *
@@ -7034,10 +8137,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Summarizes cost information by instance or billable item.
+     * Queries cost information by instance or billable item.
      *
      * @remarks
-     * Summarizes cost information by instance or billable item.
+     * Queries cost information by instance or billable item.
      *
      * @param request - SumBillsRequest
      * @param headers - map
@@ -7095,10 +8198,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Summarizes cost information by instance or billable item.
+     * Queries cost information by instance or billable item.
      *
      * @remarks
-     * Summarizes cost information by instance or billable item.
+     * Queries cost information by instance or billable item.
      *
      * @param request - SumBillsRequest
      *
@@ -7117,10 +8220,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a daily summary of costs, grouped by instance or billable item.
+     * Aggregates daily costs by instance or billing item.
      *
      * @remarks
-     * Retrieves a daily summary of costs, grouped by instance or billable item.
+     * Aggregates daily costs by instance or billing item.
      *
      * @param request - SumBillsByDateRequest
      * @param headers - map
@@ -7178,10 +8281,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves a daily summary of costs, grouped by instance or billable item.
+     * Aggregates daily costs by instance or billing item.
      *
      * @remarks
-     * Retrieves a daily summary of costs, grouped by instance or billable item.
+     * Aggregates daily costs by instance or billing item.
      *
      * @param request - SumBillsByDateRequest
      *
@@ -7200,10 +8303,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Calculates the total number of usage records.
+     * Counts the number of usage records.
      *
      * @remarks
-     * Calculates the total number of usage records over a specified time range.
+     * Counts the number of usage records.
      *
      * @param request - SumComputeMetricsByRecordRequest
      * @param headers - map
@@ -7253,10 +8356,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Calculates the total number of usage records.
+     * Counts the number of usage records.
      *
      * @remarks
-     * Calculates the total number of usage records over a specified time range.
+     * Counts the number of usage records.
      *
      * @param request - SumComputeMetricsByRecordRequest
      *
@@ -7275,10 +8378,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Aggregates compute usage by scanned data volume or CU usage.
+     * Queries the usage statistics of scan-based computing or CU-hour computing.
      *
      * @remarks
-     * Aggregates compute usage by scanned data volume or CU usage.
+     * Queries the usage statistics of scan-based computing or CU-hour computing.
      *
      * @param request - SumComputeMetricsByUsageRequest
      * @param headers - map
@@ -7332,10 +8435,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Aggregates compute usage by scanned data volume or CU usage.
+     * Queries the usage statistics of scan-based computing or CU-hour computing.
      *
      * @remarks
-     * Aggregates compute usage by scanned data volume or CU usage.
+     * Queries the usage statistics of scan-based computing or CU-hour computing.
      *
      * @param request - SumComputeMetricsByUsageRequest
      *
@@ -7354,7 +8457,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * View a daily breakdown of costs by instance or billable item.
+     * Queries the daily billing details by instance or billable item.
+     *
+     * @remarks
+     * Queries the daily billing details by instance or billable item.
      *
      * @param request - SumDailyBillsByItemRequest
      * @param headers - map
@@ -7420,7 +8526,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * View a daily breakdown of costs by instance or billable item.
+     * Queries the daily billing details by instance or billable item.
+     *
+     * @remarks
+     * Queries the daily billing details by instance or billable item.
      *
      * @param request - SumDailyBillsByItemRequest
      *
@@ -7439,7 +8548,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves aggregated storage metrics over a specified date range, grouped by project or storage class.
+     * Queries the storage information for each category or project on a specified date.
      *
      * @param request - SumStorageMetricsByDateRequest
      * @param headers - map
@@ -7493,7 +8602,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Retrieves aggregated storage metrics over a specified date range, grouped by project or storage class.
+     * Queries the storage information for each category or project on a specified date.
      *
      * @param request - SumStorageMetricsByDateRequest
      *
@@ -7512,10 +8621,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries storage usage statistics by storage type.
+     * Queries the storage usage by storage type.
      *
      * @remarks
-     * Queries storage usage statistics by storage type.
+     * Queries the storage usage by storage type.
      *
      * @param request - SumStorageMetricsByTypeRequest
      * @param headers - map
@@ -7569,10 +8678,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries storage usage statistics by storage type.
+     * Queries the storage usage by storage type.
      *
      * @remarks
-     * Queries storage usage statistics by storage type.
+     * Queries the storage usage by storage type.
      *
      * @param request - SumStorageMetricsByTypeRequest
      *
@@ -7591,7 +8700,13 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Triggers a timer for a specific datasource.
+     * Triggers a scheduled data migration task immediately.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The specified data source or the scheduled task to be triggered cannot be found in the current call scope.
+     * **Solution** Verify the `sourceId` based on the `Message`, and then call `ListMmsTimers` to query the visible `timerId` under the data source. Confirm the target task before triggering it.
      *
      * @param request - TriggerMmsTimerRequest
      * @param headers - map
@@ -7629,7 +8744,13 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Triggers a timer for a specific datasource.
+     * Triggers a scheduled data migration task immediately.
+     *
+     * @remarks
+     * ## Error codes and troubleshooting
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The specified data source or the scheduled task to be triggered cannot be found in the current call scope.
+     * **Solution** Verify the `sourceId` based on the `Message`, and then call `ListMmsTimers` to query the visible `timerId` under the data source. Confirm the target task before triggering it.
      *
      * @param request - TriggerMmsTimerRequest
      *
@@ -7650,11 +8771,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Update the ComputeQuotaPlan.
+     * Updates a quota plan.
      *
      * @remarks
-     * Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-     * <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+     * Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs before you call this operation.
      *
      * @param request - UpdateComputeQuotaPlanRequest
      * @param headers - map
@@ -7701,11 +8821,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Update the ComputeQuotaPlan.
+     * Updates a quota plan.
      *
      * @remarks
-     * Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-     * <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+     * Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs before you call this operation.
      *
      * @param request - UpdateComputeQuotaPlanRequest
      *
@@ -7725,10 +8844,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates the time-based schedule for a computing quota.
+     * Updates the time-based plan for a compute quota.
      *
      * @remarks
-     * Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of reserved compute units (CUs) in MaxCompute.
+     * Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs before you call this operation.
      *
      * @param request - UpdateComputeQuotaScheduleRequest
      * @param headers - map
@@ -7772,10 +8891,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates the time-based schedule for a computing quota.
+     * Updates the time-based plan for a compute quota.
      *
      * @remarks
-     * Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of reserved compute units (CUs) in MaxCompute.
+     * Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs before you call this operation.
      *
      * @param request - UpdateComputeQuotaScheduleRequest
      *
@@ -7795,7 +8914,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates the basic configuration of a MaxCompute quota, including adding or deleting level-2 quotas, defining the basic attributes of a level-2 quota, and configuring compute units (CUs) for a quota plan that is in effect.
+     * Updates the complete secondary quota configuration under a compute primary quota. This operation supports adding, retaining, modifying, or deleting secondary quotas. Read the current configuration and retain all secondary quotas that are still in use before you submit the request.
+     *
+     * @remarks
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
      *
      * @param request - UpdateComputeSubQuotaRequest
      * @param headers - map
@@ -7838,7 +8960,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates the basic configuration of a MaxCompute quota, including adding or deleting level-2 quotas, defining the basic attributes of a level-2 quota, and configuring compute units (CUs) for a quota plan that is in effect.
+     * Updates the complete secondary quota configuration under a compute primary quota. This operation supports adding, retaining, modifying, or deleting secondary quotas. Read the current configuration and retain all secondary quotas that are still in use before you submit the request.
+     *
+     * @remarks
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
      *
      * @param request - UpdateComputeSubQuotaRequest
      *
@@ -7858,7 +8983,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Refreshes the metadata of a MaxCompute Migration Assist (MMA) data source.
+     * Refetches the metadata of an MMA data source.
      *
      * @param request - UpdateMmsDataSourceRequest
      * @param headers - map
@@ -7913,7 +9038,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Refreshes the metadata of a MaxCompute Migration Assist (MMA) data source.
+     * Refetches the metadata of an MMA data source.
      *
      * @param request - UpdateMmsDataSourceRequest
      *
@@ -7933,10 +9058,21 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates the metadata of a specified database.
+     * Updates the destination and status of an MMS database.
      *
      * @remarks
-     * Before you call this operation, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of Data Transmission Service dedicated resource groups and elastic reserved computing resources.
+     * Before calling this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transfer.
+     * ## Before you begin
+     * 1. Call CreateMmsDataSource to create a data source and obtain the `sourceId`.
+     * 2. Make sure that the data source is in the `STARTED` state. You can call UpdateMmsDataSource and set `action=START` to start the data source. CreateMmsFetchMetadataJob also automatically starts data sources that are not running when automatic start and stop is enabled.
+     * 3. Call CreateMmsFetchMetadataJob to initiate a metadata scan, and wait for the scan to complete by calling GetMmsFetchMetadataJob.
+     * 4. Call ListMmsDbs to query the database records generated by the scan and obtain the `dbId`, and then call this operation.
+     * MMS does not provide the CreateMmsDb operation. Database records are automatically generated by metadata scans based on the databases in the actual data source.
+     * ## Error codes and troubleshooting.
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The database to be updated cannot be found under the specified data source, or the database is not visible to the current caller.
+     * **Solution** Verify the `sourceId`. Use `ListMmsDbs` to obtain the IDs of databases visible under this data source, and confirm the `dbId` before updating.
      *
      * @param request - UpdateMmsDbRequest
      * @param headers - map
@@ -7988,10 +9124,21 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates the metadata of a specified database.
+     * Updates the destination and status of an MMS database.
      *
      * @remarks
-     * Before you call this operation, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of Data Transmission Service dedicated resource groups and elastic reserved computing resources.
+     * Before calling this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transfer.
+     * ## Before you begin
+     * 1. Call CreateMmsDataSource to create a data source and obtain the `sourceId`.
+     * 2. Make sure that the data source is in the `STARTED` state. You can call UpdateMmsDataSource and set `action=START` to start the data source. CreateMmsFetchMetadataJob also automatically starts data sources that are not running when automatic start and stop is enabled.
+     * 3. Call CreateMmsFetchMetadataJob to initiate a metadata scan, and wait for the scan to complete by calling GetMmsFetchMetadataJob.
+     * 4. Call ListMmsDbs to query the database records generated by the scan and obtain the `dbId`, and then call this operation.
+     * MMS does not provide the CreateMmsDb operation. Database records are automatically generated by metadata scans based on the databases in the actual data source.
+     * ## Error codes and troubleshooting.
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The database to be updated cannot be found under the specified data source, or the database is not visible to the current caller.
+     * **Solution** Verify the `sourceId`. Use `ListMmsDbs` to obtain the IDs of databases visible under this data source, and confirm the `dbId` before updating.
      *
      * @param request - UpdateMmsDbRequest
      *
@@ -8015,8 +9162,12 @@ class MaxCompute extends OpenApiClient
      * Updates table metadata.
      *
      * @remarks
-     * Before you call this operation, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for data transmission and elastic reserved computing resources.
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for data transmission and elastic reserved compute resources.
+     * ## Error codes and troubleshooting.
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The table to be updated is not found in the specified data source, or the table is invisible to the current caller.
+     * **Solution** Check the `sourceId` and use `ListMmsTables` to obtain the visible `tableId`. If the table does not appear in the result, check whether the metadata scan of the corresponding database is complete, and then refresh the list.
      *
      * @param request - UpdateMmsTableRequest
      * @param headers - map
@@ -8075,8 +9226,12 @@ class MaxCompute extends OpenApiClient
      * Updates table metadata.
      *
      * @remarks
-     * Before you call this operation, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for data transmission and elastic reserved computing resources.
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for data transmission and elastic reserved compute resources.
+     * ## Error codes and troubleshooting.
+     * ### `OBJECT_NOT_EXIST` (HTTP 404)
+     * **Cause** The table to be updated is not found in the specified data source, or the table is invisible to the current caller.
+     * **Solution** Check the `sourceId` and use `ListMmsTables` to obtain the visible `tableId`. If the table does not appear in the result, check whether the metadata scan of the corresponding database is complete, and then refresh the list.
      *
      * @param request - UpdateMmsTableRequest
      *
@@ -8100,8 +9255,11 @@ class MaxCompute extends OpenApiClient
      * Updates table metadata.
      *
      * @remarks
-     * Before you call this API, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for Data Transmission Service exclusive resource groups and elastic reserved computing resources.
+     * Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this operation.
+     * ## Error codes and troubleshooting.
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause** The structure or fields in the request body for updating tables failed validation.
+     * **Solution** Include `dbName`, `tableNames`, and the `status` to be updated in the JSON request body. Check whether `dbName` and `tableNames` are complete, correct the request, and try again.
      *
      * @param request - UpdateMmsTablesRequest
      * @param headers - map
@@ -8167,8 +9325,11 @@ class MaxCompute extends OpenApiClient
      * Updates table metadata.
      *
      * @remarks
-     * Before you call this API, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-     * <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for Data Transmission Service exclusive resource groups and elastic reserved computing resources.
+     * Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this operation.
+     * ## Error codes and troubleshooting.
+     * ### `ILLEGAL_ARGUMENT` (HTTP 400)
+     * **Cause** The structure or fields in the request body for updating tables failed validation.
+     * **Solution** Include `dbName`, `tableNames`, and the `status` to be updated in the JSON request body. Check whether `dbName` and `tableNames` are complete, correct the request, and try again.
      *
      * @param request - UpdateMmsTablesRequest
      *
@@ -8188,10 +9349,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates a scheduled task.
+     * UpdateMmsTimer.
      *
      * @remarks
-     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.
      *
      * @param request - UpdateMmsTimerRequest
      * @param headers - map
@@ -8251,10 +9412,10 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates a scheduled task.
+     * UpdateMmsTimer.
      *
      * @remarks
-     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.
+     * Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.
      *
      * @param request - UpdateMmsTimerRequest
      *
@@ -8465,7 +9626,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Modifies the IP address whitelist of a MaxCompute project.
+     * Updates the IP address whitelist for a MaxCompute project.
      *
      * @param request - UpdateProjectIpWhiteListRequest
      * @param headers - map
@@ -8503,7 +9664,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Modifies the IP address whitelist of a MaxCompute project.
+     * Updates the IP address whitelist for a MaxCompute project.
      *
      * @param request - UpdateProjectIpWhiteListRequest
      *
@@ -8523,7 +9684,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Upgrades a project\\"s Layer 2 model to a Layer 3 model.
+     * Upgrades the two-level model of a project to a three-level model.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8557,7 +9718,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Upgrades a project\\"s Layer 2 model to a Layer 3 model.
+     * Upgrades the two-level model of a project to a three-level model.
      *
      * @returns UpdateProjectModelTierResponse
      *
@@ -8574,7 +9735,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates a quota plan.
+     * Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.
      *
      * @param request - UpdateQuotaPlanRequest
      * @param headers - map
@@ -8623,7 +9784,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates a quota plan.
+     * Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.
      *
      * @param request - UpdateQuotaPlanRequest
      *
@@ -8644,7 +9805,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates the scheduling plan for a quota plan.
+     * Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.
      *
      * @param request - UpdateQuotaScheduleRequest
      * @param headers - map
@@ -8692,7 +9853,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Updates the scheduling plan for a quota plan.
+     * Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.
      *
      * @param request - UpdateQuotaScheduleRequest
      *
@@ -8709,76 +9870,6 @@ class MaxCompute extends OpenApiClient
         $headers = [];
 
         return $this->updateQuotaScheduleWithOptions($nickname, $request, $headers, $runtime);
-    }
-
-    /**
-     * Updates the time-based auto-scaling configuration for an exclusive resource group for Data Transmission Service (Tunnel Quota).
-     *
-     * @remarks
-     * Before you call this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for exclusive Data Transmission Service resource groups and elastic reserved computing resources.
-     *
-     * @param request - UpdateTunnelQuotaTimerRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns UpdateTunnelQuotaTimerResponse
-     *
-     * @param string                        $nickname
-     * @param UpdateTunnelQuotaTimerRequest $request
-     * @param string[]                      $headers
-     * @param RuntimeOptions                $runtime
-     *
-     * @return UpdateTunnelQuotaTimerResponse
-     */
-    public function updateTunnelQuotaTimerWithOptions($nickname, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->timezone) {
-            @$query['timezone'] = $request->timezone;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-            'body' => Utils::toArray($request->body),
-        ]);
-        $params = new Params([
-            'action' => 'UpdateTunnelQuotaTimer',
-            'version' => '2022-01-04',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/tunnel/' . Url::percentEncode($nickname) . '/timers',
-            'method' => 'PUT',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return UpdateTunnelQuotaTimerResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * Updates the time-based auto-scaling configuration for an exclusive resource group for Data Transmission Service (Tunnel Quota).
-     *
-     * @remarks
-     * Before you call this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for exclusive Data Transmission Service resource groups and elastic reserved computing resources.
-     *
-     * @param request - UpdateTunnelQuotaTimerRequest
-     *
-     * @returns UpdateTunnelQuotaTimerResponse
-     *
-     * @param string                        $nickname
-     * @param UpdateTunnelQuotaTimerRequest $request
-     *
-     * @return UpdateTunnelQuotaTimerResponse
-     */
-    public function updateTunnelQuotaTimer($nickname, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->updateTunnelQuotaTimerWithOptions($nickname, $request, $headers, $runtime);
     }
 
     /**

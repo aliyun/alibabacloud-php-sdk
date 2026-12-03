@@ -5,12 +5,12 @@
 namespace AlibabaCloud\SDK\MaxCompute\V20220104\Models;
 
 use AlibabaCloud\Dara\Model;
-use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListTunnelQuotaTimerResponseBody\data;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\RespondAgentActionResponseBody\data;
 
-class ListTunnelQuotaTimerResponseBody extends Model
+class RespondAgentActionResponseBody extends Model
 {
     /**
-     * @var data[]
+     * @var data
      */
     public $data;
 
@@ -43,8 +43,8 @@ class ListTunnelQuotaTimerResponseBody extends Model
 
     public function validate()
     {
-        if (\is_array($this->data)) {
-            Model::validateArray($this->data);
+        if (null !== $this->data) {
+            $this->data->validate();
         }
         parent::validate();
     }
@@ -53,14 +53,7 @@ class ListTunnelQuotaTimerResponseBody extends Model
     {
         $res = [];
         if (null !== $this->data) {
-            if (\is_array($this->data)) {
-                $res['data'] = [];
-                $n1 = 0;
-                foreach ($this->data as $item1) {
-                    $res['data'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
-                    ++$n1;
-                }
-            }
+            $res['data'] = null !== $this->data ? $this->data->toArray($noStream) : $this->data;
         }
 
         if (null !== $this->errorCode) {
@@ -91,14 +84,7 @@ class ListTunnelQuotaTimerResponseBody extends Model
     {
         $model = new self();
         if (isset($map['data'])) {
-            if (!empty($map['data'])) {
-                $model->data = [];
-                $n1 = 0;
-                foreach ($map['data'] as $item1) {
-                    $model->data[$n1] = data::fromMap($item1);
-                    ++$n1;
-                }
-            }
+            $model->data = data::fromMap($map['data']);
         }
 
         if (isset($map['errorCode'])) {

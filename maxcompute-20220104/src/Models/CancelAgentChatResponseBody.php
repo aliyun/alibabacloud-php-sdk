@@ -5,11 +5,12 @@
 namespace AlibabaCloud\SDK\MaxCompute\V20220104\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\CancelAgentChatResponseBody\data;
 
-class UpdateTunnelQuotaTimerResponseBody extends Model
+class CancelAgentChatResponseBody extends Model
 {
     /**
-     * @var string
+     * @var data
      */
     public $data;
 
@@ -42,6 +43,9 @@ class UpdateTunnelQuotaTimerResponseBody extends Model
 
     public function validate()
     {
+        if (null !== $this->data) {
+            $this->data->validate();
+        }
         parent::validate();
     }
 
@@ -49,7 +53,7 @@ class UpdateTunnelQuotaTimerResponseBody extends Model
     {
         $res = [];
         if (null !== $this->data) {
-            $res['data'] = $this->data;
+            $res['data'] = null !== $this->data ? $this->data->toArray($noStream) : $this->data;
         }
 
         if (null !== $this->errorCode) {
@@ -80,7 +84,7 @@ class UpdateTunnelQuotaTimerResponseBody extends Model
     {
         $model = new self();
         if (isset($map['data'])) {
-            $model->data = $map['data'];
+            $model->data = data::fromMap($map['data']);
         }
 
         if (isset($map['errorCode'])) {

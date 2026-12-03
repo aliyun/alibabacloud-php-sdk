@@ -11,6 +11,11 @@ class parameter extends Model
     /**
      * @var int
      */
+    public $autoScaleCPULimit;
+
+    /**
+     * @var int
+     */
     public $elasticReservedCU;
 
     /**
@@ -43,6 +48,7 @@ class parameter extends Model
      */
     public $singleJobCULimit;
     protected $_name = [
+        'autoScaleCPULimit' => 'autoScaleCPULimit',
         'elasticReservedCU' => 'elasticReservedCU',
         'enablePriority' => 'enablePriority',
         'forceReservedMin' => 'forceReservedMin',
@@ -60,6 +66,10 @@ class parameter extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->autoScaleCPULimit) {
+            $res['autoScaleCPULimit'] = $this->autoScaleCPULimit;
+        }
+
         if (null !== $this->elasticReservedCU) {
             $res['elasticReservedCU'] = $this->elasticReservedCU;
         }
@@ -99,6 +109,10 @@ class parameter extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['autoScaleCPULimit'])) {
+            $model->autoScaleCPULimit = $map['autoScaleCPULimit'];
+        }
+
         if (isset($map['elasticReservedCU'])) {
             $model->elasticReservedCU = $map['elasticReservedCU'];
         }
