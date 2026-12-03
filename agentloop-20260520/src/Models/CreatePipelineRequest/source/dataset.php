@@ -17,9 +17,15 @@ class dataset extends Model
      * @var string
      */
     public $filter;
+
+    /**
+     * @var string
+     */
+    public $version;
     protected $_name = [
         'dataset' => 'dataset',
         'filter' => 'filter',
+        'version' => 'version',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class dataset extends Model
 
         if (null !== $this->filter) {
             $res['filter'] = $this->filter;
+        }
+
+        if (null !== $this->version) {
+            $res['version'] = $this->version;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class dataset extends Model
 
         if (isset($map['filter'])) {
             $model->filter = $map['filter'];
+        }
+
+        if (isset($map['version'])) {
+            $model->version = $map['version'];
         }
 
         return $model;

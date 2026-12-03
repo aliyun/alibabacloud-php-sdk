@@ -1,3 +1,11 @@
+2026-12-03 Version: 2.4.3
+- Update API CreatePipeline: add request parameters body.source.dataset.version.
+- Update API GetPipeline: add response parameters Body.source.dataset.version.
+- Update API ListPipelines: add response parameters Body.pipelines.$.source.dataset.version.
+- Update API PreviewPipeline: add request parameters body.source.dataset.version.
+- Update API UpdatePipeline: add request parameters body.source.dataset.version.
+
+
 2026-11-29 Version: 2.4.2
 - Update API CreatePipeline: add request parameters body.source.oss.
 - Update API GetPipeline: add response parameters Body.source.oss.
