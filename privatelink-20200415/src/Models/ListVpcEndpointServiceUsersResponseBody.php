@@ -36,6 +36,11 @@ class ListVpcEndpointServiceUsersResponseBody extends Model
     public $userARNs;
 
     /**
+     * @var string
+     */
+    public $userListType;
+
+    /**
      * @var users[]
      */
     public $users;
@@ -45,6 +50,7 @@ class ListVpcEndpointServiceUsersResponseBody extends Model
         'requestId' => 'RequestId',
         'totalCount' => 'TotalCount',
         'userARNs' => 'UserARNs',
+        'userListType' => 'UserListType',
         'users' => 'Users',
     ];
 
@@ -87,6 +93,10 @@ class ListVpcEndpointServiceUsersResponseBody extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->userListType) {
+            $res['UserListType'] = $this->userListType;
         }
 
         if (null !== $this->users) {
@@ -136,6 +146,10 @@ class ListVpcEndpointServiceUsersResponseBody extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['UserListType'])) {
+            $model->userListType = $map['UserListType'];
         }
 
         if (isset($map['Users'])) {

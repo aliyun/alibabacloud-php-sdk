@@ -12,8 +12,20 @@ class AddUserToVpcEndpointServiceResponseBody extends Model
      * @var string
      */
     public $requestId;
+
+    /**
+     * @var string
+     */
+    public $userARN;
+
+    /**
+     * @var int
+     */
+    public $userId;
     protected $_name = [
         'requestId' => 'RequestId',
+        'userARN' => 'userARN',
+        'userId' => 'userId',
     ];
 
     public function validate()
@@ -26,6 +38,14 @@ class AddUserToVpcEndpointServiceResponseBody extends Model
         $res = [];
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->userARN) {
+            $res['userARN'] = $this->userARN;
+        }
+
+        if (null !== $this->userId) {
+            $res['userId'] = $this->userId;
         }
 
         return $res;
@@ -41,6 +61,14 @@ class AddUserToVpcEndpointServiceResponseBody extends Model
         $model = new self();
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['userARN'])) {
+            $model->userARN = $map['userARN'];
+        }
+
+        if (isset($map['userId'])) {
+            $model->userId = $map['userId'];
         }
 
         return $model;

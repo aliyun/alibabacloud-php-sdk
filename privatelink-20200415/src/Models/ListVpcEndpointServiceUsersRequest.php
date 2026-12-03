@@ -29,6 +29,11 @@ class ListVpcEndpointServiceUsersRequest extends Model
     public $serviceId;
 
     /**
+     * @var string
+     */
+    public $userARN;
+
+    /**
      * @var int
      */
     public $userId;
@@ -42,6 +47,7 @@ class ListVpcEndpointServiceUsersRequest extends Model
         'nextToken' => 'NextToken',
         'regionId' => 'RegionId',
         'serviceId' => 'ServiceId',
+        'userARN' => 'UserARN',
         'userId' => 'UserId',
         'userListType' => 'UserListType',
     ];
@@ -68,6 +74,10 @@ class ListVpcEndpointServiceUsersRequest extends Model
 
         if (null !== $this->serviceId) {
             $res['ServiceId'] = $this->serviceId;
+        }
+
+        if (null !== $this->userARN) {
+            $res['UserARN'] = $this->userARN;
         }
 
         if (null !== $this->userId) {
@@ -103,6 +113,10 @@ class ListVpcEndpointServiceUsersRequest extends Model
 
         if (isset($map['ServiceId'])) {
             $model->serviceId = $map['ServiceId'];
+        }
+
+        if (isset($map['UserARN'])) {
+            $model->userARN = $map['UserARN'];
         }
 
         if (isset($map['UserId'])) {
