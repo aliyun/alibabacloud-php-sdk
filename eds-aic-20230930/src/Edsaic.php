@@ -1074,7 +1074,7 @@ class Edsaic extends OpenApiClient
     }
 
     /**
-     * Checks the inventory status of cloud phone resources. Before creating an instance, you can call this operation to check whether the inventory in the target region is sufficient.
+     * Checks the resource inventory status of Cloud Phone resources. Before creating an instance, you can call this operation to check whether the inventory in the destination region is sufficient.
      *
      * @param request - CheckResourceStockRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1129,7 +1129,7 @@ class Edsaic extends OpenApiClient
     }
 
     /**
-     * Checks the inventory status of cloud phone resources. Before creating an instance, you can call this operation to check whether the inventory in the target region is sufficient.
+     * Checks the resource inventory status of Cloud Phone resources. Before creating an instance, you can call this operation to check whether the inventory in the destination region is sufficient.
      *
      * @param request - CheckResourceStockRequest
      *
@@ -2150,10 +2150,10 @@ class Edsaic extends OpenApiClient
     }
 
     /**
-     * Purchases a package.
+     * Places an order to purchase a package.
      *
      * @remarks
-     * This API operation involves billing. Before you call this operation, make sure that you fully understand the [billing methods and pricing](https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions) of Elastic Cloud Phone.
+     * This operation involves billing. Before you call this operation, make sure that you fully understand the [billing methods and pricing](https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions) of WUYING Cloud Phone.
      *
      * @param tmpReq - CreateMobileAgentPackageRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2197,6 +2197,10 @@ class Edsaic extends OpenApiClient
 
         if (null !== $request->channelCookie) {
             @$query['ChannelCookie'] = $request->channelCookie;
+        }
+
+        if (null !== $request->cloudPhoneType) {
+            @$query['CloudPhoneType'] = $request->cloudPhoneType;
         }
 
         if (null !== $request->creditAmount) {
@@ -2270,10 +2274,10 @@ class Edsaic extends OpenApiClient
     }
 
     /**
-     * Purchases a package.
+     * Places an order to purchase a package.
      *
      * @remarks
-     * This API operation involves billing. Before you call this operation, make sure that you fully understand the [billing methods and pricing](https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions) of Elastic Cloud Phone.
+     * This operation involves billing. Before you call this operation, make sure that you fully understand the [billing methods and pricing](https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions) of WUYING Cloud Phone.
      *
      * @param request - CreateMobileAgentPackageRequest
      *
@@ -4779,7 +4783,7 @@ class Edsaic extends OpenApiClient
     }
 
     /**
-     * Queries the price of an instance group.
+     * Queries the pricing of an instance group.
      *
      * @param request - DescribeInstanceGroupPriceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4862,7 +4866,7 @@ class Edsaic extends OpenApiClient
     }
 
     /**
-     * Queries the price of an instance group.
+     * Queries the pricing of an instance group.
      *
      * @param request - DescribeInstanceGroupPriceRequest
      *

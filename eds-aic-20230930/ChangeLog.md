@@ -1,3 +1,7 @@
+2026-12-03 Version: 4.25.8
+- Update API CreateMobileAgentPackage: add request parameters CloudPhoneType.
+
+
 2026-11-13 Version: 4.25.7
 - Update API CreateMobileAgentPackage: add request parameters DisplayConfig.
 - Update API CreateMobileAgentPackage: add request parameters ZoneId.

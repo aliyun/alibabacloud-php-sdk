@@ -43,6 +43,11 @@ class CreateMobileAgentPackageRequest extends Model
     /**
      * @var string
      */
+    public $cloudPhoneType;
+
+    /**
+     * @var string
+     */
     public $creditAmount;
 
     /**
@@ -111,6 +116,7 @@ class CreateMobileAgentPackageRequest extends Model
         'bandwidthPackageId' => 'BandwidthPackageId',
         'bizRegionId' => 'BizRegionId',
         'channelCookie' => 'ChannelCookie',
+        'cloudPhoneType' => 'CloudPhoneType',
         'creditAmount' => 'CreditAmount',
         'creditConfig' => 'CreditConfig',
         'displayConfig' => 'DisplayConfig',
@@ -162,6 +168,10 @@ class CreateMobileAgentPackageRequest extends Model
 
         if (null !== $this->channelCookie) {
             $res['ChannelCookie'] = $this->channelCookie;
+        }
+
+        if (null !== $this->cloudPhoneType) {
+            $res['CloudPhoneType'] = $this->cloudPhoneType;
         }
 
         if (null !== $this->creditAmount) {
@@ -256,6 +266,10 @@ class CreateMobileAgentPackageRequest extends Model
 
         if (isset($map['ChannelCookie'])) {
             $model->channelCookie = $map['ChannelCookie'];
+        }
+
+        if (isset($map['CloudPhoneType'])) {
+            $model->cloudPhoneType = $map['CloudPhoneType'];
         }
 
         if (isset($map['CreditAmount'])) {
