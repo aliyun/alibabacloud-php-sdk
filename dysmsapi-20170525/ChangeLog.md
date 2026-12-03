@@ -2,6 +2,10 @@
 - Update API SendRCS: add request parameters FallbackStrategy.
 
 
+2026-12-03 Version: 5.0.1
+- Update API SendRCS: add request parameters FallbackStrategy.
+
+
 2026-12-02 Version: 4.6.1
 - Generated php 2017-05-25 for Dysmsapi.
 
