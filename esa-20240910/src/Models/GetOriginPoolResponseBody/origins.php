@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\ESA\V20240910\Models\GetOriginPoolResponseBody;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetOriginPoolResponseBody\origins\authConf;
+use AlibabaCloud\SDK\ESA\V20240910\Models\GetOriginPoolResponseBody\origins\sourceInfo;
 
 class origins extends Model
 {
@@ -37,12 +38,22 @@ class origins extends Model
     /**
      * @var string
      */
+    public $innerType;
+
+    /**
+     * @var string
+     */
     public $ipVersionPolicy;
 
     /**
      * @var string
      */
     public $name;
+
+    /**
+     * @var sourceInfo
+     */
+    public $sourceInfo;
 
     /**
      * @var string
@@ -59,8 +70,10 @@ class origins extends Model
         'enabled' => 'Enabled',
         'header' => 'Header',
         'id' => 'Id',
+        'innerType' => 'InnerType',
         'ipVersionPolicy' => 'IpVersionPolicy',
         'name' => 'Name',
+        'sourceInfo' => 'SourceInfo',
         'type' => 'Type',
         'weight' => 'Weight',
     ];
@@ -69,6 +82,9 @@ class origins extends Model
     {
         if (null !== $this->authConf) {
             $this->authConf->validate();
+        }
+        if (null !== $this->sourceInfo) {
+            $this->sourceInfo->validate();
         }
         parent::validate();
     }
@@ -96,12 +112,20 @@ class origins extends Model
             $res['Id'] = $this->id;
         }
 
+        if (null !== $this->innerType) {
+            $res['InnerType'] = $this->innerType;
+        }
+
         if (null !== $this->ipVersionPolicy) {
             $res['IpVersionPolicy'] = $this->ipVersionPolicy;
         }
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->sourceInfo) {
+            $res['SourceInfo'] = null !== $this->sourceInfo ? $this->sourceInfo->toArray($noStream) : $this->sourceInfo;
         }
 
         if (null !== $this->type) {
@@ -143,12 +167,20 @@ class origins extends Model
             $model->id = $map['Id'];
         }
 
+        if (isset($map['InnerType'])) {
+            $model->innerType = $map['InnerType'];
+        }
+
         if (isset($map['IpVersionPolicy'])) {
             $model->ipVersionPolicy = $map['IpVersionPolicy'];
         }
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['SourceInfo'])) {
+            $model->sourceInfo = sourceInfo::fromMap($map['SourceInfo']);
         }
 
         if (isset($map['Type'])) {

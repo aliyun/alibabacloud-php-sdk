@@ -61,6 +61,11 @@ class data extends Model
     /**
      * @var int
      */
+    public $tunnelRouteId;
+
+    /**
+     * @var int
+     */
     public $type;
 
     /**
@@ -88,6 +93,7 @@ class data extends Model
         'priority' => 'Priority',
         'selector' => 'Selector',
         'tag' => 'Tag',
+        'tunnelRouteId' => 'TunnelRouteId',
         'type' => 'Type',
         'usage' => 'Usage',
         'value' => 'Value',
@@ -140,6 +146,10 @@ class data extends Model
 
         if (null !== $this->tag) {
             $res['Tag'] = $this->tag;
+        }
+
+        if (null !== $this->tunnelRouteId) {
+            $res['TunnelRouteId'] = $this->tunnelRouteId;
         }
 
         if (null !== $this->type) {
@@ -207,6 +217,10 @@ class data extends Model
 
         if (isset($map['Tag'])) {
             $model->tag = $map['Tag'];
+        }
+
+        if (isset($map['TunnelRouteId'])) {
+            $model->tunnelRouteId = $map['TunnelRouteId'];
         }
 
         if (isset($map['Type'])) {

@@ -32,6 +32,7 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\ListSiteFunctionsResponseBody\configs\
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListSiteFunctionsResponseBody\configs\siteNameExclusive;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListSiteFunctionsResponseBody\configs\sitePause;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListSiteFunctionsResponseBody\configs\tieredCache;
+use AlibabaCloud\SDK\ESA\V20240910\Models\ListSiteFunctionsResponseBody\configs\URLAuthRules;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListSiteFunctionsResponseBody\configs\videoProcessing;
 
 class configs extends Model
@@ -172,6 +173,11 @@ class configs extends Model
     public $tieredCache;
 
     /**
+     * @var URLAuthRules[]
+     */
+    public $URLAuthRules;
+
+    /**
      * @var videoProcessing[]
      */
     public $videoProcessing;
@@ -203,6 +209,7 @@ class configs extends Model
         'siteNameExclusive' => 'SiteNameExclusive',
         'sitePause' => 'SitePause',
         'tieredCache' => 'TieredCache',
+        'URLAuthRules' => 'URLAuthRules',
         'videoProcessing' => 'VideoProcessing',
     ];
 
@@ -288,6 +295,9 @@ class configs extends Model
         }
         if (\is_array($this->tieredCache)) {
             Model::validateArray($this->tieredCache);
+        }
+        if (\is_array($this->URLAuthRules)) {
+            Model::validateArray($this->URLAuthRules);
         }
         if (\is_array($this->videoProcessing)) {
             Model::validateArray($this->videoProcessing);
@@ -590,6 +600,17 @@ class configs extends Model
                 $n1 = 0;
                 foreach ($this->tieredCache as $item1) {
                     $res['TieredCache'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->URLAuthRules) {
+            if (\is_array($this->URLAuthRules)) {
+                $res['URLAuthRules'] = [];
+                $n1 = 0;
+                foreach ($this->URLAuthRules as $item1) {
+                    $res['URLAuthRules'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
                     ++$n1;
                 }
             }
@@ -909,6 +930,17 @@ class configs extends Model
                 $n1 = 0;
                 foreach ($map['TieredCache'] as $item1) {
                     $model->tieredCache[$n1] = tieredCache::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['URLAuthRules'])) {
+            if (!empty($map['URLAuthRules'])) {
+                $model->URLAuthRules = [];
+                $n1 = 0;
+                foreach ($map['URLAuthRules'] as $item1) {
+                    $model->URLAuthRules[$n1] = URLAuthRules::fromMap($item1);
                     ++$n1;
                 }
             }

@@ -21,6 +21,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $endpoint;
+
+    /**
+     * @var string
+     */
     public $fingerprint;
 
     /**
@@ -66,6 +71,11 @@ class data extends Model
     /**
      * @var int
      */
+    public $tunnelRouteId;
+
+    /**
+     * @var int
+     */
     public $type;
 
     /**
@@ -81,10 +91,16 @@ class data extends Model
     /**
      * @var int
      */
+    public $vpcTunnelId;
+
+    /**
+     * @var int
+     */
     public $weight;
     protected $_name = [
         'algorithm' => 'Algorithm',
         'certificate' => 'Certificate',
+        'endpoint' => 'Endpoint',
         'fingerprint' => 'Fingerprint',
         'flag' => 'Flag',
         'keyTag' => 'KeyTag',
@@ -94,9 +110,11 @@ class data extends Model
         'selector' => 'Selector',
         'tag' => 'Tag',
         'tags' => 'Tags',
+        'tunnelRouteId' => 'TunnelRouteId',
         'type' => 'Type',
         'usage' => 'Usage',
         'value' => 'Value',
+        'vpcTunnelId' => 'VpcTunnelId',
         'weight' => 'Weight',
     ];
 
@@ -117,6 +135,10 @@ class data extends Model
 
         if (null !== $this->certificate) {
             $res['Certificate'] = $this->certificate;
+        }
+
+        if (null !== $this->endpoint) {
+            $res['Endpoint'] = $this->endpoint;
         }
 
         if (null !== $this->fingerprint) {
@@ -160,6 +182,10 @@ class data extends Model
             }
         }
 
+        if (null !== $this->tunnelRouteId) {
+            $res['TunnelRouteId'] = $this->tunnelRouteId;
+        }
+
         if (null !== $this->type) {
             $res['Type'] = $this->type;
         }
@@ -170,6 +196,10 @@ class data extends Model
 
         if (null !== $this->value) {
             $res['Value'] = $this->value;
+        }
+
+        if (null !== $this->vpcTunnelId) {
+            $res['VpcTunnelId'] = $this->vpcTunnelId;
         }
 
         if (null !== $this->weight) {
@@ -193,6 +223,10 @@ class data extends Model
 
         if (isset($map['Certificate'])) {
             $model->certificate = $map['Certificate'];
+        }
+
+        if (isset($map['Endpoint'])) {
+            $model->endpoint = $map['Endpoint'];
         }
 
         if (isset($map['Fingerprint'])) {
@@ -236,6 +270,10 @@ class data extends Model
             }
         }
 
+        if (isset($map['TunnelRouteId'])) {
+            $model->tunnelRouteId = $map['TunnelRouteId'];
+        }
+
         if (isset($map['Type'])) {
             $model->type = $map['Type'];
         }
@@ -246,6 +284,10 @@ class data extends Model
 
         if (isset($map['Value'])) {
             $model->value = $map['Value'];
+        }
+
+        if (isset($map['VpcTunnelId'])) {
+            $model->vpcTunnelId = $map['VpcTunnelId'];
         }
 
         if (isset($map['Weight'])) {

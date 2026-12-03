@@ -172,6 +172,9 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\CreateSlrRoleForRealtimeLogResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateTransportLayerApplicationRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateTransportLayerApplicationResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateTransportLayerApplicationShrinkRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\CreateTunnelRouteRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\CreateTunnelRouteResponse;
+use AlibabaCloud\SDK\ESA\V20240910\Models\CreateTunnelRouteShrinkRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateUrlObservationRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateUrlObservationResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateUserDeliveryTaskRequest;
@@ -182,6 +185,9 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\CreateUserWafRulesetResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateUserWafRulesetShrinkRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateVideoProcessingRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateVideoProcessingResponse;
+use AlibabaCloud\SDK\ESA\V20240910\Models\CreateVpcTunnelRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\CreateVpcTunnelResponse;
+use AlibabaCloud\SDK\ESA\V20240910\Models\CreateVpcTunnelShrinkRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateWafRuleRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateWafRuleResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\CreateWafRulesetRequest;
@@ -297,6 +303,8 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteSliderCaptchaPageRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteSliderCaptchaPageResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteTransportLayerApplicationRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteTransportLayerApplicationResponse;
+use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteTunnelRouteRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteTunnelRouteResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteUrlObservationRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteUrlObservationResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteUserDeliveryTaskRequest;
@@ -307,6 +315,8 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteVersionRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteVersionResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteVideoProcessingRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteVideoProcessingResponse;
+use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteVpcTunnelRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteVpcTunnelResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteWafRuleRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteWafRuleResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DeleteWafRulesetRequest;
@@ -382,6 +392,8 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\DescribeSiteWafTimeSeriesDataShrinkReq
 use AlibabaCloud\SDK\ESA\V20240910\Models\DescribeSiteWafTopDataRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DescribeSiteWafTopDataResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DescribeSiteWafTopDataShrinkRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\DescribeStaticIPPriceRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\DescribeStaticIPPriceResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DescribeTraceDiagnoseReportRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DescribeTraceDiagnoseReportResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\DescribeUrlObservationDataRequest;
@@ -585,6 +597,8 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\GetTieredCacheRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetTieredCacheResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetTransportLayerApplicationRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetTransportLayerApplicationResponse;
+use AlibabaCloud\SDK\ESA\V20240910\Models\GetTunnelRouteRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\GetTunnelRouteResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetUploadTaskRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetUploadTaskResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetUserDeliveryTaskRequest;
@@ -597,6 +611,8 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\GetUserWafRulesetRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetUserWafRulesetResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetVideoProcessingRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetVideoProcessingResponse;
+use AlibabaCloud\SDK\ESA\V20240910\Models\GetVpcTunnelRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\GetVpcTunnelResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetWafBotAppKeyResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetWafFilterRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\GetWafFilterResponse;
@@ -754,6 +770,8 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\ListTraceTasksRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListTraceTasksResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListTransportLayerApplicationsRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListTransportLayerApplicationsResponse;
+use AlibabaCloud\SDK\ESA\V20240910\Models\ListTunnelRoutesRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\ListTunnelRoutesResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListUploadTasksRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListUploadTasksResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListUrlObservationsRequest;
@@ -771,6 +789,8 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\ListVersionsRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListVersionsResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListVideoProcessingsRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListVideoProcessingsResponse;
+use AlibabaCloud\SDK\ESA\V20240910\Models\ListVpcTunnelsRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\ListVpcTunnelsResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListWafManagedRulesRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListWafManagedRulesResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\ListWafManagedRulesShrinkRequest;
@@ -818,6 +838,8 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\PurchaseDDoSInstanceRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\PurchaseDDoSInstanceResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\PurchaseRatePlanRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\PurchaseRatePlanResponse;
+use AlibabaCloud\SDK\ESA\V20240910\Models\PurchaseStaticIPInstanceRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\PurchaseStaticIPInstanceResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\PurgeCachesRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\PurgeCachesResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\PurgeCachesShrinkRequest;
@@ -1018,6 +1040,8 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateTieredCacheResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateTransportLayerApplicationRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateTransportLayerApplicationResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateTransportLayerApplicationShrinkRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateTunnelRouteRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateTunnelRouteResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateUrlObservationRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateUrlObservationResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateUserDeliveryTaskRequest;
@@ -1031,6 +1055,8 @@ use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateVersionDescRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateVersionDescResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateVideoProcessingRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateVideoProcessingResponse;
+use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateVpcTunnelRequest;
+use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateVpcTunnelResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateWafRuleRequest;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateWafRuleResponse;
 use AlibabaCloud\SDK\ESA\V20240910\Models\UpdateWafRulesetRequest;
@@ -1473,6 +1499,10 @@ class ESA extends OpenApiClient
     /**
      * Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.
      *
+     * @remarks
+     * Reapplies for a free certificate for a SaaS domain name.
+     * Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.
+     *
      * @param Request - ApplyCustomHostnameCertificateRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -1512,6 +1542,10 @@ class ESA extends OpenApiClient
     /**
      * Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.
      *
+     * @remarks
+     * Reapplies for a free certificate for a SaaS domain name.
+     * Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.
+     *
      * @param Request - ApplyCustomHostnameCertificateRequest
      *
      * @returns ApplyCustomHostnameCertificateResponse
@@ -1528,11 +1562,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Adds DNS records in batches and supports multiple record types.
+     * Creates multiple DNS records in batches and supports various record types.
      *
      * @remarks
-     * This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-     * Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.
+     * This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.
      *
      * @param tmpReq - BatchCreateRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1581,11 +1614,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Adds DNS records in batches and supports multiple record types.
+     * Creates multiple DNS records in batches and supports various record types.
      *
      * @remarks
-     * This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-     * Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.
+     * This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.
      *
      * @param Request - BatchCreateRecordsRequest
      *
@@ -1978,7 +2010,7 @@ class ESA extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -1986,7 +2018,7 @@ class ESA extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $batchDeleteKvWithHighCapacityReq->url = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -2377,7 +2409,7 @@ class ESA extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -2385,7 +2417,7 @@ class ESA extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $batchPutKvWithHighCapacityReq->url = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -3718,7 +3750,11 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.
+     * Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+     *
+     * @remarks
+     * Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+     * Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.
      *
      * @param Request - CreateEdgeContainerAppRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3765,7 +3801,11 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.
+     * Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+     *
+     * @remarks
+     * Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+     * Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.
      *
      * @param Request - CreateEdgeContainerAppRecordRequest
      *
@@ -3868,6 +3908,10 @@ class ESA extends OpenApiClient
     /**
      * Creates a new site environment.
      *
+     * @remarks
+     * Creates a new site environment.
+     * Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.
+     *
      * @param Request - CreateEnvironmentRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -3918,6 +3962,10 @@ class ESA extends OpenApiClient
 
     /**
      * Creates a new site environment.
+     *
+     * @remarks
+     * Creates a new site environment.
+     * Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.
      *
      * @param Request - CreateEnvironmentRequest
      *
@@ -4499,10 +4547,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Create HTTPS basic configuration for a site.
+     * Creates the basic HTTPS configuration for a site.
      *
      * @remarks
-     * A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.
+     * A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.
      *
      * @param Request - CreateHttpsBasicConfigurationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4597,10 +4645,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Create HTTPS basic configuration for a site.
+     * Creates the basic HTTPS configuration for a site.
      *
      * @remarks
-     * A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.
+     * A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.
      *
      * @param Request - CreateHttpsBasicConfigurationRequest
      *
@@ -4989,7 +5037,8 @@ class ESA extends OpenApiClient
      * Creates a network optimization configuration for a site.
      *
      * @remarks
-     * The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.
+     * The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+     * Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.
      *
      * @param Request - CreateNetworkOptimizationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5071,7 +5120,8 @@ class ESA extends OpenApiClient
      * Creates a network optimization configuration for a site.
      *
      * @remarks
-     * The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.
+     * The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+     * Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.
      *
      * @param Request - CreateNetworkOptimizationRequest
      *
@@ -5089,10 +5139,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.
+     * Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.
      *
      * @remarks
-     * You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.
+     * You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.
      *
      * @param tmpReq - CreateOriginPoolRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5149,10 +5199,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.
+     * Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.
      *
      * @remarks
-     * You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.
+     * You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.
      *
      * @param Request - CreateOriginPoolRequest
      *
@@ -5451,7 +5501,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Creates a DNS record under a site.
+     * Creates a DNS record for a site.
+     *
+     * @remarks
+     * Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.
      *
      * @param tmpReq - CreateRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5548,7 +5601,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Creates a DNS record under a site.
+     * Creates a DNS record for a site.
+     *
+     * @remarks
+     * Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.
      *
      * @param Request - CreateRecordRequest
      *
@@ -6468,9 +6524,9 @@ class ESA extends OpenApiClient
      * Creates a site.
      *
      * @remarks
-     * - Before you create a site, you must have an available plan instance.
-     * - If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.
-     * - Each user can call this API operation up to 100 times per hour.
+     * - You must have an available plan instance before you create a site.
+     * - If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.
+     * - You can call this operation up to 100 times per hour.
      *
      * @param Request - CreateSiteRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6532,9 +6588,9 @@ class ESA extends OpenApiClient
      * Creates a site.
      *
      * @remarks
-     * - Before you create a site, you must have an available plan instance.
-     * - If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.
-     * - Each user can call this API operation up to 100 times per hour.
+     * - You must have an available plan instance before you create a site.
+     * - If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.
+     * - You can call this operation up to 100 times per hour.
      *
      * @param Request - CreateSiteRequest
      *
@@ -7001,6 +7057,99 @@ class ESA extends OpenApiClient
     }
 
     /**
+     * Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.
+     *
+     * @remarks
+     * Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.
+     *
+     * @param tmpReq - CreateTunnelRouteRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateTunnelRouteResponse
+     *
+     * @param CreateTunnelRouteRequest $tmpReq
+     * @param RuntimeOptions           $runtime
+     *
+     * @return CreateTunnelRouteResponse
+     */
+    public function createTunnelRouteWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateTunnelRouteShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->vSwitchIds) {
+            $request->vSwitchIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->vSwitchIds, 'VSwitchIds', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->endpoint) {
+            @$query['Endpoint'] = $request->endpoint;
+        }
+
+        if (null !== $request->region) {
+            @$query['Region'] = $request->region;
+        }
+
+        if (null !== $request->type) {
+            @$query['Type'] = $request->type;
+        }
+
+        if (null !== $request->vSwitchIdsShrink) {
+            @$query['VSwitchIds'] = $request->vSwitchIdsShrink;
+        }
+
+        if (null !== $request->vpcId) {
+            @$query['VpcId'] = $request->vpcId;
+        }
+
+        if (null !== $request->vpcTunnelId) {
+            @$query['VpcTunnelId'] = $request->vpcTunnelId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateTunnelRoute',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateTunnelRouteResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.
+     *
+     * @remarks
+     * Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.
+     *
+     * @param Request - CreateTunnelRouteRequest
+     *
+     * @returns CreateTunnelRouteResponse
+     *
+     * @param CreateTunnelRouteRequest $request
+     *
+     * @return CreateTunnelRouteResponse
+     */
+    public function createTunnelRoute($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createTunnelRouteWithOptions($request, $runtime);
+    }
+
+    /**
      * Creates a web monitoring configuration.
      *
      * @param Request - CreateUrlObservationRequest
@@ -7432,6 +7581,83 @@ class ESA extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createVideoProcessingWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.
+     *
+     * @remarks
+     * A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.
+     *
+     * @param tmpReq - CreateVpcTunnelRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateVpcTunnelResponse
+     *
+     * @param CreateVpcTunnelRequest $tmpReq
+     * @param RuntimeOptions         $runtime
+     *
+     * @return CreateVpcTunnelResponse
+     */
+    public function createVpcTunnelWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateVpcTunnelShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->routes) {
+            $request->routesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->routes, 'Routes', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->routesShrink) {
+            @$query['Routes'] = $request->routesShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateVpcTunnel',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateVpcTunnelResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.
+     *
+     * @remarks
+     * A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.
+     *
+     * @param Request - CreateVpcTunnelRequest
+     *
+     * @returns CreateVpcTunnelResponse
+     *
+     * @param CreateVpcTunnelRequest $request
+     *
+     * @return CreateVpcTunnelResponse
+     */
+    public function createVpcTunnel($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createVpcTunnelWithOptions($request, $runtime);
     }
 
     /**
@@ -9777,7 +10003,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Delete Origin Address Pool.
+     * Deletes a specified origin pool.
      *
      * @param Request - DeleteOriginPoolRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9820,7 +10046,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Delete Origin Address Pool.
+     * Deletes a specified origin pool.
      *
      * @param Request - DeleteOriginPoolRequest
      *
@@ -10013,7 +10239,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Deletes a DNS record based on its RecordId.
+     * Deletes a single DNS record for a site based on the record ID.
      *
      * @param Request - DeleteRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10056,7 +10282,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Deletes a DNS record based on its RecordId.
+     * Deletes a single DNS record for a site based on the record ID.
      *
      * @param Request - DeleteRecordRequest
      *
@@ -10991,6 +11217,69 @@ class ESA extends OpenApiClient
     }
 
     /**
+     * Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.
+     *
+     * @remarks
+     * Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+     *
+     * @param Request - DeleteTunnelRouteRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteTunnelRouteResponse
+     *
+     * @param DeleteTunnelRouteRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return DeleteTunnelRouteResponse
+     */
+    public function deleteTunnelRouteWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->tunnelRouteId) {
+            @$query['TunnelRouteId'] = $request->tunnelRouteId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteTunnelRoute',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteTunnelRouteResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.
+     *
+     * @remarks
+     * Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+     *
+     * @param Request - DeleteTunnelRouteRequest
+     *
+     * @returns DeleteTunnelRouteResponse
+     *
+     * @param DeleteTunnelRouteRequest $request
+     *
+     * @return DeleteTunnelRouteResponse
+     */
+    public function deleteTunnelRoute($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteTunnelRouteWithOptions($request, $runtime);
+    }
+
+    /**
      * Deletes page monitoring configurations.
      *
      * @param Request - DeleteUrlObservationRequest
@@ -11313,6 +11602,69 @@ class ESA extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteVideoProcessingWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.
+     *
+     * @remarks
+     * Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+     *
+     * @param Request - DeleteVpcTunnelRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteVpcTunnelResponse
+     *
+     * @param DeleteVpcTunnelRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return DeleteVpcTunnelResponse
+     */
+    public function deleteVpcTunnelWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->vpcTunnelId) {
+            @$query['VpcTunnelId'] = $request->vpcTunnelId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteVpcTunnel',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteVpcTunnelResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.
+     *
+     * @remarks
+     * Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+     *
+     * @param Request - DeleteVpcTunnelRequest
+     *
+     * @returns DeleteVpcTunnelResponse
+     *
+     * @param DeleteVpcTunnelRequest $request
+     *
+     * @return DeleteVpcTunnelResponse
+     */
+    public function deleteVpcTunnel($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteVpcTunnelWithOptions($request, $runtime);
     }
 
     /**
@@ -11816,7 +12168,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the region information supported by the rule engine, including countries, regions, and Internet service providers (ISPs).
+     * Queries the region information supported by the rule engine, including countries, regions, and ISPs.
      *
      * @param Request - DescribeConditionIPBInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11851,7 +12203,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the region information supported by the rule engine, including countries, regions, and Internet service providers (ISPs).
+     * Queries the region information supported by the rule engine, including countries, regions, and ISPs.
      *
      * @param Request - DescribeConditionIPBInfoRequest
      *
@@ -12064,7 +12416,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the peak BPS and PPS data of DDoS network-layer attacks.
+     * Queries the peak BPS and PPS data for network-layer DDoS attacks.
      *
      * @param Request - DescribeDDoSBpsMaxRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12099,7 +12451,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the peak BPS and PPS data of DDoS network-layer attacks.
+     * Queries the peak BPS and PPS data for network-layer DDoS attacks.
      *
      * @param Request - DescribeDDoSBpsMaxRequest
      *
@@ -12308,7 +12660,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the pricing of Anti-DDoS instances.
+     * Queries the pricing of a DDoS instance.
      *
      * @param Request - DescribeDDoSPriceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12355,7 +12707,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the pricing of Anti-DDoS instances.
+     * Queries the pricing of a DDoS instance.
      *
      * @param Request - DescribeDDoSPriceRequest
      *
@@ -12658,7 +13010,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the accurate access control rules delivered by deep learning and mitigation.
+     * Queries the accurate access control rules delivered by deep learning and protection.
      *
      * @param Request - DescribeHttpDDoSIntelligentAclRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12709,7 +13061,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the accurate access control rules delivered by deep learning and mitigation.
+     * Queries the accurate access control rules delivered by deep learning and protection.
      *
      * @param Request - DescribeHttpDDoSIntelligentAclRulesRequest
      *
@@ -13673,6 +14025,56 @@ class ESA extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeSiteWafTopDataWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the pricing of a static IP instance.
+     *
+     * @param Request - DescribeStaticIPPriceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeStaticIPPriceResponse
+     *
+     * @param DescribeStaticIPPriceRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return DescribeStaticIPPriceResponse
+     */
+    public function describeStaticIPPriceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([]);
+        $params = new Params([
+            'action' => 'DescribeStaticIPPrice',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeStaticIPPriceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the pricing of a static IP instance.
+     *
+     * @param Request - DescribeStaticIPPriceRequest
+     *
+     * @returns DescribeStaticIPPriceResponse
+     *
+     * @param DescribeStaticIPPriceRequest $request
+     *
+     * @return DescribeStaticIPPriceResponse
+     */
+    public function describeStaticIPPrice($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeStaticIPPriceWithOptions($request, $runtime);
     }
 
     /**
@@ -17149,10 +17551,11 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the information of the longest matching active site based on the record name entered by the user. For example, if the user enters www.test.example.com and has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
+     * Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is www.test.example.com and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
      *
      * @remarks
-     * Automatically matches an active site when the Edge Routine (ER) feature is used.
+     * Used with the Edge Routine (ER) feature to automatically match an active site.
+     * This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.
      *
      * @param Request - GetMatchSiteRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17187,10 +17590,11 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the information of the longest matching active site based on the record name entered by the user. For example, if the user enters www.test.example.com and has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
+     * Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is www.test.example.com and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
      *
      * @remarks
-     * Automatically matches an active site when the Edge Routine (ER) feature is used.
+     * Used with the Edge Routine (ER) feature to automatically match an active site.
+     * This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.
      *
      * @param Request - GetMatchSiteRequest
      *
@@ -17314,7 +17718,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Retrieves the back-to-origin client certificate information at the domain name granularity.
+     * Retrieves the origin client certificate information at the domain name level.
      *
      * @param Request - GetOriginClientCertificateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17349,7 +17753,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Retrieves the back-to-origin client certificate information at the domain name granularity.
+     * Retrieves the origin client certificate information at the domain name level.
      *
      * @param Request - GetOriginClientCertificateRequest
      *
@@ -17420,7 +17824,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Retrieves a specific source address pool by its source address pool ID.
+     * Retrieves the information of a single origin address pool by origin address pool ID.
+     *
+     * @remarks
+     * Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.
      *
      * @param Request - GetOriginPoolRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17455,7 +17862,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Retrieves a specific source address pool by its source address pool ID.
+     * Retrieves the information of a single origin address pool by origin address pool ID.
+     *
+     * @remarks
+     * Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.
      *
      * @param Request - GetOriginPoolRequest
      *
@@ -17870,6 +18280,9 @@ class ESA extends OpenApiClient
     /**
      * Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).
      *
+     * @remarks
+     * Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.
+     *
      * @param Request - GetRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -17904,6 +18317,9 @@ class ESA extends OpenApiClient
 
     /**
      * Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).
+     *
+     * @remarks
+     * Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.
      *
      * @param Request - GetRecordRequest
      *
@@ -19106,7 +19522,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Retrieves the back-to-origin client certificate information at the site level.
+     * Retrieves the site-level origin client certificate information.
      *
      * @param Request - GetSiteOriginClientCertificateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19141,7 +19557,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Retrieves the back-to-origin client certificate information at the site level.
+     * Retrieves the site-level origin client certificate information.
      *
      * @param Request - GetSiteOriginClientCertificateRequest
      *
@@ -19499,6 +19915,69 @@ class ESA extends OpenApiClient
     }
 
     /**
+     * Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+     *
+     * @remarks
+     * Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+     *
+     * @param Request - GetTunnelRouteRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetTunnelRouteResponse
+     *
+     * @param GetTunnelRouteRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return GetTunnelRouteResponse
+     */
+    public function getTunnelRouteWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->tunnelRouteId) {
+            @$query['TunnelRouteId'] = $request->tunnelRouteId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetTunnelRoute',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetTunnelRouteResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+     *
+     * @remarks
+     * Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+     *
+     * @param Request - GetTunnelRouteRequest
+     *
+     * @returns GetTunnelRouteResponse
+     *
+     * @param GetTunnelRouteRequest $request
+     *
+     * @return GetTunnelRouteResponse
+     */
+    public function getTunnelRoute($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getTunnelRouteWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the execution status and runtime information of a file upload task by task ID.
      *
      * @param Request - GetUploadTaskRequest
@@ -19672,7 +20151,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the maximum value of a numeric quota across all plans under a user.
+     * Queries the maximum value of a numeric quota across all plans of the user.
      *
      * @remarks
      * This operation allows you to query the real-time log delivery quota for different business types in your Alibaba Cloud account. You must provide your Alibaba Cloud user ID (aliUid) and the business type (BusinessType) of interest. The system returns the remaining quota for the specified business type to help you understand the current quota usage.
@@ -19714,7 +20193,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the maximum value of a numeric quota across all plans under a user.
+     * Queries the maximum value of a numeric quota across all plans of the user.
      *
      * @remarks
      * This operation allows you to query the real-time log delivery quota for different business types in your Alibaba Cloud account. You must provide your Alibaba Cloud user ID (aliUid) and the business type (BusinessType) of interest. The system returns the remaining quota for the specified business type to help you understand the current quota usage.
@@ -19865,6 +20344,69 @@ class ESA extends OpenApiClient
     }
 
     /**
+     * Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.
+     *
+     * @remarks
+     * Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.
+     *
+     * @param Request - GetVpcTunnelRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetVpcTunnelResponse
+     *
+     * @param GetVpcTunnelRequest $request
+     * @param RuntimeOptions      $runtime
+     *
+     * @return GetVpcTunnelResponse
+     */
+    public function getVpcTunnelWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->vpcTunnelId) {
+            @$query['VpcTunnelId'] = $request->vpcTunnelId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetVpcTunnel',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetVpcTunnelResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.
+     *
+     * @remarks
+     * Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.
+     *
+     * @param Request - GetVpcTunnelRequest
+     *
+     * @returns GetVpcTunnelResponse
+     *
+     * @param GetVpcTunnelRequest $request
+     *
+     * @return GetVpcTunnelResponse
+     */
+    public function getVpcTunnel($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getVpcTunnelWithOptions($request, $runtime);
+    }
+
+    /**
      * This interface is used to obtain the application key (AppKey) for the BOT behavior detection feature in the site\\"s Web Application Firewall (WAF). The key is typically used for authentication and data exchange with the WAF service.
      *
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19977,7 +20519,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
+     * Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
      *
      * @param Request - GetWafQuotaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20016,7 +20558,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
+     * Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
      *
      * @param Request - GetWafQuotaRequest
      *
@@ -20160,7 +20702,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the preview page URL of the waiting room.
+     * Queries the preview page URL for a waiting room.
      *
      * @param Request - GetWaitingRoomPreviewPageRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20195,7 +20737,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the preview page URL of the waiting room.
+     * Queries the preview page URL for a waiting room.
      *
      * @param Request - GetWaitingRoomPreviewPageRequest
      *
@@ -21679,7 +22221,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the error code redirect configurations.
+     * Queries the error code redirection configurations.
      *
      * @param Request - ListErrorPagesRedirectRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21742,7 +22284,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the error code redirect configurations.
+     * Queries the error code redirection configurations.
      *
      * @param Request - ListErrorPagesRedirectRulesRequest
      *
@@ -22489,14 +23031,15 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Query the status of origins in load balancers.
+     * Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.
      *
      * @remarks
-     * Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.
-     * - Healthy(healthy): The probe result is available.
-     * - Unhealthy(unhealthy): The probe result is unavailable.
-     * - Unknown(unknown): Unknown, the monitor has not yet probed.
-     * - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+     * Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.
+     * - healthy: The probe result indicates that the origin server is active.
+     * - unhealthy: The probe result indicates that the origin server is unavailable.
+     * - unknown: The status is unknown because the monitor has not probed the origin server yet.
+     * - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
+     * > Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.
      *
      * @param Request - ListLoadBalancerOriginStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22531,14 +23074,15 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Query the status of origins in load balancers.
+     * Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.
      *
      * @remarks
-     * Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.
-     * - Healthy(healthy): The probe result is available.
-     * - Unhealthy(unhealthy): The probe result is unavailable.
-     * - Unknown(unknown): Unknown, the monitor has not yet probed.
-     * - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+     * Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.
+     * - healthy: The probe result indicates that the origin server is active.
+     * - unhealthy: The probe result indicates that the origin server is unavailable.
+     * - unknown: The status is unknown because the monitor has not probed the origin server yet.
+     * - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
+     * > Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.
      *
      * @param Request - ListLoadBalancerOriginStatusRequest
      *
@@ -22888,7 +23432,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.
+     * Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.
+     *
+     * @remarks
+     * Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.
      *
      * @param Request - ListOriginPoolsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22923,7 +23470,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.
+     * Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.
+     *
+     * @remarks
+     * Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.
      *
      * @param Request - ListOriginPoolsRequest
      *
@@ -23065,10 +23615,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries pay-as-you-go plan instances.
+     * Queries a list of pay-as-you-go plan instances.
      *
      * @remarks
-     * Queries pay-as-you-go plan instances under a user account. You can filter and sort the instances by various conditions.
+     * This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.
      *
      * @param Request - ListPostpaidRatePlanInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23103,10 +23653,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries pay-as-you-go plan instances.
+     * Queries a list of pay-as-you-go plan instances.
      *
      * @remarks
-     * Queries pay-as-you-go plan instances under a user account. You can filter and sort the instances by various conditions.
+     * This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.
      *
      * @param Request - ListPostpaidRatePlanInstancesRequest
      *
@@ -23180,7 +23730,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the minimum plan version required for a site plan quota to take effect. This indicates the minimum plan version to which you must upgrade to use the quota.
+     * Queries the minimum plan version required for a site plan quota to take effect.
      *
      * @param Request - ListQuotasMinEffectPlanRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23215,7 +23765,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the minimum plan version required for a site plan quota to take effect. This indicates the minimum plan version to which you must upgrade to use the quota.
+     * Queries the minimum plan version required for a site plan quota to take effect.
      *
      * @param Request - ListQuotasMinEffectPlanRequest
      *
@@ -23236,7 +23786,7 @@ class ESA extends OpenApiClient
      * Queries the DNS records of a site, including record values, priorities, and authentication configurations. Supports filtering by record name, record type, and other conditions.
      *
      * @remarks
-     * DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.
+     * DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.
      *
      * @param Request - ListRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23274,7 +23824,7 @@ class ESA extends OpenApiClient
      * Queries the DNS records of a site, including record values, priorities, and authentication configurations. Supports filtering by record name, record type, and other conditions.
      *
      * @remarks
-     * DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.
+     * DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.
      *
      * @param Request - ListRecordsRequest
      *
@@ -24566,6 +25116,97 @@ class ESA extends OpenApiClient
     }
 
     /**
+     * Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+     *
+     * @remarks
+     * Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+     *
+     * @param Request - ListTunnelRoutesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListTunnelRoutesResponse
+     *
+     * @param ListTunnelRoutesRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return ListTunnelRoutesResponse
+     */
+    public function listTunnelRoutesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->region) {
+            @$query['Region'] = $request->region;
+        }
+
+        if (null !== $request->sortBy) {
+            @$query['SortBy'] = $request->sortBy;
+        }
+
+        if (null !== $request->sortOrder) {
+            @$query['SortOrder'] = $request->sortOrder;
+        }
+
+        if (null !== $request->status) {
+            @$query['Status'] = $request->status;
+        }
+
+        if (null !== $request->type) {
+            @$query['Type'] = $request->type;
+        }
+
+        if (null !== $request->vpcTunnelId) {
+            @$query['VpcTunnelId'] = $request->vpcTunnelId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListTunnelRoutes',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListTunnelRoutesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+     *
+     * @remarks
+     * Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+     *
+     * @param Request - ListTunnelRoutesRequest
+     *
+     * @returns ListTunnelRoutesResponse
+     *
+     * @param ListTunnelRoutesRequest $request
+     *
+     * @return ListTunnelRoutesResponse
+     */
+    public function listTunnelRoutes($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listTunnelRoutesWithOptions($request, $runtime);
+    }
+
+    /**
      * Lists the execution status and runtime information of file upload tasks by time and type.
      *
      * @param Request - ListUploadTasksRequest
@@ -24741,7 +25382,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the details of the plan instances purchased by the user.
+     * Queries the plan instances purchased by the user and their details.
      *
      * @param Request - ListUserRatePlanInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24776,7 +25417,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the details of the plan instances purchased by the user.
+     * Queries the plan instances purchased by the user and their details.
      *
      * @param Request - ListUserRatePlanInstancesRequest
      *
@@ -25094,7 +25735,90 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.
+     * Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.
+     *
+     * @remarks
+     * Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.
+     *
+     * @param Request - ListVpcTunnelsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListVpcTunnelsResponse
+     *
+     * @param ListVpcTunnelsRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return ListVpcTunnelsResponse
+     */
+    public function listVpcTunnelsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->sortBy) {
+            @$query['SortBy'] = $request->sortBy;
+        }
+
+        if (null !== $request->sortOrder) {
+            @$query['SortOrder'] = $request->sortOrder;
+        }
+
+        if (null !== $request->status) {
+            @$query['Status'] = $request->status;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListVpcTunnels',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListVpcTunnelsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.
+     *
+     * @remarks
+     * Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.
+     *
+     * @param Request - ListVpcTunnelsRequest
+     *
+     * @returns ListVpcTunnelsResponse
+     *
+     * @param ListVpcTunnelsRequest $request
+     *
+     * @return ListVpcTunnelsResponse
+     */
+    public function listVpcTunnels($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listVpcTunnelsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.
      *
      * @param tmpReq - ListWafManagedRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25179,7 +25903,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.
+     * Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.
      *
      * @param Request - ListWafManagedRulesRequest
      *
@@ -26550,6 +27274,63 @@ class ESA extends OpenApiClient
     }
 
     /**
+     * Purchases a static IP instance.
+     *
+     * @param Request - PurchaseStaticIPInstanceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns PurchaseStaticIPInstanceResponse
+     *
+     * @param PurchaseStaticIPInstanceRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return PurchaseStaticIPInstanceResponse
+     */
+    public function purchaseStaticIPInstanceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->siteInstanceId) {
+            @$query['SiteInstanceId'] = $request->siteInstanceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'PurchaseStaticIPInstance',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return PurchaseStaticIPInstanceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Purchases a static IP instance.
+     *
+     * @param Request - PurchaseStaticIPInstanceRequest
+     *
+     * @returns PurchaseStaticIPInstanceResponse
+     *
+     * @param PurchaseStaticIPInstanceRequest $request
+     *
+     * @return PurchaseStaticIPInstanceResponse
+     */
+    public function purchaseStaticIPInstance($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->purchaseStaticIPInstanceWithOptions($request, $runtime);
+    }
+
+    /**
      * Refreshes file content on nodes. Supports refreshing by file, directory, cache tag, ignored parameters, hostname, and entire site.
      *
      * @param tmpReq - PurgeCachesRequest
@@ -26927,7 +27708,7 @@ class ESA extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -26935,7 +27716,7 @@ class ESA extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $putKvWithHighCapacityReq->url = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -27358,6 +28139,10 @@ class ESA extends OpenApiClient
     /**
      * Rolls back the deployment version of an environment.
      *
+     * @remarks
+     * 回滚环境的部署版本。
+     * 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。
+     *
      * @param Request - RollbackEnvironmentVersionRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -27400,6 +28185,10 @@ class ESA extends OpenApiClient
 
     /**
      * Rolls back the deployment version of an environment.
+     *
+     * @remarks
+     * 回滚环境的部署版本。
+     * 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。
      *
      * @param Request - RollbackEnvironmentVersionRequest
      *
@@ -27794,6 +28583,10 @@ class ESA extends OpenApiClient
     /**
      * Configures HTTP DDoS deep learning and protection settings.
      *
+     * @remarks
+     * 该接口用于设置HTTP DDoS深度学习和防护配置信息。
+     * 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。
+     *
      * @param Request - SetHttpDDoSAttackIntelligentProtectionRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -27840,6 +28633,10 @@ class ESA extends OpenApiClient
 
     /**
      * Configures HTTP DDoS deep learning and protection settings.
+     *
+     * @remarks
+     * 该接口用于设置HTTP DDoS深度学习和防护配置信息。
+     * 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。
      *
      * @param Request - SetHttpDDoSAttackIntelligentProtectionRequest
      *
@@ -27983,7 +28780,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.
+     * Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.
+     *
+     * @remarks
+     * Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).
      *
      * @param Request - SetHttpDDoSAttackRuleStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -28030,7 +28830,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.
+     * Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.
+     *
+     * @remarks
+     * Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).
      *
      * @param Request - SetHttpDDoSAttackRuleStatusRequest
      *
@@ -31151,10 +31954,12 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.
+     * Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.
      *
      * @remarks
-     * This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+     * This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+     * If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+     * Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.
      *
      * @param tmpReq - UpdateLoadBalancerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -31271,10 +32076,12 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.
+     * Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.
      *
      * @remarks
-     * This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+     * This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.>Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+     * If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+     * Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.
      *
      * @param Request - UpdateLoadBalancerRequest
      *
@@ -31462,7 +32269,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Modifies a single origin address pool specified by the origin address pool ID.
+     * Modifies a single origin address pool by specifying the origin address pool ID.
+     *
+     * @remarks
+     * Modifies the enabled status and the list of origin servers for an origin address pool.
      *
      * @param tmpReq - UpdateOriginPoolRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -31519,7 +32329,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Modifies a single origin address pool specified by the origin address pool ID.
+     * Modifies a single origin address pool by specifying the origin address pool ID.
+     *
+     * @remarks
+     * Modifies the enabled status and the list of origin servers for an origin address pool.
      *
      * @param Request - UpdateOriginPoolRequest
      *
@@ -32021,10 +32834,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Updates a DNS record and supports multiple record types and origin server authentication configurations.
+     * Updates a DNS record, supporting multiple record types and origin authentication configurations.
      *
      * @remarks
-     * This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.
+     * This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.
      * ### Precautions
      * - The record value must match the record type. For example, a CNAME record must correspond to the target domain name.
      * - You must specify the priority for certain record types, such as MX and SRV.
@@ -32123,10 +32936,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Updates a DNS record and supports multiple record types and origin server authentication configurations.
+     * Updates a DNS record, supporting multiple record types and origin authentication configurations.
      *
      * @remarks
-     * This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.
+     * This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.
      * ### Precautions
      * - The record value must match the record type. For example, a CNAME record must correspond to the target domain name.
      * - You must specify the priority for certain record types, such as MX and SRV.
@@ -33279,10 +34092,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Modifies the custom NS names for a single site.
+     * Modifies the custom name server names for a single site.
      *
      * @remarks
-     * The custom NS feature is available only for sites on the Enterprise edition plan.
+     * The custom name server feature is available only for sites on the Enterprise plan.
      *
      * @param Request - UpdateSiteVanityNSRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -33325,10 +34138,10 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Modifies the custom NS names for a single site.
+     * Modifies the custom name server names for a single site.
      *
      * @remarks
-     * The custom NS feature is available only for sites on the Enterprise edition plan.
+     * The custom name server feature is available only for sites on the Enterprise plan.
      *
      * @param Request - UpdateSiteVanityNSRequest
      *
@@ -33593,6 +34406,73 @@ class ESA extends OpenApiClient
     }
 
     /**
+     * Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+     *
+     * @remarks
+     * Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+     *
+     * @param Request - UpdateTunnelRouteRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateTunnelRouteResponse
+     *
+     * @param UpdateTunnelRouteRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return UpdateTunnelRouteResponse
+     */
+    public function updateTunnelRouteWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->tunnelRouteId) {
+            @$query['TunnelRouteId'] = $request->tunnelRouteId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateTunnelRoute',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateTunnelRouteResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+     *
+     * @remarks
+     * Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+     *
+     * @param Request - UpdateTunnelRouteRequest
+     *
+     * @returns UpdateTunnelRouteResponse
+     *
+     * @param UpdateTunnelRouteRequest $request
+     *
+     * @return UpdateTunnelRouteResponse
+     */
+    public function updateTunnelRoute($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateTunnelRouteWithOptions($request, $runtime);
+    }
+
+    /**
      * Updates the URL observation configuration.
      *
      * @param Request - UpdateUrlObservationRequest
@@ -33744,7 +34624,8 @@ class ESA extends OpenApiClient
      * Enables or disables a user task delivery.
      *
      * @remarks
-     * This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+     * This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+     * > TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.
      *
      * @param Request - UpdateUserDeliveryTaskStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -33782,7 +34663,8 @@ class ESA extends OpenApiClient
      * Enables or disables a user task delivery.
      *
      * @remarks
-     * This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+     * This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+     * > TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.
      *
      * @param Request - UpdateUserDeliveryTaskStatusRequest
      *
@@ -34076,6 +34958,73 @@ class ESA extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateVideoProcessingWithOptions($request, $runtime);
+    }
+
+    /**
+     * Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.
+     *
+     * @remarks
+     * Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.
+     *
+     * @param Request - UpdateVpcTunnelRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateVpcTunnelResponse
+     *
+     * @param UpdateVpcTunnelRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return UpdateVpcTunnelResponse
+     */
+    public function updateVpcTunnelWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->vpcTunnelId) {
+            @$query['VpcTunnelId'] = $request->vpcTunnelId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateVpcTunnel',
+            'version' => '2024-09-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateVpcTunnelResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.
+     *
+     * @remarks
+     * Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.
+     *
+     * @param Request - UpdateVpcTunnelRequest
+     *
+     * @returns UpdateVpcTunnelResponse
+     *
+     * @param UpdateVpcTunnelRequest $request
+     *
+     * @return UpdateVpcTunnelResponse
+     */
+    public function updateVpcTunnel($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateVpcTunnelWithOptions($request, $runtime);
     }
 
     /**
@@ -34580,6 +35529,10 @@ class ESA extends OpenApiClient
     /**
      * Upgrades the deployment version of an environment.
      *
+     * @remarks
+     * Upgrades the deployment version of an environment.
+     * Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.
+     *
      * @param Request - UpgradeEnvironmentVersionRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -34622,6 +35575,10 @@ class ESA extends OpenApiClient
 
     /**
      * Upgrades the deployment version of an environment.
+     *
+     * @remarks
+     * Upgrades the deployment version of an environment.
+     * Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.
      *
      * @param Request - UpgradeEnvironmentVersionRequest
      *
@@ -34706,7 +35663,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Uploads a refresh or prefetch file to improve access speed.
+     * Uploads a file for refresh or prefetching to improve access speed.
      *
      * @remarks
      * >
@@ -34761,7 +35718,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Uploads a refresh or prefetch file to improve access speed.
+     * Uploads a file for refresh or prefetching to improve access speed.
      *
      * @remarks
      * >
@@ -34859,7 +35816,7 @@ class ESA extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -34867,7 +35824,7 @@ class ESA extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $uploadFileReq->url = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -35207,5 +36164,25 @@ class ESA extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->verifySiteWithOptions($request, $runtime);
+    }
+
+    /**
+     * @param string         $bucketName
+     * @param mixed[]        $form
+     * @param bool           $useAccelerate
+     * @param RuntimeOptions $runtime
+     *
+     * @return mixed[]
+     */
+    public function _uploadOSSObject($bucketName, $form, $useAccelerate, $runtime)
+    {
+        $ossPrivateUrl = $this->getOSSPrivateUrl($runtime);
+        if (null !== $ossPrivateUrl && '' != $ossPrivateUrl) {
+            return $this->postOSSObjectWithURL($ossPrivateUrl, $bucketName, $form, $runtime);
+        }
+
+        @$form['host'] = Utils::getEndpoint('' . @$form['host'], $useAccelerate, $this->_endpointType);
+
+        return $this->_postOSSObject($bucketName, $form, $runtime);
     }
 }

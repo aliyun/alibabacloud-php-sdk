@@ -61,6 +61,11 @@ class data extends Model
     /**
      * @var int
      */
+    public $tunnelRouteId;
+
+    /**
+     * @var int
+     */
     public $type;
 
     /**
@@ -72,6 +77,11 @@ class data extends Model
      * @var string
      */
     public $value;
+
+    /**
+     * @var int
+     */
+    public $vpcTunnelId;
 
     /**
      * @var int
@@ -88,9 +98,11 @@ class data extends Model
         'priority' => 'Priority',
         'selector' => 'Selector',
         'tag' => 'Tag',
+        'tunnelRouteId' => 'TunnelRouteId',
         'type' => 'Type',
         'usage' => 'Usage',
         'value' => 'Value',
+        'vpcTunnelId' => 'VpcTunnelId',
         'weight' => 'Weight',
     ];
 
@@ -142,6 +154,10 @@ class data extends Model
             $res['Tag'] = $this->tag;
         }
 
+        if (null !== $this->tunnelRouteId) {
+            $res['TunnelRouteId'] = $this->tunnelRouteId;
+        }
+
         if (null !== $this->type) {
             $res['Type'] = $this->type;
         }
@@ -152,6 +168,10 @@ class data extends Model
 
         if (null !== $this->value) {
             $res['Value'] = $this->value;
+        }
+
+        if (null !== $this->vpcTunnelId) {
+            $res['VpcTunnelId'] = $this->vpcTunnelId;
         }
 
         if (null !== $this->weight) {
@@ -209,6 +229,10 @@ class data extends Model
             $model->tag = $map['Tag'];
         }
 
+        if (isset($map['TunnelRouteId'])) {
+            $model->tunnelRouteId = $map['TunnelRouteId'];
+        }
+
         if (isset($map['Type'])) {
             $model->type = $map['Type'];
         }
@@ -219,6 +243,10 @@ class data extends Model
 
         if (isset($map['Value'])) {
             $model->value = $map['Value'];
+        }
+
+        if (isset($map['VpcTunnelId'])) {
+            $model->vpcTunnelId = $map['VpcTunnelId'];
         }
 
         if (isset($map['Weight'])) {
