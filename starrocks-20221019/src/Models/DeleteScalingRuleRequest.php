@@ -27,11 +27,17 @@ class DeleteScalingRuleRequest extends Model
      * @var string
      */
     public $triggerType;
+
+    /**
+     * @var int
+     */
+    public $schemaVersion;
     protected $_name = [
         'instanceId' => 'InstanceId',
         'nodeGroupId' => 'NodeGroupId',
         'scalingRuleId' => 'ScalingRuleId',
         'triggerType' => 'TriggerType',
+        'schemaVersion' => 'schemaVersion',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class DeleteScalingRuleRequest extends Model
 
         if (null !== $this->triggerType) {
             $res['TriggerType'] = $this->triggerType;
+        }
+
+        if (null !== $this->schemaVersion) {
+            $res['schemaVersion'] = $this->schemaVersion;
         }
 
         return $res;
@@ -83,6 +93,10 @@ class DeleteScalingRuleRequest extends Model
 
         if (isset($map['TriggerType'])) {
             $model->triggerType = $map['TriggerType'];
+        }
+
+        if (isset($map['schemaVersion'])) {
+            $model->schemaVersion = $map['schemaVersion'];
         }
 
         return $model;

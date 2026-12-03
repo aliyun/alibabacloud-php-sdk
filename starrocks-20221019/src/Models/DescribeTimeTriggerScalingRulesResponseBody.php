@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Starrocks\V20221019\Models;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeTimeTriggerScalingRulesResponseBody\data;
+use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeTimeTriggerScalingRulesResponseBody\previewWindows;
 
 class DescribeTimeTriggerScalingRulesResponseBody extends Model
 {
@@ -43,6 +44,11 @@ class DescribeTimeTriggerScalingRulesResponseBody extends Model
      * @var bool
      */
     public $success;
+
+    /**
+     * @var previewWindows[]
+     */
+    public $previewWindows;
     protected $_name = [
         'accessDeniedDetail' => 'AccessDeniedDetail',
         'data' => 'Data',
@@ -51,12 +57,16 @@ class DescribeTimeTriggerScalingRulesResponseBody extends Model
         'httpStatusCode' => 'HttpStatusCode',
         'requestId' => 'RequestId',
         'success' => 'Success',
+        'previewWindows' => 'previewWindows',
     ];
 
     public function validate()
     {
         if (\is_array($this->data)) {
             Model::validateArray($this->data);
+        }
+        if (\is_array($this->previewWindows)) {
+            Model::validateArray($this->previewWindows);
         }
         parent::validate();
     }
@@ -97,6 +107,17 @@ class DescribeTimeTriggerScalingRulesResponseBody extends Model
 
         if (null !== $this->success) {
             $res['Success'] = $this->success;
+        }
+
+        if (null !== $this->previewWindows) {
+            if (\is_array($this->previewWindows)) {
+                $res['previewWindows'] = [];
+                $n1 = 0;
+                foreach ($this->previewWindows as $item1) {
+                    $res['previewWindows'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         return $res;
@@ -143,6 +164,17 @@ class DescribeTimeTriggerScalingRulesResponseBody extends Model
 
         if (isset($map['Success'])) {
             $model->success = $map['Success'];
+        }
+
+        if (isset($map['previewWindows'])) {
+            if (!empty($map['previewWindows'])) {
+                $model->previewWindows = [];
+                $n1 = 0;
+                foreach ($map['previewWindows'] as $item1) {
+                    $model->previewWindows[$n1] = previewWindows::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         return $model;

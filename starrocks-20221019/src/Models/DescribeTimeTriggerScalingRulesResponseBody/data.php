@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeTimeTriggerScaling
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeTimeTriggerScalingRulesResponseBody\data\scalingInRule;
 use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeTimeTriggerScalingRulesResponseBody\data\scalingOutRule;
+use AlibabaCloud\SDK\Starrocks\V20221019\Models\DescribeTimeTriggerScalingRulesResponseBody\data\schedule;
 
 class data extends Model
 {
@@ -39,6 +40,36 @@ class data extends Model
      * @var string
      */
     public $status;
+
+    /**
+     * @var string
+     */
+    public $currentWindowEnd;
+
+    /**
+     * @var string
+     */
+    public $currentWindowStart;
+
+    /**
+     * @var string
+     */
+    public $nextWindowEnd;
+
+    /**
+     * @var string
+     */
+    public $nextWindowStart;
+
+    /**
+     * @var schedule
+     */
+    public $schedule;
+
+    /**
+     * @var int
+     */
+    public $schemaVersion;
     protected $_name = [
         'nodeNumber' => 'NodeNumber',
         'scalingInRule' => 'ScalingInRule',
@@ -46,6 +77,12 @@ class data extends Model
         'scalingRuleId' => 'ScalingRuleId',
         'scalingRuleName' => 'ScalingRuleName',
         'status' => 'Status',
+        'currentWindowEnd' => 'currentWindowEnd',
+        'currentWindowStart' => 'currentWindowStart',
+        'nextWindowEnd' => 'nextWindowEnd',
+        'nextWindowStart' => 'nextWindowStart',
+        'schedule' => 'schedule',
+        'schemaVersion' => 'schemaVersion',
     ];
 
     public function validate()
@@ -55,6 +92,9 @@ class data extends Model
         }
         if (null !== $this->scalingOutRule) {
             $this->scalingOutRule->validate();
+        }
+        if (null !== $this->schedule) {
+            $this->schedule->validate();
         }
         parent::validate();
     }
@@ -84,6 +124,30 @@ class data extends Model
 
         if (null !== $this->status) {
             $res['Status'] = $this->status;
+        }
+
+        if (null !== $this->currentWindowEnd) {
+            $res['currentWindowEnd'] = $this->currentWindowEnd;
+        }
+
+        if (null !== $this->currentWindowStart) {
+            $res['currentWindowStart'] = $this->currentWindowStart;
+        }
+
+        if (null !== $this->nextWindowEnd) {
+            $res['nextWindowEnd'] = $this->nextWindowEnd;
+        }
+
+        if (null !== $this->nextWindowStart) {
+            $res['nextWindowStart'] = $this->nextWindowStart;
+        }
+
+        if (null !== $this->schedule) {
+            $res['schedule'] = null !== $this->schedule ? $this->schedule->toArray($noStream) : $this->schedule;
+        }
+
+        if (null !== $this->schemaVersion) {
+            $res['schemaVersion'] = $this->schemaVersion;
         }
 
         return $res;
@@ -119,6 +183,30 @@ class data extends Model
 
         if (isset($map['Status'])) {
             $model->status = $map['Status'];
+        }
+
+        if (isset($map['currentWindowEnd'])) {
+            $model->currentWindowEnd = $map['currentWindowEnd'];
+        }
+
+        if (isset($map['currentWindowStart'])) {
+            $model->currentWindowStart = $map['currentWindowStart'];
+        }
+
+        if (isset($map['nextWindowEnd'])) {
+            $model->nextWindowEnd = $map['nextWindowEnd'];
+        }
+
+        if (isset($map['nextWindowStart'])) {
+            $model->nextWindowStart = $map['nextWindowStart'];
+        }
+
+        if (isset($map['schedule'])) {
+            $model->schedule = schedule::fromMap($map['schedule']);
+        }
+
+        if (isset($map['schemaVersion'])) {
+            $model->schemaVersion = $map['schemaVersion'];
         }
 
         return $model;
