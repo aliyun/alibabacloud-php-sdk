@@ -7,6 +7,15 @@
 - Update API ModifyCustomAgent: add response parameters Body.Data.ExecutionConfig.ClarificationTendency.
 
 
+2026-12-03 Version: 5.0.1
+- Update API CreateCustomAgent: add request parameters ExecutionConfig.ClarificationTendency.
+- Update API CreateCustomAgent: add response parameters Body.Data.ExecutionConfig.ClarificationTendency.
+- Update API DescribeCustomAgent: add response parameters Body.Data.ExecutionConfig.ClarificationTendency.
+- Update API ListCustomAgent: add response parameters Body.Data.Content.$.ExecutionConfig.ClarificationTendency.
+- Update API ModifyCustomAgent: add request parameters ExecutionConfig.ClarificationTendency.
+- Update API ModifyCustomAgent: add response parameters Body.Data.ExecutionConfig.ClarificationTendency.
+
+
 2026-11-26 Version: 5.0.0
 - Delete API BatchCreateDataLakePartitions.
 - Update API CreateAirflow: add request parameters EnableLineage.
