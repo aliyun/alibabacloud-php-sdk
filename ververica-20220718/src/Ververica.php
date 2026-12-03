@@ -14,6 +14,9 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\CancelSqlPreviewResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ChatAiAgentHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ChatAiAgentRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ChatAiAgentResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\CreateCustomRoleHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\CreateCustomRoleRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\CreateCustomRoleResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\CreateDeploymentDraftHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\CreateDeploymentDraftRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\CreateDeploymentDraftResponse;
@@ -52,6 +55,9 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\CreateVariableRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\CreateVariableResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteCustomConnectorHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteCustomConnectorResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteCustomRoleHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteCustomRoleRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteCustomRoleResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteDeploymentByNameHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteDeploymentByNameRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteDeploymentByNameResponse;
@@ -65,6 +71,9 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteFolderHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteFolderResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteJobHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteJobResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteLatestJobHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteLatestJobRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteLatestJobResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteMemberHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteMemberResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteSavepointHeaders;
@@ -86,9 +95,15 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\DeleteVariableResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeployDeploymentDraftAsyncHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeployDeploymentDraftAsyncRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\DeployDeploymentDraftAsyncResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\DescribeCustomRoleHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\DescribeCustomRoleRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\DescribeCustomRoleResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ExecuteSqlStatementHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ExecuteSqlStatementRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ExecuteSqlStatementResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\FetchGitHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\FetchGitRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\FetchGitResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\FetchSqlExecutionResultHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\FetchSqlExecutionResultRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\FetchSqlExecutionResultResponse;
@@ -101,6 +116,9 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\FlinkApiProxyResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GenerateResourcePlanWithFlinkConfAsyncHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GenerateResourcePlanWithFlinkConfAsyncRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GenerateResourcePlanWithFlinkConfAsyncResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetAiFunctionResultHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetAiFunctionResultRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetAiFunctionResultResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetAppliedScheduledPlanHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetAppliedScheduledPlanRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetAppliedScheduledPlanResponse;
@@ -139,12 +157,21 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\GetFolderRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetFolderResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetGenerateResourcePlanResultHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetGenerateResourcePlanResultResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetGitStatusAsyncHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetGitStatusAsyncRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetGitStatusAsyncResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetGitStatusResultHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetGitStatusResultRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetGitStatusResultResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetHotUpdateJobResultHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetHotUpdateJobResultResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetJobDiagnosisHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetJobDiagnosisResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetJobHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetJobResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetLatestJobHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetLatestJobRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetLatestJobResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetLatestJobStartLogHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetLatestJobStartLogResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetLineageInfoHeaders;
@@ -161,6 +188,15 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\GetPatrolReportDetailResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetPreSignedUrlForPutObjectHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetPreSignedUrlForPutObjectRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetPreSignedUrlForPutObjectResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetPullGitResultHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetPullGitResultRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetPullGitResultResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetPushGitResultHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetPushGitResultRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetPushGitResultResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetResolveGitConflictResultHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetResolveGitConflictResultRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\GetResolveGitConflictResultResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetSavepointHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetSavepointResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetSessionClusterHeaders;
@@ -178,11 +214,17 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\GetValidateDeploymentDraftResult
 use AlibabaCloud\SDK\Ververica\V20220718\Models\GetValidateDeploymentDraftResultResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\HotUpdateJobHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\HotUpdateJobResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\InvokeAiFunctionAsyncHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\InvokeAiFunctionAsyncRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\InvokeAiFunctionAsyncResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListAutopilotTuningHistoriesHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListAutopilotTuningHistoriesRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListAutopilotTuningHistoriesResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListCustomConnectorsHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListCustomConnectorsResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ListCustomRolesHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ListCustomRolesRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ListCustomRolesResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListDeploymentDraftsHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListDeploymentDraftsRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListDeploymentDraftsResponse;
@@ -205,6 +247,9 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\ListMembersResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListPatrolReportsHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListPatrolReportsRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListPatrolReportsResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ListPoliciesHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ListPoliciesRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ListPoliciesResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListSavepointsHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListSavepointsRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListSavepointsResponse;
@@ -216,18 +261,30 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\ListScheduledPlanRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListScheduledPlanResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListSessionClustersHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListSessionClustersResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ListSqlFilesHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ListSqlFilesRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ListSqlFilesResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListUploadedArtifactsHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListUploadedArtifactsRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListUploadedArtifactsResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListVariablesHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListVariablesRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\ListVariablesResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\PullGitAsyncHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\PullGitAsyncRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\PullGitAsyncResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\PushGitAsyncHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\PushGitAsyncRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\PushGitAsyncResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\RegisterCustomConnectorHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\RegisterCustomConnectorRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\RegisterCustomConnectorResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\RegisterUdfFunctionHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\RegisterUdfFunctionRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\RegisterUdfFunctionResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ResolveGitConflictAsyncHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ResolveGitConflictAsyncRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\ResolveGitConflictAsyncResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\StartJobHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\StartJobRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\StartJobResponse;
@@ -244,6 +301,9 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\StopApplyScheduledPlanResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\StopJobHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\StopJobRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\StopJobResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\StopLatestJobHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\StopLatestJobRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\StopLatestJobResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\StopSessionClusterHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\StopSessionClusterResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\StopSqlExecutionHeaders;
@@ -258,6 +318,9 @@ use AlibabaCloud\SDK\Ververica\V20220718\Models\TriggerPatrolResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\UpdateAutopilotPolicyHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\UpdateAutopilotPolicyRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\UpdateAutopilotPolicyResponse;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\UpdateCustomRoleHeaders;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\UpdateCustomRoleRequest;
+use AlibabaCloud\SDK\Ververica\V20220718\Models\UpdateCustomRoleResponse;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\UpdateDeploymentByNameHeaders;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\UpdateDeploymentByNameRequest;
 use AlibabaCloud\SDK\Ververica\V20220718\Models\UpdateDeploymentByNameResponse;
@@ -659,6 +722,98 @@ class Ververica extends OpenApiClient
         $headers = new ChatAiAgentHeaders([]);
 
         return $this->chatAiAgentWithOptions($namespace_, $request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+     *
+     * @remarks
+     * Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - CreateCustomRoleRequest
+     * @param headers - CreateCustomRoleHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateCustomRoleResponse
+     *
+     * @param string                  $namespace_
+     * @param CreateCustomRoleRequest $request
+     * @param CreateCustomRoleHeaders $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return CreateCustomRoleResponse
+     */
+    public function createCustomRoleWithOptions($namespace_, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->deniedPolicyIds) {
+            @$body['deniedPolicyIds'] = $request->deniedPolicyIds;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->policyIds) {
+            @$body['policyIds'] = $request->policyIds;
+        }
+
+        if (null !== $request->roleName) {
+            @$body['roleName'] = $request->roleName;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateCustomRole',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/gateway/v2/namespaces/' . Url::percentEncode($namespace_) . '/rbac/custom-role/full',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateCustomRoleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+     *
+     * @remarks
+     * Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - CreateCustomRoleRequest
+     *
+     * @returns CreateCustomRoleResponse
+     *
+     * @param string                  $namespace_
+     * @param CreateCustomRoleRequest $request
+     *
+     * @return CreateCustomRoleResponse
+     */
+    public function createCustomRole($namespace_, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new CreateCustomRoleHeaders([]);
+
+        return $this->createCustomRoleWithOptions($namespace_, $request, $headers, $runtime);
     }
 
     /**
@@ -1639,6 +1794,82 @@ class Ververica extends OpenApiClient
     }
 
     /**
+     * Deletes a specified custom role.
+     *
+     * @remarks
+     * Deletes a specified custom role.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - DeleteCustomRoleRequest
+     * @param headers - DeleteCustomRoleHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteCustomRoleResponse
+     *
+     * @param string                  $namespace_
+     * @param string                  $roleId
+     * @param DeleteCustomRoleRequest $request
+     * @param DeleteCustomRoleHeaders $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return DeleteCustomRoleResponse
+     */
+    public function deleteCustomRoleWithOptions($namespace_, $roleId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteCustomRole',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/gateway/v2/namespaces/' . Url::percentEncode($namespace_) . '/rbac/custom-role/' . Url::percentEncode($roleId) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteCustomRoleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a specified custom role.
+     *
+     * @remarks
+     * Deletes a specified custom role.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - DeleteCustomRoleRequest
+     *
+     * @returns DeleteCustomRoleResponse
+     *
+     * @param string                  $namespace_
+     * @param string                  $roleId
+     * @param DeleteCustomRoleRequest $request
+     *
+     * @return DeleteCustomRoleResponse
+     */
+    public function deleteCustomRole($namespace_, $roleId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new DeleteCustomRoleHeaders([]);
+
+        return $this->deleteCustomRoleWithOptions($namespace_, $roleId, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes a deployed job by job ID.
      *
      * @remarks
@@ -2066,6 +2297,82 @@ class Ververica extends OpenApiClient
         $headers = new DeleteJobHeaders([]);
 
         return $this->deleteJobWithOptions($namespace_, $jobId, $headers, $runtime);
+    }
+
+    /**
+     * Deletes the most recently started job instance of a deployment.
+     *
+     * @remarks
+     * You can call DeleteLatestJob to delete the information about the most recently started non-running job instance of a deployment.
+     * > **AI/Agent invocation guidelines**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+     *
+     * @param request - DeleteLatestJobRequest
+     * @param headers - DeleteLatestJobHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteLatestJobResponse
+     *
+     * @param string                 $namespace_
+     * @param string                 $deploymentId
+     * @param DeleteLatestJobRequest $request
+     * @param DeleteLatestJobHeaders $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return DeleteLatestJobResponse
+     */
+    public function deleteLatestJobWithOptions($namespace_, $deploymentId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteLatestJob',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/deployments/' . Url::percentEncode($deploymentId) . '/latest-job',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteLatestJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes the most recently started job instance of a deployment.
+     *
+     * @remarks
+     * You can call DeleteLatestJob to delete the information about the most recently started non-running job instance of a deployment.
+     * > **AI/Agent invocation guidelines**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+     *
+     * @param request - DeleteLatestJobRequest
+     *
+     * @returns DeleteLatestJobResponse
+     *
+     * @param string                 $namespace_
+     * @param string                 $deploymentId
+     * @param DeleteLatestJobRequest $request
+     *
+     * @return DeleteLatestJobResponse
+     */
+    public function deleteLatestJob($namespace_, $deploymentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new DeleteLatestJobHeaders([]);
+
+        return $this->deleteLatestJobWithOptions($namespace_, $deploymentId, $request, $headers, $runtime);
     }
 
     /**
@@ -2716,6 +3023,82 @@ class Ververica extends OpenApiClient
     }
 
     /**
+     * Queries the details of a specified custom role, including the effective permission view.
+     *
+     * @remarks
+     * Queries the details of a specified custom role, including the effective permission view.
+     * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - DescribeCustomRoleRequest
+     * @param headers - DescribeCustomRoleHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeCustomRoleResponse
+     *
+     * @param string                    $namespace_
+     * @param string                    $roleId
+     * @param DescribeCustomRoleRequest $request
+     * @param DescribeCustomRoleHeaders $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return DescribeCustomRoleResponse
+     */
+    public function describeCustomRoleWithOptions($namespace_, $roleId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'DescribeCustomRole',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/gateway/v2/namespaces/' . Url::percentEncode($namespace_) . '/rbac/custom-role/' . Url::percentEncode($roleId) . '/full',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeCustomRoleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a specified custom role, including the effective permission view.
+     *
+     * @remarks
+     * Queries the details of a specified custom role, including the effective permission view.
+     * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - DescribeCustomRoleRequest
+     *
+     * @returns DescribeCustomRoleResponse
+     *
+     * @param string                    $namespace_
+     * @param string                    $roleId
+     * @param DescribeCustomRoleRequest $request
+     *
+     * @return DescribeCustomRoleResponse
+     */
+    public function describeCustomRole($namespace_, $roleId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new DescribeCustomRoleHeaders([]);
+
+        return $this->describeCustomRoleWithOptions($namespace_, $roleId, $request, $headers, $runtime);
+    }
+
+    /**
      * Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.
      *
      * @remarks
@@ -2788,6 +3171,80 @@ class Ververica extends OpenApiClient
         $headers = new ExecuteSqlStatementHeaders([]);
 
         return $this->executeSqlStatementWithOptions($namespace_, $request, $headers, $runtime);
+    }
+
+    /**
+     * Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+     *
+     * @remarks
+     * Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - FetchGitRequest
+     * @param headers - FetchGitHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns FetchGitResponse
+     *
+     * @param string          $namespace_
+     * @param FetchGitRequest $request
+     * @param FetchGitHeaders $headers
+     * @param RuntimeOptions  $runtime
+     *
+     * @return FetchGitResponse
+     */
+    public function fetchGitWithOptions($namespace_, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'FetchGit',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/git-operations/fetch',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return FetchGitResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+     *
+     * @remarks
+     * Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - FetchGitRequest
+     *
+     * @returns FetchGitResponse
+     *
+     * @param string          $namespace_
+     * @param FetchGitRequest $request
+     *
+     * @return FetchGitResponse
+     */
+    public function fetchGit($namespace_, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new FetchGitHeaders([]);
+
+        return $this->fetchGitWithOptions($namespace_, $request, $headers, $runtime);
     }
 
     /**
@@ -3111,6 +3568,88 @@ class Ververica extends OpenApiClient
         $headers = new GenerateResourcePlanWithFlinkConfAsyncHeaders([]);
 
         return $this->generateResourcePlanWithFlinkConfAsyncWithOptions($namespace_, $deploymentId, $request, $headers, $runtime);
+    }
+
+    /**
+     * 查询 AI Function 执行结果.
+     *
+     * @remarks
+     * 查询指定 AI Function 任务的执行状态和结果。success 表示本次查询是否成功，函数是否执行成功以 data.status 为准。
+     *
+     * @param request - GetAiFunctionResultRequest
+     * @param headers - GetAiFunctionResultHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAiFunctionResultResponse
+     *
+     * @param string                     $namespace_
+     * @param string                     $functionName
+     * @param string                     $requestId
+     * @param GetAiFunctionResultRequest $request
+     * @param GetAiFunctionResultHeaders $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return GetAiFunctionResultResponse
+     */
+    public function getAiFunctionResultWithOptions($namespace_, $functionName, $requestId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dt) {
+            @$query['dt'] = $request->dt;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAiFunctionResult',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/aifunction/' . Url::percentEncode($functionName) . '/results/' . Url::percentEncode($requestId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAiFunctionResultResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 查询 AI Function 执行结果.
+     *
+     * @remarks
+     * 查询指定 AI Function 任务的执行状态和结果。success 表示本次查询是否成功，函数是否执行成功以 data.status 为准。
+     *
+     * @param request - GetAiFunctionResultRequest
+     *
+     * @returns GetAiFunctionResultResponse
+     *
+     * @param string                     $namespace_
+     * @param string                     $functionName
+     * @param string                     $requestId
+     * @param GetAiFunctionResultRequest $request
+     *
+     * @return GetAiFunctionResultResponse
+     */
+    public function getAiFunctionResult($namespace_, $functionName, $requestId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetAiFunctionResultHeaders([]);
+
+        return $this->getAiFunctionResultWithOptions($namespace_, $functionName, $requestId, $request, $headers, $runtime);
     }
 
     /**
@@ -4230,6 +4769,156 @@ class Ververica extends OpenApiClient
     }
 
     /**
+     * Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+     *
+     * @remarks
+     * Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+     * > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - GetGitStatusAsyncRequest
+     * @param headers - GetGitStatusAsyncHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetGitStatusAsyncResponse
+     *
+     * @param string                   $namespace_
+     * @param GetGitStatusAsyncRequest $request
+     * @param GetGitStatusAsyncHeaders $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetGitStatusAsyncResponse
+     */
+    public function getGitStatusAsyncWithOptions($namespace_, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'GetGitStatusAsync',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/git-operations/async-status',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetGitStatusAsyncResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+     *
+     * @remarks
+     * Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.
+     * > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - GetGitStatusAsyncRequest
+     *
+     * @returns GetGitStatusAsyncResponse
+     *
+     * @param string                   $namespace_
+     * @param GetGitStatusAsyncRequest $request
+     *
+     * @return GetGitStatusAsyncResponse
+     */
+    public function getGitStatusAsync($namespace_, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetGitStatusAsyncHeaders([]);
+
+        return $this->getGitStatusAsyncWithOptions($namespace_, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+     *
+     * @remarks
+     * Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+     * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - GetGitStatusResultRequest
+     * @param headers - GetGitStatusResultHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetGitStatusResultResponse
+     *
+     * @param string                    $namespace_
+     * @param string                    $ticketId
+     * @param GetGitStatusResultRequest $request
+     * @param GetGitStatusResultHeaders $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return GetGitStatusResultResponse
+     */
+    public function getGitStatusResultWithOptions($namespace_, $ticketId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'GetGitStatusResult',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/git-operations/async-status/tickets/' . Url::percentEncode($ticketId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetGitStatusResultResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+     *
+     * @remarks
+     * Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).
+     * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the `AlibabaCloud-Agent-Skills/custom` identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - GetGitStatusResultRequest
+     *
+     * @returns GetGitStatusResultResponse
+     *
+     * @param string                    $namespace_
+     * @param string                    $ticketId
+     * @param GetGitStatusResultRequest $request
+     *
+     * @return GetGitStatusResultResponse
+     */
+    public function getGitStatusResult($namespace_, $ticketId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetGitStatusResultHeaders([]);
+
+        return $this->getGitStatusResultWithOptions($namespace_, $ticketId, $request, $headers, $runtime);
+    }
+
+    /**
      * Retrieves the result of a dynamic update for a job.
      *
      * @remarks
@@ -4439,6 +5128,84 @@ class Ververica extends OpenApiClient
         $headers = new GetJobDiagnosisHeaders([]);
 
         return $this->getJobDiagnosisWithOptions($namespace_, $deploymentId, $jobId, $headers, $runtime);
+    }
+
+    /**
+     * Queries the details of the most recently started job instance for a deployment.
+     *
+     * @remarks
+     * Retrieves the details of the most recently started job instance for a deployment.
+     * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. If the deployment has not started any instance, a business error indicating that the instance does not exist is returned.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially packaged skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent invocation scenarios.
+     *
+     * @param request - GetLatestJobRequest
+     * @param headers - GetLatestJobHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetLatestJobResponse
+     *
+     * @param string              $namespace_
+     * @param string              $deploymentId
+     * @param GetLatestJobRequest $request
+     * @param GetLatestJobHeaders $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return GetLatestJobResponse
+     */
+    public function getLatestJobWithOptions($namespace_, $deploymentId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'GetLatestJob',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/deployments/' . Url::percentEncode($deploymentId) . '/latest-job',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetLatestJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of the most recently started job instance for a deployment.
+     *
+     * @remarks
+     * Retrieves the details of the most recently started job instance for a deployment.
+     * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. If the deployment has not started any instance, a business error indicating that the instance does not exist is returned.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially packaged skill of the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent invocation scenarios.
+     *
+     * @param request - GetLatestJobRequest
+     *
+     * @returns GetLatestJobResponse
+     *
+     * @param string              $namespace_
+     * @param string              $deploymentId
+     * @param GetLatestJobRequest $request
+     *
+     * @return GetLatestJobResponse
+     */
+    public function getLatestJob($namespace_, $deploymentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetLatestJobHeaders([]);
+
+        return $this->getLatestJobWithOptions($namespace_, $deploymentId, $request, $headers, $runtime);
     }
 
     /**
@@ -4817,7 +5584,28 @@ class Ververica extends OpenApiClient
     }
 
     /**
-     * Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+     * Retrieves a pre-signed URL (preSignedUrl) for uploading files to Object Storage Service (OSS) and returns the storage path (jarUrl) of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+     *
+     * @remarks
+     * After you call this operation to obtain the preSignedUrl (a one-time upload URL with temporary authentication) and the jarUrl (the storage path of the uploaded file for references in job definitions), use an HTTP PUT request to directly upload a local file to the preSignedUrl. The request does not require an AccessKey.
+     * Core Java SDK example (you can use any HTTP client for the upload. Apache HttpClient is used in this example):
+     * ```java
+     * // Step 1: Obtain the pre-signed upload URL and the file storage path.
+     * GetPreSignedUrlForPutObjectResponse response = client.getPreSignedUrlForPutObjectWithOptions(
+     *     "<namespace>",
+     *     new GetPreSignedUrlForPutObjectRequest().setFileName("<fileName>"),
+     *     new GetPreSignedUrlForPutObjectHeaders().setWorkspace("<workspace>"),
+     *     new RuntimeOptions());
+     * String preSignedUrl = response.getBody().getData().getPreSignedUrl();
+     * String jarUrl = response.getBody().getData().getJarUrl();
+     * // Step 2: Directly upload the local file to the pre-signed URL.
+     * try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
+     *     HttpPut putRequest = new HttpPut(preSignedUrl);
+     *     putRequest.setEntity(new FileEntity(new File("<localFilePath>")));
+     *     httpClient.execute(putRequest);
+     * }
+     * // After the upload is complete, use the jarUrl to reference the file.
+     * ```
      *
      * @param request - GetPreSignedUrlForPutObjectRequest
      * @param headers - GetPreSignedUrlForPutObjectHeaders
@@ -4869,7 +5657,28 @@ class Ververica extends OpenApiClient
     }
 
     /**
-     * Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+     * Retrieves a pre-signed URL (preSignedUrl) for uploading files to Object Storage Service (OSS) and returns the storage path (jarUrl) of the uploaded file. This operation is used to upload resource files such as custom JAR packages.
+     *
+     * @remarks
+     * After you call this operation to obtain the preSignedUrl (a one-time upload URL with temporary authentication) and the jarUrl (the storage path of the uploaded file for references in job definitions), use an HTTP PUT request to directly upload a local file to the preSignedUrl. The request does not require an AccessKey.
+     * Core Java SDK example (you can use any HTTP client for the upload. Apache HttpClient is used in this example):
+     * ```java
+     * // Step 1: Obtain the pre-signed upload URL and the file storage path.
+     * GetPreSignedUrlForPutObjectResponse response = client.getPreSignedUrlForPutObjectWithOptions(
+     *     "<namespace>",
+     *     new GetPreSignedUrlForPutObjectRequest().setFileName("<fileName>"),
+     *     new GetPreSignedUrlForPutObjectHeaders().setWorkspace("<workspace>"),
+     *     new RuntimeOptions());
+     * String preSignedUrl = response.getBody().getData().getPreSignedUrl();
+     * String jarUrl = response.getBody().getData().getJarUrl();
+     * // Step 2: Directly upload the local file to the pre-signed URL.
+     * try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
+     *     HttpPut putRequest = new HttpPut(preSignedUrl);
+     *     putRequest.setEntity(new FileEntity(new File("<localFilePath>")));
+     *     httpClient.execute(putRequest);
+     * }
+     * // After the upload is complete, use the jarUrl to reference the file.
+     * ```
      *
      * @param request - GetPreSignedUrlForPutObjectRequest
      *
@@ -4886,6 +5695,234 @@ class Ververica extends OpenApiClient
         $headers = new GetPreSignedUrlForPutObjectHeaders([]);
 
         return $this->getPreSignedUrlForPutObjectWithOptions($namespace_, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+     *
+     * @remarks
+     * Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+     * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform encapsulation skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - GetPullGitResultRequest
+     * @param headers - GetPullGitResultHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetPullGitResultResponse
+     *
+     * @param string                  $namespace_
+     * @param string                  $ticketId
+     * @param GetPullGitResultRequest $request
+     * @param GetPullGitResultHeaders $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return GetPullGitResultResponse
+     */
+    public function getPullGitResultWithOptions($namespace_, $ticketId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'GetPullGitResult',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/git-operations/async-pull/tickets/' . Url::percentEncode($ticketId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetPullGitResultResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+     *
+     * @remarks
+     * Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.
+     * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform encapsulation skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - GetPullGitResultRequest
+     *
+     * @returns GetPullGitResultResponse
+     *
+     * @param string                  $namespace_
+     * @param string                  $ticketId
+     * @param GetPullGitResultRequest $request
+     *
+     * @return GetPullGitResultResponse
+     */
+    public function getPullGitResult($namespace_, $ticketId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetPullGitResultHeaders([]);
+
+        return $this->getPullGitResultWithOptions($namespace_, $ticketId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+     *
+     * @remarks
+     * Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - GetPushGitResultRequest
+     * @param headers - GetPushGitResultHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetPushGitResultResponse
+     *
+     * @param string                  $namespace_
+     * @param string                  $ticketId
+     * @param GetPushGitResultRequest $request
+     * @param GetPushGitResultHeaders $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return GetPushGitResultResponse
+     */
+    public function getPushGitResultWithOptions($namespace_, $ticketId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'GetPushGitResult',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/git-operations/async-push/tickets/' . Url::percentEncode($ticketId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetPushGitResultResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+     *
+     * @remarks
+     * Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - GetPushGitResultRequest
+     *
+     * @returns GetPushGitResultResponse
+     *
+     * @param string                  $namespace_
+     * @param string                  $ticketId
+     * @param GetPushGitResultRequest $request
+     *
+     * @return GetPushGitResultResponse
+     */
+    public function getPushGitResult($namespace_, $ticketId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetPushGitResultHeaders([]);
+
+        return $this->getPushGitResultWithOptions($namespace_, $ticketId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+     *
+     * @remarks
+     * Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+     * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - GetResolveGitConflictResultRequest
+     * @param headers - GetResolveGitConflictResultHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetResolveGitConflictResultResponse
+     *
+     * @param string                             $namespace_
+     * @param string                             $ticketId
+     * @param GetResolveGitConflictResultRequest $request
+     * @param GetResolveGitConflictResultHeaders $headers
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return GetResolveGitConflictResultResponse
+     */
+    public function getResolveGitConflictResultWithOptions($namespace_, $ticketId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'GetResolveGitConflictResult',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/git-operations/async-resolve-conflict/tickets/' . Url::percentEncode($ticketId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetResolveGitConflictResultResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+     *
+     * @remarks
+     * Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.
+     * > **AI/Agent invoke guide**: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - GetResolveGitConflictResultRequest
+     *
+     * @returns GetResolveGitConflictResultResponse
+     *
+     * @param string                             $namespace_
+     * @param string                             $ticketId
+     * @param GetResolveGitConflictResultRequest $request
+     *
+     * @return GetResolveGitConflictResultResponse
+     */
+    public function getResolveGitConflictResult($namespace_, $ticketId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new GetResolveGitConflictResultHeaders([]);
+
+        return $this->getResolveGitConflictResultWithOptions($namespace_, $ticketId, $request, $headers, $runtime);
     }
 
     /**
@@ -5401,6 +6438,90 @@ class Ververica extends OpenApiClient
     }
 
     /**
+     * 提交 AI Function 执行请求
+     *
+     * @remarks
+     * 每次提交创建一个新请求，重试不幂等。错误码 023708 表示提交结果未知，可使用返回的 data.requestId 与 data.dt 轮询查询；立即查询不到不代表写入失败。
+     *
+     * @param request - InvokeAiFunctionAsyncRequest
+     * @param headers - InvokeAiFunctionAsyncHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns InvokeAiFunctionAsyncResponse
+     *
+     * @param string                       $namespace_
+     * @param string                       $functionName
+     * @param InvokeAiFunctionAsyncRequest $request
+     * @param InvokeAiFunctionAsyncHeaders $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return InvokeAiFunctionAsyncResponse
+     */
+    public function invokeAiFunctionAsyncWithOptions($namespace_, $functionName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->functionVersion) {
+            @$body['functionVersion'] = $request->functionVersion;
+        }
+
+        if (null !== $request->inputs) {
+            @$body['inputs'] = $request->inputs;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'InvokeAiFunctionAsync',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/aifunction/' . Url::percentEncode($functionName) . '/async-invoke',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return InvokeAiFunctionAsyncResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 提交 AI Function 执行请求
+     *
+     * @remarks
+     * 每次提交创建一个新请求，重试不幂等。错误码 023708 表示提交结果未知，可使用返回的 data.requestId 与 data.dt 轮询查询；立即查询不到不代表写入失败。
+     *
+     * @param request - InvokeAiFunctionAsyncRequest
+     *
+     * @returns InvokeAiFunctionAsyncResponse
+     *
+     * @param string                       $namespace_
+     * @param string                       $functionName
+     * @param InvokeAiFunctionAsyncRequest $request
+     *
+     * @return InvokeAiFunctionAsyncResponse
+     */
+    public function invokeAiFunctionAsync($namespace_, $functionName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new InvokeAiFunctionAsyncHeaders([]);
+
+        return $this->invokeAiFunctionAsyncWithOptions($namespace_, $functionName, $request, $headers, $runtime);
+    }
+
+    /**
      * Retrieves the Autopilot tuning history records.
      *
      * @param request - ListAutopilotTuningHistoriesRequest
@@ -5556,6 +6677,80 @@ class Ververica extends OpenApiClient
         $headers = new ListCustomConnectorsHeaders([]);
 
         return $this->listCustomConnectorsWithOptions($namespace_, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves a list of custom roles in the specified project, excluding permission information.
+     *
+     * @remarks
+     * Retrieves a list of custom roles in the specified project, excluding permission information.
+     * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - ListCustomRolesRequest
+     * @param headers - ListCustomRolesHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListCustomRolesResponse
+     *
+     * @param string                 $namespace_
+     * @param ListCustomRolesRequest $request
+     * @param ListCustomRolesHeaders $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return ListCustomRolesResponse
+     */
+    public function listCustomRolesWithOptions($namespace_, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'ListCustomRoles',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/gateway/v2/namespaces/' . Url::percentEncode($namespace_) . '/rbac/custom-role',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListCustomRolesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves a list of custom roles in the specified project, excluding permission information.
+     *
+     * @remarks
+     * Retrieves a list of custom roles in the specified project, excluding permission information.
+     * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or code agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - ListCustomRolesRequest
+     *
+     * @returns ListCustomRolesResponse
+     *
+     * @param string                 $namespace_
+     * @param ListCustomRolesRequest $request
+     *
+     * @return ListCustomRolesResponse
+     */
+    public function listCustomRoles($namespace_, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ListCustomRolesHeaders([]);
+
+        return $this->listCustomRolesWithOptions($namespace_, $request, $headers, $runtime);
     }
 
     /**
@@ -6269,6 +7464,78 @@ class Ververica extends OpenApiClient
     }
 
     /**
+     * Retrieves the list of all active access policy items in the current workspace.
+     *
+     * @remarks
+     * Retrieves the list of all active access policy items in the current workspace.
+     * > **AI/Agent invoke guide**: If you invoke this API in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - ListPoliciesRequest
+     * @param headers - ListPoliciesHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListPoliciesResponse
+     *
+     * @param ListPoliciesRequest $request
+     * @param ListPoliciesHeaders $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return ListPoliciesResponse
+     */
+    public function listPoliciesWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'ListPolicies',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/gateway/v2/rbac/policies',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListPoliciesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the list of all active access policy items in the current workspace.
+     *
+     * @remarks
+     * Retrieves the list of all active access policy items in the current workspace.
+     * > **AI/Agent invoke guide**: If you invoke this API in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulation provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - ListPoliciesRequest
+     *
+     * @returns ListPoliciesResponse
+     *
+     * @param ListPoliciesRequest $request
+     *
+     * @return ListPoliciesResponse
+     */
+    public function listPolicies($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ListPoliciesHeaders([]);
+
+        return $this->listPoliciesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Retrieves a list of job snapshots.
      *
      * @remarks
@@ -6585,7 +7852,83 @@ class Ververica extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.
+     * Retrieves a list of SQL query scripts in a project. Supports fuzzy matching by script name and filtering by parent folder.
+     *
+     * @param request - ListSqlFilesRequest
+     * @param headers - ListSqlFilesHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSqlFilesResponse
+     *
+     * @param string              $namespace_
+     * @param ListSqlFilesRequest $request
+     * @param ListSqlFilesHeaders $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return ListSqlFilesResponse
+     */
+    public function listSqlFilesWithOptions($namespace_, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->fuzzySqlFileName) {
+            @$query['fuzzySqlFileName'] = $request->fuzzySqlFileName;
+        }
+
+        if (null !== $request->parentId) {
+            @$query['parentId'] = $request->parentId;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSqlFiles',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/sql-file',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSqlFilesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves a list of SQL query scripts in a project. Supports fuzzy matching by script name and filtering by parent folder.
+     *
+     * @param request - ListSqlFilesRequest
+     *
+     * @returns ListSqlFilesResponse
+     *
+     * @param string              $namespace_
+     * @param ListSqlFilesRequest $request
+     *
+     * @return ListSqlFilesResponse
+     */
+    public function listSqlFiles($namespace_, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ListSqlFilesHeaders([]);
+
+        return $this->listSqlFilesWithOptions($namespace_, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves a list of uploaded artifacts in a project workspace, including the file name, remark, creation time, and storage URI.
      *
      * @param request - ListUploadedArtifactsRequest
      * @param headers - ListUploadedArtifactsHeaders
@@ -6631,7 +7974,7 @@ class Ververica extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.
+     * Retrieves a list of uploaded artifacts in a project workspace, including the file name, remark, creation time, and storage URI.
      *
      * @param request - ListUploadedArtifactsRequest
      *
@@ -6732,6 +8075,160 @@ class Ververica extends OpenApiClient
         $headers = new ListVariablesHeaders([]);
 
         return $this->listVariablesWithOptions($namespace_, $request, $headers, $runtime);
+    }
+
+    /**
+     * Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+     *
+     * @remarks
+     * Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - PullGitAsyncRequest
+     * @param headers - PullGitAsyncHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns PullGitAsyncResponse
+     *
+     * @param string              $namespace_
+     * @param PullGitAsyncRequest $request
+     * @param PullGitAsyncHeaders $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return PullGitAsyncResponse
+     */
+    public function pullGitAsyncWithOptions($namespace_, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+        ]);
+        $params = new Params([
+            'action' => 'PullGitAsync',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/git-operations/async-pull',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return PullGitAsyncResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+     *
+     * @remarks
+     * Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - PullGitAsyncRequest
+     *
+     * @returns PullGitAsyncResponse
+     *
+     * @param string              $namespace_
+     * @param PullGitAsyncRequest $request
+     *
+     * @return PullGitAsyncResponse
+     */
+    public function pullGitAsync($namespace_, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new PullGitAsyncHeaders([]);
+
+        return $this->pullGitAsyncWithOptions($namespace_, $request, $headers, $runtime);
+    }
+
+    /**
+     * Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+     *
+     * @remarks
+     * Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+     * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - PushGitAsyncRequest
+     * @param headers - PushGitAsyncHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns PushGitAsyncResponse
+     *
+     * @param string              $namespace_
+     * @param PushGitAsyncRequest $request
+     * @param PushGitAsyncHeaders $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return PushGitAsyncResponse
+     */
+    public function pushGitAsyncWithOptions($namespace_, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->commitMessage) {
+            @$body['commitMessage'] = $request->commitMessage;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'PushGitAsync',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/git-operations/async-push',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return PushGitAsyncResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+     *
+     * @remarks
+     * Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.
+     * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+     *
+     * @param request - PushGitAsyncRequest
+     *
+     * @returns PushGitAsyncResponse
+     *
+     * @param string              $namespace_
+     * @param PushGitAsyncRequest $request
+     *
+     * @return PushGitAsyncResponse
+     */
+    public function pushGitAsync($namespace_, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new PushGitAsyncHeaders([]);
+
+        return $this->pushGitAsyncWithOptions($namespace_, $request, $headers, $runtime);
     }
 
     /**
@@ -6900,6 +8397,90 @@ class Ververica extends OpenApiClient
         $headers = new RegisterUdfFunctionHeaders([]);
 
         return $this->registerUdfFunctionWithOptions($namespace_, $request, $headers, $runtime);
+    }
+
+    /**
+     * Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+     *
+     * @remarks
+     * Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+     * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - ResolveGitConflictAsyncRequest
+     * @param headers - ResolveGitConflictAsyncHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ResolveGitConflictAsyncResponse
+     *
+     * @param string                         $namespace_
+     * @param ResolveGitConflictAsyncRequest $request
+     * @param ResolveGitConflictAsyncHeaders $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ResolveGitConflictAsyncResponse
+     */
+    public function resolveGitConflictAsyncWithOptions($namespace_, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->conflicts) {
+            @$body['conflicts'] = $request->conflicts;
+        }
+
+        if (null !== $request->latestCommitId) {
+            @$body['latestCommitId'] = $request->latestCommitId;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ResolveGitConflictAsync',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/git-operations/async-resolve-conflict',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ResolveGitConflictAsyncResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+     *
+     * @remarks
+     * Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.
+     * > **AI/Agent invocation guidelines**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - ResolveGitConflictAsyncRequest
+     *
+     * @returns ResolveGitConflictAsyncResponse
+     *
+     * @param string                         $namespace_
+     * @param ResolveGitConflictAsyncRequest $request
+     *
+     * @return ResolveGitConflictAsyncResponse
+     */
+    public function resolveGitConflictAsync($namespace_, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ResolveGitConflictAsyncHeaders([]);
+
+        return $this->resolveGitConflictAsyncWithOptions($namespace_, $request, $headers, $runtime);
     }
 
     /**
@@ -7326,6 +8907,85 @@ class Ververica extends OpenApiClient
     }
 
     /**
+     * Stops the most recently started job instance of a deployment.
+     *
+     * @remarks
+     * Stops the most recently started job instance of a deployment.
+     * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated, while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. The stop behavior is exactly the same as calling StopJob with the instance ID (jobId).
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+     *
+     * @param request - StopLatestJobRequest
+     * @param headers - StopLatestJobHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns StopLatestJobResponse
+     *
+     * @param string               $namespace_
+     * @param string               $deploymentId
+     * @param StopLatestJobRequest $request
+     * @param StopLatestJobHeaders $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return StopLatestJobResponse
+     */
+    public function stopLatestJobWithOptions($namespace_, $deploymentId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => Utils::parseToMap($request->body),
+        ]);
+        $params = new Params([
+            'action' => 'StopLatestJob',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v2/namespaces/' . Url::percentEncode($namespace_) . '/deployments/' . Url::percentEncode($deploymentId) . '/latest-job/stop',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return StopLatestJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Stops the most recently started job instance of a deployment.
+     *
+     * @remarks
+     * Stops the most recently started job instance of a deployment.
+     * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated, while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. The stop behavior is exactly the same as calling StopJob with the instance ID (jobId).
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the [official platform skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.
+     *
+     * @param request - StopLatestJobRequest
+     *
+     * @returns StopLatestJobResponse
+     *
+     * @param string               $namespace_
+     * @param string               $deploymentId
+     * @param StopLatestJobRequest $request
+     *
+     * @return StopLatestJobResponse
+     */
+    public function stopLatestJob($namespace_, $deploymentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new StopLatestJobHeaders([]);
+
+        return $this->stopLatestJobWithOptions($namespace_, $deploymentId, $request, $headers, $runtime);
+    }
+
+    /**
      * Stops a session cluster.
      *
      * @remarks
@@ -7696,6 +9356,96 @@ class Ververica extends OpenApiClient
         $headers = new UpdateAutopilotPolicyHeaders([]);
 
         return $this->updateAutopilotPolicyWithOptions($namespace_, $deploymentId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates the description of a specified custom role and its directly granted and denied permissions.
+     *
+     * @remarks
+     * Updates the description of a specified custom role and its directly granted and denied permissions.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - UpdateCustomRoleRequest
+     * @param headers - UpdateCustomRoleHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateCustomRoleResponse
+     *
+     * @param string                  $namespace_
+     * @param string                  $roleId
+     * @param UpdateCustomRoleRequest $request
+     * @param UpdateCustomRoleHeaders $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return UpdateCustomRoleResponse
+     */
+    public function updateCustomRoleWithOptions($namespace_, $roleId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->deniedPolicyIds) {
+            @$body['deniedPolicyIds'] = $request->deniedPolicyIds;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->policyIds) {
+            @$body['policyIds'] = $request->policyIds;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->workspace) {
+            @$realHeaders['workspace'] = '' . $headers->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateCustomRole',
+            'version' => '2022-07-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/gateway/v2/namespaces/' . Url::percentEncode($namespace_) . '/rbac/custom-role/' . Url::percentEncode($roleId) . '/full',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateCustomRoleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the description of a specified custom role and its directly granted and denied permissions.
+     *
+     * @remarks
+     * Updates the description of a specified custom role and its directly granted and denied permissions.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops). If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.
+     *
+     * @param request - UpdateCustomRoleRequest
+     *
+     * @returns UpdateCustomRoleResponse
+     *
+     * @param string                  $namespace_
+     * @param string                  $roleId
+     * @param UpdateCustomRoleRequest $request
+     *
+     * @return UpdateCustomRoleResponse
+     */
+    public function updateCustomRole($namespace_, $roleId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new UpdateCustomRoleHeaders([]);
+
+        return $this->updateCustomRoleWithOptions($namespace_, $roleId, $request, $headers, $runtime);
     }
 
     /**
