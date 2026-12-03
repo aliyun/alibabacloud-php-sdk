@@ -31,8 +31,6 @@ use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\QueryGateVerifyBillingPublicReque
 use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\QueryGateVerifyBillingPublicResponse;
 use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\QueryGateVerifyStatisticPublicRequest;
 use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\QueryGateVerifyStatisticPublicResponse;
-use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\QuerySendDetailsRequest;
-use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\QuerySendDetailsResponse;
 use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\SendSmsVerifyCodeRequest;
 use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\SendSmsVerifyCodeResponse;
 use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\VerifyMobileRequest;
@@ -43,6 +41,7 @@ use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\VerifySmsCodeRequest;
 use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\VerifySmsCodeResponse;
 use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\VerifyWithFusionAuthTokenRequest;
 use AlibabaCloud\SDK\Dypnsapi\V20170525\Models\VerifyWithFusionAuthTokenResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -53,6 +52,9 @@ class Dypnsapi extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'Dypnsapi';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'central';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('dypnsapi', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -83,7 +85,7 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Verifies SMS verification codes.
+     * Verifies an SMS verification code and returns the verification result.
      *
      * @param request - CheckSmsVerifyCodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -111,20 +113,8 @@ class Dypnsapi extends OpenApiClient
             @$query['OutId'] = $request->outId;
         }
 
-        if (null !== $request->ownerId) {
-            @$query['OwnerId'] = $request->ownerId;
-        }
-
         if (null !== $request->phoneNumber) {
             @$query['PhoneNumber'] = $request->phoneNumber;
-        }
-
-        if (null !== $request->resourceOwnerAccount) {
-            @$query['ResourceOwnerAccount'] = $request->resourceOwnerAccount;
-        }
-
-        if (null !== $request->resourceOwnerId) {
-            @$query['ResourceOwnerId'] = $request->resourceOwnerId;
         }
 
         if (null !== $request->schemeName) {
@@ -154,7 +144,7 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Verifies SMS verification codes.
+     * Verifies an SMS verification code and returns the verification result.
      *
      * @param request - CheckSmsVerifyCodeRequest
      *
@@ -172,7 +162,7 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Creates a code for a converged communication authentication service.
+     * Creates a unified authentication scheme and retrieves the scheme code. A unified authentication scheme identifies the authentication scenario for an app. Typically, one scheme corresponds to one app package name and package signature.
      *
      * @param request - CreateSchemeConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -251,7 +241,7 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Creates a code for a converged communication authentication service.
+     * Creates a unified authentication scheme and retrieves the scheme code. A unified authentication scheme identifies the authentication scenario for an app. Typically, one scheme corresponds to one app package name and package signature.
      *
      * @param request - CreateSchemeConfigRequest
      *
@@ -269,11 +259,11 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Creates a verification service.
+     * Creates an authentication scheme. An authentication scheme identifies the authentication scenario for an app. Typically, one authentication scheme corresponds to information such as the app name, package name, and package signature. The required parameters vary based on the client type.
      *
      * @remarks
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### QPS limit
+     * The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
      *
      * @param request - CreateVerifySchemeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -396,11 +386,11 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Creates a verification service.
+     * Creates an authentication scheme. An authentication scheme identifies the authentication scenario for an app. Typically, one authentication scheme corresponds to information such as the app name, package name, and package signature. The required parameters vary based on the client type.
      *
      * @remarks
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### QPS limit
+     * The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
      *
      * @param request - CreateVerifySchemeRequest
      *
@@ -418,11 +408,13 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Deletes a verification service.
+     * Deletes an authentication scheme. If you no longer use an authentication scheme, call this operation or delete the scheme in the Phone  Number Verification Service console.
      *
      * @remarks
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * - After the scheme is deleted, authentication can no longer be initiated based on this scheme. Proceed with caution.
+     * - Newly added authentication schemes cannot be modified. If necessary, call this operation to delete the original scheme, create a new one, and integrate your application based on the parameters of the new scheme.
+     * ### QPS limit
+     * The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
      *
      * @param request - DeleteVerifySchemeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -477,11 +469,13 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Deletes a verification service.
+     * Deletes an authentication scheme. If you no longer use an authentication scheme, call this operation or delete the scheme in the Phone  Number Verification Service console.
      *
      * @remarks
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * - After the scheme is deleted, authentication can no longer be initiated based on this scheme. Proceed with caution.
+     * - Newly added authentication schemes cannot be modified. If necessary, call this operation to delete the original scheme, create a new one, and integrate your application based on the parameters of the new scheme.
+     * ### QPS limit
+     * The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
      *
      * @param request - DeleteVerifySchemeRequest
      *
@@ -499,11 +493,11 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Queries the details of a verification service.
+     * Retrieves the authentication scheme key information required for calling other API operations.
      *
      * @remarks
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### QPS limit
+     * The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
      *
      * @param request - DescribeVerifySchemeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -558,11 +552,11 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Queries the details of a verification service.
+     * Retrieves the authentication scheme key information required for calling other API operations.
      *
      * @remarks
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### QPS limit
+     * The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
      *
      * @param request - DescribeVerifySchemeRequest
      *
@@ -580,13 +574,13 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains the authorization token used for the authentication of the phone number verification for HTML5 pages. You can obtain AccessToken and JwtToken after a successful call.
+     * Retrieves an authorization token for H5 local phone number verification authentication. The response includes an AccessToken and a JwtToken.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the phone number verification feature for HTML5 pages](https://help.aliyun.com/document_detail/169786.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * Before you begin, complete the registration of an Alibaba Cloud account, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see [H5 local phone number verification workflow](https://www.alibabacloud.com/help/en/pnvs/getting-started/h5-page-integration).
+     * ### QPS limit
+     * The QPS limit for a single user calling this API operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
      *
      * @param request - GetAuthTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -665,13 +659,13 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains the authorization token used for the authentication of the phone number verification for HTML5 pages. You can obtain AccessToken and JwtToken after a successful call.
+     * Retrieves an authorization token for H5 local phone number verification authentication. The response includes an AccessToken and a JwtToken.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the phone number verification feature for HTML5 pages](https://help.aliyun.com/document_detail/169786.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * Before you begin, complete the registration of an Alibaba Cloud account, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see [H5 local phone number verification workflow](https://www.alibabacloud.com/help/en/pnvs/getting-started/h5-page-integration).
+     * ### QPS limit
+     * The QPS limit for a single user calling this API operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
      *
      * @param request - GetAuthTokenRequest
      *
@@ -689,13 +683,13 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains the URL for the Alipay account authorization.
+     * This API operation is offline.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account and obtain an Alibaba Cloud AccessKey pair. For more information, see [Process of communication authorization](https://help.aliyun.com/document_detail/196922.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * Complete the Alibaba Cloud account registration and obtain the Alibaba Cloud access key pair. For more information, see [Procedure for using Communication Authorization Service](https://help.aliyun.com/document_detail/196922.html).
+     * ### QPS limit
+     * The QPS limit per user is 1,000 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
      *
      * @param request - GetAuthorizationUrlRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -754,13 +748,13 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains the URL for the Alipay account authorization.
+     * This API operation is offline.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account and obtain an Alibaba Cloud AccessKey pair. For more information, see [Process of communication authorization](https://help.aliyun.com/document_detail/196922.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * Complete the Alibaba Cloud account registration and obtain the Alibaba Cloud access key pair. For more information, see [Procedure for using Communication Authorization Service](https://help.aliyun.com/document_detail/196922.html).
+     * ### QPS limit
+     * The QPS limit per user is 1,000 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
      *
      * @param request - GetAuthorizationUrlRequest
      *
@@ -778,7 +772,7 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains the verification results by using the token that is obtained from the client SDKs.
+     * Obtains an authentication token after the integrated authentication client completes initialization. The developer server calls this operation to obtain the authentication token, which is then passed to the SDK for authentication.
      *
      * @param request - GetFusionAuthTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -849,7 +843,7 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains the verification results by using the token that is obtained from the client SDKs.
+     * Obtains an authentication token after the integrated authentication client completes initialization. The developer server calls this operation to obtain the authentication token, which is then passed to the SDK for authentication.
      *
      * @param request - GetFusionAuthTokenRequest
      *
@@ -867,14 +861,15 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains a phone number for one-click logon.
+     * Retrieves the mobile phone number for one-click logon on the server side of the Phone  Number Verification Service and returns the number upon success.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Getting Started](https://help.aliyun.com/document_detail/84541.html).
-     * >  This operation is applicable only to one-click logon or registration. You can call this operation only after you confirm the authorization on the authorization page provided by the SDK for one-click logon. You are prohibited from simulating or bypassing the authorization process. Alibaba Cloud reserves the right to terminate our services and take legal actions against such violations.
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * - Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of the Phone  Number Verification Service before you invoke this operation.
+     * - Complete operations such as creating an Alibaba Cloud account, obtaining an Alibaba Cloud AccessKey pair, and creating an authentication scheme. For more information, see [Quick Start](https://help.aliyun.com/document_detail/84541.html).
+     * > This operation applies only to one-click logon or registration scenarios. It can be invoked only after the end user confirms authorization on the authorization page provided by the one-click logon SDK. Developers must not impersonate or bypass authorization by any means. Otherwise, we reserve the right to terminate the service and pursue corresponding legal liabilities.
+     * ### QPS limit
+     * The QPS limit per user for this operation is 5,000 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API appropriately.
      *
      * @param request - GetMobileRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -929,14 +924,15 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains a phone number for one-click logon.
+     * Retrieves the mobile phone number for one-click logon on the server side of the Phone  Number Verification Service and returns the number upon success.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Getting Started](https://help.aliyun.com/document_detail/84541.html).
-     * >  This operation is applicable only to one-click logon or registration. You can call this operation only after you confirm the authorization on the authorization page provided by the SDK for one-click logon. You are prohibited from simulating or bypassing the authorization process. Alibaba Cloud reserves the right to terminate our services and take legal actions against such violations.
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * - Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of the Phone  Number Verification Service before you invoke this operation.
+     * - Complete operations such as creating an Alibaba Cloud account, obtaining an Alibaba Cloud AccessKey pair, and creating an authentication scheme. For more information, see [Quick Start](https://help.aliyun.com/document_detail/84541.html).
+     * > This operation applies only to one-click logon or registration scenarios. It can be invoked only after the end user confirms authorization on the authorization page provided by the one-click logon SDK. Developers must not impersonate or bypass authorization by any means. Otherwise, we reserve the right to terminate the service and pursue corresponding legal liabilities.
+     * ### QPS limit
+     * The QPS limit per user for this operation is 5,000 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API appropriately.
      *
      * @param request - GetMobileRequest
      *
@@ -1037,13 +1033,13 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains the authorization token for an SMS verification code.
+     * This API operation is offline.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the SMS verification feature](https://help.aliyun.com/document_detail/313209.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * Complete Alibaba Cloud account registration, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see [SMS authentication workflow](https://help.aliyun.com/document_detail/313209.html).
+     * ### QPS limits
+     * The QPS limit for a single user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
      *
      * @param request - GetSmsAuthTokensRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1122,13 +1118,13 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains the authorization token for an SMS verification code.
+     * This API operation is offline.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the SMS verification feature](https://help.aliyun.com/document_detail/313209.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * Complete Alibaba Cloud account registration, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see [SMS authentication workflow](https://help.aliyun.com/document_detail/313209.html).
+     * ### QPS limits
+     * The QPS limit for a single user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
      *
      * @param request - GetSmsAuthTokensRequest
      *
@@ -1146,11 +1142,11 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Queries the fees generated by a verification service.
+     * Queries the monthly billing details for a specific authentication method.
      *
      * @remarks
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### QPS limits
+     * The queries per second (QPS) limit per user is 500. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
      *
      * @param request - QueryGateVerifyBillingPublicRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1201,11 +1197,11 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Queries the fees generated by a verification service.
+     * Queries the monthly billing details for a specific authentication method.
      *
      * @remarks
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### QPS limits
+     * The queries per second (QPS) limit per user is 500. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
      *
      * @param request - QueryGateVerifyBillingPublicRequest
      *
@@ -1223,11 +1219,11 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Queries the calls of Phone Number Verification Service.
+     * Queries the total call volume, successful calls, failed calls, and unknown calls for a specific authentication method within a specified date range, as well as the daily usage statistics.
      *
      * @remarks
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### QPS limit
+     * The QPS limit for a single user calling this API operation is 500 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
      *
      * @param request - QueryGateVerifyStatisticPublicRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1290,11 +1286,11 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Queries the calls of Phone Number Verification Service.
+     * Queries the total call volume, successful calls, failed calls, and unknown calls for a specific authentication method within a specified date range, as well as the daily usage statistics.
      *
      * @remarks
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### QPS limit
+     * The QPS limit for a single user calling this API operation is 500 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
      *
      * @param request - QueryGateVerifyStatisticPublicRequest
      *
@@ -1312,97 +1308,11 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Queries the delivery status of the SMS verification code. You can query only the delivery status of the SMS verification code that is sent by calling corresponding API operations.
+     * Sends an SMS verification code.
      *
-     * @deprecated OpenAPI QuerySendDetails is deprecated
-     *
-     * @param request - QuerySendDetailsRequest
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns QuerySendDetailsResponse
-     *
-     * @param QuerySendDetailsRequest $request
-     * @param RuntimeOptions          $runtime
-     *
-     * @return QuerySendDetailsResponse
-     */
-    public function querySendDetailsWithOptions($request, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->bizId) {
-            @$query['BizId'] = $request->bizId;
-        }
-
-        if (null !== $request->currentPage) {
-            @$query['CurrentPage'] = $request->currentPage;
-        }
-
-        if (null !== $request->ownerId) {
-            @$query['OwnerId'] = $request->ownerId;
-        }
-
-        if (null !== $request->pageSize) {
-            @$query['PageSize'] = $request->pageSize;
-        }
-
-        if (null !== $request->phoneNumber) {
-            @$query['PhoneNumber'] = $request->phoneNumber;
-        }
-
-        if (null !== $request->resourceOwnerAccount) {
-            @$query['ResourceOwnerAccount'] = $request->resourceOwnerAccount;
-        }
-
-        if (null !== $request->resourceOwnerId) {
-            @$query['ResourceOwnerId'] = $request->resourceOwnerId;
-        }
-
-        if (null !== $request->sendDate) {
-            @$query['SendDate'] = $request->sendDate;
-        }
-
-        $req = new OpenApiRequest([
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'QuerySendDetails',
-            'version' => '2017-05-25',
-            'protocol' => 'HTTPS',
-            'pathname' => '/',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType' => 'json',
-        ]);
-
-        return QuerySendDetailsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    // Deprecated
-    /**
-     * Queries the delivery status of the SMS verification code. You can query only the delivery status of the SMS verification code that is sent by calling corresponding API operations.
-     *
-     * @deprecated OpenAPI QuerySendDetails is deprecated
-     *
-     * @param request - QuerySendDetailsRequest
-     *
-     * @returns QuerySendDetailsResponse
-     *
-     * @param QuerySendDetailsRequest $request
-     *
-     * @return QuerySendDetailsResponse
-     */
-    public function querySendDetails($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->querySendDetailsWithOptions($request, $runtime);
-    }
-
-    /**
-     * Sends SMS verification codes.
+     * @remarks
+     * - Due to recent stricter control over SMS signatures by carriers, custom signatures may fail to be delivered. Use the complimentary SMS signatures and templates provided in the Phone  Number Verification Service console for SMS verification. Complimentary signatures must be used with complimentary templates.
+     * - Before using this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of Phone  Number Verification Service. The SMS verification service charges only SMS sending fees (billed based on the carrier receipt status. No fee is charged if the SMS commit succeeds but the carrier receipt failed). The verification service is free of charge.
      *
      * @param request - SendSmsVerifyCodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1509,7 +1419,11 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Sends SMS verification codes.
+     * Sends an SMS verification code.
+     *
+     * @remarks
+     * - Due to recent stricter control over SMS signatures by carriers, custom signatures may fail to be delivered. Use the complimentary SMS signatures and templates provided in the Phone  Number Verification Service console for SMS verification. Complimentary signatures must be used with complimentary templates.
+     * - Before using this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of Phone  Number Verification Service. The SMS verification service charges only SMS sending fees (billed based on the carrier receipt status. No fee is charged if the SMS commit succeeds but the carrier receipt failed). The verification service is free of charge.
      *
      * @param request - SendSmsVerifyCodeRequest
      *
@@ -1527,14 +1441,15 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Verifies the phone number that you use.
+     * Verifies the mobile phone number of the current device and returns the verification result.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Getting Started](https://help.aliyun.com/document_detail/84541.html).
-     * >  This operation is applicable to only the verification of thephone number that you use. To obtain a phone number for one-click logon, call [GetMobile](https://help.aliyun.com/document_detail/189865.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * - Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of Phone  Number Verification Service before you call this operation.
+     * - Register an Alibaba Cloud account, obtain an AccessKey pair, and create a verification scheme. For more information, see [Quick Start](https://help.aliyun.com/document_detail/84541.html).
+     * > This operation applies only to local mobile phone number verification. If you want to use one-click logon, see [GetMobile](https://help.aliyun.com/document_detail/189865.html).
+     * ### QPS limits
+     * The QPS limit per user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
      *
      * @param request - VerifyMobileRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1593,14 +1508,15 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Verifies the phone number that you use.
+     * Verifies the mobile phone number of the current device and returns the verification result.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Getting Started](https://help.aliyun.com/document_detail/84541.html).
-     * >  This operation is applicable to only the verification of thephone number that you use. To obtain a phone number for one-click logon, call [GetMobile](https://help.aliyun.com/document_detail/189865.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * - Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of Phone  Number Verification Service before you call this operation.
+     * - Register an Alibaba Cloud account, obtain an AccessKey pair, and create a verification scheme. For more information, see [Quick Start](https://help.aliyun.com/document_detail/84541.html).
+     * > This operation applies only to local mobile phone number verification. If you want to use one-click logon, see [GetMobile](https://help.aliyun.com/document_detail/189865.html).
+     * ### QPS limits
+     * The QPS limit per user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
      *
      * @param request - VerifyMobileRequest
      *
@@ -1618,13 +1534,14 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Verifies the phone number used in HTML5 pages.
+     * Verifies a local phone number on an H5 page and returns the verification result.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the phone number verification feature for HTML5 pages](https://help.aliyun.com/document_detail/169786.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * - Ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of Phone  Number Verification Service before you call this operation.
+     * - Register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification scheme. For more information, see [H5 local phone number verification workflow](https://help.aliyun.com/document_detail/169786.html).
+     * ### QPS limit
+     * The QPS limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
      *
      * @param request - VerifyPhoneWithTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1679,13 +1596,14 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Verifies the phone number used in HTML5 pages.
+     * Verifies a local phone number on an H5 page and returns the verification result.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the phone number verification feature for HTML5 pages](https://help.aliyun.com/document_detail/169786.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * - Ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of Phone  Number Verification Service before you call this operation.
+     * - Register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification scheme. For more information, see [H5 local phone number verification workflow](https://help.aliyun.com/document_detail/169786.html).
+     * ### QPS limit
+     * The QPS limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
      *
      * @param request - VerifyPhoneWithTokenRequest
      *
@@ -1703,13 +1621,13 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Verifies SMS verification codes.
+     * This API operation is offline.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the SMS verification feature](https://help.aliyun.com/document_detail/313209.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * Before you begin, create an Alibaba Cloud account, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see [SMS authentication procedure](https://help.aliyun.com/document_detail/313209.html).
+     * ### Rate limit
+     * The QPS limit per user is 500 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
      *
      * @param request - VerifySmsCodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1756,13 +1674,13 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Verifies SMS verification codes.
+     * This API operation is offline.
      *
      * @remarks
-     * ### [](#)Preparations
-     * You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the SMS verification feature](https://help.aliyun.com/document_detail/313209.html).
-     * ### [](#qps)QPS limits
-     * You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * ### Preparations
+     * Before you begin, create an Alibaba Cloud account, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see [SMS authentication procedure](https://help.aliyun.com/document_detail/313209.html).
+     * ### Rate limit
+     * The QPS limit per user is 500 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
      *
      * @param request - VerifySmsCodeRequest
      *
@@ -1780,7 +1698,7 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains the verification results by using the verification token that is obtained by using the authentication token.
+     * Retrieves the authentication result of integrated authentication initiated by the client. The developer server calls this operation by using an authentication token exchanged for an authorization token.
      *
      * @param request - VerifyWithFusionAuthTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1831,7 +1749,7 @@ class Dypnsapi extends OpenApiClient
     }
 
     /**
-     * Obtains the verification results by using the verification token that is obtained by using the authentication token.
+     * Retrieves the authentication result of integrated authentication initiated by the client. The developer server calls this operation by using an authentication token exchanged for an authorization token.
      *
      * @param request - VerifyWithFusionAuthTokenRequest
      *

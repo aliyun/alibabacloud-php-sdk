@@ -30,6 +30,11 @@ class CheckSmsVerifyCodeResponseBody extends Model
     public $model;
 
     /**
+     * @var string
+     */
+    public $requestId;
+
+    /**
      * @var bool
      */
     public $success;
@@ -38,6 +43,7 @@ class CheckSmsVerifyCodeResponseBody extends Model
         'code' => 'Code',
         'message' => 'Message',
         'model' => 'Model',
+        'requestId' => 'RequestId',
         'success' => 'Success',
     ];
 
@@ -66,6 +72,10 @@ class CheckSmsVerifyCodeResponseBody extends Model
 
         if (null !== $this->model) {
             $res['Model'] = null !== $this->model ? $this->model->toArray($noStream) : $this->model;
+        }
+
+        if (null !== $this->requestId) {
+            $res['RequestId'] = $this->requestId;
         }
 
         if (null !== $this->success) {
@@ -97,6 +107,10 @@ class CheckSmsVerifyCodeResponseBody extends Model
 
         if (isset($map['Model'])) {
             $model->model = model_::fromMap($map['Model']);
+        }
+
+        if (isset($map['RequestId'])) {
+            $model->requestId = $map['RequestId'];
         }
 
         if (isset($map['Success'])) {

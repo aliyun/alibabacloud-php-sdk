@@ -24,24 +24,9 @@ class CheckSmsVerifyCodeRequest extends Model
     public $outId;
 
     /**
-     * @var int
-     */
-    public $ownerId;
-
-    /**
      * @var string
      */
     public $phoneNumber;
-
-    /**
-     * @var string
-     */
-    public $resourceOwnerAccount;
-
-    /**
-     * @var int
-     */
-    public $resourceOwnerId;
 
     /**
      * @var string
@@ -56,10 +41,7 @@ class CheckSmsVerifyCodeRequest extends Model
         'caseAuthPolicy' => 'CaseAuthPolicy',
         'countryCode' => 'CountryCode',
         'outId' => 'OutId',
-        'ownerId' => 'OwnerId',
         'phoneNumber' => 'PhoneNumber',
-        'resourceOwnerAccount' => 'ResourceOwnerAccount',
-        'resourceOwnerId' => 'ResourceOwnerId',
         'schemeName' => 'SchemeName',
         'verifyCode' => 'VerifyCode',
     ];
@@ -84,20 +66,8 @@ class CheckSmsVerifyCodeRequest extends Model
             $res['OutId'] = $this->outId;
         }
 
-        if (null !== $this->ownerId) {
-            $res['OwnerId'] = $this->ownerId;
-        }
-
         if (null !== $this->phoneNumber) {
             $res['PhoneNumber'] = $this->phoneNumber;
-        }
-
-        if (null !== $this->resourceOwnerAccount) {
-            $res['ResourceOwnerAccount'] = $this->resourceOwnerAccount;
-        }
-
-        if (null !== $this->resourceOwnerId) {
-            $res['ResourceOwnerId'] = $this->resourceOwnerId;
         }
 
         if (null !== $this->schemeName) {
@@ -131,20 +101,8 @@ class CheckSmsVerifyCodeRequest extends Model
             $model->outId = $map['OutId'];
         }
 
-        if (isset($map['OwnerId'])) {
-            $model->ownerId = $map['OwnerId'];
-        }
-
         if (isset($map['PhoneNumber'])) {
             $model->phoneNumber = $map['PhoneNumber'];
-        }
-
-        if (isset($map['ResourceOwnerAccount'])) {
-            $model->resourceOwnerAccount = $map['ResourceOwnerAccount'];
-        }
-
-        if (isset($map['ResourceOwnerId'])) {
-            $model->resourceOwnerId = $map['ResourceOwnerId'];
         }
 
         if (isset($map['SchemeName'])) {
