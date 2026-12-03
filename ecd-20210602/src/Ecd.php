@@ -14,6 +14,8 @@ use AlibabaCloud\SDK\Ecd\V20210602\Models\GetOssStsTokenRequest;
 use AlibabaCloud\SDK\Ecd\V20210602\Models\GetOssStsTokenResponse;
 use AlibabaCloud\SDK\Ecd\V20210602\Models\GetParseProgressRequest;
 use AlibabaCloud\SDK\Ecd\V20210602\Models\GetParseProgressResponse;
+use AlibabaCloud\SDK\Ecd\V20210602\Models\ListGlobalDesktopRuleRelRequest;
+use AlibabaCloud\SDK\Ecd\V20210602\Models\ListGlobalDesktopRuleRelResponse;
 use AlibabaCloud\SDK\Ecd\V20210602\Models\ListSecureSkillIdentitiesRequest;
 use AlibabaCloud\SDK\Ecd\V20210602\Models\ListSecureSkillIdentitiesResponse;
 use AlibabaCloud\SDK\Ecd\V20210602\Models\ListSkillAuthedIdentitiesRequest;
@@ -30,6 +32,7 @@ use AlibabaCloud\SDK\Ecd\V20210602\Models\SetIdentitySkillSecurityRequest;
 use AlibabaCloud\SDK\Ecd\V20210602\Models\SetIdentitySkillSecurityResponse;
 use AlibabaCloud\SDK\Ecd\V20210602\Models\SetTenantSkillEnabledRequest;
 use AlibabaCloud\SDK\Ecd\V20210602\Models\SetTenantSkillEnabledResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -40,6 +43,9 @@ class Ecd extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'ecd';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('ecd', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -169,7 +175,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Deletes skills in batches.
+     * Deletes multiple skills.
      *
      * @param request - DeleteTenantSkillsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -212,7 +218,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Deletes skills in batches.
+     * Deletes multiple skills.
      *
      * @param request - DeleteTenantSkillsRequest
      *
@@ -230,10 +236,10 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Retrieves a temporary OSS token for authentication.
+     * Retrieves temporary OSS token credentials.
      *
      * @remarks
-     * The obtained SecurityToken is valid for 15 minutes.
+     * The retrieved SecurityToken is valid for 15 minutes.
      *
      * @param request - GetOssStsTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -272,10 +278,10 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Retrieves a temporary OSS token for authentication.
+     * Retrieves temporary OSS token credentials.
      *
      * @remarks
-     * The obtained SecurityToken is valid for 15 minutes.
+     * The retrieved SecurityToken is valid for 15 minutes.
      *
      * @param request - GetOssStsTokenRequest
      *
@@ -356,10 +362,103 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the list of identities for which security policies are enabled.
+     * Queries a list of cloud desktops based on application control rules.
+     *
+     * @param request - ListGlobalDesktopRuleRelRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListGlobalDesktopRuleRelResponse
+     *
+     * @param ListGlobalDesktopRuleRelRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return ListGlobalDesktopRuleRelResponse
+     */
+    public function listGlobalDesktopRuleRelWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->bizRegionId) {
+            @$body['BizRegionId'] = $request->bizRegionId;
+        }
+
+        if (null !== $request->bound) {
+            @$body['Bound'] = $request->bound;
+        }
+
+        if (null !== $request->businessChannel) {
+            @$body['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->desktopId) {
+            @$body['DesktopId'] = $request->desktopId;
+        }
+
+        if (null !== $request->desktopName) {
+            @$body['DesktopName'] = $request->desktopName;
+        }
+
+        if (null !== $request->desktopStatus) {
+            @$body['DesktopStatus'] = $request->desktopStatus;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$body['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->ruleId) {
+            @$body['RuleId'] = $request->ruleId;
+        }
+
+        if (null !== $request->ruleType) {
+            @$body['RuleType'] = $request->ruleType;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListGlobalDesktopRuleRel',
+            'version' => '2021-06-02',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListGlobalDesktopRuleRelResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries a list of cloud desktops based on application control rules.
+     *
+     * @param request - ListGlobalDesktopRuleRelRequest
+     *
+     * @returns ListGlobalDesktopRuleRelResponse
+     *
+     * @param ListGlobalDesktopRuleRelRequest $request
+     *
+     * @return ListGlobalDesktopRuleRelResponse
+     */
+    public function listGlobalDesktopRuleRel($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listGlobalDesktopRuleRelWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the identities for which security policies are enabled.
      *
      * @remarks
-     * The resource type supports only cloud computers.
+     * Only cloud desktops are supported as the resource type.
      *
      * @param request - ListSecureSkillIdentitiesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -406,10 +505,10 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the list of identities for which security policies are enabled.
+     * Queries the identities for which security policies are enabled.
      *
      * @remarks
-     * The resource type supports only cloud computers.
+     * Only cloud desktops are supported as the resource type.
      *
      * @param request - ListSecureSkillIdentitiesRequest
      *
@@ -430,7 +529,7 @@ class Ecd extends OpenApiClient
      * Queries the list of identities authorized for a skill.
      *
      * @remarks
-     * Authorized objects support only cloud computers.
+     * Only cloud computers are supported as authorized objects.
      *
      * @param request - ListSkillAuthedIdentitiesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -484,7 +583,7 @@ class Ecd extends OpenApiClient
      * Queries the list of identities authorized for a skill.
      *
      * @remarks
-     * Authorized objects support only cloud computers.
+     * Only cloud computers are supported as authorized objects.
      *
      * @param request - ListSkillAuthedIdentitiesRequest
      *
@@ -502,7 +601,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the list of skills.
+     * Queries a list of skills.
      *
      * @param request - ListSkillsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -561,7 +660,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the list of skills.
+     * Queries a list of skills.
      *
      * @param request - ListSkillsRequest
      *
@@ -582,12 +681,12 @@ class Ecd extends OpenApiClient
      * Performs a paging query of desktop applications visible to the current tenant, with support for filtering by application name and source.
      *
      * @remarks
-     * The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.
-     * - **Application identity**: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.
+     * The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.
+     * - **Application identity**: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.
      * - **Authorization scope**: DistributeType is used together with AuthType. For example, `AuthType=auth_type_user` and `DistributeType=ALL` indicate that the application is allocated to all users on a per-user dimension.
      * - **Auto-installation**: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.
      * - **Partial auto-installation**: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.
-     * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.
+     * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.
      * - **Optional information**: Information such as timestamps may be empty.
      * - **Compatibility handling**: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.
      *
@@ -607,6 +706,10 @@ class Ecd extends OpenApiClient
         $query = [];
         if (null !== $request->keyName) {
             @$query['KeyName'] = $request->keyName;
+        }
+
+        if (null !== $request->osType) {
+            @$query['OsType'] = $request->osType;
         }
 
         if (null !== $request->pageNumber) {
@@ -643,12 +746,12 @@ class Ecd extends OpenApiClient
      * Performs a paging query of desktop applications visible to the current tenant, with support for filtering by application name and source.
      *
      * @remarks
-     * The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.
-     * - **Application identity**: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.
+     * The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.
+     * - **Application identity**: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.
      * - **Authorization scope**: DistributeType is used together with AuthType. For example, `AuthType=auth_type_user` and `DistributeType=ALL` indicate that the application is allocated to all users on a per-user dimension.
      * - **Auto-installation**: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.
      * - **Partial auto-installation**: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.
-     * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.
+     * - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.
      * - **Optional information**: Information such as timestamps may be empty.
      * - **Compatibility handling**: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.
      *
@@ -729,10 +832,10 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Sets skill permissions for an identity.
+     * Configures skill authorization for identities.
      *
      * @remarks
-     * The authorized object supports only cloud computers.
+     * Only cloud computers are supported as authorization objects.
      *
      * @param request - SetIdentitySkillAuthRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -787,10 +890,10 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Sets skill permissions for an identity.
+     * Configures skill authorization for identities.
      *
      * @remarks
-     * The authorized object supports only cloud computers.
+     * Only cloud computers are supported as authorization objects.
      *
      * @param request - SetIdentitySkillAuthRequest
      *
@@ -808,7 +911,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Sets the security policy for identity skills.
+     * Configures the identity skill security policy.
      *
      * @remarks
      * The resource type supports only cloud computers.
@@ -858,7 +961,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Sets the security policy for identity skills.
+     * Configures the identity skill security policy.
      *
      * @remarks
      * The resource type supports only cloud computers.
@@ -879,7 +982,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Sets the enabling status of skills at the tenant level.
+     * Sets the enablement status of skills for a tenant.
      *
      * @param request - SetTenantSkillEnabledRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -926,7 +1029,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Sets the enabling status of skills at the tenant level.
+     * Sets the enablement status of skills for a tenant.
      *
      * @param request - SetTenantSkillEnabledRequest
      *

@@ -14,6 +14,11 @@ class ListTenantAppRequest extends Model
     public $keyName;
 
     /**
+     * @var string
+     */
+    public $osType;
+
+    /**
      * @var int
      */
     public $pageNumber;
@@ -29,6 +34,7 @@ class ListTenantAppRequest extends Model
     public $sourceType;
     protected $_name = [
         'keyName' => 'KeyName',
+        'osType' => 'OsType',
         'pageNumber' => 'PageNumber',
         'pageSize' => 'PageSize',
         'sourceType' => 'SourceType',
@@ -44,6 +50,10 @@ class ListTenantAppRequest extends Model
         $res = [];
         if (null !== $this->keyName) {
             $res['KeyName'] = $this->keyName;
+        }
+
+        if (null !== $this->osType) {
+            $res['OsType'] = $this->osType;
         }
 
         if (null !== $this->pageNumber) {
@@ -71,6 +81,10 @@ class ListTenantAppRequest extends Model
         $model = new self();
         if (isset($map['KeyName'])) {
             $model->keyName = $map['KeyName'];
+        }
+
+        if (isset($map['OsType'])) {
+            $model->osType = $map['OsType'];
         }
 
         if (isset($map['PageNumber'])) {

@@ -224,6 +224,11 @@ class data extends Model
     public $originalPrice;
 
     /**
+     * @var string[]
+     */
+    public $osDistributions;
+
+    /**
      * @var string
      */
     public $osType;
@@ -406,6 +411,7 @@ class data extends Model
         'name' => 'Name',
         'originAppType' => 'OriginAppType',
         'originalPrice' => 'OriginalPrice',
+        'osDistributions' => 'OsDistributions',
         'osType' => 'OsType',
         'ownerOs' => 'OwnerOs',
         'paymentType' => 'PaymentType',
@@ -443,6 +449,9 @@ class data extends Model
         }
         if (\is_array($this->appTag)) {
             Model::validateArray($this->appTag);
+        }
+        if (\is_array($this->osDistributions)) {
+            Model::validateArray($this->osDistributions);
         }
         if (\is_array($this->userTag)) {
             Model::validateArray($this->userTag);
@@ -637,6 +646,17 @@ class data extends Model
 
         if (null !== $this->originalPrice) {
             $res['OriginalPrice'] = $this->originalPrice;
+        }
+
+        if (null !== $this->osDistributions) {
+            if (\is_array($this->osDistributions)) {
+                $res['OsDistributions'] = [];
+                $n1 = 0;
+                foreach ($this->osDistributions as $item1) {
+                    $res['OsDistributions'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->osType) {
@@ -953,6 +973,17 @@ class data extends Model
 
         if (isset($map['OriginalPrice'])) {
             $model->originalPrice = $map['OriginalPrice'];
+        }
+
+        if (isset($map['OsDistributions'])) {
+            if (!empty($map['OsDistributions'])) {
+                $model->osDistributions = [];
+                $n1 = 0;
+                foreach ($map['OsDistributions'] as $item1) {
+                    $model->osDistributions[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['OsType'])) {

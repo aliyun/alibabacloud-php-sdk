@@ -1,3 +1,9 @@
+2026-12-03 Version: 1.2.0
+- Support API ListGlobalDesktopRuleRel.
+- Update API ListTenantApp: add request parameters OsType.
+- Update API ListTenantApp: add response parameters Body.Data.$.OsDistributions.
+
+
 2026-09-07 Version: 1.1.0
 - Support API ListTenantApp.
 - Update API ListSkills: add request parameters TagCodes.
