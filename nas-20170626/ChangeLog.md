@@ -1,3 +1,9 @@
+2026-12-03 Version: 3.8.0
+- Support API DescribePrice.
+- Support API DescribeSpecifications.
+- Update API DescribeDataFlowTasks: add response parameters Body.TaskInfo.$.ProgressStats.ScanFinished.
+
+
 2026-11-27 Version: 3.7.6
 - Update API CreateDir: add request parameters DryRun.
 - Update API DeleteFileSystem: add request parameters DryRun.

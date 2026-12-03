@@ -47,6 +47,11 @@ class progressStats extends Model
      * @var int
      */
     public $remainTime;
+
+    /**
+     * @var bool
+     */
+    public $scanFinished;
     protected $_name = [
         'actualBytes' => 'ActualBytes',
         'actualFiles' => 'ActualFiles',
@@ -56,6 +61,7 @@ class progressStats extends Model
         'filesDone' => 'FilesDone',
         'filesTotal' => 'FilesTotal',
         'remainTime' => 'RemainTime',
+        'scanFinished' => 'ScanFinished',
     ];
 
     public function validate()
@@ -96,6 +102,10 @@ class progressStats extends Model
 
         if (null !== $this->remainTime) {
             $res['RemainTime'] = $this->remainTime;
+        }
+
+        if (null !== $this->scanFinished) {
+            $res['ScanFinished'] = $this->scanFinished;
         }
 
         return $res;
@@ -139,6 +149,10 @@ class progressStats extends Model
 
         if (isset($map['RemainTime'])) {
             $model->remainTime = $map['RemainTime'];
+        }
+
+        if (isset($map['ScanFinished'])) {
+            $model->scanFinished = $map['ScanFinished'];
         }
 
         return $model;
