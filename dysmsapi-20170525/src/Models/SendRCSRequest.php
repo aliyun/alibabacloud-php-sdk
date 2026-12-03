@@ -11,6 +11,11 @@ class SendRCSRequest extends Model
     /**
      * @var string
      */
+    public $fallbackStrategy;
+
+    /**
+     * @var string
+     */
     public $outId;
 
     /**
@@ -33,6 +38,7 @@ class SendRCSRequest extends Model
      */
     public $templateParam;
     protected $_name = [
+        'fallbackStrategy' => 'FallbackStrategy',
         'outId' => 'OutId',
         'phoneNumbers' => 'PhoneNumbers',
         'signName' => 'SignName',
@@ -48,6 +54,10 @@ class SendRCSRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->fallbackStrategy) {
+            $res['FallbackStrategy'] = $this->fallbackStrategy;
+        }
+
         if (null !== $this->outId) {
             $res['OutId'] = $this->outId;
         }
@@ -79,6 +89,10 @@ class SendRCSRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['FallbackStrategy'])) {
+            $model->fallbackStrategy = $map['FallbackStrategy'];
+        }
+
         if (isset($map['OutId'])) {
             $model->outId = $map['OutId'];
         }
