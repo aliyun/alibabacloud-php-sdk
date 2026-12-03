@@ -106,6 +106,16 @@ class UpdateDetectionRuleRequest extends Model
     /**
      * @var string
      */
+    public $detectionRuleTemplateId;
+
+    /**
+     * @var string
+     */
+    public $detectionRuleTemplateVersion;
+
+    /**
+     * @var string
+     */
     public $detectionRuleType;
 
     /**
@@ -156,6 +166,11 @@ class UpdateDetectionRuleRequest extends Model
     /**
      * @var int
      */
+    public $roleFor;
+
+    /**
+     * @var int
+     */
     public $scheduleBeginTime;
 
     /**
@@ -202,6 +217,8 @@ class UpdateDetectionRuleRequest extends Model
         'detectionRuleId' => 'DetectionRuleId',
         'detectionRuleName' => 'DetectionRuleName',
         'detectionRuleStatus' => 'DetectionRuleStatus',
+        'detectionRuleTemplateId' => 'DetectionRuleTemplateId',
+        'detectionRuleTemplateVersion' => 'DetectionRuleTemplateVersion',
         'detectionRuleType' => 'DetectionRuleType',
         'entityMappings' => 'EntityMappings',
         'incidentAggregationExpression' => 'IncidentAggregationExpression',
@@ -212,6 +229,7 @@ class UpdateDetectionRuleRequest extends Model
         'playbookParameters' => 'PlaybookParameters',
         'playbookUuid' => 'PlaybookUuid',
         'regionId' => 'RegionId',
+        'roleFor' => 'RoleFor',
         'scheduleBeginTime' => 'ScheduleBeginTime',
         'scheduleExpression' => 'ScheduleExpression',
         'scheduleMaxRetries' => 'ScheduleMaxRetries',
@@ -304,6 +322,14 @@ class UpdateDetectionRuleRequest extends Model
             $res['DetectionRuleStatus'] = $this->detectionRuleStatus;
         }
 
+        if (null !== $this->detectionRuleTemplateId) {
+            $res['DetectionRuleTemplateId'] = $this->detectionRuleTemplateId;
+        }
+
+        if (null !== $this->detectionRuleTemplateVersion) {
+            $res['DetectionRuleTemplateVersion'] = $this->detectionRuleTemplateVersion;
+        }
+
         if (null !== $this->detectionRuleType) {
             $res['DetectionRuleType'] = $this->detectionRuleType;
         }
@@ -342,6 +368,10 @@ class UpdateDetectionRuleRequest extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->roleFor) {
+            $res['RoleFor'] = $this->roleFor;
         }
 
         if (null !== $this->scheduleBeginTime) {
@@ -455,6 +485,14 @@ class UpdateDetectionRuleRequest extends Model
             $model->detectionRuleStatus = $map['DetectionRuleStatus'];
         }
 
+        if (isset($map['DetectionRuleTemplateId'])) {
+            $model->detectionRuleTemplateId = $map['DetectionRuleTemplateId'];
+        }
+
+        if (isset($map['DetectionRuleTemplateVersion'])) {
+            $model->detectionRuleTemplateVersion = $map['DetectionRuleTemplateVersion'];
+        }
+
         if (isset($map['DetectionRuleType'])) {
             $model->detectionRuleType = $map['DetectionRuleType'];
         }
@@ -493,6 +531,10 @@ class UpdateDetectionRuleRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['RoleFor'])) {
+            $model->roleFor = $map['RoleFor'];
         }
 
         if (isset($map['ScheduleBeginTime'])) {

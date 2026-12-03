@@ -1,3 +1,11 @@
+2026-12-03 Version: 2.8.3
+- Update API ListDetectionRules: add response parameters Body.DetectionRules.$.DetectionRuleTemplateId.
+- Update API ListDetectionRules: add response parameters Body.DetectionRules.$.DetectionRuleTemplateVersion.
+- Update API UpdateDetectionRule: add request parameters DetectionRuleTemplateId.
+- Update API UpdateDetectionRule: add request parameters DetectionRuleTemplateVersion.
+- Update API UpdateDetectionRule: add request parameters RoleFor.
+
+
 2026-11-25 Version: 2.8.2
 - Update API GetDataStorage: add request parameters WithAutoKeyDetect.
 - Update API GetDataStorage: add response parameters Body.Data.NormalizationLogStores.$.AutoKeyDetect.
