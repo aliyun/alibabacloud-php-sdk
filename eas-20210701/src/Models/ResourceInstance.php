@@ -80,6 +80,11 @@ class ResourceInstance extends Model
     public $instanceStatus;
 
     /**
+     * @var string
+     */
+    public $instanceSystemDiskPerformanceLevel;
+
+    /**
      * @var int
      */
     public $instanceSystemDiskSize;
@@ -158,6 +163,7 @@ class ResourceInstance extends Model
         'instanceName' => 'InstanceName',
         'instancePhase' => 'InstancePhase',
         'instanceStatus' => 'InstanceStatus',
+        'instanceSystemDiskPerformanceLevel' => 'InstanceSystemDiskPerformanceLevel',
         'instanceSystemDiskSize' => 'InstanceSystemDiskSize',
         'instanceTenantIp' => 'InstanceTenantIp',
         'instanceType' => 'InstanceType',
@@ -238,6 +244,10 @@ class ResourceInstance extends Model
 
         if (null !== $this->instanceStatus) {
             $res['InstanceStatus'] = $this->instanceStatus;
+        }
+
+        if (null !== $this->instanceSystemDiskPerformanceLevel) {
+            $res['InstanceSystemDiskPerformanceLevel'] = $this->instanceSystemDiskPerformanceLevel;
         }
 
         if (null !== $this->instanceSystemDiskSize) {
@@ -364,6 +374,10 @@ class ResourceInstance extends Model
 
         if (isset($map['InstanceStatus'])) {
             $model->instanceStatus = $map['InstanceStatus'];
+        }
+
+        if (isset($map['InstanceSystemDiskPerformanceLevel'])) {
+            $model->instanceSystemDiskPerformanceLevel = $map['InstanceSystemDiskPerformanceLevel'];
         }
 
         if (isset($map['InstanceSystemDiskSize'])) {

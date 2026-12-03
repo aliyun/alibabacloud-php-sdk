@@ -34,6 +34,11 @@ class CreateResourceInstancesRequest extends Model
     public $labels;
 
     /**
+     * @var string
+     */
+    public $systemDiskPerformanceLevel;
+
+    /**
      * @var int
      */
     public $systemDiskSize;
@@ -53,6 +58,7 @@ class CreateResourceInstancesRequest extends Model
         'ecsInstanceCount' => 'EcsInstanceCount',
         'ecsInstanceType' => 'EcsInstanceType',
         'labels' => 'Labels',
+        'systemDiskPerformanceLevel' => 'SystemDiskPerformanceLevel',
         'systemDiskSize' => 'SystemDiskSize',
         'userData' => 'UserData',
         'zone' => 'Zone',
@@ -92,6 +98,10 @@ class CreateResourceInstancesRequest extends Model
                     $res['Labels'][$key1] = $value1;
                 }
             }
+        }
+
+        if (null !== $this->systemDiskPerformanceLevel) {
+            $res['SystemDiskPerformanceLevel'] = $this->systemDiskPerformanceLevel;
         }
 
         if (null !== $this->systemDiskSize) {
@@ -140,6 +150,10 @@ class CreateResourceInstancesRequest extends Model
                     $model->labels[$key1] = $value1;
                 }
             }
+        }
+
+        if (isset($map['SystemDiskPerformanceLevel'])) {
+            $model->systemDiskPerformanceLevel = $map['SystemDiskPerformanceLevel'];
         }
 
         if (isset($map['SystemDiskSize'])) {

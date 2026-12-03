@@ -16,6 +16,11 @@ class UpdateResourceInstanceRequest extends Model
     /**
      * @var string
      */
+    public $newDiskPerformanceLevel;
+
+    /**
+     * @var string
+     */
     public $newDiskSize;
 
     /**
@@ -24,6 +29,7 @@ class UpdateResourceInstanceRequest extends Model
     public $reason;
     protected $_name = [
         'action' => 'Action',
+        'newDiskPerformanceLevel' => 'NewDiskPerformanceLevel',
         'newDiskSize' => 'NewDiskSize',
         'reason' => 'Reason',
     ];
@@ -38,6 +44,10 @@ class UpdateResourceInstanceRequest extends Model
         $res = [];
         if (null !== $this->action) {
             $res['Action'] = $this->action;
+        }
+
+        if (null !== $this->newDiskPerformanceLevel) {
+            $res['NewDiskPerformanceLevel'] = $this->newDiskPerformanceLevel;
         }
 
         if (null !== $this->newDiskSize) {
@@ -61,6 +71,10 @@ class UpdateResourceInstanceRequest extends Model
         $model = new self();
         if (isset($map['Action'])) {
             $model->action = $map['Action'];
+        }
+
+        if (isset($map['NewDiskPerformanceLevel'])) {
+            $model->newDiskPerformanceLevel = $map['NewDiskPerformanceLevel'];
         }
 
         if (isset($map['NewDiskSize'])) {

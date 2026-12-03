@@ -50,6 +50,11 @@ class CreateResourceRequest extends Model
     public $selfManagedResourceOptions;
 
     /**
+     * @var string
+     */
+    public $systemDiskPerformanceLevel;
+
+    /**
      * @var int
      */
     public $systemDiskSize;
@@ -72,6 +77,7 @@ class CreateResourceRequest extends Model
         'resourceName' => 'ResourceName',
         'resourceType' => 'ResourceType',
         'selfManagedResourceOptions' => 'SelfManagedResourceOptions',
+        'systemDiskPerformanceLevel' => 'SystemDiskPerformanceLevel',
         'systemDiskSize' => 'SystemDiskSize',
         'usageMode' => 'UsageMode',
         'zone' => 'Zone',
@@ -126,6 +132,10 @@ class CreateResourceRequest extends Model
 
         if (null !== $this->selfManagedResourceOptions) {
             $res['SelfManagedResourceOptions'] = null !== $this->selfManagedResourceOptions ? $this->selfManagedResourceOptions->toArray($noStream) : $this->selfManagedResourceOptions;
+        }
+
+        if (null !== $this->systemDiskPerformanceLevel) {
+            $res['SystemDiskPerformanceLevel'] = $this->systemDiskPerformanceLevel;
         }
 
         if (null !== $this->systemDiskSize) {
@@ -186,6 +196,10 @@ class CreateResourceRequest extends Model
 
         if (isset($map['SelfManagedResourceOptions'])) {
             $model->selfManagedResourceOptions = selfManagedResourceOptions::fromMap($map['SelfManagedResourceOptions']);
+        }
+
+        if (isset($map['SystemDiskPerformanceLevel'])) {
+            $model->systemDiskPerformanceLevel = $map['SystemDiskPerformanceLevel'];
         }
 
         if (isset($map['SystemDiskSize'])) {

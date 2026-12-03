@@ -66,6 +66,11 @@ class ListResourceInstancesRequest extends Model
     /**
      * @var string
      */
+    public $systemDiskPerformanceLevel;
+
+    /**
+     * @var string
+     */
     public $zone;
     protected $_name = [
         'chargeType' => 'ChargeType',
@@ -79,6 +84,7 @@ class ListResourceInstancesRequest extends Model
         'pageNumber' => 'PageNumber',
         'pageSize' => 'PageSize',
         'sort' => 'Sort',
+        'systemDiskPerformanceLevel' => 'SystemDiskPerformanceLevel',
         'zone' => 'Zone',
     ];
 
@@ -140,6 +146,10 @@ class ListResourceInstancesRequest extends Model
 
         if (null !== $this->sort) {
             $res['Sort'] = $this->sort;
+        }
+
+        if (null !== $this->systemDiskPerformanceLevel) {
+            $res['SystemDiskPerformanceLevel'] = $this->systemDiskPerformanceLevel;
         }
 
         if (null !== $this->zone) {
@@ -204,6 +214,10 @@ class ListResourceInstancesRequest extends Model
 
         if (isset($map['Sort'])) {
             $model->sort = $map['Sort'];
+        }
+
+        if (isset($map['SystemDiskPerformanceLevel'])) {
+            $model->systemDiskPerformanceLevel = $map['SystemDiskPerformanceLevel'];
         }
 
         if (isset($map['Zone'])) {

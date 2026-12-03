@@ -1,3 +1,10 @@
+2026-12-03 Version: 7.11.2
+- Update API CreateResource: add request parameters body.SystemDiskPerformanceLevel.
+- Update API CreateResourceInstances: add request parameters body.SystemDiskPerformanceLevel.
+- Update API ListResourceInstances: add request parameters SystemDiskPerformanceLevel.
+- Update API UpdateResourceInstance: add request parameters body.NewDiskPerformanceLevel.
+
+
 2026-11-23 Version: 7.11.1
 - Update API CreateGateway: add request parameters body.WorkspaceId.
 - Update API DescribeGateway: add response parameters Body.IdleTimeout.
