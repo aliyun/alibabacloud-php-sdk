@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class executionConfig extends Model
 {
     /**
+     * @var float
+     */
+    public $clarificationTendency;
+
+    /**
      * @var bool
      */
     public $forbiddenAppendDataSource;
@@ -33,6 +38,7 @@ class executionConfig extends Model
      */
     public $skipWebReportConfirm;
     protected $_name = [
+        'clarificationTendency' => 'ClarificationTendency',
         'forbiddenAppendDataSource' => 'ForbiddenAppendDataSource',
         'skipAskHuman' => 'SkipAskHuman',
         'skipPlan' => 'SkipPlan',
@@ -48,6 +54,10 @@ class executionConfig extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->clarificationTendency) {
+            $res['ClarificationTendency'] = $this->clarificationTendency;
+        }
+
         if (null !== $this->forbiddenAppendDataSource) {
             $res['ForbiddenAppendDataSource'] = $this->forbiddenAppendDataSource;
         }
@@ -79,6 +89,10 @@ class executionConfig extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ClarificationTendency'])) {
+            $model->clarificationTendency = $map['ClarificationTendency'];
+        }
+
         if (isset($map['ForbiddenAppendDataSource'])) {
             $model->forbiddenAppendDataSource = $map['ForbiddenAppendDataSource'];
         }
