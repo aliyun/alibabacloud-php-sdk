@@ -206,7 +206,7 @@ class VoiceNavigator extends OpenApiClient
     }
 
     /**
-     * Auditions a TTS voice.
+     * Previews the text-to-speech (TTS) voice.
      *
      * @param request - AuditTTSVoiceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -289,7 +289,7 @@ class VoiceNavigator extends OpenApiClient
     }
 
     /**
-     * Auditions a TTS voice.
+     * Previews the text-to-speech (TTS) voice.
      *
      * @param request - AuditTTSVoiceRequest
      *
@@ -1843,7 +1843,7 @@ class VoiceNavigator extends OpenApiClient
     }
 
     /**
-     * Lists instances.
+     * Queries a list of instances.
      *
      * @param request - ListChatbotInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1878,7 +1878,7 @@ class VoiceNavigator extends OpenApiClient
     }
 
     /**
-     * Lists instances.
+     * Queries a list of instances.
      *
      * @param request - ListChatbotInstancesRequest
      *
@@ -2063,7 +2063,7 @@ class VoiceNavigator extends OpenApiClient
     }
 
     /**
-     * Queries a paginated list of intelligent navigation instances for the current tenant.
+     * Retrieves a paginated list of intelligent navigation instances for the current tenant.
      *
      * @param request - ListInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2098,7 +2098,7 @@ class VoiceNavigator extends OpenApiClient
     }
 
     /**
-     * Queries a paginated list of intelligent navigation instances for the current tenant.
+     * Retrieves a paginated list of intelligent navigation instances for the current tenant.
      *
      * @param request - ListInstancesRequest
      *
@@ -2320,6 +2320,14 @@ class VoiceNavigator extends OpenApiClient
 
         if (null !== $request->name) {
             @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->sharedConcurrencyEnabled) {
+            @$query['SharedConcurrencyEnabled'] = $request->sharedConcurrencyEnabled;
+        }
+
+        if (null !== $request->sharedHybridConcurrencyEnabled) {
+            @$query['SharedHybridConcurrencyEnabled'] = $request->sharedHybridConcurrencyEnabled;
         }
 
         $req = new OpenApiRequest([

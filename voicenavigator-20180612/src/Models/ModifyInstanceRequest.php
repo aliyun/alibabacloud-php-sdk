@@ -27,11 +27,23 @@ class ModifyInstanceRequest extends Model
      * @var string
      */
     public $name;
+
+    /**
+     * @var bool
+     */
+    public $sharedConcurrencyEnabled;
+
+    /**
+     * @var bool
+     */
+    public $sharedHybridConcurrencyEnabled;
     protected $_name = [
         'concurrency' => 'Concurrency',
         'description' => 'Description',
         'instanceId' => 'InstanceId',
         'name' => 'Name',
+        'sharedConcurrencyEnabled' => 'SharedConcurrencyEnabled',
+        'sharedHybridConcurrencyEnabled' => 'SharedHybridConcurrencyEnabled',
     ];
 
     public function validate()
@@ -56,6 +68,14 @@ class ModifyInstanceRequest extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->sharedConcurrencyEnabled) {
+            $res['SharedConcurrencyEnabled'] = $this->sharedConcurrencyEnabled;
+        }
+
+        if (null !== $this->sharedHybridConcurrencyEnabled) {
+            $res['SharedHybridConcurrencyEnabled'] = $this->sharedHybridConcurrencyEnabled;
         }
 
         return $res;
@@ -83,6 +103,14 @@ class ModifyInstanceRequest extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['SharedConcurrencyEnabled'])) {
+            $model->sharedConcurrencyEnabled = $map['SharedConcurrencyEnabled'];
+        }
+
+        if (isset($map['SharedHybridConcurrencyEnabled'])) {
+            $model->sharedHybridConcurrencyEnabled = $map['SharedHybridConcurrencyEnabled'];
         }
 
         return $model;

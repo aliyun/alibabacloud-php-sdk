@@ -36,6 +36,11 @@ class instances extends Model
     /**
      * @var int
      */
+    public $maxAvailableConcurrency;
+
+    /**
+     * @var int
+     */
     public $modifyTime;
 
     /**
@@ -59,6 +64,16 @@ class instances extends Model
     public $numbers;
 
     /**
+     * @var bool
+     */
+    public $sharedConcurrencyEnabled;
+
+    /**
+     * @var bool
+     */
+    public $sharedHybridConcurrencyEnabled;
+
+    /**
      * @var string
      */
     public $status;
@@ -78,11 +93,14 @@ class instances extends Model
         'createTime' => 'CreateTime',
         'description' => 'Description',
         'instanceId' => 'InstanceId',
+        'maxAvailableConcurrency' => 'MaxAvailableConcurrency',
         'modifyTime' => 'ModifyTime',
         'modifyUserName' => 'ModifyUserName',
         'name' => 'Name',
         'nluServiceParamsJson' => 'NluServiceParamsJson',
         'numbers' => 'Numbers',
+        'sharedConcurrencyEnabled' => 'SharedConcurrencyEnabled',
+        'sharedHybridConcurrencyEnabled' => 'SharedHybridConcurrencyEnabled',
         'status' => 'Status',
         'unionInstanceId' => 'UnionInstanceId',
         'unionSource' => 'UnionSource',
@@ -129,6 +147,10 @@ class instances extends Model
             $res['InstanceId'] = $this->instanceId;
         }
 
+        if (null !== $this->maxAvailableConcurrency) {
+            $res['MaxAvailableConcurrency'] = $this->maxAvailableConcurrency;
+        }
+
         if (null !== $this->modifyTime) {
             $res['ModifyTime'] = $this->modifyTime;
         }
@@ -154,6 +176,14 @@ class instances extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->sharedConcurrencyEnabled) {
+            $res['SharedConcurrencyEnabled'] = $this->sharedConcurrencyEnabled;
+        }
+
+        if (null !== $this->sharedHybridConcurrencyEnabled) {
+            $res['SharedHybridConcurrencyEnabled'] = $this->sharedHybridConcurrencyEnabled;
         }
 
         if (null !== $this->status) {
@@ -206,6 +236,10 @@ class instances extends Model
             $model->instanceId = $map['InstanceId'];
         }
 
+        if (isset($map['MaxAvailableConcurrency'])) {
+            $model->maxAvailableConcurrency = $map['MaxAvailableConcurrency'];
+        }
+
         if (isset($map['ModifyTime'])) {
             $model->modifyTime = $map['ModifyTime'];
         }
@@ -231,6 +265,14 @@ class instances extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['SharedConcurrencyEnabled'])) {
+            $model->sharedConcurrencyEnabled = $map['SharedConcurrencyEnabled'];
+        }
+
+        if (isset($map['SharedHybridConcurrencyEnabled'])) {
+            $model->sharedHybridConcurrencyEnabled = $map['SharedHybridConcurrencyEnabled'];
         }
 
         if (isset($map['Status'])) {

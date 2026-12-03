@@ -36,6 +36,11 @@ class DescribeInstanceResponseBody extends Model
     /**
      * @var int
      */
+    public $maxAvailableConcurrency;
+
+    /**
+     * @var int
+     */
     public $modifyTime;
 
     /**
@@ -59,6 +64,16 @@ class DescribeInstanceResponseBody extends Model
     public $requestId;
 
     /**
+     * @var bool
+     */
+    public $sharedConcurrencyEnabled;
+
+    /**
+     * @var bool
+     */
+    public $sharedHybridConcurrencyEnabled;
+
+    /**
      * @var string
      */
     public $status;
@@ -78,11 +93,14 @@ class DescribeInstanceResponseBody extends Model
         'concurrency' => 'Concurrency',
         'description' => 'Description',
         'instanceId' => 'InstanceId',
+        'maxAvailableConcurrency' => 'MaxAvailableConcurrency',
         'modifyTime' => 'ModifyTime',
         'modifyUserName' => 'ModifyUserName',
         'name' => 'Name',
         'nluServiceParamsJson' => 'NluServiceParamsJson',
         'requestId' => 'RequestId',
+        'sharedConcurrencyEnabled' => 'SharedConcurrencyEnabled',
+        'sharedHybridConcurrencyEnabled' => 'SharedHybridConcurrencyEnabled',
         'status' => 'Status',
         'unionInstanceId' => 'UnionInstanceId',
         'unionSource' => 'UnionSource',
@@ -126,6 +144,10 @@ class DescribeInstanceResponseBody extends Model
             $res['InstanceId'] = $this->instanceId;
         }
 
+        if (null !== $this->maxAvailableConcurrency) {
+            $res['MaxAvailableConcurrency'] = $this->maxAvailableConcurrency;
+        }
+
         if (null !== $this->modifyTime) {
             $res['ModifyTime'] = $this->modifyTime;
         }
@@ -144,6 +166,14 @@ class DescribeInstanceResponseBody extends Model
 
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->sharedConcurrencyEnabled) {
+            $res['SharedConcurrencyEnabled'] = $this->sharedConcurrencyEnabled;
+        }
+
+        if (null !== $this->sharedHybridConcurrencyEnabled) {
+            $res['SharedHybridConcurrencyEnabled'] = $this->sharedHybridConcurrencyEnabled;
         }
 
         if (null !== $this->status) {
@@ -196,6 +226,10 @@ class DescribeInstanceResponseBody extends Model
             $model->instanceId = $map['InstanceId'];
         }
 
+        if (isset($map['MaxAvailableConcurrency'])) {
+            $model->maxAvailableConcurrency = $map['MaxAvailableConcurrency'];
+        }
+
         if (isset($map['ModifyTime'])) {
             $model->modifyTime = $map['ModifyTime'];
         }
@@ -214,6 +248,14 @@ class DescribeInstanceResponseBody extends Model
 
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['SharedConcurrencyEnabled'])) {
+            $model->sharedConcurrencyEnabled = $map['SharedConcurrencyEnabled'];
+        }
+
+        if (isset($map['SharedHybridConcurrencyEnabled'])) {
+            $model->sharedHybridConcurrencyEnabled = $map['SharedHybridConcurrencyEnabled'];
         }
 
         if (isset($map['Status'])) {
