@@ -129,6 +129,11 @@ class scalingGroups extends Model
     public $initCapacity;
 
     /**
+     * @var string
+     */
+    public $instanceStartFailurePolicy;
+
+    /**
      * @var bool
      */
     public $isElasticStrengthInAlarm;
@@ -380,6 +385,7 @@ class scalingGroups extends Model
         'healthCheckType' => 'HealthCheckType',
         'healthCheckTypes' => 'HealthCheckTypes',
         'initCapacity' => 'InitCapacity',
+        'instanceStartFailurePolicy' => 'InstanceStartFailurePolicy',
         'isElasticStrengthInAlarm' => 'IsElasticStrengthInAlarm',
         'launchTemplateId' => 'LaunchTemplateId',
         'launchTemplateOverrides' => 'LaunchTemplateOverrides',
@@ -598,6 +604,10 @@ class scalingGroups extends Model
 
         if (null !== $this->initCapacity) {
             $res['InitCapacity'] = $this->initCapacity;
+        }
+
+        if (null !== $this->instanceStartFailurePolicy) {
+            $res['InstanceStartFailurePolicy'] = $this->instanceStartFailurePolicy;
         }
 
         if (null !== $this->isElasticStrengthInAlarm) {
@@ -972,6 +982,10 @@ class scalingGroups extends Model
 
         if (isset($map['InitCapacity'])) {
             $model->initCapacity = $map['InitCapacity'];
+        }
+
+        if (isset($map['InstanceStartFailurePolicy'])) {
+            $model->instanceStartFailurePolicy = $map['InstanceStartFailurePolicy'];
         }
 
         if (isset($map['IsElasticStrengthInAlarm'])) {

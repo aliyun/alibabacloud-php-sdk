@@ -84,6 +84,11 @@ class ModifyScalingGroupRequest extends Model
     /**
      * @var string
      */
+    public $instanceStartFailurePolicy;
+
+    /**
+     * @var string
+     */
     public $launchTemplateId;
 
     /**
@@ -210,6 +215,7 @@ class ModifyScalingGroupRequest extends Model
         'groupDeletionProtection' => 'GroupDeletionProtection',
         'healthCheckType' => 'HealthCheckType',
         'healthCheckTypes' => 'HealthCheckTypes',
+        'instanceStartFailurePolicy' => 'InstanceStartFailurePolicy',
         'launchTemplateId' => 'LaunchTemplateId',
         'launchTemplateOverrides' => 'LaunchTemplateOverrides',
         'launchTemplateVersion' => 'LaunchTemplateVersion',
@@ -322,6 +328,10 @@ class ModifyScalingGroupRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->instanceStartFailurePolicy) {
+            $res['InstanceStartFailurePolicy'] = $this->instanceStartFailurePolicy;
         }
 
         if (null !== $this->launchTemplateId) {
@@ -509,6 +519,10 @@ class ModifyScalingGroupRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['InstanceStartFailurePolicy'])) {
+            $model->instanceStartFailurePolicy = $map['InstanceStartFailurePolicy'];
         }
 
         if (isset($map['LaunchTemplateId'])) {

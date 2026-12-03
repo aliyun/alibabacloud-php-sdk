@@ -116,6 +116,11 @@ class CreateScalingGroupRequest extends Model
     /**
      * @var string
      */
+    public $instanceStartFailurePolicy;
+
+    /**
+     * @var string
+     */
     public $launchTemplateId;
 
     /**
@@ -287,6 +292,7 @@ class CreateScalingGroupRequest extends Model
         'healthCheckType' => 'HealthCheckType',
         'healthCheckTypes' => 'HealthCheckTypes',
         'instanceId' => 'InstanceId',
+        'instanceStartFailurePolicy' => 'InstanceStartFailurePolicy',
         'launchTemplateId' => 'LaunchTemplateId',
         'launchTemplateOverrides' => 'LaunchTemplateOverrides',
         'launchTemplateVersion' => 'LaunchTemplateVersion',
@@ -462,6 +468,10 @@ class CreateScalingGroupRequest extends Model
 
         if (null !== $this->instanceId) {
             $res['InstanceId'] = $this->instanceId;
+        }
+
+        if (null !== $this->instanceStartFailurePolicy) {
+            $res['InstanceStartFailurePolicy'] = $this->instanceStartFailurePolicy;
         }
 
         if (null !== $this->launchTemplateId) {
@@ -750,6 +760,10 @@ class CreateScalingGroupRequest extends Model
 
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
+        }
+
+        if (isset($map['InstanceStartFailurePolicy'])) {
+            $model->instanceStartFailurePolicy = $map['InstanceStartFailurePolicy'];
         }
 
         if (isset($map['LaunchTemplateId'])) {
