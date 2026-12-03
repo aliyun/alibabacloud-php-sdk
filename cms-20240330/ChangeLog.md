@@ -1,3 +1,12 @@
+2026-12-03 Version: 10.12.1
+- Update API GetEntityPortrait: add response parameters Body.sections.$.factTypes.
+- Update API GetEntityPortrait: add response parameters Body.sections.$.lastMemorySeenAt.
+- Update API GetEntityPortrait: add response parameters Body.sections.$.tags.
+- Update API GetEntityPortraitGraph: add response parameters Body.nodes.$.createdAt.
+- Update API GetEntityPortraitGraph: add response parameters Body.nodes.$.eventDate.
+- Update API GetEntityPortraitGraph: add response parameters Body.nodes.$.occurredEnd.
+
+
 2026-12-01 Version: 10.12.0
 - Support API DeleteEntityPortrait.
 - Support API GetEntityPortrait.

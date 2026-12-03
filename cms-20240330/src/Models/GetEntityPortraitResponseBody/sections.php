@@ -30,9 +30,19 @@ class sections extends Model
     public $extractionStatus;
 
     /**
+     * @var string[]
+     */
+    public $factTypes;
+
+    /**
      * @var bool
      */
     public $isStale;
+
+    /**
+     * @var string
+     */
+    public $lastMemorySeenAt;
 
     /**
      * @var string
@@ -62,28 +72,42 @@ class sections extends Model
     /**
      * @var string[]
      */
+    public $tags;
+
+    /**
+     * @var string[]
+     */
     public $unconsolidatedUpdates;
     protected $_name = [
         'content' => 'content',
         'context' => 'context',
         'dimension' => 'dimension',
         'extractionStatus' => 'extractionStatus',
+        'factTypes' => 'factTypes',
         'isStale' => 'isStale',
+        'lastMemorySeenAt' => 'lastMemorySeenAt',
         'lastRefreshedAt' => 'lastRefreshedAt',
         'name' => 'name',
         'refreshPaused' => 'refreshPaused',
         'sourceDocuments' => 'sourceDocuments',
         'structuredOutput' => 'structuredOutput',
+        'tags' => 'tags',
         'unconsolidatedUpdates' => 'unconsolidatedUpdates',
     ];
 
     public function validate()
     {
+        if (\is_array($this->factTypes)) {
+            Model::validateArray($this->factTypes);
+        }
         if (\is_array($this->sourceDocuments)) {
             Model::validateArray($this->sourceDocuments);
         }
         if (\is_array($this->structuredOutput)) {
             Model::validateArray($this->structuredOutput);
+        }
+        if (\is_array($this->tags)) {
+            Model::validateArray($this->tags);
         }
         if (\is_array($this->unconsolidatedUpdates)) {
             Model::validateArray($this->unconsolidatedUpdates);
@@ -110,8 +134,23 @@ class sections extends Model
             $res['extractionStatus'] = $this->extractionStatus;
         }
 
+        if (null !== $this->factTypes) {
+            if (\is_array($this->factTypes)) {
+                $res['factTypes'] = [];
+                $n1 = 0;
+                foreach ($this->factTypes as $item1) {
+                    $res['factTypes'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->isStale) {
             $res['isStale'] = $this->isStale;
+        }
+
+        if (null !== $this->lastMemorySeenAt) {
+            $res['lastMemorySeenAt'] = $this->lastMemorySeenAt;
         }
 
         if (null !== $this->lastRefreshedAt) {
@@ -142,6 +181,17 @@ class sections extends Model
                 $res['structuredOutput'] = [];
                 foreach ($this->structuredOutput as $key1 => $value1) {
                     $res['structuredOutput'][$key1] = $value1;
+                }
+            }
+        }
+
+        if (null !== $this->tags) {
+            if (\is_array($this->tags)) {
+                $res['tags'] = [];
+                $n1 = 0;
+                foreach ($this->tags as $item1) {
+                    $res['tags'][$n1] = $item1;
+                    ++$n1;
                 }
             }
         }
@@ -184,8 +234,23 @@ class sections extends Model
             $model->extractionStatus = $map['extractionStatus'];
         }
 
+        if (isset($map['factTypes'])) {
+            if (!empty($map['factTypes'])) {
+                $model->factTypes = [];
+                $n1 = 0;
+                foreach ($map['factTypes'] as $item1) {
+                    $model->factTypes[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['isStale'])) {
             $model->isStale = $map['isStale'];
+        }
+
+        if (isset($map['lastMemorySeenAt'])) {
+            $model->lastMemorySeenAt = $map['lastMemorySeenAt'];
         }
 
         if (isset($map['lastRefreshedAt'])) {
@@ -216,6 +281,17 @@ class sections extends Model
                 $model->structuredOutput = [];
                 foreach ($map['structuredOutput'] as $key1 => $value1) {
                     $model->structuredOutput[$key1] = $value1;
+                }
+            }
+        }
+
+        if (isset($map['tags'])) {
+            if (!empty($map['tags'])) {
+                $model->tags = [];
+                $n1 = 0;
+                foreach ($map['tags'] as $item1) {
+                    $model->tags[$n1] = $item1;
+                    ++$n1;
                 }
             }
         }

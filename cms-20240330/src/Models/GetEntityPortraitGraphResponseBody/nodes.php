@@ -16,7 +16,17 @@ class nodes extends Model
     /**
      * @var string
      */
+    public $createdAt;
+
+    /**
+     * @var string
+     */
     public $entities;
+
+    /**
+     * @var string
+     */
+    public $eventDate;
 
     /**
      * @var string
@@ -41,6 +51,11 @@ class nodes extends Model
     /**
      * @var string
      */
+    public $occurredEnd;
+
+    /**
+     * @var string
+     */
     public $occurredStart;
 
     /**
@@ -54,11 +69,14 @@ class nodes extends Model
     public $text;
     protected $_name = [
         'context' => 'context',
+        'createdAt' => 'createdAt',
         'entities' => 'entities',
+        'eventDate' => 'eventDate',
         'factType' => 'factType',
         'id' => 'id',
         'label' => 'label',
         'mentionedAt' => 'mentionedAt',
+        'occurredEnd' => 'occurredEnd',
         'occurredStart' => 'occurredStart',
         'tags' => 'tags',
         'text' => 'text',
@@ -79,8 +97,16 @@ class nodes extends Model
             $res['context'] = $this->context;
         }
 
+        if (null !== $this->createdAt) {
+            $res['createdAt'] = $this->createdAt;
+        }
+
         if (null !== $this->entities) {
             $res['entities'] = $this->entities;
+        }
+
+        if (null !== $this->eventDate) {
+            $res['eventDate'] = $this->eventDate;
         }
 
         if (null !== $this->factType) {
@@ -97,6 +123,10 @@ class nodes extends Model
 
         if (null !== $this->mentionedAt) {
             $res['mentionedAt'] = $this->mentionedAt;
+        }
+
+        if (null !== $this->occurredEnd) {
+            $res['occurredEnd'] = $this->occurredEnd;
         }
 
         if (null !== $this->occurredStart) {
@@ -133,8 +163,16 @@ class nodes extends Model
             $model->context = $map['context'];
         }
 
+        if (isset($map['createdAt'])) {
+            $model->createdAt = $map['createdAt'];
+        }
+
         if (isset($map['entities'])) {
             $model->entities = $map['entities'];
+        }
+
+        if (isset($map['eventDate'])) {
+            $model->eventDate = $map['eventDate'];
         }
 
         if (isset($map['factType'])) {
@@ -151,6 +189,10 @@ class nodes extends Model
 
         if (isset($map['mentionedAt'])) {
             $model->mentionedAt = $map['mentionedAt'];
+        }
+
+        if (isset($map['occurredEnd'])) {
+            $model->occurredEnd = $map['occurredEnd'];
         }
 
         if (isset($map['occurredStart'])) {
