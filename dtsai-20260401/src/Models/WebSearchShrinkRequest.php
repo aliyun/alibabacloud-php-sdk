@@ -36,6 +36,11 @@ class WebSearchShrinkRequest extends Model
     /**
      * @var string
      */
+    public $searchEngine;
+
+    /**
+     * @var string
+     */
     public $urlScopeDomains;
 
     /**
@@ -48,6 +53,7 @@ class WebSearchShrinkRequest extends Model
         'query' => 'Query',
         'regionId' => 'RegionId',
         'reservedShrink' => 'Reserved',
+        'searchEngine' => 'SearchEngine',
         'urlScopeDomains' => 'UrlScopeDomains',
         'urlScopeMode' => 'UrlScopeMode',
     ];
@@ -78,6 +84,10 @@ class WebSearchShrinkRequest extends Model
 
         if (null !== $this->reservedShrink) {
             $res['Reserved'] = $this->reservedShrink;
+        }
+
+        if (null !== $this->searchEngine) {
+            $res['SearchEngine'] = $this->searchEngine;
         }
 
         if (null !== $this->urlScopeDomains) {
@@ -117,6 +127,10 @@ class WebSearchShrinkRequest extends Model
 
         if (isset($map['Reserved'])) {
             $model->reservedShrink = $map['Reserved'];
+        }
+
+        if (isset($map['SearchEngine'])) {
+            $model->searchEngine = $map['SearchEngine'];
         }
 
         if (isset($map['UrlScopeDomains'])) {

@@ -36,6 +36,11 @@ class WebSearchRequest extends Model
     /**
      * @var string
      */
+    public $searchEngine;
+
+    /**
+     * @var string
+     */
     public $urlScopeDomains;
 
     /**
@@ -48,6 +53,7 @@ class WebSearchRequest extends Model
         'query' => 'Query',
         'regionId' => 'RegionId',
         'reserved' => 'Reserved',
+        'searchEngine' => 'SearchEngine',
         'urlScopeDomains' => 'UrlScopeDomains',
         'urlScopeMode' => 'UrlScopeMode',
     ];
@@ -86,6 +92,10 @@ class WebSearchRequest extends Model
                     $res['Reserved'][$key1] = $value1;
                 }
             }
+        }
+
+        if (null !== $this->searchEngine) {
+            $res['SearchEngine'] = $this->searchEngine;
         }
 
         if (null !== $this->urlScopeDomains) {
@@ -130,6 +140,10 @@ class WebSearchRequest extends Model
                     $model->reserved[$key1] = $value1;
                 }
             }
+        }
+
+        if (isset($map['SearchEngine'])) {
+            $model->searchEngine = $map['SearchEngine'];
         }
 
         if (isset($map['UrlScopeDomains'])) {
