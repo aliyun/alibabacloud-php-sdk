@@ -1,3 +1,7 @@
+2026-12-03 Version: 5.12.0
+- Support API CreateUserTags.
+
+
 2026-12-01 Version: 5.11.0
 - Support API ApproveFotaImageUpdate.
 - Support API CheckUserTags.

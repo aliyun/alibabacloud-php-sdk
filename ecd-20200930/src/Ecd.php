@@ -145,6 +145,8 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateSubnetRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateSubnetResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateTemplateRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateTemplateResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateUserTagsRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateUserTagsResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateVirtualBridgeRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateVirtualBridgeResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DeleteAutoSnapshotPolicyRequest;
@@ -1469,7 +1471,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 进行镜像fota升级.
+     * Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.
      *
      * @param request - ApproveFotaImageUpdateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1516,7 +1518,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 进行镜像fota升级.
+     * Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.
      *
      * @param request - ApproveFotaImageUpdateRequest
      *
@@ -2386,7 +2388,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Checks whether a user\\"s instance has the specified tag.
+     * Checks whether user instances have the specified tags.
      *
      * @param request - CheckUserTagsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2429,7 +2431,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Checks whether a user\\"s instance has the specified tag.
+     * Checks whether user instances have the specified tags.
      *
      * @param request - CheckUserTagsRequest
      *
@@ -3489,6 +3491,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Creates an Object Storage Service (OSS) bucket for the blind watermarking feature.
+     *
      * @param request - CreateBlindWatermarkBucketRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -3526,6 +3530,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Creates an Object Storage Service (OSS) bucket for the blind watermarking feature.
+     *
      * @param request - CreateBlindWatermarkBucketRequest
      *
      * @returns CreateBlindWatermarkBucketResponse
@@ -6735,7 +6741,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 创建文件传输导出sls配置.
+     * Creates a Simple Log Service configuration for exporting file transfer logs.
      *
      * @param request - CreatePostTransferLogToSlsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6786,7 +6792,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 创建文件传输导出sls配置.
+     * Creates a Simple Log Service configuration for exporting file transfer logs.
      *
      * @param request - CreatePostTransferLogToSlsRequest
      *
@@ -7132,6 +7138,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Creates the service-linked role (SLR) authorization for WUYING Workspace.
+     *
      * @param request - CreateServiceLinkedRoleRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -7169,6 +7177,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Creates the service-linked role (SLR) authorization for WUYING Workspace.
+     *
      * @param request - CreateServiceLinkedRoleRequest
      *
      * @returns CreateServiceLinkedRoleResponse
@@ -7710,6 +7720,67 @@ class Ecd extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createTemplateWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates user tags based on the region ID and tag list.
+     *
+     * @param request - CreateUserTagsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateUserTagsResponse
+     *
+     * @param CreateUserTagsRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return CreateUserTagsResponse
+     */
+    public function createUserTagsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->tags) {
+            @$query['Tags'] = $request->tags;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateUserTags',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateUserTagsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates user tags based on the region ID and tag list.
+     *
+     * @param request - CreateUserTagsRequest
+     *
+     * @returns CreateUserTagsResponse
+     *
+     * @param CreateUserTagsRequest $request
+     *
+     * @return CreateUserTagsResponse
+     */
+    public function createUserTags($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createUserTagsWithOptions($request, $runtime);
     }
 
     /**
@@ -9325,7 +9396,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 删除录屏文件.
+     * Deletes the specified screen recording files based on the region ID and a list of screen recording file names.
      *
      * @param request - DeleteRecordFileRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9368,7 +9439,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 删除录屏文件.
+     * Deletes the specified screen recording files based on the region ID and a list of screen recording file names.
      *
      * @param request - DeleteRecordFileRequest
      *
@@ -9780,7 +9851,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 删除用户标签.
+     * Deletes the specified user tags based on the region ID and tag list.
      *
      * @param request - DeleteUserTagsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9823,7 +9894,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 删除用户标签.
+     * Deletes the specified user tags based on the region ID and tag list.
      *
      * @param request - DeleteUserTagsRequest
      *
@@ -12947,6 +13018,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Queries the remote assistance requests initiated by end users in a specified region and returns the request records for cloud desktops and cloud desktop pools separately.
+     *
      * @param request - DescribeEndUserApplyCoordinateRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -12984,6 +13057,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Queries the remote assistance requests initiated by end users in a specified region and returns the request records for cloud desktops and cloud desktop pools separately.
+     *
      * @param request - DescribeEndUserApplyCoordinateRequest
      *
      * @returns DescribeEndUserApplyCoordinateResponse
@@ -16107,10 +16182,10 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the statistics on the number of different resources by region.
+     * Retrieves resource count statistics by region.
      *
      * @remarks
-     * - This API operation is centralized and can only be called from the Shanghai or Singapore region.
+     * - This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.
      *
      * @param request - DescribeResourceStatisticByRegionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16157,10 +16232,10 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the statistics on the number of different resources by region.
+     * Retrieves resource count statistics by region.
      *
      * @remarks
-     * - This API operation is centralized and can only be called from the Shanghai or Singapore region.
+     * - This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.
      *
      * @param request - DescribeResourceStatisticByRegionRequest
      *
@@ -17146,6 +17221,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Queries the Simple Log Service (SLS) project names based on the Elastic Desktop Service region and the SLS region.
+     *
      * @param request - DescribeUserSlsProjectRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -17187,6 +17264,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Queries the Simple Log Service (SLS) project names based on the Elastic Desktop Service region and the SLS region.
+     *
      * @param request - DescribeUserSlsProjectRequest
      *
      * @returns DescribeUserSlsProjectResponse
@@ -18259,6 +18338,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Enables the delivery configuration for user logs of Elastic Desktop Service.
+     *
      * @param request - EnableDeliveryUserLogRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -18296,6 +18377,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Enables the delivery configuration for user logs of Elastic Desktop Service.
+     *
      * @param request - EnableDeliveryUserLogRequest
      *
      * @returns EnableDeliveryUserLogResponse
@@ -20417,6 +20500,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Migrates Wuying Cloud Computer policies based on the specified objects and target configurations.
+     *
      * @param request - MigratePolicyGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -20458,6 +20543,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Migrates Wuying Cloud Computer policies based on the specified objects and target configurations.
+     *
      * @param request - MigratePolicyGroupRequest
      *
      * @returns MigratePolicyGroupResponse
@@ -23545,7 +23632,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Updates the bandwidth of an Internet access package (to be deprecated).
+     * Modifies the bandwidth of an Internet access package (to be deprecated).
      *
      * @param request - ModifyNetworkPackageRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23592,7 +23679,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Updates the bandwidth of an Internet access package (to be deprecated).
+     * Modifies the bandwidth of an Internet access package (to be deprecated).
      *
      * @param request - ModifyNetworkPackageRequest
      *
@@ -26312,7 +26399,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 批量重启桌面组桌面.
+     * Restarts the cloud desktops in a cloud desktop group based on the region ID and the cloud desktop group ID.
      *
      * @param request - RebootDesktopsInGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -26355,7 +26442,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 批量重启桌面组桌面.
+     * Restarts the cloud desktops in a cloud desktop group based on the region ID and the cloud desktop group ID.
      *
      * @param request - RebootDesktopsInGroupRequest
      *
@@ -28203,7 +28290,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Configures the folder blacklists and whitelists settings for the UPM feature.
+     * Configures the directory blacklists and whitelists for the UPM feature.
      *
      * @param tmpReq - SetUserProfilePathRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -28260,7 +28347,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Configures the folder blacklists and whitelists settings for the UPM feature.
+     * Configures the directory blacklists and whitelists for the UPM feature.
      *
      * @param request - SetUserProfilePathRulesRequest
      *
@@ -28345,7 +28432,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 批量开启桌面组桌面.
+     * Starts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
      *
      * @param request - StartDesktopsInGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -28388,7 +28475,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 批量开启桌面组桌面.
+     * Starts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
      *
      * @param request - StartDesktopsInGroupRequest
      *
@@ -28489,7 +28576,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 批量关闭桌面组桌面.
+     * Stops multiple cloud computers in a specified cloud computer pool in a specified region.
      *
      * @param request - StopDesktopsInGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -28532,7 +28619,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 批量关闭桌面组桌面.
+     * Stops multiple cloud computers in a specified cloud computer pool in a specified region.
      *
      * @param request - StopDesktopsInGroupRequest
      *
@@ -28621,6 +28708,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Stops the log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+     *
      * @param request - StopPostUserAuditLogRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -28658,6 +28747,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Stops the log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+     *
      * @param request - StopPostUserAuditLogRequest
      *
      * @returns StopPostUserAuditLogResponse
@@ -29169,7 +29260,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 设置驱动可用状态
+     * Sets the peripheral driver switch status for a specified driver ownership type.
      *
      * @param request - UpdatePeripheralDriverSwitchStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -29212,7 +29303,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * 设置驱动可用状态
+     * Sets the peripheral driver switch status for a specified driver ownership type.
      *
      * @param request - UpdatePeripheralDriverSwitchStatusRequest
      *
