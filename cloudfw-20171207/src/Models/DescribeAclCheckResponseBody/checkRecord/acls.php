@@ -36,6 +36,11 @@ class acls extends Model
     public $errorMessage;
 
     /**
+     * @var int
+     */
+    public $processEndTime;
+
+    /**
      * @var string
      */
     public $processStatus;
@@ -50,6 +55,7 @@ class acls extends Model
         'aclStatus' => 'AclStatus',
         'actionType' => 'ActionType',
         'errorMessage' => 'ErrorMessage',
+        'processEndTime' => 'ProcessEndTime',
         'processStatus' => 'ProcessStatus',
         'recommendOptions' => 'RecommendOptions',
     ];
@@ -86,6 +92,10 @@ class acls extends Model
 
         if (null !== $this->errorMessage) {
             $res['ErrorMessage'] = $this->errorMessage;
+        }
+
+        if (null !== $this->processEndTime) {
+            $res['ProcessEndTime'] = $this->processEndTime;
         }
 
         if (null !== $this->processStatus) {
@@ -132,6 +142,10 @@ class acls extends Model
 
         if (isset($map['ErrorMessage'])) {
             $model->errorMessage = $map['ErrorMessage'];
+        }
+
+        if (isset($map['ProcessEndTime'])) {
+            $model->processEndTime = $map['ProcessEndTime'];
         }
 
         if (isset($map['ProcessStatus'])) {

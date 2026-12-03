@@ -36,6 +36,11 @@ class records extends Model
     /**
      * @var string
      */
+    public $errorMessage;
+
+    /**
+     * @var string
+     */
     public $lastCheckTime;
 
     /**
@@ -53,6 +58,7 @@ class records extends Model
         'checkName' => 'CheckName',
         'checkStatus' => 'CheckStatus',
         'checkType' => 'CheckType',
+        'errorMessage' => 'ErrorMessage',
         'lastCheckTime' => 'LastCheckTime',
         'level' => 'Level',
         'taskId' => 'TaskId',
@@ -84,6 +90,10 @@ class records extends Model
 
         if (null !== $this->checkType) {
             $res['CheckType'] = $this->checkType;
+        }
+
+        if (null !== $this->errorMessage) {
+            $res['ErrorMessage'] = $this->errorMessage;
         }
 
         if (null !== $this->lastCheckTime) {
@@ -127,6 +137,10 @@ class records extends Model
 
         if (isset($map['CheckType'])) {
             $model->checkType = $map['CheckType'];
+        }
+
+        if (isset($map['ErrorMessage'])) {
+            $model->errorMessage = $map['ErrorMessage'];
         }
 
         if (isset($map['LastCheckTime'])) {

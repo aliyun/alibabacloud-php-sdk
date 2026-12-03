@@ -4834,7 +4834,8 @@ class Cloudfw extends OpenApiClient
      * Deletes a private DNS endpoint.
      *
      * @remarks
-     * Creates a policy to allow, deny, or monitor traffic that passes through a NAT firewall.
+     * Deletes a specified private DNS endpoint.
+     * Specify the private DNS endpoint to delete by using AccessInstanceId and the region where the endpoint resides by using RegionNo.
      *
      * @param request - DeletePrivateDnsEndpointRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4880,7 +4881,8 @@ class Cloudfw extends OpenApiClient
      * Deletes a private DNS endpoint.
      *
      * @remarks
-     * Creates a policy to allow, deny, or monitor traffic that passes through a NAT firewall.
+     * Deletes a specified private DNS endpoint.
+     * Specify the private DNS endpoint to delete by using AccessInstanceId and the region where the endpoint resides by using RegionNo.
      *
      * @param request - DeletePrivateDnsEndpointRequest
      *
@@ -6280,8 +6282,8 @@ class Cloudfw extends OpenApiClient
      * Queries the details of an ACL check.
      *
      * @remarks
-     * ## Rate limit
-     * The rate limit for this API operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
+     * ## QPS limit
+     * The QPS limit per user for this API operation is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
      *
      * @param request - DescribeAclCheckRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6319,8 +6321,8 @@ class Cloudfw extends OpenApiClient
      * Queries the details of an ACL check.
      *
      * @remarks
-     * ## Rate limit
-     * The rate limit for this API operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
+     * ## QPS limit
+     * The QPS limit per user for this API operation is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
      *
      * @param request - DescribeAclCheckRequest
      *
@@ -6399,11 +6401,11 @@ class Cloudfw extends OpenApiClient
     }
 
     /**
-     * Queries ACL check records in batches.
+     * Queries ACL check lists in batches.
      *
      * @remarks
      * ## QPS limit
-     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
+     * The QPS limit per user for this API operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
      *
      * @param request - DescribeAclChecksRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6438,11 +6440,11 @@ class Cloudfw extends OpenApiClient
     }
 
     /**
-     * Queries ACL check records in batches.
+     * Queries ACL check lists in batches.
      *
      * @remarks
      * ## QPS limit
-     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
+     * The QPS limit per user for this API operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
      *
      * @param request - DescribeAclChecksRequest
      *
@@ -8113,9 +8115,9 @@ class Cloudfw extends OpenApiClient
      * Queries the event logs of Cloud Firewall.
      *
      * @remarks
-     * Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned with paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet Border firewall (InternetFirewall) is queried by default. To query the VPC firewall, set FirewallType to VpcFirewall.
-     * ## QPS limit
-     * The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+     * Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.
+     * ## QPS limits
+     * The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.
      *
      * @param request - DescribeEventLogRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8217,9 +8219,9 @@ class Cloudfw extends OpenApiClient
      * Queries the event logs of Cloud Firewall.
      *
      * @remarks
-     * Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned with paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet Border firewall (InternetFirewall) is queried by default. To query the VPC firewall, set FirewallType to VpcFirewall.
-     * ## QPS limit
-     * The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+     * Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.
+     * ## QPS limits
+     * The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.
      *
      * @param request - DescribeEventLogRequest
      *
@@ -8509,11 +8511,11 @@ class Cloudfw extends OpenApiClient
     }
 
     /**
-     * Queries the vSwitches created by the firewall.
+     * Retrieves the vSwitches created by the firewall.
      *
      * @remarks
-     * ### QPS limit
-     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.
+     * ### Rate limit
+     * The rate limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
      *
      * @param request - DescribeFirewallVSwitchRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8584,11 +8586,11 @@ class Cloudfw extends OpenApiClient
     }
 
     /**
-     * Queries the vSwitches created by the firewall.
+     * Retrieves the vSwitches created by the firewall.
      *
      * @remarks
-     * ### QPS limit
-     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.
+     * ### Rate limit
+     * The rate limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
      *
      * @param request - DescribeFirewallVSwitchRequest
      *
@@ -9942,7 +9944,11 @@ class Cloudfw extends OpenApiClient
     }
 
     /**
-     * Queries the top Internet traffic trend charts.
+     * Queries the top trend chart for Internet traffic.
+     *
+     * @remarks
+     * Queries the top trend data for Internet traffic.
+     * **Before you begin**: Ensure that Cloud Firewall is activated for your account before you call this operation. You can call DescribeUserBuyVersion to query the activation status. If the returned UserStatus is true (valid), Cloud Firewall is activated. If UserStatus is false (invalid) or InstanceStatus is free (no valid instance), Cloud Firewall is not activated for the account or the instance has expired. Activate Cloud Firewall before you call this operation.
      *
      * @param request - DescribeInternetTrafficTopRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10029,7 +10035,11 @@ class Cloudfw extends OpenApiClient
     }
 
     /**
-     * Queries the top Internet traffic trend charts.
+     * Queries the top trend chart for Internet traffic.
+     *
+     * @remarks
+     * Queries the top trend data for Internet traffic.
+     * **Before you begin**: Ensure that Cloud Firewall is activated for your account before you call this operation. You can call DescribeUserBuyVersion to query the activation status. If the returned UserStatus is true (valid), Cloud Firewall is activated. If UserStatus is false (invalid) or InstanceStatus is free (no valid instance), Cloud Firewall is not activated for the account or the instance has expired. Activate Cloud Firewall before you call this operation.
      *
      * @param request - DescribeInternetTrafficTopRequest
      *
@@ -20784,12 +20794,12 @@ class Cloudfw extends OpenApiClient
     }
 
     /**
-     * Modifies the priority of an IPv4 access control policy for the Internet firewall. For this type of policy, the source and destination IP addresses are in IPv4 format.
+     * Modifies the priority of an IPv4 access control policy for the Internet Border firewall. IPv4 indicates that the source and destination IP addresses in the policy use the IPv4 format.
      *
      * @remarks
-     * You can call this operation to modify the priority of an IPv4 access control policy for the Internet firewall. This operation does not support modifying the priority of IPv6 access control policies.
+     * This operation is typically used to modify the priority of an IPv4 access control policy for the Internet Border firewall. Modifying the priority of an IPv6 access control policy for the Internet Border firewall by invoking this operation is not supported.
      * ## QPS limit
-     * The queries per second (QPS) limit for this operation is 10 for each user. If you exceed the limit, API calls are throttled, which can affect your business. We recommend that you call this operation within this limit.
+     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
      *
      * @deprecated openAPI ModifyControlPolicyPosition is deprecated, please use Cloudfw::2017-12-07::ModifyControlPolicyPriority instead
      *
@@ -20847,12 +20857,12 @@ class Cloudfw extends OpenApiClient
 
     // Deprecated
     /**
-     * Modifies the priority of an IPv4 access control policy for the Internet firewall. For this type of policy, the source and destination IP addresses are in IPv4 format.
+     * Modifies the priority of an IPv4 access control policy for the Internet Border firewall. IPv4 indicates that the source and destination IP addresses in the policy use the IPv4 format.
      *
      * @remarks
-     * You can call this operation to modify the priority of an IPv4 access control policy for the Internet firewall. This operation does not support modifying the priority of IPv6 access control policies.
+     * This operation is typically used to modify the priority of an IPv4 access control policy for the Internet Border firewall. Modifying the priority of an IPv6 access control policy for the Internet Border firewall by invoking this operation is not supported.
      * ## QPS limit
-     * The queries per second (QPS) limit for this operation is 10 for each user. If you exceed the limit, API calls are throttled, which can affect your business. We recommend that you call this operation within this limit.
+     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
      *
      * @deprecated openAPI ModifyControlPolicyPosition is deprecated, please use Cloudfw::2017-12-07::ModifyControlPolicyPriority instead
      *
