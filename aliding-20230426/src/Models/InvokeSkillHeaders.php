@@ -18,9 +18,21 @@ class InvokeSkillHeaders extends Model
      * @var accountContext
      */
     public $accountContext;
+
+    /**
+     * @var string
+     */
+    public $agentIdentityToken;
+
+    /**
+     * @var string
+     */
+    public $agentProofToken;
     protected $_name = [
         'commonHeaders' => 'commonHeaders',
         'accountContext' => 'AccountContext',
+        'agentIdentityToken' => 'Agent-Identity-Token',
+        'agentProofToken' => 'Agent-Proof-Token',
     ];
 
     public function validate()
@@ -50,6 +62,14 @@ class InvokeSkillHeaders extends Model
             $res['AccountContext'] = null !== $this->accountContext ? $this->accountContext->toArray($noStream) : $this->accountContext;
         }
 
+        if (null !== $this->agentIdentityToken) {
+            $res['Agent-Identity-Token'] = $this->agentIdentityToken;
+        }
+
+        if (null !== $this->agentProofToken) {
+            $res['Agent-Proof-Token'] = $this->agentProofToken;
+        }
+
         return $res;
     }
 
@@ -72,6 +92,14 @@ class InvokeSkillHeaders extends Model
 
         if (isset($map['AccountContext'])) {
             $model->accountContext = accountContext::fromMap($map['AccountContext']);
+        }
+
+        if (isset($map['Agent-Identity-Token'])) {
+            $model->agentIdentityToken = $map['Agent-Identity-Token'];
+        }
+
+        if (isset($map['Agent-Proof-Token'])) {
+            $model->agentProofToken = $map['Agent-Proof-Token'];
         }
 
         return $model;

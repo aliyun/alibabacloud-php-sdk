@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Aliding\V20230426;
 
 use AlibabaCloud\Dara\Models\RuntimeOptions;
+use AlibabaCloud\Dara\Url;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\AddAttendeeHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\AddAttendeeRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\AddAttendeeResponse;
@@ -844,6 +845,9 @@ use AlibabaCloud\SDK\Aliding\V20230426\Models\InvokeContainerHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\InvokeContainerRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\InvokeContainerResponse;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\InvokeContainerShrinkHeaders;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\InvokeDesktopServiceHeaders;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\InvokeDesktopServiceRequest;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\InvokeDesktopServiceResponse;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\InvokePageHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\InvokePageRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\InvokePageResponse;
@@ -18915,6 +18919,110 @@ class Aliding extends OpenApiClient
     }
 
     /**
+     * InvokeDesktopService2.
+     *
+     * @param request - InvokeDesktopServiceRequest
+     * @param headers - InvokeDesktopServiceHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns InvokeDesktopServiceResponse
+     *
+     * @param string                      $serviceCode
+     * @param InvokeDesktopServiceRequest $request
+     * @param InvokeDesktopServiceHeaders $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return InvokeDesktopServiceResponse
+     */
+    public function invokeDesktopServiceWithOptions($serviceCode, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->accountId) {
+            @$query['accountId'] = $request->accountId;
+        }
+
+        if (null !== $request->contentType) {
+            @$query['contentType'] = $request->contentType;
+        }
+
+        if (null !== $request->headerJson) {
+            @$query['headerJson'] = $request->headerJson;
+        }
+
+        if (null !== $request->host) {
+            @$query['host'] = $request->host;
+        }
+
+        if (null !== $request->method) {
+            @$query['method'] = $request->method;
+        }
+
+        if (null !== $request->paramJson) {
+            @$query['paramJson'] = $request->paramJson;
+        }
+
+        if (null !== $request->path) {
+            @$query['path'] = $request->path;
+        }
+
+        if (null !== $request->sandboxId) {
+            @$query['sandboxId'] = $request->sandboxId;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->agentIdentityToken) {
+            @$realHeaders['Agent-Identity-Token'] = '' . $headers->agentIdentityToken;
+        }
+
+        if (null !== $headers->agentProofToken) {
+            @$realHeaders['Agent-Proof-Token'] = '' . $headers->agentProofToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'InvokeDesktopService',
+            'version' => '2023-04-26',
+            'protocol' => 'HTTPS',
+            'pathname' => '/ai/v1/desktop/service/' . Url::percentEncode($serviceCode) . '/invoke',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return InvokeDesktopServiceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * InvokeDesktopService2.
+     *
+     * @param request - InvokeDesktopServiceRequest
+     *
+     * @returns InvokeDesktopServiceResponse
+     *
+     * @param string                      $serviceCode
+     * @param InvokeDesktopServiceRequest $request
+     *
+     * @return InvokeDesktopServiceResponse
+     */
+    public function invokeDesktopService($serviceCode, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new InvokeDesktopServiceHeaders([]);
+
+        return $this->invokeDesktopServiceWithOptions($serviceCode, $request, $headers, $runtime);
+    }
+
+    /**
      * 调用页面操作.
      *
      * @param request - InvokePageRequest
@@ -19050,6 +19158,14 @@ class Aliding extends OpenApiClient
             @$realHeaders['AccountContext'] = json_encode($headers->accountContextShrink, \JSON_UNESCAPED_UNICODE + \JSON_UNESCAPED_SLASHES);
         }
 
+        if (null !== $headers->agentIdentityToken) {
+            @$realHeaders['Agent-Identity-Token'] = '' . $headers->agentIdentityToken;
+        }
+
+        if (null !== $headers->agentProofToken) {
+            @$realHeaders['Agent-Proof-Token'] = '' . $headers->agentProofToken;
+        }
+
         $req = new OpenApiRequest([
             'headers' => $realHeaders,
             'body' => Utils::parseToMap($body),
@@ -19136,6 +19252,14 @@ class Aliding extends OpenApiClient
 
         if (null !== $headers->accountContextShrink) {
             @$realHeaders['AccountContext'] = json_encode($headers->accountContextShrink, \JSON_UNESCAPED_UNICODE + \JSON_UNESCAPED_SLASHES);
+        }
+
+        if (null !== $headers->agentIdentityToken) {
+            @$realHeaders['Agent-Identity-Token'] = '' . $headers->agentIdentityToken;
+        }
+
+        if (null !== $headers->agentProofToken) {
+            @$realHeaders['Agent-Proof-Token'] = '' . $headers->agentProofToken;
         }
 
         $req = new OpenApiRequest([
