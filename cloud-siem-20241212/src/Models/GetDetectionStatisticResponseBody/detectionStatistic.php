@@ -31,6 +31,11 @@ class detectionStatistic extends Model
     /**
      * @var int
      */
+    public $entityAggregationRuleCount;
+
+    /**
+     * @var int
+     */
     public $graphComputeRuleCount;
 
     /**
@@ -41,14 +46,21 @@ class detectionStatistic extends Model
     /**
      * @var int
      */
+    public $scheduleRuleCount;
+
+    /**
+     * @var int
+     */
     public $windowRuleCount;
     protected $_name = [
         'aiPoweredAggregationRuleCount' => 'AiPoweredAggregationRuleCount',
         'detectionRuleOnlineCount' => 'DetectionRuleOnlineCount',
         'detectionRuleTemplateCount' => 'DetectionRuleTemplateCount',
         'detectionRuleTestCount' => 'DetectionRuleTestCount',
+        'entityAggregationRuleCount' => 'EntityAggregationRuleCount',
         'graphComputeRuleCount' => 'GraphComputeRuleCount',
         'passthroughRuleCount' => 'PassthroughRuleCount',
+        'scheduleRuleCount' => 'ScheduleRuleCount',
         'windowRuleCount' => 'WindowRuleCount',
     ];
 
@@ -76,12 +88,20 @@ class detectionStatistic extends Model
             $res['DetectionRuleTestCount'] = $this->detectionRuleTestCount;
         }
 
+        if (null !== $this->entityAggregationRuleCount) {
+            $res['EntityAggregationRuleCount'] = $this->entityAggregationRuleCount;
+        }
+
         if (null !== $this->graphComputeRuleCount) {
             $res['GraphComputeRuleCount'] = $this->graphComputeRuleCount;
         }
 
         if (null !== $this->passthroughRuleCount) {
             $res['PassthroughRuleCount'] = $this->passthroughRuleCount;
+        }
+
+        if (null !== $this->scheduleRuleCount) {
+            $res['ScheduleRuleCount'] = $this->scheduleRuleCount;
         }
 
         if (null !== $this->windowRuleCount) {
@@ -115,12 +135,20 @@ class detectionStatistic extends Model
             $model->detectionRuleTestCount = $map['DetectionRuleTestCount'];
         }
 
+        if (isset($map['EntityAggregationRuleCount'])) {
+            $model->entityAggregationRuleCount = $map['EntityAggregationRuleCount'];
+        }
+
         if (isset($map['GraphComputeRuleCount'])) {
             $model->graphComputeRuleCount = $map['GraphComputeRuleCount'];
         }
 
         if (isset($map['PassthroughRuleCount'])) {
             $model->passthroughRuleCount = $map['PassthroughRuleCount'];
+        }
+
+        if (isset($map['ScheduleRuleCount'])) {
+            $model->scheduleRuleCount = $map['ScheduleRuleCount'];
         }
 
         if (isset($map['WindowRuleCount'])) {
