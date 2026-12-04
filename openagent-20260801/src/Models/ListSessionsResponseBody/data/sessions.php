@@ -24,6 +24,11 @@ class sessions extends Model
     public $lastRunStatus;
 
     /**
+     * @var string
+     */
+    public $modelId;
+
+    /**
      * @var bool
      */
     public $pinned;
@@ -44,11 +49,6 @@ class sessions extends Model
     public $title;
 
     /**
-     * @var bool
-     */
-    public $uiEnabled;
-
-    /**
      * @var string
      */
     public $updatedAt;
@@ -56,11 +56,11 @@ class sessions extends Model
         'createdAt' => 'createdAt',
         'lastRunId' => 'lastRunId',
         'lastRunStatus' => 'lastRunStatus',
+        'modelId' => 'modelId',
         'pinned' => 'pinned',
         'sessionId' => 'sessionId',
         'status' => 'status',
         'title' => 'title',
-        'uiEnabled' => 'uiEnabled',
         'updatedAt' => 'updatedAt',
     ];
 
@@ -84,6 +84,10 @@ class sessions extends Model
             $res['lastRunStatus'] = $this->lastRunStatus;
         }
 
+        if (null !== $this->modelId) {
+            $res['modelId'] = $this->modelId;
+        }
+
         if (null !== $this->pinned) {
             $res['pinned'] = $this->pinned;
         }
@@ -98,10 +102,6 @@ class sessions extends Model
 
         if (null !== $this->title) {
             $res['title'] = $this->title;
-        }
-
-        if (null !== $this->uiEnabled) {
-            $res['uiEnabled'] = $this->uiEnabled;
         }
 
         if (null !== $this->updatedAt) {
@@ -131,6 +131,10 @@ class sessions extends Model
             $model->lastRunStatus = $map['lastRunStatus'];
         }
 
+        if (isset($map['modelId'])) {
+            $model->modelId = $map['modelId'];
+        }
+
         if (isset($map['pinned'])) {
             $model->pinned = $map['pinned'];
         }
@@ -145,10 +149,6 @@ class sessions extends Model
 
         if (isset($map['title'])) {
             $model->title = $map['title'];
-        }
-
-        if (isset($map['uiEnabled'])) {
-            $model->uiEnabled = $map['uiEnabled'];
         }
 
         if (isset($map['updatedAt'])) {

@@ -5,10 +5,16 @@
 namespace AlibabaCloud\SDK\OpenAgent\V20260801\Models\ListMessagesResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\OpenAgent\V20260801\Models\ListMessagesResponseBody\data\contextUsage;
 use AlibabaCloud\SDK\OpenAgent\V20260801\Models\ListMessagesResponseBody\data\timeline;
 
 class data extends Model
 {
+    /**
+     * @var contextUsage
+     */
+    public $contextUsage;
+
     /**
      * @var string
      */
@@ -29,6 +35,7 @@ class data extends Model
      */
     public $total;
     protected $_name = [
+        'contextUsage' => 'contextUsage',
         'nextToken' => 'nextToken',
         'sessionId' => 'sessionId',
         'timeline' => 'timeline',
@@ -37,6 +44,9 @@ class data extends Model
 
     public function validate()
     {
+        if (null !== $this->contextUsage) {
+            $this->contextUsage->validate();
+        }
         if (\is_array($this->timeline)) {
             Model::validateArray($this->timeline);
         }
@@ -46,6 +56,10 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->contextUsage) {
+            $res['contextUsage'] = null !== $this->contextUsage ? $this->contextUsage->toArray($noStream) : $this->contextUsage;
+        }
+
         if (null !== $this->nextToken) {
             $res['nextToken'] = $this->nextToken;
         }
@@ -80,6 +94,10 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['contextUsage'])) {
+            $model->contextUsage = contextUsage::fromMap($map['contextUsage']);
+        }
+
         if (isset($map['nextToken'])) {
             $model->nextToken = $map['nextToken'];
         }

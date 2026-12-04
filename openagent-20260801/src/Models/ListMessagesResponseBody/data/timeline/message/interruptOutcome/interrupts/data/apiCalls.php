@@ -16,9 +16,15 @@ class apiCalls extends Model
     /**
      * @var string
      */
+    public $command;
+
+    /**
+     * @var string
+     */
     public $description;
     protected $_name = [
         'action' => 'action',
+        'command' => 'command',
         'description' => 'description',
     ];
 
@@ -32,6 +38,10 @@ class apiCalls extends Model
         $res = [];
         if (null !== $this->action) {
             $res['action'] = $this->action;
+        }
+
+        if (null !== $this->command) {
+            $res['command'] = $this->command;
         }
 
         if (null !== $this->description) {
@@ -51,6 +61,10 @@ class apiCalls extends Model
         $model = new self();
         if (isset($map['action'])) {
             $model->action = $map['action'];
+        }
+
+        if (isset($map['command'])) {
+            $model->command = $map['command'];
         }
 
         if (isset($map['description'])) {

@@ -27,6 +27,11 @@ class SendMessageRequest extends Model
     public $content;
 
     /**
+     * @var string
+     */
+    public $modelId;
+
+    /**
      * @var resume[]
      */
     public $resume;
@@ -44,6 +49,7 @@ class SendMessageRequest extends Model
         'attachments' => 'attachments',
         'commands' => 'commands',
         'content' => 'content',
+        'modelId' => 'modelId',
         'resume' => 'resume',
         'runId' => 'runId',
         'type' => 'type',
@@ -90,6 +96,10 @@ class SendMessageRequest extends Model
 
         if (null !== $this->content) {
             $res['content'] = $this->content;
+        }
+
+        if (null !== $this->modelId) {
+            $res['modelId'] = $this->modelId;
         }
 
         if (null !== $this->resume) {
@@ -146,6 +156,10 @@ class SendMessageRequest extends Model
 
         if (isset($map['content'])) {
             $model->content = $map['content'];
+        }
+
+        if (isset($map['modelId'])) {
+            $model->modelId = $map['modelId'];
         }
 
         if (isset($map['resume'])) {

@@ -160,7 +160,7 @@ class OpenAgent extends OpenApiClient
      * Creates a session.
      *
      * @remarks
-     * Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.
+     * Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.
      *
      * @param request - CreateSessionRequest
      * @param headers - CreateSessionHeaders
@@ -180,10 +180,6 @@ class OpenAgent extends OpenApiClient
         $body = [];
         if (null !== $request->title) {
             @$body['title'] = $request->title;
-        }
-
-        if (null !== $request->uiEnabled) {
-            @$body['uiEnabled'] = $request->uiEnabled;
         }
 
         $realHeaders = [];
@@ -218,7 +214,7 @@ class OpenAgent extends OpenApiClient
      * Creates a session.
      *
      * @remarks
-     * Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.
+     * Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.
      *
      * @param request - CreateSessionRequest
      *
@@ -438,7 +434,7 @@ class OpenAgent extends OpenApiClient
      * Queries a session.
      *
      * @remarks
-     * Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.
+     * Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
      *
      * @param request - GetSessionRequest
      * @param headers - map
@@ -478,7 +474,7 @@ class OpenAgent extends OpenApiClient
      * Queries a session.
      *
      * @remarks
-     * Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.
+     * Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
      *
      * @param request - GetSessionRequest
      *
@@ -501,7 +497,7 @@ class OpenAgent extends OpenApiClient
      * Lists messages.
      *
      * @remarks
-     * Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.
+     * Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
      *
      * @param request - ListMessagesRequest
      * @param headers - map
@@ -555,7 +551,7 @@ class OpenAgent extends OpenApiClient
      * Lists messages.
      *
      * @remarks
-     * Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.
+     * Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
      *
      * @param request - ListMessagesRequest
      *
@@ -575,10 +571,10 @@ class OpenAgent extends OpenApiClient
     }
 
     /**
-     * Lists sessions.
+     * Lists the sessions.
      *
      * @remarks
-     * Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.
+     * Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.
      *
      * @param request - ListSessionsRequest
      * @param headers - map
@@ -624,10 +620,10 @@ class OpenAgent extends OpenApiClient
     }
 
     /**
-     * Lists sessions.
+     * Lists the sessions.
      *
      * @remarks
-     * Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.
+     * Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.
      *
      * @param request - ListSessionsRequest
      *
@@ -649,7 +645,7 @@ class OpenAgent extends OpenApiClient
      * Sends a message.
      *
      * @remarks
-     * Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+     * Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
      *
      * @param request - SendMessageRequest
      * @param headers - SendMessageHeaders
@@ -678,6 +674,10 @@ class OpenAgent extends OpenApiClient
 
         if (null !== $request->content) {
             @$body['content'] = $request->content;
+        }
+
+        if (null !== $request->modelId) {
+            @$body['modelId'] = $request->modelId;
         }
 
         if (null !== $request->resume) {
@@ -737,7 +737,7 @@ class OpenAgent extends OpenApiClient
      * Sends a message.
      *
      * @remarks
-     * Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+     * Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
      *
      * @param request - SendMessageRequest
      * @param headers - SendMessageHeaders
@@ -766,6 +766,10 @@ class OpenAgent extends OpenApiClient
 
         if (null !== $request->content) {
             @$body['content'] = $request->content;
+        }
+
+        if (null !== $request->modelId) {
+            @$body['modelId'] = $request->modelId;
         }
 
         if (null !== $request->resume) {
@@ -812,7 +816,7 @@ class OpenAgent extends OpenApiClient
      * Sends a message.
      *
      * @remarks
-     * Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+     * Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
      *
      * @param request - SendMessageRequest
      *
@@ -902,7 +906,7 @@ class OpenAgent extends OpenApiClient
      * Updates a session.
      *
      * @remarks
-     * Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.
+     * Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.
      *
      * @param request - UpdateSessionRequest
      * @param headers - UpdateSessionHeaders
@@ -927,10 +931,6 @@ class OpenAgent extends OpenApiClient
 
         if (null !== $request->title) {
             @$body['title'] = $request->title;
-        }
-
-        if (null !== $request->uiEnabled) {
-            @$body['uiEnabled'] = $request->uiEnabled;
         }
 
         $realHeaders = [];
@@ -965,7 +965,7 @@ class OpenAgent extends OpenApiClient
      * Updates a session.
      *
      * @remarks
-     * Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.
+     * Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.
      *
      * @param request - UpdateSessionRequest
      *
