@@ -17,12 +17,22 @@ class callDetails extends Model
     /**
      * @var string
      */
+    public $batchId;
+
+    /**
+     * @var string
+     */
     public $callStatus;
 
     /**
      * @var string
      */
     public $callTime;
+
+    /**
+     * @var string
+     */
+    public $callType;
 
     /**
      * @var int
@@ -72,11 +82,18 @@ class callDetails extends Model
     /**
      * @var string
      */
+    public $upstreamRequestId;
+
+    /**
+     * @var string
+     */
     public $wyId;
     protected $_name = [
         'agentType' => 'AgentType',
+        'batchId' => 'BatchId',
         'callStatus' => 'CallStatus',
         'callTime' => 'CallTime',
+        'callType' => 'CallType',
         'firstTokenLatencyMs' => 'FirstTokenLatencyMs',
         'gatewayRegion' => 'GatewayRegion',
         'httpStatusCode' => 'HttpStatusCode',
@@ -86,6 +103,7 @@ class callDetails extends Model
         'points' => 'Points',
         'pointsBreakdown' => 'PointsBreakdown',
         'requestId' => 'RequestId',
+        'upstreamRequestId' => 'UpstreamRequestId',
         'wyId' => 'WyId',
     ];
 
@@ -104,12 +122,20 @@ class callDetails extends Model
             $res['AgentType'] = $this->agentType;
         }
 
+        if (null !== $this->batchId) {
+            $res['BatchId'] = $this->batchId;
+        }
+
         if (null !== $this->callStatus) {
             $res['CallStatus'] = $this->callStatus;
         }
 
         if (null !== $this->callTime) {
             $res['CallTime'] = $this->callTime;
+        }
+
+        if (null !== $this->callType) {
+            $res['CallType'] = $this->callType;
         }
 
         if (null !== $this->firstTokenLatencyMs) {
@@ -148,6 +174,10 @@ class callDetails extends Model
             $res['RequestId'] = $this->requestId;
         }
 
+        if (null !== $this->upstreamRequestId) {
+            $res['UpstreamRequestId'] = $this->upstreamRequestId;
+        }
+
         if (null !== $this->wyId) {
             $res['WyId'] = $this->wyId;
         }
@@ -167,12 +197,20 @@ class callDetails extends Model
             $model->agentType = $map['AgentType'];
         }
 
+        if (isset($map['BatchId'])) {
+            $model->batchId = $map['BatchId'];
+        }
+
         if (isset($map['CallStatus'])) {
             $model->callStatus = $map['CallStatus'];
         }
 
         if (isset($map['CallTime'])) {
             $model->callTime = $map['CallTime'];
+        }
+
+        if (isset($map['CallType'])) {
+            $model->callType = $map['CallType'];
         }
 
         if (isset($map['FirstTokenLatencyMs'])) {
@@ -209,6 +247,10 @@ class callDetails extends Model
 
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['UpstreamRequestId'])) {
+            $model->upstreamRequestId = $map['UpstreamRequestId'];
         }
 
         if (isset($map['WyId'])) {
