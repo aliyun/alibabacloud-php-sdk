@@ -47,6 +47,11 @@ class DBInstance extends Model
     /**
      * @var string
      */
+    public $coldDataType;
+
+    /**
+     * @var string
+     */
     public $connectionMode;
 
     /**
@@ -311,6 +316,7 @@ class DBInstance extends Model
         'burstingEnabled' => 'BurstingEnabled',
         'category' => 'Category',
         'coldDataEnabled' => 'ColdDataEnabled',
+        'coldDataType' => 'ColdDataType',
         'connectionMode' => 'ConnectionMode',
         'connectionString' => 'ConnectionString',
         'createTime' => 'CreateTime',
@@ -402,6 +408,10 @@ class DBInstance extends Model
 
         if (null !== $this->coldDataEnabled) {
             $res['ColdDataEnabled'] = $this->coldDataEnabled;
+        }
+
+        if (null !== $this->coldDataType) {
+            $res['ColdDataType'] = $this->coldDataType;
         }
 
         if (null !== $this->connectionMode) {
@@ -649,6 +659,10 @@ class DBInstance extends Model
 
         if (isset($map['ColdDataEnabled'])) {
             $model->coldDataEnabled = $map['ColdDataEnabled'];
+        }
+
+        if (isset($map['ColdDataType'])) {
+            $model->coldDataType = $map['ColdDataType'];
         }
 
         if (isset($map['ConnectionMode'])) {

@@ -21,6 +21,11 @@ class mysqlOperator extends Model
     /**
      * @var string
      */
+    public $dashboardPublicSourceCidrIps;
+
+    /**
+     * @var string
+     */
     public $dashboardUsername;
 
     /**
@@ -40,6 +45,7 @@ class mysqlOperator extends Model
     protected $_name = [
         'dashboardPublicEndpoint' => 'DashboardPublicEndpoint',
         'dashboardPublicEndpointExpireTime' => 'DashboardPublicEndpointExpireTime',
+        'dashboardPublicSourceCidrIps' => 'DashboardPublicSourceCidrIps',
         'dashboardUsername' => 'DashboardUsername',
         'dashboardVpcEndpoint' => 'DashboardVpcEndpoint',
         'deployTime' => 'DeployTime',
@@ -60,6 +66,10 @@ class mysqlOperator extends Model
 
         if (null !== $this->dashboardPublicEndpointExpireTime) {
             $res['DashboardPublicEndpointExpireTime'] = $this->dashboardPublicEndpointExpireTime;
+        }
+
+        if (null !== $this->dashboardPublicSourceCidrIps) {
+            $res['DashboardPublicSourceCidrIps'] = $this->dashboardPublicSourceCidrIps;
         }
 
         if (null !== $this->dashboardUsername) {
@@ -95,6 +105,10 @@ class mysqlOperator extends Model
 
         if (isset($map['DashboardPublicEndpointExpireTime'])) {
             $model->dashboardPublicEndpointExpireTime = $map['DashboardPublicEndpointExpireTime'];
+        }
+
+        if (isset($map['DashboardPublicSourceCidrIps'])) {
+            $model->dashboardPublicSourceCidrIps = $map['DashboardPublicSourceCidrIps'];
         }
 
         if (isset($map['DashboardUsername'])) {

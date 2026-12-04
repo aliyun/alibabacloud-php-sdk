@@ -150,6 +150,11 @@ class CreateDBInstanceShrinkRequest extends Model
     public $dryRun;
 
     /**
+     * @var bool
+     */
+    public $enableLakehouse;
+
+    /**
      * @var string
      */
     public $encryptionKey;
@@ -352,6 +357,7 @@ class CreateDBInstanceShrinkRequest extends Model
         'dedicatedHostGroupId' => 'DedicatedHostGroupId',
         'deletionProtection' => 'DeletionProtection',
         'dryRun' => 'DryRun',
+        'enableLakehouse' => 'EnableLakehouse',
         'encryptionKey' => 'EncryptionKey',
         'engine' => 'Engine',
         'engineVersion' => 'EngineVersion',
@@ -510,6 +516,10 @@ class CreateDBInstanceShrinkRequest extends Model
 
         if (null !== $this->dryRun) {
             $res['DryRun'] = $this->dryRun;
+        }
+
+        if (null !== $this->enableLakehouse) {
+            $res['EnableLakehouse'] = $this->enableLakehouse;
         }
 
         if (null !== $this->encryptionKey) {
@@ -780,6 +790,10 @@ class CreateDBInstanceShrinkRequest extends Model
 
         if (isset($map['DryRun'])) {
             $model->dryRun = $map['DryRun'];
+        }
+
+        if (isset($map['EnableLakehouse'])) {
+            $model->enableLakehouse = $map['EnableLakehouse'];
         }
 
         if (isset($map['EncryptionKey'])) {

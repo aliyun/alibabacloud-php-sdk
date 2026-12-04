@@ -79,6 +79,11 @@ class DBInstanceAttribute extends Model
     /**
      * @var string
      */
+    public $coldDataType;
+
+    /**
+     * @var string
+     */
     public $collation;
 
     /**
@@ -498,6 +503,7 @@ class DBInstanceAttribute extends Model
         'canTempUpgrade' => 'CanTempUpgrade',
         'category' => 'Category',
         'coldDataEnabled' => 'ColdDataEnabled',
+        'coldDataType' => 'ColdDataType',
         'collation' => 'Collation',
         'compressionMode' => 'CompressionMode',
         'compressionRatio' => 'CompressionRatio',
@@ -660,6 +666,10 @@ class DBInstanceAttribute extends Model
 
         if (null !== $this->coldDataEnabled) {
             $res['ColdDataEnabled'] = $this->coldDataEnabled;
+        }
+
+        if (null !== $this->coldDataType) {
+            $res['ColdDataType'] = $this->coldDataType;
         }
 
         if (null !== $this->collation) {
@@ -1047,6 +1057,10 @@ class DBInstanceAttribute extends Model
 
         if (isset($map['ColdDataEnabled'])) {
             $model->coldDataEnabled = $map['ColdDataEnabled'];
+        }
+
+        if (isset($map['ColdDataType'])) {
+            $model->coldDataType = $map['ColdDataType'];
         }
 
         if (isset($map['Collation'])) {
