@@ -30,6 +30,8 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\ApproveFotaImageUpdateRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\ApproveFotaImageUpdateResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\ApproveFotaUpdateRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\ApproveFotaUpdateResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\ApproveOsMigrationRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\ApproveOsMigrationResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\AssociateIpAddressRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\AssociateIpAddressResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\AssociateNetworkPackageRequest;
@@ -52,6 +54,10 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\CancelCoordinationForMonitoringRequest
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CancelCoordinationForMonitoringResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CancelCopyImageRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CancelCopyImageResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\CancelCreateImageRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\CancelCreateImageResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\CheckDcdSupportRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\CheckDcdSupportResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CheckUserTagsRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CheckUserTagsResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CloneCenterPolicyRequest;
@@ -319,6 +325,8 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeNetworkPackagesRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeNetworkPackagesResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeOfficeSiteBridgeInfoRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeOfficeSiteBridgeInfoResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeOfficeSiteIpv6InfoRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeOfficeSiteIpv6InfoResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeOfficeSitesRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeOfficeSitesResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeOnlineUserCountRequest;
@@ -351,6 +359,8 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeRenewalPriceRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeRenewalPriceResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeResourceByCenterPolicyIdRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeResourceByCenterPolicyIdResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeResourcePackageQuotaRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeResourcePackageQuotaResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeResourceStatisticByRegionRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeResourceStatisticByRegionResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeRouteEntryListRequest;
@@ -371,6 +381,8 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeTemplatesRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeTemplatesResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeTimerGroupRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeTimerGroupResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUnusualDesktopUserRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUnusualDesktopUserResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUserConnectionRecordsRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUserConnectionRecordsResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUserConnectTimeRequest;
@@ -429,8 +441,12 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\GetDesktopGroupDetailRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetDesktopGroupDetailResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetOfficeSiteSsoStatusRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetOfficeSiteSsoStatusResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\GetPeripheralDriverSwitchStatusRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\GetPeripheralDriverSwitchStatusResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetSpMetadataRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetSpMetadataResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\GetUploadBlindWatermarkLinkRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\GetUploadBlindWatermarkLinkResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\HibernateDesktopsRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\HibernateDesktopsResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\ImportDriveRequest;
@@ -595,6 +611,8 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\RebuildDesktopsRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\RebuildDesktopsResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\ReleaseIpAddressRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\ReleaseIpAddressResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\RemoveDesktopGroupConfigRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\RemoveDesktopGroupConfigResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\RemoveFilePermissionRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\RemoveFilePermissionResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\RemoveFilePermissionShrinkRequest;
@@ -653,6 +671,8 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\StopDesktopsRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\StopDesktopsResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\StopInvocationRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\StopInvocationResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\StopPostTransferLogToSlsRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\StopPostTransferLogToSlsResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\StopPostUserAuditLogRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\StopPostUserAuditLogResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\TagResourcesRequest;
@@ -1607,6 +1627,67 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * 操作系统迁移.
+     *
+     * @param request - ApproveOsMigrationRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ApproveOsMigrationResponse
+     *
+     * @param ApproveOsMigrationRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return ApproveOsMigrationResponse
+     */
+    public function approveOsMigrationWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->desktopId) {
+            @$query['DesktopId'] = $request->desktopId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ApproveOsMigration',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ApproveOsMigrationResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 操作系统迁移.
+     *
+     * @param request - ApproveOsMigrationRequest
+     *
+     * @returns ApproveOsMigrationResponse
+     *
+     * @param ApproveOsMigrationRequest $request
+     *
+     * @return ApproveOsMigrationResponse
+     */
+    public function approveOsMigration($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->approveOsMigrationWithOptions($request, $runtime);
+    }
+
+    /**
      * 实例绑定公网IP.
      *
      * @param request - AssociateIpAddressRequest
@@ -2385,6 +2466,124 @@ class Ecd extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->cancelCopyImageWithOptions($request, $runtime);
+    }
+
+    /**
+     * Cancels the creation of a specified image based on the region ID and image ID.
+     *
+     * @param request - CancelCreateImageRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CancelCreateImageResponse
+     *
+     * @param CancelCreateImageRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return CancelCreateImageResponse
+     */
+    public function cancelCreateImageWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->imageId) {
+            @$query['ImageId'] = $request->imageId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CancelCreateImage',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CancelCreateImageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Cancels the creation of a specified image based on the region ID and image ID.
+     *
+     * @param request - CancelCreateImageRequest
+     *
+     * @returns CancelCreateImageResponse
+     *
+     * @param CancelCreateImageRequest $request
+     *
+     * @return CancelCreateImageResponse
+     */
+    public function cancelCreateImage($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->cancelCreateImageWithOptions($request, $runtime);
+    }
+
+    /**
+     * Checks whether Wuying Workspace in a specified region supports component disks.
+     *
+     * @param request - CheckDcdSupportRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CheckDcdSupportResponse
+     *
+     * @param CheckDcdSupportRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return CheckDcdSupportResponse
+     */
+    public function checkDcdSupportWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CheckDcdSupport',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CheckDcdSupportResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Checks whether Wuying Workspace in a specified region supports component disks.
+     *
+     * @param request - CheckDcdSupportRequest
+     *
+     * @returns CheckDcdSupportResponse
+     *
+     * @param CheckDcdSupportRequest $request
+     *
+     * @return CheckDcdSupportResponse
+     */
+    public function checkDcdSupport($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->checkDcdSupportWithOptions($request, $runtime);
     }
 
     /**
@@ -7723,7 +7922,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Creates user tags based on the region ID and tag list.
+     * Creates user tags based on the region ID and a list of tags.
      *
      * @param request - CreateUserTagsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7766,7 +7965,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Creates user tags based on the region ID and tag list.
+     * Creates user tags based on the region ID and a list of tags.
      *
      * @param request - CreateUserTagsRequest
      *
@@ -11009,7 +11208,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the list and basic information of all personal drives in an enterprise drive.
+     * Queries the list and basic information of all user personal drives in an enterprise drive.
      *
      * @param request - DescribeCloudDriveUsersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11064,7 +11263,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the list and basic information of all personal drives in an enterprise drive.
+     * Queries the list and basic information of all user personal drives in an enterprise drive.
      *
      * @param request - DescribeCloudDriveUsersRequest
      *
@@ -14698,6 +14897,67 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+     *
+     * @param request - DescribeOfficeSiteIpv6InfoRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeOfficeSiteIpv6InfoResponse
+     *
+     * @param DescribeOfficeSiteIpv6InfoRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return DescribeOfficeSiteIpv6InfoResponse
+     */
+    public function describeOfficeSiteIpv6InfoWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->officeSiteId) {
+            @$query['OfficeSiteId'] = $request->officeSiteId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeOfficeSiteIpv6Info',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeOfficeSiteIpv6InfoResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+     *
+     * @param request - DescribeOfficeSiteIpv6InfoRequest
+     *
+     * @returns DescribeOfficeSiteIpv6InfoResponse
+     *
+     * @param DescribeOfficeSiteIpv6InfoRequest $request
+     *
+     * @return DescribeOfficeSiteIpv6InfoResponse
+     */
+    public function describeOfficeSiteIpv6Info($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeOfficeSiteIpv6InfoWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries all properties of an office network, including the ID, name, status, and creation time.
      *
      * @param request - DescribeOfficeSitesRequest
@@ -16182,6 +16442,63 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Queries the total and used quotas of Wuying Workspace resource plans by region ID.
+     *
+     * @param request - DescribeResourcePackageQuotaRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeResourcePackageQuotaResponse
+     *
+     * @param DescribeResourcePackageQuotaRequest $request
+     * @param RuntimeOptions                      $runtime
+     *
+     * @return DescribeResourcePackageQuotaResponse
+     */
+    public function describeResourcePackageQuotaWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeResourcePackageQuota',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeResourcePackageQuotaResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the total and used quotas of Wuying Workspace resource plans by region ID.
+     *
+     * @param request - DescribeResourcePackageQuotaRequest
+     *
+     * @returns DescribeResourcePackageQuotaResponse
+     *
+     * @param DescribeResourcePackageQuotaRequest $request
+     *
+     * @return DescribeResourcePackageQuotaResponse
+     */
+    public function describeResourcePackageQuota($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeResourcePackageQuotaWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves resource count statistics by region.
      *
      * @remarks
@@ -16545,7 +16862,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the snapshots and their details for a cloud desktop.
+     * Queries the snapshot list and details of a cloud desktop.
      *
      * @param request - DescribeSnapshotsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16636,7 +16953,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the snapshots and their details for a cloud desktop.
+     * Queries the snapshot list and details of a cloud desktop.
      *
      * @param request - DescribeSnapshotsRequest
      *
@@ -16963,6 +17280,75 @@ class Ecd extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeTimerGroupWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+     *
+     * @param request - DescribeUnusualDesktopUserRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeUnusualDesktopUserResponse
+     *
+     * @param DescribeUnusualDesktopUserRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return DescribeUnusualDesktopUserResponse
+     */
+    public function describeUnusualDesktopUserWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceType) {
+            @$query['ResourceType'] = $request->resourceType;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeUnusualDesktopUser',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeUnusualDesktopUserResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+     *
+     * @param request - DescribeUnusualDesktopUserRequest
+     *
+     * @returns DescribeUnusualDesktopUserResponse
+     *
+     * @param DescribeUnusualDesktopUserRequest $request
+     *
+     * @return DescribeUnusualDesktopUserResponse
+     */
+    public function describeUnusualDesktopUser($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeUnusualDesktopUserWithOptions($request, $runtime);
     }
 
     /**
@@ -19239,6 +19625,63 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Queries the peripheral driver switch status based on the driver owner type.
+     *
+     * @param request - GetPeripheralDriverSwitchStatusRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetPeripheralDriverSwitchStatusResponse
+     *
+     * @param GetPeripheralDriverSwitchStatusRequest $request
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return GetPeripheralDriverSwitchStatusResponse
+     */
+    public function getPeripheralDriverSwitchStatusWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->driverOwnerType) {
+            @$query['DriverOwnerType'] = $request->driverOwnerType;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetPeripheralDriverSwitchStatus',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetPeripheralDriverSwitchStatusResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the peripheral driver switch status based on the driver owner type.
+     *
+     * @param request - GetPeripheralDriverSwitchStatusRequest
+     *
+     * @returns GetPeripheralDriverSwitchStatusResponse
+     *
+     * @param GetPeripheralDriverSwitchStatusRequest $request
+     *
+     * @return GetPeripheralDriverSwitchStatusResponse
+     */
+    public function getPeripheralDriverSwitchStatus($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getPeripheralDriverSwitchStatusWithOptions($request, $runtime);
+    }
+
+    /**
      * Obtains the metadata of a Security Assertion Markup Language (SAML) 2.0-based service provider (SP).
      *
      * @param request - GetSpMetadataRequest
@@ -19301,6 +19744,67 @@ class Ecd extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getSpMetadataWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves the URL for uploading blind watermark files.
+     *
+     * @param request - GetUploadBlindWatermarkLinkRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetUploadBlindWatermarkLinkResponse
+     *
+     * @param GetUploadBlindWatermarkLinkRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return GetUploadBlindWatermarkLinkResponse
+     */
+    public function getUploadBlindWatermarkLinkWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->fileName) {
+            @$query['FileName'] = $request->fileName;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetUploadBlindWatermarkLink',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetUploadBlindWatermarkLinkResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the URL for uploading blind watermark files.
+     *
+     * @param request - GetUploadBlindWatermarkLinkRequest
+     *
+     * @returns GetUploadBlindWatermarkLinkResponse
+     *
+     * @param GetUploadBlindWatermarkLinkRequest $request
+     *
+     * @return GetUploadBlindWatermarkLinkResponse
+     */
+    public function getUploadBlindWatermarkLink($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getUploadBlindWatermarkLinkWithOptions($request, $runtime);
     }
 
     /**
@@ -24301,7 +24805,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Modifies the Network Security Protection Settings for an office network.
+     * Modifies the Network Security Protection Settings for office networks.
      *
      * @param request - ModifyOfficeSiteSecurityProtectionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24344,7 +24848,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Modifies the Network Security Protection Settings for an office network.
+     * Modifies the Network Security Protection Settings for office networks.
      *
      * @param request - ModifyOfficeSiteSecurityProtectionRequest
      *
@@ -26614,6 +27118,67 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+     *
+     * @param request - RemoveDesktopGroupConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RemoveDesktopGroupConfigResponse
+     *
+     * @param RemoveDesktopGroupConfigRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return RemoveDesktopGroupConfigResponse
+     */
+    public function removeDesktopGroupConfigWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->configName) {
+            @$query['ConfigName'] = $request->configName;
+        }
+
+        if (null !== $request->desktopGroupId) {
+            @$query['DesktopGroupId'] = $request->desktopGroupId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'RemoveDesktopGroupConfig',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return RemoveDesktopGroupConfigResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+     *
+     * @param request - RemoveDesktopGroupConfigRequest
+     *
+     * @returns RemoveDesktopGroupConfigResponse
+     *
+     * @param RemoveDesktopGroupConfigRequest $request
+     *
+     * @return RemoveDesktopGroupConfigResponse
+     */
+    public function removeDesktopGroupConfig($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->removeDesktopGroupConfigWithOptions($request, $runtime);
+    }
+
+    /**
      * Unshares a folder in a cloud disk.
      *
      * @param tmpReq - RemoveFilePermissionRequest
@@ -28705,6 +29270,56 @@ class Ecd extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->stopInvocationWithOptions($request, $runtime);
+    }
+
+    /**
+     * Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+     *
+     * @param request - StopPostTransferLogToSlsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns StopPostTransferLogToSlsResponse
+     *
+     * @param StopPostTransferLogToSlsRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return StopPostTransferLogToSlsResponse
+     */
+    public function stopPostTransferLogToSlsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([]);
+        $params = new Params([
+            'action' => 'StopPostTransferLogToSls',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return StopPostTransferLogToSlsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+     *
+     * @param request - StopPostTransferLogToSlsRequest
+     *
+     * @returns StopPostTransferLogToSlsResponse
+     *
+     * @param StopPostTransferLogToSlsRequest $request
+     *
+     * @return StopPostTransferLogToSlsResponse
+     */
+    public function stopPostTransferLogToSls($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->stopPostTransferLogToSlsWithOptions($request, $runtime);
     }
 
     /**

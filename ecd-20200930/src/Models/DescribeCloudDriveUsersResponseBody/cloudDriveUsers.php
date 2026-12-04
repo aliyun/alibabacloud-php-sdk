@@ -21,6 +21,11 @@ class cloudDriveUsers extends Model
     /**
      * @var string
      */
+    public $jobNumber;
+
+    /**
+     * @var string
+     */
     public $status;
 
     /**
@@ -45,6 +50,7 @@ class cloudDriveUsers extends Model
     protected $_name = [
         'driveId' => 'DriveId',
         'endUserId' => 'EndUserId',
+        'jobNumber' => 'JobNumber',
         'status' => 'Status',
         'totalSize' => 'TotalSize',
         'usedSize' => 'UsedSize',
@@ -66,6 +72,10 @@ class cloudDriveUsers extends Model
 
         if (null !== $this->endUserId) {
             $res['EndUserId'] = $this->endUserId;
+        }
+
+        if (null !== $this->jobNumber) {
+            $res['JobNumber'] = $this->jobNumber;
         }
 
         if (null !== $this->status) {
@@ -105,6 +115,10 @@ class cloudDriveUsers extends Model
 
         if (isset($map['EndUserId'])) {
             $model->endUserId = $map['EndUserId'];
+        }
+
+        if (isset($map['JobNumber'])) {
+            $model->jobNumber = $map['JobNumber'];
         }
 
         if (isset($map['Status'])) {
