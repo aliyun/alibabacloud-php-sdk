@@ -24,6 +24,11 @@ class logFieldList extends Model
     public $logKey;
 
     /**
+     * @var int
+     */
+    public $logKeyStatus;
+
+    /**
      * @var bool
      */
     public $status;
@@ -31,6 +36,7 @@ class logFieldList extends Model
         'isDefault' => 'IsDefault',
         'isRequired' => 'IsRequired',
         'logKey' => 'LogKey',
+        'logKeyStatus' => 'LogKeyStatus',
         'status' => 'Status',
     ];
 
@@ -52,6 +58,10 @@ class logFieldList extends Model
 
         if (null !== $this->logKey) {
             $res['LogKey'] = $this->logKey;
+        }
+
+        if (null !== $this->logKeyStatus) {
+            $res['LogKeyStatus'] = $this->logKeyStatus;
         }
 
         if (null !== $this->status) {
@@ -79,6 +89,10 @@ class logFieldList extends Model
 
         if (isset($map['LogKey'])) {
             $model->logKey = $map['LogKey'];
+        }
+
+        if (isset($map['LogKeyStatus'])) {
+            $model->logKeyStatus = $map['LogKeyStatus'];
         }
 
         if (isset($map['Status'])) {

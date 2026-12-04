@@ -1,3 +1,8 @@
+2026-12-04 Version: 7.9.2
+- Update API CreatePostpaidInstance: add request parameters SaleSpec.
+- Update API DescribeCommonLogFields: add response parameters Body.LogFieldList.$.LogKeyStatus.
+
+
 2026-11-25 Version: 7.9.1
 - Update API CreateDomain: add request parameters Redirect.BackendConfig.
 - Update API DescribeDefenseResource: add response parameters Body.Resource.CookieConfig.

@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Wafopenapi\V20211001\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\CreatePostpaidInstanceRequest\saleSpec;
 
 class CreatePostpaidInstanceRequest extends Model
 {
@@ -17,13 +18,22 @@ class CreatePostpaidInstanceRequest extends Model
      * @var string
      */
     public $resourceManagerResourceGroupId;
+
+    /**
+     * @var saleSpec
+     */
+    public $saleSpec;
     protected $_name = [
         'regionId' => 'RegionId',
         'resourceManagerResourceGroupId' => 'ResourceManagerResourceGroupId',
+        'saleSpec' => 'SaleSpec',
     ];
 
     public function validate()
     {
+        if (null !== $this->saleSpec) {
+            $this->saleSpec->validate();
+        }
         parent::validate();
     }
 
@@ -36,6 +46,10 @@ class CreatePostpaidInstanceRequest extends Model
 
         if (null !== $this->resourceManagerResourceGroupId) {
             $res['ResourceManagerResourceGroupId'] = $this->resourceManagerResourceGroupId;
+        }
+
+        if (null !== $this->saleSpec) {
+            $res['SaleSpec'] = null !== $this->saleSpec ? $this->saleSpec->toArray($noStream) : $this->saleSpec;
         }
 
         return $res;
@@ -55,6 +69,10 @@ class CreatePostpaidInstanceRequest extends Model
 
         if (isset($map['ResourceManagerResourceGroupId'])) {
             $model->resourceManagerResourceGroupId = $map['ResourceManagerResourceGroupId'];
+        }
+
+        if (isset($map['SaleSpec'])) {
+            $model->saleSpec = saleSpec::fromMap($map['SaleSpec']);
         }
 
         return $model;
