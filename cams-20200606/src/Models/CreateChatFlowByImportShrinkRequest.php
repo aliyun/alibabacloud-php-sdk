@@ -44,6 +44,11 @@ class CreateChatFlowByImportShrinkRequest extends Model
     public $resourceOwnerId;
 
     /**
+     * @var int
+     */
+    public $templateId;
+
+    /**
      * @var string
      */
     public $title;
@@ -55,6 +60,7 @@ class CreateChatFlowByImportShrinkRequest extends Model
         'remark' => 'Remark',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
+        'templateId' => 'TemplateId',
         'title' => 'Title',
     ];
 
@@ -92,6 +98,10 @@ class CreateChatFlowByImportShrinkRequest extends Model
 
         if (null !== $this->resourceOwnerId) {
             $res['ResourceOwnerId'] = $this->resourceOwnerId;
+        }
+
+        if (null !== $this->templateId) {
+            $res['TemplateId'] = $this->templateId;
         }
 
         if (null !== $this->title) {
@@ -135,6 +145,10 @@ class CreateChatFlowByImportShrinkRequest extends Model
 
         if (isset($map['ResourceOwnerId'])) {
             $model->resourceOwnerId = $map['ResourceOwnerId'];
+        }
+
+        if (isset($map['TemplateId'])) {
+            $model->templateId = $map['TemplateId'];
         }
 
         if (isset($map['Title'])) {

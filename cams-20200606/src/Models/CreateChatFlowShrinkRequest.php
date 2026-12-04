@@ -44,6 +44,11 @@ class CreateChatFlowShrinkRequest extends Model
     public $lifeCycleExtendDataV2Shrink;
 
     /**
+     * @var string
+     */
+    public $mode;
+
+    /**
      * @var int
      */
     public $ownerId;
@@ -75,6 +80,7 @@ class CreateChatFlowShrinkRequest extends Model
         'flowTriggerType' => 'FlowTriggerType',
         'lifeCycleExtendDataShrink' => 'LifeCycleExtendData',
         'lifeCycleExtendDataV2Shrink' => 'LifeCycleExtendDataV2',
+        'mode' => 'Mode',
         'ownerId' => 'OwnerId',
         'remark' => 'Remark',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
@@ -116,6 +122,10 @@ class CreateChatFlowShrinkRequest extends Model
 
         if (null !== $this->lifeCycleExtendDataV2Shrink) {
             $res['LifeCycleExtendDataV2'] = $this->lifeCycleExtendDataV2Shrink;
+        }
+
+        if (null !== $this->mode) {
+            $res['Mode'] = $this->mode;
         }
 
         if (null !== $this->ownerId) {
@@ -175,6 +185,10 @@ class CreateChatFlowShrinkRequest extends Model
 
         if (isset($map['LifeCycleExtendDataV2'])) {
             $model->lifeCycleExtendDataV2Shrink = $map['LifeCycleExtendDataV2'];
+        }
+
+        if (isset($map['Mode'])) {
+            $model->mode = $map['Mode'];
         }
 
         if (isset($map['OwnerId'])) {

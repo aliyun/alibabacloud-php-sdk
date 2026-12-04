@@ -44,6 +44,11 @@ class CreateChatFlowRequest extends Model
     public $lifeCycleExtendDataV2;
 
     /**
+     * @var string
+     */
+    public $mode;
+
+    /**
      * @var int
      */
     public $ownerId;
@@ -75,6 +80,7 @@ class CreateChatFlowRequest extends Model
         'flowTriggerType' => 'FlowTriggerType',
         'lifeCycleExtendData' => 'LifeCycleExtendData',
         'lifeCycleExtendDataV2' => 'LifeCycleExtendDataV2',
+        'mode' => 'Mode',
         'ownerId' => 'OwnerId',
         'remark' => 'Remark',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
@@ -140,6 +146,10 @@ class CreateChatFlowRequest extends Model
                     $res['LifeCycleExtendDataV2'][$key1] = $value1;
                 }
             }
+        }
+
+        if (null !== $this->mode) {
+            $res['Mode'] = $this->mode;
         }
 
         if (null !== $this->ownerId) {
@@ -214,6 +224,10 @@ class CreateChatFlowRequest extends Model
                     $model->lifeCycleExtendDataV2[$key1] = $value1;
                 }
             }
+        }
+
+        if (isset($map['Mode'])) {
+            $model->mode = $map['Mode'];
         }
 
         if (isset($map['OwnerId'])) {
