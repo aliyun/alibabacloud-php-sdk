@@ -2190,10 +2190,10 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.
+     * Creates an application resource in a specified EIAM instance.
      *
      * @remarks
-     * EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.
+     * EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.
      *
      * @param request - CreateApplicationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2219,6 +2219,10 @@ class Eiam extends OpenApiClient
 
         if (null !== $request->applicationOwner) {
             @$query['ApplicationOwner'] = $request->applicationOwner;
+        }
+
+        if (null !== $request->applicationSceneType) {
+            @$query['ApplicationSceneType'] = $request->applicationSceneType;
         }
 
         if (null !== $request->applicationSourceType) {
@@ -2268,10 +2272,10 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.
+     * Creates an application resource in a specified EIAM instance.
      *
      * @remarks
-     * EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.
+     * EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.
      *
      * @param request - CreateApplicationRequest
      *
@@ -11094,7 +11098,7 @@ class Eiam extends OpenApiClient
      * Retrieves the details of a specified EIAM application.
      *
      * @remarks
-     * Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.
+     * Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.
      *
      * @param request - GetApplicationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11140,7 +11144,7 @@ class Eiam extends OpenApiClient
      * Retrieves the details of a specified EIAM application.
      *
      * @remarks
-     * Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.
+     * Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.
      *
      * @param request - GetApplicationRequest
      *
@@ -12215,7 +12219,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries a permission template.
+     * Queries permission templates.
      *
      * @param request - GetCloudPermissionTemplateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12262,7 +12266,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries a permission template.
+     * Queries permission templates.
      *
      * @param request - GetCloudPermissionTemplateRequest
      *
@@ -13129,7 +13133,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Retrieves the inbound synchronization configuration of an Identity Provider (IdP).
+     * Retrieves the IdP inbound synchronization configuration.
      *
      * @param request - GetIdentityProviderUdPullConfigurationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13172,7 +13176,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Retrieves the inbound synchronization configuration of an Identity Provider (IdP).
+     * Retrieves the IdP inbound synchronization configuration.
      *
      * @param request - GetIdentityProviderUdPullConfigurationRequest
      *
@@ -13426,10 +13430,10 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the active license information of an instance.
+     * Queries the active license information for an instance.
      *
      * @remarks
-     * Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+     * Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
      *
      * @param request - GetInstanceLicenseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13468,10 +13472,10 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the active license information of an instance.
+     * Queries the active license information for an instance.
      *
      * @remarks
-     * Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+     * Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
      *
      * @param request - GetInstanceLicenseRequest
      *
@@ -15188,7 +15192,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the information of one or more EIAM applications by using paging.
+     * Queries the details of one or more EIAM applications by using paging.
      *
      * @param request - ListApplicationsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15287,7 +15291,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the information of one or more EIAM applications by using paging.
+     * Queries the details of one or more EIAM applications by using paging.
      *
      * @param request - ListApplicationsRequest
      *
@@ -16607,7 +16611,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.
+     * Queries the information of one or more permission templates by using paging.
      *
      * @param request - ListCloudPermissionTemplatesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16674,7 +16678,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.
+     * Queries the information of one or more permission templates by using paging.
      *
      * @param request - ListCloudPermissionTemplatesRequest
      *
@@ -18013,7 +18017,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the list of identity providers.
+     * Queries a list of identity providers.
      *
      * @param request - ListIdentityProvidersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -18064,7 +18068,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the list of identity providers.
+     * Queries a list of identity providers.
      *
      * @param request - ListIdentityProvidersRequest
      *
@@ -25657,7 +25661,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Updates the basic configuration of an identity provider.
+     * Updates the basic configuration information of an identity provider.
      *
      * @param request - UpdateIdentityProviderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25740,7 +25744,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Updates the basic configuration of an identity provider.
+     * Updates the basic configuration information of an identity provider.
      *
      * @param request - UpdateIdentityProviderRequest
      *

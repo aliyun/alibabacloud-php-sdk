@@ -1,3 +1,10 @@
+2026-12-04 Version: 3.2.3
+- Update API CreateApplication: add request parameters ApplicationSceneType.
+- Update API GetApplication: add response parameters Body.Application.ApplicationSceneType.
+- Update API GetInstanceLicense: add response parameters Body.License.InstanceLicenseDetail.IdentityGatewayLicenseStatus.
+- Update API ListApplications: add response parameters Body.Applications.$.ApplicationSceneType.
+
+
 2026-11-18 Version: 3.2.2
 - Update API GetInstanceLicense: add response parameters Body.License.InstanceLicenseDetail.PamActiveUserBaseQuota.
 - Update API GetInstanceLicense: add response parameters Body.License.InstanceLicenseDetail.PamActiveUserPurchasedQuota.

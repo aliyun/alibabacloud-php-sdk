@@ -16,6 +16,11 @@ class instanceLicenseDetail extends Model
     /**
      * @var string
      */
+    public $identityGatewayLicenseStatus;
+
+    /**
+     * @var string
+     */
     public $m2mApplicationLicenseStatus;
 
     /**
@@ -64,6 +69,7 @@ class instanceLicenseDetail extends Model
     public $userQuota;
     protected $_name = [
         'conditionalAccessPolicyLicenseStatus' => 'ConditionalAccessPolicyLicenseStatus',
+        'identityGatewayLicenseStatus' => 'IdentityGatewayLicenseStatus',
         'm2mApplicationLicenseStatus' => 'M2mApplicationLicenseStatus',
         'm2mApplicationQuota' => 'M2mApplicationQuota',
         'mimApplicationLicenseStatus' => 'MimApplicationLicenseStatus',
@@ -86,6 +92,10 @@ class instanceLicenseDetail extends Model
         $res = [];
         if (null !== $this->conditionalAccessPolicyLicenseStatus) {
             $res['ConditionalAccessPolicyLicenseStatus'] = $this->conditionalAccessPolicyLicenseStatus;
+        }
+
+        if (null !== $this->identityGatewayLicenseStatus) {
+            $res['IdentityGatewayLicenseStatus'] = $this->identityGatewayLicenseStatus;
         }
 
         if (null !== $this->m2mApplicationLicenseStatus) {
@@ -141,6 +151,10 @@ class instanceLicenseDetail extends Model
         $model = new self();
         if (isset($map['ConditionalAccessPolicyLicenseStatus'])) {
             $model->conditionalAccessPolicyLicenseStatus = $map['ConditionalAccessPolicyLicenseStatus'];
+        }
+
+        if (isset($map['IdentityGatewayLicenseStatus'])) {
+            $model->identityGatewayLicenseStatus = $map['IdentityGatewayLicenseStatus'];
         }
 
         if (isset($map['M2mApplicationLicenseStatus'])) {

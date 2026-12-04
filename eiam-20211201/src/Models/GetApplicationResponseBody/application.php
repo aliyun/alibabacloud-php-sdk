@@ -43,6 +43,11 @@ class application extends Model
     /**
      * @var string
      */
+    public $applicationSceneType;
+
+    /**
+     * @var string
+     */
     public $applicationSourceType;
 
     /**
@@ -156,6 +161,7 @@ class application extends Model
         'applicationIdentityType' => 'ApplicationIdentityType',
         'applicationName' => 'ApplicationName',
         'applicationOwner' => 'ApplicationOwner',
+        'applicationSceneType' => 'ApplicationSceneType',
         'applicationSourceType' => 'ApplicationSourceType',
         'applicationTemplateId' => 'ApplicationTemplateId',
         'applicationVisibility' => 'ApplicationVisibility',
@@ -222,6 +228,10 @@ class application extends Model
 
         if (null !== $this->applicationOwner) {
             $res['ApplicationOwner'] = null !== $this->applicationOwner ? $this->applicationOwner->toArray($noStream) : $this->applicationOwner;
+        }
+
+        if (null !== $this->applicationSceneType) {
+            $res['ApplicationSceneType'] = $this->applicationSceneType;
         }
 
         if (null !== $this->applicationSourceType) {
@@ -366,6 +376,10 @@ class application extends Model
 
         if (isset($map['ApplicationOwner'])) {
             $model->applicationOwner = applicationOwner::fromMap($map['ApplicationOwner']);
+        }
+
+        if (isset($map['ApplicationSceneType'])) {
+            $model->applicationSceneType = $map['ApplicationSceneType'];
         }
 
         if (isset($map['ApplicationSourceType'])) {

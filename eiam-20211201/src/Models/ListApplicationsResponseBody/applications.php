@@ -31,6 +31,11 @@ class applications extends Model
     /**
      * @var string
      */
+    public $applicationSceneType;
+
+    /**
+     * @var string
+     */
     public $applicationSourceType;
 
     /**
@@ -112,6 +117,7 @@ class applications extends Model
         'applicationId' => 'ApplicationId',
         'applicationIdentityType' => 'ApplicationIdentityType',
         'applicationName' => 'ApplicationName',
+        'applicationSceneType' => 'ApplicationSceneType',
         'applicationSourceType' => 'ApplicationSourceType',
         'applicationTemplateId' => 'ApplicationTemplateId',
         'clientId' => 'ClientId',
@@ -152,6 +158,10 @@ class applications extends Model
 
         if (null !== $this->applicationName) {
             $res['ApplicationName'] = $this->applicationName;
+        }
+
+        if (null !== $this->applicationSceneType) {
+            $res['ApplicationSceneType'] = $this->applicationSceneType;
         }
 
         if (null !== $this->applicationSourceType) {
@@ -243,6 +253,10 @@ class applications extends Model
 
         if (isset($map['ApplicationName'])) {
             $model->applicationName = $map['ApplicationName'];
+        }
+
+        if (isset($map['ApplicationSceneType'])) {
+            $model->applicationSceneType = $map['ApplicationSceneType'];
         }
 
         if (isset($map['ApplicationSourceType'])) {
