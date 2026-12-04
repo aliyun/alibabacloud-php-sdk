@@ -21044,7 +21044,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the list of SSL certificates.
+     * Queries the list of certificates in SSL Certificates Service.
      *
      * @param Request - ListCasCertificatesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21060,6 +21060,10 @@ class ESA extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->domainName) {
+            @$query['DomainName'] = $request->domainName;
+        }
+
         if (null !== $request->pageNumber) {
             @$query['PageNumber'] = $request->pageNumber;
         }
@@ -21095,7 +21099,7 @@ class ESA extends OpenApiClient
     }
 
     /**
-     * Queries the list of SSL certificates.
+     * Queries the list of certificates in SSL Certificates Service.
      *
      * @param Request - ListCasCertificatesRequest
      *

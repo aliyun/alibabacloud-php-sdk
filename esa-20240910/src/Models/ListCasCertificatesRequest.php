@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class ListCasCertificatesRequest extends Model
 {
     /**
+     * @var string
+     */
+    public $domainName;
+
+    /**
      * @var int
      */
     public $pageNumber;
@@ -28,6 +33,7 @@ class ListCasCertificatesRequest extends Model
      */
     public $securityToken;
     protected $_name = [
+        'domainName' => 'DomainName',
         'pageNumber' => 'PageNumber',
         'pageSize' => 'PageSize',
         'searchKeyword' => 'SearchKeyword',
@@ -42,6 +48,10 @@ class ListCasCertificatesRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->domainName) {
+            $res['DomainName'] = $this->domainName;
+        }
+
         if (null !== $this->pageNumber) {
             $res['PageNumber'] = $this->pageNumber;
         }
@@ -69,6 +79,10 @@ class ListCasCertificatesRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DomainName'])) {
+            $model->domainName = $map['DomainName'];
+        }
+
         if (isset($map['PageNumber'])) {
             $model->pageNumber = $map['PageNumber'];
         }
