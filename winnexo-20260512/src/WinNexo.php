@@ -160,6 +160,10 @@ use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateWorkflowTemplateShrinkReques
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateWorkItemRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateWorkItemResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateWorkItemShrinkRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\DeleteAgentRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\DeleteAgentResponse;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\DeleteAgentSessionRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\DeleteAgentSessionResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\DeleteAppResourcePermissionsRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\DeleteAppResourcePermissionsResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\DeleteAppResourcePermissionsShrinkRequest;
@@ -328,12 +332,16 @@ use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListGroupDirectoriesResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListGroupDirectoryRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListGroupDirectoryResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListGroupDirectoryShrinkRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListImGroupConversationMessagesRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListImGroupConversationMessagesResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListInstanceNodesRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListInstanceNodesResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListKnowledgeBaseDirectoriesRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListKnowledgeBaseDirectoriesResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListKnowledgeBaseSourcesByObjectRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListKnowledgeBaseSourcesByObjectResponse;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListManagedAgentsRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListManagedAgentsResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListOperatingObjectFavoritesRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListOperatingObjectFavoritesResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListOutputFilesRequest;
@@ -741,14 +749,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Adds multiple tenant members to a specified user group in a single request.
+     * Adds multiple tenant members to a specified user group at a time.
      *
      * @remarks
      * ## Request description
-     * - This operation supports batch addition of members by providing a user group ID and one or more user IDs.
-     * - Duplicate entries in the user ID list do not cause errors. The system automatically handles duplicates to ensure each user is added only once.
-     * - The caller must have the required permissions to perform this operation.
-     * - This operation is applicable to scenarios that require quick team structure management or access control policy adjustments.
+     * - This operation supports adding members in batches by providing a user group ID and one or more user IDs.
+     * - Duplicate items in the user ID list do not cause a fault. The system automatically processes the list to ensure that each user is added only once.
+     * - The invoker must have the required permissions to execute this operation.
+     * - This API operation is applicable to scenarios where you need to quickly manage team structures or adjust an access control policy.
      *
      * @param tmpReq - AddUserGroupMembersRequest
      * @param headers - map
@@ -818,14 +826,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Adds multiple tenant members to a specified user group in a single request.
+     * Adds multiple tenant members to a specified user group at a time.
      *
      * @remarks
      * ## Request description
-     * - This operation supports batch addition of members by providing a user group ID and one or more user IDs.
-     * - Duplicate entries in the user ID list do not cause errors. The system automatically handles duplicates to ensure each user is added only once.
-     * - The caller must have the required permissions to perform this operation.
-     * - This operation is applicable to scenarios that require quick team structure management or access control policy adjustments.
+     * - This operation supports adding members in batches by providing a user group ID and one or more user IDs.
+     * - Duplicate items in the user ID list do not cause a fault. The system automatically processes the list to ensure that each user is added only once.
+     * - The invoker must have the required permissions to execute this operation.
+     * - This API operation is applicable to scenarios where you need to quickly manage team structures or adjust an access control policy.
      *
      * @param Request - AddUserGroupMembersRequest
      *
@@ -935,10 +943,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Performs batch operations to schedule, pause, resume, or delete work items for valid members. A failure in a single item does not roll back other items.
+     * Schedules, pauses, resumes, or deletes work items in batches for valid members. A failure of a single item does not roll back other items.
      *
      * @remarks
-     * Performs batch operations to schedule, pause, resume, or delete work items for valid members. A failure in a single item does not roll back other items.
+     * Schedules, pauses, resumes, or deletes work items in batches for valid members. A failure of a single item does not roll back other items.
      *
      * @param tmpReq - BatchOperateWorkItemsRequest
      * @param headers - map
@@ -1016,10 +1024,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Performs batch operations to schedule, pause, resume, or delete work items for valid members. A failure in a single item does not roll back other items.
+     * Schedules, pauses, resumes, or deletes work items in batches for valid members. A failure of a single item does not roll back other items.
      *
      * @remarks
-     * Performs batch operations to schedule, pause, resume, or delete work items for valid members. A failure in a single item does not roll back other items.
+     * Schedules, pauses, resumes, or deletes work items in batches for valid members. A failure of a single item does not roll back other items.
      *
      * @param Request - BatchOperateWorkItemsRequest
      *
@@ -1038,10 +1046,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Cancels exact object type favorites for digital workers in batches.
+     * Removes the favorites of a digital worker for exact object types in batches.
      *
      * @remarks
-     * Idempotently cancels favorites across three independent dimensions: graphName, operatingObjectName, and objectType. The original array accepts 1 to 200 items per request, and each item must be a non-empty string with a maximum length of 128 characters. After server-side validation, the order is preserved and duplicates are removed. Non-string values, oversized values, or arrays exceeding the limit are rejected. Deletion, item-by-item status updates, and the calculation of the remaining valid count are completed within the same transaction. To safely cancel all favorites, you must also call ClearOperatingObjectFavorites to clear historical, MISSING, or permission-hidden records that are invisible in the list, and finally read back the data to confirm that the total is 0.
+     * Idempotently removes favorites based on three independent dimensions: graphName, operatingObjectName, and objectType. A single request accepts an array of 1 to 200 items. Each item must be a non-empty string up to 128 characters in length. The server validates the input, preserves the original order, and removes duplicates. Requests are rejected if they contain non-string values, exceed the maximum length, or exceed the array limit. Deletion, item-level status updates, and the calculation of the remaining valid count are performed within the same transaction. To safely remove all favorites, you must also call ClearOperatingObjectFavorites to clear historical, missing, or permission-hidden records that are invisible in the list, and then read the data back to confirm that the total count is 0.
      *
      * @param tmpReq - BatchRemoveOperatingObjectFavoritesRequest
      * @param headers - map
@@ -1119,10 +1127,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Cancels exact object type favorites for digital workers in batches.
+     * Removes the favorites of a digital worker for exact object types in batches.
      *
      * @remarks
-     * Idempotently cancels favorites across three independent dimensions: graphName, operatingObjectName, and objectType. The original array accepts 1 to 200 items per request, and each item must be a non-empty string with a maximum length of 128 characters. After server-side validation, the order is preserved and duplicates are removed. Non-string values, oversized values, or arrays exceeding the limit are rejected. Deletion, item-by-item status updates, and the calculation of the remaining valid count are completed within the same transaction. To safely cancel all favorites, you must also call ClearOperatingObjectFavorites to clear historical, MISSING, or permission-hidden records that are invisible in the list, and finally read back the data to confirm that the total is 0.
+     * Idempotently removes favorites based on three independent dimensions: graphName, operatingObjectName, and objectType. A single request accepts an array of 1 to 200 items. Each item must be a non-empty string up to 128 characters in length. The server validates the input, preserves the original order, and removes duplicates. Requests are rejected if they contain non-string values, exceed the maximum length, or exceed the array limit. Deletion, item-level status updates, and the calculation of the remaining valid count are performed within the same transaction. To safely remove all favorites, you must also call ClearOperatingObjectFavorites to clear historical, missing, or permission-hidden records that are invisible in the list, and then read the data back to confirm that the total count is 0.
      *
      * @param Request - BatchRemoveOperatingObjectFavoritesRequest
      *
@@ -1141,10 +1149,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Cancels a to-do item.
+     * Cancels to-do items.
      *
      * @remarks
-     * Cancels a to-do item. If the to-do item specified by todoId is not found, a 404 error is returned. If workItemId is used, the system makes a best-effort attempt to cancel to-do items in batches.
+     * Cancels to-do items. If the to-do item specified by todoId does not exist, a 404 error is returned. For batch cancellations by workItemId, the system makes a best effort to cancel the items.
      *
      * @param Request - CancelTodoRequest
      * @param headers - map
@@ -1208,10 +1216,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Cancels a to-do item.
+     * Cancels to-do items.
      *
      * @remarks
-     * Cancels a to-do item. If the to-do item specified by todoId is not found, a 404 error is returned. If workItemId is used, the system makes a best-effort attempt to cancel to-do items in batches.
+     * Cancels to-do items. If the to-do item specified by todoId does not exist, a 404 error is returned. For batch cancellations by workItemId, the system makes a best effort to cancel the items.
      *
      * @param Request - CancelTodoRequest
      *
@@ -1233,7 +1241,7 @@ class WinNexo extends OpenApiClient
      * Checks the resource permissions within an application.
      *
      * @remarks
-     * Requires the APP/VIEW permission for checking your own permissions and the APP/MANAGE permission for checking permissions on behalf of others.
+     * The APP/VIEW permission is required for checking your own permissions, and the APP/MANAGE permission is required for checking permissions on behalf of others.
      *
      * @param Request - CheckAppResourcePermissionRequest
      * @param headers - map
@@ -1316,7 +1324,7 @@ class WinNexo extends OpenApiClient
      * Checks the resource permissions within an application.
      *
      * @remarks
-     * Requires the APP/VIEW permission for checking your own permissions and the APP/MANAGE permission for checking permissions on behalf of others.
+     * The APP/VIEW permission is required for checking your own permissions, and the APP/MANAGE permission is required for checking permissions on behalf of others.
      *
      * @param Request - CheckAppResourcePermissionRequest
      *
@@ -1514,7 +1522,7 @@ class WinNexo extends OpenApiClient
      * Clears automatic memory.
      *
      * @remarks
-     * Manages personal or specified writing collaboration workspace memory based on the authenticated user. The workspace mode inherits active member permissions.
+     * Manages memory for personal or specified collaboration workspaces based on the authenticated user. In workspace mode, the permissions of active members are applied.
      *
      * @param Request - ClearAutoMemoryRequest
      * @param headers - map
@@ -1585,7 +1593,7 @@ class WinNexo extends OpenApiClient
      * Clears automatic memory.
      *
      * @remarks
-     * Manages personal or specified writing collaboration workspace memory based on the authenticated user. The workspace mode inherits active member permissions.
+     * Manages memory for personal or specified collaboration workspaces based on the authenticated user. In workspace mode, the permissions of active members are applied.
      *
      * @param Request - ClearAutoMemoryRequest
      *
@@ -1604,10 +1612,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Clears all follows of a specific object type for a digital employee.
+     * Clears all subscriptions of the digital employee for the exact object type.
      *
      * @remarks
-     * Clears all persisted follows for the current calling user across three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical records, MISSING records, and permission-hidden records that are not visible in the list. The operation does not return invisible object IDs and verifies that the remaining physical record count is zero within the same transaction.
+     * Clears all persistent subscriptions of the current calling user across three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in the list. The API does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
      *
      * @param Request - ClearOperatingObjectFavoritesRequest
      * @param headers - map
@@ -1675,10 +1683,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Clears all follows of a specific object type for a digital employee.
+     * Clears all subscriptions of the digital employee for the exact object type.
      *
      * @remarks
-     * Clears all persisted follows for the current calling user across three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical records, MISSING records, and permission-hidden records that are not visible in the list. The operation does not return invisible object IDs and verifies that the remaining physical record count is zero within the same transaction.
+     * Clears all persistent subscriptions of the current calling user across three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in the list. The API does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
      *
      * @param Request - ClearOperatingObjectFavoritesRequest
      *
@@ -1789,7 +1797,7 @@ class WinNexo extends OpenApiClient
      * Converts a direct session to a work session.
      *
      * @remarks
-     * Freezes the currently valid and completed direct model history of the source session and performs replication into a new work session, while retaining the source session. For hybrid sessions, only the direct history is transformed, and ordinary work history or old history containing only display records is not included. The transform scope is not limited by directMaxHistoryRounds. The transform itself does not initiate a chat or run a skill. To query or continue the same transform, invoke the operation repeatedly for the same source session, producing at most one successful target. Upon success, the original target is always returned, and no automatic synchronization applies to subsequent messages in the source session. Only status=succeeded indicates that the target is ready for use. When the status is processing, continue querying with the same source sessionId. You cannot send messages to, fork, or share a target that is not yet ready. SourceBusy is returned if the source session is currently generating content. NoConvertibleHistory is returned if there is no valid model history. ConvertedTargetUnavailable is returned if a previously successful target is deleted or its history is unrecoverable, and the target is not rebuilt. Only ordinary sessions that the user can operate and that have work permissions are allowed. Access control rules deny restricted sources such as group_shared, task_follow_up, skill_follow_up, and skill_output_backfill. Background view permissions do not grant transform rights.
+     * Freezes the currently valid and completed direct model history of the source session and uses replication to create a new work session, while retaining the source session. For hybrid sessions, only the direct history is transformed, without adding regular work history or old history with only display records. The transformation scope is not limited by directMaxHistoryRounds. The transformation itself does not initiate a chat or run a skill. If you invoke the operation repeatedly for the same source session to query or continue the same transformation, it produces at most one successful target. After success, the original target is always returned, and subsequent messages from the source are not subject to automatic synchronization. Only status=succeeded indicates that the target is ready for use. When the status is processing, continue to query using the same source sessionId. You cannot send messages to, fork, or share a target that is not yet ready. If the source is generating, SourceBusy is returned. If there is no valid model history, NoConvertibleHistory is returned. If a successful target is deleted or its history is unrecoverable, ConvertedTargetUnavailable is returned, and the target is not rebuilt. Only regular sessions that are operable by the user and have work permissions are allowed, and access control rules deny restricted sources such as group_shared, task_follow_up, skill_follow_up, and skill_output_backfill. Background view permissions do not grant transformation permissions.
      *
      * @param Request - ConvertDirectConversationToWorkRequest
      * @param headers - map
@@ -1852,7 +1860,7 @@ class WinNexo extends OpenApiClient
      * Converts a direct session to a work session.
      *
      * @remarks
-     * Freezes the currently valid and completed direct model history of the source session and performs replication into a new work session, while retaining the source session. For hybrid sessions, only the direct history is transformed, and ordinary work history or old history containing only display records is not included. The transform scope is not limited by directMaxHistoryRounds. The transform itself does not initiate a chat or run a skill. To query or continue the same transform, invoke the operation repeatedly for the same source session, producing at most one successful target. Upon success, the original target is always returned, and no automatic synchronization applies to subsequent messages in the source session. Only status=succeeded indicates that the target is ready for use. When the status is processing, continue querying with the same source sessionId. You cannot send messages to, fork, or share a target that is not yet ready. SourceBusy is returned if the source session is currently generating content. NoConvertibleHistory is returned if there is no valid model history. ConvertedTargetUnavailable is returned if a previously successful target is deleted or its history is unrecoverable, and the target is not rebuilt. Only ordinary sessions that the user can operate and that have work permissions are allowed. Access control rules deny restricted sources such as group_shared, task_follow_up, skill_follow_up, and skill_output_backfill. Background view permissions do not grant transform rights.
+     * Freezes the currently valid and completed direct model history of the source session and uses replication to create a new work session, while retaining the source session. For hybrid sessions, only the direct history is transformed, without adding regular work history or old history with only display records. The transformation scope is not limited by directMaxHistoryRounds. The transformation itself does not initiate a chat or run a skill. If you invoke the operation repeatedly for the same source session to query or continue the same transformation, it produces at most one successful target. After success, the original target is always returned, and subsequent messages from the source are not subject to automatic synchronization. Only status=succeeded indicates that the target is ready for use. When the status is processing, continue to query using the same source sessionId. You cannot send messages to, fork, or share a target that is not yet ready. If the source is generating, SourceBusy is returned. If there is no valid model history, NoConvertibleHistory is returned. If a successful target is deleted or its history is unrecoverable, ConvertedTargetUnavailable is returned, and the target is not rebuilt. Only regular sessions that are operable by the user and have work permissions are allowed, and access control rules deny restricted sources such as group_shared, task_follow_up, skill_follow_up, and skill_output_backfill. Background view permissions do not grant transformation permissions.
      *
      * @param Request - ConvertDirectConversationToWorkRequest
      *
@@ -1956,15 +1964,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a service notice.
+     * Creates a product announcement.
      *
      * @remarks
      * ## Request description
-     * Creates a service notice. The caller must be mapped to a real platform user in the system O&M tenant and must have announcement management permissions.
-     * - `priority`: The importance level of the notice. Valid values: URGENT, IMPORTANT, and GENERAL.
-     * - `targetTenantIds` / `targetRoleCodes`: Used only when the corresponding target mode is set to SPECIFIED. Pass values as a JSON array.
-     * - `effectiveStart` / `effectiveEnd`: ISO 8601 time with time zone.
-     * - `publishNow`: If set to true, the notice is published immediately after creation. Otherwise, it is saved as a draft.
+     * Creates a platform announcement. The caller identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
+     * - `priority`: the importance of the announcement. Valid values: URGENT, IMPORTANT, and GENERAL.
+     * - `targetTenantIds` or `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
+     * - `effectiveStart` or `effectiveEnd`: the time in ISO 8601 format with a time zone.
+     * - `publishNow`: specifies whether to publish the announcement immediately after creation. If set to true, the announcement is published immediately. Otherwise, it is saved as a draft.
      *
      * @param tmpReq - CreateAnnouncementRequest
      * @param headers - map
@@ -2078,15 +2086,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a service notice.
+     * Creates a product announcement.
      *
      * @remarks
      * ## Request description
-     * Creates a service notice. The caller must be mapped to a real platform user in the system O&M tenant and must have announcement management permissions.
-     * - `priority`: The importance level of the notice. Valid values: URGENT, IMPORTANT, and GENERAL.
-     * - `targetTenantIds` / `targetRoleCodes`: Used only when the corresponding target mode is set to SPECIFIED. Pass values as a JSON array.
-     * - `effectiveStart` / `effectiveEnd`: ISO 8601 time with time zone.
-     * - `publishNow`: If set to true, the notice is published immediately after creation. Otherwise, it is saved as a draft.
+     * Creates a platform announcement. The caller identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
+     * - `priority`: the importance of the announcement. Valid values: URGENT, IMPORTANT, and GENERAL.
+     * - `targetTenantIds` or `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
+     * - `effectiveStart` or `effectiveEnd`: the time in ISO 8601 format with a time zone.
+     * - `publishNow`: specifies whether to publish the announcement immediately after creation. If set to true, the announcement is published immediately. Otherwise, it is saved as a draft.
      *
      * @param Request - CreateAnnouncementRequest
      *
@@ -2198,15 +2206,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Registers a custom-only organization.
+     * Registers a purely custom organization.
      *
      * @remarks
-     * Registers a custom-only organization for subsequent department tree push through syncOrgStructure.
+     * Registers a purely custom organization to subsequently push the department tree through syncOrgStructure.
      *     Registration logic:
-     *     1. Validates the corpId format (must start with a lowercase letter or digit, 3-64 characters, hyphens allowed).
-     *     2. Delegates to OrgSyncAuthorizedService to execute registration (includes permission verification and tenant-level uniqueness check).
+     *     1. Validates the format of corpId (must start with a lowercase letter or digit, be 3 to 64 characters in length, and can contain hyphens).
+     *     2. Delegates the registration to OrgSyncAuthorizedService, which performs permission verification and checks for uniqueness within the tenant.
      *     3. Returns the registration result.
-     *     Note: Custom-only organizations support only department tree synchronization. Member relationship synchronization is not supported.
+     *     Note: Purely custom organizations only support department tree synchronization and do not support member relationship synchronization.
      *
      * @param Request - CreateCustomOrgRequest
      * @param headers - map
@@ -2270,15 +2278,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Registers a custom-only organization.
+     * Registers a purely custom organization.
      *
      * @remarks
-     * Registers a custom-only organization for subsequent department tree push through syncOrgStructure.
+     * Registers a purely custom organization to subsequently push the department tree through syncOrgStructure.
      *     Registration logic:
-     *     1. Validates the corpId format (must start with a lowercase letter or digit, 3-64 characters, hyphens allowed).
-     *     2. Delegates to OrgSyncAuthorizedService to execute registration (includes permission verification and tenant-level uniqueness check).
+     *     1. Validates the format of corpId (must start with a lowercase letter or digit, be 3 to 64 characters in length, and can contain hyphens).
+     *     2. Delegates the registration to OrgSyncAuthorizedService, which performs permission verification and checks for uniqueness within the tenant.
      *     3. Returns the registration result.
-     *     Note: Custom-only organizations support only department tree synchronization. Member relationship synchronization is not supported.
+     *     Note: Purely custom organizations only support department tree synchronization and do not support member relationship synchronization.
      *
      * @param Request - CreateCustomOrgRequest
      *
@@ -2297,10 +2305,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a free exploration work item and a group topic that match the page settings, and configures digital workers and the visibility scope.
+     * Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope.
      *
      * @remarks
-     * Creates a free exploration work item and a group topic that match the page settings, and configures digital workers and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, call queryWorkItemFeed first.
+     * Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
      *
      * @param tmpReq - CreateFreeExplorationWorkItemRequest
      * @param headers - map
@@ -2386,10 +2394,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a free exploration work item and a group topic that match the page settings, and configures digital workers and the visibility scope.
+     * Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope.
      *
      * @remarks
-     * Creates a free exploration work item and a group topic that match the page settings, and configures digital workers and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, call queryWorkItemFeed first.
+     * Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
      *
      * @param Request - CreateFreeExplorationWorkItemRequest
      *
@@ -2408,20 +2416,20 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a semantic graph and associates a data source.
+     * Creates a semantic graph and binds a data source.
      *
      * @remarks
-     * Creates a semantic graph through OpenAPI by synchronously creating a placeholder record with version 0.0.0 and associates a data source during creation.
-     * You can edit content through the personal draft API and officially publish it through the product console.
-     * Workflow:
-     * 1. Verifies permissions. Personal tokens verify semantic management permissions. Deployment or system-level tokens are also allowed.
-     * 2. Synchronously writes an active placeholder record to the database with schemaVersion fixed to 0.0.0 and associates the data source. History is not recorded, and runtime reconstruction is not triggered.
-     * 3. You can subsequently edit the graph content through personal drafts and officially publish it in the console.
-     * Error codes:
-     * - ERR.GraphSchema.GraphNameInvalid: The graph name is invalid.
-     * - ERR.GraphSchema.GraphNameDuplicated: The graph name already exists.
-     * - ERR.GraphSchema.DisplayNameInvalid: The display name is invalid or duplicated.
-     * - ERR.GraphDataSource.*: The data source does not exist or is not an RDB type and cannot be associated.
+     * Creates a semantic graph through OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source upon creation.
+     *     Edit content by using the personal draft API, and publish it officially by using the product console.
+     *     Business orchestration:
+     *     1. Permission check: verifies semantic management permissions for personal tokens and allows deployment or system-level tokens.
+     *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. This step does not write to history or trigger runtime rebuilding.
+     *     3. The graph content is subsequently edited through personal drafts and officially published in the console.
+     *     Error codes:
+     *     - ERR.GraphSchema.GraphNameInvalid: The graph name is invalid.
+     *     - ERR.GraphSchema.GraphNameDuplicated: The graph name already exists.
+     *     - ERR.GraphSchema.DisplayNameInvalid: The display name is invalid or duplicated.
+     *     - ERR.GraphDataSource.*: The data source does not exist, or it cannot be bound because it is not an RDB type.
      *
      * @param Request - CreateGraphRequest
      * @param headers - map
@@ -2493,20 +2501,20 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a semantic graph and associates a data source.
+     * Creates a semantic graph and binds a data source.
      *
      * @remarks
-     * Creates a semantic graph through OpenAPI by synchronously creating a placeholder record with version 0.0.0 and associates a data source during creation.
-     * You can edit content through the personal draft API and officially publish it through the product console.
-     * Workflow:
-     * 1. Verifies permissions. Personal tokens verify semantic management permissions. Deployment or system-level tokens are also allowed.
-     * 2. Synchronously writes an active placeholder record to the database with schemaVersion fixed to 0.0.0 and associates the data source. History is not recorded, and runtime reconstruction is not triggered.
-     * 3. You can subsequently edit the graph content through personal drafts and officially publish it in the console.
-     * Error codes:
-     * - ERR.GraphSchema.GraphNameInvalid: The graph name is invalid.
-     * - ERR.GraphSchema.GraphNameDuplicated: The graph name already exists.
-     * - ERR.GraphSchema.DisplayNameInvalid: The display name is invalid or duplicated.
-     * - ERR.GraphDataSource.*: The data source does not exist or is not an RDB type and cannot be associated.
+     * Creates a semantic graph through OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source upon creation.
+     *     Edit content by using the personal draft API, and publish it officially by using the product console.
+     *     Business orchestration:
+     *     1. Permission check: verifies semantic management permissions for personal tokens and allows deployment or system-level tokens.
+     *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. This step does not write to history or trigger runtime rebuilding.
+     *     3. The graph content is subsequently edited through personal drafts and officially published in the console.
+     *     Error codes:
+     *     - ERR.GraphSchema.GraphNameInvalid: The graph name is invalid.
+     *     - ERR.GraphSchema.GraphNameDuplicated: The graph name already exists.
+     *     - ERR.GraphSchema.DisplayNameInvalid: The display name is invalid or duplicated.
+     *     - ERR.GraphDataSource.*: The data source does not exist, or it cannot be bound because it is not an RDB type.
      *
      * @param Request - CreateGraphRequest
      *
@@ -2525,15 +2533,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a DingTalk group chat knowledge resource in a group.
+     * Creates DingTalk group chat knowledge for a group.
      *
      * @remarks
-     * ## Operation description
-     * - Connects a specified DingTalk group chat to a group knowledge base that the caller has joined.
-     * - The resource type is fixed to ALI_DING, the scope is fixed to GROUP, and the owning user is resolved from the gateway authentication identity.
+     * ## Request description
+     * - Connects a specified DingTalk group chat to the group knowledge base that the caller has joined.
+     * - The resource type is fixed to ALI_DING, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
      * - groupId, chatId, and historyStartTime are required.
-     * - updateFrequency can be configured by using a preset or a five-field cron expression for subsequent synchronization frequency.
-     * - The server verifies the caller\\"s group membership, the target group directory permissions, and the uniqueness of chatId within the scope.
+     * - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
+     * - The server verifies the caller\\"s group member identity, the target group directory permissions, and the uniqueness of the chatId within the scope.
      *
      * @param tmpReq - CreateGroupAliDingChatRequest
      * @param headers - map
@@ -2635,15 +2643,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a DingTalk group chat knowledge resource in a group.
+     * Creates DingTalk group chat knowledge for a group.
      *
      * @remarks
-     * ## Operation description
-     * - Connects a specified DingTalk group chat to a group knowledge base that the caller has joined.
-     * - The resource type is fixed to ALI_DING, the scope is fixed to GROUP, and the owning user is resolved from the gateway authentication identity.
+     * ## Request description
+     * - Connects a specified DingTalk group chat to the group knowledge base that the caller has joined.
+     * - The resource type is fixed to ALI_DING, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
      * - groupId, chatId, and historyStartTime are required.
-     * - updateFrequency can be configured by using a preset or a five-field cron expression for subsequent synchronization frequency.
-     * - The server verifies the caller\\"s group membership, the target group directory permissions, and the uniqueness of chatId within the scope.
+     * - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
+     * - The server verifies the caller\\"s group member identity, the target group directory permissions, and the uniqueness of the chatId within the scope.
      *
      * @param Request - CreateGroupAliDingChatRequest
      *
@@ -2662,10 +2670,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Collects an Alibaba DingTalk online document to a collaborative share.
+     * Collects DingTalk online documents into a collaboration workspace.
      *
      * @remarks
-     * An authorized member collects a document to a physical folder in the collaborative share. Uses the fixed ALI_DING/Vacuum channel and processes the request asynchronously. Query the resource status after submission.
+     * Allows valid members to collect documents into the physical directory of a workspace. Uses the fixed ALI_DING/Vacuum channel and queries the material status after asynchronous acceptance.
      *
      * @param Request - CreateGroupAliDingDocRequest
      * @param headers - map
@@ -2745,10 +2753,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Collects an Alibaba DingTalk online document to a collaborative share.
+     * Collects DingTalk online documents into a collaboration workspace.
      *
      * @remarks
-     * An authorized member collects a document to a physical folder in the collaborative share. Uses the fixed ALI_DING/Vacuum channel and processes the request asynchronously. Query the resource status after submission.
+     * Allows valid members to collect documents into the physical directory of a workspace. Uses the fixed ALI_DING/Vacuum channel and queries the material status after asynchronous acceptance.
      *
      * @param Request - CreateGroupAliDingDocRequest
      *
@@ -3001,10 +3009,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Collects Lark group chat data into a collaboration workspace.
+     * Collects Lark group chats to a workspace.
      *
      * @remarks
-     * The trusted platform user serves as a Lark connector user. After workspace authentication is passed, data is collected asynchronously. The frontend queries the details to check the actual status.
+     * A trusted platform user acts as a Lark connector user. After workspace authentication is passed, data is collected asynchronously. The frontend queries the actual status by retrieving the details.
      *
      * @param tmpReq - CreateGroupFeishuChatRequest
      * @param headers - map
@@ -3102,10 +3110,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Collects Lark group chat data into a collaboration workspace.
+     * Collects Lark group chats to a workspace.
      *
      * @remarks
-     * The trusted platform user serves as a Lark connector user. After workspace authentication is passed, data is collected asynchronously. The frontend queries the details to check the actual status.
+     * A trusted platform user acts as a Lark connector user. After workspace authentication is passed, data is collected asynchronously. The frontend queries the actual status by retrieving the details.
      *
      * @param Request - CreateGroupFeishuChatRequest
      *
@@ -3255,10 +3263,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Uploads a local file to a collaborative share.
+     * Upload a local file to a collaboration space.
      *
      * @remarks
-     * First use getSourceUploadSignature to complete the local file PUT operation, then submit the fileRecordId of SOURCE/OSS for the current tenant. The file path and name are read by the server, fixed as FILE/LOCAL/GROUP. Valid members can write to the physical directory of the space. If directoryId is omitted or set to root, the space root directory is used. The creation result is returned. To check the subsequent parsing status, perform a query.
+     * First use getSourceUploadSignature to complete a local file PUT, then submit the fileRecordId of the current tenant\\"s own SOURCE/OSS. The file path and name are read by the server and fixed as FILE/LOCAL/GROUP. Writable members can write to the physical directory of the space; when directoryId is omitted or set to root, the space root is used. Returns the creation result; subsequent parsing status requires a query.
      *
      * @param Request - CreateGroupFileRequest
      * @param headers - map
@@ -3338,10 +3346,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Uploads a local file to a collaborative share.
+     * Upload a local file to a collaboration space.
      *
      * @remarks
-     * First use getSourceUploadSignature to complete the local file PUT operation, then submit the fileRecordId of SOURCE/OSS for the current tenant. The file path and name are read by the server, fixed as FILE/LOCAL/GROUP. Valid members can write to the physical directory of the space. If directoryId is omitted or set to root, the space root directory is used. The creation result is returned. To check the subsequent parsing status, perform a query.
+     * First use getSourceUploadSignature to complete a local file PUT, then submit the fileRecordId of the current tenant\\"s own SOURCE/OSS. The file path and name are read by the server and fixed as FILE/LOCAL/GROUP. Writable members can write to the physical directory of the space; when directoryId is omitted or set to root, the space root is used. Returns the creation result; subsequent parsing status requires a query.
      *
      * @param Request - CreateGroupFileRequest
      *
@@ -3804,10 +3812,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a single Lark online document in the enterprise knowledge base using the current user\\"s Lark authorization.
+     * Creates a single Lark online document in the enterprise knowledge base by using the current user\\"s Lark authorization.
      *
      * @remarks
-     * ## Request description\\n\\nFixed as `ONLINE_DOC + FEISHU + TENANT`. `directoryId` is required. The invoker must have the enterprise knowledge base feature permission and knowledge base management permission on the target knowledge base.
+     * ## Request description\\n\\nFixed to `ONLINE_DOC + FEISHU + TENANT`. `directoryId` is required. To invoke this operation, you must have the enterprise knowledge base feature permissions and the knowledge base management permissions for the target knowledge base.
      *
      * @param tmpReq - CreateKnowledgeBaseFeishuDocRequest
      * @param headers - map
@@ -3909,10 +3917,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a single Lark online document in the enterprise knowledge base using the current user\\"s Lark authorization.
+     * Creates a single Lark online document in the enterprise knowledge base by using the current user\\"s Lark authorization.
      *
      * @remarks
-     * ## Request description\\n\\nFixed as `ONLINE_DOC + FEISHU + TENANT`. `directoryId` is required. The invoker must have the enterprise knowledge base feature permission and knowledge base management permission on the target knowledge base.
+     * ## Request description\\n\\nFixed to `ONLINE_DOC + FEISHU + TENANT`. `directoryId` is required. To invoke this operation, you must have the enterprise knowledge base feature permissions and the knowledge base management permissions for the target knowledge base.
      *
      * @param Request - CreateKnowledgeBaseFeishuDocRequest
      *
@@ -3934,14 +3942,14 @@ class WinNexo extends OpenApiClient
      * Uploads a specified file to the enterprise knowledge base. Management permissions are required.
      *
      * @remarks
-     * ## Operation description
+     * ## Request description
      * - This operation uploads a file to the enterprise knowledge base.
-     * - The `DEVELOPMENT_KB_MANAGE` permission is required to call this operation.
-     * - You must provide the Object Storage Service (OSS) persistent address (`filePath`) of the file when uploading.
-     * - Optional parameters include the public access URL and original file name to enhance the completeness of file information.
-     * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
-     * - You can use `sourceTags` to add labels to resources for subsequent management and retrieval.
-     * - This operation initiates a billing item (UNSTRUCTURED_PARSE). Ensure that your account balance is sufficient.
+     * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
+     * - When uploading a file, you must provide the Object Storage Service (OSS) persistence URL of the file (filePath).
+     * - Optional parameters include the public access URL and the original file name to improve the completeness of the file information.
+     * - If directoryId is specified, the file is placed in the specified directory of the enterprise knowledge base. Otherwise, the file is bound to the default root directory of the current digital employee.
+     * - You can use sourceTags to add tags to resources for subsequent management and retrieval.
+     * - This operation triggers billing for unstructured data parsing (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
      *
      * @param Request - CreateKnowledgeBaseFileRequest
      * @param headers - map
@@ -4044,14 +4052,14 @@ class WinNexo extends OpenApiClient
      * Uploads a specified file to the enterprise knowledge base. Management permissions are required.
      *
      * @remarks
-     * ## Operation description
+     * ## Request description
      * - This operation uploads a file to the enterprise knowledge base.
-     * - The `DEVELOPMENT_KB_MANAGE` permission is required to call this operation.
-     * - You must provide the Object Storage Service (OSS) persistent address (`filePath`) of the file when uploading.
-     * - Optional parameters include the public access URL and original file name to enhance the completeness of file information.
-     * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
-     * - You can use `sourceTags` to add labels to resources for subsequent management and retrieval.
-     * - This operation initiates a billing item (UNSTRUCTURED_PARSE). Ensure that your account balance is sufficient.
+     * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
+     * - When uploading a file, you must provide the Object Storage Service (OSS) persistence URL of the file (filePath).
+     * - Optional parameters include the public access URL and the original file name to improve the completeness of the file information.
+     * - If directoryId is specified, the file is placed in the specified directory of the enterprise knowledge base. Otherwise, the file is bound to the default root directory of the current digital employee.
+     * - You can use sourceTags to add tags to resources for subsequent management and retrieval.
+     * - This operation triggers billing for unstructured data parsing (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
      *
      * @param Request - CreateKnowledgeBaseFileRequest
      *
@@ -4182,13 +4190,13 @@ class WinNexo extends OpenApiClient
      * Adds plain text content to a specified enterprise knowledge base.
      *
      * @remarks
-     * ## Operation description
-     * - This API is used to upload plain text information to an enterprise knowledge base. The caller must have the required management permissions.
-     * - The `textContent` field is required and represents the plain text content to upload.
-     * - Optional parameters include the digital employee name (`operatingObjectName`) and resource description (`description`), which allow users to customize additional details.
-     * - If `directoryId` is provided, the uploaded text is attached to the specified knowledge base folder. If not provided, the text is attached to the root folder of the current digital employee by default.
-     * - You can use `sourceTags` to add labels to resources for easier management and retrieval.
-     * - Before invoking this operation, make sure that you have correctly configured the authentication method (AK, BearerToken, and APP authentication are supported) and have the `DEVELOPMENT_KB_MANAGE` permission.
+     * ## Request description
+     * - This API operation uploads plain text information to an enterprise knowledge base. The caller must have the corresponding management permissions.
+     * - The `textContent` field is required and specifies the plain text content to be uploaded.
+     * - Optional parameters include the digital employee name (`operatingObjectName`) and resource description (`description`), which allow you to customize more details.
+     * - If `directoryId` is provided, the uploaded text is attached to the specified knowledge base folder. If it is not provided, the text is attached to the root folder of the current digital employee by default.
+     * - You can use `sourceTags` to label resources for subsequent management and to retrieve them.
+     * - Before you invoke this operation, ensure that the method used to authenticate your identity (AK, BearerToken, or APP authentication) is correctly configured and that you have the `DEVELOPMENT_KB_MANAGE` permission.
      *
      * @param Request - CreateKnowledgeBaseTextRequest
      * @param headers - map
@@ -4275,13 +4283,13 @@ class WinNexo extends OpenApiClient
      * Adds plain text content to a specified enterprise knowledge base.
      *
      * @remarks
-     * ## Operation description
-     * - This API is used to upload plain text information to an enterprise knowledge base. The caller must have the required management permissions.
-     * - The `textContent` field is required and represents the plain text content to upload.
-     * - Optional parameters include the digital employee name (`operatingObjectName`) and resource description (`description`), which allow users to customize additional details.
-     * - If `directoryId` is provided, the uploaded text is attached to the specified knowledge base folder. If not provided, the text is attached to the root folder of the current digital employee by default.
-     * - You can use `sourceTags` to add labels to resources for easier management and retrieval.
-     * - Before invoking this operation, make sure that you have correctly configured the authentication method (AK, BearerToken, and APP authentication are supported) and have the `DEVELOPMENT_KB_MANAGE` permission.
+     * ## Request description
+     * - This API operation uploads plain text information to an enterprise knowledge base. The caller must have the corresponding management permissions.
+     * - The `textContent` field is required and specifies the plain text content to be uploaded.
+     * - Optional parameters include the digital employee name (`operatingObjectName`) and resource description (`description`), which allow you to customize more details.
+     * - If `directoryId` is provided, the uploaded text is attached to the specified knowledge base folder. If it is not provided, the text is attached to the root folder of the current digital employee by default.
+     * - You can use `sourceTags` to label resources for subsequent management and to retrieve them.
+     * - Before you invoke this operation, ensure that the method used to authenticate your identity (AK, BearerToken, or APP authentication) is correctly configured and that you have the `DEVELOPMENT_KB_MANAGE` permission.
      *
      * @param Request - CreateKnowledgeBaseTextRequest
      *
@@ -4538,16 +4546,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Uploads an AliDing meeting file to the personal resource library of the current digital employee.
+     * Uploads DingTalk meeting files to the personal resource library of the current digital employee.
      *
      * @remarks
      * ## Request description
-     * - This API uploads AliDing meeting materials (such as audio/video files and Shanji links) to the "My Resources" section of a specified digital employee.
+     * - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the "My Resources" section of a specified digital employee.
      * - The `source_type` is fixed to `ALI_DING_MEETING`, and the `scope` is fixed to `PERSONAL`.
-     * - You must provide a public audio/video OSS URL (`ossUrl`) and the original Shanji link (`shanjiUrl`).
-     * - Optionally, you can specify a target personal directory ID (`directoryId`). If not specified, the resource is automatically bound to the default root directory of the current digital employee.
+     * - You must provide a public audio and video OSS URL (`ossUrl`) and the original Shanji link (`shanjiUrl`).
+     * - Optionally, you can specify the target personal directory ID (`directoryId`). If not specified, the files are automatically bound to the default root directory of the current digital employee.
      * - You can add a resource description (`description`) and meeting notes (`notes`). The meeting notes can be used for auxiliary analysis.
-     * - This operation requires authentication. AK, BearerToken, and APP authentication methods are supported.
+     * - This operation requires appropriate authentication. It supports one of the following three authentication methods: AK, BearerToken, and APP.
      *
      * @param Request - CreatePersonalAliDingMeetingRequest
      * @param headers - map
@@ -4631,16 +4639,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Uploads an AliDing meeting file to the personal resource library of the current digital employee.
+     * Uploads DingTalk meeting files to the personal resource library of the current digital employee.
      *
      * @remarks
      * ## Request description
-     * - This API uploads AliDing meeting materials (such as audio/video files and Shanji links) to the "My Resources" section of a specified digital employee.
+     * - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the "My Resources" section of a specified digital employee.
      * - The `source_type` is fixed to `ALI_DING_MEETING`, and the `scope` is fixed to `PERSONAL`.
-     * - You must provide a public audio/video OSS URL (`ossUrl`) and the original Shanji link (`shanjiUrl`).
-     * - Optionally, you can specify a target personal directory ID (`directoryId`). If not specified, the resource is automatically bound to the default root directory of the current digital employee.
+     * - You must provide a public audio and video OSS URL (`ossUrl`) and the original Shanji link (`shanjiUrl`).
+     * - Optionally, you can specify the target personal directory ID (`directoryId`). If not specified, the files are automatically bound to the default root directory of the current digital employee.
      * - You can add a resource description (`description`) and meeting notes (`notes`). The meeting notes can be used for auxiliary analysis.
-     * - This operation requires authentication. AK, BearerToken, and APP authentication methods are supported.
+     * - This operation requires appropriate authentication. It supports one of the following three authentication methods: AK, BearerToken, and APP.
      *
      * @param Request - CreatePersonalAliDingMeetingRequest
      *
@@ -4663,13 +4671,12 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This API operation adds an AliDing online document to the "My Resources" section of a specified digital employee.
+     * - This API adds an AliDing online document to the "My Resources" section of a specified digital employee.
      * - Fixed parameters include `source_type=ONLINE_DOC`, `platform=ALI_DING`, and `scope=PERSONAL`.
-     * - If `directoryId` is not provided, the document is attached to the root folder of the current digital employee by default. If `directoryId` is provided, make sure that the folder belongs to the current user and exists under the current digital employee.
-     * - During the invoke process, metering is started and related operation logs are recorded.
+     * - If `directoryId` is not provided, the document is attached to the root folder of the current digital employee by default. If provided, ensure that the folder belongs to the current user and exists under the current digital employee.
+     * - During the invocation procedure, metering is initiated and related Operation logs are recorded.
      * - For security purposes, `tenant_id` and `user_id` are obtained only from the authentication identity. Values provided by the caller for these fields are ignored.
-     * - Any validation or execute failure throws an exception through the service and is transformed to a POP error code returned to the caller.
-     * ## Related operations
+     * - Any failed attempt to check or execute throws an exception through the service, which is transformed into a POP error code and returned to the caller.
      *
      * @param Request - CreatePersonalAlidingDocRequest
      * @param headers - map
@@ -4753,13 +4760,12 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This API operation adds an AliDing online document to the "My Resources" section of a specified digital employee.
+     * - This API adds an AliDing online document to the "My Resources" section of a specified digital employee.
      * - Fixed parameters include `source_type=ONLINE_DOC`, `platform=ALI_DING`, and `scope=PERSONAL`.
-     * - If `directoryId` is not provided, the document is attached to the root folder of the current digital employee by default. If `directoryId` is provided, make sure that the folder belongs to the current user and exists under the current digital employee.
-     * - During the invoke process, metering is started and related operation logs are recorded.
+     * - If `directoryId` is not provided, the document is attached to the root folder of the current digital employee by default. If provided, ensure that the folder belongs to the current user and exists under the current digital employee.
+     * - During the invocation procedure, metering is initiated and related Operation logs are recorded.
      * - For security purposes, `tenant_id` and `user_id` are obtained only from the authentication identity. Values provided by the caller for these fields are ignored.
-     * - Any validation or execute failure throws an exception through the service and is transformed to a POP error code returned to the caller.
-     * ## Related operations
+     * - Any failed attempt to check or execute throws an exception through the service, which is transformed into a POP error code and returned to the caller.
      *
      * @param Request - CreatePersonalAlidingDocRequest
      *
@@ -4778,16 +4784,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Adds the entire AliDing knowledge base to the personal resources of the current digital employee.
+     * Adds the overall DingTalk knowledge base to the personal resources of the current digital employee.
      *
      * @remarks
      * ## Request description
-     * - This API creates an AliDing knowledge base and mounts it under the personal resource directory of the specified digital employee.
-     * - `platform` is fixed to `ALI_DING`, and `directory_type` is fixed to `PERSONAL`.
-     * - If `directoryId` is provided, the system verifies that the directory exists and belongs to the current tenant and is of the personal type.
-     * - During creation, the knowledge base root directory is initialized (with the status set to `RUNNING`), and background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
+     * - This API creates a DingTalk knowledge base and mounts it to the personal resource directory of a specified digital employee.
+     * - The `platform` parameter is fixed to `ALI_DING`, and the `directory_type` parameter is fixed to `PERSONAL`.
+     * - If `directoryId` is provided, the system verifies whether the directory exists, belongs to the current tenant, and is of the personal type.
+     * - During creation, the root directory of the knowledge base is initialized with the status set to `RUNNING`. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
      * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields in the request body are ignored.
-     * - The synchronization configuration is optional. If enabled, a cron expression is required. If not provided or disabled, scheduled synchronization is not performed by default.
+     * - The synchronization configuration is optional. If enabled, a cron expression must be provided. If not provided or disabled, scheduled synchronization is not performed by default.
      * - The knowledge base name can be customized. If not provided, it is automatically populated after background synchronization.
      * - Multi-value object binding is supported. Related information is serialized and stored in the knowledge base metadata.
      *
@@ -4883,16 +4889,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Adds the entire AliDing knowledge base to the personal resources of the current digital employee.
+     * Adds the overall DingTalk knowledge base to the personal resources of the current digital employee.
      *
      * @remarks
      * ## Request description
-     * - This API creates an AliDing knowledge base and mounts it under the personal resource directory of the specified digital employee.
-     * - `platform` is fixed to `ALI_DING`, and `directory_type` is fixed to `PERSONAL`.
-     * - If `directoryId` is provided, the system verifies that the directory exists and belongs to the current tenant and is of the personal type.
-     * - During creation, the knowledge base root directory is initialized (with the status set to `RUNNING`), and background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
+     * - This API creates a DingTalk knowledge base and mounts it to the personal resource directory of a specified digital employee.
+     * - The `platform` parameter is fixed to `ALI_DING`, and the `directory_type` parameter is fixed to `PERSONAL`.
+     * - If `directoryId` is provided, the system verifies whether the directory exists, belongs to the current tenant, and is of the personal type.
+     * - During creation, the root directory of the knowledge base is initialized with the status set to `RUNNING`. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
      * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields in the request body are ignored.
-     * - The synchronization configuration is optional. If enabled, a cron expression is required. If not provided or disabled, scheduled synchronization is not performed by default.
+     * - The synchronization configuration is optional. If enabled, a cron expression must be provided. If not provided or disabled, scheduled synchronization is not performed by default.
      * - The knowledge base name can be customized. If not provided, it is automatically populated after background synchronization.
      * - Multi-value object binding is supported. Related information is serialized and stored in the knowledge base metadata.
      *
@@ -5046,15 +5052,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Uploads a DingTalk meeting to the personal resource library of the current digital employee.
+     * Uploads a DingTalk meeting to the personal resource library of the current digital worker.
      *
      * @remarks
      * ## Request description
-     * - This operation uploads a DingTalk meeting as a resource to the "My Resources" section of a specified digital employee.
-     * - `source_type` is fixed to `DINGTALK_MEETING`, and `scope` is fixed to `PERSONAL`.
-     * - If `credentialId` is not provided, the system default configurations are used.
-     * - If `directoryId` is not specified, the resource is automatically attached to the default root folder of the current digital employee. If specified, it must be an existing personal folder of the invoker under the digital employee.
-     * - The optional parameters `description` and `notes` are used to describe the resource and record meeting notes, respectively. The `notes` value is used for auxiliary analysis.
+     * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital worker.
+     * - The source_type parameter is fixed to DINGTALK_MEETING, and the scope parameter is fixed to PERSONAL.
+     * - If credentialId is not provided, the system default configurations are used.
+     * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital worker. If specified, it must be an existing personal folder of the invoker under the digital worker.
+     * - The optional parameters description and notes are used to describe the resource and record meeting notes, respectively. The notes parameter is used for auxiliary analysis.
      *
      * @deprecated OpenAPI CreatePersonalDingtalkMeeting is deprecated
      *
@@ -5141,15 +5147,15 @@ class WinNexo extends OpenApiClient
 
     // Deprecated
     /**
-     * Uploads a DingTalk meeting to the personal resource library of the current digital employee.
+     * Uploads a DingTalk meeting to the personal resource library of the current digital worker.
      *
      * @remarks
      * ## Request description
-     * - This operation uploads a DingTalk meeting as a resource to the "My Resources" section of a specified digital employee.
-     * - `source_type` is fixed to `DINGTALK_MEETING`, and `scope` is fixed to `PERSONAL`.
-     * - If `credentialId` is not provided, the system default configurations are used.
-     * - If `directoryId` is not specified, the resource is automatically attached to the default root folder of the current digital employee. If specified, it must be an existing personal folder of the invoker under the digital employee.
-     * - The optional parameters `description` and `notes` are used to describe the resource and record meeting notes, respectively. The `notes` value is used for auxiliary analysis.
+     * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital worker.
+     * - The source_type parameter is fixed to DINGTALK_MEETING, and the scope parameter is fixed to PERSONAL.
+     * - If credentialId is not provided, the system default configurations are used.
+     * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital worker. If specified, it must be an existing personal folder of the invoker under the digital worker.
+     * - The optional parameters description and notes are used to describe the resource and record meeting notes, respectively. The notes parameter is used for auxiliary analysis.
      *
      * @deprecated OpenAPI CreatePersonalDingtalkMeeting is deprecated
      *
@@ -5170,16 +5176,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Uploads a meeting to the current user\\"s personal knowledge base by using the URL of a standard DingTalk Shanji note.
+     * Uploads a meeting to the personal knowledge base of the current user by using a standard DingTalk Flash Notes URL.
      *
      * @remarks
      * ## Request description
-     * - This API creates a meeting resource by using a standard DingTalk Shanji note link. The collection method is fixed to the DWS corresponding to personal OAuth.
+     * - This API creates a meeting resource by using a standard DingTalk Flash Notes link. The collection method is fixed to the DWS corresponding to personal OAuth.
      * - `source_type` is fixed to `DINGTALK_MEETING`, and `scope` is fixed to `PERSONAL`.
-     * - You must provide a standard DingTalk Shanji note link or taskUuid (`shanjiUrl`).
-     * - Optionally specify a target personal directory ID (`directoryId`). If not specified, the default root directory of the current digital employee is used.
+     * - You must provide a standard DingTalk Flash Notes link or taskUuid (`shanjiUrl`).
+     * - You can optionally specify the target personal folder ID (`directoryId`). If not specified, the default root folder of the current digital employee is used.
      * - You can add a resource description (`description`) and meeting notes (`notes`).
-     * - This operation supports one of the following authentication methods: AK, BearerToken, or APP.
+     * - This operation supports one of the following three authentication methods: AK, BearerToken, and APP.
      *
      * @param Request - CreatePersonalDingtalkMinutesRequest
      * @param headers - map
@@ -5263,16 +5269,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Uploads a meeting to the current user\\"s personal knowledge base by using the URL of a standard DingTalk Shanji note.
+     * Uploads a meeting to the personal knowledge base of the current user by using a standard DingTalk Flash Notes URL.
      *
      * @remarks
      * ## Request description
-     * - This API creates a meeting resource by using a standard DingTalk Shanji note link. The collection method is fixed to the DWS corresponding to personal OAuth.
+     * - This API creates a meeting resource by using a standard DingTalk Flash Notes link. The collection method is fixed to the DWS corresponding to personal OAuth.
      * - `source_type` is fixed to `DINGTALK_MEETING`, and `scope` is fixed to `PERSONAL`.
-     * - You must provide a standard DingTalk Shanji note link or taskUuid (`shanjiUrl`).
-     * - Optionally specify a target personal directory ID (`directoryId`). If not specified, the default root directory of the current digital employee is used.
+     * - You must provide a standard DingTalk Flash Notes link or taskUuid (`shanjiUrl`).
+     * - You can optionally specify the target personal folder ID (`directoryId`). If not specified, the default root folder of the current digital employee is used.
      * - You can add a resource description (`description`) and meeting notes (`notes`).
-     * - This operation supports one of the following authentication methods: AK, BearerToken, or APP.
+     * - This operation supports one of the following three authentication methods: AK, BearerToken, and APP.
      *
      * @param Request - CreatePersonalDingtalkMinutesRequest
      *
@@ -5291,14 +5297,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a personal folder (category) under My Resources.
+     * Creates a personal directory (category) under My Resources.
      *
      * @remarks
      * ## Request description
-     * - This API is used to create a personal folder (category) under "My Resources".
-     * - If `parentDirectoryId` is not specified, the system automatically uses or creates the default root folder of the current digital employee as the parent folder.
-     * - If `parentDirectoryId` is specified, it must be an existing personal folder of the current user under the current digital employee.
-     * - `tenant_id` and `user_id` are derived from the authenticated identity only. These fields are ignored if passed in the request body.
+     * - This operation creates a personal directory (category) under My Resources.
+     * - If `parentDirectoryId` is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
+     * - If `parentDirectoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
+     * - The `tenant_id` and `user_id` are obtained only from the authenticated identity. If the caller passes these fields in the request body, they are ignored.
      *
      * @param Request - CreatePersonalDirectoryRequest
      * @param headers - map
@@ -5370,14 +5376,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a personal folder (category) under My Resources.
+     * Creates a personal directory (category) under My Resources.
      *
      * @remarks
      * ## Request description
-     * - This API is used to create a personal folder (category) under "My Resources".
-     * - If `parentDirectoryId` is not specified, the system automatically uses or creates the default root folder of the current digital employee as the parent folder.
-     * - If `parentDirectoryId` is specified, it must be an existing personal folder of the current user under the current digital employee.
-     * - `tenant_id` and `user_id` are derived from the authenticated identity only. These fields are ignored if passed in the request body.
+     * - This operation creates a personal directory (category) under My Resources.
+     * - If `parentDirectoryId` is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
+     * - If `parentDirectoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
+     * - The `tenant_id` and `user_id` are obtained only from the authenticated identity. If the caller passes these fields in the request body, they are ignored.
      *
      * @param Request - CreatePersonalDirectoryRequest
      *
@@ -5396,17 +5402,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a personal knowledge resource from a single Lark group chat using the current user\\"s Lark authorization.
+     * Creates a single Lark group chat as a personal knowledge resource by using the current user\\"s Lark authorization.
      *
      * @remarks
      * ## Request description
-     * This API uses the Lark application connection managed by the user corresponding to the current OpenAPI identity. It pulls the name and historical messages of the specified group chat through the built-in CLI of the project and creates a knowledge resource in the user\\"s personal knowledge base.
-     * - `chatId`: The Lark group chat ID. Must start with `oc_`.
-     * - `directoryId` (optional): The target personal directory ID. If omitted, the current user\\"s default personal root directory is used.
-     * - `historyStartTime` (optional): The start time for historical messages. Supports `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS`.
-     * - `updateFrequency` (optional): The Source-level scheduled synchronization configuration. Supports preset frequencies or five-field cron expressions.
-     * - `description`, `operatingObjectName`, `notes`, `sourceTags`: Optional Source metadata.
-     * Security constraints: The Source Type is fixed to FEISHU, and the knowledge scope is fixed to PERSONAL. The Lark connector user is determined by the POP trusted identity. Credentials or user IDs passed by the caller are not accepted.
+     * This API uses the Lark application connection managed by the user corresponding to the current OpenAPI identity. It pulls the name and historical messages of the specified group chat through the built-in CLI of the project, and creates them in the user\\"s personal knowledge base.
+     * - chatId: The Lark group chat ID, which must start with oc_.
+     * - directoryId (optional): The ID of the destination personal directory. If omitted, the default personal root directory of the current user is used.
+     * - historyStartTime (optional): The start time of historical messages. The YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format is supported.
+     * - updateFrequency (optional): The scheduled synchronization configuration at the source level. Preset frequencies or a five-part cron expression are supported.
+     * - description, operatingObjectName, notes, and sourceTags: Optional source metadata.
+     * Security constraints: The source type is fixed to FEISHU, and the knowledge scope is fixed to PERSONAL. The Lark connector user is determined by the POP trusted identity, and credentials or user IDs passed by the caller are not accepted.
      *
      * @param tmpReq - CreatePersonalFeishuChatRequest
      * @param headers - map
@@ -5500,17 +5506,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a personal knowledge resource from a single Lark group chat using the current user\\"s Lark authorization.
+     * Creates a single Lark group chat as a personal knowledge resource by using the current user\\"s Lark authorization.
      *
      * @remarks
      * ## Request description
-     * This API uses the Lark application connection managed by the user corresponding to the current OpenAPI identity. It pulls the name and historical messages of the specified group chat through the built-in CLI of the project and creates a knowledge resource in the user\\"s personal knowledge base.
-     * - `chatId`: The Lark group chat ID. Must start with `oc_`.
-     * - `directoryId` (optional): The target personal directory ID. If omitted, the current user\\"s default personal root directory is used.
-     * - `historyStartTime` (optional): The start time for historical messages. Supports `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS`.
-     * - `updateFrequency` (optional): The Source-level scheduled synchronization configuration. Supports preset frequencies or five-field cron expressions.
-     * - `description`, `operatingObjectName`, `notes`, `sourceTags`: Optional Source metadata.
-     * Security constraints: The Source Type is fixed to FEISHU, and the knowledge scope is fixed to PERSONAL. The Lark connector user is determined by the POP trusted identity. Credentials or user IDs passed by the caller are not accepted.
+     * This API uses the Lark application connection managed by the user corresponding to the current OpenAPI identity. It pulls the name and historical messages of the specified group chat through the built-in CLI of the project, and creates them in the user\\"s personal knowledge base.
+     * - chatId: The Lark group chat ID, which must start with oc_.
+     * - directoryId (optional): The ID of the destination personal directory. If omitted, the default personal root directory of the current user is used.
+     * - historyStartTime (optional): The start time of historical messages. The YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format is supported.
+     * - updateFrequency (optional): The scheduled synchronization configuration at the source level. Preset frequencies or a five-part cron expression are supported.
+     * - description, operatingObjectName, notes, and sourceTags: Optional source metadata.
+     * Security constraints: The source type is fixed to FEISHU, and the knowledge scope is fixed to PERSONAL. The Lark connector user is determined by the POP trusted identity, and credentials or user IDs passed by the caller are not accepted.
      *
      * @param Request - CreatePersonalFeishuChatRequest
      *
@@ -5529,10 +5535,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a personal knowledge resource from a single Lark online document using the current user\\"s Lark authorization.
+     * Creates a personal knowledge resource from a single Lark online document by using the current user\\"s Lark authorization.
      *
      * @remarks
-     * ## Request description\\n\\nFixed as `ONLINE_DOC + FEISHU + PERSONAL`. The Lark connector user is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the current user\\"s default personal root directory is used.
+     * ## Request description\\n\\nFixed to `ONLINE_DOC + FEISHU + PERSONAL`. The Lark connector user is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
      *
      * @param tmpReq - CreatePersonalFeishuDocRequest
      * @param headers - map
@@ -5634,10 +5640,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a personal knowledge resource from a single Lark online document using the current user\\"s Lark authorization.
+     * Creates a personal knowledge resource from a single Lark online document by using the current user\\"s Lark authorization.
      *
      * @remarks
-     * ## Request description\\n\\nFixed as `ONLINE_DOC + FEISHU + PERSONAL`. The Lark connector user is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the current user\\"s default personal root directory is used.
+     * ## Request description\\n\\nFixed to `ONLINE_DOC + FEISHU + PERSONAL`. The Lark connector user is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
      *
      * @param Request - CreatePersonalFeishuDocRequest
      *
@@ -5656,20 +5662,20 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Uploads a Lark Minutes meeting file to the personal resource library of the current digital employee.
+     * Uploads Lark Minutes meeting files to the personal resource library of the current digital employee.
      *
      * @remarks
      * ## Request description
-     * This API uploads a meeting record from Lark Minutes to the "My Resources" section of a specified digital employee. By providing the required parameters, such as the unique identifier of the Lark Minutes record (`minuteToken`) and the credential ID (`credentialId`), you can migrate and save meeting content. If no target directory is specified, the resource is bound to the root directory of the current digital employee by default.
-     * - `operatingObjectName`: The name of the digital employee that performs the operation.
-     * - `name`: The display name of the uploaded resource in the system.
-     * - `minuteToken`: The unique identifier of the meeting from the Lark Minutes platform.
-     * - `credentialId`: The ID associated with specific authentication information, used to verify the validity of the request.
-     * - `directoryId` (optional): The ID of the target personal directory in which to store the resource. If this field is omitted, the resource is automatically placed in the default location.
-     * - `description` (optional): A brief description or note about the uploaded resource.
+     * This API is used to upload meeting records from Lark Minutes to the My Resources section of a specified digital employee. By providing required parameters such as the unique identifier of the Lark Minutes (minuteToken) and the credential ID (credentialId), you can migrate and save meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital employee by default.
+     * - operatingObjectName: The name of the digital employee that performs the operation.
+     * - name: The display name of the resource in the system after it is uploaded.
+     * - minuteToken: The unique identifier of the meeting from the Lark Minutes platform.
+     * - credentialId: The ID associated with specific authentication information, used to verify the validity of the request.
+     * - directoryId (optional): The ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
+     * - description (optional): A short description or remark for the uploaded resource.
      * Precautions:
-     * - Ensure that the provided `minuteToken` and `credentialId` are valid.
-     * - If `directoryId` is specified, confirm that it belongs to one of the available personal directories of the caller in the current digital employee environment.
+     * - Ensure the validity of the provided minuteToken and credentialId.
+     * - When directoryId is specified, make sure it belongs to one of the available personal directories for the caller in the current digital employee environment.
      *
      * @param Request - CreatePersonalFeishuMinuteRequest
      * @param headers - map
@@ -5753,20 +5759,20 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Uploads a Lark Minutes meeting file to the personal resource library of the current digital employee.
+     * Uploads Lark Minutes meeting files to the personal resource library of the current digital employee.
      *
      * @remarks
      * ## Request description
-     * This API uploads a meeting record from Lark Minutes to the "My Resources" section of a specified digital employee. By providing the required parameters, such as the unique identifier of the Lark Minutes record (`minuteToken`) and the credential ID (`credentialId`), you can migrate and save meeting content. If no target directory is specified, the resource is bound to the root directory of the current digital employee by default.
-     * - `operatingObjectName`: The name of the digital employee that performs the operation.
-     * - `name`: The display name of the uploaded resource in the system.
-     * - `minuteToken`: The unique identifier of the meeting from the Lark Minutes platform.
-     * - `credentialId`: The ID associated with specific authentication information, used to verify the validity of the request.
-     * - `directoryId` (optional): The ID of the target personal directory in which to store the resource. If this field is omitted, the resource is automatically placed in the default location.
-     * - `description` (optional): A brief description or note about the uploaded resource.
+     * This API is used to upload meeting records from Lark Minutes to the My Resources section of a specified digital employee. By providing required parameters such as the unique identifier of the Lark Minutes (minuteToken) and the credential ID (credentialId), you can migrate and save meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital employee by default.
+     * - operatingObjectName: The name of the digital employee that performs the operation.
+     * - name: The display name of the resource in the system after it is uploaded.
+     * - minuteToken: The unique identifier of the meeting from the Lark Minutes platform.
+     * - credentialId: The ID associated with specific authentication information, used to verify the validity of the request.
+     * - directoryId (optional): The ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
+     * - description (optional): A short description or remark for the uploaded resource.
      * Precautions:
-     * - Ensure that the provided `minuteToken` and `credentialId` are valid.
-     * - If `directoryId` is specified, confirm that it belongs to one of the available personal directories of the caller in the current digital employee environment.
+     * - Ensure the validity of the provided minuteToken and credentialId.
+     * - When directoryId is specified, make sure it belongs to one of the available personal directories for the caller in the current digital employee environment.
      *
      * @param Request - CreatePersonalFeishuMinuteRequest
      *
@@ -5918,10 +5924,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Collects a single public web page into the current user\\"s personal knowledge base.
+     * Collects a single public web page into the personal knowledge base of the current user.
      *
      * @remarks
-     * ## Request description\\n\\nFixed to `PUBLIC_URL + PERSONAL`. The user is determined by the trusted OpenAPI identity. Creation only indicates acceptance. Use getSource to query the background collection status. If `directoryId` is omitted, the current user\\"s default personal root directory is used.
+     * ## Request description\\n\\nThe type is fixed to PUBLIC_URL + PERSONAL, and the user is determined by the trusted OpenAPI identity. A creation request only indicates that the request is accepted. You can call the getSource operation to query the background collection status. If directoryId is omitted, the default personal root directory of the current user is used.
      *
      * @param Request - CreatePersonalPublicUrlRequest
      * @param headers - map
@@ -6005,10 +6011,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Collects a single public web page into the current user\\"s personal knowledge base.
+     * Collects a single public web page into the personal knowledge base of the current user.
      *
      * @remarks
-     * ## Request description\\n\\nFixed to `PUBLIC_URL + PERSONAL`. The user is determined by the trusted OpenAPI identity. Creation only indicates acceptance. Use getSource to query the background collection status. If `directoryId` is omitted, the current user\\"s default personal root directory is used.
+     * ## Request description\\n\\nThe type is fixed to PUBLIC_URL + PERSONAL, and the user is determined by the trusted OpenAPI identity. A creation request only indicates that the request is accepted. You can call the getSource operation to query the background collection status. If directoryId is omitted, the default personal root directory of the current user is used.
      *
      * @param Request - CreatePersonalPublicUrlRequest
      *
@@ -6030,14 +6036,14 @@ class WinNexo extends OpenApiClient
      * Uploads plain text content to the personal resource library of the current digital employee.
      *
      * @remarks
-     * ## Operation description
-     * - This API is used to add plain text content to the personal resources of a specified digital employee.
+     * ## Request description
+     * - This API adds plain text content to the personal resources of a specified digital employee.
      * - `source_type` is fixed to `TEXT`, and `scope` is fixed to `PERSONAL`.
      * - If `directoryId` is not provided, the content is bound to the root directory of the current digital employee by default. If provided, it must be an existing personal directory of the caller under the digital employee.
-     * - `tenant_id` and `user_id` can only be obtained from the authentication identity information. These parameters are ignored if passed through the request body.
-     * - A metering process is initiated during the call, and a corresponding `billing_id` is generated.
+     * - `tenant_id` and `user_id` can only be obtained from the authentication identity information. Passing these parameters in the request body will be ignored.
+     * - Metering is started and a corresponding `billing_id` is generated during the call.
      * - The text content is written to `unstructured_docs`, and an initial resource record is generated.
-     * - Any validation or execution failure throws a `RobjectException`, which is converted to a POP error code by the global middleware and returned to the caller.
+     * - Any validation or execution failure throws a `RobjectException`, which is converted into a POP error code by the global middleware and returned to the caller.
      *
      * @param Request - CreatePersonalTextRequest
      * @param headers - map
@@ -6120,14 +6126,14 @@ class WinNexo extends OpenApiClient
      * Uploads plain text content to the personal resource library of the current digital employee.
      *
      * @remarks
-     * ## Operation description
-     * - This API is used to add plain text content to the personal resources of a specified digital employee.
+     * ## Request description
+     * - This API adds plain text content to the personal resources of a specified digital employee.
      * - `source_type` is fixed to `TEXT`, and `scope` is fixed to `PERSONAL`.
      * - If `directoryId` is not provided, the content is bound to the root directory of the current digital employee by default. If provided, it must be an existing personal directory of the caller under the digital employee.
-     * - `tenant_id` and `user_id` can only be obtained from the authentication identity information. These parameters are ignored if passed through the request body.
-     * - A metering process is initiated during the call, and a corresponding `billing_id` is generated.
+     * - `tenant_id` and `user_id` can only be obtained from the authentication identity information. Passing these parameters in the request body will be ignored.
+     * - Metering is started and a corresponding `billing_id` is generated during the call.
      * - The text content is written to `unstructured_docs`, and an initial resource record is generated.
-     * - Any validation or execution failure throws a `RobjectException`, which is converted to a POP error code by the global middleware and returned to the caller.
+     * - Any validation or execution failure throws a `RobjectException`, which is converted into a POP error code by the global middleware and returned to the caller.
      *
      * @param Request - CreatePersonalTextRequest
      *
@@ -6276,13 +6282,13 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This API is used to upload files to the enterprise knowledge base.
-     * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API.
+     * - This API operation is used to upload files to the enterprise knowledge base.
+     * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
      * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
      * - Optional parameters include the public access URL of the file and the original file name to enhance the completeness of the file information.
-     * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
+     * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
      * - You can add tags to resources by using sourceTags for subsequent management and retrieval.
-     * - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
+     * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
      *
      * @param tmpReq - CreateScheduledTaskRequest
      * @param headers - map
@@ -6420,13 +6426,13 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This API is used to upload files to the enterprise knowledge base.
-     * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API.
+     * - This API operation is used to upload files to the enterprise knowledge base.
+     * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
      * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
      * - Optional parameters include the public access URL of the file and the original file name to enhance the completeness of the file information.
-     * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
+     * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
      * - You can add tags to resources by using sourceTags for subsequent management and retrieval.
-     * - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
+     * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
      *
      * @param Request - CreateScheduledTaskRequest
      *
@@ -6563,7 +6569,7 @@ class WinNexo extends OpenApiClient
      * Creates a to-do item.
      *
      * @remarks
-     * Creates a to-do item. The sourceType parameter only accepts OPEN_API. The existence of assignees is not verified, and the caller must ensure the correct mapping.
+     * Creates a to-do item. The sourceType parameter only accepts OPEN_API. The existence of assignees is not verified. The caller must ensure the correct mapping.
      *
      * @param tmpReq - CreateTodoRequest
      * @param headers - map
@@ -6664,7 +6670,7 @@ class WinNexo extends OpenApiClient
      * Creates a to-do item.
      *
      * @remarks
-     * Creates a to-do item. The sourceType parameter only accepts OPEN_API. The existence of assignees is not verified, and the caller must ensure the correct mapping.
+     * Creates a to-do item. The sourceType parameter only accepts OPEN_API. The existence of assignees is not verified. The caller must ensure the correct mapping.
      *
      * @param Request - CreateTodoRequest
      *
@@ -6686,16 +6692,16 @@ class WinNexo extends OpenApiClient
      * Creates a user and adds the user to a tenant.
      *
      * @remarks
-     * Creates a user by calling the API.
+     * Creates a user.
      *     Business orchestration:
-     *     1. Parses roleCodes into role_ids (validates against system role enums).
+     *     1. Parses roleCodes into role_ids (validates system role enumerations).
      *     2. Checks whether the user already exists (used to return the isNewUser flag).
-     *     3. Calls UserManagementService.add_tenant_member to complete the creation or addition process (the password must be passed as an RSA ciphertext by the caller).
+     *     3. Calls UserManagementService.add_tenant_member to create the user or add the user to the tenant (the password must be passed as an RSA ciphertext by the caller).
      *     4. Returns the creation result (including the isNewUser flag).
      *     Error codes:
      *     - ERR.User.DeactivatedInTenant: The user is deactivated in the tenant. Use updateUser to resume the user.
      *     - ERR.User.AlreadyInTenant: The user is already an active member of the tenant.
-     *     - ERR.User.DisplayNameDuplicateInTenant: The display name is duplicated within the tenant.
+     *     - ERR.User.DisplayNameDuplicateInTenant: The display name is duplicated in the tenant.
      *
      * @param tmpReq - CreateUserRequest
      * @param headers - map
@@ -6780,16 +6786,16 @@ class WinNexo extends OpenApiClient
      * Creates a user and adds the user to a tenant.
      *
      * @remarks
-     * Creates a user by calling the API.
+     * Creates a user.
      *     Business orchestration:
-     *     1. Parses roleCodes into role_ids (validates against system role enums).
+     *     1. Parses roleCodes into role_ids (validates system role enumerations).
      *     2. Checks whether the user already exists (used to return the isNewUser flag).
-     *     3. Calls UserManagementService.add_tenant_member to complete the creation or addition process (the password must be passed as an RSA ciphertext by the caller).
+     *     3. Calls UserManagementService.add_tenant_member to create the user or add the user to the tenant (the password must be passed as an RSA ciphertext by the caller).
      *     4. Returns the creation result (including the isNewUser flag).
      *     Error codes:
      *     - ERR.User.DeactivatedInTenant: The user is deactivated in the tenant. Use updateUser to resume the user.
      *     - ERR.User.AlreadyInTenant: The user is already an active member of the tenant.
-     *     - ERR.User.DisplayNameDuplicateInTenant: The display name is duplicated within the tenant.
+     *     - ERR.User.DisplayNameDuplicateInTenant: The display name is duplicated in the tenant.
      *
      * @param Request - CreateUserRequest
      *
@@ -6811,11 +6817,11 @@ class WinNexo extends OpenApiClient
      * Creates a new user group under the tenant to which the authenticated identity belongs.
      *
      * @remarks
-     * ## Request description
-     * You can use this API operation to create a new user group within a specified tenant. The user group name must be unique under the same parent node. If the `parentId` parameter is not provided, the user group is created under the root node by default. You can also add a description for the new user group.
-     * ### Important notes
+     * ## Operation description
+     * You can use this operation to create a new user group in a specified tenant. The user group name must be unique under the same parent node. If the `parentId` parameter is not provided, the user group is created under the root node by default. Additionally, you can optionally add a description for the new user group.
+     * ### Precautions
      * - As a common parameter, `tenantId` can be explicitly passed by using the `--tenant-id` option in winnexo-cli.
-     * - After the user group is created, the returned details include but are not limited to the user group ID, name, and level.
+     * - After the user group is created, the returned details of the new user group include but are not limited to the user group ID, name, and level.
      *
      * @param Request - CreateUserGroupRequest
      * @param headers - map
@@ -6886,11 +6892,11 @@ class WinNexo extends OpenApiClient
      * Creates a new user group under the tenant to which the authenticated identity belongs.
      *
      * @remarks
-     * ## Request description
-     * You can use this API operation to create a new user group within a specified tenant. The user group name must be unique under the same parent node. If the `parentId` parameter is not provided, the user group is created under the root node by default. You can also add a description for the new user group.
-     * ### Important notes
+     * ## Operation description
+     * You can use this operation to create a new user group in a specified tenant. The user group name must be unique under the same parent node. If the `parentId` parameter is not provided, the user group is created under the root node by default. Additionally, you can optionally add a description for the new user group.
+     * ### Precautions
      * - As a common parameter, `tenantId` can be explicitly passed by using the `--tenant-id` option in winnexo-cli.
-     * - After the user group is created, the returned details include but are not limited to the user group ID, name, and level.
+     * - After the user group is created, the returned details of the new user group include but are not limited to the user group ID, name, and level.
      *
      * @param Request - CreateUserGroupRequest
      *
@@ -6913,14 +6919,14 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This operation creates a WINNEXO user under a specified tenant and optionally assigns system roles and user groups to the user.
-     * - The `accountId` parameter serves as the logon account for the user and must be unique.
-     * - The `displayName` parameter specifies the display name of the user, which must also be unique within the tenant and cannot exceed 100 characters in length.
-     * - The optional `roleCodes` parameter specifies a list of roles for the user. By default, the `APPLICATION_USER` role is assigned.
-     * - The `userGroupIds` parameter allows you to add up to 100 user group IDs to the new user. Make sure that all specified user groups belong to the same tenant.
-     * - The password must be encrypted by using the RSA-OAEP-SHA256 algorithm and submitted in Base64 format.
-     * - This operation supports calls over HTTPS and requires the request body in JSON format.
-     * - For security authentication, AK, BearerToken, and APP are supported.
+     * - This operation creates a WINNEXO user in a specified tenant and allows you to set system roles and user groups for the user at the same time.
+     * - The accountId parameter serves as the logon account for the user and must be unique.
+     * - The displayName parameter specifies the display name of the user, which must be unique within the tenant and cannot exceed 100 characters in length.
+     * - The optional roleCodes parameter allows you to specify a list of roles for the user. By default, the APPLICATION_USER role is assigned.
+     * - The userGroupIds parameter supports adding up to 100 user group IDs to the new user. Make sure that these user groups belong to the same tenant.
+     * - The provided password must be encrypted by using the RSA-OAEP-SHA256 algorithm and submitted in Base64 format.
+     * - This API operation can be called over HTTPS and requires the request body to be in JSON format.
+     * - For security authentication, AccessKey (AK), BearerToken, and APP methods are supported.
      *
      * @param tmpReq - CreateUserWithGroupsRequest
      * @param headers - map
@@ -7010,14 +7016,14 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This operation creates a WINNEXO user under a specified tenant and optionally assigns system roles and user groups to the user.
-     * - The `accountId` parameter serves as the logon account for the user and must be unique.
-     * - The `displayName` parameter specifies the display name of the user, which must also be unique within the tenant and cannot exceed 100 characters in length.
-     * - The optional `roleCodes` parameter specifies a list of roles for the user. By default, the `APPLICATION_USER` role is assigned.
-     * - The `userGroupIds` parameter allows you to add up to 100 user group IDs to the new user. Make sure that all specified user groups belong to the same tenant.
-     * - The password must be encrypted by using the RSA-OAEP-SHA256 algorithm and submitted in Base64 format.
-     * - This operation supports calls over HTTPS and requires the request body in JSON format.
-     * - For security authentication, AK, BearerToken, and APP are supported.
+     * - This operation creates a WINNEXO user in a specified tenant and allows you to set system roles and user groups for the user at the same time.
+     * - The accountId parameter serves as the logon account for the user and must be unique.
+     * - The displayName parameter specifies the display name of the user, which must be unique within the tenant and cannot exceed 100 characters in length.
+     * - The optional roleCodes parameter allows you to specify a list of roles for the user. By default, the APPLICATION_USER role is assigned.
+     * - The userGroupIds parameter supports adding up to 100 user group IDs to the new user. Make sure that these user groups belong to the same tenant.
+     * - The provided password must be encrypted by using the RSA-OAEP-SHA256 algorithm and submitted in Base64 format.
+     * - This API operation can be called over HTTPS and requires the request body to be in JSON format.
+     * - For security authentication, AccessKey (AK), BearerToken, and APP methods are supported.
      *
      * @param Request - CreateUserWithGroupsRequest
      *
@@ -7175,10 +7181,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a work item idempotently by business ID in a specified collaboration workspace, starts an actual run based on a workflow template, and returns the logical instance and the current execution view.
+     * Creates a work item idempotently by business ID in a specified collaboration workspace, starts an actual run based on a workflow template, and returns the logical instance and current execution view.
      *
      * @remarks
-     * Combines creation and scheduling without bypassing work item permissions or run admission.
+     * Combines creation and scheduling without bypassing work item permissions or run admission controls.
      *
      * @param tmpReq - CreateWorkflowInstanceRequest
      * @param headers - map
@@ -7272,10 +7278,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Creates a work item idempotently by business ID in a specified collaboration workspace, starts an actual run based on a workflow template, and returns the logical instance and the current execution view.
+     * Creates a work item idempotently by business ID in a specified collaboration workspace, starts an actual run based on a workflow template, and returns the logical instance and current execution view.
      *
      * @remarks
-     * Combines creation and scheduling without bypassing work item permissions or run admission.
+     * Combines creation and scheduling without bypassing work item permissions or run admission controls.
      *
      * @param Request - CreateWorkflowInstanceRequest
      *
@@ -7396,7 +7402,7 @@ class WinNexo extends OpenApiClient
      * Creates a draft of a workflow template.
      *
      * @remarks
-     * Generates a draft version of a workflow template for storage management administrators. If the selected version is a draft, the original version is returned without creating a new version, ensuring idempotency. If the selected version is committed, content generation creates a v(maximum version number + 1) draft through replication of the original content. The effective version remains unchanged. You can subsequently use UpdateWorkflowTemplate and pass the returned version to save or commit the draft.
+     * Generates an editable draft version of a workflow template for storage management administrators. If the selected version is a draft, it is returned as-is, which is idempotent and does not create a new version. If the selected version is committed, a replication of its content is used for content generation to produce a draft with the version number incremented by one. The effective version remains unchanged. You can subsequently pass the returned version to UpdateWorkflowTemplate to save or commit it.
      *
      * @param Request - CreateWorkflowTemplateDraftVersionRequest
      * @param headers - map
@@ -7467,7 +7473,7 @@ class WinNexo extends OpenApiClient
      * Creates a draft of a workflow template.
      *
      * @remarks
-     * Generates a draft version of a workflow template for storage management administrators. If the selected version is a draft, the original version is returned without creating a new version, ensuring idempotency. If the selected version is committed, content generation creates a v(maximum version number + 1) draft through replication of the original content. The effective version remains unchanged. You can subsequently use UpdateWorkflowTemplate and pass the returned version to save or commit the draft.
+     * Generates an editable draft version of a workflow template for storage management administrators. If the selected version is a draft, it is returned as-is, which is idempotent and does not create a new version. If the selected version is committed, a replication of its content is used for content generation to produce a draft with the version number incremented by one. The effective version remains unchanged. You can subsequently pass the returned version to UpdateWorkflowTemplate to save or commit it.
      *
      * @param Request - CreateWorkflowTemplateDraftVersionRequest
      *
@@ -7486,10 +7492,188 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Deletes resource permissions within applications in batches.
+     * 删除数字员工.
      *
      * @remarks
-     * Invokes the original atomic deletion capability after passing MANAGE verification for each application.
+     * 按 ID 删除数字员工及其专属关联。此操作会物理删除记录，已删除的 ID 再次请求时返回资源不存在。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+     *
+     * @param Request - DeleteAgentRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteAgentResponse
+     *
+     * @param DeleteAgentRequest $request
+     * @param string[]           $headers
+     * @param RuntimeOptions     $runtime
+     *
+     * @return DeleteAgentResponse
+     */
+    public function deleteAgentWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $body = [];
+        if (null !== $request->agentId) {
+            @$body['agentId'] = $request->agentId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteAgent',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/deleteAgent',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteAgentResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 删除数字员工.
+     *
+     * @remarks
+     * 按 ID 删除数字员工及其专属关联。此操作会物理删除记录，已删除的 ID 再次请求时返回资源不存在。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+     *
+     * @param Request - DeleteAgentRequest
+     *
+     * @returns DeleteAgentResponse
+     *
+     * @param DeleteAgentRequest $request
+     *
+     * @return DeleteAgentResponse
+     */
+    public function deleteAgent($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteAgentWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 删除 CodeAgent Session.
+     *
+     * @remarks
+     * 删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。
+     *
+     * @param Request - DeleteAgentSessionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteAgentSessionResponse
+     *
+     * @param DeleteAgentSessionRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return DeleteAgentSessionResponse
+     */
+    public function deleteAgentSessionWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $body = [];
+        if (null !== $request->appId) {
+            @$body['appId'] = $request->appId;
+        }
+
+        if (null !== $request->env) {
+            @$body['env'] = $request->env;
+        }
+
+        if (null !== $request->sessionId) {
+            @$body['sessionId'] = $request->sessionId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteAgentSession',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/deleteAgentSession',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteAgentSessionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 删除 CodeAgent Session.
+     *
+     * @remarks
+     * 删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。
+     *
+     * @param Request - DeleteAgentSessionRequest
+     *
+     * @returns DeleteAgentSessionResponse
+     *
+     * @param DeleteAgentSessionRequest $request
+     *
+     * @return DeleteAgentSessionResponse
+     */
+    public function deleteAgentSession($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteAgentSessionWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes multiple resource permissions within an application.
+     *
+     * @remarks
+     * Invokes the original atomic deletion capability after passing MANAGE verification on a per-application basis.
      *
      * @param tmpReq - DeleteAppResourcePermissionsRequest
      * @param headers - map
@@ -7559,10 +7743,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Deletes resource permissions within applications in batches.
+     * Deletes multiple resource permissions within an application.
      *
      * @remarks
-     * Invokes the original atomic deletion capability after passing MANAGE verification for each application.
+     * Invokes the original atomic deletion capability after passing MANAGE verification on a per-application basis.
      *
      * @param Request - DeleteAppResourcePermissionsRequest
      *
@@ -7587,9 +7771,9 @@ class WinNexo extends OpenApiClient
      * ## Request description
      * - This API is used to upload a file to the "My Resources" section of a specified digital employee.
      * - `source_type` is fixed to `FILE`, `scope` is fixed to `PERSONAL`, and `platform` is fixed to `LOCAL`.
-     * - The file must include an OSS persistent address (`filePath`). Other information such as the public access URL and original file name is optional.
-     * - If the target directory ID (`directoryId`) is not specified, the file is automatically bound to the default root directory of the current digital employee. If specified, ensure that the directory belongs to the caller\\"s personal directory.
-     * - Multiple authentication methods (AK, BearerToken, APP) are supported for security authentication.
+     * - An OSS persistence address (`filePath`) must be provided for the file. Other information, such as the public access URL and original file name, is optional.
+     * - If the target folder ID (`directoryId`) is not specified, the file is automatically attached to the default root folder of the current digital employee. If it is specified, ensure that the folder belongs to the personal folder of the invoker.
+     * - Security authentication is supported. You can authenticate through multiple methods, such as AK, BearerToken, and APP.
      * - The operation type is write (`write`), and operation logs are recorded for subsequent auditing.
      *
      * @param Request - DeleteChatSessionRequest
@@ -7654,9 +7838,9 @@ class WinNexo extends OpenApiClient
      * ## Request description
      * - This API is used to upload a file to the "My Resources" section of a specified digital employee.
      * - `source_type` is fixed to `FILE`, `scope` is fixed to `PERSONAL`, and `platform` is fixed to `LOCAL`.
-     * - The file must include an OSS persistent address (`filePath`). Other information such as the public access URL and original file name is optional.
-     * - If the target directory ID (`directoryId`) is not specified, the file is automatically bound to the default root directory of the current digital employee. If specified, ensure that the directory belongs to the caller\\"s personal directory.
-     * - Multiple authentication methods (AK, BearerToken, APP) are supported for security authentication.
+     * - An OSS persistence address (`filePath`) must be provided for the file. Other information, such as the public access URL and original file name, is optional.
+     * - If the target folder ID (`directoryId`) is not specified, the file is automatically attached to the default root folder of the current digital employee. If it is specified, ensure that the folder belongs to the personal folder of the invoker.
+     * - Security authentication is supported. You can authenticate through multiple methods, such as AK, BearerToken, and APP.
      * - The operation type is write (`write`), and operation logs are recorded for subsequent auditing.
      *
      * @param Request - DeleteChatSessionRequest
@@ -7679,10 +7863,10 @@ class WinNexo extends OpenApiClient
      * Deletes a specified source.
      *
      * @remarks
-     * ## Operation description
-     * - `tenantId` is derived from the authenticated identity only. Any value passed by the caller is ignored.
-     * - `sourceId` is passed through the request body. The registration path is the flat URI `/openapi/deleteSource` and does not contain a `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway performs exact routing based on the flat URI and returns `InvalidAction.NotFound` if the path does not match.
-     * - Deletion is irreversible. The parsing results and bindings associated with the resource are invalidated.
+     * ## Request description
+     * - `tenantId` is derived only from the authenticated identity. Any value passed by the caller is ignored.
+     * - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource`, which does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on the exact flat URI and returns `InvalidAction.NotFound` if a path segment is appended.
+     * - Deletion is an irreversible operation. The parsing results and bindings associated with the resource will also become invalid.
      *
      * @param Request - DeleteSourceRequest
      * @param headers - map
@@ -7745,10 +7929,10 @@ class WinNexo extends OpenApiClient
      * Deletes a specified source.
      *
      * @remarks
-     * ## Operation description
-     * - `tenantId` is derived from the authenticated identity only. Any value passed by the caller is ignored.
-     * - `sourceId` is passed through the request body. The registration path is the flat URI `/openapi/deleteSource` and does not contain a `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway performs exact routing based on the flat URI and returns `InvalidAction.NotFound` if the path does not match.
-     * - Deletion is irreversible. The parsing results and bindings associated with the resource are invalidated.
+     * ## Request description
+     * - `tenantId` is derived only from the authenticated identity. Any value passed by the caller is ignored.
+     * - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource`, which does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on the exact flat URI and returns `InvalidAction.NotFound` if a path segment is appended.
+     * - Deletion is an irreversible operation. The parsing results and bindings associated with the resource will also become invalid.
      *
      * @param Request - DeleteSourceRequest
      *
@@ -7767,14 +7951,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Deletes an enterprise knowledge base and its subdirectories.
+     * Deletes the enterprise knowledge base and its subdirectories.
      *
      * @remarks
      * ## Request description
-     * - This API allows you to delete a specific enterprise knowledge base directory.
-     * - Set the `deleteMode` parameter to select different deletion strategies, including reject deletion (reject), recursive deletion (recursive), or move the directory to the root directory (move_to_root).
+     * - This operation allows you to delete a specific enterprise knowledge base directory.
+     * - You can set the `deleteMode` parameter to select different deletion strategies, including rejecting deletion (reject), recursive deletion (recursive), or moving the directory to the root directory (move_to_root).
      * - If `deleteMode` is not provided, the default behavior is to reject deletion.
-     * - The enterprise directory boundary is validated before the deletion operation.
+     * - The enterprise directory boundary is verified before the deletion operation.
      *
      * @param Request - DeleteTenantDirectoryRequest
      * @param headers - map
@@ -7838,14 +8022,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Deletes an enterprise knowledge base and its subdirectories.
+     * Deletes the enterprise knowledge base and its subdirectories.
      *
      * @remarks
      * ## Request description
-     * - This API allows you to delete a specific enterprise knowledge base directory.
-     * - Set the `deleteMode` parameter to select different deletion strategies, including reject deletion (reject), recursive deletion (recursive), or move the directory to the root directory (move_to_root).
+     * - This operation allows you to delete a specific enterprise knowledge base directory.
+     * - You can set the `deleteMode` parameter to select different deletion strategies, including rejecting deletion (reject), recursive deletion (recursive), or moving the directory to the root directory (move_to_root).
      * - If `deleteMode` is not provided, the default behavior is to reject deletion.
-     * - The enterprise directory boundary is validated before the deletion operation.
+     * - The enterprise directory boundary is verified before the deletion operation.
      *
      * @param Request - DeleteTenantDirectoryRequest
      *
@@ -7864,10 +8048,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Deletes a non-processing work item by a valid member and cascades the cleanup of to-do items, node topics, and runtimes.
+     * Deletes a non-processing work item as a valid member and cascades the cleanup of to-do items, node topics, and runtimes.
      *
      * @remarks
-     * Deletes a non-processing work item by a valid member and cascades the cleanup of to-do items, node topics, and runtimes.
+     * Deletes a non-processing work item as a valid member and cascades the cleanup of to-do items, node topics, and runtimes.
      *
      * @param Request - DeleteWorkItemRequest
      * @param headers - map
@@ -7931,10 +8115,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Deletes a non-processing work item by a valid member and cascades the cleanup of to-do items, node topics, and runtimes.
+     * Deletes a non-processing work item as a valid member and cascades the cleanup of to-do items, node topics, and runtimes.
      *
      * @remarks
-     * Deletes a non-processing work item by a valid member and cascades the cleanup of to-do items, node topics, and runtimes.
+     * Deletes a non-processing work item as a valid member and cascades the cleanup of to-do items, node topics, and runtimes.
      *
      * @param Request - DeleteWorkItemRequest
      *
@@ -7953,10 +8137,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Physically deletes a workflow template and its steps for valid members without performing work item dependency checks.
+     * Physically deletes a workflow template and its steps for active members without performing work item dependency validation.
      *
      * @remarks
-     * Physically deletes a workflow template and its steps for valid members without performing work item dependency checks.
+     * Physically deletes a workflow template and its steps for active members without performing work item dependency validation.
      *
      * @param Request - DeleteWorkflowTemplateRequest
      * @param headers - map
@@ -8020,10 +8204,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Physically deletes a workflow template and its steps for valid members without performing work item dependency checks.
+     * Physically deletes a workflow template and its steps for active members without performing work item dependency validation.
      *
      * @remarks
-     * Physically deletes a workflow template and its steps for valid members without performing work item dependency checks.
+     * Physically deletes a workflow template and its steps for active members without performing work item dependency validation.
      *
      * @param Request - DeleteWorkflowTemplateRequest
      *
@@ -8045,7 +8229,7 @@ class WinNexo extends OpenApiClient
      * Deletes a specified version of a workflow template.
      *
      * @remarks
-     * Deletes a specified version of a workflow template as a workspace administrator. Only inactive versions can be deleted. The system denies requests to delete the active version or the last version of the template with a 409 error. After deletion, the list of remaining versions is returned.
+     * The workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system will deny requests to delete the active version or the last version of the template with a 409 error. A list of remaining versions is returned after the deletion.
      *
      * @param Request - DeleteWorkflowTemplateVersionRequest
      * @param headers - map
@@ -8116,7 +8300,7 @@ class WinNexo extends OpenApiClient
      * Deletes a specified version of a workflow template.
      *
      * @remarks
-     * Deletes a specified version of a workflow template as a workspace administrator. Only inactive versions can be deleted. The system denies requests to delete the active version or the last version of the template with a 409 error. After deletion, the list of remaining versions is returned.
+     * The workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system will deny requests to delete the active version or the last version of the template with a 409 error. A list of remaining versions is returned after the deletion.
      *
      * @param Request - DeleteWorkflowTemplateVersionRequest
      *
@@ -8138,7 +8322,7 @@ class WinNexo extends OpenApiClient
      * Disables session sharing.
      *
      * @remarks
-     * Idempotently disables session sharing owned by the current calling user. Existing share links become invalid immediately.
+     * Idempotently disables session sharing for sessions owned by the current caller. Previous sharing links are immediately invalidated.
      *
      * @param Request - DisableConversationShareRequest
      * @param headers - map
@@ -8201,7 +8385,7 @@ class WinNexo extends OpenApiClient
      * Disables session sharing.
      *
      * @remarks
-     * Idempotently disables session sharing owned by the current calling user. Existing share links become invalid immediately.
+     * Idempotently disables session sharing for sessions owned by the current caller. Previous sharing links are immediately invalidated.
      *
      * @param Request - DisableConversationShareRequest
      *
@@ -8220,10 +8404,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Disables sharing for output item details.
+     * Disables sharing for an output item.
      *
      * @remarks
-     * Idempotently disables sharing for output item details owned by the current calling user, and immediately invalidates previous sharing links. You can locate the target by outputItemId, or precisely by sessionId and outputItemName.
+     * Idempotently disables sharing for an output item owned by the current caller. Existing share links become invalid immediately. You can locate the output item by outputItemId, or precisely by sessionId and outputItemName.
      *
      * @param Request - DisableOutputItemShareRequest
      * @param headers - map
@@ -8291,10 +8475,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Disables sharing for output item details.
+     * Disables sharing for an output item.
      *
      * @remarks
-     * Idempotently disables sharing for output item details owned by the current calling user, and immediately invalidates previous sharing links. You can locate the target by outputItemId, or precisely by sessionId and outputItemName.
+     * Idempotently disables sharing for an output item owned by the current caller. Existing share links become invalid immediately. You can locate the output item by outputItemId, or precisely by sessionId and outputItemName.
      *
      * @param Request - DisableOutputItemShareRequest
      *
@@ -8398,10 +8582,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Enables session sharing and retrieves the sharing link.
+     * Enables session sharing and retrieves the share link.
      *
      * @remarks
-     * Enables sharing for a session owned by the current calling user and returns the sharing link. The first time sharing is enabled, a snapshot of the currently shareable messages is taken. Subsequent enabling retains the original link.
+     * Enables sharing for a session owned by the current calling user and returns the share link. The first time sharing is enabled, a snapshot of the currently shareable messages is taken. Subsequent enabling retains the original link.
      *
      * @param tmpReq - EnableConversationShareRequest
      * @param headers - map
@@ -8483,10 +8667,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Enables session sharing and retrieves the sharing link.
+     * Enables session sharing and retrieves the share link.
      *
      * @remarks
-     * Enables sharing for a session owned by the current calling user and returns the sharing link. The first time sharing is enabled, a snapshot of the currently shareable messages is taken. Subsequent enabling retains the original link.
+     * Enables sharing for a session owned by the current calling user and returns the share link. The first time sharing is enabled, a snapshot of the currently shareable messages is taken. Subsequent enabling retains the original link.
      *
      * @param Request - EnableConversationShareRequest
      *
@@ -8508,7 +8692,7 @@ class WinNexo extends OpenApiClient
      * Enables sharing for an output item and retrieves the share link.
      *
      * @remarks
-     * Enables sharing for an output item owned by the current caller and returns the share link. You can locate the output item by outputItemId, or precisely locate it by sessionId and outputItemName. If both methods are provided, outputItemId takes precedence.
+     * Enables sharing for an output item owned by the current calling user and returns the share link. You can locate the output item by outputItemId, or precisely locate it by sessionId and outputItemName. If both methods are provided simultaneously, outputItemId takes precedence.
      *
      * @param tmpReq - EnableOutputItemShareRequest
      * @param headers - map
@@ -8601,7 +8785,7 @@ class WinNexo extends OpenApiClient
      * Enables sharing for an output item and retrieves the share link.
      *
      * @remarks
-     * Enables sharing for an output item owned by the current caller and returns the share link. You can locate the output item by outputItemId, or precisely locate it by sessionId and outputItemName. If both methods are provided, outputItemId takes precedence.
+     * Enables sharing for an output item owned by the current calling user and returns the share link. You can locate the output item by outputItemId, or precisely locate it by sessionId and outputItemName. If both methods are provided simultaneously, outputItemId takes precedence.
      *
      * @param Request - EnableOutputItemShareRequest
      *
@@ -8709,7 +8893,7 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 立即执行定时任务
+     * Executes a scheduled task immediately.
      *
      * @param Request - ExecuteScheduledTaskRequest
      * @param headers - map
@@ -8769,7 +8953,7 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 立即执行定时任务
+     * Executes a scheduled task immediately.
      *
      * @param Request - ExecuteScheduledTaskRequest
      *
@@ -8881,10 +9065,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Generates a non-persistent template draft by calling a large language model (LLM). This operation consumes the LLM quota of the tenant and requires the caller to be a valid member.
+     * Generates a non-persistent template draft by calling a large language model (LLM) as a valid member and consumes the LLM quota of the tenant.
      *
      * @remarks
-     * Generates a non-persistent template draft by calling a large language model (LLM). This operation consumes the LLM quota of the tenant and requires the caller to be a valid member.
+     * Generates a non-persistent template draft by calling a large language model (LLM) as a valid member and consumes the LLM quota of the tenant.
      *
      * @param tmpReq - GenerateWorkflowTemplateDraftRequest
      * @param headers - map
@@ -8958,10 +9142,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Generates a non-persistent template draft by calling a large language model (LLM). This operation consumes the LLM quota of the tenant and requires the caller to be a valid member.
+     * Generates a non-persistent template draft by calling a large language model (LLM) as a valid member and consumes the LLM quota of the tenant.
      *
      * @remarks
-     * Generates a non-persistent template draft by calling a large language model (LLM). This operation consumes the LLM quota of the tenant and requires the caller to be a valid member.
+     * Generates a non-persistent template draft by calling a large language model (LLM) as a valid member and consumes the LLM quota of the tenant.
      *
      * @param Request - GenerateWorkflowTemplateDraftRequest
      *
@@ -8980,7 +9164,7 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the operation logs of a workflow agent.
+     * Queries the workflow agent operation logs.
      *
      * @remarks
      * Queries the operation logs of a workflow agent.
@@ -9055,7 +9239,7 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the operation logs of a workflow agent.
+     * Queries the workflow agent operation logs.
      *
      * @remarks
      * Queries the operation logs of a workflow agent.
@@ -9077,13 +9261,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves DingTalk meeting minutes content for the Winnexo Lite Workbench.
+     * Retrieves DingTalk meeting content for the Winnexo lightweight workspace.
      *
      * @remarks
      * ## Request description
-     * - This API is exclusively for the Winnexo Lite Workbench.
-     * - Retrieves the title, meeting summary, to-do items, and full transcription based on a DingTalk minutes ID.
-     * - Audio and video files are not downloaded. If any content fails to be read, the entire request fails.
+     * - For use only with the Winnexo lightweight workspace.
+     * - Retrieves the title, meeting summary, to-do items, and full transcription based on the DingTalk meeting minutes ID.
+     * - Does not download audio or video. The entire operation fails if any content fails to be read.
      *
      * @param Request - GetAliDingMinutesContentRequest
      * @param headers - map
@@ -9143,13 +9327,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves DingTalk meeting minutes content for the Winnexo Lite Workbench.
+     * Retrieves DingTalk meeting content for the Winnexo lightweight workspace.
      *
      * @remarks
      * ## Request description
-     * - This API is exclusively for the Winnexo Lite Workbench.
-     * - Retrieves the title, meeting summary, to-do items, and full transcription based on a DingTalk minutes ID.
-     * - Audio and video files are not downloaded. If any content fails to be read, the entire request fails.
+     * - For use only with the Winnexo lightweight workspace.
+     * - Retrieves the title, meeting summary, to-do items, and full transcription based on the DingTalk meeting minutes ID.
+     * - Does not download audio or video. The entire operation fails if any content fails to be read.
      *
      * @param Request - GetAliDingMinutesContentRequest
      *
@@ -9168,15 +9352,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves session details.
+     * Retrieves the session details.
      *
      * @remarks
-     * ## Operation description
-     * - This API is used to upload files to the "My Resources" section of a specified digital employee.
-     * - `source_type` is fixed to `FILE`, `scope` is fixed to `PERSONAL`, and `platform` is fixed to `LOCAL`.
-     * - The file must include an OSS persistent address (`filePath`). Other information such as the public access URL and original file name is optional.
-     * - If the target folder ID (`directoryId`) is not specified, the file is automatically attached to the default root folder of the current digital employee. If specified, ensure that the folder belongs to the invoker\\"s personal folder.
-     * - Multiple authentication methods (AK, BearerToken, APP) are supported to authenticate requests.
+     * ## Request description
+     * - This API uploads a file to the My Resources section of a specified digital employee.
+     * - The `source_type` parameter is fixed to `FILE`, the `scope` parameter is fixed to `PERSONAL`, and the `platform` parameter is fixed to `LOCAL`.
+     * - You must provide an OSS persistence URL (`filePath`) for the file. Other information, such as the public access URL and original file name, is optional.
+     * - If you do not specify a target folder ID (`directoryId`), the file is automatically attached to the default root folder of the current digital employee. If you specify a folder ID, make sure that the folder belongs to the personal folder of the invoker.
+     * - This API supports security authentication and uses multiple methods (such as AK, BearerToken, and APP) to authenticate requests.
      * - The operation type is write (`write`), and operation logs are recorded for subsequent auditing.
      *
      * @param Request - GetChatSessionRequest
@@ -9239,15 +9423,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves session details.
+     * Retrieves the session details.
      *
      * @remarks
-     * ## Operation description
-     * - This API is used to upload files to the "My Resources" section of a specified digital employee.
-     * - `source_type` is fixed to `FILE`, `scope` is fixed to `PERSONAL`, and `platform` is fixed to `LOCAL`.
-     * - The file must include an OSS persistent address (`filePath`). Other information such as the public access URL and original file name is optional.
-     * - If the target folder ID (`directoryId`) is not specified, the file is automatically attached to the default root folder of the current digital employee. If specified, ensure that the folder belongs to the invoker\\"s personal folder.
-     * - Multiple authentication methods (AK, BearerToken, APP) are supported to authenticate requests.
+     * ## Request description
+     * - This API uploads a file to the My Resources section of a specified digital employee.
+     * - The `source_type` parameter is fixed to `FILE`, the `scope` parameter is fixed to `PERSONAL`, and the `platform` parameter is fixed to `LOCAL`.
+     * - You must provide an OSS persistence URL (`filePath`) for the file. Other information, such as the public access URL and original file name, is optional.
+     * - If you do not specify a target folder ID (`directoryId`), the file is automatically attached to the default root folder of the current digital employee. If you specify a folder ID, make sure that the folder belongs to the personal folder of the invoker.
+     * - This API supports security authentication and uses multiple methods (such as AK, BearerToken, and APP) to authenticate requests.
      * - The operation type is write (`write`), and operation logs are recorded for subsequent auditing.
      *
      * @param Request - GetChatSessionRequest
@@ -9267,10 +9451,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the content, preview URL, or short-term download URL of a file generated during a digital employee conversation.
+     * Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation.
      *
      * @remarks
-     * Retrieves the content, preview URL, or short-term download URL of a file generated during a digital employee conversation. This operation supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission checks for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
+     * Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation. Supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
      *
      * @param Request - GetCollaborationGroupOutputItemPreviewRequest
      * @param headers - map
@@ -9334,10 +9518,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the content, preview URL, or short-term download URL of a file generated during a digital employee conversation.
+     * Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation.
      *
      * @remarks
-     * Retrieves the content, preview URL, or short-term download URL of a file generated during a digital employee conversation. This operation supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission checks for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
+     * Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation. Supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
      *
      * @param Request - GetCollaborationGroupOutputItemPreviewRequest
      *
@@ -9356,18 +9540,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the full schema after merging the active schema with personal drafts.
+     * Retrieves the full schema that overlays the active schema with the personal draft.
      *
      * @remarks
-     * Retrieves the full schema YAML by merging the active schema with the current user\\"s draft via OpenAPI (personal token only).
+     * Retrieves the full schema YAML that overlays the active schema with the personal draft (personal token only).
      *     Business orchestration:
-     *     1. Draft domain identity verification (personal token only. Deploy/system-level tokens are rejected)
-     *        and semantic view permission verification.
-     *     2. If no personal draft exists, the full active YAML is returned (underlying short path).
-     *        If a draft exists, the merged full YAML is returned for editor rendering and pre-publish preview.
+     *     1. Draft domain identity verification (personal token only. Deployment or system-level tokens are rejected) and semantic view permission verification.
+     *     2. If no personal draft exists, the full active YAML is returned (underlying short path). If a draft exists, the overlaid full YAML is returned for editor display and pre-release preview.
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
-     *     - ERR.GraphSchema.*: The knowledge graph does not exist.
+     *     - ERR.GraphSchema.*: The graph does not exist.
      *
      * @param Request - GetGraphDraftAssembledRequest
      * @param headers - map
@@ -9427,18 +9609,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the full schema after merging the active schema with personal drafts.
+     * Retrieves the full schema that overlays the active schema with the personal draft.
      *
      * @remarks
-     * Retrieves the full schema YAML by merging the active schema with the current user\\"s draft via OpenAPI (personal token only).
+     * Retrieves the full schema YAML that overlays the active schema with the personal draft (personal token only).
      *     Business orchestration:
-     *     1. Draft domain identity verification (personal token only. Deploy/system-level tokens are rejected)
-     *        and semantic view permission verification.
-     *     2. If no personal draft exists, the full active YAML is returned (underlying short path).
-     *        If a draft exists, the merged full YAML is returned for editor rendering and pre-publish preview.
+     *     1. Draft domain identity verification (personal token only. Deployment or system-level tokens are rejected) and semantic view permission verification.
+     *     2. If no personal draft exists, the full active YAML is returned (underlying short path). If a draft exists, the overlaid full YAML is returned for editor display and pre-release preview.
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
-     *     - ERR.GraphSchema.*: The knowledge graph does not exist.
+     *     - ERR.GraphSchema.*: The graph does not exist.
      *
      * @param Request - GetGraphDraftAssembledRequest
      *
@@ -9457,10 +9637,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the active Graph Schema readable by the current user.
+     * Retrieves the active graph schema readable by the current user.
      *
      * @remarks
-     * Reads the active schema_content and securely trims it based on the token user\\"s semantic resource READ permissions.
+     * Reads the active schema content and applies security trimming based on the READ permissions of the token user for semantic resources.
      *
      * @param Request - GetGraphSchemaRequest
      * @param headers - map
@@ -9520,10 +9700,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the active Graph Schema readable by the current user.
+     * Retrieves the active graph schema readable by the current user.
      *
      * @remarks
-     * Reads the active schema_content and securely trims it based on the token user\\"s semantic resource READ permissions.
+     * Reads the active schema content and applies security trimming based on the READ permissions of the token user for semantic resources.
      *
      * @param Request - GetGraphSchemaRequest
      *
@@ -9542,13 +9722,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the complete schema of a semantic graph from the management perspective.
+     * Retrieves the complete schema of a graph from the management perspective.
      *
      * @remarks
-     * Retrieves the complete active schema of a graph from the OpenAPI management perspective. This operation does not perform resource-level permission trimming, but requires semantic view permission at the entry point.
-     * graphStatus and hasDraft reflect the personal draft and publish status from the current caller\\"s perspective. Deployment or system-level tokens have no personal identity, so hasDraft is always false.
-     * Error codes:
-     * - ERR.GraphSchema.GraphSchemaNotFound: The graph does not exist.
+     * Retrieves the complete active schema of a graph from the management perspective through OpenAPI. This operation does not perform resource-level permission trimming and requires semantic view permissions at the entry point.
+     *     The graphStatus and hasDraft fields reflect the personal draft and publishing status from the perspective of the current caller.
+     *     Deployment or system-level tokens do not have personal identities, so hasDraft is always false.
+     *     Error codes:
+     *     - ERR.GraphSchema.GraphSchemaNotFound: The graph does not exist.
      *
      * @param Request - GetGraphSchemaDetailRequest
      * @param headers - map
@@ -9608,13 +9789,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the complete schema of a semantic graph from the management perspective.
+     * Retrieves the complete schema of a graph from the management perspective.
      *
      * @remarks
-     * Retrieves the complete active schema of a graph from the OpenAPI management perspective. This operation does not perform resource-level permission trimming, but requires semantic view permission at the entry point.
-     * graphStatus and hasDraft reflect the personal draft and publish status from the current caller\\"s perspective. Deployment or system-level tokens have no personal identity, so hasDraft is always false.
-     * Error codes:
-     * - ERR.GraphSchema.GraphSchemaNotFound: The graph does not exist.
+     * Retrieves the complete active schema of a graph from the management perspective through OpenAPI. This operation does not perform resource-level permission trimming and requires semantic view permissions at the entry point.
+     *     The graphStatus and hasDraft fields reflect the personal draft and publishing status from the perspective of the current caller.
+     *     Deployment or system-level tokens do not have personal identities, so hasDraft is always false.
+     *     Error codes:
+     *     - ERR.GraphSchema.GraphSchemaNotFound: The graph does not exist.
      *
      * @param Request - GetGraphSchemaDetailRequest
      *
@@ -9633,10 +9815,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a resource in a collaboration space.
+     * Retrieves the details of materials in a collaboration space.
      *
      * @remarks
-     * Queries the details of a specified resource visible in a space in read-only mode. Unauthorized and invalid references are denied, and the space folder is not initialized.
+     * Queries visible materials in a specified space in read-only mode. Unauthorized and invalid references are rejected, and the space directory is not initialized.
      *
      * @param Request - GetGroupSourceRequest
      * @param headers - map
@@ -9700,10 +9882,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a resource in a collaboration space.
+     * Retrieves the details of materials in a collaboration space.
      *
      * @remarks
-     * Queries the details of a specified resource visible in a space in read-only mode. Unauthorized and invalid references are denied, and the space folder is not initialized.
+     * Queries visible materials in a specified space in read-only mode. Unauthorized and invalid references are rejected, and the space directory is not initialized.
      *
      * @param Request - GetGroupSourceRequest
      *
@@ -9722,15 +9904,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the expiration time of the most recently created standard package instance for a tenant.
+     * Queries the expiration time of the latest standard package instance created for a tenant.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation queries the expiration time of the most recently created standard package instance for a specified tenant.
-     * - If no standard package instance is found, the `found` field returns `False`.
-     * - You can use the `tenantId` parameter to specify the tenant ID. By default, the tenant ID of the caller is used.
-     * - The request method is POST and must be called over HTTPS.
-     * - Valid authentication information (such as AK, BearerToken, or APP) is required to complete the request.
+     * ## Request description
+     * - This API queries the expiration time of the latest standard package instance created for a specified tenant.
+     * - If no relevant standard package instance is found, the `found` field returns `False`.
+     * - You can specify the tenant ID to query by using the `tenantId` parameter. By default, the tenant ID of the caller is used.
+     * - The request method is POST, and the request must be sent over HTTPS.
+     * - Valid authentication information, such as an AccessKey pair, bearer token, or application credential, is required to complete the request.
      *
      * @param Request - GetInstanceExpireTimeRequest
      * @param headers - map
@@ -9784,15 +9966,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the expiration time of the most recently created standard package instance for a tenant.
+     * Queries the expiration time of the latest standard package instance created for a tenant.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation queries the expiration time of the most recently created standard package instance for a specified tenant.
-     * - If no standard package instance is found, the `found` field returns `False`.
-     * - You can use the `tenantId` parameter to specify the tenant ID. By default, the tenant ID of the caller is used.
-     * - The request method is POST and must be called over HTTPS.
-     * - Valid authentication information (such as AK, BearerToken, or APP) is required to complete the request.
+     * ## Request description
+     * - This API queries the expiration time of the latest standard package instance created for a specified tenant.
+     * - If no relevant standard package instance is found, the `found` field returns `False`.
+     * - You can specify the tenant ID to query by using the `tenantId` parameter. By default, the tenant ID of the caller is used.
+     * - The request method is POST, and the request must be sent over HTTPS.
+     * - Valid authentication information, such as an AccessKey pair, bearer token, or application credential, is required to complete the request.
      *
      * @param Request - GetInstanceExpireTimeRequest
      *
@@ -9811,10 +9993,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 读取企业知识库配置.
+     * Queries the digital employee association mode, explicit association list, and AI version summary switch for a standard enterprise knowledge base.
      *
      * @remarks
-     * 需要当前租户的平台用户身份及目标知识库管理权限；仅有内容阅读权限不足以读取本接口。仅支持普通企业自建知识库根目录，不支持个人空间、群知识库、子目录或特殊知识库。读取不创建配置。历史未显式设置 ALL 的关联模式返回 SPECIFIED，空名单的含义必须结合模式判断；版本摘要历史缺省为 false。修改这些配置使用 UpdateTenantDirectory，读取 LLM Wiki 配置使用 GetKnowledgeBaseSmartIndexConfiguration。
+     * Requires the platform user identity of the current tenant and knowledge base management permissions for the target knowledge base. Read-only content permissions are insufficient to call this operation. Only the root folder of a standard enterprise self-managed knowledge base is supported. Personal spaces, group knowledge bases, any subdirectory, and special knowledge bases are not supported. This operation does not create configurations. If the Settings for ALL were not explicitly configured historically for the associate pattern, SPECIFIED is returned. The meaning of an empty list must be interpreted in conjunction with the pattern. The historical default value for the version summary is false. To modify these configurations, call UpdateTenantDirectory. To read LLM Wiki configurations, call GetKnowledgeBaseSmartIndexConfiguration.
      *
      * @param Request - GetKnowledgeBaseConfigurationRequest
      * @param headers - map
@@ -9874,10 +10056,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 读取企业知识库配置.
+     * Queries the digital employee association mode, explicit association list, and AI version summary switch for a standard enterprise knowledge base.
      *
      * @remarks
-     * 需要当前租户的平台用户身份及目标知识库管理权限；仅有内容阅读权限不足以读取本接口。仅支持普通企业自建知识库根目录，不支持个人空间、群知识库、子目录或特殊知识库。读取不创建配置。历史未显式设置 ALL 的关联模式返回 SPECIFIED，空名单的含义必须结合模式判断；版本摘要历史缺省为 false。修改这些配置使用 UpdateTenantDirectory，读取 LLM Wiki 配置使用 GetKnowledgeBaseSmartIndexConfiguration。
+     * Requires the platform user identity of the current tenant and knowledge base management permissions for the target knowledge base. Read-only content permissions are insufficient to call this operation. Only the root folder of a standard enterprise self-managed knowledge base is supported. Personal spaces, group knowledge bases, any subdirectory, and special knowledge bases are not supported. This operation does not create configurations. If the Settings for ALL were not explicitly configured historically for the associate pattern, SPECIFIED is returned. The meaning of an empty list must be interpreted in conjunction with the pattern. The historical default value for the version summary is false. To modify these configurations, call UpdateTenantDirectory. To read LLM Wiki configurations, call GetKnowledgeBaseSmartIndexConfiguration.
      *
      * @param Request - GetKnowledgeBaseConfigurationRequest
      *
@@ -9896,10 +10078,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 读取企业知识库智能索引配置.
+     * Queries the LLM Wiki (OKF) switch, execution plan, configuration version, artifact references, and task status for a standard enterprise knowledge base.
      *
      * @remarks
-     * 需要当前租户的活跃成员身份；目标知识库管理者或对知识库内容具有可见权限的用户可读取。仅支持普通企业知识库根目录。未配置时返回 enabled=false、revision=0、lifecycle=DISABLED，不创建配置、任务或账单。更新前读取 revision，作为 UpdateKnowledgeBaseSmartIndexConfiguration 的 expectedRevision；更新后可通过本接口查询异步构建和清理状态。
+     * Requires an active member identity in the current tenant. Target knowledge base management or users with visibility permissions to the knowledge base content can read it. Only the root folder of a standard enterprise knowledge base is supported. If not configured, it returns enabled=false, revision=0, and lifecycle=DISABLED, without creating a configuration, node, or bill. Read the revision before updating to use as the expectedRevision for UpdateKnowledgeBaseSmartIndexConfiguration. After updating, you can use this operation to query the asynchronous build and cleanup status.
      *
      * @param Request - GetKnowledgeBaseSmartIndexConfigurationRequest
      * @param headers - map
@@ -9959,10 +10141,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 读取企业知识库智能索引配置.
+     * Queries the LLM Wiki (OKF) switch, execution plan, configuration version, artifact references, and task status for a standard enterprise knowledge base.
      *
      * @remarks
-     * 需要当前租户的活跃成员身份；目标知识库管理者或对知识库内容具有可见权限的用户可读取。仅支持普通企业知识库根目录。未配置时返回 enabled=false、revision=0、lifecycle=DISABLED，不创建配置、任务或账单。更新前读取 revision，作为 UpdateKnowledgeBaseSmartIndexConfiguration 的 expectedRevision；更新后可通过本接口查询异步构建和清理状态。
+     * Requires an active member identity in the current tenant. Target knowledge base management or users with visibility permissions to the knowledge base content can read it. Only the root folder of a standard enterprise knowledge base is supported. If not configured, it returns enabled=false, revision=0, and lifecycle=DISABLED, without creating a configuration, node, or bill. Read the revision before updating to use as the expectedRevision for UpdateKnowledgeBaseSmartIndexConfiguration. After updating, you can use this operation to query the asynchronous build and cleanup status.
      *
      * @param Request - GetKnowledgeBaseSmartIndexConfigurationRequest
      *
@@ -9981,17 +10163,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the details of a specified knowledge item in the enterprise knowledge base.
+     * Queries the details of a specific knowledge entry in the enterprise knowledge base.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation retrieves the details of a specific knowledge item in the enterprise knowledge base.
-     * - Calling this operation requires the `DEVELOPMENT_KB_VIEW` feature permission.
-     * - Knowledge details include but are not limited to the knowledge type, name, and description.
-     * - The `sourceId` parameter is required to identify the knowledge item to query.
-     * - `tenantId` is an optional parameter. The tenant ID of the caller is used by default.
-     * - Authentication is supported through `AK`, `BearerToken`, or `APP` methods.
-     * - Security constraint: `tenant_id` and `user_id` can only be derived from the authenticated identity.
+     * ## Request description
+     * - This API operation is used to retrieve the details of a specific knowledge entry in the enterprise knowledge base.
+     * - To call this operation, you must have the DEVELOPMENT_KB_VIEW feature permission.
+     * - The knowledge entry details include but are not limited to the knowledge type, name, and description.
+     * - You must provide the sourceId parameter in the request to identify the knowledge entry to query.
+     * - The tenantId parameter is optional. By default, the tenant ID of the caller is used.
+     * - Authentication is supported through AK, BearerToken, or APP.
+     * - Security constraint: tenant_id and user_id can only be derived from the authenticated identity.
      *
      * @param Request - GetKnowledgeBaseSourceRequest
      * @param headers - map
@@ -10051,17 +10233,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the details of a specified knowledge item in the enterprise knowledge base.
+     * Queries the details of a specific knowledge entry in the enterprise knowledge base.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation retrieves the details of a specific knowledge item in the enterprise knowledge base.
-     * - Calling this operation requires the `DEVELOPMENT_KB_VIEW` feature permission.
-     * - Knowledge details include but are not limited to the knowledge type, name, and description.
-     * - The `sourceId` parameter is required to identify the knowledge item to query.
-     * - `tenantId` is an optional parameter. The tenant ID of the caller is used by default.
-     * - Authentication is supported through `AK`, `BearerToken`, or `APP` methods.
-     * - Security constraint: `tenant_id` and `user_id` can only be derived from the authenticated identity.
+     * ## Request description
+     * - This API operation is used to retrieve the details of a specific knowledge entry in the enterprise knowledge base.
+     * - To call this operation, you must have the DEVELOPMENT_KB_VIEW feature permission.
+     * - The knowledge entry details include but are not limited to the knowledge type, name, and description.
+     * - You must provide the sourceId parameter in the request to identify the knowledge entry to query.
+     * - The tenantId parameter is optional. By default, the tenant ID of the caller is used.
+     * - Authentication is supported through AK, BearerToken, or APP.
+     * - Security constraint: tenant_id and user_id can only be derived from the authenticated identity.
      *
      * @param Request - GetKnowledgeBaseSourceRequest
      *
@@ -10083,7 +10265,7 @@ class WinNexo extends OpenApiClient
      * Queries the automatic memory collection switch.
      *
      * @remarks
-     * Manages the memory of a personal or specified writing collaboration workspace based on the authenticated user. The workspace mode inherits active member permissions.
+     * Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. In workspace mode, the permissions of active members are inherited.
      *
      * @param Request - GetMemoryAutoExtractionSwitchRequest
      * @param headers - map
@@ -10150,7 +10332,7 @@ class WinNexo extends OpenApiClient
      * Queries the automatic memory collection switch.
      *
      * @remarks
-     * Manages the memory of a personal or specified writing collaboration workspace based on the authenticated user. The workspace mode inherits active member permissions.
+     * Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. In workspace mode, the permissions of active members are inherited.
      *
      * @param Request - GetMemoryAutoExtractionSwitchRequest
      *
@@ -10172,7 +10354,7 @@ class WinNexo extends OpenApiClient
      * Queries the details of a memory.
      *
      * @remarks
-     * Manages personal memories or memories of a specified writing workspace based on the authenticated user. The workspace mode inherits the permissions of active members.
+     * Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. The workspace mode inherits the permissions of active members.
      *
      * @param Request - GetMemoryDetailRequest
      * @param headers - map
@@ -10239,7 +10421,7 @@ class WinNexo extends OpenApiClient
      * Queries the details of a memory.
      *
      * @remarks
-     * Manages personal memories or memories of a specified writing workspace based on the authenticated user. The workspace mode inherits the permissions of active members.
+     * Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. The workspace mode inherits the permissions of active members.
      *
      * @param Request - GetMemoryDetailRequest
      *
@@ -10351,17 +10533,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the sessions of personal scheduled tasks.
+     * Queries personal scheduled task sessions.
      *
      * @remarks
      * ## Request description
-     * - This operation uploads a file to the enterprise knowledge base.
-     * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API.
-     * - You must provide the OSS persistence URL (filePath) of the file when uploading a file.
-     * - Optional parameters include the public access URL and original file name to enhance the completeness of file information.
-     * - If you specify directoryId, the file is placed in the specified enterprise knowledge base directory. Otherwise, the file is placed in the default root directory of the current digital employee.
+     * - This API operation is used to upload files to the enterprise knowledge base.
+     * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
+     * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
+     * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+     * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
      * - You can use sourceTags to add tags to resources for subsequent management and retrieval.
-     * - This operation generates a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+     * - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
      *
      * @param Request - GetScheduledTaskConversationRecordsRequest
      * @param headers - map
@@ -10435,17 +10617,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the sessions of personal scheduled tasks.
+     * Queries personal scheduled task sessions.
      *
      * @remarks
      * ## Request description
-     * - This operation uploads a file to the enterprise knowledge base.
-     * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API.
-     * - You must provide the OSS persistence URL (filePath) of the file when uploading a file.
-     * - Optional parameters include the public access URL and original file name to enhance the completeness of file information.
-     * - If you specify directoryId, the file is placed in the specified enterprise knowledge base directory. Otherwise, the file is placed in the default root directory of the current digital employee.
+     * - This API operation is used to upload files to the enterprise knowledge base.
+     * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
+     * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
+     * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+     * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
      * - You can use sourceTags to add tags to resources for subsequent management and retrieval.
-     * - This operation generates a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+     * - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
      *
      * @param Request - GetScheduledTaskConversationRecordsRequest
      *
@@ -10468,13 +10650,13 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This API is used to upload files to the enterprise knowledge base.
-     * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
-     * - When uploading a file, you must provide the OSS persistent address (`filePath`) of the file.
-     * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
-     * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
-     * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
-     * - This operation triggers billing (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
+     * - This API operation is used to upload files to the enterprise knowledge base.
+     * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+     * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
+     * - Optional parameters include the public access URL and original file name of the file to enhance the integrity of the file information.
+     * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
+     * - You can add tags to resources by using `sourceTags` for subsequent management and retrieval.
+     * - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
      *
      * @param Request - GetScheduledTaskExecutionDetailRequest
      * @param headers - map
@@ -10536,13 +10718,13 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This API is used to upload files to the enterprise knowledge base.
-     * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
-     * - When uploading a file, you must provide the OSS persistent address (`filePath`) of the file.
-     * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
-     * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
-     * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
-     * - This operation triggers billing (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
+     * - This API operation is used to upload files to the enterprise knowledge base.
+     * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+     * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
+     * - Optional parameters include the public access URL and original file name of the file to enhance the integrity of the file information.
+     * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
+     * - You can add tags to resources by using `sourceTags` for subsequent management and retrieval.
+     * - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
      *
      * @param Request - GetScheduledTaskExecutionDetailRequest
      *
@@ -10767,17 +10949,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of scheduled task understanding.
+     * Retrieves the understanding details of a scheduled task.
      *
      * @remarks
      * ## Request description
-     * - This operation uploads a file to the enterprise knowledge base.
-     * - You must have the `DEVELOPMENT_KB_MANAGE` permission to call this operation.
-     * - You must provide the OSS persistent address (`filePath`) of the file when uploading.
+     * - This operation uploads files to the enterprise knowledge base.
+     * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
+     * - You must provide the OSS persistence address (`filePath`) of the file when uploading it.
      * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of file information.
-     * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
-     * - You can add tags to the resource by using `sourceTags` for subsequent management and retrieval.
-     * - This operation initiates a billing item (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
+     * - If you specify `directoryId`, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+     * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
+     * - This operation generates a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
      *
      * @deprecated OpenAPI GetScheduledTaskUnderstandDetail is deprecated
      *
@@ -10860,17 +11042,17 @@ class WinNexo extends OpenApiClient
 
     // Deprecated
     /**
-     * Retrieves the details of scheduled task understanding.
+     * Retrieves the understanding details of a scheduled task.
      *
      * @remarks
      * ## Request description
-     * - This operation uploads a file to the enterprise knowledge base.
-     * - You must have the `DEVELOPMENT_KB_MANAGE` permission to call this operation.
-     * - You must provide the OSS persistent address (`filePath`) of the file when uploading.
+     * - This operation uploads files to the enterprise knowledge base.
+     * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
+     * - You must provide the OSS persistence address (`filePath`) of the file when uploading it.
      * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of file information.
-     * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
-     * - You can add tags to the resource by using `sourceTags` for subsequent management and retrieval.
-     * - This operation initiates a billing item (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
+     * - If you specify `directoryId`, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+     * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
+     * - This operation generates a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
      *
      * @deprecated OpenAPI GetScheduledTaskUnderstandDetail is deprecated
      *
@@ -10896,11 +11078,11 @@ class WinNexo extends OpenApiClient
      * @remarks
      * ## Request description
      * Queries skill details by SkillCode or SkillName, including metadata, input parameter schema, and SKILL.md summary.
-     * - **TenantId**: Optional common parameter passed through to the backend header by the gateway. If not specified, the default tenant of the current caller is used.
+     * - **TenantId**: Optional common parameter. Passed through to the backend header by the gateway. If not provided, the default tenant of the current caller is used.
      * - **SkillCode**: Mutually exclusive with SkillName. If both are provided, SkillCode takes precedence.
-     * - **SkillName**: Mutually exclusive with SkillCode. If the name is not unique within the tenant, `ERR.SkillHub.SkillNameAmbiguous` is returned.
-     * - **ViewMode**: Optional. Valid values: `draft` (draft or edit view) and `published` (published view, default).
-     * - **IncludeSkillFiles**: Optional. Specifies whether to return the complete skill file tree (SKILL.md, scripts, and templates). Default value: `false`.
+     * - **SkillName**: Mutually exclusive with SkillCode. Returns `ERR.SkillHub.SkillNameAmbiguous` if the name is not unique within the tenant.
+     * - **ViewMode**: Optional. `draft` (draft/edit view) or `published` (published view, default).
+     * - **IncludeSkillFiles**: Optional. Specifies whether to return the complete skill file tree (SKILL.md / scripts / templates). Default value: `false`.
      *
      * @param Request - GetSkillRequest
      * @param headers - map
@@ -10977,11 +11159,11 @@ class WinNexo extends OpenApiClient
      * @remarks
      * ## Request description
      * Queries skill details by SkillCode or SkillName, including metadata, input parameter schema, and SKILL.md summary.
-     * - **TenantId**: Optional common parameter passed through to the backend header by the gateway. If not specified, the default tenant of the current caller is used.
+     * - **TenantId**: Optional common parameter. Passed through to the backend header by the gateway. If not provided, the default tenant of the current caller is used.
      * - **SkillCode**: Mutually exclusive with SkillName. If both are provided, SkillCode takes precedence.
-     * - **SkillName**: Mutually exclusive with SkillCode. If the name is not unique within the tenant, `ERR.SkillHub.SkillNameAmbiguous` is returned.
-     * - **ViewMode**: Optional. Valid values: `draft` (draft or edit view) and `published` (published view, default).
-     * - **IncludeSkillFiles**: Optional. Specifies whether to return the complete skill file tree (SKILL.md, scripts, and templates). Default value: `false`.
+     * - **SkillName**: Mutually exclusive with SkillCode. Returns `ERR.SkillHub.SkillNameAmbiguous` if the name is not unique within the tenant.
+     * - **ViewMode**: Optional. `draft` (draft/edit view) or `published` (published view, default).
+     * - **IncludeSkillFiles**: Optional. Specifies whether to return the complete skill file tree (SKILL.md / scripts / templates). Default value: `false`.
      *
      * @param Request - GetSkillRequest
      *
@@ -11005,10 +11187,10 @@ class WinNexo extends OpenApiClient
      * @remarks
      * ## Request description
      * Queries the current status and result of an asynchronous task by using RunId.
-     * - **State machine**: Running (PENDING/RUNNING) → Succeeded / Failed / Cancelled
-     * - **TenantId**: Optional common parameter passed through by the gateway. The backend verifies that RunId belongs to the current tenant. Otherwise, it uniformly returns ERR.SkillHub.RunNotFound to avoid leaking resource existence.
+     * - **State machine**: Running (PENDING/RUNNING) → Succeeded, Failed, or Cancelled.
+     * - **TenantId**: An optional common parameter passed through by the gateway. The backend verifies that the RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
      * - **IncludeLogs**: Optional. Specifies whether to return execution logs. Default value: false.
-     * If the execution is successful, Result.Content[] is an array of MCP-style content blocks (Text / File / Image).
+     * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text, File, or Image).
      *
      * @param Request - GetSkillRunRequest
      * @param headers - map
@@ -11077,10 +11259,10 @@ class WinNexo extends OpenApiClient
      * @remarks
      * ## Request description
      * Queries the current status and result of an asynchronous task by using RunId.
-     * - **State machine**: Running (PENDING/RUNNING) → Succeeded / Failed / Cancelled
-     * - **TenantId**: Optional common parameter passed through by the gateway. The backend verifies that RunId belongs to the current tenant. Otherwise, it uniformly returns ERR.SkillHub.RunNotFound to avoid leaking resource existence.
+     * - **State machine**: Running (PENDING/RUNNING) → Succeeded, Failed, or Cancelled.
+     * - **TenantId**: An optional common parameter passed through by the gateway. The backend verifies that the RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
      * - **IncludeLogs**: Optional. Specifies whether to return execution logs. Default value: false.
-     * If the execution is successful, Result.Content[] is an array of MCP-style content blocks (Text / File / Image).
+     * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text, File, or Image).
      *
      * @param Request - GetSkillRunRequest
      *
@@ -11099,13 +11281,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the details of a specified resource (knowledge) and supports returning large detail fields on demand.
+     * Queries the details of a specified knowledge resource and supports returning large detail fields on demand.
      *
      * @remarks
      * ## Request description
-     * - `tenant_id` is derived only from the authenticated identity. If the caller passes it in the request body, it is ignored.
-     * - The response does not expose audit fields such as `creator` or `modifier`. The `unstructured_docs[ ].content` field is not returned by default to avoid large response payloads.
-     * - You can obtain more detailed information, including `settings`, `notes`, `structuredTables`, and `unstructuredDocs`, by setting the `includeDetails` parameter to `true`.
+     * - The `tenant_id` parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
+     * - The response does not expose audit fields such as `creator` or `modifier`. The `unstructured_docs[].content` field is not returned by default to avoid large response payloads.
+     * - You can obtain more detailed information, including `settings`, `notes`, `structuredTables`, and `unstructuredDocs`, by setting the `includeDetails` parameter to `True`.
      *
      * @param Request - GetSourceRequest
      * @param headers - map
@@ -11169,13 +11351,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the details of a specified resource (knowledge) and supports returning large detail fields on demand.
+     * Queries the details of a specified knowledge resource and supports returning large detail fields on demand.
      *
      * @remarks
      * ## Request description
-     * - `tenant_id` is derived only from the authenticated identity. If the caller passes it in the request body, it is ignored.
-     * - The response does not expose audit fields such as `creator` or `modifier`. The `unstructured_docs[ ].content` field is not returned by default to avoid large response payloads.
-     * - You can obtain more detailed information, including `settings`, `notes`, `structuredTables`, and `unstructuredDocs`, by setting the `includeDetails` parameter to `true`.
+     * - The `tenant_id` parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
+     * - The response does not expose audit fields such as `creator` or `modifier`. The `unstructured_docs[].content` field is not returned by default to avoid large response payloads.
+     * - You can obtain more detailed information, including `settings`, `notes`, `structuredTables`, and `unstructuredDocs`, by setting the `includeDetails` parameter to `True`.
      *
      * @param Request - GetSourceRequest
      *
@@ -11194,13 +11376,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Generates a signed URL for directly uploading files to OSS.
+     * Generates a signed URL for uploading files directly to OSS.
      *
      * @remarks
-     * ## Operation description
-     * This API allows callers to obtain a signed URL for directly uploading files to Alibaba Cloud Object Storage Service (OSS) based on the provided file name and other information. With this URL, users can upload files directly to the specified OSS location without routing through an intermediate server, which improves efficiency and security.
-     * - **Security constraint**: `tenant_id`/`user_id` are derived only from the authenticated identity. Values provided in the request body are ignored.
-     * - **Default value**: If the `expires` parameter is not specified, the default expiration time is 3600 seconds (1 hour).
+     * ## Request description
+     * This API allows the caller to obtain a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on information such as the file name. By using this URL, users can upload files directly to the specified OSS location without routing through an intermediate server, thereby improving efficiency and security.
+     * - **Security constraints**: The `tenant_id` and `user_id` are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
+     * - **Default value**: If the `expires` parameter is not specified, the default expiration time is 3,600 seconds (1 hour).
      * - **Content-Type**: If `contentType` is not provided, the system attempts to automatically infer the file type.
      * - **Scope**: The `scope` parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
      *
@@ -11282,13 +11464,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Generates a signed URL for directly uploading files to OSS.
+     * Generates a signed URL for uploading files directly to OSS.
      *
      * @remarks
-     * ## Operation description
-     * This API allows callers to obtain a signed URL for directly uploading files to Alibaba Cloud Object Storage Service (OSS) based on the provided file name and other information. With this URL, users can upload files directly to the specified OSS location without routing through an intermediate server, which improves efficiency and security.
-     * - **Security constraint**: `tenant_id`/`user_id` are derived only from the authenticated identity. Values provided in the request body are ignored.
-     * - **Default value**: If the `expires` parameter is not specified, the default expiration time is 3600 seconds (1 hour).
+     * ## Request description
+     * This API allows the caller to obtain a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on information such as the file name. By using this URL, users can upload files directly to the specified OSS location without routing through an intermediate server, thereby improving efficiency and security.
+     * - **Security constraints**: The `tenant_id` and `user_id` are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
+     * - **Default value**: If the `expires` parameter is not specified, the default expiration time is 3,600 seconds (1 hour).
      * - **Content-Type**: If `contentType` is not provided, the system attempts to automatically infer the file type.
      * - **Scope**: The `scope` parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
      *
@@ -11312,7 +11494,7 @@ class WinNexo extends OpenApiClient
      * Queries to-do items.
      *
      * @remarks
-     * Queries to-do items without triggering the read status side effect. You must specify one of the following parameters: todoId, workItemId, or messageId. The priority order is todoId > workItemId > messageId.
+     * Queries to-do items without triggering the read status side effect. Specify one of the following parameters: todoId, workItemId, or messageId. The priority order is todoId > workItemId > messageId.
      *
      * @param Request - GetTodoRequest
      * @param headers - map
@@ -11383,7 +11565,7 @@ class WinNexo extends OpenApiClient
      * Queries to-do items.
      *
      * @remarks
-     * Queries to-do items without triggering the read status side effect. You must specify one of the following parameters: todoId, workItemId, or messageId. The priority order is todoId > workItemId > messageId.
+     * Queries to-do items without triggering the read status side effect. Specify one of the following parameters: todoId, workItemId, or messageId. The priority order is todoId > workItemId > messageId.
      *
      * @param Request - GetTodoRequest
      *
@@ -11664,16 +11846,16 @@ class WinNexo extends OpenApiClient
      * Queries the details of a user.
      *
      * @remarks
-     * Queries the details of a user.
-     *     Business orchestration:
-     *     1. Locate the user by wnUserId or accountId.
-     *     2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
-     *     3. Query the roles of the user in the current tenant.
-     *     4. Query the user groups to which the user belongs in the current tenant.
-     *     5. Assemble the response.
-     *     Error codes:
-     *     - ERR.User.NotFound: The user does not exist.
-     *     - ERR.User.NotInTenant: The user does not belong to the current tenant.
+     * Queries user details by using OpenAPI.
+     * Service orchestration:
+     * 1. Locate the user by wnUserId or accountId.
+     * 2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
+     * 3. Query the list of roles of the user in the current tenant.
+     * 4. Query the list of user groups to which the user belongs in the current tenant.
+     * 5. Assemble the response.
+     * Error codes:
+     * - ERR.User.NotFound: The user does not exist.
+     * - ERR.User.NotInTenant: The user is not in the current tenant.
      *
      * @param Request - GetUserRequest
      * @param headers - map
@@ -11738,16 +11920,16 @@ class WinNexo extends OpenApiClient
      * Queries the details of a user.
      *
      * @remarks
-     * Queries the details of a user.
-     *     Business orchestration:
-     *     1. Locate the user by wnUserId or accountId.
-     *     2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
-     *     3. Query the roles of the user in the current tenant.
-     *     4. Query the user groups to which the user belongs in the current tenant.
-     *     5. Assemble the response.
-     *     Error codes:
-     *     - ERR.User.NotFound: The user does not exist.
-     *     - ERR.User.NotInTenant: The user does not belong to the current tenant.
+     * Queries user details by using OpenAPI.
+     * Service orchestration:
+     * 1. Locate the user by wnUserId or accountId.
+     * 2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
+     * 3. Query the list of roles of the user in the current tenant.
+     * 4. Query the list of user groups to which the user belongs in the current tenant.
+     * 5. Assemble the response.
+     * Error codes:
+     * - ERR.User.NotFound: The user does not exist.
+     * - ERR.User.NotInTenant: The user is not in the current tenant.
      *
      * @param Request - GetUserRequest
      *
@@ -11770,10 +11952,10 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This API is used to retrieve the credit usage details of the current logged-on user, including the credit limit, consumed credits, and remaining credits.
-     * - Data is sourced from a real-time Redis cache, ensuring information immediacy.
-     * - You can specify a tenant ID to query the credit usage of a user under a specific tenant. By default, the caller\\"s default tenant is used.
-     * - You can optionally provide a `RequestId` as a request identifier, but this is not required.
+     * - This API retrieves the credit usage details of the current logged-on user, including the credit limit, consumed credits, and remaining credits.
+     * - The data is sourced from the real-time Redis cache to ensure the immediacy of the information.
+     * - You can specify a tenant ID to query the credit usage of users under a specific tenant. By default, the default tenant of the caller is used.
+     * - You can optionally provide RequestId as a request identifier, but it is not required.
      *
      * @param Request - GetUserCreditUsageRequest
      * @param headers - map
@@ -11831,10 +12013,10 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This API is used to retrieve the credit usage details of the current logged-on user, including the credit limit, consumed credits, and remaining credits.
-     * - Data is sourced from a real-time Redis cache, ensuring information immediacy.
-     * - You can specify a tenant ID to query the credit usage of a user under a specific tenant. By default, the caller\\"s default tenant is used.
-     * - You can optionally provide a `RequestId` as a request identifier, but this is not required.
+     * - This API retrieves the credit usage details of the current logged-on user, including the credit limit, consumed credits, and remaining credits.
+     * - The data is sourced from the real-time Redis cache to ensure the immediacy of the information.
+     * - You can specify a tenant ID to query the credit usage of users under a specific tenant. By default, the default tenant of the caller is used.
+     * - You can optionally provide RequestId as a request identifier, but it is not required.
      *
      * @param Request - GetUserCreditUsageRequest
      *
@@ -11856,13 +12038,13 @@ class WinNexo extends OpenApiClient
      * Queries the details of a specified user group, including its parent group, child groups, and members.
      *
      * @remarks
-     * ## Operation description
-     * - This operation retrieves the details of a specified user group, including the basic information of the user group, parent user group information, direct child user group list, and direct member list.
+     * ## Request description
+     * - This operation retrieves the details of a specified user group, including the basic information of the user group, parent user group information, list of direct child user groups, and list of direct members.
      * - `userGroupId` is a required parameter and must be provided in the request body.
-     * - `tenantId` is an optional parameter that can be passed through the query string.
+     * - `tenantId` is an optional parameter and can be passed as a query string.
      * - The operation supports multiple authentication methods, including AK, BearerToken, and APP authentication.
-     * - The content type for both requests and responses is `application/json`.
-     * - Make sure you have the required permissions (such as `winnexo:GetUserGroup`) before calling this operation.
+     * - The content type for both the request and response is `application/json`.
+     * - Make sure you have the required permissions, such as `winnexo:GetUserGroup`, to successfully call this operation.
      *
      * @param Request - GetUserGroupRequest
      * @param headers - map
@@ -11925,13 +12107,13 @@ class WinNexo extends OpenApiClient
      * Queries the details of a specified user group, including its parent group, child groups, and members.
      *
      * @remarks
-     * ## Operation description
-     * - This operation retrieves the details of a specified user group, including the basic information of the user group, parent user group information, direct child user group list, and direct member list.
+     * ## Request description
+     * - This operation retrieves the details of a specified user group, including the basic information of the user group, parent user group information, list of direct child user groups, and list of direct members.
      * - `userGroupId` is a required parameter and must be provided in the request body.
-     * - `tenantId` is an optional parameter that can be passed through the query string.
+     * - `tenantId` is an optional parameter and can be passed as a query string.
      * - The operation supports multiple authentication methods, including AK, BearerToken, and APP authentication.
-     * - The content type for both requests and responses is `application/json`.
-     * - Make sure you have the required permissions (such as `winnexo:GetUserGroup`) before calling this operation.
+     * - The content type for both the request and response is `application/json`.
+     * - Make sure you have the required permissions, such as `winnexo:GetUserGroup`, to successfully call this operation.
      *
      * @param Request - GetUserGroupRequest
      *
@@ -11955,9 +12137,9 @@ class WinNexo extends OpenApiClient
      * @remarks
      * - This operation returns the detailed information of the current authenticated user.
      * - If the tenant information is invalid, the corresponding error message is returned.
-     * - tenantId is an optional parameter. If it is not provided, the default tenant ID of the caller is used.
+     * - `tenantId` is an optional parameter. If it is not provided, the default tenant ID of the caller is used.
      * - The returned data includes the user profile (such as the username and avatar URL), role preference settings, and details of all affiliated tenants.
-     * - Note that if the currently logged-on tenant is the system tenant (that is, tenantId=10000), it is explicitly identified in the response.
+     * - Note that if the currently logged-on tenant is a system tenant (that is, `tenantId=10000`), it is explicitly identified in the response.
      *
      * @param Request - GetUserInfoRequest
      * @param headers - map
@@ -12016,9 +12198,9 @@ class WinNexo extends OpenApiClient
      * @remarks
      * - This operation returns the detailed information of the current authenticated user.
      * - If the tenant information is invalid, the corresponding error message is returned.
-     * - tenantId is an optional parameter. If it is not provided, the default tenant ID of the caller is used.
+     * - `tenantId` is an optional parameter. If it is not provided, the default tenant ID of the caller is used.
      * - The returned data includes the user profile (such as the username and avatar URL), role preference settings, and details of all affiliated tenants.
-     * - Note that if the currently logged-on tenant is the system tenant (that is, tenantId=10000), it is explicitly identified in the response.
+     * - Note that if the currently logged-on tenant is a system tenant (that is, `tenantId=10000`), it is explicitly identified in the response.
      *
      * @param Request - GetUserInfoRequest
      *
@@ -12126,10 +12308,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Redirects to the short-term signed download URL of the artifact with an HTTP 302 status code after validating the caller\\"s permissions for the work item.
+     * Redirects to the short-term signed download URL of an artifact with an HTTP 302 status code after validating the caller\\"s work item permissions.
      *
      * @remarks
-     * Redirects to the short-term signed download URL of the artifact with an HTTP 302 status code after validating the caller\\"s permissions for the work item.
+     * Redirects to the short-term signed download URL of an artifact with an HTTP 302 status code after validating the caller\\"s work item permissions.
      *
      * @param Request - GetWorkItemArtifactAccessRequest
      * @param headers - map
@@ -12195,10 +12377,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Redirects to the short-term signed download URL of the artifact with an HTTP 302 status code after validating the caller\\"s permissions for the work item.
+     * Redirects to the short-term signed download URL of an artifact with an HTTP 302 status code after validating the caller\\"s work item permissions.
      *
      * @remarks
-     * Redirects to the short-term signed download URL of the artifact with an HTTP 302 status code after validating the caller\\"s permissions for the work item.
+     * Redirects to the short-term signed download URL of an artifact with an HTTP 302 status code after validating the caller\\"s work item permissions.
      *
      * @param Request - GetWorkItemArtifactAccessRequest
      *
@@ -12217,10 +12399,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Redirects to the short-term preview URL of the specified attachment with a 302 status code after validating the caller\\"s work item permissions.
+     * Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
      *
      * @remarks
-     * Redirects to the short-term preview URL of the specified attachment with a 302 status code after validating the caller\\"s work item permissions.
+     * Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
      *
      * @param Request - GetWorkItemAttachmentAccessRequest
      * @param headers - map
@@ -12286,10 +12468,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Redirects to the short-term preview URL of the specified attachment with a 302 status code after validating the caller\\"s work item permissions.
+     * Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
      *
      * @remarks
-     * Redirects to the short-term preview URL of the specified attachment with a 302 status code after validating the caller\\"s work item permissions.
+     * Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
      *
      * @param Request - GetWorkItemAttachmentAccessRequest
      *
@@ -12391,10 +12573,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the execution summaries of all nodes in a work item.
+     * Queries the run summaries of each node in a work item.
      *
      * @remarks
-     * Queries the execution summaries of all nodes in a work item.
+     * Queries the run summaries of each node in a work item.
      *
      * @param Request - GetWorkItemRunSummariesRequest
      * @param headers - map
@@ -12462,10 +12644,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the execution summaries of all nodes in a work item.
+     * Queries the run summaries of each node in a work item.
      *
      * @remarks
-     * Queries the execution summaries of all nodes in a work item.
+     * Queries the run summaries of each node in a work item.
      *
      * @param Request - GetWorkItemRunSummariesRequest
      *
@@ -12484,10 +12666,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the current running, review, and pause statuses of a work item, along with the actual active nodes and execution progress, by using a stable logical instance ID.
+     * Queries the current running, review, and pause statuses of a work item, along with the actual active nodes and execution progress, by using the stable logical instance ID.
      *
      * @remarks
-     * Retrieves the instance based on the current member and work item visibility.
+     * Reads the instance based on the current member and work item visibility.
      *
      * @param Request - GetWorkflowInstanceRequest
      * @param headers - map
@@ -12547,10 +12729,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the current running, review, and pause statuses of a work item, along with the actual active nodes and execution progress, by using a stable logical instance ID.
+     * Queries the current running, review, and pause statuses of a work item, along with the actual active nodes and execution progress, by using the stable logical instance ID.
      *
      * @remarks
-     * Retrieves the instance based on the current member and work item visibility.
+     * Reads the instance based on the current member and work item visibility.
      *
      * @param Request - GetWorkflowInstanceRequest
      *
@@ -12656,10 +12838,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the current configuration of a workflow template in a collaboration workspace.
+     * Retrieves the current configuration of a workflow template in a collaboration space.
      *
      * @remarks
-     * Retrieves the current configuration of a workflow template in a collaboration workspace.
+     * Retrieves the current configuration of a workflow template in a collaboration space.
      *
      * @param Request - GetWorkflowTemplateRequest
      * @param headers - map
@@ -12727,10 +12909,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the current configuration of a workflow template in a collaboration workspace.
+     * Retrieves the current configuration of a workflow template in a collaboration space.
      *
      * @remarks
-     * Retrieves the current configuration of a workflow template in a collaboration workspace.
+     * Retrieves the current configuration of a workflow template in a collaboration space.
      *
      * @param Request - GetWorkflowTemplateRequest
      *
@@ -12749,16 +12931,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Grants authorization to authorized users or user groups to use a digital human.
+     * Grants authorization to an authorized user or user group to use a digital worker.
      *
      * @remarks
-     * Grants authorization to authorized users or user groups to use a specified digital human.
+     * Grants authorization to an authorized user or user group to use a specified digital worker.
      *     Business logic:
-     *     1. Constructs an AuthContext from identity.
-     *     2. Performs mutual exclusion validation on the request body: specify either userIds or userGroupIds.
-     *     3. Delegates to AgentAuthorizationAuthorizedService.grant_authorization to execute.
-     *     4. Pre-validation: verifies MANAGE permission and agent existence (performed at the AuthorizedService layer, which performs authentication first before it exposes existence).
-     *     5. Existing authorization records are updated (expire_date / permissions).
+     *     1. Constructs an AuthContext from the identity.
+     *     2. Validates mutual exclusivity in the request body: either userIds or userGroupIds must be specified.
+     *     3. Delegates execution to AgentAuthorizationAuthorizedService.grant_authorization.
+     *     4. Performs pre-checks: MANAGE permission and agent existence. The AuthorizedService layer executes this, performing authentication before proceeding to expose the existence.
+     *     5. Updates existing authorization records, including expire_date and permissions.
      *
      * @param tmpReq - GrantAgentUsersRequest
      * @param headers - map
@@ -12848,16 +13030,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Grants authorization to authorized users or user groups to use a digital human.
+     * Grants authorization to an authorized user or user group to use a digital worker.
      *
      * @remarks
-     * Grants authorization to authorized users or user groups to use a specified digital human.
+     * Grants authorization to an authorized user or user group to use a specified digital worker.
      *     Business logic:
-     *     1. Constructs an AuthContext from identity.
-     *     2. Performs mutual exclusion validation on the request body: specify either userIds or userGroupIds.
-     *     3. Delegates to AgentAuthorizationAuthorizedService.grant_authorization to execute.
-     *     4. Pre-validation: verifies MANAGE permission and agent existence (performed at the AuthorizedService layer, which performs authentication first before it exposes existence).
-     *     5. Existing authorization records are updated (expire_date / permissions).
+     *     1. Constructs an AuthContext from the identity.
+     *     2. Validates mutual exclusivity in the request body: either userIds or userGroupIds must be specified.
+     *     3. Delegates execution to AgentAuthorizationAuthorizedService.grant_authorization.
+     *     4. Performs pre-checks: MANAGE permission and agent existence. The AuthorizedService layer executes this, performing authentication before proceeding to expose the existence.
+     *     5. Updates existing authorization records, including expire_date and permissions.
      *
      * @param Request - GrantAgentUsersRequest
      *
@@ -12971,11 +13153,11 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries currently effective service notices.
+     * Queries currently active service notices.
      *
      * @remarks
-     * ## Operation description
-     * Performs a paging query for published platform announcements that are effective within the current database time window. The caller must be a real user who has the announcement viewing permission in the system O&M tenant.
+     * ## Request description
+     * Performs a paging query to retrieve published platform announcements that are active within the current database time window. The identity used to invoke the operation must be an actual user with the announcement viewing permission in the system O&M tenant.
      *
      * @param Request - ListActiveAnnouncementsRequest
      * @param headers - map
@@ -13039,11 +13221,11 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries currently effective service notices.
+     * Queries currently active service notices.
      *
      * @remarks
-     * ## Operation description
-     * Performs a paging query for published platform announcements that are effective within the current database time window. The caller must be a real user who has the announcement viewing permission in the system O&M tenant.
+     * ## Request description
+     * Performs a paging query to retrieve published platform announcements that are active within the current database time window. The identity used to invoke the operation must be an actual user with the announcement viewing permission in the system O&M tenant.
      *
      * @param Request - ListActiveAnnouncementsRequest
      *
@@ -13193,12 +13375,12 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * Queries the full list of digital employees under a tenant, including deactivated ones.
-     *     Business logic:
-     *     1. Constructs an AuthContext from the identity.
-     *     2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
-     *     3. Returns rich fields for all digital employees of the tenant (operatingObjectName, displayName, authMode, and isActive).
-     *     4. System-level tokens are automatically allowed through ctx.skip_permission.
-     *     Difference from listAuthorizedAgents: This operation returns all digital employees of the tenant (including deactivated ones, without authorization filtering) and includes rich fields such as displayName and isActive for management console display.
+     * Business logic:
+     * 1. Constructs an AuthContext from the identity.
+     * 2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
+     * 3. Returns the rich fields of all digital employees in the tenant (operatingObjectName, displayName, authMode, and isActive).
+     * 4. System-level tokens are automatically allowed through ctx.skip_permission.
+     * Differences from listAuthorizedAgents: This operation returns all digital employees in the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
      *
      * @param Request - ListAgentsRequest
      * @param headers - map
@@ -13256,12 +13438,12 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * Queries the full list of digital employees under a tenant, including deactivated ones.
-     *     Business logic:
-     *     1. Constructs an AuthContext from the identity.
-     *     2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
-     *     3. Returns rich fields for all digital employees of the tenant (operatingObjectName, displayName, authMode, and isActive).
-     *     4. System-level tokens are automatically allowed through ctx.skip_permission.
-     *     Difference from listAuthorizedAgents: This operation returns all digital employees of the tenant (including deactivated ones, without authorization filtering) and includes rich fields such as displayName and isActive for management console display.
+     * Business logic:
+     * 1. Constructs an AuthContext from the identity.
+     * 2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
+     * 3. Returns the rich fields of all digital employees in the tenant (operatingObjectName, displayName, authMode, and isActive).
+     * 4. System-level tokens are automatically allowed through ctx.skip_permission.
+     * Differences from listAuthorizedAgents: This operation returns all digital employees in the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
      *
      * @param Request - ListAgentsRequest
      *
@@ -13280,13 +13462,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves DingTalk group chat records for the Winnexo lightweight workbench.
+     * Retrieves DingTalk group chat records in the Winnexo lightweight workspace.
      *
      * @remarks
-     * ## Operation description
-     * - This operation is exclusively for the Winnexo lightweight workbench.
-     * - Uses the existing time, direction, and pageSize time-watermark protocol to read messages from a specified group chat.
-     * - Does not introduce start or end time ranges. The response does not include raw DWS objects, attachment locators, or temporary download URLs.
+     * ## Request description
+     * - Only for use in the Winnexo lightweight workspace.
+     * - Uses the existing time, direction, and pageSize time watermark protocol to read messages in a specified group chat.
+     * - Does not add start and end time ranges. The response does not include DWS raw objects, attachment locators, or temporary download URLs.
      *
      * @param Request - ListAliDingGroupMessagesRequest
      * @param headers - map
@@ -13358,13 +13540,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves DingTalk group chat records for the Winnexo lightweight workbench.
+     * Retrieves DingTalk group chat records in the Winnexo lightweight workspace.
      *
      * @remarks
-     * ## Operation description
-     * - This operation is exclusively for the Winnexo lightweight workbench.
-     * - Uses the existing time, direction, and pageSize time-watermark protocol to read messages from a specified group chat.
-     * - Does not introduce start or end time ranges. The response does not include raw DWS objects, attachment locators, or temporary download URLs.
+     * ## Request description
+     * - Only for use in the Winnexo lightweight workspace.
+     * - Uses the existing time, direction, and pageSize time watermark protocol to read messages in a specified group chat.
+     * - Does not add start and end time ranges. The response does not include DWS raw objects, attachment locators, or temporary download URLs.
      *
      * @param Request - ListAliDingGroupMessagesRequest
      *
@@ -13383,13 +13565,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of DingTalk meeting minutes for the Winnexo lightweight workbench.
+     * Retrieves a list of DingTalk meeting minutes for the Winnexo lightweight workspace.
      *
      * @remarks
-     * ## Operation description
-     * - This operation is exclusively for the Winnexo lightweight workbench.
-     * - Queries DingTalk meeting transcripts that the current platform user has access to, based on the startTime and endTime provided by the caller.
-     * - The time must include a time zone. This operation does not use recentDays and does not determine the time range on behalf of the caller.
+     * ## Request description
+     * - For use only with the Winnexo lightweight workspace.
+     * - Queries DingTalk meeting transcripts that the current platform user has permission to access, based on the startTime and endTime provided by the caller.
+     * - The time must include a time zone. The API does not use recentDays and does not determine the time range on behalf of the caller.
      *
      * @param Request - ListAliDingMinutesRequest
      * @param headers - map
@@ -13461,13 +13643,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of DingTalk meeting minutes for the Winnexo lightweight workbench.
+     * Retrieves a list of DingTalk meeting minutes for the Winnexo lightweight workspace.
      *
      * @remarks
-     * ## Operation description
-     * - This operation is exclusively for the Winnexo lightweight workbench.
-     * - Queries DingTalk meeting transcripts that the current platform user has access to, based on the startTime and endTime provided by the caller.
-     * - The time must include a time zone. This operation does not use recentDays and does not determine the time range on behalf of the caller.
+     * ## Request description
+     * - For use only with the Winnexo lightweight workspace.
+     * - Queries DingTalk meeting transcripts that the current platform user has permission to access, based on the startTime and endTime provided by the caller.
+     * - The time must include a time zone. The API does not use recentDays and does not determine the time range on behalf of the caller.
      *
      * @param Request - ListAliDingMinutesRequest
      *
@@ -13489,7 +13671,7 @@ class WinNexo extends OpenApiClient
      * Queries the resource authorization records within an application.
      *
      * @remarks
-     * Pages the resource authorization records by secure application prefix after APP/MANAGE authorization.
+     * Paginates authorization records by secure application prefix after APP/MANAGE authorization.
      *
      * @param tmpReq - ListAppResourcePermissionRecordsRequest
      * @param headers - map
@@ -13590,7 +13772,7 @@ class WinNexo extends OpenApiClient
      * Queries the resource authorization records within an application.
      *
      * @remarks
-     * Pages the resource authorization records by secure application prefix after APP/MANAGE authorization.
+     * Paginates authorization records by secure application prefix after APP/MANAGE authorization.
      *
      * @param Request - ListAppResourcePermissionRecordsRequest
      *
@@ -13609,7 +13791,7 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the effective resource permissions of a user within an application.
+     * Queries the effective resource permissions within a user application.
      *
      * @remarks
      * Enforces the application prefix. The VIEW permission is required for querying your own resources, and the MANAGE permission is required for querying resources on behalf of others.
@@ -13706,7 +13888,7 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the effective resource permissions of a user within an application.
+     * Queries the effective resource permissions within a user application.
      *
      * @remarks
      * Enforces the application prefix. The VIEW permission is required for querying your own resources, and the MANAGE permission is required for querying resources on behalf of others.
@@ -13728,16 +13910,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the list of digital human names for which the caller has the specified permission.
+     * Queries a list of agent names for which the caller has the specified permissions.
      *
      * @remarks
-     * Queries the list of digital human names for which the current caller (or a specified target user) has the specified permission (USE/MANAGE).
+     * Queries a list of agent names for which the current caller (or a specified target user) has the specified permissions (USE or MANAGE).
      *     Business logic:
      *     1. Constructs an AuthContext from the identity.
-     *     2. Delegates to AgentAuthorizationAuthorizedService.list_authorized_agents to execute the query.
-     *     3. When skip_permission=True, returns all active agents of the tenant.
-     *     4. Regular users are filtered based on authorization records and auth_mode.
-     *     5. When targetUserId is specified (querying on behalf of another user), the APPLICATION_AGENT_VIEW gate is required, and the query is restricted to the current tenant. If the target user is not a member of the current tenant, a USER_NOT_IN_TENANT error is thrown (an empty list is not silently returned).
+     *     2. Delegates the query to AgentAuthorizationAuthorizedService.list_authorized_agents.
+     *     3. Returns all active agents in the tenant when skip_permission is set to True.
+     *     4. Filters results for regular users based on authorization records and auth_mode.
+     *     5. Requires the APPLICATION_AGENT_VIEW permission when targetUserId is passed to query on behalf of another user, and restricts the query to the current tenant.
+     *        Throws a USER_NOT_IN_TENANT error if the target user is not a member of the current tenant, instead of silently returning an empty list.
      *
      * @param Request - ListAuthorizedAgentsRequest
      * @param headers - map
@@ -13801,16 +13984,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the list of digital human names for which the caller has the specified permission.
+     * Queries a list of agent names for which the caller has the specified permissions.
      *
      * @remarks
-     * Queries the list of digital human names for which the current caller (or a specified target user) has the specified permission (USE/MANAGE).
+     * Queries a list of agent names for which the current caller (or a specified target user) has the specified permissions (USE or MANAGE).
      *     Business logic:
      *     1. Constructs an AuthContext from the identity.
-     *     2. Delegates to AgentAuthorizationAuthorizedService.list_authorized_agents to execute the query.
-     *     3. When skip_permission=True, returns all active agents of the tenant.
-     *     4. Regular users are filtered based on authorization records and auth_mode.
-     *     5. When targetUserId is specified (querying on behalf of another user), the APPLICATION_AGENT_VIEW gate is required, and the query is restricted to the current tenant. If the target user is not a member of the current tenant, a USER_NOT_IN_TENANT error is thrown (an empty list is not silently returned).
+     *     2. Delegates the query to AgentAuthorizationAuthorizedService.list_authorized_agents.
+     *     3. Returns all active agents in the tenant when skip_permission is set to True.
+     *     4. Filters results for regular users based on authorization records and auth_mode.
+     *     5. Requires the APPLICATION_AGENT_VIEW permission when targetUserId is passed to query on behalf of another user, and restricts the query to the current tenant.
+     *        Throws a USER_NOT_IN_TENANT error if the target user is not a member of the current tenant, instead of silently returning an empty list.
      *
      * @param Request - ListAuthorizedAgentsRequest
      *
@@ -13829,15 +14013,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the list of authorized users or user groups for a digital employee.
+     * Queries the list of authorized users and user groups for a digital worker.
      *
      * @remarks
-     * Queries the list of authorized users or user groups for a specified digital employee.
+     * Queries the list of authorized users and user groups for a specific digital worker.
      *     Business logic:
      *     1. Constructs an AuthContext from the identity.
-     *     2. Delegates to AgentAuthorizationAuthorizedService.list_authorized_users to execute the query.
-     *     3. Permission verification is performed at the AuthorizedService layer by @require_permission(APPLICATION_AGENT_VIEW).
-     *     4. When auth_mode is set to ALL_USERS, only records with the MANAGE permission are displayed.
+     *     2. Delegates the query to AgentAuthorizationAuthorizedService.list_authorized_users.
+     *     3. Permission verification is handled by the AuthorizedService layer with @require_permission(APPLICATION_AGENT_VIEW).
+     *     4. When auth_mode is ALL_USERS, only records with MANAGE permissions are displayed.
      *
      * @param Request - ListAuthorizedUsersRequest
      * @param headers - map
@@ -13909,15 +14093,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the list of authorized users or user groups for a digital employee.
+     * Queries the list of authorized users and user groups for a digital worker.
      *
      * @remarks
-     * Queries the list of authorized users or user groups for a specified digital employee.
+     * Queries the list of authorized users and user groups for a specific digital worker.
      *     Business logic:
      *     1. Constructs an AuthContext from the identity.
-     *     2. Delegates to AgentAuthorizationAuthorizedService.list_authorized_users to execute the query.
-     *     3. Permission verification is performed at the AuthorizedService layer by @require_permission(APPLICATION_AGENT_VIEW).
-     *     4. When auth_mode is set to ALL_USERS, only records with the MANAGE permission are displayed.
+     *     2. Delegates the query to AgentAuthorizationAuthorizedService.list_authorized_users.
+     *     3. Permission verification is handled by the AuthorizedService layer with @require_permission(APPLICATION_AGENT_VIEW).
+     *     4. When auth_mode is ALL_USERS, only records with MANAGE permissions are displayed.
      *
      * @param Request - ListAuthorizedUsersRequest
      *
@@ -14158,10 +14342,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Reads group chat text and multimedia content in message order.
+     * Retrieves the text and multimedia content of group chats in message order.
      *
      * @remarks
-     * Reads the connected DingTalk, AliDing, or WeCom group chat sources, and paginates the results in ascending order by send time and message record ID. Each message includes the original text, as well as document content, image descriptions, or audio and video transcriptions arranged in the order they appear in the message. The caller must have read permissions for the source. Reading does not trigger attachment parsing. Pagination provides a real-time view, and historical backfilling may change pagination positions. Attachment content is retrieved from the Document Agent. For unparsed items, the API returns found=false and the local processing status. Upstream failures return errors.
+     * Reads the connected DingTalk, AliDing, or WeCom group chat sources, paginated in ascending order by send time and message record ID. Each message includes the original text, as well as document content, image descriptions, or audio and video transcriptions arranged in the order they appear within the message. The caller must have read permissions for the source. Reading does not trigger attachment parsing. Pagination provides a real-time view, and historical backfilling may change pagination positions. Attachment content is provided by the Document Agent. For unparsed items, found=false and the local processing status are returned. Upstream failures return errors.
      *
      * @param Request - ListChatMessageContentsRequest
      * @param headers - map
@@ -14233,10 +14417,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Reads group chat text and multimedia content in message order.
+     * Retrieves the text and multimedia content of group chats in message order.
      *
      * @remarks
-     * Reads the connected DingTalk, AliDing, or WeCom group chat sources, and paginates the results in ascending order by send time and message record ID. Each message includes the original text, as well as document content, image descriptions, or audio and video transcriptions arranged in the order they appear in the message. The caller must have read permissions for the source. Reading does not trigger attachment parsing. Pagination provides a real-time view, and historical backfilling may change pagination positions. Attachment content is retrieved from the Document Agent. For unparsed items, the API returns found=false and the local processing status. Upstream failures return errors.
+     * Reads the connected DingTalk, AliDing, or WeCom group chat sources, paginated in ascending order by send time and message record ID. Each message includes the original text, as well as document content, image descriptions, or audio and video transcriptions arranged in the order they appear within the message. The caller must have read permissions for the source. Reading does not trigger attachment parsing. Pagination provides a real-time view, and historical backfilling may change pagination positions. Attachment content is provided by the Document Agent. For unparsed items, found=false and the local processing status are returned. Upstream failures return errors.
      *
      * @param Request - ListChatMessageContentsRequest
      *
@@ -14255,13 +14439,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Lists chat sessions of the current user in reverse chronological order by creation time.
+     * Lists the chat sessions of the current user in descending order of creation time.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation supports filtering and sorting by multiple parameters, including tenant ID, page size, pagination token, keyword search, digital employee name, and update time range.
-     * - By default, results are sorted in descending order by the `UpdatedAt` field.
-     * - If an invalid `NextToken` is provided or `PageSize` exceeds the allowed range (1-100), the API operation returns a 400 error.
+     * ## Request description
+     * - This API supports filtering and sorting by multiple parameters, including tenant ID, page size, pagination token, keyword search, digital employee name, and update time range.
+     * - By default, the results are sorted in descending order by the `UpdatedAt` field.
+     * - If an invalid `NextToken` is provided or the `PageSize` exceeds the allowed range (1-100), the API returns a 400 error.
      *
      * @param Request - ListChatSessionsRequest
      * @param headers - map
@@ -14331,13 +14515,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Lists chat sessions of the current user in reverse chronological order by creation time.
+     * Lists the chat sessions of the current user in descending order of creation time.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation supports filtering and sorting by multiple parameters, including tenant ID, page size, pagination token, keyword search, digital employee name, and update time range.
-     * - By default, results are sorted in descending order by the `UpdatedAt` field.
-     * - If an invalid `NextToken` is provided or `PageSize` exceeds the allowed range (1-100), the API operation returns a 400 error.
+     * ## Request description
+     * - This API supports filtering and sorting by multiple parameters, including tenant ID, page size, pagination token, keyword search, digital employee name, and update time range.
+     * - By default, the results are sorted in descending order by the `UpdatedAt` field.
+     * - If an invalid `NextToken` is provided or the `PageSize` exceeds the allowed range (1-100), the API returns a 400 error.
      *
      * @param Request - ListChatSessionsRequest
      *
@@ -14546,16 +14730,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Lists personal draft changes for a semantic graph.
+     * Queries the personal draft changes in a semantic graph.
      *
      * @remarks
-     * Queries the list of personal draft changes for the current user under a specified graph (personal token only).
+     * Queries the personal draft changes of the current user in a specified graph by using OpenAPI (personal token only).
      *     Business orchestration:
-     *     1. Draft domain identity verification (personal token only. Deployment/system-level tokens are rejected)
-     *        and semantic view permission verification.
-     *     2. Returns the active drafts of the current user (with online change risks).
-     *        In permission revocation scenarios, the system also cleans up unauthorized drafts (existing behavior).
-     *     Online risk aggregation (riskCode / riskMessage) is serialized as risk JSON text.
+     *     1. Draft domain identity verification (personal token only; deployment or system-level tokens are rejected) and semantic view permission verification.
+     *     2. Returns the active drafts of the current user, including online change risks. In permission revocation scenarios, the underlying system automatically cleans up drafts without permissions (existing behavior).
+     *     Online risk aggregation (riskCode and riskMessage) is serialized as a JSON string.
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
      *     - ERR.GraphSchema.*: The graph does not exist.
@@ -14618,16 +14800,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Lists personal draft changes for a semantic graph.
+     * Queries the personal draft changes in a semantic graph.
      *
      * @remarks
-     * Queries the list of personal draft changes for the current user under a specified graph (personal token only).
+     * Queries the personal draft changes of the current user in a specified graph by using OpenAPI (personal token only).
      *     Business orchestration:
-     *     1. Draft domain identity verification (personal token only. Deployment/system-level tokens are rejected)
-     *        and semantic view permission verification.
-     *     2. Returns the active drafts of the current user (with online change risks).
-     *        In permission revocation scenarios, the system also cleans up unauthorized drafts (existing behavior).
-     *     Online risk aggregation (riskCode / riskMessage) is serialized as risk JSON text.
+     *     1. Draft domain identity verification (personal token only; deployment or system-level tokens are rejected) and semantic view permission verification.
+     *     2. Returns the active drafts of the current user, including online change risks. In permission revocation scenarios, the underlying system automatically cleans up drafts without permissions (existing behavior).
+     *     Online risk aggregation (riskCode and riskMessage) is serialized as a JSON string.
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
      *     - ERR.GraphSchema.*: The graph does not exist.
@@ -14649,13 +14829,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the list of semantic graphs from the management perspective.
+     * Queries the list of graphs in the management view.
      *
      * @remarks
-     * Queries the list of semantic graphs from the management perspective through OpenAPI, including graphs in draft or publishing status.
-     *     Returns tenant-level active graphs. graphStatus has three states: PUBLISHED, DEVELOPING (the current user has an active draft), and
-     *     PUBLISHING (the current user is publishing). Deploy-level or system-level tokens have no personal identity, so hasDraft is always false.
-     *     keyword matches graphName or displayName (case-insensitive). semanticTags retains a graph if any tag matches.
+     * Lists graphs from the management perspective in OpenAPI, including those in draft or publishing status.
+     * Returns tenant-level active graphs. The graphStatus parameter has three states: PUBLISHED, DEVELOPING (the current user has an active draft), and
+     * PUBLISHING (the current user is publishing). Deployment or system-level tokens do not have personal identities, so hasDraft is always false.
+     * The keyword parameter matches graphName or displayName in a case-insensitive manner. If semanticTags is specified, graphs that match any of the specified tags are retained.
      *
      * @param tmpReq - ListGraphSchemasRequest
      * @param headers - map
@@ -14725,13 +14905,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the list of semantic graphs from the management perspective.
+     * Queries the list of graphs in the management view.
      *
      * @remarks
-     * Queries the list of semantic graphs from the management perspective through OpenAPI, including graphs in draft or publishing status.
-     *     Returns tenant-level active graphs. graphStatus has three states: PUBLISHED, DEVELOPING (the current user has an active draft), and
-     *     PUBLISHING (the current user is publishing). Deploy-level or system-level tokens have no personal identity, so hasDraft is always false.
-     *     keyword matches graphName or displayName (case-insensitive). semanticTags retains a graph if any tag matches.
+     * Lists graphs from the management perspective in OpenAPI, including those in draft or publishing status.
+     * Returns tenant-level active graphs. The graphStatus parameter has three states: PUBLISHED, DEVELOPING (the current user has an active draft), and
+     * PUBLISHING (the current user is publishing). Deployment or system-level tokens do not have personal identities, so hasDraft is always false.
+     * The keyword parameter matches graphName or displayName in a case-insensitive manner. If semanticTags is specified, graphs that match any of the specified tags are retained.
      *
      * @param Request - ListGraphSchemasRequest
      *
@@ -14835,10 +15015,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Lists the resource directories of a collaborative share.
+     * Lists the directories in a collaboration workspace.
      *
      * @remarks
-     * Valid members can list the query root itself and all its descendant directories, including visible referenced directories marked as readOnly. The results are not paginated and do not return resources. The first query reuses the existing service-initialized internal root.
+     * Valid members can list the root directory and all its descendant directories, including visible referenced directories marked as read-only. The results are not paginated and do not include resources. For the first query, the existing service is used to initialize the internal root directory.
      *
      * @param Request - ListGroupDirectoriesRequest
      * @param headers - map
@@ -14910,10 +15090,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Lists the resource directories of a collaborative share.
+     * Lists the directories in a collaboration workspace.
      *
      * @remarks
-     * Valid members can list the query root itself and all its descendant directories, including visible referenced directories marked as readOnly. The results are not paginated and do not return resources. The first query reuses the existing service-initialized internal root.
+     * Valid members can list the root directory and all its descendant directories, including visible referenced directories marked as read-only. The results are not paginated and do not include resources. For the first query, the existing service is used to initialize the internal root directory.
      *
      * @param Request - ListGroupDirectoriesRequest
      *
@@ -14932,10 +15112,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Performs a paged query on the contents of a collaboration space folder.
+     * Performs a paged query for the folder and resource contents in a collaboration workspace with paging.
      *
      * @remarks
-     * Corresponds to the space list-resources operation. Active members can query immediate subdirectories and resources based on directory visibility scope. Results are paginated with directories listed first and include read-only references. If the directory is omitted or set to root, the existing root initialization is used. If sourceTypes has values, only resources are returned. sourceStatus follows the existing behavior where physical directories are retained and immediate reference directories are not returned.
+     * Corresponds to the list-resources operation of a workspace. Valid members query direct child directories and resources based on the visibility scope of the directory. The results are paginated in a unified manner, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
      *
      * @param tmpReq - ListGroupDirectoryRequest
      * @param headers - map
@@ -15029,10 +15209,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Performs a paged query on the contents of a collaboration space folder.
+     * Performs a paged query for the folder and resource contents in a collaboration workspace with paging.
      *
      * @remarks
-     * Corresponds to the space list-resources operation. Active members can query immediate subdirectories and resources based on directory visibility scope. Results are paginated with directories listed first and include read-only references. If the directory is omitted or set to root, the existing root initialization is used. If sourceTypes has values, only resources are returned. sourceStatus follows the existing behavior where physical directories are retained and immediate reference directories are not returned.
+     * Corresponds to the list-resources operation of a workspace. Valid members query direct child directories and resources based on the visibility scope of the directory. The results are paginated in a unified manner, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
      *
      * @param Request - ListGroupDirectoryRequest
      *
@@ -15051,10 +15231,101 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the node list of an instance.
+     * 查询 IM 群关联的 Winnexo 会话历史.
      *
      * @remarks
-     * Queries the node list of an instance.
+     * 按 Winnexo 会话 ID 查询已绑定 IM 群的站内可见消息。调用方须具备对应协作空间的成员权限，可读取完整历史或从最新消息向更早的消息翻页。
+     *
+     * @param Request - ListImGroupConversationMessagesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListImGroupConversationMessagesResponse
+     *
+     * @param ListImGroupConversationMessagesRequest $request
+     * @param string[]                               $headers
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return ListImGroupConversationMessagesResponse
+     */
+    public function listImGroupConversationMessagesWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->conversationId) {
+            @$query['conversationId'] = $request->conversationId;
+        }
+
+        if (null !== $request->cursor) {
+            @$query['cursor'] = $request->cursor;
+        }
+
+        if (null !== $request->limit) {
+            @$query['limit'] = $request->limit;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListImGroupConversationMessages',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/listImGroupConversationMessages',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListImGroupConversationMessagesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 查询 IM 群关联的 Winnexo 会话历史.
+     *
+     * @remarks
+     * 按 Winnexo 会话 ID 查询已绑定 IM 群的站内可见消息。调用方须具备对应协作空间的成员权限，可读取完整历史或从最新消息向更早的消息翻页。
+     *
+     * @param Request - ListImGroupConversationMessagesRequest
+     *
+     * @returns ListImGroupConversationMessagesResponse
+     *
+     * @param ListImGroupConversationMessagesRequest $request
+     *
+     * @return ListImGroupConversationMessagesResponse
+     */
+    public function listImGroupConversationMessages($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listImGroupConversationMessagesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the nodes of an instance.
+     *
+     * @remarks
+     * Queries the nodes of an instance.
      *
      * @param Request - ListInstanceNodesRequest
      * @param headers - map
@@ -15118,10 +15389,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the node list of an instance.
+     * Queries the nodes of an instance.
      *
      * @remarks
-     * Queries the node list of an instance.
+     * Queries the nodes of an instance.
      *
      * @param Request - ListInstanceNodesRequest
      *
@@ -15345,6 +15616,107 @@ class WinNexo extends OpenApiClient
         $headers = [];
 
         return $this->listKnowledgeBaseSourcesByObjectWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 分页查询可管理的数字员工.
+     *
+     * @remarks
+     * 查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+     *
+     * @param Request - ListManagedAgentsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListManagedAgentsResponse
+     *
+     * @param ListManagedAgentsRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return ListManagedAgentsResponse
+     */
+    public function listManagedAgentsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $body = [];
+        if (null !== $request->graphName) {
+            @$body['graphName'] = $request->graphName;
+        }
+
+        if (null !== $request->isActive) {
+            @$body['isActive'] = $request->isActive;
+        }
+
+        if (null !== $request->keyword) {
+            @$body['keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->page) {
+            @$body['page'] = $request->page;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['pageSize'] = $request->pageSize;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListManagedAgents',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/listManagedAgents',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListManagedAgentsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 分页查询可管理的数字员工.
+     *
+     * @remarks
+     * 查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+     *
+     * @param Request - ListManagedAgentsRequest
+     *
+     * @returns ListManagedAgentsResponse
+     *
+     * @param ListManagedAgentsRequest $request
+     *
+     * @return ListManagedAgentsResponse
+     */
+    public function listManagedAgents($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listManagedAgentsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -15588,16 +15960,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the subdirectories and resources under a specified digital employee resource directory.
+     * Queries the subdirectories and resources under the resource directory of a specified digital employee.
      *
      * @remarks
-     * ## Operation description
+     * ## Request description
      * - This API is used to drill down and query the subdirectories and resources under the "My Resources" directory.
-     * - When `directoryId` is set to \\"root\\", the service automatically resolves and returns the content under the current digital employee\\"s default root directory. If a specific directory ID is provided, the subdirectories and resources under that directory are returned.
-     * - Security constraint: `tenant_id` and `user_id` can only come from the authenticated identity information. These fields provided by the caller in the request body are ignored.
-     * - You can use the `sourceTypes` parameter to filter resources of specific types. When this parameter has a value, only resources that match the type condition are returned, and subdirectories are not included.
-     * - Sorting is supported by name (`name`), creation time (`gmt_create`), or modification time (`gmt_modified`) in ascending or descending order.
-     * - The pagination feature allows you to customize the number of items displayed per page (maximum 100) and the current page number.
+     * - When directoryId is set to \\"root\\", the service automatically parses and returns the content under the default root directory of the current digital employee. If a specific directory ID is provided, the subdirectories and resources under that directory are returned.
+     * - Security constraint: tenant_id and user_id can only be derived from the authenticated identity information. These fields provided by the caller in the request body will be ignored.
+     * - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the type conditions are returned, and subdirectories are excluded.
+     * - Sorting is supported by name (name), creation time (gmt_create), or modification time (gmt_modified) in ascending or descending order.
+     * - Pagination allows you to customize the number of items displayed per page (up to 100) and the current page number.
      *
      * @param tmpReq - ListPersonalDirectoryContentsRequest
      * @param headers - map
@@ -15687,16 +16059,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the subdirectories and resources under a specified digital employee resource directory.
+     * Queries the subdirectories and resources under the resource directory of a specified digital employee.
      *
      * @remarks
-     * ## Operation description
+     * ## Request description
      * - This API is used to drill down and query the subdirectories and resources under the "My Resources" directory.
-     * - When `directoryId` is set to \\"root\\", the service automatically resolves and returns the content under the current digital employee\\"s default root directory. If a specific directory ID is provided, the subdirectories and resources under that directory are returned.
-     * - Security constraint: `tenant_id` and `user_id` can only come from the authenticated identity information. These fields provided by the caller in the request body are ignored.
-     * - You can use the `sourceTypes` parameter to filter resources of specific types. When this parameter has a value, only resources that match the type condition are returned, and subdirectories are not included.
-     * - Sorting is supported by name (`name`), creation time (`gmt_create`), or modification time (`gmt_modified`) in ascending or descending order.
-     * - The pagination feature allows you to customize the number of items displayed per page (maximum 100) and the current page number.
+     * - When directoryId is set to \\"root\\", the service automatically parses and returns the content under the default root directory of the current digital employee. If a specific directory ID is provided, the subdirectories and resources under that directory are returned.
+     * - Security constraint: tenant_id and user_id can only be derived from the authenticated identity information. These fields provided by the caller in the request body will be ignored.
+     * - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the type conditions are returned, and subdirectories are excluded.
+     * - Sorting is supported by name (name), creation time (gmt_create), or modification time (gmt_modified) in ascending or descending order.
+     * - Pagination allows you to customize the number of items displayed per page (up to 100) and the current page number.
      *
      * @param Request - ListPersonalDirectoryContentsRequest
      *
@@ -15715,13 +16087,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 按绑定对象查询个人资源.
+     * Queries personal resources by bound object.
      *
      * @remarks
-     * 按 graphName、objectType、objectId 三元组精确查询绑定的 Source。目标对象必须存在且对当前用户可读；身份来自统一鉴权链，不接受请求体指定用户、租户或 scope。
-     * 仅查询当前租户内由当前用户创建、位于其有效个人目录树下的 PERSONAL 资源；目录根不依赖名称。所有目录祖先须同租户、同所有者且为个人类型。
-     * 不返回群组、孤儿或内部隐藏知识资产。绑定过滤、资源权限、隐藏过滤和去重均发生在总数计算和分页之前；totalCount 不包含不可见资源。同一 Source 多绑定只计一次，不限制处理状态。
-     * 成功返回 sources、totalCount、page、pageSize；无匹配返回空列表和 0，越界页返回空列表及真实授权总数。只返回资源基础字段，不返回 settings、签名 URL 或其他对象绑定。分页为实时查询，不提供跨请求快照。
+     * Queries the bound sources based on the graphName, objectType, and objectId triplet. The target object must exist and be readable by the current user. The identity is derived from the unified authentication chain. The request body does not accept specified users, tenants, or scopes.
+     * Queries only PERSONAL resources created by the current user within the current tenant and located under their valid personal directory tree. The directory root does not depend on the name. All directory ancestors must belong to the same tenant, have the same owner, and be of the personal type.
+     * Does not return group, orphaned, or internally hidden knowledge assets. Binding filtering, resource permissions, hidden filtering, and deduplication occur before the total count calculation and pagination. The totalCount does not include invisible resources. Multiple bindings of the same source are counted only once, regardless of the processing status.
+     * Returns sources, totalCount, page, and pageSize upon success. Returns an empty list and 0 if no match is found. Returns an empty list and the actual authorized total count for out-of-bounds pages. Returns only basic resource fields. Does not return settings, signed URLs, or other object bindings. Pagination is a real-time query and does not provide cross-request snapshots.
      *
      * @param Request - ListPersonalSourcesByObjectRequest
      * @param headers - map
@@ -15797,13 +16169,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 按绑定对象查询个人资源.
+     * Queries personal resources by bound object.
      *
      * @remarks
-     * 按 graphName、objectType、objectId 三元组精确查询绑定的 Source。目标对象必须存在且对当前用户可读；身份来自统一鉴权链，不接受请求体指定用户、租户或 scope。
-     * 仅查询当前租户内由当前用户创建、位于其有效个人目录树下的 PERSONAL 资源；目录根不依赖名称。所有目录祖先须同租户、同所有者且为个人类型。
-     * 不返回群组、孤儿或内部隐藏知识资产。绑定过滤、资源权限、隐藏过滤和去重均发生在总数计算和分页之前；totalCount 不包含不可见资源。同一 Source 多绑定只计一次，不限制处理状态。
-     * 成功返回 sources、totalCount、page、pageSize；无匹配返回空列表和 0，越界页返回空列表及真实授权总数。只返回资源基础字段，不返回 settings、签名 URL 或其他对象绑定。分页为实时查询，不提供跨请求快照。
+     * Queries the bound sources based on the graphName, objectType, and objectId triplet. The target object must exist and be readable by the current user. The identity is derived from the unified authentication chain. The request body does not accept specified users, tenants, or scopes.
+     * Queries only PERSONAL resources created by the current user within the current tenant and located under their valid personal directory tree. The directory root does not depend on the name. All directory ancestors must belong to the same tenant, have the same owner, and be of the personal type.
+     * Does not return group, orphaned, or internally hidden knowledge assets. Binding filtering, resource permissions, hidden filtering, and deduplication occur before the total count calculation and pagination. The totalCount does not include invisible resources. Multiple bindings of the same source are counted only once, regardless of the processing status.
+     * Returns sources, totalCount, page, and pageSize upon success. Returns an empty list and 0 if no match is found. Returns an empty list and the actual authorized total count for out-of-bounds pages. Returns only basic resource fields. Does not return settings, signed URLs, or other object bindings. Pagination is a real-time query and does not provide cross-request snapshots.
      *
      * @param Request - ListPersonalSourcesByObjectRequest
      *
@@ -15822,16 +16194,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the list of system built-in roles.
+     * Queries the list of built-in system roles.
      *
      * @remarks
-     * Queries the list of system built-in roles.
+     * Queries the list of built-in system roles.
      *     Business logic:
      *     1. Constructs an AuthContext from the identity.
      *     2. Delegates to UserManagementAuthorizedService.list_system_roles to perform permission verification (PLATFORM_USER_VIEW).
-     *     3. Renders role names and descriptions based on the request Accept-Language header.
-     *     4. Returns a fixed set of 7 system built-in roles.
-     *     The returned roleCode field can be directly used as the roleCodes parameter for createUser or updateUser.
+     *     3. Renders role names and descriptions based on the Accept-Language header in the request.
+     *     4. Returns a fixed list of 7 built-in system roles.
+     *     The returned roleCode field can be directly used for the roleCodes parameter in createUser or updateUser.
      *
      * @param Request - ListRolesRequest
      * @param headers - map
@@ -15885,16 +16257,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the list of system built-in roles.
+     * Queries the list of built-in system roles.
      *
      * @remarks
-     * Queries the list of system built-in roles.
+     * Queries the list of built-in system roles.
      *     Business logic:
      *     1. Constructs an AuthContext from the identity.
      *     2. Delegates to UserManagementAuthorizedService.list_system_roles to perform permission verification (PLATFORM_USER_VIEW).
-     *     3. Renders role names and descriptions based on the request Accept-Language header.
-     *     4. Returns a fixed set of 7 system built-in roles.
-     *     The returned roleCode field can be directly used as the roleCodes parameter for createUser or updateUser.
+     *     3. Renders role names and descriptions based on the Accept-Language header in the request.
+     *     4. Returns a fixed list of 7 built-in system roles.
+     *     The returned roleCode field can be directly used for the roleCodes parameter in createUser or updateUser.
      *
      * @param Request - ListRolesRequest
      *
@@ -15913,17 +16285,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of scheduled tasks.
+     * Queries a list of scheduled tasks.
      *
      * @remarks
      * ## Request description
-     * - This API is used to upload files to the enterprise knowledge base.
-     * - The DEVELOPMENT_KB_MANAGE feature permission is required to call this API.
-     * - The OSS persistence URL (filePath) of the file must be provided during file upload.
-     * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of file information.
-     * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
-     * - Tags can be added to resources through sourceTags to facilitate subsequent management and retrieval.
-     * - This operation generates a bill (UNSTRUCTURED_PARSE). Ensure that your account balance is sufficient.
+     * - This API operation is used to upload files to the enterprise knowledge base.
+     * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+     * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
+     * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+     * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+     * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
+     * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
      *
      * @param tmpReq - ListScheduledTasksRequest
      * @param headers - map
@@ -16015,17 +16387,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of scheduled tasks.
+     * Queries a list of scheduled tasks.
      *
      * @remarks
      * ## Request description
-     * - This API is used to upload files to the enterprise knowledge base.
-     * - The DEVELOPMENT_KB_MANAGE feature permission is required to call this API.
-     * - The OSS persistence URL (filePath) of the file must be provided during file upload.
-     * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of file information.
-     * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
-     * - Tags can be added to resources through sourceTags to facilitate subsequent management and retrieval.
-     * - This operation generates a bill (UNSTRUCTURED_PARSE). Ensure that your account balance is sufficient.
+     * - This API operation is used to upload files to the enterprise knowledge base.
+     * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+     * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
+     * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+     * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+     * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
+     * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
      *
      * @param Request - ListScheduledTasksRequest
      *
@@ -16322,15 +16694,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of knowledge bases.
+     * Retrieves the list of knowledge bases.
      *
      * @remarks
      * ## Request description
-     * - This API performs a paging query of folder contents and resources in an enterprise knowledge base.
-     * - It supports filtering and sorting by various parameters, such as directoryId, page, pageSize, sortField, and sortOrder.
+     * - This API uses paging to query the folder contents and resources in an enterprise knowledge base.
+     * - You can filter and perform sorting on results by using parameters such as directoryId, page, pageSize, sortField, and sortOrder.
      * - The sourceTypes parameter allows you to filter by resource type. Separate multiple types with commas.
-     * - If directoryId is not specified or is set to root, the root folder list of the knowledge base is queried by default.
-     * - The default sort field is name, and the default sort order is ascending (asc).
+     * - If you do not specify directoryId or set it to root, the system queries the root folder list of the knowledge base by default.
+     * - The default sorting field is name, and the default sorting order is ascending (asc).
      *
      * @param Request - ListTenantDirectoryRequest
      * @param headers - map
@@ -16410,15 +16782,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of knowledge bases.
+     * Retrieves the list of knowledge bases.
      *
      * @remarks
      * ## Request description
-     * - This API performs a paging query of folder contents and resources in an enterprise knowledge base.
-     * - It supports filtering and sorting by various parameters, such as directoryId, page, pageSize, sortField, and sortOrder.
+     * - This API uses paging to query the folder contents and resources in an enterprise knowledge base.
+     * - You can filter and perform sorting on results by using parameters such as directoryId, page, pageSize, sortField, and sortOrder.
      * - The sourceTypes parameter allows you to filter by resource type. Separate multiple types with commas.
-     * - If directoryId is not specified or is set to root, the root folder list of the knowledge base is queried by default.
-     * - The default sort field is name, and the default sort order is ascending (asc).
+     * - If you do not specify directoryId or set it to root, the system queries the root folder list of the knowledge base by default.
+     * - The default sorting field is name, and the default sorting order is ascending (asc).
      *
      * @param Request - ListTenantDirectoryRequest
      *
@@ -16580,13 +16952,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Returns the multi-level user group tree for the current tenant.
+     * Returns the multi-level user group tree of the current tenant.
      *
      * @remarks
      * ## Request description
-     * This API is used to query the complete user group hierarchy under a specified tenant, including the basic information of each user group and its direct child user group list. Use the `tenantId` parameter to specify the tenant ID to query. If this parameter is not provided, the caller\\"s tenant ID is used by default.
-     * ### Precautions
-     * - This operation returns only the direct member count and direct child user group count. It does not include information about indirect members or child groups.
+     * This API operation queries the complete user group hierarchy under a specified tenant, including the basic information of each user group and its list of direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant to query. If this parameter is not provided, the tenant ID of the caller is used by default.
+     * ### Important notes
+     * - This operation returns only the number of direct members and the number of direct child user groups. It does not include information about indirect members or child groups.
      * - The external synchronization status field is empty when data is normal. It is populated with relevant information only when data is out of sync between an external system (such as WeCom) and the internal system.
      *
      * @param Request - ListUserGroupsRequest
@@ -16641,13 +17013,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Returns the multi-level user group tree for the current tenant.
+     * Returns the multi-level user group tree of the current tenant.
      *
      * @remarks
      * ## Request description
-     * This API is used to query the complete user group hierarchy under a specified tenant, including the basic information of each user group and its direct child user group list. Use the `tenantId` parameter to specify the tenant ID to query. If this parameter is not provided, the caller\\"s tenant ID is used by default.
-     * ### Precautions
-     * - This operation returns only the direct member count and direct child user group count. It does not include information about indirect members or child groups.
+     * This API operation queries the complete user group hierarchy under a specified tenant, including the basic information of each user group and its list of direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant to query. If this parameter is not provided, the tenant ID of the caller is used by default.
+     * ### Important notes
+     * - This operation returns only the number of direct members and the number of direct child user groups. It does not include information about indirect members or child groups.
      * - The external synchronization status field is empty when data is normal. It is populated with relevant information only when data is out of sync between an external system (such as WeCom) and the internal system.
      *
      * @param Request - ListUserGroupsRequest
@@ -16671,9 +17043,9 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This operation returns the subdirectories and READY resources of a specified directory based on the frontend specifications of the enterprise knowledge base.
+     * - This operation returns the subdirectories and READY resources of a specified directory based on the frontend criteria of the enterprise knowledge base.
      * - The user identity and directory visibility scope are derived from the OpenAPI authentication context.
-     * - If `sourceTypes` is specified, only resources are returned. The `keyword` parameter only searches the current directory level.
+     * - If sourceTypes is specified, only resources are returned. keyword searches only the current directory level.
      *
      * @param Request - ListUserVisibleKnowledgeBaseContentsRequest
      * @param headers - map
@@ -16761,9 +17133,9 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This operation returns the subdirectories and READY resources of a specified directory based on the frontend specifications of the enterprise knowledge base.
+     * - This operation returns the subdirectories and READY resources of a specified directory based on the frontend criteria of the enterprise knowledge base.
      * - The user identity and directory visibility scope are derived from the OpenAPI authentication context.
-     * - If `sourceTypes` is specified, only resources are returned. The `keyword` parameter only searches the current directory level.
+     * - If sourceTypes is specified, only resources are returned. keyword searches only the current directory level.
      *
      * @param Request - ListUserVisibleKnowledgeBaseContentsRequest
      *
@@ -17000,16 +17372,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Drills down to query subdirectories and resources under a specified knowledge base directory visible to a specified digital employee.
+     * Queries the subdirectories and resources under a specified knowledge base directory visible to a digital employee.
      *
      * @remarks
-     * ## Operation description
+     * ## Request description
      * - This operation queries all subdirectories and resources under a specified knowledge base directory for a specific digital employee.
      * - The user must have the USE permission on the target digital employee, and the digital employee must have access to the directory and its subdirectories specified in the request.
-     * - You must provide the digital employee name (`operatingObjectName`) and the directory ID (`directoryId`) to query. Other parameters such as pagination information and sorting method are optional.
-     * - The response includes the list of subdirectories and resources under the directory, and supports pagination.
-     * - The `sourceStatus` field filters only resources in the `READY` state.
-     * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. Values passed in the request body by the caller are ignored.
+     * - You must provide the digital employee name (operatingObjectName) and the ID of the directory to query (directoryId) in the request. Other parameters such as pagination information and sorting methods are optional.
+     * - The response includes a list of subdirectories and resources under the directory, and supports pagination by page number.
+     * - The sourceStatus field is fixed to filter resources in the READY state.
+     * - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. Even if the caller passes them in the request body, they are ignored.
      *
      * @param tmpReq - ListVisibleKnowledgeBaseContentsRequest
      * @param headers - map
@@ -17099,16 +17471,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Drills down to query subdirectories and resources under a specified knowledge base directory visible to a specified digital employee.
+     * Queries the subdirectories and resources under a specified knowledge base directory visible to a digital employee.
      *
      * @remarks
-     * ## Operation description
+     * ## Request description
      * - This operation queries all subdirectories and resources under a specified knowledge base directory for a specific digital employee.
      * - The user must have the USE permission on the target digital employee, and the digital employee must have access to the directory and its subdirectories specified in the request.
-     * - You must provide the digital employee name (`operatingObjectName`) and the directory ID (`directoryId`) to query. Other parameters such as pagination information and sorting method are optional.
-     * - The response includes the list of subdirectories and resources under the directory, and supports pagination.
-     * - The `sourceStatus` field filters only resources in the `READY` state.
-     * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. Values passed in the request body by the caller are ignored.
+     * - You must provide the digital employee name (operatingObjectName) and the ID of the directory to query (directoryId) in the request. Other parameters such as pagination information and sorting methods are optional.
+     * - The response includes a list of subdirectories and resources under the directory, and supports pagination by page number.
+     * - The sourceStatus field is fixed to filter resources in the READY state.
+     * - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. Even if the caller passes them in the request body, they are ignored.
      *
      * @param Request - ListVisibleKnowledgeBaseContentsRequest
      *
@@ -17127,11 +17499,11 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the top-level directories of enterprise knowledge bases accessible to a digital employee.
+     * Queries the top-level directories of the enterprise knowledge base accessible to a digital employee.
      *
      * @remarks
      * ## Request description
-     * - This API operation retrieves the list of top-level knowledge base directories visible to a specified digital employee (operating object) within the enterprise.
+     * - This API operation retrieves the list of top-level directories in the knowledge base that are visible to a specified digital employee (operation object) within the enterprise.
      *
      * @param Request - ListVisibleKnowledgeBasesRequest
      * @param headers - ListVisibleKnowledgeBasesHeaders
@@ -17200,11 +17572,11 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the top-level directories of enterprise knowledge bases accessible to a digital employee.
+     * Queries the top-level directories of the enterprise knowledge base accessible to a digital employee.
      *
      * @remarks
      * ## Request description
-     * - This API operation retrieves the list of top-level knowledge base directories visible to a specified digital employee (operating object) within the enterprise.
+     * - This API operation retrieves the list of top-level directories in the knowledge base that are visible to a specified digital employee (operation object) within the enterprise.
      *
      * @param Request - ListVisibleKnowledgeBasesRequest
      *
@@ -17447,10 +17819,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries workflow instances visible to the current invoker in a specified collaboration space through a paged query, and supports paging and filtering by status, external requirement ID, initiator, keyword, and sorting conditions.
+     * Performs a paged query for workflow instances visible to the current invoker in a specified collaboration space. Supports paging and filtering by status, external requirement ID, initiator, and keyword, as well as sorting conditions.
      *
      * @remarks
-     * Reuses detail projections to avoid mixing work item lists with instance statuses.
+     * Reuses the detail projection to avoid mixing the work item list with the instance status.
      *
      * @param Request - ListWorkflowInstancesRequest
      * @param headers - map
@@ -17542,10 +17914,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries workflow instances visible to the current invoker in a specified collaboration space through a paged query, and supports paging and filtering by status, external requirement ID, initiator, keyword, and sorting conditions.
+     * Performs a paged query for workflow instances visible to the current invoker in a specified collaboration space. Supports paging and filtering by status, external requirement ID, initiator, and keyword, as well as sorting conditions.
      *
      * @remarks
-     * Reuses detail projections to avoid mixing work item lists with instance statuses.
+     * Reuses the detail projection to avoid mixing the work item list with the instance status.
      *
      * @param Request - ListWorkflowInstancesRequest
      *
@@ -17567,7 +17939,7 @@ class WinNexo extends OpenApiClient
      * Queries the versions of a workflow template.
      *
      * @remarks
-     * Queries all versions of a workflow template for active members. Returns draft and submitted versions in descending order by version number, and marks the unique effective version.
+     * Retrieves all versions of a workflow template for authorized members. Returns draft and submitted versions in descending order by version number and marks the single effective version.
      *
      * @param Request - ListWorkflowTemplateVersionsRequest
      * @param headers - map
@@ -17634,7 +18006,7 @@ class WinNexo extends OpenApiClient
      * Queries the versions of a workflow template.
      *
      * @remarks
-     * Queries all versions of a workflow template for active members. Returns draft and submitted versions in descending order by version number, and marks the unique effective version.
+     * Retrieves all versions of a workflow template for authorized members. Returns draft and submitted versions in descending order by version number and marks the single effective version.
      *
      * @param Request - ListWorkflowTemplateVersionsRequest
      *
@@ -17853,10 +18225,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Moves a resource within a collaboration space.
+     * Moves a resource in a collaboration workspace.
      *
      * @remarks
-     * Only valid members who are the resource creator or a space administrator can move a resource within the same physical folder tree of a space. The source and target must be real and different folder IDs, and the resource must be in the source folder. Referenced resources are read-only. The sourceId is preserved and not re-parsed. A successful local attach does not guarantee that the downstream path has been synchronized. Duplicate requests may report that the resource is not in the source folder. Query the location first.
+     * Only active members who created the resource or storage management administrators can shift a resource within the physical folder tree of the same workspace. The source and target must be valid and distinct folder IDs, and the resource must reside in the source folder. Referenced resources are read-only. The sourceId is preserved and not re-parsed. A successful local attach does not guarantee downstream path synchronization. Duplicate requests may report that the resource is not in the source folder. Query the location first.
      *
      * @param Request - MoveGroupResourceRequest
      * @param headers - map
@@ -17928,10 +18300,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Moves a resource within a collaboration space.
+     * Moves a resource in a collaboration workspace.
      *
      * @remarks
-     * Only valid members who are the resource creator or a space administrator can move a resource within the same physical folder tree of a space. The source and target must be real and different folder IDs, and the resource must be in the source folder. Referenced resources are read-only. The sourceId is preserved and not re-parsed. A successful local attach does not guarantee that the downstream path has been synchronized. Duplicate requests may report that the resource is not in the source folder. Query the location first.
+     * Only active members who created the resource or storage management administrators can shift a resource within the physical folder tree of the same workspace. The source and target must be valid and distinct folder IDs, and the resource must reside in the source folder. Referenced resources are read-only. The sourceId is preserved and not re-parsed. A successful local attach does not guarantee downstream path synchronization. Duplicate requests may report that the resource is not in the source folder. Query the location first.
      *
      * @param Request - MoveGroupResourceRequest
      *
@@ -17950,23 +18322,23 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Moves a specified resource between enterprise knowledge base directories. Management permissions are required.
+     * Moves a specified resource between directories in an enterprise knowledge base. Management permissions are required.
      *
      * @remarks
-     * ## Operation description
-     * - **Authentication flow**:
-     *   1. Basic authentication is performed by the root router (`request.state.openapi_identity`).
-     *   2. This handler checks the `DEVELOPMENT_KB_MANAGE` feature permission.
+     * ## Request description
+     * - **Authentication process**:
+     *   1. Basic authentication is uniformly handled by the root router (`request.state.openapi_identity`).
+     *   2. This handler verifies the `DEVELOPMENT_KB_MANAGE` feature permission.
      * - **Procedure**:
-     *   1. Check that the source directory and target directory are not the same.
+     *   1. Check that the source directory and the target directory are not the same.
      *   2. Confirm that the target directory exists.
-     *   3. Verify that the resource to be moved is in the source directory.
-     *   4. Update the directory binding of the resource.
-     *   5. Best-effort update of `source.settings["knowledge_id"]` to the target knowledge base ID.
-     *   6. Best-effort notification to DocumentAgent to sync `knowledge_id` and `update_time`.
+     *   3. Verify that the resource to be moved is located in the source directory.
+     *   4. Update the directory binding relationship of the resource.
+     *   5. Make a best-effort attempt to update `source.settings["knowledge_id"]` to the target knowledge base ID.
+     *   6. Make a best-effort attempt to notify DocumentAgent to synchronize `knowledge_id` and `update_time`.
      * - **Security constraints**:
-     *   - `tenant_id` and `user_id` must come from the authenticated identity.
-     *   - The caller must have KB management permissions.
+     *   - `tenant_id` and `user_id` must be derived from the authenticated identity.
+     *   - The caller must have knowledge base management permissions.
      *
      * @param Request - MoveKnowledgeBaseResourceRequest
      * @param headers - map
@@ -18038,23 +18410,23 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Moves a specified resource between enterprise knowledge base directories. Management permissions are required.
+     * Moves a specified resource between directories in an enterprise knowledge base. Management permissions are required.
      *
      * @remarks
-     * ## Operation description
-     * - **Authentication flow**:
-     *   1. Basic authentication is performed by the root router (`request.state.openapi_identity`).
-     *   2. This handler checks the `DEVELOPMENT_KB_MANAGE` feature permission.
+     * ## Request description
+     * - **Authentication process**:
+     *   1. Basic authentication is uniformly handled by the root router (`request.state.openapi_identity`).
+     *   2. This handler verifies the `DEVELOPMENT_KB_MANAGE` feature permission.
      * - **Procedure**:
-     *   1. Check that the source directory and target directory are not the same.
+     *   1. Check that the source directory and the target directory are not the same.
      *   2. Confirm that the target directory exists.
-     *   3. Verify that the resource to be moved is in the source directory.
-     *   4. Update the directory binding of the resource.
-     *   5. Best-effort update of `source.settings["knowledge_id"]` to the target knowledge base ID.
-     *   6. Best-effort notification to DocumentAgent to sync `knowledge_id` and `update_time`.
+     *   3. Verify that the resource to be moved is located in the source directory.
+     *   4. Update the directory binding relationship of the resource.
+     *   5. Make a best-effort attempt to update `source.settings["knowledge_id"]` to the target knowledge base ID.
+     *   6. Make a best-effort attempt to notify DocumentAgent to synchronize `knowledge_id` and `update_time`.
      * - **Security constraints**:
-     *   - `tenant_id` and `user_id` must come from the authenticated identity.
-     *   - The caller must have KB management permissions.
+     *   - `tenant_id` and `user_id` must be derived from the authenticated identity.
+     *   - The caller must have knowledge base management permissions.
      *
      * @param Request - MoveKnowledgeBaseResourceRequest
      *
@@ -18073,15 +18445,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Moves a specified resource between personal directories of a user.
+     * Moves a specified resource between the personal directories of a user.
      *
      * @remarks
      * ## Request description
-     * - **The source directory and target directory cannot be the same**. Otherwise, the `ERR.Robject.UserDirectory.InvalidOperation` error is returned.
-     * - **The target directory must exist**. If it does not exist, the `ERR.Robject.UserDirectory.DirectoryNotFound` error is returned.
-     * - **The resource to be moved must exist in the source directory**. If it is not in the source directory, the `ERR.Robject.UserDirectory.ResourceNotInDirectory` error is returned.
-     * - After a successful move, the system attempts to notify DocumentAgent to update the new path (`source_path`) of the resource. This step is best-effort. Even if it fails, the overall operation success status is not affected. Only an error log is recorded.
-     * - For security purposes, the value of `tenant_id` can only be derived from the authenticated identity information.
+     * - **The source directory and the destination directory cannot be the same**. Otherwise, the `ERR.Robject.UserDirectory.InvalidOperation` error is returned.
+     * - **The destination directory must exist**. Otherwise, the `ERR.Robject.UserDirectory.DirectoryNotFound` error is returned.
+     * - **The resource to be moved must exist in the source directory**. Otherwise, the `ERR.Robject.UserDirectory.ResourceNotInDirectory` error is returned.
+     * - After the resource is moved, the system attempts to notify DocumentAgent to update the new path (source_path) of the resource. This step is best-effort. Even if it fails, the overall success status of the operation is not affected, and only an error log is recorded.
+     * - For security purposes, the value of tenant_id can only be obtained from the authenticated identity information.
      *
      * @param Request - MoveResourceRequest
      * @param headers - map
@@ -18149,15 +18521,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Moves a specified resource between personal directories of a user.
+     * Moves a specified resource between the personal directories of a user.
      *
      * @remarks
      * ## Request description
-     * - **The source directory and target directory cannot be the same**. Otherwise, the `ERR.Robject.UserDirectory.InvalidOperation` error is returned.
-     * - **The target directory must exist**. If it does not exist, the `ERR.Robject.UserDirectory.DirectoryNotFound` error is returned.
-     * - **The resource to be moved must exist in the source directory**. If it is not in the source directory, the `ERR.Robject.UserDirectory.ResourceNotInDirectory` error is returned.
-     * - After a successful move, the system attempts to notify DocumentAgent to update the new path (`source_path`) of the resource. This step is best-effort. Even if it fails, the overall operation success status is not affected. Only an error log is recorded.
-     * - For security purposes, the value of `tenant_id` can only be derived from the authenticated identity information.
+     * - **The source directory and the destination directory cannot be the same**. Otherwise, the `ERR.Robject.UserDirectory.InvalidOperation` error is returned.
+     * - **The destination directory must exist**. Otherwise, the `ERR.Robject.UserDirectory.DirectoryNotFound` error is returned.
+     * - **The resource to be moved must exist in the source directory**. Otherwise, the `ERR.Robject.UserDirectory.ResourceNotInDirectory` error is returned.
+     * - After the resource is moved, the system attempts to notify DocumentAgent to update the new path (source_path) of the resource. This step is best-effort. Even if it fails, the overall success status of the operation is not affected, and only an error log is recorded.
+     * - For security purposes, the value of tenant_id can only be obtained from the authenticated identity information.
      *
      * @param Request - MoveResourceRequest
      *
@@ -18176,12 +18548,12 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Takes a service notice offline.
+     * Takes service notices offline.
      *
      * @remarks
-     * ## Operation description
-     * Idempotently takes a platform announcement offline by announcement ID. Returns `changed=true` when a PUBLISHED announcement is taken offline for the first time. Returns `changed=false` when the announcement is already offline or expired.
-     * The caller must belong to the system operations tenant and have announcement management permissions.
+     * ## Request description
+     * Idempotently takes a platform announcement offline based on the announcement ID. Returns changed=true when a PUBLISHED announcement is taken offline for the first time. Returns changed=false if the announcement is already offline or expired.
+     * The caller identity must belong to the system O&M tenant and have announcement management permissions.
      *
      * @param Request - OfflineAnnouncementRequest
      * @param headers - map
@@ -18241,12 +18613,12 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Takes a service notice offline.
+     * Takes service notices offline.
      *
      * @remarks
-     * ## Operation description
-     * Idempotently takes a platform announcement offline by announcement ID. Returns `changed=true` when a PUBLISHED announcement is taken offline for the first time. Returns `changed=false` when the announcement is already offline or expired.
-     * The caller must belong to the system operations tenant and have announcement management permissions.
+     * ## Request description
+     * Idempotently takes a platform announcement offline based on the announcement ID. Returns changed=true when a PUBLISHED announcement is taken offline for the first time. Returns changed=false if the announcement is already offline or expired.
+     * The caller identity must belong to the system O&M tenant and have announcement management permissions.
      *
      * @param Request - OfflineAnnouncementRequest
      *
@@ -18265,10 +18637,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Pauses the entire workflow bound to a work item for active members.
+     * Pauses the entire workflow bound to a work item by an active member.
      *
      * @remarks
-     * Pauses the entire workflow bound to a work item for active members.
+     * Pauses the entire workflow bound to a work item by an active member.
      *
      * @param Request - PauseWorkItemRequest
      * @param headers - map
@@ -18332,10 +18704,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Pauses the entire workflow bound to a work item for active members.
+     * Pauses the entire workflow bound to a work item by an active member.
      *
      * @remarks
-     * Pauses the entire workflow bound to a work item for active members.
+     * Pauses the entire workflow bound to a work item by an active member.
      *
      * @param Request - PauseWorkItemRequest
      *
@@ -18354,10 +18726,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Previews a resource in a collaborative workspace.
+     * Previews the resources in a collaboration workspace.
      *
      * @remarks
-     * Active members can preview physical or referenced resources in a specified workspace. Requests to read resources that are cross-workspace, de-referenced, or invisible are rejected.
+     * Valid members can preview physical or referenced resources in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible resources.
      *
      * @param Request - PreviewGroupSourceRequest
      * @param headers - map
@@ -18421,10 +18793,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Previews a resource in a collaborative workspace.
+     * Previews the resources in a collaboration workspace.
      *
      * @remarks
-     * Active members can preview physical or referenced resources in a specified workspace. Requests to read resources that are cross-workspace, de-referenced, or invisible are rejected.
+     * Valid members can preview physical or referenced resources in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible resources.
      *
      * @param Request - PreviewGroupSourceRequest
      *
@@ -18443,14 +18815,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Previews the knowledge content in a specified enterprise knowledge base.
+     * Previews the content of a specified knowledge item in an enterprise knowledge base.
      *
      * @remarks
-     * ## Operation description
-     * - This operation previews the content of a specified knowledge entry in an enterprise knowledge base.
-     * - The `DEVELOPMENT_KB_VIEW` permission is required to call this API.
-     * - `sourceId` is a required parameter that identifies the knowledge entry to preview.
-     * - The optional parameter `tenantId` specifies the tenant ID. If not provided, the default tenant ID of the caller is used.
+     * ## Request description
+     * - This operation previews the content of a specified knowledge item in an enterprise knowledge base.
+     * - You must have the `DEVELOPMENT_KB_VIEW` feature permission to call this API operation.
+     * - `sourceId` is a required parameter used to identify the knowledge item to preview.
+     * - The optional `tenantId` parameter allows you to specify a tenant ID. If not provided, the default tenant ID of the caller is used.
      * - Multiple preview types are supported, including but not limited to images, audio, video, and text.
      *
      * @param Request - PreviewKnowledgeBaseSourceRequest
@@ -18511,14 +18883,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Previews the knowledge content in a specified enterprise knowledge base.
+     * Previews the content of a specified knowledge item in an enterprise knowledge base.
      *
      * @remarks
-     * ## Operation description
-     * - This operation previews the content of a specified knowledge entry in an enterprise knowledge base.
-     * - The `DEVELOPMENT_KB_VIEW` permission is required to call this API.
-     * - `sourceId` is a required parameter that identifies the knowledge entry to preview.
-     * - The optional parameter `tenantId` specifies the tenant ID. If not provided, the default tenant ID of the caller is used.
+     * ## Request description
+     * - This operation previews the content of a specified knowledge item in an enterprise knowledge base.
+     * - You must have the `DEVELOPMENT_KB_VIEW` feature permission to call this API operation.
+     * - `sourceId` is a required parameter used to identify the knowledge item to preview.
+     * - The optional `tenantId` parameter allows you to specify a tenant ID. If not provided, the default tenant ID of the caller is used.
      * - Multiple preview types are supported, including but not limited to images, audio, video, and text.
      *
      * @param Request - PreviewKnowledgeBaseSourceRequest
@@ -18541,7 +18913,7 @@ class WinNexo extends OpenApiClient
      * Previews an output file or a non-file output.
      *
      * @remarks
-     * Previews the output that the current calling user has permission to access based on the output item ID. This operation supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call the operation again after the URL expires.
+     * Previews the output that the current calling user has permission to access based on the output item ID. Supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call the API again after it expires.
      *
      * @param Request - PreviewOutputFileRequest
      * @param headers - map
@@ -18608,7 +18980,7 @@ class WinNexo extends OpenApiClient
      * Previews an output file or a non-file output.
      *
      * @remarks
-     * Previews the output that the current calling user has permission to access based on the output item ID. This operation supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call the operation again after the URL expires.
+     * Previews the output that the current calling user has permission to access based on the output item ID. Supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call the API again after it expires.
      *
      * @param Request - PreviewOutputFileRequest
      *
@@ -18631,10 +19003,10 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This operation only allows a user to preview resources in their own personal directory.
-     * - The authentication process includes basic authentication and data source ownership verification to ensure that the requester can only access knowledge in their personal directory.
-     * - You must provide the unique identifier `sourceId` of the knowledge content in the request. The system queries and returns the corresponding preview information based on this ID and the user\\"s tenant information.
-     * - Multiple preview types are supported, such as image, audio, and video. The system returns the corresponding preview URL or direct content display based on the type.
+     * - This operation allows users to preview only resources in their own personal directories.
+     * - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only knowledge in their personal directories.
+     * - When making a request, you must provide the unique identifier of the knowledge, `sourceId`. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
+     * - Multiple preview types are supported, such as images, audio, and video. The system returns the corresponding preview URL or direct content display based on the type.
      *
      * @param Request - PreviewPersonalSourceRequest
      * @param headers - PreviewPersonalSourceHeaders
@@ -18707,10 +19079,10 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This operation only allows a user to preview resources in their own personal directory.
-     * - The authentication process includes basic authentication and data source ownership verification to ensure that the requester can only access knowledge in their personal directory.
-     * - You must provide the unique identifier `sourceId` of the knowledge content in the request. The system queries and returns the corresponding preview information based on this ID and the user\\"s tenant information.
-     * - Multiple preview types are supported, such as image, audio, and video. The system returns the corresponding preview URL or direct content display based on the type.
+     * - This operation allows users to preview only resources in their own personal directories.
+     * - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only knowledge in their personal directories.
+     * - When making a request, you must provide the unique identifier of the knowledge, `sourceId`. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
+     * - Multiple preview types are supported, such as images, audio, and video. The system returns the corresponding preview URL or direct content display based on the type.
      *
      * @param Request - PreviewPersonalSourceRequest
      *
@@ -18729,15 +19101,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries primary object data with paging by operating object name, with support for filtering and search.
+     * Performs a paged query on primary object data by operating object name, and supports filtering, paging, and search.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation queries primary object data with paging by a specified operating object name (such as `customer_1`).
-     * - You can search by keyword and specify whether to return only objects marked as favorites.
-     * - You can use complex filter conditions to further narrow results, including but not limited to operators such as equal to, not equal to, greater than, and less than.
-     * - If no primary object type is configured, an empty result set is returned.
-     * - The data in the request is subject to authentication and filtering to ensure security and accuracy.
+     * ## Request description
+     * - This API performs a paged query for related primary object data based on a specified operating object name, such as `customer_1`, and supports paging.
+     * - Supports keyword search and provides Settings to specify whether to return only objects marked as favorites.
+     * - Complex filter conditions can be used to further refine results, including logical operators such as equal to, not equal to, greater than, and less than.
+     * - If the primary object type is not configured, an empty result set is returned.
+     * - The data included in the request undergoes authentication and filtering to ensure security and accuracy.
      *
      * @param Request - QueryPrimaryObjectDataRequest
      * @param headers - map
@@ -18813,15 +19185,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries primary object data with paging by operating object name, with support for filtering and search.
+     * Performs a paged query on primary object data by operating object name, and supports filtering, paging, and search.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation queries primary object data with paging by a specified operating object name (such as `customer_1`).
-     * - You can search by keyword and specify whether to return only objects marked as favorites.
-     * - You can use complex filter conditions to further narrow results, including but not limited to operators such as equal to, not equal to, greater than, and less than.
-     * - If no primary object type is configured, an empty result set is returned.
-     * - The data in the request is subject to authentication and filtering to ensure security and accuracy.
+     * ## Request description
+     * - This API performs a paged query for related primary object data based on a specified operating object name, such as `customer_1`, and supports paging.
+     * - Supports keyword search and provides Settings to specify whether to return only objects marked as favorites.
+     * - Complex filter conditions can be used to further refine results, including logical operators such as equal to, not equal to, greater than, and less than.
+     * - If the primary object type is not configured, an empty result set is returned.
+     * - The data included in the request undergoes authentication and filtering to ensure security and accuracy.
      *
      * @param Request - QueryPrimaryObjectDataRequest
      *
@@ -18840,15 +19212,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries semantic knowledge related to a user question.
+     * Queries semantic knowledge related to user questions.
      *
      * @remarks
      * Exposes only the schema_knowledge semantic recall capability of smart-query.
-     *     CLI mapping: ``winnexo semantic query``. ``tenantId`` is passed through common parameters. ``userId``
-     *     is read only from the Token identity and cannot be overridden by the request body. The service validates
-     *     the ownership of ``graphName + agentName``, active graph status, digital human enablement status, and
-     *     the current user\\"s USE permission. A cross-graph agent with the same name will fail and be closed.
-     *     Then ``outputs=[schema_knowledge]`` is fixed.
+     *     The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId``
+     *     is read only from the token identity. Overriding it in the request body is prohibited. The service verifies the ownership of ``graphName + agentName``,
+     *     the active graph, the enabled status of the agent, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails,
+     *     and ``outputs=[schema_knowledge]`` is fixed.
      *
      * @param Request - QuerySemanticKnowledgeRequest
      * @param headers - map
@@ -18916,15 +19287,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries semantic knowledge related to a user question.
+     * Queries semantic knowledge related to user questions.
      *
      * @remarks
      * Exposes only the schema_knowledge semantic recall capability of smart-query.
-     *     CLI mapping: ``winnexo semantic query``. ``tenantId`` is passed through common parameters. ``userId``
-     *     is read only from the Token identity and cannot be overridden by the request body. The service validates
-     *     the ownership of ``graphName + agentName``, active graph status, digital human enablement status, and
-     *     the current user\\"s USE permission. A cross-graph agent with the same name will fail and be closed.
-     *     Then ``outputs=[schema_knowledge]`` is fixed.
+     *     The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId``
+     *     is read only from the token identity. Overriding it in the request body is prohibited. The service verifies the ownership of ``graphName + agentName``,
+     *     the active graph, the enabled status of the agent, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails,
+     *     and ``outputs=[schema_knowledge]`` is fixed.
      *
      * @param Request - QuerySemanticKnowledgeRequest
      *
@@ -19069,7 +19439,7 @@ class WinNexo extends OpenApiClient
      * Queries the retrieval and usage trends of sources over time.
      *
      * @remarks
-     * Queries the retrieve and usage trends of sources over time. Returns only the data for the current query purpose without attaching other report sections. For enterprises, only the knowledge base super administrator is allowed. For a single workspace, the storage management administrator or the SUPER_ADMIN of the current tenant platform is allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time refers to the reporting and ingestion time, using a left-closed and right-open interval, with a maximum span of 366 days. Knowledge bases are filtered based on current bindings. The three API operations do not guarantee the same snapshot across requests.
+     * Queries the source retrieve and usage time trends. Returns only the data for the current query purpose without attaching other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, storage management administrators or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time refers to the reported ingestion time, which is left-closed and right-open, with a maximum span of 366 days. Knowledge bases are filtered based on current bindings. The three APIs do not guarantee the same snapshot across requests.
      *
      * @param tmpReq - QuerySourceUsageTrendRequest
      * @param headers - map
@@ -19178,7 +19548,7 @@ class WinNexo extends OpenApiClient
      * Queries the retrieval and usage trends of sources over time.
      *
      * @remarks
-     * Queries the retrieve and usage trends of sources over time. Returns only the data for the current query purpose without attaching other report sections. For enterprises, only the knowledge base super administrator is allowed. For a single workspace, the storage management administrator or the SUPER_ADMIN of the current tenant platform is allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time refers to the reporting and ingestion time, using a left-closed and right-open interval, with a maximum span of 366 days. Knowledge bases are filtered based on current bindings. The three API operations do not guarantee the same snapshot across requests.
+     * Queries the source retrieve and usage time trends. Returns only the data for the current query purpose without attaching other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, storage management administrators or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time refers to the reported ingestion time, which is left-closed and right-open, with a maximum span of 366 days. Knowledge bases are filtered based on current bindings. The three APIs do not guarantee the same snapshot across requests.
      *
      * @param Request - QuerySourceUsageTrendRequest
      *
@@ -19197,11 +19567,11 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the result of an organization synchronization task.
+     * Queries the organization synchronization results.
      *
      * @remarks
-     * Queries the execution status and result of an organization synchronization task based on the task ID.
-     *     Task status transitions: PENDING → RUNNING → COMPLETED / FAILED / TIMEOUT / CANCELED
+     * Queries the execution status and results of an organization synchronization task by task ID.
+     *     Task status transitions: PENDING → RUNNING → COMPLETED / FAILED / TIMEOUT / CANCELED.
      *     Recommended client polling interval: 3 to 5 seconds.
      *
      * @param Request - QuerySyncResultRequest
@@ -19262,11 +19632,11 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the result of an organization synchronization task.
+     * Queries the organization synchronization results.
      *
      * @remarks
-     * Queries the execution status and result of an organization synchronization task based on the task ID.
-     *     Task status transitions: PENDING → RUNNING → COMPLETED / FAILED / TIMEOUT / CANCELED
+     * Queries the execution status and results of an organization synchronization task by task ID.
+     *     Task status transitions: PENDING → RUNNING → COMPLETED / FAILED / TIMEOUT / CANCELED.
      *     Recommended client polling interval: 3 to 5 seconds.
      *
      * @param Request - QuerySyncResultRequest
@@ -19286,10 +19656,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the grouped view of the work item feed for active members with server-side cursor pagination.
+     * Queries the grouped view of the work item feed for valid members by using server-side cursor pagination.
      *
      * @remarks
-     * Queries the grouped view of the work item feed for active members with server-side cursor pagination.
+     * Queries the grouped view of the work item feed for valid members by using server-side cursor pagination.
      *
      * @param tmpReq - QueryWorkItemFeedRequest
      * @param headers - map
@@ -19399,10 +19769,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Queries the grouped view of the work item feed for active members with server-side cursor pagination.
+     * Queries the grouped view of the work item feed for valid members by using server-side cursor pagination.
      *
      * @remarks
-     * Queries the grouped view of the work item feed for active members with server-side cursor pagination.
+     * Queries the grouped view of the work item feed for valid members by using server-side cursor pagination.
      *
      * @param Request - QueryWorkItemFeedRequest
      *
@@ -19425,12 +19795,12 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * Based on the most recent N messages in a session and the skills attached to the agent, invokes an LLM to generate 0 to 3 next-step recommendations (follow-up questions or recommended skills to execute).
-     * - `sessionId`: The session ID. Required. Only sessions that the currently authenticated user has permission to access are allowed.
-     * - `recentMessageCount`: The number of recent messages used to assemble the contextual information. Valid values: 1 to 30. Default value: 10 (approximately 5 rounds of user+assistant conversation).
-     * - `customPrompt`: A custom recommendation instruction (up to 10,000 characters). This instruction is injected into the default recommendation template before the output format constraints. The output is still subject to the JSON format and type constraints of the template.
-     * - `outputType`: Filters the output type. followUpOnly = follow-up question recommendations only (default). skillOnly = skill recommendations only. both = generates both types.
-     * Unlike internal endpoints, API calls are not restricted by the next-step recommendation toggle in user personal settings and always perform recommendation generation.
+     * Invokes an LLM to generate 0 to 3 next-step recommendations, such as follow-up questions or recommended skills to execute, based on the most recent N messages in a session and the skills attached to the agent.
+     * - `sessionId`: The session ID. This parameter is required. You can only specify a session that the current authentication user has permissions to access.
+     * - `recentMessageCount`: The number of recent messages used to assemble the contextual information. Valid values: 1 to 30. Default value: 10, which is approximately 5 rounds of user and assistant conversations.
+     * - `customPrompt`: The custom recommendation instruction, which can be up to 10,000 characters in length. This instruction is injected into the default recommendation template before the output format constraints. The output is still subject to the JSON format and type constraints of the template.
+     * - `outputType`: The output type filter. Valid values: followUpOnly for follow-up recommendations only (default), skillOnly for skill recommendations only, and both for generating both types.
+     * Unlike internal endpoints, OpenAPI API calls are not restricted by the next-step recommendation toggle in user personal settings and always execute recommendation generation.
      *
      * @param Request - RecommendNextActionsRequest
      * @param headers - map
@@ -19506,12 +19876,12 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * Based on the most recent N messages in a session and the skills attached to the agent, invokes an LLM to generate 0 to 3 next-step recommendations (follow-up questions or recommended skills to execute).
-     * - `sessionId`: The session ID. Required. Only sessions that the currently authenticated user has permission to access are allowed.
-     * - `recentMessageCount`: The number of recent messages used to assemble the contextual information. Valid values: 1 to 30. Default value: 10 (approximately 5 rounds of user+assistant conversation).
-     * - `customPrompt`: A custom recommendation instruction (up to 10,000 characters). This instruction is injected into the default recommendation template before the output format constraints. The output is still subject to the JSON format and type constraints of the template.
-     * - `outputType`: Filters the output type. followUpOnly = follow-up question recommendations only (default). skillOnly = skill recommendations only. both = generates both types.
-     * Unlike internal endpoints, API calls are not restricted by the next-step recommendation toggle in user personal settings and always perform recommendation generation.
+     * Invokes an LLM to generate 0 to 3 next-step recommendations, such as follow-up questions or recommended skills to execute, based on the most recent N messages in a session and the skills attached to the agent.
+     * - `sessionId`: The session ID. This parameter is required. You can only specify a session that the current authentication user has permissions to access.
+     * - `recentMessageCount`: The number of recent messages used to assemble the contextual information. Valid values: 1 to 30. Default value: 10, which is approximately 5 rounds of user and assistant conversations.
+     * - `customPrompt`: The custom recommendation instruction, which can be up to 10,000 characters in length. This instruction is injected into the default recommendation template before the output format constraints. The output is still subject to the JSON format and type constraints of the template.
+     * - `outputType`: The output type filter. Valid values: followUpOnly for follow-up recommendations only (default), skillOnly for skill recommendations only, and both for generating both types.
+     * Unlike internal endpoints, OpenAPI API calls are not restricted by the next-step recommendation toggle in user personal settings and always execute recommendation generation.
      *
      * @param Request - RecommendNextActionsRequest
      *
@@ -19628,15 +19998,15 @@ class WinNexo extends OpenApiClient
      * Removes a user from a tenant.
      *
      * @remarks
-     * Removes a user from a tenant.
+     * Removes a user from a tenant through OpenAPI.
      *     Business orchestration:
-     *     1. Obtains tenant_id from identity.
-     *     2. Calls delete_user_from_tenant (includes last admin protection).
-     *     3. Returns success.
-     *     This operation:
-     *     - Removes all role associations of the user under the tenant.
-     *     - Removes all user group associations of the user under the tenant.
-     *     - Revokes all digital employee usage authorizations of the user under the tenant.
+     *     1. Obtain the tenant_id from the identity.
+     *     2. Call delete_user_from_tenant (which includes built-in protection for the last super administrator).
+     *     3. Return a success response.
+     *     This operation performs the following actions:
+     *     - Removes all role associations of the user within the tenant.
+     *     - Removes all user group associations of the user within the tenant.
+     *     - Revokes all digital employee usage authorizations of the user within the tenant.
      *     - Deletes the user-tenant mapping.
      *
      * @param Request - RemoveUserRequest
@@ -19698,15 +20068,15 @@ class WinNexo extends OpenApiClient
      * Removes a user from a tenant.
      *
      * @remarks
-     * Removes a user from a tenant.
+     * Removes a user from a tenant through OpenAPI.
      *     Business orchestration:
-     *     1. Obtains tenant_id from identity.
-     *     2. Calls delete_user_from_tenant (includes last admin protection).
-     *     3. Returns success.
-     *     This operation:
-     *     - Removes all role associations of the user under the tenant.
-     *     - Removes all user group associations of the user under the tenant.
-     *     - Revokes all digital employee usage authorizations of the user under the tenant.
+     *     1. Obtain the tenant_id from the identity.
+     *     2. Call delete_user_from_tenant (which includes built-in protection for the last super administrator).
+     *     3. Return a success response.
+     *     This operation performs the following actions:
+     *     - Removes all role associations of the user within the tenant.
+     *     - Removes all user group associations of the user within the tenant.
+     *     - Revokes all digital employee usage authorizations of the user within the tenant.
      *     - Deletes the user-tenant mapping.
      *
      * @param Request - RemoveUserRequest
@@ -19726,15 +20096,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Removes direct member relationships in bulk from a specified user group.
+     * Removes direct membership of multiple users from a specified user group.
      *
      * @remarks
      * ## Request description
-     * - This operation supports batch removal of direct member relationships between users and a specified user group by providing the user group ID and one or more user IDs.
-     * - The `userIds` parameter accepts an integer array that represents the list of platform user IDs to be removed.
-     * - If a user you attempt to remove is not a direct member of the user group, the final result count is not affected.
-     * - After a successful call, the response returns information such as the number of members actually removed and the number of members before the request was processed.
-     * - This operation requires appropriate permission authentication and is recorded in operation logs.
+     * - This API operation removes the direct membership of one or more users from a specified user group by using the user group ID and user IDs.
+     * - The `userIds` parameter accepts an array of integers, which represents the list of platform user IDs to be removed.
+     * - If a user to be removed is not a direct member of the user group, the final result count is not affected.
+     * - After the API operation is called, the actual number of removed members and the number of members before the request are returned.
+     * - This operation requires the corresponding permissions and is recorded in ActionTrail.
      *
      * @param tmpReq - RemoveUserGroupMembersRequest
      * @param headers - map
@@ -19804,15 +20174,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Removes direct member relationships in bulk from a specified user group.
+     * Removes direct membership of multiple users from a specified user group.
      *
      * @remarks
      * ## Request description
-     * - This operation supports batch removal of direct member relationships between users and a specified user group by providing the user group ID and one or more user IDs.
-     * - The `userIds` parameter accepts an integer array that represents the list of platform user IDs to be removed.
-     * - If a user you attempt to remove is not a direct member of the user group, the final result count is not affected.
-     * - After a successful call, the response returns information such as the number of members actually removed and the number of members before the request was processed.
-     * - This operation requires appropriate permission authentication and is recorded in operation logs.
+     * - This API operation removes the direct membership of one or more users from a specified user group by using the user group ID and user IDs.
+     * - The `userIds` parameter accepts an array of integers, which represents the list of platform user IDs to be removed.
+     * - If a user to be removed is not a direct member of the user group, the final result count is not affected.
+     * - After the API operation is called, the actual number of removed members and the number of members before the request are returned.
+     * - This operation requires the corresponding permissions and is recorded in ActionTrail.
      *
      * @param Request - RemoveUserGroupMembersRequest
      *
@@ -19831,17 +20201,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Renames a data source in a specified enterprise knowledge base.
+     * Modifies the name of a specified data source in an enterprise knowledge base.
      *
      * @remarks
      * ## Request description
      * - This operation allows users with the required permissions to modify the name of a specific data source in an enterprise knowledge base.
-     * - You must provide the ID of the data source to be renamed (sourceId) and the new name (newName).
-     * - The rename operation only updates the name field of the data source and does not trigger other processing flows.
-     * - After successful execution, the system publishes a `SOURCE_CHANGED` event for frontend display refresh and attempts to notify DocumentAgent to synchronize the latest source_name information. However, if this step fails, it does not affect the completion status of the main flow.
-     * - If the specified sourceId does not exist, the error code `ERR.Robject.Source.NotFound` is returned.
-     * - To invoke this API, you must have the `DEVELOPMENT_KB_MANAGE` feature permission.
-     * - Identity verification is supported through AccessKey, BearerToken, or APP methods to authenticate requests.
+     * - You must provide the ID of the data source to be modified (``sourceId``) and the new name (``newName``).
+     * - The modification operation only updates the name field of the data source and does not trigger other processing workflows.
+     * - After the system successfully executes the operation, it publishes a ``SOURCE_CHANGED`` event for the frontend to refresh the display, and attempts to notify DocumentAgent for synchronization of the latest source_name information. However, a failed step does not affect the completion status of the main workflow.
+     * - If the provided ``sourceId`` does not exist, the error code ``ERR.Robject.Source.NotFound`` is returned.
+     * - To invoke this API, you must have the ``DEVELOPMENT_KB_MANAGE`` feature permission.
+     * - The system supports identity verification. You can authenticate through AccessKey, Bearer token, or APP methods.
      *
      * @param Request - RenameKnowledgeBaseSourceRequest
      * @param headers - map
@@ -19905,17 +20275,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Renames a data source in a specified enterprise knowledge base.
+     * Modifies the name of a specified data source in an enterprise knowledge base.
      *
      * @remarks
      * ## Request description
      * - This operation allows users with the required permissions to modify the name of a specific data source in an enterprise knowledge base.
-     * - You must provide the ID of the data source to be renamed (sourceId) and the new name (newName).
-     * - The rename operation only updates the name field of the data source and does not trigger other processing flows.
-     * - After successful execution, the system publishes a `SOURCE_CHANGED` event for frontend display refresh and attempts to notify DocumentAgent to synchronize the latest source_name information. However, if this step fails, it does not affect the completion status of the main flow.
-     * - If the specified sourceId does not exist, the error code `ERR.Robject.Source.NotFound` is returned.
-     * - To invoke this API, you must have the `DEVELOPMENT_KB_MANAGE` feature permission.
-     * - Identity verification is supported through AccessKey, BearerToken, or APP methods to authenticate requests.
+     * - You must provide the ID of the data source to be modified (``sourceId``) and the new name (``newName``).
+     * - The modification operation only updates the name field of the data source and does not trigger other processing workflows.
+     * - After the system successfully executes the operation, it publishes a ``SOURCE_CHANGED`` event for the frontend to refresh the display, and attempts to notify DocumentAgent for synchronization of the latest source_name information. However, a failed step does not affect the completion status of the main workflow.
+     * - If the provided ``sourceId`` does not exist, the error code ``ERR.Robject.Source.NotFound`` is returned.
+     * - To invoke this API, you must have the ``DEVELOPMENT_KB_MANAGE`` feature permission.
+     * - The system supports identity verification. You can authenticate through AccessKey, Bearer token, or APP methods.
      *
      * @param Request - RenameKnowledgeBaseSourceRequest
      *
@@ -19934,15 +20304,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Renames a specified data source. This is a lightweight operation.
+     * Updates the name of a specified data source. This is a lightweight operation.
      *
      * @remarks
-     * ## Operation description
-     * - This API updates only the `name` field of the data source and does not trigger `process_source`.
-     * - After a successful update, a `SOURCE_CHANGED` event is published for the frontend to refresh the display.
-     * - The system makes a best-effort attempt to notify DocumentAgent to sync the new `source_name`. Even if the sync fails, the main process is not blocked.
-     * - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` error is returned. The global middleware converts this error into a POP error code.
-     * - Security constraint: `tenant_id` and `user_id` must be derived from the authenticated identity.
+     * ## Request description
+     * - This API only updates the name field of the data source and does not trigger process_source.
+     * - Upon success, a SOURCE_CHANGED event is published for the frontend to refresh the display.
+     * - The system makes a best effort to notify DocumentAgent to synchronize the new source_name. Even if the synchronization fails, the main process is not blocked.
+     * - If the specified data source does not exist, an ERR.Robject.Source.NotFound error is thrown and uniformly converted to a POP error code by the global middleware.
+     * - Security constraint: tenant_id and user_id must be derived from the authenticated identity.
      *
      * @param Request - RenameSourceRequest
      * @param headers - map
@@ -20006,15 +20376,15 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Renames a specified data source. This is a lightweight operation.
+     * Updates the name of a specified data source. This is a lightweight operation.
      *
      * @remarks
-     * ## Operation description
-     * - This API updates only the `name` field of the data source and does not trigger `process_source`.
-     * - After a successful update, a `SOURCE_CHANGED` event is published for the frontend to refresh the display.
-     * - The system makes a best-effort attempt to notify DocumentAgent to sync the new `source_name`. Even if the sync fails, the main process is not blocked.
-     * - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` error is returned. The global middleware converts this error into a POP error code.
-     * - Security constraint: `tenant_id` and `user_id` must be derived from the authenticated identity.
+     * ## Request description
+     * - This API only updates the name field of the data source and does not trigger process_source.
+     * - Upon success, a SOURCE_CHANGED event is published for the frontend to refresh the display.
+     * - The system makes a best effort to notify DocumentAgent to synchronize the new source_name. Even if the synchronization fails, the main process is not blocked.
+     * - If the specified data source does not exist, an ERR.Robject.Source.NotFound error is thrown and uniformly converted to a POP error code by the global middleware.
+     * - Security constraint: tenant_id and user_id must be derived from the authenticated identity.
      *
      * @param Request - RenameSourceRequest
      *
@@ -20033,10 +20403,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Re-parses a resource in a collaborative workspace.
+     * Reparses materials in a collaboration workspace.
      *
      * @remarks
-     * Valid members who are creators or storage management administrators can re-parse physical resources. Referenced resources are read-only. The operation is asynchronous by default. The forceSync parameter only waits for completion and does not force a re-fetch. If an online document has not changed, the operation may return immediately.
+     * Valid members who are the creator or a storage management administrator can reparse physical materials. References are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document is unchanged, the operation may return immediately.
      *
      * @param Request - ReparseGroupSourceRequest
      * @param headers - map
@@ -20104,10 +20474,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Re-parses a resource in a collaborative workspace.
+     * Reparses materials in a collaboration workspace.
      *
      * @remarks
-     * Valid members who are creators or storage management administrators can re-parse physical resources. Referenced resources are read-only. The operation is asynchronous by default. The forceSync parameter only waits for completion and does not force a re-fetch. If an online document has not changed, the operation may return immediately.
+     * Valid members who are the creator or a storage management administrator can reparse physical materials. References are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document is unchanged, the operation may return immediately.
      *
      * @param Request - ReparseGroupSourceRequest
      *
@@ -20126,13 +20496,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Re-parses a resource.
+     * Reparses a resource.
      *
      * @remarks
-     * ## Operation description
-     * This API operation re-parses a specified data source. You can choose synchronous or asynchronous execution. You must provide the data source ID in the request. You can optionally specify whether to synchronously wait for parsing to complete. By default, the request is processed asynchronously by being added to a queue. You can also use the `tenantId` parameter to specify a tenant ID, but this parameter is optional.
-     * - **forceSync**: If set to `true`, the operation synchronously waits for the re-parsing to complete. Default value: `false`, which indicates that the request is processed asynchronously.
-     * - When the service returns `None`, it is converted to a `SourceNotFound` exception. Other exceptions are handled by the OpenAPI global exception chain.
+     * ## Request description
+     * This API reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the parsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, but this parameter is optional.
+     * - **forceSync**: If set to `true`, the system synchronously waits for the reparsing operation to complete. Default value: `false`, which indicates that the request is processed asynchronously.
+     * - If the service returns `None`, it is converted into a `SourceNotFound` exception. Other exceptions are handled by the global exception chain of OpenAPI.
      *
      * @param Request - ReparseSourceRequest
      * @param headers - map
@@ -20196,13 +20566,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Re-parses a resource.
+     * Reparses a resource.
      *
      * @remarks
-     * ## Operation description
-     * This API operation re-parses a specified data source. You can choose synchronous or asynchronous execution. You must provide the data source ID in the request. You can optionally specify whether to synchronously wait for parsing to complete. By default, the request is processed asynchronously by being added to a queue. You can also use the `tenantId` parameter to specify a tenant ID, but this parameter is optional.
-     * - **forceSync**: If set to `true`, the operation synchronously waits for the re-parsing to complete. Default value: `false`, which indicates that the request is processed asynchronously.
-     * - When the service returns `None`, it is converted to a `SourceNotFound` exception. Other exceptions are handled by the OpenAPI global exception chain.
+     * ## Request description
+     * This API reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the parsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, but this parameter is optional.
+     * - **forceSync**: If set to `true`, the system synchronously waits for the reparsing operation to complete. Default value: `false`, which indicates that the request is processed asynchronously.
+     * - If the service returns `None`, it is converted into a `SourceNotFound` exception. Other exceptions are handled by the global exception chain of OpenAPI.
      *
      * @param Request - ReparseSourceRequest
      *
@@ -20221,10 +20591,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Replaces a file in the workspace resources.
+     * Replaces a material file in a collaboration workspace.
      *
      * @remarks
-     * Valid members who are creators or storage management administrators can replace physical GROUP resources. References are read-only. Upload the new file first and then commit the upload result. Only FILE type is supported. The SourceID is retained and parse is triggered, which is asynchronous by default. A no-op result may occur after a write operation, returning an execute error instead of a not-found error.
+     * Valid members who are the creator or storage management administrators can replace physical group materials. References are read-only. Upload the new file first and then commit the upload result. This applies only to FILE types. The source ID is retained and parse is triggered. This operation is asynchronous by default. A no-op result may occur after the write operation, returning an execute error instead of a not-found error.
      *
      * @param Request - ReplaceGroupSourceFileRequest
      * @param headers - map
@@ -20308,10 +20678,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Replaces a file in the workspace resources.
+     * Replaces a material file in a collaboration workspace.
      *
      * @remarks
-     * Valid members who are creators or storage management administrators can replace physical GROUP resources. References are read-only. Upload the new file first and then commit the upload result. Only FILE type is supported. The SourceID is retained and parse is triggered, which is asynchronous by default. A no-op result may occur after a write operation, returning an execute error instead of a not-found error.
+     * Valid members who are the creator or storage management administrators can replace physical group materials. References are read-only. Upload the new file first and then commit the upload result. This applies only to FILE types. The source ID is retained and parse is triggered. This operation is asynchronous by default. A no-op result may occur after the write operation, returning an execute error instead of a not-found error.
      *
      * @param Request - ReplaceGroupSourceFileRequest
      *
@@ -20330,10 +20700,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 设置企业知识库单库管理员.
+     * Sets the administrator of a single enterprise knowledge base.
      *
      * @remarks
-     * 全量替换知识库的可变用户和用户组管理员。省略或传空数组会清空对应可变主体；普通企业知识库创建者保留。仅支持知识库根目录；帮助库配置只允许平台超级管理员或知识库超级管理员。
+     * Replaces all mutable user and user group administrators of the knowledge base. Omitting the parameter or passing an empty array clears the corresponding mutable principals. The creator of a standard enterprise knowledge base is retained. Only the root folder of the knowledge base is supported. For help library configurations, only platform super administrators or knowledge base super administrators are allowed.
      *
      * @param tmpReq - ReplaceKnowledgeBaseAdminsRequest
      * @param headers - map
@@ -20411,10 +20781,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 设置企业知识库单库管理员.
+     * Sets the administrator of a single enterprise knowledge base.
      *
      * @remarks
-     * 全量替换知识库的可变用户和用户组管理员。省略或传空数组会清空对应可变主体；普通企业知识库创建者保留。仅支持知识库根目录；帮助库配置只允许平台超级管理员或知识库超级管理员。
+     * Replaces all mutable user and user group administrators of the knowledge base. Omitting the parameter or passing an empty array clears the corresponding mutable principals. The creator of a standard enterprise knowledge base is retained. Only the root folder of the knowledge base is supported. For help library configurations, only platform super administrators or knowledge base super administrators are allowed.
      *
      * @param Request - ReplaceKnowledgeBaseAdminsRequest
      *
@@ -20433,14 +20803,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Replaces a FILE resource in a specified enterprise knowledge base and triggers re-parsing.
+     * Replaces a specified FILE resource in an enterprise knowledge base and triggers re-parsing.
      *
      * @remarks
      * ## Request description
-     * This API allows you to update a specific FILE-type data source in a self-built enterprise knowledge base and trigger the system to re-parse the data source by providing a new file path and public access URL. Operations can be performed in synchronous or asynchronous mode. In synchronous mode, the client waits until the parsing process is complete.
-     * - The **forceSync** parameter controls whether the request is processed synchronously. The default value is `false`, which indicates asynchronous processing.
-     * - If **fileName** is not provided or its value is empty, the newly uploaded file retains the original file name.
-     * - Ensure that the provided **filePath** and **filePublicUrl** are valid and point to the same file entity.
+     * This API allows you to update a specific FILE-type data source in a self-managed enterprise knowledge base and triggers the system to re-parse the data source by providing a new file path and a public access URL. It supports synchronous or asynchronous execution. In synchronous mode, the client waits until the parsing process is complete.
+     * - The **forceSync** parameter specifies whether to process the request synchronously. The default value is `false`, which means asynchronous processing.
+     * - If **fileName** is not provided or is empty, the newly uploaded file retains the original file name.
+     * - You must ensure that the provided **filePath** and **filePublicUrl** are valid and point to the same file entity.
      *
      * @param Request - ReplaceKnowledgeBaseSourceFileRequest
      * @param headers - map
@@ -20520,14 +20890,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Replaces a FILE resource in a specified enterprise knowledge base and triggers re-parsing.
+     * Replaces a specified FILE resource in an enterprise knowledge base and triggers re-parsing.
      *
      * @remarks
      * ## Request description
-     * This API allows you to update a specific FILE-type data source in a self-built enterprise knowledge base and trigger the system to re-parse the data source by providing a new file path and public access URL. Operations can be performed in synchronous or asynchronous mode. In synchronous mode, the client waits until the parsing process is complete.
-     * - The **forceSync** parameter controls whether the request is processed synchronously. The default value is `false`, which indicates asynchronous processing.
-     * - If **fileName** is not provided or its value is empty, the newly uploaded file retains the original file name.
-     * - Ensure that the provided **filePath** and **filePublicUrl** are valid and point to the same file entity.
+     * This API allows you to update a specific FILE-type data source in a self-managed enterprise knowledge base and triggers the system to re-parse the data source by providing a new file path and a public access URL. It supports synchronous or asynchronous execution. In synchronous mode, the client waits until the parsing process is complete.
+     * - The **forceSync** parameter specifies whether to process the request synchronously. The default value is `false`, which means asynchronous processing.
+     * - If **fileName** is not provided or is empty, the newly uploaded file retains the original file name.
+     * - You must ensure that the provided **filePath** and **filePublicUrl** are valid and point to the same file entity.
      *
      * @param Request - ReplaceKnowledgeBaseSourceFileRequest
      *
@@ -20650,7 +21020,7 @@ class WinNexo extends OpenApiClient
      * Overwrites or clears manual memory.
      *
      * @remarks
-     * Manages personal or specified writing workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+     * Manages personal or specified collaborative writing workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
      *
      * @param Request - ReplaceManualMemoryRequest
      * @param headers - map
@@ -20721,7 +21091,7 @@ class WinNexo extends OpenApiClient
      * Overwrites or clears manual memory.
      *
      * @remarks
-     * Manages personal or specified writing workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+     * Manages personal or specified collaborative writing workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
      *
      * @param Request - ReplaceManualMemoryRequest
      *
@@ -20943,14 +21313,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Allows a user to replace a personal file resource that they created and triggers the system to re-parse the file.
+     * Replaces a personal file resource created by the user and triggers the system to reparse the file.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation replaces a personal FILE resource created by the current platform user and triggers the system to re-parse the file.
-     * - The `tenant_id`, operator, and creator constraints are read only from the authenticated identity. Requests without a platform user are rejected to prevent bypassing ownership verification.
+     * ## Request description
+     * - This API operation replaces a personal FILE resource created by the current platform user and triggers the system to reparse the file.
+     * - The `tenant_id`, operator, and creator constraints read only the authenticated identity. Requests are rejected if a platform user is missing to prevent bypassing ownership verification.
      * - If the server returns `None`, it is converted to a `NotFound` exception. Other exceptions are handled by the OpenAPI global exception chain.
-     * - This operation supports synchronous or asynchronous waiting for re-parsing to complete. The default behavior is asynchronous queuing (controlled by the `forceSync` parameter).
+     * - This operation supports synchronous or asynchronous waiting for the reparsing to complete. By default, it uses asynchronous queuing, which is controlled by the `forceSync` parameter.
      *
      * @param Request - ReplaceSourceFileRequest
      * @param headers - map
@@ -21030,14 +21400,14 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Allows a user to replace a personal file resource that they created and triggers the system to re-parse the file.
+     * Replaces a personal file resource created by the user and triggers the system to reparse the file.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation replaces a personal FILE resource created by the current platform user and triggers the system to re-parse the file.
-     * - The `tenant_id`, operator, and creator constraints are read only from the authenticated identity. Requests without a platform user are rejected to prevent bypassing ownership verification.
+     * ## Request description
+     * - This API operation replaces a personal FILE resource created by the current platform user and triggers the system to reparse the file.
+     * - The `tenant_id`, operator, and creator constraints read only the authenticated identity. Requests are rejected if a platform user is missing to prevent bypassing ownership verification.
      * - If the server returns `None`, it is converted to a `NotFound` exception. Other exceptions are handled by the OpenAPI global exception chain.
-     * - This operation supports synchronous or asynchronous waiting for re-parsing to complete. The default behavior is asynchronous queuing (controlled by the `forceSync` parameter).
+     * - This operation supports synchronous or asynchronous waiting for the reparsing to complete. By default, it uses asynchronous queuing, which is controlled by the `forceSync` parameter.
      *
      * @param Request - ReplaceSourceFileRequest
      *
@@ -21149,10 +21519,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Reruns a workflow starting from a specified node of a work item.
+     * Reruns a workflow from a specified node of a work item.
      *
      * @remarks
-     * Reruns a workflow starting from a specified node of a work item. This operation retains business permissions and status checks. Acceptance of the command does not indicate that the asynchronous execution is complete.
+     * Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status validations. Acceptance of the command does not indicate that the asynchronous execution is complete.
      *
      * @param Request - RerunWorkflowNodeRequest
      * @param headers - map
@@ -21220,10 +21590,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Reruns a workflow starting from a specified node of a work item.
+     * Reruns a workflow from a specified node of a work item.
      *
      * @remarks
-     * Reruns a workflow starting from a specified node of a work item. This operation retains business permissions and status checks. Acceptance of the command does not indicate that the asynchronous execution is complete.
+     * Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status validations. Acceptance of the command does not indicate that the asynchronous execution is complete.
      *
      * @param Request - RerunWorkflowNodeRequest
      *
@@ -21533,10 +21903,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the short-term signed download URL for a work item artifact.
+     * Retrieves the short-term signed download URL for a work item artifact in valid member resolution.
      *
      * @remarks
-     * Retrieves the short-term signed download URL for a work item artifact.
+     * The short-term signed download URL for a work item artifact in valid member resolution.
      *
      * @param Request - ResolveWorkItemArtifactAccessRequest
      * @param headers - map
@@ -21604,10 +21974,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the short-term signed download URL for a work item artifact.
+     * Retrieves the short-term signed download URL for a work item artifact in valid member resolution.
      *
      * @remarks
-     * Retrieves the short-term signed download URL for a work item artifact.
+     * The short-term signed download URL for a work item artifact in valid member resolution.
      *
      * @param Request - ResolveWorkItemArtifactAccessRequest
      *
@@ -21626,10 +21996,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the short-term preview URL for an input attachment of a valid member parsing work item.
+     * Retrieves the short-term preview URL for an input attachment of a work item in valid member parsing.
      *
      * @remarks
-     * Retrieves the short-term preview URL for an input attachment of a valid member parsing work item.
+     * Retrieves the short-term preview URL for an input attachment of a work item in valid member parsing.
      *
      * @param Request - ResolveWorkItemAttachmentAccessRequest
      * @param headers - map
@@ -21697,10 +22067,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retrieves the short-term preview URL for an input attachment of a valid member parsing work item.
+     * Retrieves the short-term preview URL for an input attachment of a work item in valid member parsing.
      *
      * @remarks
-     * Retrieves the short-term preview URL for an input attachment of a valid member parsing work item.
+     * Retrieves the short-term preview URL for an input attachment of a work item in valid member parsing.
      *
      * @param Request - ResolveWorkItemAttachmentAccessRequest
      *
@@ -21719,10 +22089,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Resumes work items from the current plan pause point as an effective member.
+     * Resumes a work item from the current plan pause point.
      *
      * @remarks
-     * Resumes work items from the current plan pause point as an effective member.
+     * Resumes a work item from the current plan pause point.
      *
      * @param Request - ResumeWorkItemRequest
      * @param headers - map
@@ -21786,10 +22156,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Resumes work items from the current plan pause point as an effective member.
+     * Resumes a work item from the current plan pause point.
      *
      * @remarks
-     * Resumes work items from the current plan pause point as an effective member.
+     * Resumes a work item from the current plan pause point.
      *
      * @param Request - ResumeWorkItemRequest
      *
@@ -21808,19 +22178,19 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retries all failed data sources in a specified folder and its subfolders in batch.
+     * Retries all failed data sources in the specified directory and its subdirectories.
      *
      * @remarks
      * ## Request description
-     * This API retrieves and retries data sources with a FAILED status in the specified personal folder of a user (including all subfolders). The request returns immediately, and the actual retry tasks are executed asynchronously in the background. Only resources that the current logged-in user has access to and that were created by the user can be retried.
+     * This API operation retrieves and retries data sources in the FAILED state within the specified user\\"s personal directory, including all its subdirectories. The request returns immediately, and the actual retry task is executed asynchronously in the background. Note that only resources created by and accessible to the current logged-on user can be retried.
      * ### Security and permissions
      * - This operation requires appropriate RAM permissions.
-     * - You can only operate on resources within the tenant to which the current user belongs.
-     * - Ensure that `tenantId` and `userId` come from verified identity information.
+     * - You can only perform this operation on resources within the tenant to which the current user belongs.
+     * - Ensure that `tenantId` and `userId` are derived from verified identity information.
      * ### Precautions
-     * - `directoryId` is a required parameter that specifies the target folder in which to check and retry failed data sources.
-     * - If `tenantId` is not provided, the caller\\"s tenant ID is used by default.
-     * - The API supports multiple authentication methods, including AccessKey, BearerToken, and APP authentication.
+     * - `directoryId` is a required parameter that specifies the target directory to check and retry failed data sources.
+     * - If `tenantId` is not provided, the tenant ID of the caller is used by default.
+     * - The API supports multiple authentication methods, including AK, BearerToken, and application authentication.
      *
      * @param Request - RetryDirectoryFailedSourcesRequest
      * @param headers - map
@@ -21880,19 +22250,19 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retries all failed data sources in a specified folder and its subfolders in batch.
+     * Retries all failed data sources in the specified directory and its subdirectories.
      *
      * @remarks
      * ## Request description
-     * This API retrieves and retries data sources with a FAILED status in the specified personal folder of a user (including all subfolders). The request returns immediately, and the actual retry tasks are executed asynchronously in the background. Only resources that the current logged-in user has access to and that were created by the user can be retried.
+     * This API operation retrieves and retries data sources in the FAILED state within the specified user\\"s personal directory, including all its subdirectories. The request returns immediately, and the actual retry task is executed asynchronously in the background. Note that only resources created by and accessible to the current logged-on user can be retried.
      * ### Security and permissions
      * - This operation requires appropriate RAM permissions.
-     * - You can only operate on resources within the tenant to which the current user belongs.
-     * - Ensure that `tenantId` and `userId` come from verified identity information.
+     * - You can only perform this operation on resources within the tenant to which the current user belongs.
+     * - Ensure that `tenantId` and `userId` are derived from verified identity information.
      * ### Precautions
-     * - `directoryId` is a required parameter that specifies the target folder in which to check and retry failed data sources.
-     * - If `tenantId` is not provided, the caller\\"s tenant ID is used by default.
-     * - The API supports multiple authentication methods, including AccessKey, BearerToken, and APP authentication.
+     * - `directoryId` is a required parameter that specifies the target directory to check and retry failed data sources.
+     * - If `tenantId` is not provided, the tenant ID of the caller is used by default.
+     * - The API supports multiple authentication methods, including AK, BearerToken, and application authentication.
      *
      * @param Request - RetryDirectoryFailedSourcesRequest
      *
@@ -21911,17 +22281,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retries all data sources in failed status under a specified directory in batch.
+     * Retries all failed data sources in a specified directory.
      *
      * @remarks
-     * ## Operation description
-     * This API retrieves and retries all data sources in FAILED status under a specified enterprise knowledge base directory (including its subdirectories). The request returns immediately, and the actual retry operations are executed asynchronously in the background.
-     * - **Authentication**: In addition to basic authentication, the DEVELOPMENT_KB_MANAGE permission is required.
-     * - **Security constraints**: Only callers with the corresponding tenant and user identity are allowed access, and KB management permission is required. Administrators can initiate retries for failed resources of any user.
+     * ## Request description
+     * This API retrieves and retries all data sources in the FAILED state under a specified enterprise knowledge base directory, including its subdirectories. The request returns immediately, and the actual retry operation is executed asynchronously in the background.
+     * - **Authentication**: In addition to basic authentication, the `DEVELOPMENT_KB_MANAGE` permission is required.
+     * - **Security constraints**: Only callers with the corresponding tenant and user identity are allowed access, and KB management permissions are required. Administrators can initiate retries for failed resources of any user.
      * - **Parameters**:
-     *   - `directoryId` (required): The ID of the enterprise knowledge base directory for which to check and retry failed data sources.
-     *   - `tenantId` (optional): The tenant ID. The default tenant of the caller is used if this parameter is not specified.
-     * - **Response**: On success, the response includes the number of data sources enqueued for retry and their details.
+     *   - `directoryId` (Required): The ID of the enterprise knowledge base directory to check and retry failed data sources.
+     *   - `tenantId` (Optional): The tenant ID. By default, the default tenant of the caller is used.
+     * - **Response**: Upon success, returns the number and details of data sources that have been enqueued for retry.
      *
      * @param Request - RetryKnowledgeBaseFailedSourcesRequest
      * @param headers - map
@@ -21981,17 +22351,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Retries all data sources in failed status under a specified directory in batch.
+     * Retries all failed data sources in a specified directory.
      *
      * @remarks
-     * ## Operation description
-     * This API retrieves and retries all data sources in FAILED status under a specified enterprise knowledge base directory (including its subdirectories). The request returns immediately, and the actual retry operations are executed asynchronously in the background.
-     * - **Authentication**: In addition to basic authentication, the DEVELOPMENT_KB_MANAGE permission is required.
-     * - **Security constraints**: Only callers with the corresponding tenant and user identity are allowed access, and KB management permission is required. Administrators can initiate retries for failed resources of any user.
+     * ## Request description
+     * This API retrieves and retries all data sources in the FAILED state under a specified enterprise knowledge base directory, including its subdirectories. The request returns immediately, and the actual retry operation is executed asynchronously in the background.
+     * - **Authentication**: In addition to basic authentication, the `DEVELOPMENT_KB_MANAGE` permission is required.
+     * - **Security constraints**: Only callers with the corresponding tenant and user identity are allowed access, and KB management permissions are required. Administrators can initiate retries for failed resources of any user.
      * - **Parameters**:
-     *   - `directoryId` (required): The ID of the enterprise knowledge base directory for which to check and retry failed data sources.
-     *   - `tenantId` (optional): The tenant ID. The default tenant of the caller is used if this parameter is not specified.
-     * - **Response**: On success, the response includes the number of data sources enqueued for retry and their details.
+     *   - `directoryId` (Required): The ID of the enterprise knowledge base directory to check and retry failed data sources.
+     *   - `tenantId` (Optional): The tenant ID. By default, the default tenant of the caller is used.
+     * - **Response**: Upon success, returns the number and details of data sources that have been enqueued for retry.
      *
      * @param Request - RetryKnowledgeBaseFailedSourcesRequest
      *
@@ -22013,15 +22383,13 @@ class WinNexo extends OpenApiClient
      * Revokes a single semantic resource draft.
      *
      * @remarks
-     * Revokes a single semantic resource draft via OpenAPI (personal token only).
-     *     Business orchestration:
-     *     1. Draft domain identity verification (personal token only. Deploy/system-level tokens are rejected)
-     *        and semantic management permission verification.
-     *     2. When graphName is provided, verifies draft ownership consistency (prevents accidental cross-knowledge-graph deletion).
-     *        If the draft no longer exists, returns reverted=false (idempotent semantics, no error is reported).
+     * Revokes a single semantic resource draft through OpenAPI (personal token only).
+     *     Workflow:
+     *     1. Verifies identity in the draft domain (personal tokens only; deployment or system-level tokens are rejected) and checks semantic management permissions.
+     *     2. If graphName is provided, verifies the consistency of draft ownership to prevent accidental deletion across graphs. If the draft no longer exists, returns reverted=false (idempotent semantics, no error is reported).
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
-     *     - ERR.Robject.Global.InvalidParameter: draftChangeId does not belong to the specified knowledge graph.
+     *     - ERR.Robject.Global.InvalidParameter: The draftChangeId does not belong to the specified graph.
      *
      * @param Request - RevertGraphDraftResourceRequest
      * @param headers - map
@@ -22088,15 +22456,13 @@ class WinNexo extends OpenApiClient
      * Revokes a single semantic resource draft.
      *
      * @remarks
-     * Revokes a single semantic resource draft via OpenAPI (personal token only).
-     *     Business orchestration:
-     *     1. Draft domain identity verification (personal token only. Deploy/system-level tokens are rejected)
-     *        and semantic management permission verification.
-     *     2. When graphName is provided, verifies draft ownership consistency (prevents accidental cross-knowledge-graph deletion).
-     *        If the draft no longer exists, returns reverted=false (idempotent semantics, no error is reported).
+     * Revokes a single semantic resource draft through OpenAPI (personal token only).
+     *     Workflow:
+     *     1. Verifies identity in the draft domain (personal tokens only; deployment or system-level tokens are rejected) and checks semantic management permissions.
+     *     2. If graphName is provided, verifies the consistency of draft ownership to prevent accidental deletion across graphs. If the draft no longer exists, returns reverted=false (idempotent semantics, no error is reported).
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
-     *     - ERR.Robject.Global.InvalidParameter: draftChangeId does not belong to the specified knowledge graph.
+     *     - ERR.Robject.Global.InvalidParameter: The draftChangeId does not belong to the specified graph.
      *
      * @param Request - RevertGraphDraftResourceRequest
      *
@@ -22115,16 +22481,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Revokes the usage permissions of a user or user group on a digital human.
+     * Revokes the permissions of users or user groups to use a digital employee.
      *
      * @remarks
-     * Revokes the usage permissions of a user or user group on a specified digital human.
+     * Revokes the permissions of users or user groups to use a specified digital employee.
      *     Business logic:
-     *     1. Constructs an AuthContext from identity.
-     *     2. Performs mutual exclusion validation on the request body: either userIds or userGroupIds must be specified.
-     *     3. Delegates to AgentAuthorizationAuthorizedService.revoke_authorization for execution.
-     *     4. Pre-validation: MANAGE permission + agent existence check (performed by the AuthorizedService layer, which authenticates before exposing existence).
-     *     5. After direct user authorization is revoked, the user may still have access through user group authorization.
+     *     1. Construct an AuthContext from the identity.
+     *     2. Perform mutually exclusive validation on the request body: specify either userIds or userGroupIds.
+     *     3. Delegate the execution to AgentAuthorizationAuthorizedService.revoke_authorization.
+     *     4. Perform pre-validation: check the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
+     *     5. After the direct authorization of a user is revoked, the user may still retain authorization through a user group.
      *
      * @param tmpReq - RevokeAgentUsersRequest
      * @param headers - map
@@ -22202,16 +22568,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Revokes the usage permissions of a user or user group on a digital human.
+     * Revokes the permissions of users or user groups to use a digital employee.
      *
      * @remarks
-     * Revokes the usage permissions of a user or user group on a specified digital human.
+     * Revokes the permissions of users or user groups to use a specified digital employee.
      *     Business logic:
-     *     1. Constructs an AuthContext from identity.
-     *     2. Performs mutual exclusion validation on the request body: either userIds or userGroupIds must be specified.
-     *     3. Delegates to AgentAuthorizationAuthorizedService.revoke_authorization for execution.
-     *     4. Pre-validation: MANAGE permission + agent existence check (performed by the AuthorizedService layer, which authenticates before exposing existence).
-     *     5. After direct user authorization is revoked, the user may still have access through user group authorization.
+     *     1. Construct an AuthContext from the identity.
+     *     2. Perform mutually exclusive validation on the request body: specify either userIds or userGroupIds.
+     *     3. Delegate the execution to AgentAuthorizationAuthorizedService.revoke_authorization.
+     *     4. Perform pre-validation: check the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
+     *     5. After the direct authorization of a user is revoked, the user may still retain authorization through a user group.
      *
      * @param Request - RevokeAgentUsersRequest
      *
@@ -22230,16 +22596,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Asynchronously triggers skill execution and immediately returns a RunId.
+     * Triggers the asynchronous execution of a skill and immediately returns the run ID.
      *
      * @remarks
      * ## Request description
-     * This operation supports only asynchronous mode. After submission, the operation immediately returns a `RunId` and `Status=Running`. The client polls for the final result by calling `GetSkillRun`.
-     * - **TenantId**: An optional common parameter that the gateway passes through to the backend header.
-     * - **SkillCode** / **SkillName**: Specify one of the two parameters. SkillCode takes priority. If SkillName is not unique, `ERR.SkillHub.SkillNameAmbiguous` is returned.
-     * - **Arguments**: Required. The skill input parameter object. The structure is described by the inputConfig returned by `GetSkill`.
-     * - **ClientToken**: An optional idempotency key. In the current version, this value is only recorded in the task metadata and is not used for strict idempotency deduplication.
-     * Note: Synchronous mode (Async=false), Stream, and CallbackUrl are not supported in the first release and will be available in later versions.
+     * This operation supports only the asynchronous mode. After a request is submitted, the system immediately returns `RunId` and `Status=Running`. The client polls for the final result by using `GetSkillRun`.
+     * - **TenantId**: an optional common parameter. The gateway passes this parameter through to the backend header.
+     * - **SkillCode** or **SkillName**: specify one of the two parameters. **SkillCode** takes precedence. If **SkillName** is not unique, `ERR.SkillHub.SkillNameAmbiguous` is returned.
+     * - **Arguments**: required. The input parameter object of the skill. The structure is described by the inputConfig returned by `GetSkill`.
+     * - **ClientToken**: an optional idempotency key. In the current version, this parameter is only recorded in the task metadata and is not used for strict idempotent deduplication.
+     * Note: The synchronous mode (Async=false), Stream, and CallbackUrl are not supported in the first phase and will be available in subsequent versions.
      *
      * @param tmpReq - RunSkillRequest
      * @param headers - map
@@ -22325,16 +22691,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Asynchronously triggers skill execution and immediately returns a RunId.
+     * Triggers the asynchronous execution of a skill and immediately returns the run ID.
      *
      * @remarks
      * ## Request description
-     * This operation supports only asynchronous mode. After submission, the operation immediately returns a `RunId` and `Status=Running`. The client polls for the final result by calling `GetSkillRun`.
-     * - **TenantId**: An optional common parameter that the gateway passes through to the backend header.
-     * - **SkillCode** / **SkillName**: Specify one of the two parameters. SkillCode takes priority. If SkillName is not unique, `ERR.SkillHub.SkillNameAmbiguous` is returned.
-     * - **Arguments**: Required. The skill input parameter object. The structure is described by the inputConfig returned by `GetSkill`.
-     * - **ClientToken**: An optional idempotency key. In the current version, this value is only recorded in the task metadata and is not used for strict idempotency deduplication.
-     * Note: Synchronous mode (Async=false), Stream, and CallbackUrl are not supported in the first release and will be available in later versions.
+     * This operation supports only the asynchronous mode. After a request is submitted, the system immediately returns `RunId` and `Status=Running`. The client polls for the final result by using `GetSkillRun`.
+     * - **TenantId**: an optional common parameter. The gateway passes this parameter through to the backend header.
+     * - **SkillCode** or **SkillName**: specify one of the two parameters. **SkillCode** takes precedence. If **SkillName** is not unique, `ERR.SkillHub.SkillNameAmbiguous` is returned.
+     * - **Arguments**: required. The input parameter object of the skill. The structure is described by the inputConfig returned by `GetSkill`.
+     * - **ClientToken**: an optional idempotency key. In the current version, this parameter is only recorded in the task metadata and is not used for strict idempotent deduplication.
+     * Note: The synchronous mode (Async=false), Stream, and CallbackUrl are not supported in the first phase and will be available in subsequent versions.
      *
      * @param Request - RunSkillRequest
      *
@@ -22353,23 +22719,20 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Batch saves personal semantic drafts.
+     * Saves personal semantic drafts in batches.
      *
      * @remarks
-     * Batch saves personal semantic drafts through OpenAPI (personal token only).
+     * Saves personal semantic drafts in batches through OpenAPI (personal tokens only).
      *     Business orchestration:
-     *     1. Draft domain identity verification (personal token only; deployment/system-level tokens are rejected)
-     *        and semantic management permission verification.
-     *     2. saveMode dispatch: FULL_YAML (default) performs full-graph YAML differential save,
-     *        including invalidated draft discard and order collection write permission verification.
-     *        PARTIAL_YAML performs partial YAML save scoped by draftChangeIds.
-     *     3. The diff baseline is always read from the online active version by the backend (the base input parameter is not trusted).
+     *     1. Identity verification in the draft domain (only personal tokens are allowed, and deployment or system-level tokens are rejected) and permission verification for semantic management.
+     *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph, including discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
+     *     3. The diff baseline is always read from the online active version by the backend (the input base parameter is not trusted).
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
-     *     - ERR.Robject.Global.InvalidParameter: Invalid saveMode / draftChangeIds not provided for PARTIAL_YAML.
-     *     - ERR.GraphSchema.*: Graph does not exist / YAML structure validation failed / Custom physical table contract is invalid.
-     *     - ERR.Robject.Global.BusinessStateConflict: Related resources are being published.
-     *     - ERR.Robject.Permission.*: Order collection write permission verification failed.
+     *     - ERR.Robject.Global.InvalidParameter: The saveMode parameter is invalid, or draftChangeIds is not provided for PARTIAL_YAML.
+     *     - ERR.GraphSchema.*: The graph does not exist, YAML structure verification fails, or the self-managed physical table contract is invalid.
+     *     - ERR.Robject.Global.BusinessStateConflict: The involved resources are being published.
+     *     - ERR.Robject.Permission.*: Write permission verification for the order collection fails.
      *
      * @param tmpReq - SaveGraphDraftBatchDefineRequest
      * @param headers - map
@@ -22447,23 +22810,20 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Batch saves personal semantic drafts.
+     * Saves personal semantic drafts in batches.
      *
      * @remarks
-     * Batch saves personal semantic drafts through OpenAPI (personal token only).
+     * Saves personal semantic drafts in batches through OpenAPI (personal tokens only).
      *     Business orchestration:
-     *     1. Draft domain identity verification (personal token only; deployment/system-level tokens are rejected)
-     *        and semantic management permission verification.
-     *     2. saveMode dispatch: FULL_YAML (default) performs full-graph YAML differential save,
-     *        including invalidated draft discard and order collection write permission verification.
-     *        PARTIAL_YAML performs partial YAML save scoped by draftChangeIds.
-     *     3. The diff baseline is always read from the online active version by the backend (the base input parameter is not trusted).
+     *     1. Identity verification in the draft domain (only personal tokens are allowed, and deployment or system-level tokens are rejected) and permission verification for semantic management.
+     *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph, including discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
+     *     3. The diff baseline is always read from the online active version by the backend (the input base parameter is not trusted).
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
-     *     - ERR.Robject.Global.InvalidParameter: Invalid saveMode / draftChangeIds not provided for PARTIAL_YAML.
-     *     - ERR.GraphSchema.*: Graph does not exist / YAML structure validation failed / Custom physical table contract is invalid.
-     *     - ERR.Robject.Global.BusinessStateConflict: Related resources are being published.
-     *     - ERR.Robject.Permission.*: Order collection write permission verification failed.
+     *     - ERR.Robject.Global.InvalidParameter: The saveMode parameter is invalid, or draftChangeIds is not provided for PARTIAL_YAML.
+     *     - ERR.GraphSchema.*: The graph does not exist, YAML structure verification fails, or the self-managed physical table contract is invalid.
+     *     - ERR.Robject.Global.BusinessStateConflict: The involved resources are being published.
+     *     - ERR.Robject.Permission.*: Write permission verification for the order collection fails.
      *
      * @param Request - SaveGraphDraftBatchDefineRequest
      *
@@ -22485,17 +22845,15 @@ class WinNexo extends OpenApiClient
      * Saves a single semantic resource draft.
      *
      * @remarks
-     * Saves a single semantic resource draft through OpenAPI (personal token only).
+     * Saves a single semantic resource draft (personal token only).
      *     Business orchestration:
-     *     1. Draft domain identity verification (personal token only; deployment/system-level tokens are rejected)
-     *        and semantic management permission verification.
-     *     2. Delegates to the personal draft service for saving (source is fixed YAML). The underlying layer includes resource-level write permission verification.
-     *        If the content is identical to the online version, the database write is skipped and the summary field returns null.
+     *     1. Verifies the draft domain identity (only personal tokens are supported; deployment or system-level tokens are rejected) and semantic management permissions.
+     *     2. Delegates the save operation to the personal draft service (the source is fixed to YAML), which includes underlying resource-level write permission verification. If the content is identical to the online version, the database write is skipped, and the summary field returns null.
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
-     *     - ERR.Robject.Global.InvalidParameter: The resourceType/elementType combination is invalid.
+     *     - ERR.Robject.Global.InvalidParameter: The resourceType or elementType combination is invalid.
      *     - ERR.GraphSchema.*: The graph does not exist, or resource naming and ownership verification failed.
-     *     - ERR.Robject.Global.ResourceNotFound: The resource does not exist or other underlying verification failed.
+     *     - ERR.Robject.Global.ResourceNotFound: The resource does not exist, or other underlying verification failed.
      *
      * @param Request - SaveGraphDraftResourceRequest
      * @param headers - map
@@ -22574,17 +22932,15 @@ class WinNexo extends OpenApiClient
      * Saves a single semantic resource draft.
      *
      * @remarks
-     * Saves a single semantic resource draft through OpenAPI (personal token only).
+     * Saves a single semantic resource draft (personal token only).
      *     Business orchestration:
-     *     1. Draft domain identity verification (personal token only; deployment/system-level tokens are rejected)
-     *        and semantic management permission verification.
-     *     2. Delegates to the personal draft service for saving (source is fixed YAML). The underlying layer includes resource-level write permission verification.
-     *        If the content is identical to the online version, the database write is skipped and the summary field returns null.
+     *     1. Verifies the draft domain identity (only personal tokens are supported; deployment or system-level tokens are rejected) and semantic management permissions.
+     *     2. Delegates the save operation to the personal draft service (the source is fixed to YAML), which includes underlying resource-level write permission verification. If the content is identical to the online version, the database write is skipped, and the summary field returns null.
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
-     *     - ERR.Robject.Global.InvalidParameter: The resourceType/elementType combination is invalid.
+     *     - ERR.Robject.Global.InvalidParameter: The resourceType or elementType combination is invalid.
      *     - ERR.GraphSchema.*: The graph does not exist, or resource naming and ownership verification failed.
-     *     - ERR.Robject.Global.ResourceNotFound: The resource does not exist or other underlying verification failed.
+     *     - ERR.Robject.Global.ResourceNotFound: The resource does not exist, or other underlying verification failed.
      *
      * @param Request - SaveGraphDraftResourceRequest
      *
@@ -22603,16 +22959,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Saves group outputs in batches to the collaboration group repository.
+     * Saves group deliverables to the collaboration group materials in batches.
      *
      * @remarks
      * ## Request description
-     * - Saves specified group outputs to the repository directory of the same collaboration group.
-     * - Supports two modes: `link` (maintains output association) and `copy` (creates an independent snapshot).
-     * - The caller must be a platform user and a member of the target group. The caller can archive group outputs visible to them, including outputs created by other members.
-     * - If `directoryId` is not specified, the default repository directory of the target group is used.
-     * - A maximum of 50 outputs can be processed per batch. All entries are validated before saving. If any entry does not exist, is not visible, or cannot be operated on, the entire batch fails.
-     * - After unified validation passes, entries are saved one by one. The response results maintain the same order as `itemIds`. A failure of a single entry does not affect other entries.
+     * - Saves specified group deliverables to the materials directory of the same collaboration group.
+     * - Supports two modes: link (maintains deliverable association) and copy (creates an independent snapshot).
+     * - The caller must be a platform user and a member of the target group. The caller can archive group deliverables visible to them, including those created by other members.
+     * - If directoryId is not specified, the default materials directory of the target group is used.
+     * - A single batch can process up to 50 deliverables. All items are validated together before saving. If any item does not exist, is invisible, or cannot be operated on, the entire batch fails.
+     * - After passing the unified validation, items are saved one by one. The response results maintain the same order as itemIds. The failure of a single item does not affect other items.
      *
      * @param tmpReq - SaveGroupOutputFileToGroupResourceRequest
      * @param headers - map
@@ -22690,16 +23046,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Saves group outputs in batches to the collaboration group repository.
+     * Saves group deliverables to the collaboration group materials in batches.
      *
      * @remarks
      * ## Request description
-     * - Saves specified group outputs to the repository directory of the same collaboration group.
-     * - Supports two modes: `link` (maintains output association) and `copy` (creates an independent snapshot).
-     * - The caller must be a platform user and a member of the target group. The caller can archive group outputs visible to them, including outputs created by other members.
-     * - If `directoryId` is not specified, the default repository directory of the target group is used.
-     * - A maximum of 50 outputs can be processed per batch. All entries are validated before saving. If any entry does not exist, is not visible, or cannot be operated on, the entire batch fails.
-     * - After unified validation passes, entries are saved one by one. The response results maintain the same order as `itemIds`. A failure of a single entry does not affect other entries.
+     * - Saves specified group deliverables to the materials directory of the same collaboration group.
+     * - Supports two modes: link (maintains deliverable association) and copy (creates an independent snapshot).
+     * - The caller must be a platform user and a member of the target group. The caller can archive group deliverables visible to them, including those created by other members.
+     * - If directoryId is not specified, the default materials directory of the target group is used.
+     * - A single batch can process up to 50 deliverables. All items are validated together before saving. If any item does not exist, is invisible, or cannot be operated on, the entire batch fails.
+     * - After passing the unified validation, items are saved one by one. The response results maintain the same order as itemIds. The failure of a single item does not affect other items.
      *
      * @param Request - SaveGroupOutputFileToGroupResourceRequest
      *
@@ -22718,16 +23074,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Batch saves group outputs to the personal knowledge base of the current operator.
+     * Saves group deliverables in batches to the personal knowledge base of the current operator.
      *
      * @remarks
-     * ## Operation description
-     * - Saves specified group outputs to the personal knowledge base of the current operator.
-     * - Two modes are supported: `link` (maintains the association with the output) and `copy` (creates an independent snapshot).
-     * - The caller must be a member of the target group who is associated with a platform user. Regular members can archive only outputs they created. Group administrators can archive visible outputs of other members. The personal ownership is always derived from the gateway authentication identity.
-     * - If `directoryId` is not specified, the default personal directory of the current operator is used.
-     * - A maximum of 50 outputs can be processed per batch. All entries are validated before saving. If any entry does not exist, is not visible, or cannot be operated on, the entire batch fails.
-     * - After unified validation passes, entries are saved one by one. The response results maintain the same order as `itemIds`. A failure to save a single entry does not affect other entries.
+     * ## Request description
+     * - Saves the specified group deliverables to the personal knowledge base of the current operator.
+     * - Supports two modes: link (maintains deliverable association) and copy (creates an independent snapshot).
+     * - The caller must be a member of the target group associated with a platform user. Regular members can only archive deliverables they created. Group administrators can archive deliverables created by other members that are visible to them. Personal ownership is always determined by the gateway authentication identity.
+     * - If directoryId is not provided, the default personal directory of the current operator is used.
+     * - A single batch can process up to 50 deliverables. All entries are validated together before saving. If any entry does not exist, is invisible, or cannot be operated on, the entire batch fails.
+     * - After passing the unified validation, entries are saved one by one. The response results maintain the same order as itemIds. The failure of a single entry does not affect other entries.
      *
      * @param tmpReq - SaveGroupOutputFileToPersonalResourceRequest
      * @param headers - map
@@ -22805,16 +23161,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Batch saves group outputs to the personal knowledge base of the current operator.
+     * Saves group deliverables in batches to the personal knowledge base of the current operator.
      *
      * @remarks
-     * ## Operation description
-     * - Saves specified group outputs to the personal knowledge base of the current operator.
-     * - Two modes are supported: `link` (maintains the association with the output) and `copy` (creates an independent snapshot).
-     * - The caller must be a member of the target group who is associated with a platform user. Regular members can archive only outputs they created. Group administrators can archive visible outputs of other members. The personal ownership is always derived from the gateway authentication identity.
-     * - If `directoryId` is not specified, the default personal directory of the current operator is used.
-     * - A maximum of 50 outputs can be processed per batch. All entries are validated before saving. If any entry does not exist, is not visible, or cannot be operated on, the entire batch fails.
-     * - After unified validation passes, entries are saved one by one. The response results maintain the same order as `itemIds`. A failure to save a single entry does not affect other entries.
+     * ## Request description
+     * - Saves the specified group deliverables to the personal knowledge base of the current operator.
+     * - Supports two modes: link (maintains deliverable association) and copy (creates an independent snapshot).
+     * - The caller must be a member of the target group associated with a platform user. Regular members can only archive deliverables they created. Group administrators can archive deliverables created by other members that are visible to them. Personal ownership is always determined by the gateway authentication identity.
+     * - If directoryId is not provided, the default personal directory of the current operator is used.
+     * - A single batch can process up to 50 deliverables. All entries are validated together before saving. If any entry does not exist, is invisible, or cannot be operated on, the entire batch fails.
+     * - After passing the unified validation, entries are saved one by one. The response results maintain the same order as itemIds. The failure of a single entry does not affect other entries.
      *
      * @param Request - SaveGroupOutputFileToPersonalResourceRequest
      *
@@ -22833,17 +23189,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Saves output details in batches as personal resources. Supports link or copy mode.
+     * Saves a batch of output details as personal resources, supporting link or copy modes.
      *
      * @remarks
-     * ## Operation description
+     * ## Request description
      * - This API saves a batch of output details as personal resources for a user.
-     * - Two save modes are supported: `link` and `copy`. When `link` is selected, edits to the output are synchronized to the resource. When `copy` is selected, a snapshot is created with no limit on the number of copies.
-     * - `tenant_id` and `user_id` are derived only from the authenticated identity.
-     * - If the `operating_object` values within the batch are inconsistent and `directoryId` is not specified, the entire batch fails with a pre-check error.
-     * - The processing result of a single record does not affect other records. Failure information for individual records is returned in the response.
-     * - A maximum of 50 records are supported per batch operation.
-     * - Batch-level pre-check failures are returned in a POP-compatible error format by the global exception middleware.
+     * - Two save modes are supported: `link` and `copy`. If `link` is selected, edits to the output are synchronized to the resource. If `copy` is selected, a snapshot is created with no limit on the number of copies.
+     * - The `tenant_id` and `user_id` are derived exclusively from the authenticated identity.
+     * - If the `operating_object` values in the batch are inconsistent and `directoryId` is not provided, the entire batch request fails upfront.
+     * - The processing result of a single record does not affect the results of other records. Failure information for individual records is returned in the response.
+     * - A batch operation supports up to 50 records.
+     * - For upfront failures of the entire batch, the global exception middleware returns a POP-compatible error format.
      *
      * @param tmpReq - SaveOutputFileToResourceRequest
      * @param headers - map
@@ -22917,17 +23273,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Saves output details in batches as personal resources. Supports link or copy mode.
+     * Saves a batch of output details as personal resources, supporting link or copy modes.
      *
      * @remarks
-     * ## Operation description
+     * ## Request description
      * - This API saves a batch of output details as personal resources for a user.
-     * - Two save modes are supported: `link` and `copy`. When `link` is selected, edits to the output are synchronized to the resource. When `copy` is selected, a snapshot is created with no limit on the number of copies.
-     * - `tenant_id` and `user_id` are derived only from the authenticated identity.
-     * - If the `operating_object` values within the batch are inconsistent and `directoryId` is not specified, the entire batch fails with a pre-check error.
-     * - The processing result of a single record does not affect other records. Failure information for individual records is returned in the response.
-     * - A maximum of 50 records are supported per batch operation.
-     * - Batch-level pre-check failures are returned in a POP-compatible error format by the global exception middleware.
+     * - Two save modes are supported: `link` and `copy`. If `link` is selected, edits to the output are synchronized to the resource. If `copy` is selected, a snapshot is created with no limit on the number of copies.
+     * - The `tenant_id` and `user_id` are derived exclusively from the authenticated identity.
+     * - If the `operating_object` values in the batch are inconsistent and `directoryId` is not provided, the entire batch request fails upfront.
+     * - The processing result of a single record does not affect the results of other records. Failure information for individual records is returned in the response.
+     * - A batch operation supports up to 50 records.
+     * - For upfront failures of the entire batch, the global exception middleware returns a POP-compatible error format.
      *
      * @param Request - SaveOutputFileToResourceRequest
      *
@@ -23039,12 +23395,12 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Searches for DingTalk group chats in the Winnexo lightweight workspace.
+     * Searches DingTalk group chats in the Winnexo lightweight workspace.
      *
      * @remarks
      * ## Request description
-     * - Available only for the Winnexo lightweight workspace.
-     * - Searches for DingTalk group chats visible to the current platform user by keyword in a paginated manner.
+     * - Only for use in the Winnexo lightweight workspace.
+     * - Searches DingTalk group chats visible to the current platform user by keyword with pagination.
      * - The response does not include DWS raw objects.
      *
      * @param Request - SearchAliDingGroupChatsRequest
@@ -23117,12 +23473,12 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Searches for DingTalk group chats in the Winnexo lightweight workspace.
+     * Searches DingTalk group chats in the Winnexo lightweight workspace.
      *
      * @remarks
      * ## Request description
-     * - Available only for the Winnexo lightweight workspace.
-     * - Searches for DingTalk group chats visible to the current platform user by keyword in a paginated manner.
+     * - Only for use in the Winnexo lightweight workspace.
+     * - Searches DingTalk group chats visible to the current platform user by keyword with pagination.
      * - The response does not include DWS raw objects.
      *
      * @param Request - SearchAliDingGroupChatsRequest
@@ -23691,7 +24047,7 @@ class WinNexo extends OpenApiClient
      * Sends a user message to a work item topic.
      *
      * @remarks
-     * Sends a text message to an existing free exploration session within the current tenant and specified collaboration space. Returns a message submission receipt immediately, and the AI reply is generated asynchronously in the background. The caller must be associated with a platform user and have the permission to send messages to topics. You must specify at least one of workItemId and conversationId. If both are specified, they must point to the same session. This operation does not create a new session and does not support workflow node topics or Master topics.
+     * Sends a text message to an existing free exploration session within the current tenant and a specified collaboration space. Returns a message submission receipt immediately, and the AI reply is generated asynchronously in the background. The caller must be associated with a platform user and have the permission to send messages to topics. You must specify at least one of workItemId and conversationId. If both are specified, they must point to the same session. This operation does not create a new session and does not support workflow node topics or Master topics.
      *
      * @param Request - SendWorkItemMessageRequest
      * @param headers - map
@@ -23766,7 +24122,7 @@ class WinNexo extends OpenApiClient
      * Sends a user message to a work item topic.
      *
      * @remarks
-     * Sends a text message to an existing free exploration session within the current tenant and specified collaboration space. Returns a message submission receipt immediately, and the AI reply is generated asynchronously in the background. The caller must be associated with a platform user and have the permission to send messages to topics. You must specify at least one of workItemId and conversationId. If both are specified, they must point to the same session. This operation does not create a new session and does not support workflow node topics or Master topics.
+     * Sends a text message to an existing free exploration session within the current tenant and a specified collaboration space. Returns a message submission receipt immediately, and the AI reply is generated asynchronously in the background. The caller must be associated with a platform user and have the permission to send messages to topics. You must specify at least one of workItemId and conversationId. If both are specified, they must point to the same session. This operation does not create a new session and does not support workflow node topics or Master topics.
      *
      * @param Request - SendWorkItemMessageRequest
      *
@@ -23993,10 +24349,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * The storage management administrator updates the Settings for the effective version of a workflow template. Only versions that you commit are allowed, and each template can have only one effective version. Before taking effect, the version is revalidated against the current workspace members, digital employees, and capabilities. Existing work items use their own snapshots to execute and remain unaffected.
+     * Configures the Settings for the effective version of a workflow template for the storage management administrator. Only versions you commit are allowed, and each template can have only one effective version. Before the version takes effect, it is revalidated against the current workspace members, digital employees, and capabilities. Existing work items use their own snapshots when they execute and remain unaffected.
      *
      * @remarks
-     * The storage management administrator updates the Settings for the effective version of a workflow template. Only versions that you commit are allowed, and each template can have only one effective version. Before taking effect, the version is revalidated against the current workspace members, digital employees, and capabilities. Existing work items use their own snapshots to execute and remain unaffected.
+     * The storage management administrator configures the Settings for the effective version of a workflow template. Only versions you commit are allowed, and each template can have only one effective version. Before the version takes effect, it is revalidated against the current workspace members, digital employees, and capabilities. Existing work items use their own snapshots when they execute and remain unaffected.
      *
      * @param Request - SetWorkflowTemplateEffectiveVersionRequest
      * @param headers - map
@@ -24064,10 +24420,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * The storage management administrator updates the Settings for the effective version of a workflow template. Only versions that you commit are allowed, and each template can have only one effective version. Before taking effect, the version is revalidated against the current workspace members, digital employees, and capabilities. Existing work items use their own snapshots to execute and remain unaffected.
+     * Configures the Settings for the effective version of a workflow template for the storage management administrator. Only versions you commit are allowed, and each template can have only one effective version. Before the version takes effect, it is revalidated against the current workspace members, digital employees, and capabilities. Existing work items use their own snapshots when they execute and remain unaffected.
      *
      * @remarks
-     * The storage management administrator updates the Settings for the effective version of a workflow template. Only versions that you commit are allowed, and each template can have only one effective version. Before taking effect, the version is revalidated against the current workspace members, digital employees, and capabilities. Existing work items use their own snapshots to execute and remain unaffected.
+     * The storage management administrator configures the Settings for the effective version of a workflow template. Only versions you commit are allowed, and each template can have only one effective version. Before the version takes effect, it is revalidated against the current workspace members, digital employees, and capabilities. Existing work items use their own snapshots when they execute and remain unaffected.
      *
      * @param Request - SetWorkflowTemplateEffectiveVersionRequest
      *
@@ -24163,10 +24519,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Subscribes to a conversation message stream.
+     * Subscribes to the session message stream.
      *
      * @remarks
-     * Subscribes to a conversation message stream.
+     * Subscribes to the session message stream.
      *
      * @param Request - StreamChatMessageRequest
      * @param headers - map
@@ -24238,10 +24594,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Subscribes to a conversation message stream.
+     * Subscribes to the session message stream.
      *
      * @remarks
-     * Subscribes to a conversation message stream.
+     * Subscribes to the session message stream.
      *
      * @param Request - StreamChatMessageRequest
      * @param headers - map
@@ -24300,10 +24656,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Subscribes to a conversation message stream.
+     * Subscribes to the session message stream.
      *
      * @remarks
-     * Subscribes to a conversation message stream.
+     * Subscribes to the session message stream.
      *
      * @param Request - StreamChatMessageRequest
      *
@@ -24323,10 +24679,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Submits the answers for a to-do task.
+     * Submits answers to a to-do task.
      *
      * @remarks
-     * Submits the answers for a to-do task. If the same user submits the answers repeatedly, the operation is idempotent and returns the first result. If another user completes the task first, a 409 AlreadyCompleted error is returned.
+     * Submits answers to a to-do task. Repeated submissions by the same user are idempotent and return the first result. If another user completes the task first, a 409 AlreadyCompleted error is returned.
      *
      * @param tmpReq - SubmitTodoRequest
      * @param headers - map
@@ -24396,10 +24752,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Submits the answers for a to-do task.
+     * Submits answers to a to-do task.
      *
      * @remarks
-     * Submits the answers for a to-do task. If the same user submits the answers repeatedly, the operation is idempotent and returns the first result. If another user completes the task first, a 409 AlreadyCompleted error is returned.
+     * Submits answers to a to-do task. Repeated submissions by the same user are idempotent and return the first result. If another user completes the task first, a 409 AlreadyCompleted error is returned.
      *
      * @param Request - SubmitTodoRequest
      *
@@ -24418,17 +24774,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Pushes organizational structure synchronization.
+     * Pushes organization structure synchronization.
      *
      * @remarks
-     * Accepts a department tree and member relationships pushed from the client and creates an asynchronous synchronization task.
+     * Receives the department tree and member relationships pushed by the client and creates an asynchronous synchronization task.
      *     Processing flow:
-     *     1. Validates platformType (only saml, oauth2, or custom are allowed).
-     *     2. Validates data volume limits (departments + members <= 50000).
+     *     1. Validates platformType (only saml, oauth2, and custom are allowed).
+     *     2. Validates the data volume limit (departments + members <= 50000).
      *     3. Validates the compatibility between syncMembers and platformType.
-     *     4. SAML/OAuth2 scenario: Parses or automatically derives ssoSettingsId.
-     *     5. Custom scenario: Validates that corpId has been registered through createCustomOrg.
-     *     6. Delegates to OrgSyncAuthorizedService to create the task (which includes permission verification).
+     *     4. SAML/OAuth2 scenarios: parses or automatically derives ssoSettingsId.
+     *     5. Custom scenario: validates that corpId is registered through createCustomOrg.
+     *     6. Delegates task creation to OrgSyncAuthorizedService (includes permission validation).
      *     7. Returns taskId for polling.
      *
      * @param tmpReq - SyncOrgStructureRequest
@@ -24519,17 +24875,17 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Pushes organizational structure synchronization.
+     * Pushes organization structure synchronization.
      *
      * @remarks
-     * Accepts a department tree and member relationships pushed from the client and creates an asynchronous synchronization task.
+     * Receives the department tree and member relationships pushed by the client and creates an asynchronous synchronization task.
      *     Processing flow:
-     *     1. Validates platformType (only saml, oauth2, or custom are allowed).
-     *     2. Validates data volume limits (departments + members <= 50000).
+     *     1. Validates platformType (only saml, oauth2, and custom are allowed).
+     *     2. Validates the data volume limit (departments + members <= 50000).
      *     3. Validates the compatibility between syncMembers and platformType.
-     *     4. SAML/OAuth2 scenario: Parses or automatically derives ssoSettingsId.
-     *     5. Custom scenario: Validates that corpId has been registered through createCustomOrg.
-     *     6. Delegates to OrgSyncAuthorizedService to create the task (which includes permission verification).
+     *     4. SAML/OAuth2 scenarios: parses or automatically derives ssoSettingsId.
+     *     5. Custom scenario: validates that corpId is registered through createCustomOrg.
+     *     6. Delegates task creation to OrgSyncAuthorizedService (includes permission validation).
      *     7. Returns taskId for polling.
      *
      * @param Request - SyncOrgStructureRequest
@@ -24647,14 +25003,14 @@ class WinNexo extends OpenApiClient
      * @remarks
      * ## Request description
      * - **Precheck**:
-     *   1. When adding a follow: The system checks whether the primary object is already followed to prevent duplicates, and authenticates that the primary object exists.
-     *   2. When unfollowing: This is an idempotent operation. Regardless of whether the user has previously followed the object, `success=true` is returned.
-     * - **Security**: Three authentication methods are supported: AK, BearerToken, and APP.
-     * - **Request frequency limit**: A maximum of 100 requests can be send per second.
-     * - **Response log**: The response log record feature is enabled.
-     * - **Tenant relevance**: This API is associated with a specific tenant. The tenant ID of the invoker is used by default.
+     *   1. When adding a follow: The system checks whether the primary object is already followed to prevent duplicates, and authenticates whether the primary object exists.
+     *   2. When unfollowing: This is an idempotent operation. It returns `success=true` regardless of whether the user previously followed the object.
+     * - **Security**: Supports three authentication methods: AK, BearerToken, and APP.
+     * - **Request frequency limit**: You can send a maximum of 100 requests per second.
+     * - **Response logging**: Enables the response log record feature.
+     * - **Tenant relevance**: This API is associated with a specific tenant and uses the tenant ID of the user who invokes the API by default.
      * - **Operation type**: Write operation.
-     * - **Backend service**: Requests are forwarded to an internal service for processing. The timeout period is 3 seconds.
+     * - **Backend service**: Requests are forwarded to an internal service for processing with a timeout of 3 seconds.
      *
      * @param tmpReq - TogglePrimaryObjectFavoriteRequest
      * @param headers - map
@@ -24737,14 +25093,14 @@ class WinNexo extends OpenApiClient
      * @remarks
      * ## Request description
      * - **Precheck**:
-     *   1. When adding a follow: The system checks whether the primary object is already followed to prevent duplicates, and authenticates that the primary object exists.
-     *   2. When unfollowing: This is an idempotent operation. Regardless of whether the user has previously followed the object, `success=true` is returned.
-     * - **Security**: Three authentication methods are supported: AK, BearerToken, and APP.
-     * - **Request frequency limit**: A maximum of 100 requests can be send per second.
-     * - **Response log**: The response log record feature is enabled.
-     * - **Tenant relevance**: This API is associated with a specific tenant. The tenant ID of the invoker is used by default.
+     *   1. When adding a follow: The system checks whether the primary object is already followed to prevent duplicates, and authenticates whether the primary object exists.
+     *   2. When unfollowing: This is an idempotent operation. It returns `success=true` regardless of whether the user previously followed the object.
+     * - **Security**: Supports three authentication methods: AK, BearerToken, and APP.
+     * - **Request frequency limit**: You can send a maximum of 100 requests per second.
+     * - **Response logging**: Enables the response log record feature.
+     * - **Tenant relevance**: This API is associated with a specific tenant and uses the tenant ID of the user who invokes the API by default.
      * - **Operation type**: Write operation.
-     * - **Backend service**: Requests are forwarded to an internal service for processing. The timeout period is 3 seconds.
+     * - **Backend service**: Requests are forwarded to an internal service for processing with a timeout of 3 seconds.
      *
      * @param Request - TogglePrimaryObjectFavoriteRequest
      *
@@ -24767,14 +25123,14 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * This API performs automatic speech recognition (ASR) and uses the **file transfer upload** mode (`fileTransfer`). Audio files are not transmitted in the request body. Instead, they are first uploaded to Object Storage Service (OSS). The OSS URL is then passed to the backend through the `FileUrl` request parameter. The backend retrieves the audio bytes from the URL and calls the ASR model to transcribe the audio into text.
+     * This API is used for automatic speech recognition (ASR) and adopts the **file transfer upload** mode (`fileTransfer`). Audio files are not transmitted through the request body of this API. Instead, they are first uploaded to Object Storage Service (OSS), and then the OSS URL is passed to the backend through the `FileUrl` request parameter. The backend retrieves the audio bytes from the URL and calls the ASR model to transcribe the audio into text.
      * ### Call methods
-     * - **Recommended**: Use the `TranscribeChatVoiceAdvance` method generated by the SDK and pass in the local audio file stream. The SDK automatically completes the transfer upload and populates the `FileUrl` parameter.
-     * - **Direct upload**: Upload the audio file to an OSS URL that is accessible by the server. Then, call this API directly and pass in the `FileUrl` parameter.
+     * - **Recommended**: Use the `TranscribeChatVoiceAdvance` method generated by the SDK and pass the local audio file stream. The SDK automatically completes the transfer upload and populates the `FileUrl` parameter.
+     * - **Direct upload**: Upload the audio file to an OSS URL accessible by the server, and then directly call this API and pass the `FileUrl` parameter.
      * ### Request parameters
-     * - **FileUrl**: Required. The OSS URL of the audio file. If you use the Advance method, the SDK automatically populates this parameter. You do not need to manually assign a value.
-     * - **FileName**: Required. The original file name, including the extension, such as `meeting.mp3`. The OSS URL generated during the transfer does not contain the original file name. The backend determines the audio format based on this parameter. Therefore, you must explicitly pass it.
-     * - **ContentType**: Optional. The MIME type of the audio, such as `audio/mpeg`. If you do not pass this parameter, the format is determined based on the file name extension.
+     * - **FileUrl**: Required. The OSS URL of the audio file. When you use the Advance method, the SDK automatically populates this parameter. You do not need to manually assign a value.
+     * - **FileName**: Required. The original file name, including the extension, such as `meeting.mp3`. The OSS URL generated by the transfer upload does not contain the original file name. The backend determines the audio format based on this parameter, so it must be explicitly passed.
+     * - **ContentType**: Optional. The MIME type of the audio, such as `audio/mpeg`. If this parameter is not passed, the format is determined based on the file name extension.
      * - Supported audio formats: MP3, WAV, M4A, MP4, WebM, OGG, OGA, Opus, FLAC, and AMR. Maximum size: 25 MB.
      * ### Response parameters
      * Returns the recognized text content in the `text` field.
@@ -24855,14 +25211,14 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * This API performs automatic speech recognition (ASR) and uses the **file transfer upload** mode (`fileTransfer`). Audio files are not transmitted in the request body. Instead, they are first uploaded to Object Storage Service (OSS). The OSS URL is then passed to the backend through the `FileUrl` request parameter. The backend retrieves the audio bytes from the URL and calls the ASR model to transcribe the audio into text.
+     * This API is used for automatic speech recognition (ASR) and adopts the **file transfer upload** mode (`fileTransfer`). Audio files are not transmitted through the request body of this API. Instead, they are first uploaded to Object Storage Service (OSS), and then the OSS URL is passed to the backend through the `FileUrl` request parameter. The backend retrieves the audio bytes from the URL and calls the ASR model to transcribe the audio into text.
      * ### Call methods
-     * - **Recommended**: Use the `TranscribeChatVoiceAdvance` method generated by the SDK and pass in the local audio file stream. The SDK automatically completes the transfer upload and populates the `FileUrl` parameter.
-     * - **Direct upload**: Upload the audio file to an OSS URL that is accessible by the server. Then, call this API directly and pass in the `FileUrl` parameter.
+     * - **Recommended**: Use the `TranscribeChatVoiceAdvance` method generated by the SDK and pass the local audio file stream. The SDK automatically completes the transfer upload and populates the `FileUrl` parameter.
+     * - **Direct upload**: Upload the audio file to an OSS URL accessible by the server, and then directly call this API and pass the `FileUrl` parameter.
      * ### Request parameters
-     * - **FileUrl**: Required. The OSS URL of the audio file. If you use the Advance method, the SDK automatically populates this parameter. You do not need to manually assign a value.
-     * - **FileName**: Required. The original file name, including the extension, such as `meeting.mp3`. The OSS URL generated during the transfer does not contain the original file name. The backend determines the audio format based on this parameter. Therefore, you must explicitly pass it.
-     * - **ContentType**: Optional. The MIME type of the audio, such as `audio/mpeg`. If you do not pass this parameter, the format is determined based on the file name extension.
+     * - **FileUrl**: Required. The OSS URL of the audio file. When you use the Advance method, the SDK automatically populates this parameter. You do not need to manually assign a value.
+     * - **FileName**: Required. The original file name, including the extension, such as `meeting.mp3`. The OSS URL generated by the transfer upload does not contain the original file name. The backend determines the audio format based on this parameter, so it must be explicitly passed.
+     * - **ContentType**: Optional. The MIME type of the audio, such as `audio/mpeg`. If this parameter is not passed, the format is determined based on the file name extension.
      * - Supported audio formats: MP3, WAV, M4A, MP4, WebM, OGG, OGA, Opus, FLAC, and AMR. Maximum size: 25 MB.
      * ### Response parameters
      * Returns the recognized text content in the `text` field.
@@ -24963,7 +25319,7 @@ class WinNexo extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -24971,7 +25327,7 @@ class WinNexo extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $transcribeChatVoiceReq->fileUrl = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -24979,10 +25335,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Transfers a to-do item.
+     * Transfers a to-do task.
      *
      * @remarks
-     * Transfers a to-do item to specified users, excludes the operator from the targets, and performs atomic validation for the entire task.
+     * Transfers a to-do task to specified users. The operator is excluded from the target users, and atomic validation is performed for the entire task.
      *
      * @param tmpReq - TransferTodoRequest
      * @param headers - map
@@ -25056,10 +25412,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Transfers a to-do item.
+     * Transfers a to-do task.
      *
      * @remarks
-     * Transfers a to-do item to specified users, excludes the operator from the targets, and performs atomic validation for the entire task.
+     * Transfers a to-do task to specified users. The operator is excluded from the target users, and atomic validation is performed for the entire task.
      *
      * @param Request - TransferTodoRequest
      *
@@ -25275,16 +25631,16 @@ class WinNexo extends OpenApiClient
      * Updates the basic information of a user\\"s personal directory.
      *
      * @remarks
-     * ## Operation description
-     * This API operation updates the personal directory information of a specified user, including the name, description, and parent directory. Ensure that the directory corresponding to the provided `directoryId` exists and belongs to the current user. If the `name` or `path` of the directory is changed, the system automatically and recursively updates the paths of all subdirectories to maintain consistency. When adjusting the parent directory, ensure the validity of the new parent directory (that is, it is not the directory itself and does not cause a circular dependency).
-     * - **Security constraints**: `tenant_id` and `user_id` must be derived from the authenticated identity.
-     * - **Permission requirements**: Corresponding RAM permissions are required to perform this operation.
-     * - **Input parameters**:
-     *   - `directoryId`: Required. The unique identifier of the directory to update.
-     *   - `name`: Optional. The new directory name.
-     *   - `description`: Optional. The new directory description.
-     *   - `parentId`: Optional. The ID of the new parent directory.
-     *   - `path`: Optional. When specified, the system cascades the update to the paths of the current directory and all its subdirectories.
+     * ## Request description
+     * This API operation updates the personal directory information of a specified user, including the name, description, and parent directory. When making a request, ensure that the directory corresponding to the provided directoryId exists and belongs to the current user. Additionally, if the name or path of the directory is changed, the system automatically and recursively updates the paths of all subdirectories to maintain consistency. Note that when adjusting the parent directory, you must ensure the validity of the new parent directory. Specifically, the new parent directory cannot be the directory itself or cause a circular reference.
+     * - **Security constraints**: The tenant_id and user_id must be derived from the authenticated identity.
+     * - **Permission requirements**: Performing this operation requires the corresponding Resource Access Management (RAM) permissions.
+     * - **Request parameters**:
+     *   - directoryId: Required. The unique identifier of the directory to be updated.
+     *   - name: Optional. The new name of the directory.
+     *   - description: Optional. The new description of the directory.
+     *   - parentId: Optional. The ID of the new parent directory.
+     *   - path: Optional. If specified, the paths of the current directory and all its subdirectories are updated in a cascading manner.
      *
      * @param Request - UpdateDirectoryRequest
      * @param headers - map
@@ -25363,16 +25719,16 @@ class WinNexo extends OpenApiClient
      * Updates the basic information of a user\\"s personal directory.
      *
      * @remarks
-     * ## Operation description
-     * This API operation updates the personal directory information of a specified user, including the name, description, and parent directory. Ensure that the directory corresponding to the provided `directoryId` exists and belongs to the current user. If the `name` or `path` of the directory is changed, the system automatically and recursively updates the paths of all subdirectories to maintain consistency. When adjusting the parent directory, ensure the validity of the new parent directory (that is, it is not the directory itself and does not cause a circular dependency).
-     * - **Security constraints**: `tenant_id` and `user_id` must be derived from the authenticated identity.
-     * - **Permission requirements**: Corresponding RAM permissions are required to perform this operation.
-     * - **Input parameters**:
-     *   - `directoryId`: Required. The unique identifier of the directory to update.
-     *   - `name`: Optional. The new directory name.
-     *   - `description`: Optional. The new directory description.
-     *   - `parentId`: Optional. The ID of the new parent directory.
-     *   - `path`: Optional. When specified, the system cascades the update to the paths of the current directory and all its subdirectories.
+     * ## Request description
+     * This API operation updates the personal directory information of a specified user, including the name, description, and parent directory. When making a request, ensure that the directory corresponding to the provided directoryId exists and belongs to the current user. Additionally, if the name or path of the directory is changed, the system automatically and recursively updates the paths of all subdirectories to maintain consistency. Note that when adjusting the parent directory, you must ensure the validity of the new parent directory. Specifically, the new parent directory cannot be the directory itself or cause a circular reference.
+     * - **Security constraints**: The tenant_id and user_id must be derived from the authenticated identity.
+     * - **Permission requirements**: Performing this operation requires the corresponding Resource Access Management (RAM) permissions.
+     * - **Request parameters**:
+     *   - directoryId: Required. The unique identifier of the directory to be updated.
+     *   - name: Optional. The new name of the directory.
+     *   - description: Optional. The new description of the directory.
+     *   - parentId: Optional. The ID of the new parent directory.
+     *   - path: Optional. If specified, the paths of the current directory and all its subdirectories are updated in a cascading manner.
      *
      * @param Request - UpdateDirectoryRequest
      *
@@ -25900,13 +26256,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Edits the body content of a resource in an enterprise self-built knowledge base and triggers re-parsing.
+     * Updates the content of a resource in a self-managed enterprise knowledge base and triggers re-parsing.
      *
      * @remarks
      * ## Request description
-     * This operation allows you to update the body content of a specified enterprise knowledge base data source and optionally wait synchronously for parsing to complete. By setting the `forceSync` parameter, you can control whether the parsing process is executed synchronously or asynchronously. The default is asynchronous processing.
+     * This operation allows you to update the content of a specified data source in an enterprise knowledge base and choose whether to wait synchronously for the parsing to complete. By setting the `forceSync` parameter, you can control whether the parsing process is executed synchronously or asynchronously. The default value is asynchronous processing.
      * - **Note**: When the `content` field is an empty string, the original content is cleared.
-     * - **Permission requirement**: Calling this operation requires the corresponding RAM action permission (`winnexo:UpdateKnowledgeBaseSourceContent`).
+     * - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permissions (`winnexo:UpdateKnowledgeBaseSourceContent`).
      *
      * @param Request - UpdateKnowledgeBaseSourceContentRequest
      * @param headers - map
@@ -25974,13 +26330,13 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Edits the body content of a resource in an enterprise self-built knowledge base and triggers re-parsing.
+     * Updates the content of a resource in a self-managed enterprise knowledge base and triggers re-parsing.
      *
      * @remarks
      * ## Request description
-     * This operation allows you to update the body content of a specified enterprise knowledge base data source and optionally wait synchronously for parsing to complete. By setting the `forceSync` parameter, you can control whether the parsing process is executed synchronously or asynchronously. The default is asynchronous processing.
+     * This operation allows you to update the content of a specified data source in an enterprise knowledge base and choose whether to wait synchronously for the parsing to complete. By setting the `forceSync` parameter, you can control whether the parsing process is executed synchronously or asynchronously. The default value is asynchronous processing.
      * - **Note**: When the `content` field is an empty string, the original content is cleared.
-     * - **Permission requirement**: Calling this operation requires the corresponding RAM action permission (`winnexo:UpdateKnowledgeBaseSourceContent`).
+     * - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permissions (`winnexo:UpdateKnowledgeBaseSourceContent`).
      *
      * @param Request - UpdateKnowledgeBaseSourceContentRequest
      *
@@ -26003,13 +26359,13 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This operation updates the labels of a specific data source in an enterprise knowledge base.
-     * - You must have knowledge base management permissions to invoke this operation.
-     * - The `sourceTags` parameter accepts a JSON character string list, such as `["tagA", "tagB"]`. If you set this parameter to `null`, all existing labels are cleared.
-     * - The update operation affects only the `sourceTags` and `gmt_modified` fields and does not trigger the `process_source` workflow.
-     * - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` fault is returned.
-     * - This operation supports authentication through AccessKey, BearerToken, or APP methods.
-     * - When you invoke this operation, make sure that `tenant_id` and `user_id` are from valid authentication identity information.
+     * - This operation updates the tags of a specific data source in an enterprise knowledge base.
+     * - You must have knowledge base management permissions to call this operation.
+     * - The `sourceTags` parameter accepts a list of JSON strings, such as `["tagA", "tagB"]`. If you pass `null`, all existing tags are cleared.
+     * - The update operation only affects the `sourceTags` and `gmt_modified` fields and does not trigger the `process_source` process.
+     * - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` error is thrown.
+     * - This operation supports authentication through AK, BearerToken, or APP.
+     * - When calling this operation, ensure that `tenant_id` and `user_id` are derived from valid authentication identity information.
      *
      * @param Request - UpdateKnowledgeBaseSourceTagsRequest
      * @param headers - map
@@ -26077,13 +26433,13 @@ class WinNexo extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - This operation updates the labels of a specific data source in an enterprise knowledge base.
-     * - You must have knowledge base management permissions to invoke this operation.
-     * - The `sourceTags` parameter accepts a JSON character string list, such as `["tagA", "tagB"]`. If you set this parameter to `null`, all existing labels are cleared.
-     * - The update operation affects only the `sourceTags` and `gmt_modified` fields and does not trigger the `process_source` workflow.
-     * - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` fault is returned.
-     * - This operation supports authentication through AccessKey, BearerToken, or APP methods.
-     * - When you invoke this operation, make sure that `tenant_id` and `user_id` are from valid authentication identity information.
+     * - This operation updates the tags of a specific data source in an enterprise knowledge base.
+     * - You must have knowledge base management permissions to call this operation.
+     * - The `sourceTags` parameter accepts a list of JSON strings, such as `["tagA", "tagB"]`. If you pass `null`, all existing tags are cleared.
+     * - The update operation only affects the `sourceTags` and `gmt_modified` fields and does not trigger the `process_source` process.
+     * - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` error is thrown.
+     * - This operation supports authentication through AK, BearerToken, or APP.
+     * - When calling this operation, ensure that `tenant_id` and `user_id` are derived from valid authentication identity information.
      *
      * @param Request - UpdateKnowledgeBaseSourceTagsRequest
      *
@@ -26102,10 +26458,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Updates the automatic memory collection switch.
+     * Updates the automatic memory collection toggle.
      *
      * @remarks
-     * Manages personal or specified writing collaboration workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
+     * Manages personal or specified writing collaboration workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
      *
      * @param Request - UpdateMemoryAutoExtractionSwitchRequest
      * @param headers - map
@@ -26177,10 +26533,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Updates the automatic memory collection switch.
+     * Updates the automatic memory collection toggle.
      *
      * @remarks
-     * Manages personal or specified writing collaboration workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
+     * Manages personal or specified writing collaboration workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
      *
      * @param Request - UpdateMemoryAutoExtractionSwitchRequest
      *
@@ -26488,12 +26844,12 @@ class WinNexo extends OpenApiClient
      * Updates the content of an editable data source within a tenant and triggers re-parsing.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation updates the content of a data source within a specified tenant and triggers synchronous or asynchronous re-parsing of the data source as needed.
-     * - `tenant_id` and `user_id` are used only for authentication and are not involved in actual business logic processing.
+     * ## Request description
+     * - This API updates the content of a specified data source within a tenant and triggers synchronous or asynchronous re-parsing of the data source as needed.
+     * - `tenant_id` and `user_id` are used only for authentication and do not participate in actual business logic processing.
      * - When the provided content is an empty string, the system performs the operation according to the existing service contract.
      * - If the specified data source does not exist, a standard NotFound error is returned. Other exceptions are handled by the global exception chain.
-     * - Set the `forceSync` parameter to determine whether to wait for the parsing process to complete. The default behavior is asynchronous queuing.
+     * - You can set the `forceSync` parameter to specify whether to wait for the parsing process to complete. By default, the task is enqueued asynchronously.
      *
      * @param Request - UpdateSourceContentRequest
      * @param headers - map
@@ -26564,12 +26920,12 @@ class WinNexo extends OpenApiClient
      * Updates the content of an editable data source within a tenant and triggers re-parsing.
      *
      * @remarks
-     * ## Operation description
-     * - This API operation updates the content of a data source within a specified tenant and triggers synchronous or asynchronous re-parsing of the data source as needed.
-     * - `tenant_id` and `user_id` are used only for authentication and are not involved in actual business logic processing.
+     * ## Request description
+     * - This API updates the content of a specified data source within a tenant and triggers synchronous or asynchronous re-parsing of the data source as needed.
+     * - `tenant_id` and `user_id` are used only for authentication and do not participate in actual business logic processing.
      * - When the provided content is an empty string, the system performs the operation according to the existing service contract.
      * - If the specified data source does not exist, a standard NotFound error is returned. Other exceptions are handled by the global exception chain.
-     * - Set the `forceSync` parameter to determine whether to wait for the parsing process to complete. The default behavior is asynchronous queuing.
+     * - You can set the `forceSync` parameter to specify whether to wait for the parsing process to complete. By default, the task is enqueued asynchronously.
      *
      * @param Request - UpdateSourceContentRequest
      *
@@ -26588,10 +26944,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Updates the directory information of an enterprise knowledge base and modifies the digital employee association and AI version summary configuration for a standard enterprise root.
+     * Updates the directory information of an enterprise knowledge base and modifies the digital employee association and AI version summary configurations for a standard enterprise root directory.
      *
      * @remarks
-     * Requires management permissions for the target knowledge base. For a standard enterprise root, directory information, digital employee associations, and version summaries can be saved simultaneously. If validation or writing fails, the entire operation is rolled back. When modifying the configuration, you cannot pass a non-null parentId to move it to a subdirectory at the same time. Omitted or null configuration fields retain their original values, while false and empty arrays are explicit configuration values. Smart indexes are saved separately through UpdateKnowledgeBaseSmartIndexConfiguration, and the two calls do not constitute a cross-API transaction.
+     * Requires management permissions on the target knowledge base. For a standard enterprise root directory, directory information, digital employee associations, and version summaries can be saved simultaneously. If validation or writing fails, the entire operation is rolled back. When modifying configurations, you cannot pass a non-null parentId to move the directory to a subdirectory. Omitted or null configuration fields retain their original values. false and empty arrays are treated as explicit configuration values. Smart indexes are saved separately by calling UpdateKnowledgeBaseSmartIndexConfiguration. The two calls do not form a cross-API transaction.
      *
      * @param tmpReq - UpdateTenantDirectoryRequest
      * @param headers - map
@@ -26685,10 +27041,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Updates the directory information of an enterprise knowledge base and modifies the digital employee association and AI version summary configuration for a standard enterprise root.
+     * Updates the directory information of an enterprise knowledge base and modifies the digital employee association and AI version summary configurations for a standard enterprise root directory.
      *
      * @remarks
-     * Requires management permissions for the target knowledge base. For a standard enterprise root, directory information, digital employee associations, and version summaries can be saved simultaneously. If validation or writing fails, the entire operation is rolled back. When modifying the configuration, you cannot pass a non-null parentId to move it to a subdirectory at the same time. Omitted or null configuration fields retain their original values, while false and empty arrays are explicit configuration values. Smart indexes are saved separately through UpdateKnowledgeBaseSmartIndexConfiguration, and the two calls do not constitute a cross-API transaction.
+     * Requires management permissions on the target knowledge base. For a standard enterprise root directory, directory information, digital employee associations, and version summaries can be saved simultaneously. If validation or writing fails, the entire operation is rolled back. When modifying configurations, you cannot pass a non-null parentId to move the directory to a subdirectory. Omitted or null configuration fields retain their original values. false and empty arrays are treated as explicit configuration values. Smart indexes are saved separately by calling UpdateKnowledgeBaseSmartIndexConfiguration. The two calls do not form a cross-API transaction.
      *
      * @param Request - UpdateTenantDirectoryRequest
      *
@@ -26939,16 +27295,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Updates partial fields of the current user information and returns the complete user information.
+     * Updates specific fields of the current user information and returns the complete user information.
      *
      * @remarks
-     * ## Operation description
-     * - This API allows the caller to update some or all optional fields of a specified user. Fields that are not provided retain their original values.
-     * - Use the `tenantId` parameter to specify a tenant ID. If omitted, the default tenant of the caller is used.
+     * ## Request description
+     * - This API allows callers to update some or all optional fields of a specified user. Fields that are not provided retain their original values.
+     * - You can specify the tenant ID by using the tenantId parameter. If this parameter is omitted, the default tenant of the caller is used.
      * - After a successful update, the response body contains the complete user information object.
-     * - This operation requires authentication and supports three security schemes: AK, BearerToken, and APP.
-     * - The request content type is JSON, and the operation is available only over HTTPS.
-     * - Note: The `profileRoleInfo` field is valid only when the user role is set to Others. It describes the specific role information of the user.
+     * - This API requires authentication and supports three security schemes: AK, BearerToken, and APP.
+     * - The API consumes JSON format and is available only over HTTPS.
+     * - Note: The profileRoleInfo field is valid only when the user role is set to Others. It is used to describe the specific role information of the user.
      *
      * @param Request - UpdateUserInfoRequest
      * @param headers - map
@@ -27028,16 +27384,16 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Updates partial fields of the current user information and returns the complete user information.
+     * Updates specific fields of the current user information and returns the complete user information.
      *
      * @remarks
-     * ## Operation description
-     * - This API allows the caller to update some or all optional fields of a specified user. Fields that are not provided retain their original values.
-     * - Use the `tenantId` parameter to specify a tenant ID. If omitted, the default tenant of the caller is used.
+     * ## Request description
+     * - This API allows callers to update some or all optional fields of a specified user. Fields that are not provided retain their original values.
+     * - You can specify the tenant ID by using the tenantId parameter. If this parameter is omitted, the default tenant of the caller is used.
      * - After a successful update, the response body contains the complete user information object.
-     * - This operation requires authentication and supports three security schemes: AK, BearerToken, and APP.
-     * - The request content type is JSON, and the operation is available only over HTTPS.
-     * - Note: The `profileRoleInfo` field is valid only when the user role is set to Others. It describes the specific role information of the user.
+     * - This API requires authentication and supports three security schemes: AK, BearerToken, and APP.
+     * - The API consumes JSON format and is available only over HTTPS.
+     * - Note: The profileRoleInfo field is valid only when the user role is set to Others. It is used to describe the specific role information of the user.
      *
      * @param Request - UpdateUserInfoRequest
      *
@@ -27056,10 +27412,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Updates a work item using optimistic locking. If workflowTemplateIds is not specified, the existing bindings are retained.
+     * Updates a work item using optimistic versioning. If workflowTemplateIds is not specified, the existing bindings are retained.
      *
      * @remarks
-     * Updates a work item using optimistic locking. If workflowTemplateIds is not specified, the existing bindings are retained.
+     * Updates a work item using optimistic versioning. If workflowTemplateIds is not specified, the existing bindings are retained.
      *
      * @param tmpReq - UpdateWorkItemRequest
      * @param headers - map
@@ -27177,10 +27533,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Updates a work item using optimistic locking. If workflowTemplateIds is not specified, the existing bindings are retained.
+     * Updates a work item using optimistic versioning. If workflowTemplateIds is not specified, the existing bindings are retained.
      *
      * @remarks
-     * Updates a work item using optimistic locking. If workflowTemplateIds is not specified, the existing bindings are retained.
+     * Updates a work item using optimistic versioning. If workflowTemplateIds is not specified, the existing bindings are retained.
      *
      * @param Request - UpdateWorkItemRequest
      *
@@ -27430,18 +27786,18 @@ class WinNexo extends OpenApiClient
      * Uploads a local file for a session.
      *
      * @remarks
-     * ## Operation description
-     * This API operation uploads a temporary temporary file by using the **file transfer upload** mode (`fileTransfer`). The file binary data is not transmitted in the request body of this API operation. Instead, the file is first uploaded to Object Storage Service (OSS), and then the OSS address is passed to the backend through the `FileUrl` parameter. The backend retrieves the bytes from that address, writes them to its own OSS bucket, and creates a temporary temporary file record.
-     * ### How to call
-     * - **Recommended**: Use the `UploadChatFileAdvance` method generated by the SDK. Pass in the local file stream, and the SDK automatically completes the transfer upload and populates the `FileUrl` parameter.
-     * - **Direct upload**: Upload the file to an OSS address accessible by the server, and then call this API operation directly with the `FileUrl` parameter.
+     * ## Request description
+     * This API is used to upload temporary files for a session. It uses the **file transfer upload** mode (`fileTransfer`): the file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to OSS, and then the OSS address is passed to the backend through the FileUrl parameter. The backend retrieves the bytes from this address, writes them to its own OSS, and creates a temporary file record for the session.
+     * ### Call methods
+     * - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl.
+     * - **Direct upload**: Upload the file to an OSS address accessible by the server, and then directly call this API and pass in the FileUrl.
      * ### Request parameters
-     * - **FileUrl**: Required. The OSS address of the file. When you use the Advance method, the SDK automatically populates this parameter. You do not need to manually set it.
-     * - **FileName**: Required. The original file name including the extension, such as `report.pdf`. The OSS address generated during the transfer does not carry the original file name. The backend uses this parameter to determine the file extension and display name. Therefore, you must explicitly pass in this parameter.
-     * - **ContentType**: Optional. The MIME type of the file. If this parameter is not specified, `application/octet-stream` is used.
-     * - **OperatingObjectName**: Optional. The agent namespace identifier that determines the file storage path.
+     * - **FileUrl**: Required. The OSS address of the file. When using the Advance method, it is automatically backfilled by the SDK and does not need to be manually assigned.
+     * - **FileName**: Required. The original file name, including the extension, such as `report.pdf`. The OSS address generated by the transfer does not carry the original file name. The backend determines the file extension and display name based on this parameter, so it must be explicitly passed.
+     * - **ContentType**: Optional. The MIME type of the file. If not passed, it is processed as `application/octet-stream`.
+     * - **OperatingObjectName**: Optional. The agent namespace identifier, which determines the file storage path.
      * ### Response parameters
-     * The response includes the OSS object path `objectName`, the storage address `fileUrl`, the publicly accessible address `filePublicUrl` (valid for 1 hour), and the file record ID `fileRecordId`. The `uploadSignatureUrl` parameter is always empty in this mode.
+     * Returns the OSS object path objectName, the storage address fileUrl, the public access address filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl is always empty in this mode.
      *
      * @deprecated OpenAPI UploadChatFile is deprecated
      *
@@ -27519,18 +27875,18 @@ class WinNexo extends OpenApiClient
      * Uploads a local file for a session.
      *
      * @remarks
-     * ## Operation description
-     * This API operation uploads a temporary temporary file by using the **file transfer upload** mode (`fileTransfer`). The file binary data is not transmitted in the request body of this API operation. Instead, the file is first uploaded to Object Storage Service (OSS), and then the OSS address is passed to the backend through the `FileUrl` parameter. The backend retrieves the bytes from that address, writes them to its own OSS bucket, and creates a temporary temporary file record.
-     * ### How to call
-     * - **Recommended**: Use the `UploadChatFileAdvance` method generated by the SDK. Pass in the local file stream, and the SDK automatically completes the transfer upload and populates the `FileUrl` parameter.
-     * - **Direct upload**: Upload the file to an OSS address accessible by the server, and then call this API operation directly with the `FileUrl` parameter.
+     * ## Request description
+     * This API is used to upload temporary files for a session. It uses the **file transfer upload** mode (`fileTransfer`): the file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to OSS, and then the OSS address is passed to the backend through the FileUrl parameter. The backend retrieves the bytes from this address, writes them to its own OSS, and creates a temporary file record for the session.
+     * ### Call methods
+     * - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl.
+     * - **Direct upload**: Upload the file to an OSS address accessible by the server, and then directly call this API and pass in the FileUrl.
      * ### Request parameters
-     * - **FileUrl**: Required. The OSS address of the file. When you use the Advance method, the SDK automatically populates this parameter. You do not need to manually set it.
-     * - **FileName**: Required. The original file name including the extension, such as `report.pdf`. The OSS address generated during the transfer does not carry the original file name. The backend uses this parameter to determine the file extension and display name. Therefore, you must explicitly pass in this parameter.
-     * - **ContentType**: Optional. The MIME type of the file. If this parameter is not specified, `application/octet-stream` is used.
-     * - **OperatingObjectName**: Optional. The agent namespace identifier that determines the file storage path.
+     * - **FileUrl**: Required. The OSS address of the file. When using the Advance method, it is automatically backfilled by the SDK and does not need to be manually assigned.
+     * - **FileName**: Required. The original file name, including the extension, such as `report.pdf`. The OSS address generated by the transfer does not carry the original file name. The backend determines the file extension and display name based on this parameter, so it must be explicitly passed.
+     * - **ContentType**: Optional. The MIME type of the file. If not passed, it is processed as `application/octet-stream`.
+     * - **OperatingObjectName**: Optional. The agent namespace identifier, which determines the file storage path.
      * ### Response parameters
-     * The response includes the OSS object path `objectName`, the storage address `fileUrl`, the publicly accessible address `filePublicUrl` (valid for 1 hour), and the file record ID `fileRecordId`. The `uploadSignatureUrl` parameter is always empty in this mode.
+     * Returns the OSS object path objectName, the storage address fileUrl, the public access address filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl is always empty in this mode.
      *
      * @deprecated OpenAPI UploadChatFile is deprecated
      *
@@ -27628,7 +27984,7 @@ class WinNexo extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -27636,7 +27992,7 @@ class WinNexo extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $uploadChatFileReq->fileUrl = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -27644,10 +28000,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Uploads a session file in Base64 format.
+     * Uploads a Base64-encoded session file.
      *
      * @remarks
-     * Submits a local attachment by using standard Base64 encoding (the maximum decoding limit on the application side is 50 MiB) and returns the session file record ID.
+     * Submits a local attachment by using standard Base64 encoding with a maximum decoding limit of 50 MiB on the application side, and returns the session file record ID.
      *
      * @param Request - UploadChatFileByBase64Request
      * @param headers - map
@@ -27715,10 +28071,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * Uploads a session file in Base64 format.
+     * Uploads a Base64-encoded session file.
      *
      * @remarks
-     * Submits a local attachment by using standard Base64 encoding (the maximum decoding limit on the application side is 50 MiB) and returns the session file record ID.
+     * Submits a local attachment by using standard Base64 encoding with a maximum decoding limit of 50 MiB on the application side, and returns the session file record ID.
      *
      * @param Request - UploadChatFileByBase64Request
      *
@@ -27734,5 +28090,25 @@ class WinNexo extends OpenApiClient
         $headers = [];
 
         return $this->uploadChatFileByBase64WithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * @param string         $bucketName
+     * @param mixed[]        $form
+     * @param bool           $useAccelerate
+     * @param RuntimeOptions $runtime
+     *
+     * @return mixed[]
+     */
+    public function _uploadOSSObject($bucketName, $form, $useAccelerate, $runtime)
+    {
+        $ossPrivateUrl = $this->getOSSPrivateUrl($runtime);
+        if (null !== $ossPrivateUrl && '' != $ossPrivateUrl) {
+            return $this->postOSSObjectWithURL($ossPrivateUrl, $bucketName, $form, $runtime);
+        }
+
+        @$form['host'] = Utils::getEndpoint('' . @$form['host'], $useAccelerate, $this->_endpointType);
+
+        return $this->_postOSSObject($bucketName, $form, $runtime);
     }
 }
