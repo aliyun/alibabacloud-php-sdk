@@ -80,6 +80,8 @@ use AlibabaCloud\SDK\VpcIpam\V20230228\Models\UpdateIpamPoolAllocationResponse;
 use AlibabaCloud\SDK\VpcIpam\V20230228\Models\UpdateIpamPoolRequest;
 use AlibabaCloud\SDK\VpcIpam\V20230228\Models\UpdateIpamPoolResponse;
 use AlibabaCloud\SDK\VpcIpam\V20230228\Models\UpdateIpamRequest;
+use AlibabaCloud\SDK\VpcIpam\V20230228\Models\UpdateIpamResourceCidrRequest;
+use AlibabaCloud\SDK\VpcIpam\V20230228\Models\UpdateIpamResourceCidrResponse;
 use AlibabaCloud\SDK\VpcIpam\V20230228\Models\UpdateIpamResourceDiscoveryRequest;
 use AlibabaCloud\SDK\VpcIpam\V20230228\Models\UpdateIpamResourceDiscoveryResponse;
 use AlibabaCloud\SDK\VpcIpam\V20230228\Models\UpdateIpamResponse;
@@ -3672,6 +3674,99 @@ class VpcIpam extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateIpamPoolAllocationWithOptions($request, $runtime);
+    }
+
+    /**
+     * Moves resources from the current IPAM scope to a destination IPAM scope.
+     *
+     * @param request - UpdateIpamResourceCidrRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateIpamResourceCidrResponse
+     *
+     * @param UpdateIpamResourceCidrRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return UpdateIpamResourceCidrResponse
+     */
+    public function updateIpamResourceCidrWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->currentIpamScopeId) {
+            @$query['CurrentIpamScopeId'] = $request->currentIpamScopeId;
+        }
+
+        if (null !== $request->destinationIpamScopeId) {
+            @$query['DestinationIpamScopeId'] = $request->destinationIpamScopeId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
+        if (null !== $request->ownerAccount) {
+            @$query['OwnerAccount'] = $request->ownerAccount;
+        }
+
+        if (null !== $request->ownerId) {
+            @$query['OwnerId'] = $request->ownerId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resource) {
+            @$query['Resource'] = $request->resource;
+        }
+
+        if (null !== $request->resourceOwnerAccount) {
+            @$query['ResourceOwnerAccount'] = $request->resourceOwnerAccount;
+        }
+
+        if (null !== $request->resourceOwnerId) {
+            @$query['ResourceOwnerId'] = $request->resourceOwnerId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateIpamResourceCidr',
+            'version' => '2023-02-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateIpamResourceCidrResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Moves resources from the current IPAM scope to a destination IPAM scope.
+     *
+     * @param request - UpdateIpamResourceCidrRequest
+     *
+     * @returns UpdateIpamResourceCidrResponse
+     *
+     * @param UpdateIpamResourceCidrRequest $request
+     *
+     * @return UpdateIpamResourceCidrResponse
+     */
+    public function updateIpamResourceCidr($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateIpamResourceCidrWithOptions($request, $runtime);
     }
 
     /**
