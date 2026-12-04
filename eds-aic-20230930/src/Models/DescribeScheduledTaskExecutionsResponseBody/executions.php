@@ -10,6 +10,11 @@ use AlibabaCloud\SDK\Edsaic\V20230930\Models\DescribeScheduledTaskExecutionsResp
 class executions extends Model
 {
     /**
+     * @var string
+     */
+    public $agentId;
+
+    /**
      * @var int
      */
     public $artifactCount;
@@ -62,6 +67,11 @@ class executions extends Model
     /**
      * @var string
      */
+    public $sessionId;
+
+    /**
+     * @var string
+     */
     public $startedAt;
 
     /**
@@ -72,8 +82,14 @@ class executions extends Model
     /**
      * @var string
      */
+    public $taskDigest;
+
+    /**
+     * @var string
+     */
     public $taskId;
     protected $_name = [
+        'agentId' => 'AgentId',
         'artifactCount' => 'ArtifactCount',
         'artifacts' => 'Artifacts',
         'completedAt' => 'CompletedAt',
@@ -84,8 +100,10 @@ class executions extends Model
         'instanceId' => 'InstanceId',
         'output' => 'Output',
         'scheduledId' => 'ScheduledId',
+        'sessionId' => 'SessionId',
         'startedAt' => 'StartedAt',
         'status' => 'Status',
+        'taskDigest' => 'TaskDigest',
         'taskId' => 'TaskId',
     ];
 
@@ -100,6 +118,10 @@ class executions extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agentId) {
+            $res['AgentId'] = $this->agentId;
+        }
+
         if (null !== $this->artifactCount) {
             $res['ArtifactCount'] = $this->artifactCount;
         }
@@ -147,12 +169,20 @@ class executions extends Model
             $res['ScheduledId'] = $this->scheduledId;
         }
 
+        if (null !== $this->sessionId) {
+            $res['SessionId'] = $this->sessionId;
+        }
+
         if (null !== $this->startedAt) {
             $res['StartedAt'] = $this->startedAt;
         }
 
         if (null !== $this->status) {
             $res['Status'] = $this->status;
+        }
+
+        if (null !== $this->taskDigest) {
+            $res['TaskDigest'] = $this->taskDigest;
         }
 
         if (null !== $this->taskId) {
@@ -170,6 +200,10 @@ class executions extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AgentId'])) {
+            $model->agentId = $map['AgentId'];
+        }
+
         if (isset($map['ArtifactCount'])) {
             $model->artifactCount = $map['ArtifactCount'];
         }
@@ -217,12 +251,20 @@ class executions extends Model
             $model->scheduledId = $map['ScheduledId'];
         }
 
+        if (isset($map['SessionId'])) {
+            $model->sessionId = $map['SessionId'];
+        }
+
         if (isset($map['StartedAt'])) {
             $model->startedAt = $map['StartedAt'];
         }
 
         if (isset($map['Status'])) {
             $model->status = $map['Status'];
+        }
+
+        if (isset($map['TaskDigest'])) {
+            $model->taskDigest = $map['TaskDigest'];
         }
 
         if (isset($map['TaskId'])) {

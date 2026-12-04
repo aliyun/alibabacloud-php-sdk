@@ -10,6 +10,11 @@ use AlibabaCloud\SDK\Edsaic\V20230930\Models\DescribeAgentTaskResponseBody\tasks
 class tasks extends Model
 {
     /**
+     * @var string
+     */
+    public $agentId;
+
+    /**
      * @var int
      */
     public $artifactCount;
@@ -74,6 +79,7 @@ class tasks extends Model
      */
     public $userPrompt;
     protected $_name = [
+        'agentId' => 'AgentId',
         'artifactCount' => 'ArtifactCount',
         'artifacts' => 'Artifacts',
         'currentStatus' => 'CurrentStatus',
@@ -100,6 +106,10 @@ class tasks extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agentId) {
+            $res['AgentId'] = $this->agentId;
+        }
+
         if (null !== $this->artifactCount) {
             $res['ArtifactCount'] = $this->artifactCount;
         }
@@ -170,6 +180,10 @@ class tasks extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AgentId'])) {
+            $model->agentId = $map['AgentId'];
+        }
+
         if (isset($map['ArtifactCount'])) {
             $model->artifactCount = $map['ArtifactCount'];
         }

@@ -11,6 +11,11 @@ class runConfig extends Model
     /**
      * @var string
      */
+    public $agentId;
+
+    /**
+     * @var string
+     */
     public $extraParams;
 
     /**
@@ -28,6 +33,7 @@ class runConfig extends Model
      */
     public $timeoutSeconds;
     protected $_name = [
+        'agentId' => 'AgentId',
         'extraParams' => 'ExtraParams',
         'maxSteps' => 'MaxSteps',
         'skills' => 'Skills',
@@ -45,6 +51,10 @@ class runConfig extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agentId) {
+            $res['AgentId'] = $this->agentId;
+        }
+
         if (null !== $this->extraParams) {
             $res['ExtraParams'] = $this->extraParams;
         }
@@ -79,6 +89,10 @@ class runConfig extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AgentId'])) {
+            $model->agentId = $map['AgentId'];
+        }
+
         if (isset($map['ExtraParams'])) {
             $model->extraParams = $map['ExtraParams'];
         }

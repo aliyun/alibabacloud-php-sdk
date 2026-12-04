@@ -12,6 +12,11 @@ class tasks extends Model
     /**
      * @var string
      */
+    public $agentId;
+
+    /**
+     * @var string
+     */
     public $cronExpression;
 
     /**
@@ -84,6 +89,7 @@ class tasks extends Model
      */
     public $version;
     protected $_name = [
+        'agentId' => 'AgentId',
         'cronExpression' => 'CronExpression',
         'gmtCreate' => 'GmtCreate',
         'gmtModified' => 'GmtModified',
@@ -115,6 +121,10 @@ class tasks extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agentId) {
+            $res['AgentId'] = $this->agentId;
+        }
+
         if (null !== $this->cronExpression) {
             $res['CronExpression'] = $this->cronExpression;
         }
@@ -193,6 +203,10 @@ class tasks extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AgentId'])) {
+            $model->agentId = $map['AgentId'];
+        }
+
         if (isset($map['CronExpression'])) {
             $model->cronExpression = $map['CronExpression'];
         }

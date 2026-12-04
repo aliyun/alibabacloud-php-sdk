@@ -9,10 +9,22 @@ use AlibabaCloud\Dara\Model;
 class runConfig extends Model
 {
     /**
+     * @var string
+     */
+    public $agentId;
+
+    /**
+     * @var string
+     */
+    public $modelId;
+
+    /**
      * @var string[]
      */
     public $skills;
     protected $_name = [
+        'agentId' => 'AgentId',
+        'modelId' => 'ModelId',
         'skills' => 'Skills',
     ];
 
@@ -27,6 +39,14 @@ class runConfig extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agentId) {
+            $res['AgentId'] = $this->agentId;
+        }
+
+        if (null !== $this->modelId) {
+            $res['ModelId'] = $this->modelId;
+        }
+
         if (null !== $this->skills) {
             if (\is_array($this->skills)) {
                 $res['Skills'] = [];
@@ -49,6 +69,14 @@ class runConfig extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AgentId'])) {
+            $model->agentId = $map['AgentId'];
+        }
+
+        if (isset($map['ModelId'])) {
+            $model->modelId = $map['ModelId'];
+        }
+
         if (isset($map['Skills'])) {
             if (!empty($map['Skills'])) {
                 $model->skills = [];
