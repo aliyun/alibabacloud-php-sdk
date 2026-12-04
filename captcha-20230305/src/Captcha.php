@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\Captcha\V20230305\Models\VerifyCaptchaRequest;
 use AlibabaCloud\SDK\Captcha\V20230305\Models\VerifyCaptchaResponse;
 use AlibabaCloud\SDK\Captcha\V20230305\Models\VerifyIntelligentCaptchaRequest;
 use AlibabaCloud\SDK\Captcha\V20230305\Models\VerifyIntelligentCaptchaResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -19,7 +20,10 @@ class Captcha extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
-        $this->_endpointRule = '';
+        $this->_productId = 'captcha';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
+        $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('captcha', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
     }
@@ -49,7 +53,7 @@ class Captcha extends OpenApiClient
     }
 
     /**
-     * 验证码验证
+     * Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.
      *
      * @param request - VerifyCaptchaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -88,7 +92,7 @@ class Captcha extends OpenApiClient
     }
 
     /**
-     * 验证码验证
+     * Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.
      *
      * @param request - VerifyCaptchaRequest
      *
@@ -106,7 +110,7 @@ class Captcha extends OpenApiClient
     }
 
     /**
-     * 验证码验证
+     * Intelligently verifies a CAPTCHA.
      *
      * @param request - VerifyIntelligentCaptchaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -149,7 +153,7 @@ class Captcha extends OpenApiClient
     }
 
     /**
-     * 验证码验证
+     * Intelligently verifies a CAPTCHA.
      *
      * @param request - VerifyIntelligentCaptchaRequest
      *
