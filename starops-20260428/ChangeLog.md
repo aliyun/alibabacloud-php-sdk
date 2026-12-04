@@ -15,6 +15,23 @@
 - Support API UpdateSatelliteExtension.
 
 
+2026-12-04 Version: 1.3.0
+- Support API CreateSatellite.
+- Support API CreateSatelliteExtension.
+- Support API DeleteSatellite.
+- Support API DeleteSatelliteExtension.
+- Support API FetchSatelliteExtensionTools.
+- Support API GetSatellite.
+- Support API GetSatelliteExtension.
+- Support API ListSatelliteExtensions.
+- Support API ListSatelliteMachines.
+- Support API ListSatellites.
+- Support API RecheckSatelliteExtension.
+- Support API UnbindSatelliteMachine.
+- Support API UpdateSatellite.
+- Support API UpdateSatelliteExtension.
+
+
 2026-12-03 Version: 1.3.0
 - Support API CreateSatellite.
 - Support API CreateSatelliteExtension.
