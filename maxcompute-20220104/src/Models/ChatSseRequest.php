@@ -72,6 +72,11 @@ class ChatSseRequest extends Model
      * @var string
      */
     public $source;
+
+    /**
+     * @var string
+     */
+    public $workflowRequest;
     protected $_name = [
         'agentType' => 'agentType',
         'analysisMode' => 'analysisMode',
@@ -86,6 +91,7 @@ class ChatSseRequest extends Model
         'schemaName' => 'schemaName',
         'semanticPackId' => 'semanticPackId',
         'source' => 'source',
+        'workflowRequest' => 'workflowRequest',
     ];
 
     public function validate()
@@ -146,6 +152,10 @@ class ChatSseRequest extends Model
 
         if (null !== $this->source) {
             $res['source'] = $this->source;
+        }
+
+        if (null !== $this->workflowRequest) {
+            $res['workflowRequest'] = $this->workflowRequest;
         }
 
         return $res;
@@ -209,6 +219,10 @@ class ChatSseRequest extends Model
 
         if (isset($map['source'])) {
             $model->source = $map['source'];
+        }
+
+        if (isset($map['workflowRequest'])) {
+            $model->workflowRequest = $map['workflowRequest'];
         }
 
         return $model;

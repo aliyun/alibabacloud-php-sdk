@@ -39,6 +39,16 @@ class commandSelection extends Model
     public $turnId;
 
     /**
+     * @var mixed[]
+     */
+    public $workflowDraft;
+
+    /**
+     * @var mixed[]
+     */
+    public $workflowExecution;
+
+    /**
      * @var string
      */
     public $workflowId;
@@ -49,11 +59,19 @@ class commandSelection extends Model
         'skillName' => 'skillName',
         'status' => 'status',
         'turnId' => 'turnId',
+        'workflowDraft' => 'workflowDraft',
+        'workflowExecution' => 'workflowExecution',
         'workflowId' => 'workflowId',
     ];
 
     public function validate()
     {
+        if (\is_array($this->workflowDraft)) {
+            Model::validateArray($this->workflowDraft);
+        }
+        if (\is_array($this->workflowExecution)) {
+            Model::validateArray($this->workflowExecution);
+        }
         parent::validate();
     }
 
@@ -82,6 +100,24 @@ class commandSelection extends Model
 
         if (null !== $this->turnId) {
             $res['turnId'] = $this->turnId;
+        }
+
+        if (null !== $this->workflowDraft) {
+            if (\is_array($this->workflowDraft)) {
+                $res['workflowDraft'] = [];
+                foreach ($this->workflowDraft as $key1 => $value1) {
+                    $res['workflowDraft'][$key1] = $value1;
+                }
+            }
+        }
+
+        if (null !== $this->workflowExecution) {
+            if (\is_array($this->workflowExecution)) {
+                $res['workflowExecution'] = [];
+                foreach ($this->workflowExecution as $key1 => $value1) {
+                    $res['workflowExecution'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->workflowId) {
@@ -121,6 +157,24 @@ class commandSelection extends Model
 
         if (isset($map['turnId'])) {
             $model->turnId = $map['turnId'];
+        }
+
+        if (isset($map['workflowDraft'])) {
+            if (!empty($map['workflowDraft'])) {
+                $model->workflowDraft = [];
+                foreach ($map['workflowDraft'] as $key1 => $value1) {
+                    $model->workflowDraft[$key1] = $value1;
+                }
+            }
+        }
+
+        if (isset($map['workflowExecution'])) {
+            if (!empty($map['workflowExecution'])) {
+                $model->workflowExecution = [];
+                foreach ($map['workflowExecution'] as $key1 => $value1) {
+                    $model->workflowExecution[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['workflowId'])) {

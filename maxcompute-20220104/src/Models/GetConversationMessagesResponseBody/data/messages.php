@@ -64,6 +64,16 @@ class messages extends Model
      * @var string
      */
     public $turnId;
+
+    /**
+     * @var mixed[]
+     */
+    public $workflowResult;
+
+    /**
+     * @var int
+     */
+    public $workflowResultVersion;
     protected $_name = [
         'answerPresentation' => 'answerPresentation',
         'blocks' => 'blocks',
@@ -76,6 +86,8 @@ class messages extends Model
         'status' => 'status',
         'timeline' => 'timeline',
         'turnId' => 'turnId',
+        'workflowResult' => 'workflowResult',
+        'workflowResultVersion' => 'workflowResultVersion',
     ];
 
     public function validate()
@@ -91,6 +103,9 @@ class messages extends Model
         }
         if (\is_array($this->timeline)) {
             Model::validateArray($this->timeline);
+        }
+        if (\is_array($this->workflowResult)) {
+            Model::validateArray($this->workflowResult);
         }
         parent::validate();
     }
@@ -164,6 +179,19 @@ class messages extends Model
 
         if (null !== $this->turnId) {
             $res['turnId'] = $this->turnId;
+        }
+
+        if (null !== $this->workflowResult) {
+            if (\is_array($this->workflowResult)) {
+                $res['workflowResult'] = [];
+                foreach ($this->workflowResult as $key1 => $value1) {
+                    $res['workflowResult'][$key1] = $value1;
+                }
+            }
+        }
+
+        if (null !== $this->workflowResultVersion) {
+            $res['workflowResultVersion'] = $this->workflowResultVersion;
         }
 
         return $res;
@@ -243,6 +271,19 @@ class messages extends Model
 
         if (isset($map['turnId'])) {
             $model->turnId = $map['turnId'];
+        }
+
+        if (isset($map['workflowResult'])) {
+            if (!empty($map['workflowResult'])) {
+                $model->workflowResult = [];
+                foreach ($map['workflowResult'] as $key1 => $value1) {
+                    $model->workflowResult[$key1] = $value1;
+                }
+            }
+        }
+
+        if (isset($map['workflowResultVersion'])) {
+            $model->workflowResultVersion = $map['workflowResultVersion'];
         }
 
         return $model;
