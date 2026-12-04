@@ -12,8 +12,14 @@ class OpenServiceRequest extends Model
      * @var bool
      */
     public $openBenefits;
+
+    /**
+     * @var string
+     */
+    public $tenantName;
     protected $_name = [
         'openBenefits' => 'openBenefits',
+        'tenantName' => 'tenantName',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class OpenServiceRequest extends Model
         $res = [];
         if (null !== $this->openBenefits) {
             $res['openBenefits'] = $this->openBenefits;
+        }
+
+        if (null !== $this->tenantName) {
+            $res['tenantName'] = $this->tenantName;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class OpenServiceRequest extends Model
         $model = new self();
         if (isset($map['openBenefits'])) {
             $model->openBenefits = $map['openBenefits'];
+        }
+
+        if (isset($map['tenantName'])) {
+            $model->tenantName = $map['tenantName'];
         }
 
         return $model;
