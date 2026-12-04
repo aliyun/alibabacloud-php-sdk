@@ -11,6 +11,16 @@ class ChatMessagesTaskStopRequest extends Model
     /**
      * @var string
      */
+    public $flowId;
+
+    /**
+     * @var string
+     */
+    public $scheduleId;
+
+    /**
+     * @var string
+     */
     public $taskId;
 
     /**
@@ -18,6 +28,8 @@ class ChatMessagesTaskStopRequest extends Model
      */
     public $workspaceId;
     protected $_name = [
+        'flowId' => 'FlowId',
+        'scheduleId' => 'ScheduleId',
         'taskId' => 'TaskId',
         'workspaceId' => 'WorkspaceId',
     ];
@@ -30,6 +42,14 @@ class ChatMessagesTaskStopRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->flowId) {
+            $res['FlowId'] = $this->flowId;
+        }
+
+        if (null !== $this->scheduleId) {
+            $res['ScheduleId'] = $this->scheduleId;
+        }
+
         if (null !== $this->taskId) {
             $res['TaskId'] = $this->taskId;
         }
@@ -49,6 +69,14 @@ class ChatMessagesTaskStopRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['FlowId'])) {
+            $model->flowId = $map['FlowId'];
+        }
+
+        if (isset($map['ScheduleId'])) {
+            $model->scheduleId = $map['ScheduleId'];
+        }
+
         if (isset($map['TaskId'])) {
             $model->taskId = $map['TaskId'];
         }

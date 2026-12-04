@@ -36,6 +36,11 @@ class GetMessagesRequest extends Model
     /**
      * @var string
      */
+    public $scheduleId;
+
+    /**
+     * @var string
+     */
     public $workspaceId;
     protected $_name = [
         'conversationId' => 'ConversationId',
@@ -43,6 +48,7 @@ class GetMessagesRequest extends Model
         'firstId' => 'FirstId',
         'flowId' => 'FlowId',
         'limit' => 'Limit',
+        'scheduleId' => 'ScheduleId',
         'workspaceId' => 'WorkspaceId',
     ];
 
@@ -72,6 +78,10 @@ class GetMessagesRequest extends Model
 
         if (null !== $this->limit) {
             $res['Limit'] = $this->limit;
+        }
+
+        if (null !== $this->scheduleId) {
+            $res['ScheduleId'] = $this->scheduleId;
         }
 
         if (null !== $this->workspaceId) {
@@ -107,6 +117,10 @@ class GetMessagesRequest extends Model
 
         if (isset($map['Limit'])) {
             $model->limit = $map['Limit'];
+        }
+
+        if (isset($map['ScheduleId'])) {
+            $model->scheduleId = $map['ScheduleId'];
         }
 
         if (isset($map['WorkspaceId'])) {

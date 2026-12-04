@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class DeleteAppInstanceRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $archiveToOss;
+
+    /**
      * @var string
      */
     public $clientToken;
@@ -28,6 +33,7 @@ class DeleteAppInstanceRequest extends Model
      */
     public $regionId;
     protected $_name = [
+        'archiveToOss' => 'ArchiveToOss',
         'clientToken' => 'ClientToken',
         'deleteDBInstance' => 'DeleteDBInstance',
         'instanceName' => 'InstanceName',
@@ -42,6 +48,10 @@ class DeleteAppInstanceRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->archiveToOss) {
+            $res['ArchiveToOss'] = $this->archiveToOss;
+        }
+
         if (null !== $this->clientToken) {
             $res['ClientToken'] = $this->clientToken;
         }
@@ -69,6 +79,10 @@ class DeleteAppInstanceRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ArchiveToOss'])) {
+            $model->archiveToOss = $map['ArchiveToOss'];
+        }
+
         if (isset($map['ClientToken'])) {
             $model->clientToken = $map['ClientToken'];
         }

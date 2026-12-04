@@ -1,3 +1,19 @@
+2026-12-04 Version: 3.13.0
+- Support API GetAgentUsageEntitlement.
+- Support API GetAgentUsageOverview.
+- Support API ListAgentUsageConversations.
+- Support API ListAgentUsageMessages.
+- Update API ChatMessages: add request parameters Inputs.AppFlowExecutionId.
+- Update API ChatMessages: add request parameters Inputs.ScheduledTaskId.
+- Update API ChatMessagesTaskStop: add request parameters FlowId.
+- Update API ChatMessagesTaskStop: add request parameters ScheduleId.
+- Update API DeleteAppInstance: add request parameters ArchiveToOss.
+- Update API GetConversations: add request parameters ScheduleId.
+- Update API GetConversations: add response parameters Body.Data.$.ScheduledMessageId.
+- Update API GetConversations: add response parameters Body.Data.$.ScheduledTriggerType.
+- Update API GetMessages: add request parameters ScheduleId.
+
+
 2026-12-01 Version: 3.12.2
 - Update API CreateContextDatabaseSyncConnection: add request parameters EgressAllowlist.
 - Update API CreateContextDatabaseSyncConnection: add request parameters SourceDomain.

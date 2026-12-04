@@ -112,6 +112,10 @@ use AlibabaCloud\SDK\RdsAi\V20250507\Models\DisableAgentRuntimeRequest;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\DisableAgentRuntimeResponse;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\EnableAgentRuntimeRequest;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\EnableAgentRuntimeResponse;
+use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetAgentUsageEntitlementRequest;
+use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetAgentUsageEntitlementResponse;
+use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetAgentUsageOverviewRequest;
+use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetAgentUsageOverviewResponse;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetAvailableLLMModelsRequest;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetAvailableLLMModelsResponse;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetChatModelRequest;
@@ -158,6 +162,10 @@ use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetSkillRequest;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetSkillResponse;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetStandAloneReportsRequest;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetStandAloneReportsResponse;
+use AlibabaCloud\SDK\RdsAi\V20250507\Models\ListAgentUsageConversationsRequest;
+use AlibabaCloud\SDK\RdsAi\V20250507\Models\ListAgentUsageConversationsResponse;
+use AlibabaCloud\SDK\RdsAi\V20250507\Models\ListAgentUsageMessagesRequest;
+use AlibabaCloud\SDK\RdsAi\V20250507\Models\ListAgentUsageMessagesResponse;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\ListApiKeysRequest;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\ListApiKeysResponse;
 use AlibabaCloud\SDK\RdsAi\V20250507\Models\ListContextDatabaseApiKeysRequest;
@@ -743,6 +751,14 @@ class RdsAi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->flowId) {
+            @$query['FlowId'] = $request->flowId;
+        }
+
+        if (null !== $request->scheduleId) {
+            @$query['ScheduleId'] = $request->scheduleId;
+        }
+
         if (null !== $request->taskId) {
             @$query['TaskId'] = $request->taskId;
         }
@@ -2197,15 +2213,15 @@ class RdsAi extends OpenApiClient
     }
 
     /**
-     * Deletes an RDS AI application instance.
+     * Deletes an ApsaraDB RDS AI application instance.
      *
      * @remarks
-     * ### Applicable DPI engine
-     * RDS PostgreSQL
+     * ### Supported DPI engines
+     * ApsaraDB RDS for PostgreSQL
      * ### Related feature documentation
-     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
      * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
-     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must [manual release the instance](https://help.aliyun.com/document_detail/96749.html) and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and [EIP](https://help.aliyun.com/document_detail/121527.html).
+     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a [manual release](https://help.aliyun.com/document_detail/96749.html) of the instance and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and the [EIP](https://help.aliyun.com/document_detail/121527.html).
      *
      * @param request - DeleteAppInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2221,6 +2237,10 @@ class RdsAi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->archiveToOss) {
+            @$query['ArchiveToOss'] = $request->archiveToOss;
+        }
+
         if (null !== $request->clientToken) {
             @$query['ClientToken'] = $request->clientToken;
         }
@@ -2256,15 +2276,15 @@ class RdsAi extends OpenApiClient
     }
 
     /**
-     * Deletes an RDS AI application instance.
+     * Deletes an ApsaraDB RDS AI application instance.
      *
      * @remarks
-     * ### Applicable DPI engine
-     * RDS PostgreSQL
+     * ### Supported DPI engines
+     * ApsaraDB RDS for PostgreSQL
      * ### Related feature documentation
-     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+     * >Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
      * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
-     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must [manual release the instance](https://help.aliyun.com/document_detail/96749.html) and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and [EIP](https://help.aliyun.com/document_detail/121527.html).
+     * >Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a [manual release](https://help.aliyun.com/document_detail/96749.html) of the instance and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and the [EIP](https://help.aliyun.com/document_detail/121527.html).
      *
      * @param request - DeleteAppInstanceRequest
      *
@@ -4390,6 +4410,117 @@ class RdsAi extends OpenApiClient
     }
 
     /**
+     * Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.
+     *
+     * @param request - GetAgentUsageEntitlementRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAgentUsageEntitlementResponse
+     *
+     * @param GetAgentUsageEntitlementRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return GetAgentUsageEntitlementResponse
+     */
+    public function getAgentUsageEntitlementWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([]);
+        $params = new Params([
+            'action' => 'GetAgentUsageEntitlement',
+            'version' => '2025-05-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAgentUsageEntitlementResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.
+     *
+     * @param request - GetAgentUsageEntitlementRequest
+     *
+     * @returns GetAgentUsageEntitlementResponse
+     *
+     * @param GetAgentUsageEntitlementRequest $request
+     *
+     * @return GetAgentUsageEntitlementResponse
+     */
+    public function getAgentUsageEntitlement($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getAgentUsageEntitlementWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the total settled Credit usage, usage by category, and daily trends for a specified month.
+     *
+     * @param request - GetAgentUsageOverviewRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAgentUsageOverviewResponse
+     *
+     * @param GetAgentUsageOverviewRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return GetAgentUsageOverviewResponse
+     */
+    public function getAgentUsageOverviewWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->groupBy) {
+            @$query['GroupBy'] = $request->groupBy;
+        }
+
+        if (null !== $request->month) {
+            @$query['Month'] = $request->month;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAgentUsageOverview',
+            'version' => '2025-05-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAgentUsageOverviewResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the total settled Credit usage, usage by category, and daily trends for a specified month.
+     *
+     * @param request - GetAgentUsageOverviewRequest
+     *
+     * @returns GetAgentUsageOverviewResponse
+     *
+     * @param GetAgentUsageOverviewRequest $request
+     *
+     * @return GetAgentUsageOverviewResponse
+     */
+    public function getAgentUsageOverview($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getAgentUsageOverviewWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves the list of large language models supported by the current RDS Supabase AI gateway.
      *
      * @remarks
@@ -5393,6 +5524,10 @@ class RdsAi extends OpenApiClient
             @$query['Pinned'] = $request->pinned;
         }
 
+        if (null !== $request->scheduleId) {
+            @$query['ScheduleId'] = $request->scheduleId;
+        }
+
         if (null !== $request->sortBy) {
             @$query['SortBy'] = $request->sortBy;
         }
@@ -5594,6 +5729,10 @@ class RdsAi extends OpenApiClient
 
         if (null !== $request->limit) {
             @$query['Limit'] = $request->limit;
+        }
+
+        if (null !== $request->scheduleId) {
+            @$query['ScheduleId'] = $request->scheduleId;
         }
 
         if (null !== $request->workspaceId) {
@@ -5990,6 +6129,156 @@ class RdsAi extends OpenApiClient
     }
 
     /**
+     * Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.
+     *
+     * @param request - ListAgentUsageConversationsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAgentUsageConversationsResponse
+     *
+     * @param ListAgentUsageConversationsRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return ListAgentUsageConversationsResponse
+     */
+    public function listAgentUsageConversationsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->channelIds) {
+            @$query['ChannelIds'] = $request->channelIds;
+        }
+
+        if (null !== $request->cursor) {
+            @$query['Cursor'] = $request->cursor;
+        }
+
+        if (null !== $request->limit) {
+            @$query['Limit'] = $request->limit;
+        }
+
+        if (null !== $request->modelIds) {
+            @$query['ModelIds'] = $request->modelIds;
+        }
+
+        if (null !== $request->month) {
+            @$query['Month'] = $request->month;
+        }
+
+        if (null !== $request->sources) {
+            @$query['Sources'] = $request->sources;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAgentUsageConversations',
+            'version' => '2025-05-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAgentUsageConversationsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.
+     *
+     * @param request - ListAgentUsageConversationsRequest
+     *
+     * @returns ListAgentUsageConversationsResponse
+     *
+     * @param ListAgentUsageConversationsRequest $request
+     *
+     * @return ListAgentUsageConversationsResponse
+     */
+    public function listAgentUsageConversations($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listAgentUsageConversationsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the settled credit usage aggregated by message for a specified session by using paging.
+     *
+     * @param request - ListAgentUsageMessagesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAgentUsageMessagesResponse
+     *
+     * @param ListAgentUsageMessagesRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return ListAgentUsageMessagesResponse
+     */
+    public function listAgentUsageMessagesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->conversationId) {
+            @$query['ConversationId'] = $request->conversationId;
+        }
+
+        if (null !== $request->cursor) {
+            @$query['Cursor'] = $request->cursor;
+        }
+
+        if (null !== $request->limit) {
+            @$query['Limit'] = $request->limit;
+        }
+
+        if (null !== $request->modelIds) {
+            @$query['ModelIds'] = $request->modelIds;
+        }
+
+        if (null !== $request->month) {
+            @$query['Month'] = $request->month;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAgentUsageMessages',
+            'version' => '2025-05-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAgentUsageMessagesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the settled credit usage aggregated by message for a specified session by using paging.
+     *
+     * @param request - ListAgentUsageMessagesRequest
+     *
+     * @returns ListAgentUsageMessagesResponse
+     *
+     * @param ListAgentUsageMessagesRequest $request
+     *
+     * @return ListAgentUsageMessagesResponse
+     */
+    public function listAgentUsageMessages($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listAgentUsageMessagesWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves custom API keys.
      *
      * @remarks
@@ -6063,10 +6352,10 @@ class RdsAi extends OpenApiClient
     }
 
     /**
-     * Lists the API keys for a context database.
+     * Lists ContextDB API keys.
      *
      * @remarks
-     * Lists the API keys under a specified member. The plaintext key values are not returned.
+     * Lists the API keys under a specified member without returning the plaintext.
      *
      * @param request - ListContextDatabaseApiKeysRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6117,10 +6406,10 @@ class RdsAi extends OpenApiClient
     }
 
     /**
-     * Lists the API keys for a context database.
+     * Lists ContextDB API keys.
      *
      * @remarks
-     * Lists the API keys under a specified member. The plaintext key values are not returned.
+     * Lists the API keys under a specified member without returning the plaintext.
      *
      * @param request - ListContextDatabaseApiKeysRequest
      *
@@ -6237,10 +6526,10 @@ class RdsAi extends OpenApiClient
     }
 
     /**
-     * Lists ContextDB members.
+     * Lists the members of a ContextDB.
      *
      * @remarks
-     * Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.
+     * Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.
      *
      * @param request - ListContextDatabaseMembersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6287,10 +6576,10 @@ class RdsAi extends OpenApiClient
     }
 
     /**
-     * Lists ContextDB members.
+     * Lists the members of a ContextDB.
      *
      * @remarks
-     * Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.
+     * Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.
      *
      * @param request - ListContextDatabaseMembersRequest
      *

@@ -31,6 +31,11 @@ class GetConversationsRequest extends Model
     /**
      * @var string
      */
+    public $scheduleId;
+
+    /**
+     * @var string
+     */
     public $sortBy;
 
     /**
@@ -42,6 +47,7 @@ class GetConversationsRequest extends Model
         'lastId' => 'LastId',
         'limit' => 'Limit',
         'pinned' => 'Pinned',
+        'scheduleId' => 'ScheduleId',
         'sortBy' => 'SortBy',
         'workspaceId' => 'WorkspaceId',
     ];
@@ -68,6 +74,10 @@ class GetConversationsRequest extends Model
 
         if (null !== $this->pinned) {
             $res['Pinned'] = $this->pinned;
+        }
+
+        if (null !== $this->scheduleId) {
+            $res['ScheduleId'] = $this->scheduleId;
         }
 
         if (null !== $this->sortBy) {
@@ -103,6 +113,10 @@ class GetConversationsRequest extends Model
 
         if (isset($map['Pinned'])) {
             $model->pinned = $map['Pinned'];
+        }
+
+        if (isset($map['ScheduleId'])) {
+            $model->scheduleId = $map['ScheduleId'];
         }
 
         if (isset($map['SortBy'])) {

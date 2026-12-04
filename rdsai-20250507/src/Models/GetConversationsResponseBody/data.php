@@ -36,6 +36,16 @@ class data extends Model
     /**
      * @var string
      */
+    public $scheduledMessageId;
+
+    /**
+     * @var string
+     */
+    public $scheduledTriggerType;
+
+    /**
+     * @var string
+     */
     public $status;
 
     /**
@@ -48,6 +58,8 @@ class data extends Model
         'introduction' => 'Introduction',
         'isRunning' => 'IsRunning',
         'name' => 'Name',
+        'scheduledMessageId' => 'ScheduledMessageId',
+        'scheduledTriggerType' => 'ScheduledTriggerType',
         'status' => 'Status',
         'updatedAt' => 'UpdatedAt',
     ];
@@ -78,6 +90,14 @@ class data extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->scheduledMessageId) {
+            $res['ScheduledMessageId'] = $this->scheduledMessageId;
+        }
+
+        if (null !== $this->scheduledTriggerType) {
+            $res['ScheduledTriggerType'] = $this->scheduledTriggerType;
         }
 
         if (null !== $this->status) {
@@ -117,6 +137,14 @@ class data extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['ScheduledMessageId'])) {
+            $model->scheduledMessageId = $map['ScheduledMessageId'];
+        }
+
+        if (isset($map['ScheduledTriggerType'])) {
+            $model->scheduledTriggerType = $map['ScheduledTriggerType'];
         }
 
         if (isset($map['Status'])) {

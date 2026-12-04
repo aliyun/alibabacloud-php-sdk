@@ -11,6 +11,11 @@ class inputs extends Model
     /**
      * @var string
      */
+    public $appFlowExecutionId;
+
+    /**
+     * @var string
+     */
     public $customAgentId;
 
     /**
@@ -46,6 +51,11 @@ class inputs extends Model
     /**
      * @var string
      */
+    public $scheduledTaskId;
+
+    /**
+     * @var string
+     */
     public $thinkEffort;
 
     /**
@@ -63,6 +73,7 @@ class inputs extends Model
      */
     public $workspaceId;
     protected $_name = [
+        'appFlowExecutionId' => 'AppFlowExecutionId',
         'customAgentId' => 'CustomAgentId',
         'enableThinking' => 'EnableThinking',
         'flowId' => 'FlowId',
@@ -70,6 +81,7 @@ class inputs extends Model
         'modelId' => 'ModelId',
         'regionId' => 'RegionId',
         'resumeCallId' => 'ResumeCallId',
+        'scheduledTaskId' => 'ScheduledTaskId',
         'thinkEffort' => 'ThinkEffort',
         'timezone' => 'Timezone',
         'toolApprovalMode' => 'ToolApprovalMode',
@@ -84,6 +96,10 @@ class inputs extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->appFlowExecutionId) {
+            $res['AppFlowExecutionId'] = $this->appFlowExecutionId;
+        }
+
         if (null !== $this->customAgentId) {
             $res['CustomAgentId'] = $this->customAgentId;
         }
@@ -110,6 +126,10 @@ class inputs extends Model
 
         if (null !== $this->resumeCallId) {
             $res['ResumeCallId'] = $this->resumeCallId;
+        }
+
+        if (null !== $this->scheduledTaskId) {
+            $res['ScheduledTaskId'] = $this->scheduledTaskId;
         }
 
         if (null !== $this->thinkEffort) {
@@ -139,6 +159,10 @@ class inputs extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AppFlowExecutionId'])) {
+            $model->appFlowExecutionId = $map['AppFlowExecutionId'];
+        }
+
         if (isset($map['CustomAgentId'])) {
             $model->customAgentId = $map['CustomAgentId'];
         }
@@ -165,6 +189,10 @@ class inputs extends Model
 
         if (isset($map['ResumeCallId'])) {
             $model->resumeCallId = $map['ResumeCallId'];
+        }
+
+        if (isset($map['ScheduledTaskId'])) {
+            $model->scheduledTaskId = $map['ScheduledTaskId'];
         }
 
         if (isset($map['ThinkEffort'])) {
