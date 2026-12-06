@@ -44,6 +44,11 @@ class AppInstanceAggregate extends Model
     /**
      * @var string
      */
+    public $brandKnowledgeDomainType;
+
+    /**
+     * @var string
+     */
     public $buildType;
 
     /**
@@ -197,6 +202,7 @@ class AppInstanceAggregate extends Model
         'appSubType' => 'AppSubType',
         'appType' => 'AppType',
         'bizId' => 'BizId',
+        'brandKnowledgeDomainType' => 'BrandKnowledgeDomainType',
         'buildType' => 'BuildType',
         'conversationInfo' => 'ConversationInfo',
         'createTime' => 'CreateTime',
@@ -297,6 +303,10 @@ class AppInstanceAggregate extends Model
 
         if (null !== $this->bizId) {
             $res['BizId'] = $this->bizId;
+        }
+
+        if (null !== $this->brandKnowledgeDomainType) {
+            $res['BrandKnowledgeDomainType'] = $this->brandKnowledgeDomainType;
         }
 
         if (null !== $this->buildType) {
@@ -473,6 +483,10 @@ class AppInstanceAggregate extends Model
 
         if (isset($map['BizId'])) {
             $model->bizId = $map['BizId'];
+        }
+
+        if (isset($map['BrandKnowledgeDomainType'])) {
+            $model->brandKnowledgeDomainType = $map['BrandKnowledgeDomainType'];
         }
 
         if (isset($map['BuildType'])) {

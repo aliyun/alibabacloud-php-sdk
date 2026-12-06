@@ -44,6 +44,11 @@ class BrandKnowledgeDocument extends Model
     public $documentId;
 
     /**
+     * @var bool
+     */
+    public $enabled;
+
+    /**
      * @var string
      */
     public $errorCode;
@@ -62,6 +67,16 @@ class BrandKnowledgeDocument extends Model
      * @var string[]
      */
     public $keyTopics;
+
+    /**
+     * @var string
+     */
+    public $knowledgeBaseId;
+
+    /**
+     * @var string
+     */
+    public $materialId;
 
     /**
      * @var string
@@ -115,10 +130,13 @@ class BrandKnowledgeDocument extends Model
         'displayTitle' => 'DisplayTitle',
         'docCategory' => 'DocCategory',
         'documentId' => 'DocumentId',
+        'enabled' => 'Enabled',
         'errorCode' => 'ErrorCode',
         'errorMessage' => 'ErrorMessage',
         'fileSize' => 'FileSize',
         'keyTopics' => 'KeyTopics',
+        'knowledgeBaseId' => 'KnowledgeBaseId',
+        'materialId' => 'MaterialId',
         'oneLineSummary' => 'OneLineSummary',
         'originalName' => 'OriginalName',
         'projectId' => 'ProjectId',
@@ -169,6 +187,10 @@ class BrandKnowledgeDocument extends Model
             $res['DocumentId'] = $this->documentId;
         }
 
+        if (null !== $this->enabled) {
+            $res['Enabled'] = $this->enabled;
+        }
+
         if (null !== $this->errorCode) {
             $res['ErrorCode'] = $this->errorCode;
         }
@@ -190,6 +212,14 @@ class BrandKnowledgeDocument extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->knowledgeBaseId) {
+            $res['KnowledgeBaseId'] = $this->knowledgeBaseId;
+        }
+
+        if (null !== $this->materialId) {
+            $res['MaterialId'] = $this->materialId;
         }
 
         if (null !== $this->oneLineSummary) {
@@ -267,6 +297,10 @@ class BrandKnowledgeDocument extends Model
             $model->documentId = $map['DocumentId'];
         }
 
+        if (isset($map['Enabled'])) {
+            $model->enabled = $map['Enabled'];
+        }
+
         if (isset($map['ErrorCode'])) {
             $model->errorCode = $map['ErrorCode'];
         }
@@ -288,6 +322,14 @@ class BrandKnowledgeDocument extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['KnowledgeBaseId'])) {
+            $model->knowledgeBaseId = $map['KnowledgeBaseId'];
+        }
+
+        if (isset($map['MaterialId'])) {
+            $model->materialId = $map['MaterialId'];
         }
 
         if (isset($map['OneLineSummary'])) {

@@ -24,6 +24,11 @@ class ContentPlanTopic extends Model
     public $articleStatus;
 
     /**
+     * @var string
+     */
+    public $deliveryMode;
+
+    /**
      * @var string[]
      */
     public $diagnosisReferences;
@@ -37,6 +42,16 @@ class ContentPlanTopic extends Model
      * @var string
      */
     public $failReason;
+
+    /**
+     * @var bool
+     */
+    public $needsAttention;
+
+    /**
+     * @var string
+     */
+    public $originType;
 
     /**
      * @var string
@@ -71,6 +86,11 @@ class ContentPlanTopic extends Model
     /**
      * @var string
      */
+    public $socialStatus;
+
+    /**
+     * @var string
+     */
     public $status;
 
     /**
@@ -86,23 +106,45 @@ class ContentPlanTopic extends Model
     /**
      * @var string
      */
+    public $websiteDraftId;
+
+    /**
+     * @var string
+     */
+    public $websiteId;
+
+    /**
+     * @var string
+     */
+    public $websiteStatus;
+
+    /**
+     * @var string
+     */
     public $writingDirection;
     protected $_name = [
         'articleConversationId' => 'ArticleConversationId',
         'articleId' => 'ArticleId',
         'articleStatus' => 'ArticleStatus',
+        'deliveryMode' => 'DeliveryMode',
         'diagnosisReferences' => 'DiagnosisReferences',
         'direction' => 'Direction',
         'failReason' => 'FailReason',
+        'needsAttention' => 'NeedsAttention',
+        'originType' => 'OriginType',
         'planId' => 'PlanId',
         'projectId' => 'ProjectId',
         'rationale' => 'Rationale',
         'recommendedChannels' => 'RecommendedChannels',
         'scheduledAt' => 'ScheduledAt',
         'skipReason' => 'SkipReason',
+        'socialStatus' => 'SocialStatus',
         'status' => 'Status',
         'title' => 'Title',
         'topicId' => 'TopicId',
+        'websiteDraftId' => 'WebsiteDraftId',
+        'websiteId' => 'WebsiteId',
+        'websiteStatus' => 'WebsiteStatus',
         'writingDirection' => 'WritingDirection',
     ];
 
@@ -132,6 +174,10 @@ class ContentPlanTopic extends Model
             $res['ArticleStatus'] = $this->articleStatus;
         }
 
+        if (null !== $this->deliveryMode) {
+            $res['DeliveryMode'] = $this->deliveryMode;
+        }
+
         if (null !== $this->diagnosisReferences) {
             if (\is_array($this->diagnosisReferences)) {
                 $res['DiagnosisReferences'] = [];
@@ -149,6 +195,14 @@ class ContentPlanTopic extends Model
 
         if (null !== $this->failReason) {
             $res['FailReason'] = $this->failReason;
+        }
+
+        if (null !== $this->needsAttention) {
+            $res['NeedsAttention'] = $this->needsAttention;
+        }
+
+        if (null !== $this->originType) {
+            $res['OriginType'] = $this->originType;
         }
 
         if (null !== $this->planId) {
@@ -182,6 +236,10 @@ class ContentPlanTopic extends Model
             $res['SkipReason'] = $this->skipReason;
         }
 
+        if (null !== $this->socialStatus) {
+            $res['SocialStatus'] = $this->socialStatus;
+        }
+
         if (null !== $this->status) {
             $res['Status'] = $this->status;
         }
@@ -192,6 +250,18 @@ class ContentPlanTopic extends Model
 
         if (null !== $this->topicId) {
             $res['TopicId'] = $this->topicId;
+        }
+
+        if (null !== $this->websiteDraftId) {
+            $res['WebsiteDraftId'] = $this->websiteDraftId;
+        }
+
+        if (null !== $this->websiteId) {
+            $res['WebsiteId'] = $this->websiteId;
+        }
+
+        if (null !== $this->websiteStatus) {
+            $res['WebsiteStatus'] = $this->websiteStatus;
         }
 
         if (null !== $this->writingDirection) {
@@ -221,6 +291,10 @@ class ContentPlanTopic extends Model
             $model->articleStatus = $map['ArticleStatus'];
         }
 
+        if (isset($map['DeliveryMode'])) {
+            $model->deliveryMode = $map['DeliveryMode'];
+        }
+
         if (isset($map['DiagnosisReferences'])) {
             if (!empty($map['DiagnosisReferences'])) {
                 $model->diagnosisReferences = [];
@@ -238,6 +312,14 @@ class ContentPlanTopic extends Model
 
         if (isset($map['FailReason'])) {
             $model->failReason = $map['FailReason'];
+        }
+
+        if (isset($map['NeedsAttention'])) {
+            $model->needsAttention = $map['NeedsAttention'];
+        }
+
+        if (isset($map['OriginType'])) {
+            $model->originType = $map['OriginType'];
         }
 
         if (isset($map['PlanId'])) {
@@ -271,6 +353,10 @@ class ContentPlanTopic extends Model
             $model->skipReason = $map['SkipReason'];
         }
 
+        if (isset($map['SocialStatus'])) {
+            $model->socialStatus = $map['SocialStatus'];
+        }
+
         if (isset($map['Status'])) {
             $model->status = $map['Status'];
         }
@@ -281,6 +367,18 @@ class ContentPlanTopic extends Model
 
         if (isset($map['TopicId'])) {
             $model->topicId = $map['TopicId'];
+        }
+
+        if (isset($map['WebsiteDraftId'])) {
+            $model->websiteDraftId = $map['WebsiteDraftId'];
+        }
+
+        if (isset($map['WebsiteId'])) {
+            $model->websiteId = $map['WebsiteId'];
+        }
+
+        if (isset($map['WebsiteStatus'])) {
+            $model->websiteStatus = $map['WebsiteStatus'];
         }
 
         if (isset($map['WritingDirection'])) {

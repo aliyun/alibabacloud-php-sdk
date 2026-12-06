@@ -24,6 +24,11 @@ class ContentPlan extends Model
     public $configRevision;
 
     /**
+     * @var string
+     */
+    public $deliveryMode;
+
+    /**
      * @var int
      */
     public $diagnosisCompletedAt;
@@ -94,6 +99,11 @@ class ContentPlan extends Model
     public $timezone;
 
     /**
+     * @var string
+     */
+    public $websiteId;
+
+    /**
      * @var int[]
      */
     public $weekdays;
@@ -101,6 +111,7 @@ class ContentPlan extends Model
         'additionalRequirements' => 'AdditionalRequirements',
         'analysisTaskId' => 'AnalysisTaskId',
         'configRevision' => 'ConfigRevision',
+        'deliveryMode' => 'DeliveryMode',
         'diagnosisCompletedAt' => 'DiagnosisCompletedAt',
         'diagnosisTaskId' => 'DiagnosisTaskId',
         'diagnosisType' => 'DiagnosisType',
@@ -115,6 +126,7 @@ class ContentPlan extends Model
         'summary' => 'Summary',
         'supersededBy' => 'SupersededBy',
         'timezone' => 'Timezone',
+        'websiteId' => 'WebsiteId',
         'weekdays' => 'Weekdays',
     ];
 
@@ -139,6 +151,10 @@ class ContentPlan extends Model
 
         if (null !== $this->configRevision) {
             $res['ConfigRevision'] = $this->configRevision;
+        }
+
+        if (null !== $this->deliveryMode) {
+            $res['DeliveryMode'] = $this->deliveryMode;
         }
 
         if (null !== $this->diagnosisCompletedAt) {
@@ -197,6 +213,10 @@ class ContentPlan extends Model
             $res['Timezone'] = $this->timezone;
         }
 
+        if (null !== $this->websiteId) {
+            $res['WebsiteId'] = $this->websiteId;
+        }
+
         if (null !== $this->weekdays) {
             if (\is_array($this->weekdays)) {
                 $res['Weekdays'] = [];
@@ -229,6 +249,10 @@ class ContentPlan extends Model
 
         if (isset($map['ConfigRevision'])) {
             $model->configRevision = $map['ConfigRevision'];
+        }
+
+        if (isset($map['DeliveryMode'])) {
+            $model->deliveryMode = $map['DeliveryMode'];
         }
 
         if (isset($map['DiagnosisCompletedAt'])) {
@@ -285,6 +309,10 @@ class ContentPlan extends Model
 
         if (isset($map['Timezone'])) {
             $model->timezone = $map['Timezone'];
+        }
+
+        if (isset($map['WebsiteId'])) {
+            $model->websiteId = $map['WebsiteId'];
         }
 
         if (isset($map['Weekdays'])) {

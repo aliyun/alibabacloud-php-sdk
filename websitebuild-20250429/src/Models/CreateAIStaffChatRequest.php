@@ -22,6 +22,11 @@ class CreateAIStaffChatRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $conversationId;
 
     /**
@@ -36,6 +41,7 @@ class CreateAIStaffChatRequest extends Model
     protected $_name = [
         'bizId' => 'BizId',
         'chatId' => 'ChatId',
+        'clientToken' => 'ClientToken',
         'conversationId' => 'ConversationId',
         'messages' => 'Messages',
         'metaData' => 'MetaData',
@@ -61,6 +67,10 @@ class CreateAIStaffChatRequest extends Model
 
         if (null !== $this->chatId) {
             $res['ChatId'] = $this->chatId;
+        }
+
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
         }
 
         if (null !== $this->conversationId) {
@@ -104,6 +114,10 @@ class CreateAIStaffChatRequest extends Model
 
         if (isset($map['ChatId'])) {
             $model->chatId = $map['ChatId'];
+        }
+
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
         }
 
         if (isset($map['ConversationId'])) {

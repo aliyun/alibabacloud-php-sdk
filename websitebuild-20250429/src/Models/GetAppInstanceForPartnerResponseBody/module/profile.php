@@ -116,6 +116,16 @@ class profile extends Model
     /**
      * @var string
      */
+    public $productEdition;
+
+    /**
+     * @var int
+     */
+    public $productEditionRevision;
+
+    /**
+     * @var string
+     */
     public $seoSite;
 
     /**
@@ -184,6 +194,8 @@ class profile extends Model
         'partnerId' => 'PartnerId',
         'payTime' => 'PayTime',
         'previewUrl' => 'PreviewUrl',
+        'productEdition' => 'ProductEdition',
+        'productEditionRevision' => 'ProductEditionRevision',
         'seoSite' => 'SeoSite',
         'siteLogo' => 'SiteLogo',
         'siteVersion' => 'SiteVersion',
@@ -286,6 +298,14 @@ class profile extends Model
 
         if (null !== $this->previewUrl) {
             $res['PreviewUrl'] = $this->previewUrl;
+        }
+
+        if (null !== $this->productEdition) {
+            $res['ProductEdition'] = $this->productEdition;
+        }
+
+        if (null !== $this->productEditionRevision) {
+            $res['ProductEditionRevision'] = $this->productEditionRevision;
         }
 
         if (null !== $this->seoSite) {
@@ -421,6 +441,14 @@ class profile extends Model
 
         if (isset($map['PreviewUrl'])) {
             $model->previewUrl = $map['PreviewUrl'];
+        }
+
+        if (isset($map['ProductEdition'])) {
+            $model->productEdition = $map['ProductEdition'];
+        }
+
+        if (isset($map['ProductEditionRevision'])) {
+            $model->productEditionRevision = $map['ProductEditionRevision'];
         }
 
         if (isset($map['SeoSite'])) {

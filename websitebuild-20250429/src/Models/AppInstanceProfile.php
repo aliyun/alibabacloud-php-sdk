@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\WebsiteBuild\V20250429\Models;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AppInstanceProfile\independentDeployment;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AppInstanceProfile\siteBrand;
 
 class AppInstanceProfile extends Model
 {
@@ -102,12 +103,32 @@ class AppInstanceProfile extends Model
     /**
      * @var string
      */
+    public $productEdition;
+
+    /**
+     * @var int
+     */
+    public $productEditionRevision;
+
+    /**
+     * @var string
+     */
     public $seoSite;
 
     /**
      * @var string
      */
     public $shareRenderWatermark;
+
+    /**
+     * @var string
+     */
+    public $siteAccessUrl;
+
+    /**
+     * @var siteBrand
+     */
+    public $siteBrand;
 
     /**
      * @var string
@@ -157,8 +178,12 @@ class AppInstanceProfile extends Model
         'orderId' => 'OrderId',
         'payTime' => 'PayTime',
         'previewUrl' => 'PreviewUrl',
+        'productEdition' => 'ProductEdition',
+        'productEditionRevision' => 'ProductEditionRevision',
         'seoSite' => 'SeoSite',
         'shareRenderWatermark' => 'ShareRenderWatermark',
+        'siteAccessUrl' => 'SiteAccessUrl',
+        'siteBrand' => 'SiteBrand',
         'siteVersion' => 'SiteVersion',
         'siteVersionText' => 'SiteVersionText',
         'source' => 'Source',
@@ -171,6 +196,9 @@ class AppInstanceProfile extends Model
     {
         if (null !== $this->independentDeployment) {
             $this->independentDeployment->validate();
+        }
+        if (null !== $this->siteBrand) {
+            $this->siteBrand->validate();
         }
         parent::validate();
     }
@@ -250,12 +278,28 @@ class AppInstanceProfile extends Model
             $res['PreviewUrl'] = $this->previewUrl;
         }
 
+        if (null !== $this->productEdition) {
+            $res['ProductEdition'] = $this->productEdition;
+        }
+
+        if (null !== $this->productEditionRevision) {
+            $res['ProductEditionRevision'] = $this->productEditionRevision;
+        }
+
         if (null !== $this->seoSite) {
             $res['SeoSite'] = $this->seoSite;
         }
 
         if (null !== $this->shareRenderWatermark) {
             $res['ShareRenderWatermark'] = $this->shareRenderWatermark;
+        }
+
+        if (null !== $this->siteAccessUrl) {
+            $res['SiteAccessUrl'] = $this->siteAccessUrl;
+        }
+
+        if (null !== $this->siteBrand) {
+            $res['SiteBrand'] = null !== $this->siteBrand ? $this->siteBrand->toArray($noStream) : $this->siteBrand;
         }
 
         if (null !== $this->siteVersion) {
@@ -365,12 +409,28 @@ class AppInstanceProfile extends Model
             $model->previewUrl = $map['PreviewUrl'];
         }
 
+        if (isset($map['ProductEdition'])) {
+            $model->productEdition = $map['ProductEdition'];
+        }
+
+        if (isset($map['ProductEditionRevision'])) {
+            $model->productEditionRevision = $map['ProductEditionRevision'];
+        }
+
         if (isset($map['SeoSite'])) {
             $model->seoSite = $map['SeoSite'];
         }
 
         if (isset($map['ShareRenderWatermark'])) {
             $model->shareRenderWatermark = $map['ShareRenderWatermark'];
+        }
+
+        if (isset($map['SiteAccessUrl'])) {
+            $model->siteAccessUrl = $map['SiteAccessUrl'];
+        }
+
+        if (isset($map['SiteBrand'])) {
+            $model->siteBrand = siteBrand::fromMap($map['SiteBrand']);
         }
 
         if (isset($map['SiteVersion'])) {

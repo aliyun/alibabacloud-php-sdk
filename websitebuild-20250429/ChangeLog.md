@@ -1,3 +1,17 @@
+2026-12-06 Version: 2.40.0
+- Support API AddAppLoginMethod.
+- Support API GetAklessTmpIdentityForPartner.
+- Support API ListAppLoginMethods.
+- Support API RemoveAppLoginMethod.
+- Support API ReportGenerationTarget.
+- Support API StartAppInstanceLoginForPartner.
+- Support API VerifyAppInstanceLoginForPartner.
+- Update API CreateAIStaffChat: add request parameters ClientToken.
+- Update API GetAppInstance: add request parameters IncludeInstanceLoginUrl.
+- Update API GetAppInstanceForPartner: add response parameters Body.Module.Profile.ProductEdition.
+- Update API GetAppInstanceForPartner: add response parameters Body.Module.Profile.ProductEditionRevision.
+
+
 2026-11-25 Version: 2.39.2
 - Update API GetAppPublishStatus: add request parameters PublishOrderId.
 - Update API GetAppPublishStatus: add response parameters Body.Module.ArtifactDigest.
