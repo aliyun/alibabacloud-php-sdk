@@ -44,6 +44,11 @@ class UpdateServerGroupAttributeRequest extends Model
     public $ipVersionAffinityMode;
 
     /**
+     * @var bool
+     */
+    public $ipv6Enabled;
+
+    /**
      * @var string
      */
     public $scheduler;
@@ -89,6 +94,7 @@ class UpdateServerGroupAttributeRequest extends Model
         'dryRun' => 'DryRun',
         'healthCheckConfig' => 'HealthCheckConfig',
         'ipVersionAffinityMode' => 'IpVersionAffinityMode',
+        'ipv6Enabled' => 'Ipv6Enabled',
         'scheduler' => 'Scheduler',
         'serverGroupId' => 'ServerGroupId',
         'serverGroupName' => 'ServerGroupName',
@@ -144,6 +150,10 @@ class UpdateServerGroupAttributeRequest extends Model
 
         if (null !== $this->ipVersionAffinityMode) {
             $res['IpVersionAffinityMode'] = $this->ipVersionAffinityMode;
+        }
+
+        if (null !== $this->ipv6Enabled) {
+            $res['Ipv6Enabled'] = $this->ipv6Enabled;
         }
 
         if (null !== $this->scheduler) {
@@ -211,6 +221,10 @@ class UpdateServerGroupAttributeRequest extends Model
 
         if (isset($map['IpVersionAffinityMode'])) {
             $model->ipVersionAffinityMode = $map['IpVersionAffinityMode'];
+        }
+
+        if (isset($map['Ipv6Enabled'])) {
+            $model->ipv6Enabled = $map['Ipv6Enabled'];
         }
 
         if (isset($map['Scheduler'])) {

@@ -148,6 +148,8 @@ use AlibabaCloud\SDK\Alb\V20200616\Models\UnTagResourcesRequest;
 use AlibabaCloud\SDK\Alb\V20200616\Models\UnTagResourcesResponse;
 use AlibabaCloud\SDK\Alb\V20200616\Models\UpdateAclAttributeRequest;
 use AlibabaCloud\SDK\Alb\V20200616\Models\UpdateAclAttributeResponse;
+use AlibabaCloud\SDK\Alb\V20200616\Models\UpdateAddressIpVersionRequest;
+use AlibabaCloud\SDK\Alb\V20200616\Models\UpdateAddressIpVersionResponse;
 use AlibabaCloud\SDK\Alb\V20200616\Models\UpdateAScriptsRequest;
 use AlibabaCloud\SDK\Alb\V20200616\Models\UpdateAScriptsResponse;
 use AlibabaCloud\SDK\Alb\V20200616\Models\UpdateHealthCheckTemplateAttributeRequest;
@@ -1907,7 +1909,7 @@ class Alb extends OpenApiClient
     }
 
     /**
-     * Deletes health check templates.
+     * Deletes the specified health check templates in batches.
      *
      * @param request - DeleteHealthCheckTemplatesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1954,7 +1956,7 @@ class Alb extends OpenApiClient
     }
 
     /**
-     * Deletes health check templates.
+     * Deletes the specified health check templates in batches.
      *
      * @param request - DeleteHealthCheckTemplatesRequest
      *
@@ -4700,7 +4702,7 @@ class Alb extends OpenApiClient
     }
 
     /**
-     * Queries the tags of resources.
+     * Queries the tags of specified resources.
      *
      * @param request - ListTagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4755,7 +4757,7 @@ class Alb extends OpenApiClient
     }
 
     /**
-     * Queries the tags of resources.
+     * Queries the tags of specified resources.
      *
      * @param request - ListTagResourcesRequest
      *
@@ -5651,7 +5653,7 @@ class Alb extends OpenApiClient
     }
 
     /**
-     * Adds tags to resources.
+     * Adds tags to a specified resource.
      *
      * @param request - TagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5698,7 +5700,7 @@ class Alb extends OpenApiClient
     }
 
     /**
-     * Adds tags to resources.
+     * Adds tags to a specified resource.
      *
      * @param request - TagResourcesRequest
      *
@@ -5716,7 +5718,7 @@ class Alb extends OpenApiClient
     }
 
     /**
-     * Removes tags from resources.
+     * Deletes the tags configured on a resource.
      *
      * @param request - UnTagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5771,7 +5773,7 @@ class Alb extends OpenApiClient
     }
 
     /**
-     * Removes tags from resources.
+     * Deletes the tags configured on a resource.
      *
      * @param request - UnTagResourcesRequest
      *
@@ -5930,6 +5932,87 @@ class Alb extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateAclAttributeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Changes the IP address version of an Application Load Balancing (ALB) instance from IPv4 single-stack to IPv4/IPv6 dual-stack, or from dual-stack to IPv4 single-stack.
+     *
+     * @remarks
+     * - Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the `Active` state and have a normal business status (`Normal`).
+     * - When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.
+     * - When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.
+     * - When the IP address version is actually changed, the system executes the change asynchronously and returns a `JobId`. Call the [ListAsynJobs](https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs) operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.
+     *
+     * @param request - UpdateAddressIpVersionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateAddressIpVersionResponse
+     *
+     * @param UpdateAddressIpVersionRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return UpdateAddressIpVersionResponse
+     */
+    public function updateAddressIpVersionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->addressIpVersion) {
+            @$query['AddressIpVersion'] = $request->addressIpVersion;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
+        if (null !== $request->loadBalancerId) {
+            @$query['LoadBalancerId'] = $request->loadBalancerId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateAddressIpVersion',
+            'version' => '2020-06-16',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateAddressIpVersionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Changes the IP address version of an Application Load Balancing (ALB) instance from IPv4 single-stack to IPv4/IPv6 dual-stack, or from dual-stack to IPv4 single-stack.
+     *
+     * @remarks
+     * - Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the `Active` state and have a normal business status (`Normal`).
+     * - When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.
+     * - When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.
+     * - When the IP address version is actually changed, the system executes the change asynchronously and returns a `JobId`. Call the [ListAsynJobs](https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs) operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.
+     *
+     * @param request - UpdateAddressIpVersionRequest
+     *
+     * @returns UpdateAddressIpVersionResponse
+     *
+     * @param UpdateAddressIpVersionRequest $request
+     *
+     * @return UpdateAddressIpVersionResponse
+     */
+    public function updateAddressIpVersion($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateAddressIpVersionWithOptions($request, $runtime);
     }
 
     /**
@@ -6873,7 +6956,7 @@ class Alb extends OpenApiClient
      * Updates the configurations of a server group, such as health checks, session persistence, name, scheduling algorithm, and health check protocol.
      *
      * @remarks
-     * The **UpdateServerGroupAttribute** operation is asynchronous. After you send the request, the system returns a request ID, but the server group configurations are not immediately updated. The update task runs in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the update status of the server group configurations:
+     * The **UpdateServerGroupAttribute** operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the update status of the server group configurations:
      * - If the server group configurations are in the **Configuring** state, the configurations are being updated.
      * - If the server group configurations are in the **Available** state, the configurations are updated.
      *
@@ -6913,6 +6996,10 @@ class Alb extends OpenApiClient
 
         if (null !== $request->ipVersionAffinityMode) {
             @$query['IpVersionAffinityMode'] = $request->ipVersionAffinityMode;
+        }
+
+        if (null !== $request->ipv6Enabled) {
+            @$query['Ipv6Enabled'] = $request->ipv6Enabled;
         }
 
         if (null !== $request->scheduler) {
@@ -6969,7 +7056,7 @@ class Alb extends OpenApiClient
      * Updates the configurations of a server group, such as health checks, session persistence, name, scheduling algorithm, and health check protocol.
      *
      * @remarks
-     * The **UpdateServerGroupAttribute** operation is asynchronous. After you send the request, the system returns a request ID, but the server group configurations are not immediately updated. The update task runs in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the update status of the server group configurations:
+     * The **UpdateServerGroupAttribute** operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the update status of the server group configurations:
      * - If the server group configurations are in the **Configuring** state, the configurations are being updated.
      * - If the server group configurations are in the **Available** state, the configurations are updated.
      *

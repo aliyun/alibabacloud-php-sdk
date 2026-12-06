@@ -1,3 +1,8 @@
+2026-12-06 Version: 1.4.0
+- Support API UpdateAddressIpVersion.
+- Update API UpdateServerGroupAttribute: add request parameters Ipv6Enabled.
+
+
 2026-11-26 Version: 1.3.3
 - Update API GetListenerHealthStatus: add response parameters Body.ListenerHealthStatus.$.ServerGroupInfos.$.ServerCount.
 - Update API GetListenerHealthStatus: add response parameters Body.RuleHealthStatus.$.ServerGroupInfos.$.ServerCount.
