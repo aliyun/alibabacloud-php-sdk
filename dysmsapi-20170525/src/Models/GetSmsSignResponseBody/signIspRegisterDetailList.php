@@ -20,6 +20,11 @@ class signIspRegisterDetailList extends Model
     public $operatorCompleteTime;
 
     /**
+     * @var string
+     */
+    public $productType;
+
+    /**
      * @var int
      */
     public $registerStatus;
@@ -31,6 +36,7 @@ class signIspRegisterDetailList extends Model
     protected $_name = [
         'operatorCode' => 'OperatorCode',
         'operatorCompleteTime' => 'OperatorCompleteTime',
+        'productType' => 'ProductType',
         'registerStatus' => 'RegisterStatus',
         'registerStatusReasons' => 'RegisterStatusReasons',
     ];
@@ -52,6 +58,10 @@ class signIspRegisterDetailList extends Model
 
         if (null !== $this->operatorCompleteTime) {
             $res['OperatorCompleteTime'] = $this->operatorCompleteTime;
+        }
+
+        if (null !== $this->productType) {
+            $res['ProductType'] = $this->productType;
         }
 
         if (null !== $this->registerStatus) {
@@ -86,6 +96,10 @@ class signIspRegisterDetailList extends Model
 
         if (isset($map['OperatorCompleteTime'])) {
             $model->operatorCompleteTime = $map['OperatorCompleteTime'];
+        }
+
+        if (isset($map['ProductType'])) {
+            $model->productType = $map['ProductType'];
         }
 
         if (isset($map['RegisterStatus'])) {
