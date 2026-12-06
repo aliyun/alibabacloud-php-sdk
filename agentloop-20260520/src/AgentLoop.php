@@ -678,7 +678,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Creates a dataset.
+     * Creates a dataset and its field structure in a specified AgentSpace.
      *
      * @param request - CreateDatasetRequest
      * @param headers - map
@@ -714,6 +714,10 @@ class AgentLoop extends OpenApiClient
             @$body['schema'] = $request->schema;
         }
 
+        if (null !== $request->ttlDays) {
+            @$body['ttlDays'] = $request->ttlDays;
+        }
+
         $req = new OpenApiRequest([
             'headers' => $headers,
             'query' => Utils::query($query),
@@ -735,7 +739,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Creates a dataset.
+     * Creates a dataset and its field structure in a specified AgentSpace.
      *
      * @param request - CreateDatasetRequest
      *
@@ -833,8 +837,8 @@ class AgentLoop extends OpenApiClient
      * Creates an evaluation task.
      *
      * @remarks
-     * Calls the CreateEvaluationTask operation to create an evaluation task under a specified AgentSpace. The server validates AgentSpace permissions, initializes evaluation result storage, checks task name uniqueness, and asynchronously creates and executes an EvaluationRun based on `taskMode` and `runStrategies`.
-     * This operation is applicable to running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.
+     * Calls CreateEvaluationTask to create an evaluation task in a specified AgentSpace. The server verifies AgentSpace permissions, initializes evaluation result storage, checks the uniqueness of the task name, and asynchronously creates and executes an EvaluationRun based on taskMode and runStrategies.
+     * This operation is applicable for running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.
      *
      * @param request - CreateEvaluationTaskRequest
      * @param headers - map
@@ -922,8 +926,8 @@ class AgentLoop extends OpenApiClient
      * Creates an evaluation task.
      *
      * @remarks
-     * Calls the CreateEvaluationTask operation to create an evaluation task under a specified AgentSpace. The server validates AgentSpace permissions, initializes evaluation result storage, checks task name uniqueness, and asynchronously creates and executes an EvaluationRun based on `taskMode` and `runStrategies`.
-     * This operation is applicable to running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.
+     * Calls CreateEvaluationTask to create an evaluation task in a specified AgentSpace. The server verifies AgentSpace permissions, initializes evaluation result storage, checks the uniqueness of the task name, and asynchronously creates and executes an EvaluationRun based on taskMode and runStrategies.
+     * This operation is applicable for running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.
      *
      * @param request - CreateEvaluationTaskRequest
      *
@@ -1446,7 +1450,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent pre-run is executed to generate candidate results and evidence. The pre-run does not publish candidate artifacts or advance the formal run history.
+     * Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent preview run is executed to generate candidate results and evidence. The preview run does not publish candidate artifacts or advance the formal run history.
      *
      * @param request - CreateOptimizeRunRequest
      * @param headers - map
@@ -1500,7 +1504,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent pre-run is executed to generate candidate results and evidence. The pre-run does not publish candidate artifacts or advance the formal run history.
+     * Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent preview run is executed to generate candidate results and evidence. The preview run does not publish candidate artifacts or advance the formal run history.
      *
      * @param request - CreateOptimizeRunRequest
      *
@@ -1865,7 +1869,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Deletes an API key.
+     * Delete an API key.
      *
      * @param request - DeleteContextStoreAPIKeyRequest
      * @param headers - map
@@ -1904,7 +1908,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Deletes an API key.
+     * Delete an API key.
      *
      * @param request - DeleteContextStoreAPIKeyRequest
      *
@@ -2107,7 +2111,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Deletes a model evaluation task.
+     * Deletes an evaluation task.
      *
      * @param request - DeleteEvaluationTaskRequest
      * @param headers - map
@@ -2145,7 +2149,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Deletes a model evaluation task.
+     * Deletes an evaluation task.
      *
      * @param request - DeleteEvaluationTaskRequest
      *
@@ -2985,7 +2989,7 @@ class AgentLoop extends OpenApiClient
      * Queries the description, field structure, labels, and favorite status of a dataset.
      *
      * @remarks
-     * If the version parameter is not specified, this operation queries the current dataset. If an existing version number is specified, this operation queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.
+     * If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.
      *
      * @param request - GetDatasetRequest
      * @param headers - map
@@ -3032,7 +3036,7 @@ class AgentLoop extends OpenApiClient
      * Queries the description, field structure, labels, and favorite status of a dataset.
      *
      * @remarks
-     * If the version parameter is not specified, this operation queries the current dataset. If an existing version number is specified, this operation queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.
+     * If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.
      *
      * @param request - GetDatasetRequest
      *
@@ -3620,12 +3624,12 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.
+     * Queries the details of a single run, including the data window, execute status, retry information, run statistics, and error message of the fault.
      *
      * @remarks
-     * Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.
+     * Invoke GetPipelineRun to query the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and error message of the fault.
      * - For OSS imports, use `status` to query the run status, and use `work_total`, `work_success`, `work_failed`, and `work_skipped` under `stats` to view the processed row counts and results.
-     * - If an import fails, check `errorCode` and `errorMessage`. The `errorMessage` can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, `work_failed` may still be 0.
+     * - When an import fails, check `errorCode` and `errorMessage`. The `errorMessage` can contain the package path or object path, the cause, and up to three failure examples. In the case of package-level failures only, `work_failed` can still be 0.
      *
      * @param request - GetPipelineRunRequest
      * @param headers - map
@@ -3664,12 +3668,12 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.
+     * Queries the details of a single run, including the data window, execute status, retry information, run statistics, and error message of the fault.
      *
      * @remarks
-     * Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.
+     * Invoke GetPipelineRun to query the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and error message of the fault.
      * - For OSS imports, use `status` to query the run status, and use `work_total`, `work_success`, `work_failed`, and `work_skipped` under `stats` to view the processed row counts and results.
-     * - If an import fails, check `errorCode` and `errorMessage`. The `errorMessage` can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, `work_failed` may still be 0.
+     * - When an import fails, check `errorCode` and `errorMessage`. The `errorMessage` can contain the package path or object path, the cause, and up to three failure examples. In the case of package-level failures only, `work_failed` can still be 0.
      *
      * @param request - GetPipelineRunRequest
      *
@@ -3691,7 +3695,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the pipeline run statistics.
+     * Queries pipeline run statistics.
      *
      * @param request - GetPipelineStatsRequest
      * @param headers - map
@@ -3743,7 +3747,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the pipeline run statistics.
+     * Queries pipeline run statistics.
      *
      * @param request - GetPipelineStatsRequest
      *
@@ -4070,10 +4074,10 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Performs a paging query for datasets in a specified AgentSpace.
+     * Performs a paged query for datasets in a specified AgentSpace.
      *
      * @remarks
-     * You can filter datasets by the datasetName substring and labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.
+     * You can filter datasets by a substring of the dataset name and by labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.
      *
      * @param tmpReq - ListDatasetsRequest
      * @param headers - map
@@ -4134,10 +4138,10 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Performs a paging query for datasets in a specified AgentSpace.
+     * Performs a paged query for datasets in a specified AgentSpace.
      *
      * @remarks
-     * You can filter datasets by the datasetName substring and labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.
+     * You can filter datasets by a substring of the dataset name and by labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.
      *
      * @param request - ListDatasetsRequest
      *
@@ -4234,7 +4238,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the list of evaluation tasks.
+     * Queries the evaluation task list.
      *
      * @param request - ListEvaluationTasksRequest
      * @param headers - map
@@ -4304,7 +4308,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the list of evaluation tasks.
+     * Queries the evaluation task list.
      *
      * @param request - ListEvaluationTasksRequest
      *
@@ -4665,7 +4669,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the run records of a specified optimization task by using paging. Complete result references and frozen outputs are queried by calling GetOptimizeRun.
+     * Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.
      *
      * @param request - ListOptimizeRunsRequest
      * @param headers - map
@@ -4725,7 +4729,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the run records of a specified optimization task by using paging. Complete result references and frozen outputs are queried by calling GetOptimizeRun.
+     * Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.
      *
      * @param request - ListOptimizeRunsRequest
      *
@@ -4746,7 +4750,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Performs a paging query on the optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.
+     * Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.
      *
      * @param request - ListOptimizeTasksRequest
      * @param headers - map
@@ -4801,7 +4805,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Performs a paging query on the optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.
+     * Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.
      *
      * @param request - ListOptimizeTasksRequest
      *
@@ -4821,10 +4825,10 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.
+     * Queries the pipeline run history. This operation supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
      *
      * @remarks
-     * Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
+     * Calls the ListPipelineRuns operation to query the pipeline run history. You can filter the results by status, trigger type, and time range, and use cursor-based pagination.
      *
      * @param request - ListPipelineRunsRequest
      * @param headers - map
@@ -4888,10 +4892,10 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.
+     * Queries the pipeline run history. This operation supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
      *
      * @remarks
-     * Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
+     * Calls the ListPipelineRuns operation to query the pipeline run history. You can filter the results by status, trigger type, and time range, and use cursor-based pagination.
      *
      * @param request - ListPipelineRunsRequest
      *
@@ -4912,10 +4916,10 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.
+     * Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
      *
      * @remarks
-     * Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.
+     * Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.
      *
      * @param request - ListPipelinesRequest
      * @param headers - map
@@ -4982,10 +4986,10 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.
+     * Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
      *
      * @remarks
-     * Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.
+     * Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.
      *
      * @param request - ListPipelinesRequest
      *
@@ -5157,11 +5161,11 @@ class AgentLoop extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - `agentSpace` must be an AgentSpace created under the current account.
-     * - `source.type` supports `logstore`, `dataset`, `trace`, and `oss`. If `logstore` is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
-     * - If `oss` is selected, configure `source.oss` and omit `source.inputFields`. The server derives the schema from the source. For LeRobot, you can pass `pipeline.nodes: []` to preview directly. For MCAP, you must pass an empty array. OSS preview ignores `fromTime` and `toTime`.
-     * - For other sources, you must pass a non-empty `pipeline.nodes` array and provide Unix timestamps in seconds for `fromTime` and `toTime`, where `fromTime` must be less than `toTime`.
-     * - The preview returns up to 5 samples and filters internal fields of the data source. For OSS, up to 5 candidates are tried per batch. Candidates that fail or are filtered by the processing chain also count towards the limit. If the sample is empty but the schema can be derived, `meta.schema` is still returned.
+     * - agentSpace must be an AgentSpace created under the current account.
+     * - source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
+     * - If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.
+     * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.
+     * - A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.
      *
      * @param request - PreviewPipelineRequest
      * @param headers - map
@@ -5220,11 +5224,11 @@ class AgentLoop extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - `agentSpace` must be an AgentSpace created under the current account.
-     * - `source.type` supports `logstore`, `dataset`, `trace`, and `oss`. If `logstore` is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
-     * - If `oss` is selected, configure `source.oss` and omit `source.inputFields`. The server derives the schema from the source. For LeRobot, you can pass `pipeline.nodes: []` to preview directly. For MCAP, you must pass an empty array. OSS preview ignores `fromTime` and `toTime`.
-     * - For other sources, you must pass a non-empty `pipeline.nodes` array and provide Unix timestamps in seconds for `fromTime` and `toTime`, where `fromTime` must be less than `toTime`.
-     * - The preview returns up to 5 samples and filters internal fields of the data source. For OSS, up to 5 candidates are tried per batch. Candidates that fail or are filtered by the processing chain also count towards the limit. If the sample is empty but the schema can be derived, `meta.schema` is still returned.
+     * - agentSpace must be an AgentSpace created under the current account.
+     * - source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
+     * - If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.
+     * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.
+     * - A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.
      *
      * @param request - PreviewPipelineRequest
      *
@@ -5937,7 +5941,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Updates a dataset.
+     * Updates the description of a dataset and adds, renames, or deletes fields based on the target schema.
      *
      * @param request - UpdateDatasetRequest
      * @param headers - map
@@ -5974,6 +5978,10 @@ class AgentLoop extends OpenApiClient
             @$body['schema'] = $request->schema;
         }
 
+        if (null !== $request->ttlDays) {
+            @$body['ttlDays'] = $request->ttlDays;
+        }
+
         $req = new OpenApiRequest([
             'headers' => $headers,
             'query' => Utils::query($query),
@@ -5995,7 +6003,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Updates a dataset.
+     * Updates the description of a dataset and adds, renames, or deletes fields based on the target schema.
      *
      * @param request - UpdateDatasetRequest
      *
@@ -6671,7 +6679,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Cancels a run or retries a failed artifact application. To cancel a run, set status to Cancelled. To retry a failed artifact application, set extra.application.action to retry and do not specify status.
+     * Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.
      *
      * @param request - UpdateOptimizeRunRequest
      * @param headers - map
@@ -6726,7 +6734,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Cancels a run or retries a failed artifact application. To cancel a run, set status to Cancelled. To retry a failed artifact application, set extra.application.action to retry and do not specify status.
+     * Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.
      *
      * @param request - UpdateOptimizeRunRequest
      *

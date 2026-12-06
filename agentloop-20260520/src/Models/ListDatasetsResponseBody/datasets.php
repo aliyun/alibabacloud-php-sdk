@@ -44,6 +44,11 @@ class datasets extends Model
     public $regionId;
 
     /**
+     * @var int
+     */
+    public $ttlDays;
+
+    /**
      * @var string
      */
     public $updateTime;
@@ -55,6 +60,7 @@ class datasets extends Model
         'isFavorite' => 'isFavorite',
         'labels' => 'labels',
         'regionId' => 'regionId',
+        'ttlDays' => 'ttlDays',
         'updateTime' => 'updateTime',
     ];
 
@@ -107,6 +113,10 @@ class datasets extends Model
 
         if (null !== $this->regionId) {
             $res['regionId'] = $this->regionId;
+        }
+
+        if (null !== $this->ttlDays) {
+            $res['ttlDays'] = $this->ttlDays;
         }
 
         if (null !== $this->updateTime) {
@@ -162,6 +172,10 @@ class datasets extends Model
 
         if (isset($map['regionId'])) {
             $model->regionId = $map['regionId'];
+        }
+
+        if (isset($map['ttlDays'])) {
+            $model->ttlDays = $map['ttlDays'];
         }
 
         if (isset($map['updateTime'])) {

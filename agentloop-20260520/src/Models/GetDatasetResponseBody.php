@@ -54,6 +54,11 @@ class GetDatasetResponseBody extends Model
     public $schema;
 
     /**
+     * @var int
+     */
+    public $ttlDays;
+
+    /**
      * @var string
      */
     public $updateTime;
@@ -67,6 +72,7 @@ class GetDatasetResponseBody extends Model
         'regionId' => 'regionId',
         'requestId' => 'requestId',
         'schema' => 'schema',
+        'ttlDays' => 'ttlDays',
         'updateTime' => 'updateTime',
     ];
 
@@ -137,6 +143,10 @@ class GetDatasetResponseBody extends Model
             }
         }
 
+        if (null !== $this->ttlDays) {
+            $res['ttlDays'] = $this->ttlDays;
+        }
+
         if (null !== $this->updateTime) {
             $res['updateTime'] = $this->updateTime;
         }
@@ -203,6 +213,10 @@ class GetDatasetResponseBody extends Model
                     $model->schema[$key1] = IndexKey::fromMap($value1);
                 }
             }
+        }
+
+        if (isset($map['ttlDays'])) {
+            $model->ttlDays = $map['ttlDays'];
         }
 
         if (isset($map['updateTime'])) {

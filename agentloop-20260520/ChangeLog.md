@@ -1,3 +1,10 @@
+2026-12-06 Version: 2.4.4
+- Update API CreateDataset: add request parameters body.ttlDays.
+- Update API GetDataset: add response parameters Body.ttlDays.
+- Update API ListDatasets: add response parameters Body.datasets.$.ttlDays.
+- Update API UpdateDataset: add request parameters body.ttlDays.
+
+
 2026-12-03 Version: 2.4.3
 - Update API CreatePipeline: add request parameters body.source.dataset.version.
 - Update API GetPipeline: add response parameters Body.source.dataset.version.

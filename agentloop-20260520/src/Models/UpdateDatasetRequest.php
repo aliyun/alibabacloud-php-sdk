@@ -25,6 +25,11 @@ class UpdateDatasetRequest extends Model
     public $schema;
 
     /**
+     * @var int
+     */
+    public $ttlDays;
+
+    /**
      * @var string
      */
     public $clientToken;
@@ -32,6 +37,7 @@ class UpdateDatasetRequest extends Model
         'description' => 'description',
         'renames' => 'renames',
         'schema' => 'schema',
+        'ttlDays' => 'ttlDays',
         'clientToken' => 'clientToken',
     ];
 
@@ -73,6 +79,10 @@ class UpdateDatasetRequest extends Model
             }
         }
 
+        if (null !== $this->ttlDays) {
+            $res['ttlDays'] = $this->ttlDays;
+        }
+
         if (null !== $this->clientToken) {
             $res['clientToken'] = $this->clientToken;
         }
@@ -110,6 +120,10 @@ class UpdateDatasetRequest extends Model
                     $model->schema[$key1] = IndexKey::fromMap($value1);
                 }
             }
+        }
+
+        if (isset($map['ttlDays'])) {
+            $model->ttlDays = $map['ttlDays'];
         }
 
         if (isset($map['clientToken'])) {

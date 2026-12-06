@@ -24,6 +24,11 @@ class CreateDatasetRequest extends Model
     public $schema;
 
     /**
+     * @var int
+     */
+    public $ttlDays;
+
+    /**
      * @var string
      */
     public $clientToken;
@@ -31,6 +36,7 @@ class CreateDatasetRequest extends Model
         'datasetName' => 'datasetName',
         'description' => 'description',
         'schema' => 'schema',
+        'ttlDays' => 'ttlDays',
         'clientToken' => 'clientToken',
     ];
 
@@ -60,6 +66,10 @@ class CreateDatasetRequest extends Model
                     $res['schema'][$key1] = null !== $value1 ? $value1->toArray($noStream) : $value1;
                 }
             }
+        }
+
+        if (null !== $this->ttlDays) {
+            $res['ttlDays'] = $this->ttlDays;
         }
 
         if (null !== $this->clientToken) {
@@ -92,6 +102,10 @@ class CreateDatasetRequest extends Model
                     $model->schema[$key1] = IndexKey::fromMap($value1);
                 }
             }
+        }
+
+        if (isset($map['ttlDays'])) {
+            $model->ttlDays = $map['ttlDays'];
         }
 
         if (isset($map['clientToken'])) {
