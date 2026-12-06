@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Eiam\V20211201\Models\GetCloudAccountResponseBody;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Eiam\V20211201\Models\GetCloudAccountResponseBody\cloudAccount\cloudAccountHealthCheckResult;
+use AlibabaCloud\SDK\Eiam\V20211201\Models\GetCloudAccountResponseBody\cloudAccount\cloudAccountOwner;
 use AlibabaCloud\SDK\Eiam\V20211201\Models\GetCloudAccountResponseBody\cloudAccount\cloudAccountProviderConfig;
 use AlibabaCloud\SDK\Eiam\V20211201\Models\GetCloudAccountResponseBody\cloudAccount\privilegeHostingError;
 
@@ -35,6 +36,11 @@ class cloudAccount extends Model
      * @var string
      */
     public $cloudAccountName;
+
+    /**
+     * @var cloudAccountOwner
+     */
+    public $cloudAccountOwner;
 
     /**
      * @var cloudAccountProviderConfig
@@ -101,6 +107,7 @@ class cloudAccount extends Model
         'cloudAccountHealthCheckResult' => 'CloudAccountHealthCheckResult',
         'cloudAccountId' => 'CloudAccountId',
         'cloudAccountName' => 'CloudAccountName',
+        'cloudAccountOwner' => 'CloudAccountOwner',
         'cloudAccountProviderConfig' => 'CloudAccountProviderConfig',
         'cloudAccountProviderName' => 'CloudAccountProviderName',
         'cloudAccountSite' => 'CloudAccountSite',
@@ -119,6 +126,9 @@ class cloudAccount extends Model
     {
         if (null !== $this->cloudAccountHealthCheckResult) {
             $this->cloudAccountHealthCheckResult->validate();
+        }
+        if (null !== $this->cloudAccountOwner) {
+            $this->cloudAccountOwner->validate();
         }
         if (null !== $this->cloudAccountProviderConfig) {
             $this->cloudAccountProviderConfig->validate();
@@ -153,6 +163,10 @@ class cloudAccount extends Model
 
         if (null !== $this->cloudAccountName) {
             $res['CloudAccountName'] = $this->cloudAccountName;
+        }
+
+        if (null !== $this->cloudAccountOwner) {
+            $res['CloudAccountOwner'] = null !== $this->cloudAccountOwner ? $this->cloudAccountOwner->toArray($noStream) : $this->cloudAccountOwner;
         }
 
         if (null !== $this->cloudAccountProviderConfig) {
@@ -239,6 +253,10 @@ class cloudAccount extends Model
 
         if (isset($map['CloudAccountName'])) {
             $model->cloudAccountName = $map['CloudAccountName'];
+        }
+
+        if (isset($map['CloudAccountOwner'])) {
+            $model->cloudAccountOwner = cloudAccountOwner::fromMap($map['CloudAccountOwner']);
         }
 
         if (isset($map['CloudAccountProviderConfig'])) {

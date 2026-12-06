@@ -24,6 +24,11 @@ class cloudPermissionTemplate extends Model
     /**
      * @var string
      */
+    public $approvalExemptStatus;
+
+    /**
+     * @var string
+     */
     public $cloudAccountId;
 
     /**
@@ -108,6 +113,7 @@ class cloudPermissionTemplate extends Model
     protected $_name = [
         'allowRequest' => 'AllowRequest',
         'applicableScope' => 'ApplicableScope',
+        'approvalExemptStatus' => 'ApprovalExemptStatus',
         'cloudAccountId' => 'CloudAccountId',
         'cloudPermissionTemplateCreator' => 'CloudPermissionTemplateCreator',
         'cloudPermissionTemplateId' => 'CloudPermissionTemplateId',
@@ -150,6 +156,10 @@ class cloudPermissionTemplate extends Model
 
         if (null !== $this->applicableScope) {
             $res['ApplicableScope'] = null !== $this->applicableScope ? $this->applicableScope->toArray($noStream) : $this->applicableScope;
+        }
+
+        if (null !== $this->approvalExemptStatus) {
+            $res['ApprovalExemptStatus'] = $this->approvalExemptStatus;
         }
 
         if (null !== $this->cloudAccountId) {
@@ -237,6 +247,10 @@ class cloudPermissionTemplate extends Model
 
         if (isset($map['ApplicableScope'])) {
             $model->applicableScope = applicableScope::fromMap($map['ApplicableScope']);
+        }
+
+        if (isset($map['ApprovalExemptStatus'])) {
+            $model->approvalExemptStatus = $map['ApprovalExemptStatus'];
         }
 
         if (isset($map['CloudAccountId'])) {

@@ -16,6 +16,11 @@ class ListIdentityProvidersRequest extends Model
     /**
      * @var string
      */
+    public $identityProviderType;
+
+    /**
+     * @var string
+     */
     public $instanceId;
 
     /**
@@ -29,6 +34,7 @@ class ListIdentityProvidersRequest extends Model
     public $pageSize;
     protected $_name = [
         'direction' => 'Direction',
+        'identityProviderType' => 'IdentityProviderType',
         'instanceId' => 'InstanceId',
         'pageNumber' => 'PageNumber',
         'pageSize' => 'PageSize',
@@ -44,6 +50,10 @@ class ListIdentityProvidersRequest extends Model
         $res = [];
         if (null !== $this->direction) {
             $res['Direction'] = $this->direction;
+        }
+
+        if (null !== $this->identityProviderType) {
+            $res['IdentityProviderType'] = $this->identityProviderType;
         }
 
         if (null !== $this->instanceId) {
@@ -71,6 +81,10 @@ class ListIdentityProvidersRequest extends Model
         $model = new self();
         if (isset($map['Direction'])) {
             $model->direction = $map['Direction'];
+        }
+
+        if (isset($map['IdentityProviderType'])) {
+            $model->identityProviderType = $map['IdentityProviderType'];
         }
 
         if (isset($map['InstanceId'])) {

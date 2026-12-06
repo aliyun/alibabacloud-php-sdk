@@ -23,6 +23,11 @@ class UpdateCloudPermissionTemplateRequest extends Model
     /**
      * @var string
      */
+    public $approvalExemptStatus;
+
+    /**
+     * @var string
+     */
     public $clientToken;
 
     /**
@@ -57,6 +62,7 @@ class UpdateCloudPermissionTemplateRequest extends Model
     protected $_name = [
         'allowRequest' => 'AllowRequest',
         'applicableScope' => 'ApplicableScope',
+        'approvalExemptStatus' => 'ApprovalExemptStatus',
         'clientToken' => 'ClientToken',
         'cloudAccountId' => 'CloudAccountId',
         'cloudAccountResources' => 'CloudAccountResources',
@@ -86,6 +92,10 @@ class UpdateCloudPermissionTemplateRequest extends Model
 
         if (null !== $this->applicableScope) {
             $res['ApplicableScope'] = null !== $this->applicableScope ? $this->applicableScope->toArray($noStream) : $this->applicableScope;
+        }
+
+        if (null !== $this->approvalExemptStatus) {
+            $res['ApprovalExemptStatus'] = $this->approvalExemptStatus;
         }
 
         if (null !== $this->clientToken) {
@@ -140,6 +150,10 @@ class UpdateCloudPermissionTemplateRequest extends Model
 
         if (isset($map['ApplicableScope'])) {
             $model->applicableScope = applicableScope::fromMap($map['ApplicableScope']);
+        }
+
+        if (isset($map['ApprovalExemptStatus'])) {
+            $model->approvalExemptStatus = $map['ApprovalExemptStatus'];
         }
 
         if (isset($map['ClientToken'])) {

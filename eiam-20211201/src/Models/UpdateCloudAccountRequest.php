@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Eiam\V20211201\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Eiam\V20211201\Models\UpdateCloudAccountRequest\cloudAccountOwner;
 
 class UpdateCloudAccountRequest extends Model
 {
@@ -24,6 +25,11 @@ class UpdateCloudAccountRequest extends Model
     public $cloudAccountName;
 
     /**
+     * @var cloudAccountOwner
+     */
+    public $cloudAccountOwner;
+
+    /**
      * @var string
      */
     public $instanceId;
@@ -31,11 +37,15 @@ class UpdateCloudAccountRequest extends Model
         'clientToken' => 'ClientToken',
         'cloudAccountId' => 'CloudAccountId',
         'cloudAccountName' => 'CloudAccountName',
+        'cloudAccountOwner' => 'CloudAccountOwner',
         'instanceId' => 'InstanceId',
     ];
 
     public function validate()
     {
+        if (null !== $this->cloudAccountOwner) {
+            $this->cloudAccountOwner->validate();
+        }
         parent::validate();
     }
 
@@ -52,6 +62,10 @@ class UpdateCloudAccountRequest extends Model
 
         if (null !== $this->cloudAccountName) {
             $res['CloudAccountName'] = $this->cloudAccountName;
+        }
+
+        if (null !== $this->cloudAccountOwner) {
+            $res['CloudAccountOwner'] = null !== $this->cloudAccountOwner ? $this->cloudAccountOwner->toArray($noStream) : $this->cloudAccountOwner;
         }
 
         if (null !== $this->instanceId) {
@@ -79,6 +93,10 @@ class UpdateCloudAccountRequest extends Model
 
         if (isset($map['CloudAccountName'])) {
             $model->cloudAccountName = $map['CloudAccountName'];
+        }
+
+        if (isset($map['CloudAccountOwner'])) {
+            $model->cloudAccountOwner = cloudAccountOwner::fromMap($map['CloudAccountOwner']);
         }
 
         if (isset($map['InstanceId'])) {

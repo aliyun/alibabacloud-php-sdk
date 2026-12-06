@@ -11,6 +11,11 @@ class dingtalkAppConfig extends Model
     /**
      * @var string
      */
+    public $agentId;
+
+    /**
+     * @var string
+     */
     public $appKey;
 
     /**
@@ -43,6 +48,7 @@ class dingtalkAppConfig extends Model
      */
     public $verificationToken;
     protected $_name = [
+        'agentId' => 'AgentId',
         'appKey' => 'AppKey',
         'appSecret' => 'AppSecret',
         'corpId' => 'CorpId',
@@ -60,6 +66,10 @@ class dingtalkAppConfig extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agentId) {
+            $res['AgentId'] = $this->agentId;
+        }
+
         if (null !== $this->appKey) {
             $res['AppKey'] = $this->appKey;
         }
@@ -99,6 +109,10 @@ class dingtalkAppConfig extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AgentId'])) {
+            $model->agentId = $map['AgentId'];
+        }
+
         if (isset($map['AppKey'])) {
             $model->appKey = $map['AppKey'];
         }

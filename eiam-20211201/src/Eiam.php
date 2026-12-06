@@ -3091,6 +3091,10 @@ class Eiam extends OpenApiClient
             @$query['ApplicableScope'] = $request->applicableScope;
         }
 
+        if (null !== $request->approvalExemptStatus) {
+            @$query['ApprovalExemptStatus'] = $request->approvalExemptStatus;
+        }
+
         if (null !== $request->clientToken) {
             @$query['ClientToken'] = $request->clientToken;
         }
@@ -18037,6 +18041,10 @@ class Eiam extends OpenApiClient
             @$query['Direction'] = $request->direction;
         }
 
+        if (null !== $request->identityProviderType) {
+            @$query['IdentityProviderType'] = $request->identityProviderType;
+        }
+
         if (null !== $request->instanceId) {
             @$query['InstanceId'] = $request->instanceId;
         }
@@ -24450,6 +24458,10 @@ class Eiam extends OpenApiClient
             @$query['CloudAccountName'] = $request->cloudAccountName;
         }
 
+        if (null !== $request->cloudAccountOwner) {
+            @$query['CloudAccountOwner'] = $request->cloudAccountOwner;
+        }
+
         if (null !== $request->instanceId) {
             @$query['InstanceId'] = $request->instanceId;
         }
@@ -24658,6 +24670,10 @@ class Eiam extends OpenApiClient
 
         if (null !== $request->applicableScope) {
             @$query['ApplicableScope'] = $request->applicableScope;
+        }
+
+        if (null !== $request->approvalExemptStatus) {
+            @$query['ApprovalExemptStatus'] = $request->approvalExemptStatus;
         }
 
         if (null !== $request->clientToken) {
