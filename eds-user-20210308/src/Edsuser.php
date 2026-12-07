@@ -9,8 +9,14 @@ use AlibabaCloud\SDK\Edsuser\V20210308\Models\AttachUserLoginPolicyUserGroupsReq
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\AttachUserLoginPolicyUserGroupsResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\AuthorizeSaseRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\AuthorizeSaseResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\BatchDeleteUserPropertiesRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\BatchDeleteUserPropertiesResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\BatchSetDesktopManagerRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\BatchSetDesktopManagerResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\BatchSetUserPropertiesRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\BatchSetUserPropertiesResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\CancelSaseTasksRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\CancelSaseTasksResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ChangeUserPasswordRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ChangeUserPasswordResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\CheckSasePermissionRequest;
@@ -41,6 +47,8 @@ use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeGroupsRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeGroupsResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeGroupUserRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeGroupUserResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeKeyContentRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeKeyContentResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeMfaDevicesRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeMfaDevicesResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeOrgByLayerRequest;
@@ -56,11 +64,17 @@ use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeUserLoginPoliciesRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeUserLoginPoliciesResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeUserRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeUserResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeUsersBasicInfoByWyIdRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeUsersBasicInfoByWyIdResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeUsersBasicInfoRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeUsersBasicInfoResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeUsersRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeUsersResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DescribeUsersShrinkRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DetachUserLoginPolicyUserGroupsRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\DetachUserLoginPolicyUserGroupsResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\FileImportUsersRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\FileImportUsersResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\FilterUsersRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\FilterUsersResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\FilterUsersShrinkRequest;
@@ -74,6 +88,8 @@ use AlibabaCloud\SDK\Edsuser\V20210308\Models\GetUsersCountRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\GetUsersCountResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\InitTenantAliasRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\InitTenantAliasResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\ListAdOfficeSitesRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\ListAdOfficeSitesResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ListPropertyRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ListPropertyResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ListPropertyValueRequest;
@@ -94,6 +110,8 @@ use AlibabaCloud\SDK\Edsuser\V20210308\Models\ModifyUserBasicInfoRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ModifyUserBasicInfoResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ModifyUserLoginPolicyOrderRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ModifyUserLoginPolicyOrderResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\ModifyUserPasswordExpireDaysRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\ModifyUserPasswordExpireDaysResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ModifyUserPolicyBasicInfoRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ModifyUserPolicyBasicInfoResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ModifyUserRequest;
@@ -102,6 +120,8 @@ use AlibabaCloud\SDK\Edsuser\V20210308\Models\MoveOrgRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\MoveOrgResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\MoveUserOrgRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\MoveUserOrgResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\OperateThirdAppSecretsRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\OperateThirdAppSecretsResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\QuerySyncStatusByAliUidRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\QuerySyncStatusByAliUidResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\RemoveGroupRequest;
@@ -126,8 +146,12 @@ use AlibabaCloud\SDK\Edsuser\V20210308\Models\ResetUserPasswordRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\ResetUserPasswordResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\SetManagerUserRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\SetManagerUserResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\SetUserPropertiesRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\SetUserPropertiesResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\SetUserPropertyValueRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\SetUserPropertyValueResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\StopSyncRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\StopSyncResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\SwitchOfficeSiteLoginRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\SwitchOfficeSiteLoginResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\SyncAllEduInfoResponse;
@@ -135,6 +159,8 @@ use AlibabaCloud\SDK\Edsuser\V20210308\Models\TransferResourcesIntoGroupRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\TransferResourcesIntoGroupResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\TransferResourcesOutofGroupRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\TransferResourcesOutofGroupResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\TransferUserResourcesRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\TransferUserResourcesResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\UnlockMfaDeviceRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\UnlockMfaDeviceResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\UnlockUsersRequest;
@@ -191,7 +217,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * Associates the specified user groups with the specified logon policy.
+     * Associates specified user groups with a specified logon policy.
      *
      * @param request - AttachUserLoginPolicyUserGroupsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -238,7 +264,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * Associates the specified user groups with the specified logon policy.
+     * Associates specified user groups with a specified logon policy.
      *
      * @param request - AttachUserLoginPolicyUserGroupsRequest
      *
@@ -303,6 +329,71 @@ class Edsuser extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->authorizeSaseWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes custom user properties in batches.
+     *
+     * @param request - BatchDeleteUserPropertiesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns BatchDeleteUserPropertiesResponse
+     *
+     * @param BatchDeleteUserPropertiesRequest $request
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return BatchDeleteUserPropertiesResponse
+     */
+    public function batchDeleteUserPropertiesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->businessChannel) {
+            @$query['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->properties) {
+            @$query['Properties'] = $request->properties;
+        }
+
+        if (null !== $request->users) {
+            @$query['Users'] = $request->users;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'BatchDeleteUserProperties',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return BatchDeleteUserPropertiesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes custom user properties in batches.
+     *
+     * @param request - BatchDeleteUserPropertiesRequest
+     *
+     * @returns BatchDeleteUserPropertiesResponse
+     *
+     * @param BatchDeleteUserPropertiesRequest $request
+     *
+     * @return BatchDeleteUserPropertiesResponse
+     */
+    public function batchDeleteUserProperties($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->batchDeleteUserPropertiesWithOptions($request, $runtime);
     }
 
     /**
@@ -374,6 +465,132 @@ class Edsuser extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->batchSetDesktopManagerWithOptions($request, $runtime);
+    }
+
+    /**
+     * Sets custom user properties in batches.
+     *
+     * @param request - BatchSetUserPropertiesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns BatchSetUserPropertiesResponse
+     *
+     * @param BatchSetUserPropertiesRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return BatchSetUserPropertiesResponse
+     */
+    public function batchSetUserPropertiesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->businessChannel) {
+            @$query['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->properties) {
+            @$query['Properties'] = $request->properties;
+        }
+
+        if (null !== $request->users) {
+            @$query['Users'] = $request->users;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'BatchSetUserProperties',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return BatchSetUserPropertiesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Sets custom user properties in batches.
+     *
+     * @param request - BatchSetUserPropertiesRequest
+     *
+     * @returns BatchSetUserPropertiesResponse
+     *
+     * @param BatchSetUserPropertiesRequest $request
+     *
+     * @return BatchSetUserPropertiesResponse
+     */
+    public function batchSetUserProperties($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->batchSetUserPropertiesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Cancels SASE tasks.
+     *
+     * @param request - CancelSaseTasksRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CancelSaseTasksResponse
+     *
+     * @param CancelSaseTasksRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return CancelSaseTasksResponse
+     */
+    public function cancelSaseTasksWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->businessChannel) {
+            @$query['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->taskIds) {
+            @$query['TaskIds'] = $request->taskIds;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CancelSaseTasks',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CancelSaseTasksResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Cancels SASE tasks.
+     *
+     * @param request - CancelSaseTasksRequest
+     *
+     * @returns CancelSaseTasksResponse
+     *
+     * @param CancelSaseTasksRequest $request
+     *
+     * @return CancelSaseTasksResponse
+     */
+    public function cancelSaseTasks($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->cancelSaseTasksWithOptions($request, $runtime);
     }
 
     /**
@@ -1076,7 +1293,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * 初始化TenantAlias.
+     * Deletes the identity provider metadata of a specified SAML identity source.
      *
      * @param request - DeleteSamlIdpMetadataRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1119,7 +1336,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * 初始化TenantAlias.
+     * Deletes the identity provider metadata of a specified SAML identity source.
      *
      * @param request - DeleteSamlIdpMetadataRequest
      *
@@ -1438,6 +1655,63 @@ class Edsuser extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeGroupsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the content of an API key.
+     *
+     * @param request - DescribeKeyContentRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeKeyContentResponse
+     *
+     * @param DescribeKeyContentRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return DescribeKeyContentResponse
+     */
+    public function describeKeyContentWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->keyId) {
+            @$query['KeyId'] = $request->keyId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeKeyContent',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeKeyContentResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the content of an API key.
+     *
+     * @param request - DescribeKeyContentRequest
+     *
+     * @returns DescribeKeyContentResponse
+     *
+     * @param DescribeKeyContentRequest $request
+     *
+     * @return DescribeKeyContentResponse
+     */
+    public function describeKeyContent($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeKeyContentWithOptions($request, $runtime);
     }
 
     /**
@@ -2121,6 +2395,128 @@ class Edsuser extends OpenApiClient
     }
 
     /**
+     * Queries the basic information of users.
+     *
+     * @param request - DescribeUsersBasicInfoRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeUsersBasicInfoResponse
+     *
+     * @param DescribeUsersBasicInfoRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return DescribeUsersBasicInfoResponse
+     */
+    public function describeUsersBasicInfoWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->businessChannel) {
+            @$query['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->endUserIds) {
+            @$query['EndUserIds'] = $request->endUserIds;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeUsersBasicInfo',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeUsersBasicInfoResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the basic information of users.
+     *
+     * @param request - DescribeUsersBasicInfoRequest
+     *
+     * @returns DescribeUsersBasicInfoResponse
+     *
+     * @param DescribeUsersBasicInfoRequest $request
+     *
+     * @return DescribeUsersBasicInfoResponse
+     */
+    public function describeUsersBasicInfo($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeUsersBasicInfoWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the basic user information by WyId.
+     *
+     * @param request - DescribeUsersBasicInfoByWyIdRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeUsersBasicInfoByWyIdResponse
+     *
+     * @param DescribeUsersBasicInfoByWyIdRequest $request
+     * @param RuntimeOptions                      $runtime
+     *
+     * @return DescribeUsersBasicInfoByWyIdResponse
+     */
+    public function describeUsersBasicInfoByWyIdWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->businessChannel) {
+            @$query['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->wyIds) {
+            @$query['WyIds'] = $request->wyIds;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeUsersBasicInfoByWyId',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeUsersBasicInfoByWyIdResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the basic user information by WyId.
+     *
+     * @param request - DescribeUsersBasicInfoByWyIdRequest
+     *
+     * @returns DescribeUsersBasicInfoByWyIdResponse
+     *
+     * @param DescribeUsersBasicInfoByWyIdRequest $request
+     *
+     * @return DescribeUsersBasicInfoByWyIdResponse
+     */
+    public function describeUsersBasicInfoByWyId($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeUsersBasicInfoByWyIdWithOptions($request, $runtime);
+    }
+
+    /**
      * Dissociates the specified user groups from the logon policy.
      *
      * @param request - DetachUserLoginPolicyUserGroupsRequest
@@ -2179,6 +2575,83 @@ class Edsuser extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->detachUserLoginPolicyUserGroupsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Imports users from a file.
+     *
+     * @param request - FileImportUsersRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns FileImportUsersResponse
+     *
+     * @param FileImportUsersRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return FileImportUsersResponse
+     */
+    public function fileImportUsersWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->autoLockTime) {
+            @$body['AutoLockTime'] = $request->autoLockTime;
+        }
+
+        if (null !== $request->businessChannel) {
+            @$body['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->filePath) {
+            @$body['FilePath'] = $request->filePath;
+        }
+
+        if (null !== $request->isLocalAdmin) {
+            @$body['IsLocalAdmin'] = $request->isLocalAdmin;
+        }
+
+        if (null !== $request->ownerType) {
+            @$body['OwnerType'] = $request->ownerType;
+        }
+
+        if (null !== $request->passwordExpireDays) {
+            @$body['PasswordExpireDays'] = $request->passwordExpireDays;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'FileImportUsers',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return FileImportUsersResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Imports users from a file.
+     *
+     * @param request - FileImportUsersRequest
+     *
+     * @returns FileImportUsersResponse
+     *
+     * @param FileImportUsersRequest $request
+     *
+     * @return FileImportUsersResponse
+     */
+    public function fileImportUsers($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->fileImportUsersWithOptions($request, $runtime);
     }
 
     /**
@@ -2642,6 +3115,63 @@ class Edsuser extends OpenApiClient
     }
 
     /**
+     * Queries all AD workspaces for a tenant.
+     *
+     * @param request - ListAdOfficeSitesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAdOfficeSitesResponse
+     *
+     * @param ListAdOfficeSitesRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return ListAdOfficeSitesResponse
+     */
+    public function listAdOfficeSitesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->businessChannel) {
+            @$query['BusinessChannel'] = $request->businessChannel;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAdOfficeSites',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAdOfficeSitesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries all AD workspaces for a tenant.
+     *
+     * @param request - ListAdOfficeSitesRequest
+     *
+     * @returns ListAdOfficeSitesResponse
+     *
+     * @param ListAdOfficeSitesRequest $request
+     *
+     * @return ListAdOfficeSitesResponse
+     */
+    public function listAdOfficeSites($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listAdOfficeSitesWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the list of user properties under the current account.
      *
      * @param request - ListPropertyRequest
@@ -3040,7 +3570,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * Enables or disables the logon method associated with a specified identity source.
+     * Enables or disables the logon method for a specified identity source.
      *
      * @param request - ModifyLoginMethodStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3087,7 +3617,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * Enables or disables the logon method associated with a specified identity source.
+     * Enables or disables the logon method for a specified identity source.
      *
      * @param request - ModifyLoginMethodStatusRequest
      *
@@ -3316,7 +3846,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.
+     * Modifies the order of logon policies. The request parameters provide the policy IDs arranged in the target order.
      *
      * @param request - ModifyUserLoginPolicyOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3359,7 +3889,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.
+     * Modifies the order of logon policies. The request parameters provide the policy IDs arranged in the target order.
      *
      * @param request - ModifyUserLoginPolicyOrderRequest
      *
@@ -3374,6 +3904,71 @@ class Edsuser extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->modifyUserLoginPolicyOrderWithOptions($request, $runtime);
+    }
+
+    /**
+     * Sets the password expiration period in days for the specified users in batches.
+     *
+     * @param request - ModifyUserPasswordExpireDaysRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyUserPasswordExpireDaysResponse
+     *
+     * @param ModifyUserPasswordExpireDaysRequest $request
+     * @param RuntimeOptions                      $runtime
+     *
+     * @return ModifyUserPasswordExpireDaysResponse
+     */
+    public function modifyUserPasswordExpireDaysWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->businessChannel) {
+            @$body['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->endUserIds) {
+            @$body['EndUserIds'] = $request->endUserIds;
+        }
+
+        if (null !== $request->passwordExpireDays) {
+            @$body['PasswordExpireDays'] = $request->passwordExpireDays;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyUserPasswordExpireDays',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyUserPasswordExpireDaysResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Sets the password expiration period in days for the specified users in batches.
+     *
+     * @param request - ModifyUserPasswordExpireDaysRequest
+     *
+     * @returns ModifyUserPasswordExpireDaysResponse
+     *
+     * @param ModifyUserPasswordExpireDaysRequest $request
+     *
+     * @return ModifyUserPasswordExpireDaysResponse
+     */
+    public function modifyUserPasswordExpireDays($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyUserPasswordExpireDaysWithOptions($request, $runtime);
     }
 
     /**
@@ -3569,6 +4164,67 @@ class Edsuser extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->moveUserOrgWithOptions($request, $runtime);
+    }
+
+    /**
+     * Processes a third-party application key.
+     *
+     * @param request - OperateThirdAppSecretsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns OperateThirdAppSecretsResponse
+     *
+     * @param OperateThirdAppSecretsRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return OperateThirdAppSecretsResponse
+     */
+    public function operateThirdAppSecretsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->businessChannel) {
+            @$query['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->operateType) {
+            @$query['OperateType'] = $request->operateType;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'OperateThirdAppSecrets',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return OperateThirdAppSecretsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Processes a third-party application key.
+     *
+     * @param request - OperateThirdAppSecretsRequest
+     *
+     * @returns OperateThirdAppSecretsResponse
+     *
+     * @param OperateThirdAppSecretsRequest $request
+     *
+     * @return OperateThirdAppSecretsResponse
+     */
+    public function operateThirdAppSecrets($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->operateThirdAppSecretsWithOptions($request, $runtime);
     }
 
     /**
@@ -4334,6 +4990,77 @@ class Edsuser extends OpenApiClient
     }
 
     /**
+     * Sets custom user property values.
+     *
+     * @param request - SetUserPropertiesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SetUserPropertiesResponse
+     *
+     * @param SetUserPropertiesRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return SetUserPropertiesResponse
+     */
+    public function setUserPropertiesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->businessChannel) {
+            @$query['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->properties) {
+            @$query['Properties'] = $request->properties;
+        }
+
+        $body = [];
+        if (null !== $request->userId) {
+            @$body['UserId'] = $request->userId;
+        }
+
+        if (null !== $request->userName) {
+            @$body['UserName'] = $request->userName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'SetUserProperties',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SetUserPropertiesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Sets custom user property values.
+     *
+     * @param request - SetUserPropertiesRequest
+     *
+     * @returns SetUserPropertiesResponse
+     *
+     * @param SetUserPropertiesRequest $request
+     *
+     * @return SetUserPropertiesResponse
+     */
+    public function setUserProperties($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->setUserPropertiesWithOptions($request, $runtime);
+    }
+
+    /**
      * Associates a user property with a specified user.
      *
      * @param request - SetUserPropertyValueRequest
@@ -4404,6 +5131,75 @@ class Edsuser extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->setUserPropertyValueWithOptions($request, $runtime);
+    }
+
+    /**
+     * Stops a user synchronization task.
+     *
+     * @param request - StopSyncRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns StopSyncResponse
+     *
+     * @param StopSyncRequest $request
+     * @param RuntimeOptions  $runtime
+     *
+     * @return StopSyncResponse
+     */
+    public function stopSyncWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->adDomain) {
+            @$query['AdDomain'] = $request->adDomain;
+        }
+
+        if (null !== $request->businessChannel) {
+            @$query['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->idpId) {
+            @$query['IdpId'] = $request->idpId;
+        }
+
+        if (null !== $request->officeSiteId) {
+            @$query['OfficeSiteId'] = $request->officeSiteId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'StopSync',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return StopSyncResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Stops a user synchronization task.
+     *
+     * @param request - StopSyncRequest
+     *
+     * @returns StopSyncResponse
+     *
+     * @param StopSyncRequest $request
+     *
+     * @return StopSyncResponse
+     */
+    public function stopSync($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->stopSyncWithOptions($request, $runtime);
     }
 
     /**
@@ -4662,6 +5458,71 @@ class Edsuser extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->transferResourcesOutofGroupWithOptions($request, $runtime);
+    }
+
+    /**
+     * Transfers user resources.
+     *
+     * @param request - TransferUserResourcesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TransferUserResourcesResponse
+     *
+     * @param TransferUserResourcesRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return TransferUserResourcesResponse
+     */
+    public function transferUserResourcesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->businessChannel) {
+            @$query['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->sourceUser) {
+            @$query['SourceUser'] = $request->sourceUser;
+        }
+
+        if (null !== $request->targetUser) {
+            @$query['TargetUser'] = $request->targetUser;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'TransferUserResources',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TransferUserResourcesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Transfers user resources.
+     *
+     * @param request - TransferUserResourcesRequest
+     *
+     * @returns TransferUserResourcesResponse
+     *
+     * @param TransferUserResourcesRequest $request
+     *
+     * @return TransferUserResourcesResponse
+     */
+    public function transferUserResources($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->transferUserResourcesWithOptions($request, $runtime);
     }
 
     /**
