@@ -2726,7 +2726,7 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
-     * Queries the details of a job run.
+     * Retrieves the details of a job run.
      *
      * @param request - GetJobRunRequest
      * @param headers - map
@@ -2770,7 +2770,7 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
-     * Queries the details of a job run.
+     * Retrieves the details of a job run.
      *
      * @param request - GetJobRunRequest
      *
@@ -5113,7 +5113,7 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
-     * Lists secrets.
+     * Lists ciphertexts.
      *
      * @param request - ListSecretValueRequest
      * @param headers - map
@@ -5150,7 +5150,7 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
-     * Lists secrets.
+     * Lists ciphertexts.
      *
      * @param request - ListSecretValueRequest
      *

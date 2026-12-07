@@ -21,7 +21,22 @@ class tokenDetails extends Model
     /**
      * @var string
      */
+    public $itemCode;
+
+    /**
+     * @var string
+     */
+    public $meterKind;
+
+    /**
+     * @var string
+     */
     public $modelName;
+
+    /**
+     * @var int
+     */
+    public $quantity;
 
     /**
      * @var string
@@ -40,7 +55,10 @@ class tokenDetails extends Model
     protected $_name = [
         'enableThinking' => 'enableThinking',
         'inputModality' => 'inputModality',
+        'itemCode' => 'itemCode',
+        'meterKind' => 'meterKind',
         'modelName' => 'modelName',
+        'quantity' => 'quantity',
         'tokenRange' => 'tokenRange',
         'tokenSource' => 'tokenSource',
         'tokenUsed' => 'tokenUsed',
@@ -62,8 +80,20 @@ class tokenDetails extends Model
             $res['inputModality'] = $this->inputModality;
         }
 
+        if (null !== $this->itemCode) {
+            $res['itemCode'] = $this->itemCode;
+        }
+
+        if (null !== $this->meterKind) {
+            $res['meterKind'] = $this->meterKind;
+        }
+
         if (null !== $this->modelName) {
             $res['modelName'] = $this->modelName;
+        }
+
+        if (null !== $this->quantity) {
+            $res['quantity'] = $this->quantity;
         }
 
         if (null !== $this->tokenRange) {
@@ -97,8 +127,20 @@ class tokenDetails extends Model
             $model->inputModality = $map['inputModality'];
         }
 
+        if (isset($map['itemCode'])) {
+            $model->itemCode = $map['itemCode'];
+        }
+
+        if (isset($map['meterKind'])) {
+            $model->meterKind = $map['meterKind'];
+        }
+
         if (isset($map['modelName'])) {
             $model->modelName = $map['modelName'];
+        }
+
+        if (isset($map['quantity'])) {
+            $model->quantity = $map['quantity'];
         }
 
         if (isset($map['tokenRange'])) {
