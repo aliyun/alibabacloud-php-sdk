@@ -9,6 +9,10 @@ use AlibabaCloud\Dara\Url;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\AddMemoriesRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\AddMemoriesResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\AddMemoriesShrinkRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\BatchDeleteAgentFilesHeaders;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\BatchDeleteAgentFilesRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\BatchDeleteAgentFilesResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\BatchDeleteAgentFilesShrinkRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\BatchDeleteModelsRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\BatchDeleteModelsResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\BatchDeleteModelsShrinkRequest;
@@ -21,11 +25,27 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\BatchValidateVirtualMcpToolsShri
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\BeginAssetUploadRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\BeginAssetUploadResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\BeginAssetUploadShrinkRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CancelAgentFileUploadRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CancelAgentFileUploadResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CommitAgentFileUploadRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CommitAgentFileUploadResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CommitAgentFileUploadShrinkRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CompleteAssetUploadRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CompleteAssetUploadResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CompleteAssetUploadShrinkRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ConvertMcpToFreeEditRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ConvertMcpToFreeEditResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentDirectoryRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentDirectoryResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentDirectoryShrinkRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentFileDownloadHeaders;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentFileDownloadRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentFileDownloadResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentFileDownloadShrinkRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentFileUploadHeaders;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentFileUploadRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentFileUploadResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentFileUploadShrinkRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentIMChannelRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentIMChannelResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateAgentIMChannelShrinkRequest;
@@ -111,6 +131,10 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\DebugModelResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\DebugModelShrinkRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\DeleteAccessApplicationRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\DeleteAccessApplicationResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\DeleteAgentFilesHeaders;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\DeleteAgentFilesRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\DeleteAgentFilesResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\DeleteAgentFilesShrinkRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\DeleteAgentIMChannelRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\DeleteAgentIMChannelResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\DeleteAgentSpecRequest;
@@ -191,6 +215,12 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentCodePackageOssRamAuthori
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentCodePackageUploadUrlRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentCodePackageUploadUrlResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentCodePackageUploadUrlShrinkRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentFilePreviewRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentFilePreviewResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentFileTaskRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentFileTaskResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentFileUsageRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentFileUsageResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentIMChannelRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentIMChannelResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetAgentSpecImportFileUrlRequest;
@@ -288,6 +318,8 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\InstallWorkspacePluginResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\InstallWorkspacePluginShrinkRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListAgentCodeRuntimesRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListAgentCodeRuntimesResponse;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListAgentFileEntriesRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListAgentFileEntriesResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListAgentIMChannelsRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListAgentIMChannelsResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListAgentSpecsRequest;
@@ -397,6 +429,8 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\RebuildSandboxResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\RedraftSkillVersionRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\RedraftSkillVersionResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\RedraftSkillVersionShrinkRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\RefreshAgentFileUsageRequest;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\RefreshAgentFileUsageResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ResetUserPasswordRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ResetUserPasswordResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ResetUserPasswordShrinkRequest;
@@ -651,6 +685,98 @@ class AgentCore extends OpenApiClient
         $headers = [];
 
         return $this->addMemoriesWithOptions($workspaceId, $memoryStoreName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes multiple agent files or directories.
+     *
+     * @remarks
+     * Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.
+     *
+     * @param tmpReq - BatchDeleteAgentFilesRequest
+     * @param headers - BatchDeleteAgentFilesHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns BatchDeleteAgentFilesResponse
+     *
+     * @param string                       $workspaceId
+     * @param string                       $agentId
+     * @param BatchDeleteAgentFilesRequest $tmpReq
+     * @param BatchDeleteAgentFilesHeaders $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return BatchDeleteAgentFilesResponse
+     */
+    public function batchDeleteAgentFilesWithOptions($workspaceId, $agentId, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new BatchDeleteAgentFilesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->body) {
+            $request->bodyShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->body, 'body', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        $body = [];
+        if (null !== $request->bodyShrink) {
+            @$body['body'] = $request->bodyShrink;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->idempotencyKey) {
+            @$realHeaders['Idempotency-Key'] = '' . $headers->idempotencyKey;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'BatchDeleteAgentFiles',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/actions/batch-delete',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return BatchDeleteAgentFilesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes multiple agent files or directories.
+     *
+     * @remarks
+     * Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.
+     *
+     * @param request - BatchDeleteAgentFilesRequest
+     *
+     * @returns BatchDeleteAgentFilesResponse
+     *
+     * @param string                       $workspaceId
+     * @param string                       $agentId
+     * @param BatchDeleteAgentFilesRequest $request
+     *
+     * @return BatchDeleteAgentFilesResponse
+     */
+    public function batchDeleteAgentFiles($workspaceId, $agentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new BatchDeleteAgentFilesHeaders([]);
+
+        return $this->batchDeleteAgentFilesWithOptions($workspaceId, $agentId, $request, $headers, $runtime);
     }
 
     /**
@@ -970,6 +1096,164 @@ class AgentCore extends OpenApiClient
     }
 
     /**
+     * Stops an agent file upload.
+     *
+     * @remarks
+     * Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.
+     *
+     * @param request - CancelAgentFileUploadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CancelAgentFileUploadResponse
+     *
+     * @param string                       $workspaceId
+     * @param string                       $agentId
+     * @param string                       $uploadId
+     * @param CancelAgentFileUploadRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return CancelAgentFileUploadResponse
+     */
+    public function cancelAgentFileUploadWithOptions($workspaceId, $agentId, $uploadId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CancelAgentFileUpload',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/uploads/' . Url::percentEncode($uploadId) . '/cancel',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CancelAgentFileUploadResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Stops an agent file upload.
+     *
+     * @remarks
+     * Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.
+     *
+     * @param request - CancelAgentFileUploadRequest
+     *
+     * @returns CancelAgentFileUploadResponse
+     *
+     * @param string                       $workspaceId
+     * @param string                       $agentId
+     * @param string                       $uploadId
+     * @param CancelAgentFileUploadRequest $request
+     *
+     * @return CancelAgentFileUploadResponse
+     */
+    public function cancelAgentFileUpload($workspaceId, $agentId, $uploadId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->cancelAgentFileUploadWithOptions($workspaceId, $agentId, $uploadId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Submits an agent file upload.
+     *
+     * @remarks
+     * Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.
+     *
+     * @param tmpReq - CommitAgentFileUploadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CommitAgentFileUploadResponse
+     *
+     * @param string                       $workspaceId
+     * @param string                       $agentId
+     * @param string                       $uploadId
+     * @param CommitAgentFileUploadRequest $tmpReq
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return CommitAgentFileUploadResponse
+     */
+    public function commitAgentFileUploadWithOptions($workspaceId, $agentId, $uploadId, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CommitAgentFileUploadShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->body) {
+            $request->bodyShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->body, 'body', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        $body = [];
+        if (null !== $request->bodyShrink) {
+            @$body['body'] = $request->bodyShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CommitAgentFileUpload',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/uploads/' . Url::percentEncode($uploadId) . '/commit',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CommitAgentFileUploadResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits an agent file upload.
+     *
+     * @remarks
+     * Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.
+     *
+     * @param request - CommitAgentFileUploadRequest
+     *
+     * @returns CommitAgentFileUploadResponse
+     *
+     * @param string                       $workspaceId
+     * @param string                       $agentId
+     * @param string                       $uploadId
+     * @param CommitAgentFileUploadRequest $request
+     *
+     * @return CommitAgentFileUploadResponse
+     */
+    public function commitAgentFileUpload($workspaceId, $agentId, $uploadId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->commitAgentFileUploadWithOptions($workspaceId, $agentId, $uploadId, $request, $headers, $runtime);
+    }
+
+    /**
      * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
      *
      * @remarks
@@ -1117,6 +1401,273 @@ class AgentCore extends OpenApiClient
         $headers = [];
 
         return $this->convertMcpToFreeEditWithOptions($workspaceId, $mcpServerId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Creates an agent file directory.
+     *
+     * @remarks
+     * Creates a subdirectory in the selected parent directory.
+     *
+     * @param tmpReq - CreateAgentDirectoryRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateAgentDirectoryResponse
+     *
+     * @param string                      $workspaceId
+     * @param string                      $agentId
+     * @param CreateAgentDirectoryRequest $tmpReq
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return CreateAgentDirectoryResponse
+     */
+    public function createAgentDirectoryWithOptions($workspaceId, $agentId, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateAgentDirectoryShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->body) {
+            $request->bodyShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->body, 'body', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        $body = [];
+        if (null !== $request->bodyShrink) {
+            @$body['body'] = $request->bodyShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateAgentDirectory',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/directories',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateAgentDirectoryResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an agent file directory.
+     *
+     * @remarks
+     * Creates a subdirectory in the selected parent directory.
+     *
+     * @param request - CreateAgentDirectoryRequest
+     *
+     * @returns CreateAgentDirectoryResponse
+     *
+     * @param string                      $workspaceId
+     * @param string                      $agentId
+     * @param CreateAgentDirectoryRequest $request
+     *
+     * @return CreateAgentDirectoryResponse
+     */
+    public function createAgentDirectory($workspaceId, $agentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createAgentDirectoryWithOptions($workspaceId, $agentId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Requests the download of agent files.
+     *
+     * @remarks
+     * Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.
+     *
+     * @param tmpReq - CreateAgentFileDownloadRequest
+     * @param headers - CreateAgentFileDownloadHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateAgentFileDownloadResponse
+     *
+     * @param string                         $workspaceId
+     * @param string                         $agentId
+     * @param CreateAgentFileDownloadRequest $tmpReq
+     * @param CreateAgentFileDownloadHeaders $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return CreateAgentFileDownloadResponse
+     */
+    public function createAgentFileDownloadWithOptions($workspaceId, $agentId, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateAgentFileDownloadShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->body) {
+            $request->bodyShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->body, 'body', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        $body = [];
+        if (null !== $request->bodyShrink) {
+            @$body['body'] = $request->bodyShrink;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->idempotencyKey) {
+            @$realHeaders['Idempotency-Key'] = '' . $headers->idempotencyKey;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateAgentFileDownload',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/downloads',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateAgentFileDownloadResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Requests the download of agent files.
+     *
+     * @remarks
+     * Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.
+     *
+     * @param request - CreateAgentFileDownloadRequest
+     *
+     * @returns CreateAgentFileDownloadResponse
+     *
+     * @param string                         $workspaceId
+     * @param string                         $agentId
+     * @param CreateAgentFileDownloadRequest $request
+     *
+     * @return CreateAgentFileDownloadResponse
+     */
+    public function createAgentFileDownload($workspaceId, $agentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new CreateAgentFileDownloadHeaders([]);
+
+        return $this->createAgentFileDownloadWithOptions($workspaceId, $agentId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Initiates an agent file upload.
+     *
+     * @remarks
+     * After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.
+     *
+     * @param tmpReq - CreateAgentFileUploadRequest
+     * @param headers - CreateAgentFileUploadHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateAgentFileUploadResponse
+     *
+     * @param string                       $workspaceId
+     * @param string                       $agentId
+     * @param CreateAgentFileUploadRequest $tmpReq
+     * @param CreateAgentFileUploadHeaders $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return CreateAgentFileUploadResponse
+     */
+    public function createAgentFileUploadWithOptions($workspaceId, $agentId, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateAgentFileUploadShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->body) {
+            $request->bodyShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->body, 'body', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        $body = [];
+        if (null !== $request->bodyShrink) {
+            @$body['body'] = $request->bodyShrink;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->idempotencyKey) {
+            @$realHeaders['Idempotency-Key'] = '' . $headers->idempotencyKey;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateAgentFileUpload',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/uploads',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateAgentFileUploadResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Initiates an agent file upload.
+     *
+     * @remarks
+     * After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.
+     *
+     * @param request - CreateAgentFileUploadRequest
+     *
+     * @returns CreateAgentFileUploadResponse
+     *
+     * @param string                       $workspaceId
+     * @param string                       $agentId
+     * @param CreateAgentFileUploadRequest $request
+     *
+     * @return CreateAgentFileUploadResponse
+     */
+    public function createAgentFileUpload($workspaceId, $agentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new CreateAgentFileUploadHeaders([]);
+
+        return $this->createAgentFileUploadWithOptions($workspaceId, $agentId, $request, $headers, $runtime);
     }
 
     /**
@@ -3504,10 +4055,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      *
      * @remarks
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
      *
      * @param tmpReq - CreateWorkspaceRequest
@@ -3562,10 +4113,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      *
      * @remarks
-     * Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
      *
      * @param request - CreateWorkspaceRequest
@@ -3799,6 +4350,98 @@ class AgentCore extends OpenApiClient
         $headers = [];
 
         return $this->deleteAccessApplicationWithOptions($workspaceId, $applicationId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes an agent file or directory.
+     *
+     * @remarks
+     * Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.
+     *
+     * @param tmpReq - DeleteAgentFilesRequest
+     * @param headers - DeleteAgentFilesHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteAgentFilesResponse
+     *
+     * @param string                  $workspaceId
+     * @param string                  $agentId
+     * @param DeleteAgentFilesRequest $tmpReq
+     * @param DeleteAgentFilesHeaders $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return DeleteAgentFilesResponse
+     */
+    public function deleteAgentFilesWithOptions($workspaceId, $agentId, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new DeleteAgentFilesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->body) {
+            $request->bodyShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->body, 'body', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        $body = [];
+        if (null !== $request->bodyShrink) {
+            @$body['body'] = $request->bodyShrink;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->idempotencyKey) {
+            @$realHeaders['Idempotency-Key'] = '' . $headers->idempotencyKey;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteAgentFiles',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/deletions',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteAgentFilesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes an agent file or directory.
+     *
+     * @remarks
+     * Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.
+     *
+     * @param request - DeleteAgentFilesRequest
+     *
+     * @returns DeleteAgentFilesResponse
+     *
+     * @param string                  $workspaceId
+     * @param string                  $agentId
+     * @param DeleteAgentFilesRequest $request
+     *
+     * @return DeleteAgentFilesResponse
+     */
+    public function deleteAgentFiles($workspaceId, $agentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new DeleteAgentFilesHeaders([]);
+
+        return $this->deleteAgentFilesWithOptions($workspaceId, $agentId, $request, $headers, $runtime);
     }
 
     /**
@@ -5740,7 +6383,7 @@ class AgentCore extends OpenApiClient
      * Deletes the shared pull configuration of the current workspace for a specified ACR instance.
      *
      * @remarks
-     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.
+     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.
      *
      * @param request - DeleteWorkspaceCrossAccountAcrConfigRequest
      * @param headers - map
@@ -5781,7 +6424,7 @@ class AgentCore extends OpenApiClient
      * Deletes the shared pull configuration of the current workspace for a specified ACR instance.
      *
      * @remarks
-     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.
+     * Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.
      *
      * @param request - DeleteWorkspaceCrossAccountAcrConfigRequest
      *
@@ -6579,6 +7222,225 @@ class AgentCore extends OpenApiClient
         $headers = [];
 
         return $this->getAgentCodePackageUploadUrlWithOptions($workspaceId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Previews the text file of an agent.
+     *
+     * @remarks
+     * Returns the text of the specified file and indicates whether the content is truncated.
+     *
+     * @param request - GetAgentFilePreviewRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAgentFilePreviewResponse
+     *
+     * @param string                     $workspaceId
+     * @param string                     $agentId
+     * @param GetAgentFilePreviewRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return GetAgentFilePreviewResponse
+     */
+    public function getAgentFilePreviewWithOptions($workspaceId, $agentId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->path) {
+            @$query['path'] = $request->path;
+        }
+
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAgentFilePreview',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/preview',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAgentFilePreviewResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Previews the text file of an agent.
+     *
+     * @remarks
+     * Returns the text of the specified file and indicates whether the content is truncated.
+     *
+     * @param request - GetAgentFilePreviewRequest
+     *
+     * @returns GetAgentFilePreviewResponse
+     *
+     * @param string                     $workspaceId
+     * @param string                     $agentId
+     * @param GetAgentFilePreviewRequest $request
+     *
+     * @return GetAgentFilePreviewResponse
+     */
+    public function getAgentFilePreview($workspaceId, $agentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getAgentFilePreviewWithOptions($workspaceId, $agentId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries an agent file task.
+     *
+     * @remarks
+     * Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.
+     *
+     * @param request - GetAgentFileTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAgentFileTaskResponse
+     *
+     * @param string                  $workspaceId
+     * @param string                  $agentId
+     * @param string                  $taskId
+     * @param GetAgentFileTaskRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return GetAgentFileTaskResponse
+     */
+    public function getAgentFileTaskWithOptions($workspaceId, $agentId, $taskId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAgentFileTask',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/tasks/' . Url::percentEncode($taskId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAgentFileTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries an agent file task.
+     *
+     * @remarks
+     * Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.
+     *
+     * @param request - GetAgentFileTaskRequest
+     *
+     * @returns GetAgentFileTaskResponse
+     *
+     * @param string                  $workspaceId
+     * @param string                  $agentId
+     * @param string                  $taskId
+     * @param GetAgentFileTaskRequest $request
+     *
+     * @return GetAgentFileTaskResponse
+     */
+    public function getAgentFileTask($workspaceId, $agentId, $taskId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getAgentFileTaskWithOptions($workspaceId, $agentId, $taskId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the file space usage of an agent.
+     *
+     * @remarks
+     * Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.
+     *
+     * @param request - GetAgentFileUsageRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAgentFileUsageResponse
+     *
+     * @param string                   $workspaceId
+     * @param string                   $agentId
+     * @param GetAgentFileUsageRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetAgentFileUsageResponse
+     */
+    public function getAgentFileUsageWithOptions($workspaceId, $agentId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAgentFileUsage',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/usage',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAgentFileUsageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the file space usage of an agent.
+     *
+     * @remarks
+     * Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.
+     *
+     * @param request - GetAgentFileUsageRequest
+     *
+     * @returns GetAgentFileUsageResponse
+     *
+     * @param string                   $workspaceId
+     * @param string                   $agentId
+     * @param GetAgentFileUsageRequest $request
+     *
+     * @return GetAgentFileUsageResponse
+     */
+    public function getAgentFileUsage($workspaceId, $agentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getAgentFileUsageWithOptions($workspaceId, $agentId, $request, $headers, $runtime);
     }
 
     /**
@@ -10111,6 +10973,101 @@ class AgentCore extends OpenApiClient
     }
 
     /**
+     * Lists the file directory of an agent.
+     *
+     * @remarks
+     * Lists only the direct children of the specified directory and returns the total number of filtered items.
+     *
+     * @param request - ListAgentFileEntriesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAgentFileEntriesResponse
+     *
+     * @param string                      $workspaceId
+     * @param string                      $agentId
+     * @param ListAgentFileEntriesRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ListAgentFileEntriesResponse
+     */
+    public function listAgentFileEntriesWithOptions($workspaceId, $agentId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->directory) {
+            @$query['directory'] = $request->directory;
+        }
+
+        if (null !== $request->keyword) {
+            @$query['keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->kind) {
+            @$query['kind'] = $request->kind;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        if (null !== $request->skip) {
+            @$query['skip'] = $request->skip;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAgentFileEntries',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/entries',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAgentFileEntriesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the file directory of an agent.
+     *
+     * @remarks
+     * Lists only the direct children of the specified directory and returns the total number of filtered items.
+     *
+     * @param request - ListAgentFileEntriesRequest
+     *
+     * @returns ListAgentFileEntriesResponse
+     *
+     * @param string                      $workspaceId
+     * @param string                      $agentId
+     * @param ListAgentFileEntriesRequest $request
+     *
+     * @return ListAgentFileEntriesResponse
+     */
+    public function listAgentFileEntries($workspaceId, $agentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listAgentFileEntriesWithOptions($workspaceId, $agentId, $request, $headers, $runtime);
+    }
+
+    /**
      * Queries the IM channels of a specified agent.
      *
      * @remarks
@@ -13618,7 +14575,7 @@ class AgentCore extends OpenApiClient
      * Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.
      *
      * @remarks
-     * Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.
+     * Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigAgentsRequest
      * @param headers - map
@@ -13669,7 +14626,7 @@ class AgentCore extends OpenApiClient
      * Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.
      *
      * @remarks
-     * Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.
+     * Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigAgentsRequest
      *
@@ -13690,10 +14647,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.
+     * Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.
      *
      * @remarks
-     * Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.
+     * Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigsRequest
      * @param headers - map
@@ -13744,10 +14701,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.
+     * Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.
      *
      * @remarks
-     * Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.
+     * Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.
      *
      * @param request - ListWorkspaceCrossAccountAcrConfigsRequest
      *
@@ -13767,14 +14724,14 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
+     * Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.
      *
      * @remarks
-     * Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.
-     * - Use `nameLike` for fuzzy filtering by name.
-     * - Use `maxResults` to configure the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
-     * - Use `nextToken` to query the next page during paging, or use `skip` to skip a specified number of workspaces.
-     * The list is arranged by creation order. By default, deleted workspaces with the `Deleted` status are not returned.
+     * Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.
+     * - Use `nameLike` to filter workspaces by name using fuzzy match.
+     * - Use `maxResults` to set the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+     * - Use `nextToken` to query the next page, or use `skip` to skip a specified number of workspaces.
+     * The list is sorted by creation time. By default, deleted workspaces with the `Deleted` status are not returned.
      *
      * @param request - ListWorkspacesRequest
      * @param headers - map
@@ -13824,14 +14781,14 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
+     * Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.
      *
      * @remarks
-     * Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.
-     * - Use `nameLike` for fuzzy filtering by name.
-     * - Use `maxResults` to configure the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
-     * - Use `nextToken` to query the next page during paging, or use `skip` to skip a specified number of workspaces.
-     * The list is arranged by creation order. By default, deleted workspaces with the `Deleted` status are not returned.
+     * Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.
+     * - Use `nameLike` to filter workspaces by name using fuzzy match.
+     * - Use `maxResults` to set the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+     * - Use `nextToken` to query the next page, or use `skip` to skip a specified number of workspaces.
+     * The list is sorted by creation time. By default, deleted workspaces with the `Deleted` status are not returned.
      *
      * @param request - ListWorkspacesRequest
      *
@@ -14475,6 +15432,77 @@ class AgentCore extends OpenApiClient
         $headers = [];
 
         return $this->redraftSkillVersionWithOptions($workspaceId, $skillName, $skillVersion, $request, $headers, $runtime);
+    }
+
+    /**
+     * Refreshes the file space usage of an agent.
+     *
+     * @remarks
+     * Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.
+     *
+     * @param request - RefreshAgentFileUsageRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RefreshAgentFileUsageResponse
+     *
+     * @param string                       $workspaceId
+     * @param string                       $agentId
+     * @param RefreshAgentFileUsageRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return RefreshAgentFileUsageResponse
+     */
+    public function refreshAgentFileUsageWithOptions($workspaceId, $agentId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'RefreshAgentFileUsage',
+            'version' => '2026-08-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspaceId) . '/agents/' . Url::percentEncode($agentId) . '/file-space/usage/refresh',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return RefreshAgentFileUsageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Refreshes the file space usage of an agent.
+     *
+     * @remarks
+     * Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.
+     *
+     * @param request - RefreshAgentFileUsageRequest
+     *
+     * @returns RefreshAgentFileUsageResponse
+     *
+     * @param string                       $workspaceId
+     * @param string                       $agentId
+     * @param RefreshAgentFileUsageRequest $request
+     *
+     * @return RefreshAgentFileUsageResponse
+     */
+    public function refreshAgentFileUsage($workspaceId, $agentId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->refreshAgentFileUsageWithOptions($workspaceId, $agentId, $request, $headers, $runtime);
     }
 
     /**
@@ -17746,10 +18774,11 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
+     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
      *
      * @remarks
-     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
+     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+     * The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
      *
      * @param tmpReq - UpdateWorkspaceRequest
      * @param headers - map
@@ -17804,10 +18833,11 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
+     * Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
      *
      * @remarks
-     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
+     * Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+     * The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
      *
      * @param request - UpdateWorkspaceRequest
      *
@@ -17827,10 +18857,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.
+     * Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.
      *
      * @remarks
-     * Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
+     * Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
      *
      * @param tmpReq - UpdateWorkspaceCrossAccountAcrConfigRequest
      * @param headers - map
@@ -17880,10 +18910,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.
+     * Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.
      *
      * @remarks
-     * Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
+     * Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
      *
      * @param request - UpdateWorkspaceCrossAccountAcrConfigRequest
      *
