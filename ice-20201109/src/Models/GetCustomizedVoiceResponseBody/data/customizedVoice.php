@@ -21,7 +21,17 @@ class customizedVoice extends Model
     /**
      * @var string
      */
+    public $modelId;
+
+    /**
+     * @var string
+     */
     public $scenario;
+
+    /**
+     * @var string
+     */
+    public $type;
 
     /**
      * @var string
@@ -40,7 +50,9 @@ class customizedVoice extends Model
     protected $_name = [
         'demoAudioMediaId' => 'DemoAudioMediaId',
         'gender' => 'Gender',
+        'modelId' => 'ModelId',
         'scenario' => 'Scenario',
+        'type' => 'Type',
         'voiceDesc' => 'VoiceDesc',
         'voiceId' => 'VoiceId',
         'voiceName' => 'VoiceName',
@@ -62,8 +74,16 @@ class customizedVoice extends Model
             $res['Gender'] = $this->gender;
         }
 
+        if (null !== $this->modelId) {
+            $res['ModelId'] = $this->modelId;
+        }
+
         if (null !== $this->scenario) {
             $res['Scenario'] = $this->scenario;
+        }
+
+        if (null !== $this->type) {
+            $res['Type'] = $this->type;
         }
 
         if (null !== $this->voiceDesc) {
@@ -97,8 +117,16 @@ class customizedVoice extends Model
             $model->gender = $map['Gender'];
         }
 
+        if (isset($map['ModelId'])) {
+            $model->modelId = $map['ModelId'];
+        }
+
         if (isset($map['Scenario'])) {
             $model->scenario = $map['Scenario'];
+        }
+
+        if (isset($map['Type'])) {
+            $model->type = $map['Type'];
         }
 
         if (isset($map['VoiceDesc'])) {
