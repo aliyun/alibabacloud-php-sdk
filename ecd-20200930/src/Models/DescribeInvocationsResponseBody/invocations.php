@@ -58,6 +58,11 @@ class invocations extends Model
      * @var string
      */
     public $invokeId;
+
+    /**
+     * @var string
+     */
+    public $jobId;
     protected $_name = [
         'commandContent' => 'CommandContent',
         'commandType' => 'CommandType',
@@ -69,6 +74,7 @@ class invocations extends Model
         'invokeDesktopSucceedCount' => 'InvokeDesktopSucceedCount',
         'invokeDesktops' => 'InvokeDesktops',
         'invokeId' => 'InvokeId',
+        'jobId' => 'JobId',
     ];
 
     public function validate()
@@ -129,6 +135,10 @@ class invocations extends Model
             $res['InvokeId'] = $this->invokeId;
         }
 
+        if (null !== $this->jobId) {
+            $res['JobId'] = $this->jobId;
+        }
+
         return $res;
     }
 
@@ -185,6 +195,10 @@ class invocations extends Model
 
         if (isset($map['InvokeId'])) {
             $model->invokeId = $map['InvokeId'];
+        }
+
+        if (isset($map['JobId'])) {
+            $model->jobId = $map['JobId'];
         }
 
         return $model;

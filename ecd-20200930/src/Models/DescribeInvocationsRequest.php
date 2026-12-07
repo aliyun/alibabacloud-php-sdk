@@ -54,6 +54,11 @@ class DescribeInvocationsRequest extends Model
     public $invokeStatus;
 
     /**
+     * @var string
+     */
+    public $jobId;
+
+    /**
      * @var int
      */
     public $maxResults;
@@ -77,6 +82,7 @@ class DescribeInvocationsRequest extends Model
         'includeOutput' => 'IncludeOutput',
         'invokeId' => 'InvokeId',
         'invokeStatus' => 'InvokeStatus',
+        'jobId' => 'JobId',
         'maxResults' => 'MaxResults',
         'nextToken' => 'NextToken',
         'regionId' => 'RegionId',
@@ -134,6 +140,10 @@ class DescribeInvocationsRequest extends Model
 
         if (null !== $this->invokeStatus) {
             $res['InvokeStatus'] = $this->invokeStatus;
+        }
+
+        if (null !== $this->jobId) {
+            $res['JobId'] = $this->jobId;
         }
 
         if (null !== $this->maxResults) {
@@ -200,6 +210,10 @@ class DescribeInvocationsRequest extends Model
 
         if (isset($map['InvokeStatus'])) {
             $model->invokeStatus = $map['InvokeStatus'];
+        }
+
+        if (isset($map['JobId'])) {
+            $model->jobId = $map['JobId'];
         }
 
         if (isset($map['MaxResults'])) {

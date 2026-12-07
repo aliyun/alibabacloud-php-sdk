@@ -151,6 +151,8 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateSubnetRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateSubnetResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateTemplateRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateTemplateResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateUserOssPathRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateUserOssPathResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateUserTagsRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateUserTagsResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\CreateVirtualBridgeRequest;
@@ -387,6 +389,8 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUserConnectionRecordsRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUserConnectionRecordsResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUserConnectTimeRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUserConnectTimeResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUserOssPathRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUserOssPathResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUserProfilePathRulesRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUserProfilePathRulesResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\DescribeUsersInGroupRequest;
@@ -439,10 +443,14 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\GetCoordinateTicketRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetCoordinateTicketResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetDesktopGroupDetailRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetDesktopGroupDetailResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\GetExportTransferFileRecordsResultRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\GetExportTransferFileRecordsResultResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetOfficeSiteSsoStatusRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetOfficeSiteSsoStatusResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetPeripheralDriverSwitchStatusRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetPeripheralDriverSwitchStatusResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\GetSamlIdpMetadataRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\GetSamlIdpMetadataResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetSpMetadataRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetSpMetadataResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetUploadBlindWatermarkLinkRequest;
@@ -2530,7 +2538,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Checks whether Wuying Workspace in a specified region supports component disks.
+     * Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.
      *
      * @param request - CheckDcdSupportRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2569,7 +2577,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Checks whether Wuying Workspace in a specified region supports component disks.
+     * Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.
      *
      * @param request - CheckDcdSupportRequest
      *
@@ -7922,6 +7930,63 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Creates an Object Storage Service (OSS) path for a user and returns the path.
+     *
+     * @param request - CreateUserOssPathRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateUserOssPathResponse
+     *
+     * @param CreateUserOssPathRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return CreateUserOssPathResponse
+     */
+    public function createUserOssPathWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateUserOssPath',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateUserOssPathResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an Object Storage Service (OSS) path for a user and returns the path.
+     *
+     * @param request - CreateUserOssPathRequest
+     *
+     * @returns CreateUserOssPathResponse
+     *
+     * @param CreateUserOssPathRequest $request
+     *
+     * @return CreateUserOssPathResponse
+     */
+    public function createUserOssPath($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createUserOssPathWithOptions($request, $runtime);
+    }
+
+    /**
      * Creates user tags based on the region ID and a list of tags.
      *
      * @param request - CreateUserTagsRequest
@@ -8943,6 +9008,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Deletes a specified Wuying Cloud Computer classroom.
+     *
      * @param request - DeleteEduRoomRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -8984,6 +9051,8 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Deletes a specified Wuying Cloud Computer classroom.
+     *
      * @param request - DeleteEduRoomRequest
      *
      * @returns DeleteEduRoomResponse
@@ -14252,8 +14321,8 @@ class Ecd extends OpenApiClient
      * Queries the execution list and status of Cloud Assistant scripts.
      *
      * @remarks
-     * - After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.
-     * - You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.
+     * - After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.
+     * - You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.
      *
      * @param request - DescribeInvocationsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14305,6 +14374,10 @@ class Ecd extends OpenApiClient
             @$query['InvokeStatus'] = $request->invokeStatus;
         }
 
+        if (null !== $request->jobId) {
+            @$query['JobId'] = $request->jobId;
+        }
+
         if (null !== $request->maxResults) {
             @$query['MaxResults'] = $request->maxResults;
         }
@@ -14339,8 +14412,8 @@ class Ecd extends OpenApiClient
      * Queries the execution list and status of Cloud Assistant scripts.
      *
      * @remarks
-     * - After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.
-     * - You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.
+     * - After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.
+     * - You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.
      *
      * @param request - DescribeInvocationsRequest
      *
@@ -14897,7 +14970,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+     * Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.
      *
      * @param request - DescribeOfficeSiteIpv6InfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14940,7 +15013,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+     * Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.
      *
      * @param request - DescribeOfficeSiteIpv6InfoRequest
      *
@@ -17283,7 +17356,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+     * Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
      *
      * @param request - DescribeUnusualDesktopUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17334,7 +17407,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+     * Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
      *
      * @param request - DescribeUnusualDesktopUserRequest
      *
@@ -17539,6 +17612,63 @@ class Ecd extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeUserConnectionRecordsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the Object Storage Service (OSS) paths associated with a specified user.
+     *
+     * @param request - DescribeUserOssPathRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeUserOssPathResponse
+     *
+     * @param DescribeUserOssPathRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return DescribeUserOssPathResponse
+     */
+    public function describeUserOssPathWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeUserOssPath',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeUserOssPathResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the Object Storage Service (OSS) paths associated with a specified user.
+     *
+     * @param request - DescribeUserOssPathRequest
+     *
+     * @returns DescribeUserOssPathResponse
+     *
+     * @param DescribeUserOssPathRequest $request
+     *
+     * @return DescribeUserOssPathResponse
+     */
+    public function describeUserOssPath($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeUserOssPathWithOptions($request, $runtime);
     }
 
     /**
@@ -19564,6 +19694,63 @@ class Ecd extends OpenApiClient
     }
 
     /**
+     * Queries the export status and result URL of file transfer records based on the export task ID.
+     *
+     * @param request - GetExportTransferFileRecordsResultRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetExportTransferFileRecordsResultResponse
+     *
+     * @param GetExportTransferFileRecordsResultRequest $request
+     * @param RuntimeOptions                            $runtime
+     *
+     * @return GetExportTransferFileRecordsResultResponse
+     */
+    public function getExportTransferFileRecordsResultWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->taskId) {
+            @$query['TaskId'] = $request->taskId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetExportTransferFileRecordsResult',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetExportTransferFileRecordsResultResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the export status and result URL of file transfer records based on the export task ID.
+     *
+     * @param request - GetExportTransferFileRecordsResultRequest
+     *
+     * @returns GetExportTransferFileRecordsResultResponse
+     *
+     * @param GetExportTransferFileRecordsResultRequest $request
+     *
+     * @return GetExportTransferFileRecordsResultResponse
+     */
+    public function getExportTransferFileRecordsResult($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getExportTransferFileRecordsResultWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries whether single sign-on (SSO) is enabled for an office network.
      *
      * @param request - GetOfficeSiteSsoStatusRequest
@@ -19625,7 +19812,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the peripheral driver switch status based on the driver owner type.
+     * Queries the enabling status of peripheral drivers based on the driver ownership type.
      *
      * @param request - GetPeripheralDriverSwitchStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19664,7 +19851,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries the peripheral driver switch status based on the driver owner type.
+     * Queries the enabling status of peripheral drivers based on the driver ownership type.
      *
      * @param request - GetPeripheralDriverSwitchStatusRequest
      *
@@ -19679,6 +19866,67 @@ class Ecd extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getPeripheralDriverSwitchStatusWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the SAML IdP metadata in the configuration.
+     *
+     * @param request - GetSamlIdpMetadataRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSamlIdpMetadataResponse
+     *
+     * @param GetSamlIdpMetadataRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return GetSamlIdpMetadataResponse
+     */
+    public function getSamlIdpMetadataWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->directoryId) {
+            @$query['DirectoryId'] = $request->directoryId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetSamlIdpMetadata',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSamlIdpMetadataResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the SAML IdP metadata in the configuration.
+     *
+     * @param request - GetSamlIdpMetadataRequest
+     *
+     * @returns GetSamlIdpMetadataResponse
+     *
+     * @param GetSamlIdpMetadataRequest $request
+     *
+     * @return GetSamlIdpMetadataResponse
+     */
+    public function getSamlIdpMetadata($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getSamlIdpMetadataWithOptions($request, $runtime);
     }
 
     /**
@@ -27118,7 +27366,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+     * Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.
      *
      * @param request - RemoveDesktopGroupConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -27161,7 +27409,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+     * Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.
      *
      * @param request - RemoveDesktopGroupConfigRequest
      *
@@ -29273,7 +29521,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+     * Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).
      *
      * @param request - StopPostTransferLogToSlsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -29305,7 +29553,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+     * Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).
      *
      * @param request - StopPostTransferLogToSlsRequest
      *
