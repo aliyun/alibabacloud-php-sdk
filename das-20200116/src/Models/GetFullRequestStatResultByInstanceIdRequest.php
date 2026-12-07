@@ -77,11 +77,6 @@ class GetFullRequestStatResultByInstanceIdRequest extends Model
      * @var int
      */
     public $start;
-
-    /**
-     * @var string
-     */
-    public $userId;
     protected $_name = [
         'asc' => 'Asc',
         'dbName' => 'DbName',
@@ -97,7 +92,6 @@ class GetFullRequestStatResultByInstanceIdRequest extends Model
         'sqlId' => 'SqlId',
         'sqlType' => 'SqlType',
         'start' => 'Start',
-        'userId' => 'UserId',
     ];
 
     public function validate()
@@ -162,10 +156,6 @@ class GetFullRequestStatResultByInstanceIdRequest extends Model
 
         if (null !== $this->start) {
             $res['Start'] = $this->start;
-        }
-
-        if (null !== $this->userId) {
-            $res['UserId'] = $this->userId;
         }
 
         return $res;
@@ -233,10 +223,6 @@ class GetFullRequestStatResultByInstanceIdRequest extends Model
 
         if (isset($map['Start'])) {
             $model->start = $map['Start'];
-        }
-
-        if (isset($map['UserId'])) {
-            $model->userId = $map['UserId'];
         }
 
         return $model;
