@@ -9,44 +9,82 @@ use AlibabaCloud\SDK\Wyota\V20210420\Models\AddTerminalRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\AddTerminalResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\AddTerminalsRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\AddTerminalsResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\AutoUpgradeInOneGroupRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\AutoUpgradeInOneGroupResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\BatchAddRgToSdnRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\BatchAddRgToSdnResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\BatchUnbindDevicesRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\BatchUnbindDevicesResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\BindAccountLessLoginUserRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\BindAccountLessLoginUserResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\BindPasswordFreeLoginUserRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\BindPasswordFreeLoginUserResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\CheckCustomDomainCnameBindRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\CheckCustomDomainCnameBindResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\CheckSdnInEffectRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\CheckSdnInEffectResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\CheckTenantCustomDomainRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\CheckTenantCustomDomainResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\CloseFeedbackIssueRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\CloseFeedbackIssueResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\CreateUserInvitationCodeRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\CreateUserInvitationCodeResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteClientsRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteClientsResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteCustomProxyServerRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteCustomProxyServerResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteCustomResourceRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteCustomResourceResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteEnvTestReportRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteEnvTestReportResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteInvitationCodeRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteInvitationCodeResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteTerminalGroupRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteTerminalGroupResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteTerminalPolicyRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DeleteTerminalPolicyResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DescribeClientsRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\DescribeClientsResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DownloadBindDevicesTemplateRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\DownloadBindDevicesTemplateResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\GetCustomResourceStatsRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\GetCustomResourceStatsResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\GetOfficeSiteBindAdminRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\GetOfficeSiteBindAdminResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\GetOrCreateAgwBindTokenRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\GetOrCreateAgwBindTokenResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\GetOrCreateInvitationCodeRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\GetOrCreateInvitationCodeResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\GetRightsDashboardRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\GetRightsDashboardResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\GetTerminalCountRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\GetTerminalCountResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ListBindAccountLessLoginUserRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ListBindAccountLessLoginUserResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ListIpGeolocationRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ListIpGeolocationResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListTerminalRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListTerminalResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ListUserBindInfosRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ListUserBindInfosResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListVersionDistributionRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListVersionDistributionResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ModifySdnNameRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ModifySdnNameResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\SendOpsMessageToTerminalsRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\SendOpsMessageToTerminalsResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\SetLocationInfoRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\SetLocationInfoResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\SetLoginConfigRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\SetLoginConfigResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindAccountLessLoginUserRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindAccountLessLoginUserResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindCustomDomainRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindCustomDomainResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindPasswordFreeLoginUserRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindPasswordFreeLoginUserResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindSdnDeviceRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\UnbindSdnDeviceResponse;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -232,7 +270,201 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * 绑定免账号登录用户.
+     * Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.
+     *
+     * @param request - AutoUpgradeInOneGroupRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AutoUpgradeInOneGroupResponse
+     *
+     * @param AutoUpgradeInOneGroupRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return AutoUpgradeInOneGroupResponse
+     */
+    public function autoUpgradeInOneGroupWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        if (null !== $request->terminalGroupId) {
+            @$body['TerminalGroupId'] = $request->terminalGroupId;
+        }
+
+        if (null !== $request->wakeUpByAgw) {
+            @$body['WakeUpByAgw'] = $request->wakeUpByAgw;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'AutoUpgradeInOneGroup',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return AutoUpgradeInOneGroupResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.
+     *
+     * @param request - AutoUpgradeInOneGroupRequest
+     *
+     * @returns AutoUpgradeInOneGroupResponse
+     *
+     * @param AutoUpgradeInOneGroupRequest $request
+     *
+     * @return AutoUpgradeInOneGroupResponse
+     */
+    public function autoUpgradeInOneGroup($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->autoUpgradeInOneGroupWithOptions($request, $runtime);
+    }
+
+    /**
+     * Adds the specified resource groups to a virtual Express Connect circuit in batches.
+     *
+     * @param request - BatchAddRgToSdnRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns BatchAddRgToSdnResponse
+     *
+     * @param BatchAddRgToSdnRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return BatchAddRgToSdnResponse
+     */
+    public function batchAddRgToSdnWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->officeSiteId) {
+            @$body['OfficeSiteId'] = $request->officeSiteId;
+        }
+
+        if (null !== $request->officeSiteRegion) {
+            @$body['OfficeSiteRegion'] = $request->officeSiteRegion;
+        }
+
+        if (null !== $request->resourceGroupIdJsonList) {
+            @$body['ResourceGroupIdJsonList'] = $request->resourceGroupIdJsonList;
+        }
+
+        if (null !== $request->resourceGroupNameJsonList) {
+            @$body['ResourceGroupNameJsonList'] = $request->resourceGroupNameJsonList;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'BatchAddRgToSdn',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return BatchAddRgToSdnResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Adds the specified resource groups to a virtual Express Connect circuit in batches.
+     *
+     * @param request - BatchAddRgToSdnRequest
+     *
+     * @returns BatchAddRgToSdnResponse
+     *
+     * @param BatchAddRgToSdnRequest $request
+     *
+     * @return BatchAddRgToSdnResponse
+     */
+    public function batchAddRgToSdn($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->batchAddRgToSdnWithOptions($request, $runtime);
+    }
+
+    /**
+     * Unbinds restricted logon devices in batches.
+     *
+     * @param request - BatchUnbindDevicesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns BatchUnbindDevicesResponse
+     *
+     * @param BatchUnbindDevicesRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return BatchUnbindDevicesResponse
+     */
+    public function batchUnbindDevicesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        $bodyFlat = [];
+        if (null !== $request->batchUnbindDevicesParams) {
+            @$bodyFlat['BatchUnbindDevicesParams'] = $request->batchUnbindDevicesParams;
+        }
+
+        $body = Dara::merge([
+        ], $body, Utils::query($bodyFlat));
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'BatchUnbindDevices',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return BatchUnbindDevicesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Unbinds restricted logon devices in batches.
+     *
+     * @param request - BatchUnbindDevicesRequest
+     *
+     * @returns BatchUnbindDevicesResponse
+     *
+     * @param BatchUnbindDevicesRequest $request
+     *
+     * @return BatchUnbindDevicesResponse
+     */
+    public function batchUnbindDevices($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->batchUnbindDevicesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Binds a user for passwordless logon.
      *
      * @param request - BindAccountLessLoginUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -279,7 +511,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * 绑定免账号登录用户.
+     * Binds a user for passwordless logon.
      *
      * @param request - BindAccountLessLoginUserRequest
      *
@@ -363,6 +595,178 @@ class Wyota extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->bindPasswordFreeLoginUserWithOptions($request, $runtime);
+    }
+
+    /**
+     * Checks the binding status of a CNAME domain name.
+     *
+     * @param request - CheckCustomDomainCnameBindRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CheckCustomDomainCnameBindResponse
+     *
+     * @param CheckCustomDomainCnameBindRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return CheckCustomDomainCnameBindResponse
+     */
+    public function checkCustomDomainCnameBindWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->customDomain) {
+            @$body['CustomDomain'] = $request->customDomain;
+        }
+
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CheckCustomDomainCnameBind',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CheckCustomDomainCnameBindResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Checks the binding status of a CNAME domain name.
+     *
+     * @param request - CheckCustomDomainCnameBindRequest
+     *
+     * @returns CheckCustomDomainCnameBindResponse
+     *
+     * @param CheckCustomDomainCnameBindRequest $request
+     *
+     * @return CheckCustomDomainCnameBindResponse
+     */
+    public function checkCustomDomainCnameBind($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->checkCustomDomainCnameBindWithOptions($request, $runtime);
+    }
+
+    /**
+     * Checks the effective scope of SDN for a specified workspace.
+     *
+     * @param request - CheckSdnInEffectRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CheckSdnInEffectResponse
+     *
+     * @param CheckSdnInEffectRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return CheckSdnInEffectResponse
+     */
+    public function checkSdnInEffectWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->officeSiteId) {
+            @$body['OfficeSiteId'] = $request->officeSiteId;
+        }
+
+        if (null !== $request->officeSiteRegion) {
+            @$body['OfficeSiteRegion'] = $request->officeSiteRegion;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CheckSdnInEffect',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CheckSdnInEffectResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Checks the effective scope of SDN for a specified workspace.
+     *
+     * @param request - CheckSdnInEffectRequest
+     *
+     * @returns CheckSdnInEffectResponse
+     *
+     * @param CheckSdnInEffectRequest $request
+     *
+     * @return CheckSdnInEffectResponse
+     */
+    public function checkSdnInEffect($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->checkSdnInEffectWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the custom domain name enablement status for the current tenant.
+     *
+     * @param request - CheckTenantCustomDomainRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CheckTenantCustomDomainResponse
+     *
+     * @param CheckTenantCustomDomainRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return CheckTenantCustomDomainResponse
+     */
+    public function checkTenantCustomDomainWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([]);
+        $params = new Params([
+            'action' => 'CheckTenantCustomDomain',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CheckTenantCustomDomainResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the custom domain name enablement status for the current tenant.
+     *
+     * @param request - CheckTenantCustomDomainRequest
+     *
+     * @returns CheckTenantCustomDomainResponse
+     *
+     * @param CheckTenantCustomDomainRequest $request
+     *
+     * @return CheckTenantCustomDomainResponse
+     */
+    public function checkTenantCustomDomain($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->checkTenantCustomDomainWithOptions($request, $runtime);
     }
 
     /**
@@ -588,6 +992,71 @@ class Wyota extends OpenApiClient
     }
 
     /**
+     * Deletes a user agent server.
+     *
+     * @param request - DeleteCustomProxyServerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteCustomProxyServerResponse
+     *
+     * @param DeleteCustomProxyServerRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return DeleteCustomProxyServerResponse
+     */
+    public function deleteCustomProxyServerWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->officeSiteId) {
+            @$body['OfficeSiteId'] = $request->officeSiteId;
+        }
+
+        if (null !== $request->officeSiteRegion) {
+            @$body['OfficeSiteRegion'] = $request->officeSiteRegion;
+        }
+
+        if (null !== $request->proxyId) {
+            @$body['ProxyId'] = $request->proxyId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteCustomProxyServer',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteCustomProxyServerResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a user agent server.
+     *
+     * @param request - DeleteCustomProxyServerRequest
+     *
+     * @returns DeleteCustomProxyServerResponse
+     *
+     * @param DeleteCustomProxyServerRequest $request
+     *
+     * @return DeleteCustomProxyServerResponse
+     */
+    public function deleteCustomProxyServer($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteCustomProxyServerWithOptions($request, $runtime);
+    }
+
+    /**
      * Deletes a custom resource.
      *
      * @param request - DeleteCustomResourceRequest
@@ -646,6 +1115,124 @@ class Wyota extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteCustomResourceWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes a specified environment survey report by report ID.
+     *
+     * @param request - DeleteEnvTestReportRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteEnvTestReportResponse
+     *
+     * @param DeleteEnvTestReportRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return DeleteEnvTestReportResponse
+     */
+    public function deleteEnvTestReportWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        if (null !== $request->testId) {
+            @$body['TestId'] = $request->testId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteEnvTestReport',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteEnvTestReportResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a specified environment survey report by report ID.
+     *
+     * @param request - DeleteEnvTestReportRequest
+     *
+     * @returns DeleteEnvTestReportResponse
+     *
+     * @param DeleteEnvTestReportRequest $request
+     *
+     * @return DeleteEnvTestReportResponse
+     */
+    public function deleteEnvTestReport($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteEnvTestReportWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes a specified desktop client management invitation code.
+     *
+     * @param request - DeleteInvitationCodeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteInvitationCodeResponse
+     *
+     * @param DeleteInvitationCodeRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return DeleteInvitationCodeResponse
+     */
+    public function deleteInvitationCodeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->invitationCode) {
+            @$body['InvitationCode'] = $request->invitationCode;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteInvitationCode',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteInvitationCodeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a specified desktop client management invitation code.
+     *
+     * @param request - DeleteInvitationCodeRequest
+     *
+     * @returns DeleteInvitationCodeResponse
+     *
+     * @param DeleteInvitationCodeRequest $request
+     *
+     * @return DeleteInvitationCodeResponse
+     */
+    public function deleteInvitationCode($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteInvitationCodeWithOptions($request, $runtime);
     }
 
     /**
@@ -885,6 +1472,63 @@ class Wyota extends OpenApiClient
     }
 
     /**
+     * Downloads the template for batch importing restricted logon devices.
+     *
+     * @param request - DownloadBindDevicesTemplateRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DownloadBindDevicesTemplateResponse
+     *
+     * @param DownloadBindDevicesTemplateRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return DownloadBindDevicesTemplateResponse
+     */
+    public function downloadBindDevicesTemplateWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DownloadBindDevicesTemplate',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DownloadBindDevicesTemplateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Downloads the template for batch importing restricted logon devices.
+     *
+     * @param request - DownloadBindDevicesTemplateRequest
+     *
+     * @returns DownloadBindDevicesTemplateResponse
+     *
+     * @param DownloadBindDevicesTemplateRequest $request
+     *
+     * @return DownloadBindDevicesTemplateResponse
+     */
+    public function downloadBindDevicesTemplate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->downloadBindDevicesTemplateWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves custom resource statistics information.
      *
      * @param request - GetCustomResourceStatsRequest
@@ -939,6 +1583,128 @@ class Wyota extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getCustomResourceStatsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the administrators associated with a Linggou Exclusive Edition workspace.
+     *
+     * @param request - GetOfficeSiteBindAdminRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetOfficeSiteBindAdminResponse
+     *
+     * @param GetOfficeSiteBindAdminRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return GetOfficeSiteBindAdminResponse
+     */
+    public function getOfficeSiteBindAdminWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->officeSiteId) {
+            @$body['OfficeSiteId'] = $request->officeSiteId;
+        }
+
+        if (null !== $request->officeSiteRegion) {
+            @$body['OfficeSiteRegion'] = $request->officeSiteRegion;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetOfficeSiteBindAdmin',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetOfficeSiteBindAdminResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the administrators associated with a Linggou Exclusive Edition workspace.
+     *
+     * @param request - GetOfficeSiteBindAdminRequest
+     *
+     * @returns GetOfficeSiteBindAdminResponse
+     *
+     * @param GetOfficeSiteBindAdminRequest $request
+     *
+     * @return GetOfficeSiteBindAdminResponse
+     */
+    public function getOfficeSiteBindAdmin($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getOfficeSiteBindAdminWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries or creates a gateway binding token.
+     *
+     * @param request - GetOrCreateAgwBindTokenRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetOrCreateAgwBindTokenResponse
+     *
+     * @param GetOrCreateAgwBindTokenRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return GetOrCreateAgwBindTokenResponse
+     */
+    public function getOrCreateAgwBindTokenWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        if (null !== $request->terminalGroupId) {
+            @$body['TerminalGroupId'] = $request->terminalGroupId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetOrCreateAgwBindToken',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetOrCreateAgwBindTokenResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries or creates a gateway binding token.
+     *
+     * @param request - GetOrCreateAgwBindTokenRequest
+     *
+     * @returns GetOrCreateAgwBindTokenResponse
+     *
+     * @param GetOrCreateAgwBindTokenRequest $request
+     *
+     * @return GetOrCreateAgwBindTokenResponse
+     */
+    public function getOrCreateAgwBindToken($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getOrCreateAgwBindTokenWithOptions($request, $runtime);
     }
 
     /**
@@ -1011,6 +1777,56 @@ class Wyota extends OpenApiClient
     }
 
     /**
+     * Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.
+     *
+     * @param request - GetRightsDashboardRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetRightsDashboardResponse
+     *
+     * @param GetRightsDashboardRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return GetRightsDashboardResponse
+     */
+    public function getRightsDashboardWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([]);
+        $params = new Params([
+            'action' => 'GetRightsDashboard',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetRightsDashboardResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.
+     *
+     * @param request - GetRightsDashboardRequest
+     *
+     * @returns GetRightsDashboardResponse
+     *
+     * @param GetRightsDashboardRequest $request
+     *
+     * @return GetRightsDashboardResponse
+     */
+    public function getRightsDashboard($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getRightsDashboardWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves the number of terminals.
      *
      * @param request - GetTerminalCountRequest
@@ -1065,6 +1881,135 @@ class Wyota extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getTerminalCountWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the password-free logon information of users.
+     *
+     * @param request - ListBindAccountLessLoginUserRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListBindAccountLessLoginUserResponse
+     *
+     * @param ListBindAccountLessLoginUserRequest $request
+     * @param RuntimeOptions                      $runtime
+     *
+     * @return ListBindAccountLessLoginUserResponse
+     */
+    public function listBindAccountLessLoginUserWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->clientType) {
+            @$body['ClientType'] = $request->clientType;
+        }
+
+        $bodyFlat = [];
+        if (null !== $request->endUserIds) {
+            @$bodyFlat['EndUserIds'] = $request->endUserIds;
+        }
+
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        $body = Dara::merge([
+        ], $body, Utils::query($bodyFlat));
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListBindAccountLessLoginUser',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListBindAccountLessLoginUserResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the password-free logon information of users.
+     *
+     * @param request - ListBindAccountLessLoginUserRequest
+     *
+     * @returns ListBindAccountLessLoginUserResponse
+     *
+     * @param ListBindAccountLessLoginUserRequest $request
+     *
+     * @return ListBindAccountLessLoginUserResponse
+     */
+    public function listBindAccountLessLoginUser($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listBindAccountLessLoginUserWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the location of the public IP address of a terminal based on the terminal type.
+     *
+     * @param request - ListIpGeolocationRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListIpGeolocationResponse
+     *
+     * @param ListIpGeolocationRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return ListIpGeolocationResponse
+     */
+    public function listIpGeolocationWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->clientType) {
+            @$body['ClientType'] = $request->clientType;
+        }
+
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListIpGeolocation',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListIpGeolocationResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the location of the public IP address of a terminal based on the terminal type.
+     *
+     * @param request - ListIpGeolocationRequest
+     *
+     * @returns ListIpGeolocationResponse
+     *
+     * @param ListIpGeolocationRequest $request
+     *
+     * @return ListIpGeolocationResponse
+     */
+    public function listIpGeolocation($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listIpGeolocationWithOptions($request, $runtime);
     }
 
     /**
@@ -1173,6 +2118,86 @@ class Wyota extends OpenApiClient
     }
 
     /**
+     * Queries the list and count of restricted logon clients for users.
+     *
+     * @param request - ListUserBindInfosRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListUserBindInfosResponse
+     *
+     * @param ListUserBindInfosRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return ListUserBindInfosResponse
+     */
+    public function listUserBindInfosWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->adDomain) {
+            @$body['AdDomain'] = $request->adDomain;
+        }
+
+        if (null !== $request->clientType) {
+            @$body['ClientType'] = $request->clientType;
+        }
+
+        if (null !== $request->directoryId) {
+            @$body['DirectoryId'] = $request->directoryId;
+        }
+
+        $bodyFlat = [];
+        if (null !== $request->endUserIds) {
+            @$bodyFlat['EndUserIds'] = $request->endUserIds;
+        }
+
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        if (null !== $request->userType) {
+            @$body['UserType'] = $request->userType;
+        }
+
+        $body = Dara::merge([
+        ], $body, Utils::query($bodyFlat));
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListUserBindInfos',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListUserBindInfosResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the list and count of restricted logon clients for users.
+     *
+     * @param request - ListUserBindInfosRequest
+     *
+     * @returns ListUserBindInfosResponse
+     *
+     * @param ListUserBindInfosRequest $request
+     *
+     * @return ListUserBindInfosResponse
+     */
+    public function listUserBindInfos($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listUserBindInfosWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the distribution of endpoint versions.
      *
      * @param request - ListVersionDistributionRequest
@@ -1243,6 +2268,75 @@ class Wyota extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listVersionDistributionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Modifies the name of a virtual leased line in a specified workspace.
+     *
+     * @param request - ModifySdnNameRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifySdnNameResponse
+     *
+     * @param ModifySdnNameRequest $request
+     * @param RuntimeOptions       $runtime
+     *
+     * @return ModifySdnNameResponse
+     */
+    public function modifySdnNameWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->name) {
+            @$body['Name'] = $request->name;
+        }
+
+        if (null !== $request->officeSiteId) {
+            @$body['OfficeSiteId'] = $request->officeSiteId;
+        }
+
+        if (null !== $request->officeSiteRegion) {
+            @$body['OfficeSiteRegion'] = $request->officeSiteRegion;
+        }
+
+        if (null !== $request->sdnId) {
+            @$body['SdnId'] = $request->sdnId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ModifySdnName',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifySdnNameResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the name of a virtual leased line in a specified workspace.
+     *
+     * @param request - ModifySdnNameRequest
+     *
+     * @returns ModifySdnNameResponse
+     *
+     * @param ModifySdnNameRequest $request
+     *
+     * @return ModifySdnNameResponse
+     */
+    public function modifySdnName($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifySdnNameWithOptions($request, $runtime);
     }
 
     /**
@@ -1389,7 +2483,72 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * 解绑免账号登录用户.
+     * Sets the office network ID for passwordless logon for a terminal group.
+     *
+     * @param request - SetLoginConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SetLoginConfigResponse
+     *
+     * @param SetLoginConfigRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return SetLoginConfigResponse
+     */
+    public function setLoginConfigWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->mainBizType) {
+            @$body['MainBizType'] = $request->mainBizType;
+        }
+
+        if (null !== $request->officeSiteId) {
+            @$body['OfficeSiteId'] = $request->officeSiteId;
+        }
+
+        if (null !== $request->terminalGroupId) {
+            @$body['TerminalGroupId'] = $request->terminalGroupId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'SetLoginConfig',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SetLoginConfigResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Sets the office network ID for passwordless logon for a terminal group.
+     *
+     * @param request - SetLoginConfigRequest
+     *
+     * @returns SetLoginConfigResponse
+     *
+     * @param SetLoginConfigRequest $request
+     *
+     * @return SetLoginConfigResponse
+     */
+    public function setLoginConfig($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->setLoginConfigWithOptions($request, $runtime);
+    }
+
+    /**
+     * Dissociates an account-free logon user.
      *
      * @param request - UnbindAccountLessLoginUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1432,7 +2591,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * 解绑免账号登录用户.
+     * Dissociates an account-free logon user.
      *
      * @param request - UnbindAccountLessLoginUserRequest
      *
@@ -1573,5 +2732,62 @@ class Wyota extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->unbindPasswordFreeLoginUserWithOptions($request, $runtime);
+    }
+
+    /**
+     * Disassociates the specified on-premises device.
+     *
+     * @param request - UnbindSdnDeviceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UnbindSdnDeviceResponse
+     *
+     * @param UnbindSdnDeviceRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return UnbindSdnDeviceResponse
+     */
+    public function unbindSdnDeviceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->uuid) {
+            @$body['Uuid'] = $request->uuid;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UnbindSdnDevice',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UnbindSdnDeviceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Disassociates the specified on-premises device.
+     *
+     * @param request - UnbindSdnDeviceRequest
+     *
+     * @returns UnbindSdnDeviceResponse
+     *
+     * @param UnbindSdnDeviceRequest $request
+     *
+     * @return UnbindSdnDeviceResponse
+     */
+    public function unbindSdnDevice($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->unbindSdnDeviceWithOptions($request, $runtime);
     }
 }
