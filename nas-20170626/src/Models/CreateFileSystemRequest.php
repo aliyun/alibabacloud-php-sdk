@@ -70,6 +70,11 @@ class CreateFileSystemRequest extends Model
     public $protocolType;
 
     /**
+     * @var int
+     */
+    public $readCacheCapacity;
+
+    /**
      * @var string
      */
     public $redundancyType;
@@ -126,6 +131,7 @@ class CreateFileSystemRequest extends Model
         'hpnZone' => 'HpnZone',
         'kmsKeyId' => 'KmsKeyId',
         'protocolType' => 'ProtocolType',
+        'readCacheCapacity' => 'ReadCacheCapacity',
         'redundancyType' => 'RedundancyType',
         'redundancyVSwitchIds' => 'RedundancyVSwitchIds',
         'resourceGroupId' => 'ResourceGroupId',
@@ -197,6 +203,10 @@ class CreateFileSystemRequest extends Model
 
         if (null !== $this->protocolType) {
             $res['ProtocolType'] = $this->protocolType;
+        }
+
+        if (null !== $this->readCacheCapacity) {
+            $res['ReadCacheCapacity'] = $this->readCacheCapacity;
         }
 
         if (null !== $this->redundancyType) {
@@ -306,6 +316,10 @@ class CreateFileSystemRequest extends Model
 
         if (isset($map['ProtocolType'])) {
             $model->protocolType = $map['ProtocolType'];
+        }
+
+        if (isset($map['ReadCacheCapacity'])) {
+            $model->readCacheCapacity = $map['ReadCacheCapacity'];
         }
 
         if (isset($map['RedundancyType'])) {

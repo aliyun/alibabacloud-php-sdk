@@ -10,6 +10,7 @@ use AlibabaCloud\SDK\NAS\V20170626\Models\DescribeFileSystemsResponseBody\fileSy
 use AlibabaCloud\SDK\NAS\V20170626\Models\DescribeFileSystemsResponseBody\fileSystems\fileSystem\mountTargets;
 use AlibabaCloud\SDK\NAS\V20170626\Models\DescribeFileSystemsResponseBody\fileSystems\fileSystem\options;
 use AlibabaCloud\SDK\NAS\V20170626\Models\DescribeFileSystemsResponseBody\fileSystems\fileSystem\packages;
+use AlibabaCloud\SDK\NAS\V20170626\Models\DescribeFileSystemsResponseBody\fileSystems\fileSystem\readCache;
 use AlibabaCloud\SDK\NAS\V20170626\Models\DescribeFileSystemsResponseBody\fileSystems\fileSystem\redundancyVSwitchIds;
 use AlibabaCloud\SDK\NAS\V20170626\Models\DescribeFileSystemsResponseBody\fileSystems\fileSystem\supportedFeatures;
 use AlibabaCloud\SDK\NAS\V20170626\Models\DescribeFileSystemsResponseBody\fileSystems\fileSystem\tags;
@@ -128,6 +129,11 @@ class fileSystem extends Model
     public $quorumVswId;
 
     /**
+     * @var readCache
+     */
+    public $readCache;
+
+    /**
      * @var string
      */
     public $redundancyType;
@@ -214,6 +220,7 @@ class fileSystem extends Model
         'packages' => 'Packages',
         'protocolType' => 'ProtocolType',
         'quorumVswId' => 'QuorumVswId',
+        'readCache' => 'ReadCache',
         'redundancyType' => 'RedundancyType',
         'redundancyVSwitchIds' => 'RedundancyVSwitchIds',
         'regionId' => 'RegionId',
@@ -245,6 +252,9 @@ class fileSystem extends Model
         }
         if (null !== $this->packages) {
             $this->packages->validate();
+        }
+        if (null !== $this->readCache) {
+            $this->readCache->validate();
         }
         if (null !== $this->redundancyVSwitchIds) {
             $this->redundancyVSwitchIds->validate();
@@ -350,6 +360,10 @@ class fileSystem extends Model
 
         if (null !== $this->quorumVswId) {
             $res['QuorumVswId'] = $this->quorumVswId;
+        }
+
+        if (null !== $this->readCache) {
+            $res['ReadCache'] = null !== $this->readCache ? $this->readCache->toArray($noStream) : $this->readCache;
         }
 
         if (null !== $this->redundancyType) {
@@ -501,6 +515,10 @@ class fileSystem extends Model
 
         if (isset($map['QuorumVswId'])) {
             $model->quorumVswId = $map['QuorumVswId'];
+        }
+
+        if (isset($map['ReadCache'])) {
+            $model->readCache = readCache::fromMap($map['ReadCache']);
         }
 
         if (isset($map['RedundancyType'])) {

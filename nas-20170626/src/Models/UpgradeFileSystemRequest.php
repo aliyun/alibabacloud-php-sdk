@@ -27,11 +27,17 @@ class UpgradeFileSystemRequest extends Model
      * @var string
      */
     public $fileSystemId;
+
+    /**
+     * @var int
+     */
+    public $readCacheCapacity;
     protected $_name = [
         'capacity' => 'Capacity',
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
         'fileSystemId' => 'FileSystemId',
+        'readCacheCapacity' => 'ReadCacheCapacity',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class UpgradeFileSystemRequest extends Model
 
         if (null !== $this->fileSystemId) {
             $res['FileSystemId'] = $this->fileSystemId;
+        }
+
+        if (null !== $this->readCacheCapacity) {
+            $res['ReadCacheCapacity'] = $this->readCacheCapacity;
         }
 
         return $res;
@@ -83,6 +93,10 @@ class UpgradeFileSystemRequest extends Model
 
         if (isset($map['FileSystemId'])) {
             $model->fileSystemId = $map['FileSystemId'];
+        }
+
+        if (isset($map['ReadCacheCapacity'])) {
+            $model->readCacheCapacity = $map['ReadCacheCapacity'];
         }
 
         return $model;

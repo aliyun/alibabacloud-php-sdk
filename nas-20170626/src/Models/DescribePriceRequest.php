@@ -49,6 +49,11 @@ class DescribePriceRequest extends Model
     public $protocolType;
 
     /**
+     * @var int
+     */
+    public $readCacheCapacity;
+
+    /**
      * @var string
      */
     public $regionId;
@@ -71,6 +76,7 @@ class DescribePriceRequest extends Model
         'fileSystemType' => 'FileSystemType',
         'hpnZone' => 'HpnZone',
         'protocolType' => 'ProtocolType',
+        'readCacheCapacity' => 'ReadCacheCapacity',
         'regionId' => 'RegionId',
         'storageType' => 'StorageType',
         'zoneId' => 'ZoneId',
@@ -114,6 +120,10 @@ class DescribePriceRequest extends Model
 
         if (null !== $this->protocolType) {
             $res['ProtocolType'] = $this->protocolType;
+        }
+
+        if (null !== $this->readCacheCapacity) {
+            $res['ReadCacheCapacity'] = $this->readCacheCapacity;
         }
 
         if (null !== $this->regionId) {
@@ -169,6 +179,10 @@ class DescribePriceRequest extends Model
 
         if (isset($map['ProtocolType'])) {
             $model->protocolType = $map['ProtocolType'];
+        }
+
+        if (isset($map['ReadCacheCapacity'])) {
+            $model->readCacheCapacity = $map['ReadCacheCapacity'];
         }
 
         if (isset($map['RegionId'])) {

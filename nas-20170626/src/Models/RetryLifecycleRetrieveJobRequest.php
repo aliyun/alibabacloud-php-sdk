@@ -11,8 +11,14 @@ class RetryLifecycleRetrieveJobRequest extends Model
     /**
      * @var string
      */
+    public $fileSystemId;
+
+    /**
+     * @var string
+     */
     public $jobId;
     protected $_name = [
+        'fileSystemId' => 'FileSystemId',
         'jobId' => 'JobId',
     ];
 
@@ -24,6 +30,10 @@ class RetryLifecycleRetrieveJobRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->fileSystemId) {
+            $res['FileSystemId'] = $this->fileSystemId;
+        }
+
         if (null !== $this->jobId) {
             $res['JobId'] = $this->jobId;
         }
@@ -39,6 +49,10 @@ class RetryLifecycleRetrieveJobRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['FileSystemId'])) {
+            $model->fileSystemId = $map['FileSystemId'];
+        }
+
         if (isset($map['JobId'])) {
             $model->jobId = $map['JobId'];
         }
