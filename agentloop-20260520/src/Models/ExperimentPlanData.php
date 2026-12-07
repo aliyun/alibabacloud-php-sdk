@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class ExperimentPlanData extends Model
 {
     /**
+     * @var mixed[]
+     */
+    public $config;
+
+    /**
      * @var int
      */
     public $createdAt;
@@ -63,6 +68,7 @@ class ExperimentPlanData extends Model
      */
     public $updatedAt;
     protected $_name = [
+        'config' => 'config',
         'createdAt' => 'createdAt',
         'datasetId' => 'datasetId',
         'description' => 'description',
@@ -78,12 +84,24 @@ class ExperimentPlanData extends Model
 
     public function validate()
     {
+        if (\is_array($this->config)) {
+            Model::validateArray($this->config);
+        }
         parent::validate();
     }
 
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->config) {
+            if (\is_array($this->config)) {
+                $res['config'] = [];
+                foreach ($this->config as $key1 => $value1) {
+                    $res['config'][$key1] = $value1;
+                }
+            }
+        }
+
         if (null !== $this->createdAt) {
             $res['createdAt'] = $this->createdAt;
         }
@@ -139,6 +157,15 @@ class ExperimentPlanData extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['config'])) {
+            if (!empty($map['config'])) {
+                $model->config = [];
+                foreach ($map['config'] as $key1 => $value1) {
+                    $model->config[$key1] = $value1;
+                }
+            }
+        }
+
         if (isset($map['createdAt'])) {
             $model->createdAt = $map['createdAt'];
         }

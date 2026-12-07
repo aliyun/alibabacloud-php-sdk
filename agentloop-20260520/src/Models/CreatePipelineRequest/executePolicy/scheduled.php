@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class scheduled extends Model
 {
     /**
+     * @var string
+     */
+    public $dataWindow;
+
+    /**
      * @var int
      */
     public $fromTime;
@@ -18,6 +23,7 @@ class scheduled extends Model
      */
     public $interval;
     protected $_name = [
+        'dataWindow' => 'dataWindow',
         'fromTime' => 'fromTime',
         'interval' => 'interval',
     ];
@@ -30,6 +36,10 @@ class scheduled extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->dataWindow) {
+            $res['dataWindow'] = $this->dataWindow;
+        }
+
         if (null !== $this->fromTime) {
             $res['fromTime'] = $this->fromTime;
         }
@@ -49,6 +59,10 @@ class scheduled extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['dataWindow'])) {
+            $model->dataWindow = $map['dataWindow'];
+        }
+
         if (isset($map['fromTime'])) {
             $model->fromTime = $map['fromTime'];
         }

@@ -19,6 +19,11 @@ class ExperimentRecord extends Model
     public $completedTasks;
 
     /**
+     * @var mixed[]
+     */
+    public $config;
+
+    /**
      * @var string
      */
     public $dataSourceType;
@@ -120,6 +125,7 @@ class ExperimentRecord extends Model
     protected $_name = [
         'completedAt' => 'completedAt',
         'completedTasks' => 'completedTasks',
+        'config' => 'config',
         'dataSourceType' => 'dataSourceType',
         'datasetId' => 'datasetId',
         'datasetProject' => 'datasetProject',
@@ -144,6 +150,9 @@ class ExperimentRecord extends Model
 
     public function validate()
     {
+        if (\is_array($this->config)) {
+            Model::validateArray($this->config);
+        }
         if (\is_array($this->evaluators)) {
             Model::validateArray($this->evaluators);
         }
@@ -171,6 +180,15 @@ class ExperimentRecord extends Model
 
         if (null !== $this->completedTasks) {
             $res['completedTasks'] = $this->completedTasks;
+        }
+
+        if (null !== $this->config) {
+            if (\is_array($this->config)) {
+                $res['config'] = [];
+                foreach ($this->config as $key1 => $value1) {
+                    $res['config'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->dataSourceType) {
@@ -303,6 +321,15 @@ class ExperimentRecord extends Model
 
         if (isset($map['completedTasks'])) {
             $model->completedTasks = $map['completedTasks'];
+        }
+
+        if (isset($map['config'])) {
+            if (!empty($map['config'])) {
+                $model->config = [];
+                foreach ($map['config'] as $key1 => $value1) {
+                    $model->config[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['dataSourceType'])) {

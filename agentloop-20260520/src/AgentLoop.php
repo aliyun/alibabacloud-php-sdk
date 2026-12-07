@@ -1175,6 +1175,10 @@ class AgentLoop extends OpenApiClient
     {
         $request->validate();
         $body = [];
+        if (null !== $request->config) {
+            @$body['config'] = $request->config;
+        }
+
         if (null !== $request->datasetId) {
             @$body['datasetId'] = $request->datasetId;
         }
@@ -1610,11 +1614,11 @@ class AgentLoop extends OpenApiClient
      *
      * @remarks
      * ## OSS import
-     * - When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit `source.inputFields`. When LeRobot has no processing nodes, you can pass `pipeline.nodes: []`. For MCAP, you must pass an empty array.
-     * - `sink.type` must be `dataset`, and `sink.dataset` must point to an existing dataset.
-     * - `executePolicy.mode` must be `RunOnce`. You can omit `runOnce`. OSS ignores the time window. If a time field is passed, the value must be an integer.
-     * - A successful creation indicates that the submission is accepted. Call `ListPipelineRuns` with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
-     * ### OSS creation request example
+     * - When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.
+     * - sink.type must be dataset, and sink.dataset must point to an existing dataset.
+     * - executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.
+     * - A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
+     * ### Sample OSS creation request
      * ```json
      * {
      *   "pipelineName": "robot_import_example",
@@ -1700,11 +1704,11 @@ class AgentLoop extends OpenApiClient
      *
      * @remarks
      * ## OSS import
-     * - When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit `source.inputFields`. When LeRobot has no processing nodes, you can pass `pipeline.nodes: []`. For MCAP, you must pass an empty array.
-     * - `sink.type` must be `dataset`, and `sink.dataset` must point to an existing dataset.
-     * - `executePolicy.mode` must be `RunOnce`. You can omit `runOnce`. OSS ignores the time window. If a time field is passed, the value must be an integer.
-     * - A successful creation indicates that the submission is accepted. Call `ListPipelineRuns` with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
-     * ### OSS creation request example
+     * - When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.
+     * - sink.type must be dataset, and sink.dataset must point to an existing dataset.
+     * - executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.
+     * - A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
+     * ### Sample OSS creation request
      * ```json
      * {
      *   "pipelineName": "robot_import_example",
@@ -3318,7 +3322,7 @@ class AgentLoop extends OpenApiClient
      * Queries an experiment plan.
      *
      * @remarks
-     * Calls GetExperimentPlan to query the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
+     * Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
      *
      * @param request - GetExperimentPlanRequest
      * @param headers - map
@@ -3359,7 +3363,7 @@ class AgentLoop extends OpenApiClient
      * Queries an experiment plan.
      *
      * @remarks
-     * Calls GetExperimentPlan to query the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
+     * Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
      *
      * @param request - GetExperimentPlanRequest
      *
@@ -3383,7 +3387,7 @@ class AgentLoop extends OpenApiClient
      * Queries the details of an experiment run.
      *
      * @remarks
-     * Calls the GetExperimentRun operation to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.
+     * Calls GetExperimentRun to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.
      *
      * @param request - GetExperimentRunRequest
      * @param headers - map
@@ -3424,7 +3428,7 @@ class AgentLoop extends OpenApiClient
      * Queries the details of an experiment run.
      *
      * @remarks
-     * Calls the GetExperimentRun operation to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.
+     * Calls GetExperimentRun to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.
      *
      * @param request - GetExperimentRunRequest
      *
@@ -4575,7 +4579,7 @@ class AgentLoop extends OpenApiClient
      * Queries a list of experiment runs.
      *
      * @remarks
-     * Calls the ListExperimentRuns operation to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and paginate results by using page and pageSize.
+     * Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using `page` and `pageSize`.
      *
      * @param request - ListExperimentRunsRequest
      * @param headers - map
@@ -4649,7 +4653,7 @@ class AgentLoop extends OpenApiClient
      * Queries a list of experiment runs.
      *
      * @remarks
-     * Calls the ListExperimentRuns operation to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and paginate results by using page and pageSize.
+     * Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using `page` and `pageSize`.
      *
      * @param request - ListExperimentRunsRequest
      *
@@ -4919,7 +4923,7 @@ class AgentLoop extends OpenApiClient
      * Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
      *
      * @remarks
-     * Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.
+     * Calls ListPipelines to query a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
      *
      * @param request - ListPipelinesRequest
      * @param headers - map
@@ -4989,7 +4993,7 @@ class AgentLoop extends OpenApiClient
      * Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
      *
      * @remarks
-     * Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.
+     * Calls ListPipelines to query a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
      *
      * @param request - ListPipelinesRequest
      *
@@ -6470,7 +6474,7 @@ class AgentLoop extends OpenApiClient
      * Updates an experiment plan.
      *
      * @remarks
-     * Updates a specified experiment plan. Unspecified fields remain unchanged. Only plans created by the current account can be updated.
+     * Updates a specified experiment plan by calling UpdateExperimentPlan. Unpassed fields remain unchanged. Only plans created by the current account can be updated.
      *
      * @param request - UpdateExperimentPlanRequest
      * @param headers - map
@@ -6490,6 +6494,10 @@ class AgentLoop extends OpenApiClient
     {
         $request->validate();
         $body = [];
+        if (null !== $request->config) {
+            @$body['config'] = $request->config;
+        }
+
         if (null !== $request->datasetId) {
             @$body['datasetId'] = $request->datasetId;
         }
@@ -6557,7 +6565,7 @@ class AgentLoop extends OpenApiClient
      * Updates an experiment plan.
      *
      * @remarks
-     * Updates a specified experiment plan. Unspecified fields remain unchanged. Only plans created by the current account can be updated.
+     * Updates a specified experiment plan by calling UpdateExperimentPlan. Unpassed fields remain unchanged. Only plans created by the current account can be updated.
      *
      * @param request - UpdateExperimentPlanRequest
      *

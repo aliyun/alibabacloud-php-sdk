@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class CreateExperimentPlanRequest extends Model
 {
     /**
+     * @var mixed[]
+     */
+    public $config;
+
+    /**
      * @var string
      */
     public $datasetId;
@@ -58,6 +63,7 @@ class CreateExperimentPlanRequest extends Model
      */
     public $selectedItemIds;
     protected $_name = [
+        'config' => 'config',
         'datasetId' => 'datasetId',
         'description' => 'description',
         'evaluators' => 'evaluators',
@@ -72,6 +78,9 @@ class CreateExperimentPlanRequest extends Model
 
     public function validate()
     {
+        if (\is_array($this->config)) {
+            Model::validateArray($this->config);
+        }
         if (\is_array($this->evaluators)) {
             Model::validateArray($this->evaluators);
         }
@@ -90,6 +99,15 @@ class CreateExperimentPlanRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->config) {
+            if (\is_array($this->config)) {
+                $res['config'] = [];
+                foreach ($this->config as $key1 => $value1) {
+                    $res['config'][$key1] = $value1;
+                }
+            }
+        }
+
         if (null !== $this->datasetId) {
             $res['datasetId'] = $this->datasetId;
         }
@@ -167,6 +185,15 @@ class CreateExperimentPlanRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['config'])) {
+            if (!empty($map['config'])) {
+                $model->config = [];
+                foreach ($map['config'] as $key1 => $value1) {
+                    $model->config[$key1] = $value1;
+                }
+            }
+        }
+
         if (isset($map['datasetId'])) {
             $model->datasetId = $map['datasetId'];
         }

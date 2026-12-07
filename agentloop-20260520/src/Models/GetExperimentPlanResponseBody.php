@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class GetExperimentPlanResponseBody extends Model
 {
     /**
+     * @var mixed[]
+     */
+    public $config;
+
+    /**
      * @var int
      */
     public $createdAt;
@@ -83,6 +88,7 @@ class GetExperimentPlanResponseBody extends Model
      */
     public $updatedAt;
     protected $_name = [
+        'config' => 'config',
         'createdAt' => 'createdAt',
         'datasetId' => 'datasetId',
         'description' => 'description',
@@ -102,6 +108,9 @@ class GetExperimentPlanResponseBody extends Model
 
     public function validate()
     {
+        if (\is_array($this->config)) {
+            Model::validateArray($this->config);
+        }
         if (\is_array($this->evaluators)) {
             Model::validateArray($this->evaluators);
         }
@@ -120,6 +129,15 @@ class GetExperimentPlanResponseBody extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->config) {
+            if (\is_array($this->config)) {
+                $res['config'] = [];
+                foreach ($this->config as $key1 => $value1) {
+                    $res['config'][$key1] = $value1;
+                }
+            }
+        }
+
         if (null !== $this->createdAt) {
             $res['createdAt'] = $this->createdAt;
         }
@@ -217,6 +235,15 @@ class GetExperimentPlanResponseBody extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['config'])) {
+            if (!empty($map['config'])) {
+                $model->config = [];
+                foreach ($map['config'] as $key1 => $value1) {
+                    $model->config[$key1] = $value1;
+                }
+            }
+        }
+
         if (isset($map['createdAt'])) {
             $model->createdAt = $map['createdAt'];
         }
