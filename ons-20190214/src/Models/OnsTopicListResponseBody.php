@@ -17,9 +17,15 @@ class OnsTopicListResponseBody extends Model
     /**
      * @var string
      */
+    public $nextToken;
+
+    /**
+     * @var string
+     */
     public $requestId;
     protected $_name = [
         'data' => 'Data',
+        'nextToken' => 'NextToken',
         'requestId' => 'RequestId',
     ];
 
@@ -36,6 +42,10 @@ class OnsTopicListResponseBody extends Model
         $res = [];
         if (null !== $this->data) {
             $res['Data'] = null !== $this->data ? $this->data->toArray($noStream) : $this->data;
+        }
+
+        if (null !== $this->nextToken) {
+            $res['NextToken'] = $this->nextToken;
         }
 
         if (null !== $this->requestId) {
@@ -55,6 +65,10 @@ class OnsTopicListResponseBody extends Model
         $model = new self();
         if (isset($map['Data'])) {
             $model->data = data::fromMap($map['Data']);
+        }
+
+        if (isset($map['NextToken'])) {
+            $model->nextToken = $map['NextToken'];
         }
 
         if (isset($map['RequestId'])) {

@@ -15,6 +15,16 @@ class OnsTopicListRequest extends Model
     public $instanceId;
 
     /**
+     * @var int
+     */
+    public $maxResults;
+
+    /**
+     * @var string
+     */
+    public $nextToken;
+
+    /**
      * @var tag[]
      */
     public $tag;
@@ -25,6 +35,8 @@ class OnsTopicListRequest extends Model
     public $topic;
     protected $_name = [
         'instanceId' => 'InstanceId',
+        'maxResults' => 'MaxResults',
+        'nextToken' => 'NextToken',
         'tag' => 'Tag',
         'topic' => 'Topic',
     ];
@@ -42,6 +54,14 @@ class OnsTopicListRequest extends Model
         $res = [];
         if (null !== $this->instanceId) {
             $res['InstanceId'] = $this->instanceId;
+        }
+
+        if (null !== $this->maxResults) {
+            $res['MaxResults'] = $this->maxResults;
+        }
+
+        if (null !== $this->nextToken) {
+            $res['NextToken'] = $this->nextToken;
         }
 
         if (null !== $this->tag) {
@@ -72,6 +92,14 @@ class OnsTopicListRequest extends Model
         $model = new self();
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
+        }
+
+        if (isset($map['MaxResults'])) {
+            $model->maxResults = $map['MaxResults'];
+        }
+
+        if (isset($map['NextToken'])) {
+            $model->nextToken = $map['NextToken'];
         }
 
         if (isset($map['Tag'])) {
