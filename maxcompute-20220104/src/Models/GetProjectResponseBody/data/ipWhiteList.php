@@ -16,9 +16,15 @@ class ipWhiteList extends Model
     /**
      * @var string
      */
+    public $pvlIdList;
+
+    /**
+     * @var string
+     */
     public $vpcIpList;
     protected $_name = [
         'ipList' => 'ipList',
+        'pvlIdList' => 'pvlIdList',
         'vpcIpList' => 'vpcIpList',
     ];
 
@@ -32,6 +38,10 @@ class ipWhiteList extends Model
         $res = [];
         if (null !== $this->ipList) {
             $res['ipList'] = $this->ipList;
+        }
+
+        if (null !== $this->pvlIdList) {
+            $res['pvlIdList'] = $this->pvlIdList;
         }
 
         if (null !== $this->vpcIpList) {
@@ -51,6 +61,10 @@ class ipWhiteList extends Model
         $model = new self();
         if (isset($map['ipList'])) {
             $model->ipList = $map['ipList'];
+        }
+
+        if (isset($map['pvlIdList'])) {
+            $model->pvlIdList = $map['pvlIdList'];
         }
 
         if (isset($map['vpcIpList'])) {

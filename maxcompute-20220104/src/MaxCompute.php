@@ -118,14 +118,24 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetConversationMessagesRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetConversationMessagesResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetCrossRegionReplicationTrendsRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetCrossRegionReplicationTrendsResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetDiagnosisCountRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetDiagnosisCountResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetDisasterRecoveryRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetDisasterRecoveryResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetEcsQuotaUsageRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetEcsQuotaUsageResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetEffectivePlanRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetEffectivePlanResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetErrorMsgRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetErrorMsgResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetErrorMsgShrinkRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetExistUserResourceRegionRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetExistUserResourceRegionResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetFunctionInfoRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetFunctionInfoResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetFuxiSensorRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetFuxiSensorResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetFuxiSensorShrinkRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetIfSupportMultiAzRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetIfSupportMultiAzResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetImageRequest;
@@ -148,12 +158,17 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetLivyServerRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetLivyServerResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetLogviewDownloadUrlRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetLogviewDownloadUrlResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetLogviewTableDownloadUrlRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetLogviewTableDownloadUrlResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMaterializedViewRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMaterializedViewResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMaterializedViewsUtilityByProjectRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMaterializedViewsUtilityByProjectResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMaterializedViewsUtilityRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMaterializedViewsUtilityResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMatrixByParserTypeAndIdRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMatrixByParserTypeAndIdResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMatrixByParserTypeAndIdShrinkRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMetricRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMetricResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMmsAsyncTaskResponse;
@@ -176,6 +191,9 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMvRecommendationsUtilityRequ
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetMvRecommendationsUtilityResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetNetworkLinkRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetNetworkLinkResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetOperationHistoryRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetOperationHistoryResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetOperationHistoryShrinkRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetPackageRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetPackageResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetPeriodicTaskRequest;
@@ -208,6 +226,8 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetSparkSessionRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetSparkSessionResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetSpeedRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetSpeedResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetSQLJobDiagnosisRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetSQLJobDiagnosisResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetStorageAmountSummaryRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetStorageAmountSummaryResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetStorageSizeSummaryRequest;
@@ -229,8 +249,14 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetStorageSuggestionSummaryResp
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetStorageSummaryComparedRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetStorageSummaryComparedResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetStorageSummaryComparedShrinkRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetSubStatusHistoryRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetSubStatusHistoryResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetSubStatusHistoryShrinkRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetTableInfoRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetTableInfoResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetTaskTypeRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetTaskTypeResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetTaskTypeShrinkRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetTenantRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetTenantResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetTenantRolePolicyRequest;
@@ -277,6 +303,16 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListConversationsRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListConversationsResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListCrossRegionReplicationsRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListCrossRegionReplicationsResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListCrossRegionRepTablesRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListCrossRegionRepTablesResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListDisasterRecoveriesRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListDisasterRecoveriesResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListDisasterRecoveryAzRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListDisasterRecoveryAzResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListDisasterRecoveryPartitionsRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListDisasterRecoveryPartitionsResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListDisasterRecoveryTablesRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListDisasterRecoveryTablesResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListEndpointByRegionRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListEndpointByRegionResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListFunctionsRequest;
@@ -337,6 +373,8 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListPeriodicTaskJobsRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListPeriodicTaskJobsResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListPeriodicTasksRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListPeriodicTasksResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListProjectDrProgressRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListProjectDrProgressResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListProjectMvRecommendationsRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListProjectMvRecommendationsResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListProjectsRequest;
@@ -390,6 +428,9 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListVswZonesByRegionRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\ListVswZonesByRegionResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\LivyProxyRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\LivyProxyResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\MessageInfoRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\MessageInfoResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\MessageInfoShrinkRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\OperateOdpsCatalogHeaders;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\OperateOdpsCatalogRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\OperateOdpsCatalogResponse;
@@ -430,6 +471,9 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\RespondAgentActionResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\RetryMmsJobResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\RetryMmsTaskRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\RetryMmsTaskResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\SaveLogviewRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\SaveLogviewResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\SaveLogviewShrinkRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\SetTableStorageTierRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\SetTableStorageTierResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\StartMmsJobResponse;
@@ -454,6 +498,8 @@ use AlibabaCloud\SDK\MaxCompute\V20220104\Models\TagResourcesRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\TagResourcesResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\TriggerMmsTimerRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\TriggerMmsTimerResponse;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\TriggerSQLJobDiagnosisRequest;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\TriggerSQLJobDiagnosisResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\UntagResourcesRequest;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\UntagResourcesResponse;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\UntagResourcesShrinkRequest;
@@ -1011,7 +1057,7 @@ class MaxCompute extends OpenApiClient
      * Provides the public endpoint for the MaxAgent service.
      *
      * @remarks
-     * Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+     * Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
      *
      * @param request - ChatSseRequest
      * @param headers - ChatSseHeaders
@@ -1134,7 +1180,7 @@ class MaxCompute extends OpenApiClient
      * Provides the public endpoint for the MaxAgent service.
      *
      * @remarks
-     * Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+     * Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
      *
      * @param request - ChatSseRequest
      * @param headers - ChatSseHeaders
@@ -1244,7 +1290,7 @@ class MaxCompute extends OpenApiClient
      * Provides the public endpoint for the MaxAgent service.
      *
      * @remarks
-     * Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+     * Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
      *
      * @param request - ChatSseRequest
      *
@@ -1545,7 +1591,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+     * Creates a zone-disaster recovery configuration for a specified MaxCompute project, enables disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
      *
      * @param request - CreateDisasterRecoveryRequest
      * @param headers - map
@@ -1597,7 +1643,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+     * Creates a zone-disaster recovery configuration for a specified MaxCompute project, enables disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
      *
      * @param request - CreateDisasterRecoveryRequest
      *
@@ -2927,7 +2973,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+     * Deletes the cross-region replication task for a specified MaxCompute project. The call still returns a success response if the project does not have a replication task.
      *
      * @param request - DeleteCrossRegionReplicationRequest
      * @param headers - map
@@ -2970,7 +3016,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+     * Deletes the cross-region replication task for a specified MaxCompute project. The call still returns a success response if the project does not have a replication task.
      *
      * @param request - DeleteCrossRegionReplicationRequest
      *
@@ -2990,7 +3036,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+     * Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the API operation returns a success response directly. If disaster recovery is being initialized, wait until the initialization is complete before calling this operation. After the API operation returns a success response, background cleanup may still be in progress.
      *
      * @param request - DeleteDisasterRecoveryRequest
      * @param headers - map
@@ -3033,7 +3079,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+     * Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the API operation returns a success response directly. If disaster recovery is being initialized, wait until the initialization is complete before calling this operation. After the API operation returns a success response, background cleanup may still be in progress.
      *
      * @param request - DeleteDisasterRecoveryRequest
      *
@@ -4692,7 +4738,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+     * Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
      *
      * @param request - GetConversationMessagesRequest
      * @param headers - map
@@ -4743,7 +4789,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+     * Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
      *
      * @param request - GetConversationMessagesRequest
      *
@@ -4763,7 +4809,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+     * Queries the daily cross-region replication trends of a specified MaxCompute project. This operation retrieves the data volume of the source project, the volume of replicated data, and the daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks are found, an empty list is returned.
      *
      * @param request - GetCrossRegionReplicationTrendsRequest
      * @param headers - map
@@ -4818,7 +4864,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+     * Queries the daily cross-region replication trends of a specified MaxCompute project. This operation retrieves the data volume of the source project, the volume of replicated data, and the daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks are found, an empty list is returned.
      *
      * @param request - GetCrossRegionReplicationTrendsRequest
      *
@@ -4835,6 +4881,134 @@ class MaxCompute extends OpenApiClient
         $headers = [];
 
         return $this->getCrossRegionReplicationTrendsWithOptions($projectName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the number of diagnostic tasks.
+     *
+     * @param request - GetDiagnosisCountRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDiagnosisCountResponse
+     *
+     * @param GetDiagnosisCountRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetDiagnosisCountResponse
+     */
+    public function getDiagnosisCountWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->from) {
+            @$query['from'] = $request->from;
+        }
+
+        if (null !== $request->to) {
+            @$query['to'] = $request->to;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetDiagnosisCount',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/jobinsight/count',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDiagnosisCountResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the number of diagnostic tasks.
+     *
+     * @param request - GetDiagnosisCountRequest
+     *
+     * @returns GetDiagnosisCountResponse
+     *
+     * @param GetDiagnosisCountRequest $request
+     *
+     * @return GetDiagnosisCountResponse
+     */
+    public function getDiagnosisCount($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getDiagnosisCountWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+     *
+     * @param request - GetDisasterRecoveryRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDisasterRecoveryResponse
+     *
+     * @param string                     $projectName
+     * @param GetDisasterRecoveryRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return GetDisasterRecoveryResponse
+     */
+    public function getDisasterRecoveryWithOptions($projectName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetDisasterRecovery',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/disasterRecoveries/' . Url::percentEncode($projectName) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDisasterRecoveryResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+     *
+     * @param request - GetDisasterRecoveryRequest
+     *
+     * @returns GetDisasterRecoveryResponse
+     *
+     * @param string                     $projectName
+     * @param GetDisasterRecoveryRequest $request
+     *
+     * @return GetDisasterRecoveryResponse
+     */
+    public function getDisasterRecovery($projectName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getDisasterRecoveryWithOptions($projectName, $request, $headers, $runtime);
     }
 
     /**
@@ -4988,6 +5162,117 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
+     * Retrieves the fault information of a job.
+     *
+     * @param tmpReq - GetErrorMsgRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetErrorMsgResponse
+     *
+     * @param string             $project
+     * @param string             $instance
+     * @param GetErrorMsgRequest $tmpReq
+     * @param string[]           $headers
+     * @param RuntimeOptions     $runtime
+     *
+     * @return GetErrorMsgResponse
+     */
+    public function getErrorMsgWithOptions($project, $instance, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new GetErrorMsgShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->extendParams) {
+            $request->extendParamsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->extendParams, 'extendParams', 'json');
+        }
+
+        if (null !== $tmpReq->subkeys) {
+            $request->subkeysShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->subkeys, 'subkeys', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->accessId) {
+            @$query['accessId'] = $request->accessId;
+        }
+
+        if (null !== $request->accessKey) {
+            @$query['accessKey'] = $request->accessKey;
+        }
+
+        if (null !== $request->authType) {
+            @$query['authType'] = $request->authType;
+        }
+
+        if (null !== $request->extendParamsShrink) {
+            @$query['extendParams'] = $request->extendParamsShrink;
+        }
+
+        if (null !== $request->h) {
+            @$query['h'] = $request->h;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['instanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->subkeysShrink) {
+            @$query['subkeys'] = $request->subkeysShrink;
+        }
+
+        if (null !== $request->token) {
+            @$query['token'] = $request->token;
+        }
+
+        if (null !== $request->yunKp) {
+            @$query['yunKp'] = $request->yunKp;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetErrorMsg',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/inner/logview/project/' . Url::percentEncode($project) . '/instance/' . Url::percentEncode($instance) . '/errorMsg',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetErrorMsgResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the fault information of a job.
+     *
+     * @param request - GetErrorMsgRequest
+     *
+     * @returns GetErrorMsgResponse
+     *
+     * @param string             $project
+     * @param string             $instance
+     * @param GetErrorMsgRequest $request
+     *
+     * @return GetErrorMsgResponse
+     */
+    public function getErrorMsg($project, $instance, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getErrorMsgWithOptions($project, $instance, $request, $headers, $runtime);
+    }
+
+    /**
      * Returns a deduplicated list of regions where the current account has MaxCompute user resources. The list can be filtered by billing method and region.
      *
      * @param request - GetExistUserResourceRegionRequest
@@ -5115,6 +5400,117 @@ class MaxCompute extends OpenApiClient
         $headers = [];
 
         return $this->getFunctionInfoWithOptions($projectName, $functionName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the Fuxi Sensor data of a specified job instance by log ID and time range.
+     *
+     * @param tmpReq - GetFuxiSensorRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetFuxiSensorResponse
+     *
+     * @param string               $project
+     * @param string               $instance
+     * @param GetFuxiSensorRequest $tmpReq
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return GetFuxiSensorResponse
+     */
+    public function getFuxiSensorWithOptions($project, $instance, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new GetFuxiSensorShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->extendParams) {
+            $request->extendParamsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->extendParams, 'extendParams', 'json');
+        }
+
+        if (null !== $tmpReq->subkeys) {
+            $request->subkeysShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->subkeys, 'subkeys', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->accessId) {
+            @$query['accessId'] = $request->accessId;
+        }
+
+        if (null !== $request->accessKey) {
+            @$query['accessKey'] = $request->accessKey;
+        }
+
+        if (null !== $request->authType) {
+            @$query['authType'] = $request->authType;
+        }
+
+        if (null !== $request->extendParamsShrink) {
+            @$query['extendParams'] = $request->extendParamsShrink;
+        }
+
+        if (null !== $request->h) {
+            @$query['h'] = $request->h;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['instanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->subkeysShrink) {
+            @$query['subkeys'] = $request->subkeysShrink;
+        }
+
+        if (null !== $request->token) {
+            @$query['token'] = $request->token;
+        }
+
+        if (null !== $request->yunKp) {
+            @$query['yunKp'] = $request->yunKp;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetFuxiSensor',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/inner/logview/project/' . Url::percentEncode($project) . '/instance/' . Url::percentEncode($instance) . '/fuxisensor',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetFuxiSensorResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the Fuxi Sensor data of a specified job instance by log ID and time range.
+     *
+     * @param request - GetFuxiSensorRequest
+     *
+     * @returns GetFuxiSensorResponse
+     *
+     * @param string               $project
+     * @param string               $instance
+     * @param GetFuxiSensorRequest $request
+     *
+     * @return GetFuxiSensorResponse
+     */
+    public function getFuxiSensor($project, $instance, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getFuxiSensorWithOptions($project, $instance, $request, $headers, $runtime);
     }
 
     /**
@@ -5876,6 +6272,75 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
+     * Retrieves the download URL for the LogView table.
+     *
+     * @param request - GetLogviewTableDownloadUrlRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetLogviewTableDownloadUrlResponse
+     *
+     * @param string                            $project
+     * @param string                            $instance
+     * @param GetLogviewTableDownloadUrlRequest $request
+     * @param string[]                          $headers
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return GetLogviewTableDownloadUrlResponse
+     */
+    public function getLogviewTableDownloadUrlWithOptions($project, $instance, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->extendParams) {
+            @$query['extendParams'] = $request->extendParams;
+        }
+
+        if (null !== $request->useVpcEndpoint) {
+            @$query['useVpcEndpoint'] = $request->useVpcEndpoint;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetLogviewTableDownloadUrl',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/logview/project/' . Url::percentEncode($project) . '/instance/' . Url::percentEncode($instance) . '/logviewTable/downloadUrl',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetLogviewTableDownloadUrlResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the download URL for the LogView table.
+     *
+     * @param request - GetLogviewTableDownloadUrlRequest
+     *
+     * @returns GetLogviewTableDownloadUrlResponse
+     *
+     * @param string                            $project
+     * @param string                            $instance
+     * @param GetLogviewTableDownloadUrlRequest $request
+     *
+     * @return GetLogviewTableDownloadUrlResponse
+     */
+    public function getLogviewTableDownloadUrl($project, $instance, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getLogviewTableDownloadUrlWithOptions($project, $instance, $request, $headers, $runtime);
+    }
+
+    /**
      * Queries the definition, cumulative benefits, refresh configuration, and refresh history of a specified materialized view.
      *
      * @param request - GetMaterializedViewRequest
@@ -6062,6 +6527,121 @@ class MaxCompute extends OpenApiClient
         $headers = [];
 
         return $this->getMaterializedViewsUtilityByProjectWithOptions($projectName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries a single LogView data item of a job instance by using a specified parser. The returned content is determined by the data item.
+     *
+     * @param tmpReq - GetMatrixByParserTypeAndIdRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetMatrixByParserTypeAndIdResponse
+     *
+     * @param string                            $project
+     * @param string                            $instance
+     * @param string                            $parserType
+     * @param string                            $matrixItem
+     * @param GetMatrixByParserTypeAndIdRequest $tmpReq
+     * @param string[]                          $headers
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return GetMatrixByParserTypeAndIdResponse
+     */
+    public function getMatrixByParserTypeAndIdWithOptions($project, $instance, $parserType, $matrixItem, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new GetMatrixByParserTypeAndIdShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->extendParams) {
+            $request->extendParamsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->extendParams, 'extendParams', 'json');
+        }
+
+        if (null !== $tmpReq->subkeys) {
+            $request->subkeysShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->subkeys, 'subkeys', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->accessId) {
+            @$query['accessId'] = $request->accessId;
+        }
+
+        if (null !== $request->accessKey) {
+            @$query['accessKey'] = $request->accessKey;
+        }
+
+        if (null !== $request->authType) {
+            @$query['authType'] = $request->authType;
+        }
+
+        if (null !== $request->extendParamsShrink) {
+            @$query['extendParams'] = $request->extendParamsShrink;
+        }
+
+        if (null !== $request->h) {
+            @$query['h'] = $request->h;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['instanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->subkeysShrink) {
+            @$query['subkeys'] = $request->subkeysShrink;
+        }
+
+        if (null !== $request->token) {
+            @$query['token'] = $request->token;
+        }
+
+        if (null !== $request->yunKp) {
+            @$query['yunKp'] = $request->yunKp;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetMatrixByParserTypeAndId',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/inner/logview/project/' . Url::percentEncode($project) . '/instance/' . Url::percentEncode($instance) . '/type/' . Url::percentEncode($parserType) . '/matrix/' . Url::percentEncode($matrixItem) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetMatrixByParserTypeAndIdResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries a single LogView data item of a job instance by using a specified parser. The returned content is determined by the data item.
+     *
+     * @param request - GetMatrixByParserTypeAndIdRequest
+     *
+     * @returns GetMatrixByParserTypeAndIdResponse
+     *
+     * @param string                            $project
+     * @param string                            $instance
+     * @param string                            $parserType
+     * @param string                            $matrixItem
+     * @param GetMatrixByParserTypeAndIdRequest $request
+     *
+     * @return GetMatrixByParserTypeAndIdResponse
+     */
+    public function getMatrixByParserTypeAndId($project, $instance, $parserType, $matrixItem, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getMatrixByParserTypeAndIdWithOptions($project, $instance, $parserType, $matrixItem, $request, $headers, $runtime);
     }
 
     /**
@@ -6979,6 +7559,117 @@ class MaxCompute extends OpenApiClient
         $headers = [];
 
         return $this->getNetworkLinkWithOptions($networkLinkName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the operation records of a specified job instance, including the operator, operation description, and timestamp.
+     *
+     * @param tmpReq - GetOperationHistoryRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetOperationHistoryResponse
+     *
+     * @param string                     $project
+     * @param string                     $instance
+     * @param GetOperationHistoryRequest $tmpReq
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return GetOperationHistoryResponse
+     */
+    public function getOperationHistoryWithOptions($project, $instance, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new GetOperationHistoryShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->extendParams) {
+            $request->extendParamsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->extendParams, 'extendParams', 'json');
+        }
+
+        if (null !== $tmpReq->subkeys) {
+            $request->subkeysShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->subkeys, 'subkeys', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->accessId) {
+            @$query['accessId'] = $request->accessId;
+        }
+
+        if (null !== $request->accessKey) {
+            @$query['accessKey'] = $request->accessKey;
+        }
+
+        if (null !== $request->authType) {
+            @$query['authType'] = $request->authType;
+        }
+
+        if (null !== $request->extendParamsShrink) {
+            @$query['extendParams'] = $request->extendParamsShrink;
+        }
+
+        if (null !== $request->h) {
+            @$query['h'] = $request->h;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['instanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->subkeysShrink) {
+            @$query['subkeys'] = $request->subkeysShrink;
+        }
+
+        if (null !== $request->token) {
+            @$query['token'] = $request->token;
+        }
+
+        if (null !== $request->yunKp) {
+            @$query['yunKp'] = $request->yunKp;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetOperationHistory',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/inner/logview/project/' . Url::percentEncode($project) . '/instance/' . Url::percentEncode($instance) . '/operationHistory',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetOperationHistoryResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the operation records of a specified job instance, including the operator, operation description, and timestamp.
+     *
+     * @param request - GetOperationHistoryRequest
+     *
+     * @returns GetOperationHistoryResponse
+     *
+     * @param string                     $project
+     * @param string                     $instance
+     * @param GetOperationHistoryRequest $request
+     *
+     * @return GetOperationHistoryResponse
+     */
+    public function getOperationHistory($project, $instance, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getOperationHistoryWithOptions($project, $instance, $request, $headers, $runtime);
     }
 
     /**
@@ -7966,6 +8657,83 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
+     * Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+     *
+     * @param request - GetSQLJobDiagnosisRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSQLJobDiagnosisResponse
+     *
+     * @param GetSQLJobDiagnosisRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return GetSQLJobDiagnosisResponse
+     */
+    public function getSQLJobDiagnosisWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['instanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->jobInsightId) {
+            @$query['jobInsightId'] = $request->jobInsightId;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->region) {
+            @$query['region'] = $request->region;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetSQLJobDiagnosis',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/jobinsight/sql',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSQLJobDiagnosisResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+     *
+     * @param request - GetSQLJobDiagnosisRequest
+     *
+     * @returns GetSQLJobDiagnosisResponse
+     *
+     * @param GetSQLJobDiagnosisRequest $request
+     *
+     * @return GetSQLJobDiagnosisResponse
+     */
+    public function getSQLJobDiagnosis($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getSQLJobDiagnosisWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Queries the creation status by using the ticket ID returned by CreateSparkSession. After the creation is complete, the response includes the Spark session ID and returns the associated Livy server and Spark session information.
      *
      * @remarks
@@ -8928,6 +9696,117 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
+     * Queries the sub-statuses of a specified job instance to help you understand the execution process of the instance.
+     *
+     * @param tmpReq - GetSubStatusHistoryRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSubStatusHistoryResponse
+     *
+     * @param string                     $project
+     * @param string                     $instance
+     * @param GetSubStatusHistoryRequest $tmpReq
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return GetSubStatusHistoryResponse
+     */
+    public function getSubStatusHistoryWithOptions($project, $instance, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new GetSubStatusHistoryShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->extendParams) {
+            $request->extendParamsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->extendParams, 'extendParams', 'json');
+        }
+
+        if (null !== $tmpReq->subkeys) {
+            $request->subkeysShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->subkeys, 'subkeys', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->accessId) {
+            @$query['accessId'] = $request->accessId;
+        }
+
+        if (null !== $request->accessKey) {
+            @$query['accessKey'] = $request->accessKey;
+        }
+
+        if (null !== $request->authType) {
+            @$query['authType'] = $request->authType;
+        }
+
+        if (null !== $request->extendParamsShrink) {
+            @$query['extendParams'] = $request->extendParamsShrink;
+        }
+
+        if (null !== $request->h) {
+            @$query['h'] = $request->h;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['instanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->subkeysShrink) {
+            @$query['subkeys'] = $request->subkeysShrink;
+        }
+
+        if (null !== $request->token) {
+            @$query['token'] = $request->token;
+        }
+
+        if (null !== $request->yunKp) {
+            @$query['yunKp'] = $request->yunKp;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetSubStatusHistory',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/inner/logview/project/' . Url::percentEncode($project) . '/instance/' . Url::percentEncode($instance) . '/subStatusHistory',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSubStatusHistoryResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the sub-statuses of a specified job instance to help you understand the execution process of the instance.
+     *
+     * @param request - GetSubStatusHistoryRequest
+     *
+     * @returns GetSubStatusHistoryResponse
+     *
+     * @param string                     $project
+     * @param string                     $instance
+     * @param GetSubStatusHistoryRequest $request
+     *
+     * @return GetSubStatusHistoryResponse
+     */
+    public function getSubStatusHistory($project, $instance, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getSubStatusHistoryWithOptions($project, $instance, $request, $headers, $runtime);
+    }
+
+    /**
      * Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
      *
      * @param request - GetTableInfoRequest
@@ -8994,6 +9873,117 @@ class MaxCompute extends OpenApiClient
         $headers = [];
 
         return $this->getTableInfoWithOptions($projectName, $tableName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the task type of a specified job instance. For MaxFrame tasks, the return value consists of the task type, an underscore, and the execution command.
+     *
+     * @param tmpReq - GetTaskTypeRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetTaskTypeResponse
+     *
+     * @param string             $project
+     * @param string             $instance
+     * @param GetTaskTypeRequest $tmpReq
+     * @param string[]           $headers
+     * @param RuntimeOptions     $runtime
+     *
+     * @return GetTaskTypeResponse
+     */
+    public function getTaskTypeWithOptions($project, $instance, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new GetTaskTypeShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->extendParams) {
+            $request->extendParamsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->extendParams, 'extendParams', 'json');
+        }
+
+        if (null !== $tmpReq->subkeys) {
+            $request->subkeysShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->subkeys, 'subkeys', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->accessId) {
+            @$query['accessId'] = $request->accessId;
+        }
+
+        if (null !== $request->accessKey) {
+            @$query['accessKey'] = $request->accessKey;
+        }
+
+        if (null !== $request->authType) {
+            @$query['authType'] = $request->authType;
+        }
+
+        if (null !== $request->extendParamsShrink) {
+            @$query['extendParams'] = $request->extendParamsShrink;
+        }
+
+        if (null !== $request->h) {
+            @$query['h'] = $request->h;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['instanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->subkeysShrink) {
+            @$query['subkeys'] = $request->subkeysShrink;
+        }
+
+        if (null !== $request->token) {
+            @$query['token'] = $request->token;
+        }
+
+        if (null !== $request->yunKp) {
+            @$query['yunKp'] = $request->yunKp;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetTaskType',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/inner/logview/project/' . Url::percentEncode($project) . '/instance/' . Url::percentEncode($instance) . '/taskType',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetTaskTypeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the task type of a specified job instance. For MaxFrame tasks, the return value consists of the task type, an underscore, and the execution command.
+     *
+     * @param request - GetTaskTypeRequest
+     *
+     * @returns GetTaskTypeResponse
+     *
+     * @param string             $project
+     * @param string             $instance
+     * @param GetTaskTypeRequest $request
+     *
+     * @return GetTaskTypeResponse
+     */
+    public function getTaskType($project, $instance, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getTaskTypeWithOptions($project, $instance, $request, $headers, $runtime);
     }
 
     /**
@@ -10701,7 +11691,90 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+     * Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+     *
+     * @param request - ListCrossRegionRepTablesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListCrossRegionRepTablesResponse
+     *
+     * @param string                          $projectName
+     * @param ListCrossRegionRepTablesRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return ListCrossRegionRepTablesResponse
+     */
+    public function listCrossRegionRepTablesWithOptions($projectName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->backupRegion) {
+            @$query['backupRegion'] = $request->backupRegion;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['pageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->schemaName) {
+            @$query['schemaName'] = $request->schemaName;
+        }
+
+        if (null !== $request->tableName) {
+            @$query['tableName'] = $request->tableName;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListCrossRegionRepTables',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/crossRegionReplications/' . Url::percentEncode($projectName) . '/tables',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListCrossRegionRepTablesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+     *
+     * @param request - ListCrossRegionRepTablesRequest
+     *
+     * @returns ListCrossRegionRepTablesResponse
+     *
+     * @param string                          $projectName
+     * @param ListCrossRegionRepTablesRequest $request
+     *
+     * @return ListCrossRegionRepTablesResponse
+     */
+    public function listCrossRegionRepTables($projectName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listCrossRegionRepTablesWithOptions($projectName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paging query for cross-region replication tasks for which no primary/secondary switchover has been executed. The results can be filtered by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the most recent security snapshot.
      *
      * @param request - ListCrossRegionReplicationsRequest
      * @param headers - map
@@ -10767,7 +11840,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+     * Performs a paging query for cross-region replication tasks for which no primary/secondary switchover has been executed. The results can be filtered by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the most recent security snapshot.
      *
      * @param request - ListCrossRegionReplicationsRequest
      *
@@ -10783,6 +11856,302 @@ class MaxCompute extends OpenApiClient
         $headers = [];
 
         return $this->listCrossRegionReplicationsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+     *
+     * @param request - ListDisasterRecoveriesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDisasterRecoveriesResponse
+     *
+     * @param ListDisasterRecoveriesRequest $request
+     * @param string[]                      $headers
+     * @param RuntimeOptions                $runtime
+     *
+     * @return ListDisasterRecoveriesResponse
+     */
+    public function listDisasterRecoveriesWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->pageNumber) {
+            @$query['pageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->region) {
+            @$query['region'] = $request->region;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListDisasterRecoveries',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/disasterRecoveries',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDisasterRecoveriesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+     *
+     * @param request - ListDisasterRecoveriesRequest
+     *
+     * @returns ListDisasterRecoveriesResponse
+     *
+     * @param ListDisasterRecoveriesRequest $request
+     *
+     * @return ListDisasterRecoveriesResponse
+     */
+    public function listDisasterRecoveries($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listDisasterRecoveriesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+     *
+     * @param request - ListDisasterRecoveryAzRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDisasterRecoveryAzResponse
+     *
+     * @param string                        $projectName
+     * @param ListDisasterRecoveryAzRequest $request
+     * @param string[]                      $headers
+     * @param RuntimeOptions                $runtime
+     *
+     * @return ListDisasterRecoveryAzResponse
+     */
+    public function listDisasterRecoveryAzWithOptions($projectName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->region) {
+            @$query['region'] = $request->region;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListDisasterRecoveryAz',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/disasterRecoveries/' . Url::percentEncode($projectName) . '/az',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDisasterRecoveryAzResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+     *
+     * @param request - ListDisasterRecoveryAzRequest
+     *
+     * @returns ListDisasterRecoveryAzResponse
+     *
+     * @param string                        $projectName
+     * @param ListDisasterRecoveryAzRequest $request
+     *
+     * @return ListDisasterRecoveryAzResponse
+     */
+    public function listDisasterRecoveryAz($projectName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listDisasterRecoveryAzWithOptions($projectName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+     *
+     * @param request - ListDisasterRecoveryPartitionsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDisasterRecoveryPartitionsResponse
+     *
+     * @param string                                $projectName
+     * @param string                                $tableName
+     * @param ListDisasterRecoveryPartitionsRequest $request
+     * @param string[]                              $headers
+     * @param RuntimeOptions                        $runtime
+     *
+     * @return ListDisasterRecoveryPartitionsResponse
+     */
+    public function listDisasterRecoveryPartitionsWithOptions($projectName, $tableName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->pageNumber) {
+            @$query['pageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->partitionName) {
+            @$query['partitionName'] = $request->partitionName;
+        }
+
+        if (null !== $request->region) {
+            @$query['region'] = $request->region;
+        }
+
+        if (null !== $request->schemaName) {
+            @$query['schemaName'] = $request->schemaName;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListDisasterRecoveryPartitions',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/disasterRecoveries/' . Url::percentEncode($projectName) . '/tables/' . Url::percentEncode($tableName) . '/partitions',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDisasterRecoveryPartitionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+     *
+     * @param request - ListDisasterRecoveryPartitionsRequest
+     *
+     * @returns ListDisasterRecoveryPartitionsResponse
+     *
+     * @param string                                $projectName
+     * @param string                                $tableName
+     * @param ListDisasterRecoveryPartitionsRequest $request
+     *
+     * @return ListDisasterRecoveryPartitionsResponse
+     */
+    public function listDisasterRecoveryPartitions($projectName, $tableName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listDisasterRecoveryPartitionsWithOptions($projectName, $tableName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+     *
+     * @param request - ListDisasterRecoveryTablesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDisasterRecoveryTablesResponse
+     *
+     * @param string                            $projectName
+     * @param ListDisasterRecoveryTablesRequest $request
+     * @param string[]                          $headers
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return ListDisasterRecoveryTablesResponse
+     */
+    public function listDisasterRecoveryTablesWithOptions($projectName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->pageNumber) {
+            @$query['pageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->region) {
+            @$query['region'] = $request->region;
+        }
+
+        if (null !== $request->schemaName) {
+            @$query['schemaName'] = $request->schemaName;
+        }
+
+        if (null !== $request->tableName) {
+            @$query['tableName'] = $request->tableName;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListDisasterRecoveryTables',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/disasterRecoveries/' . Url::percentEncode($projectName) . '/tables',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDisasterRecoveryTablesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+     *
+     * @param request - ListDisasterRecoveryTablesRequest
+     *
+     * @returns ListDisasterRecoveryTablesResponse
+     *
+     * @param string                            $projectName
+     * @param ListDisasterRecoveryTablesRequest $request
+     *
+     * @return ListDisasterRecoveryTablesResponse
+     */
+    public function listDisasterRecoveryTables($projectName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listDisasterRecoveryTablesWithOptions($projectName, $request, $headers, $runtime);
     }
 
     /**
@@ -13237,6 +14606,79 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
+     * Lists the disaster recovery switchover progress of disaster recovery projects.
+     *
+     * @param request - ListProjectDrProgressRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListProjectDrProgressResponse
+     *
+     * @param ListProjectDrProgressRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return ListProjectDrProgressResponse
+     */
+    public function listProjectDrProgressWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->pageNumber) {
+            @$query['pageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->region) {
+            @$query['region'] = $request->region;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListProjectDrProgress',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/disasterRecoveriesProgress',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListProjectDrProgressResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the disaster recovery switchover progress of disaster recovery projects.
+     *
+     * @param request - ListProjectDrProgressRequest
+     *
+     * @returns ListProjectDrProgressResponse
+     *
+     * @param ListProjectDrProgressRequest $request
+     *
+     * @return ListProjectDrProgressResponse
+     */
+    public function listProjectDrProgress($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listProjectDrProgressWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Performs a paged query for materialized view recommendations in a specified project. You can further filter the paging results by the source tables involved in the recommended queries.
      *
      * @param request - ListProjectMvRecommendationsRequest
@@ -15237,6 +16679,117 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
+     * Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+     *
+     * @param tmpReq - MessageInfoRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns MessageInfoResponse
+     *
+     * @param string             $project
+     * @param string             $instance
+     * @param MessageInfoRequest $tmpReq
+     * @param string[]           $headers
+     * @param RuntimeOptions     $runtime
+     *
+     * @return MessageInfoResponse
+     */
+    public function messageInfoWithOptions($project, $instance, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new MessageInfoShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->extendParams) {
+            $request->extendParamsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->extendParams, 'extendParams', 'json');
+        }
+
+        if (null !== $tmpReq->subkeys) {
+            $request->subkeysShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->subkeys, 'subkeys', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->accessId) {
+            @$query['accessId'] = $request->accessId;
+        }
+
+        if (null !== $request->accessKey) {
+            @$query['accessKey'] = $request->accessKey;
+        }
+
+        if (null !== $request->authType) {
+            @$query['authType'] = $request->authType;
+        }
+
+        if (null !== $request->extendParamsShrink) {
+            @$query['extendParams'] = $request->extendParamsShrink;
+        }
+
+        if (null !== $request->h) {
+            @$query['h'] = $request->h;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['instanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->subkeysShrink) {
+            @$query['subkeys'] = $request->subkeysShrink;
+        }
+
+        if (null !== $request->token) {
+            @$query['token'] = $request->token;
+        }
+
+        if (null !== $request->yunKp) {
+            @$query['yunKp'] = $request->yunKp;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'MessageInfo',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/inner/logview/project/' . Url::percentEncode($project) . '/instance/' . Url::percentEncode($instance) . '/message',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return MessageInfoResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+     *
+     * @param request - MessageInfoRequest
+     *
+     * @returns MessageInfoResponse
+     *
+     * @param string             $project
+     * @param string             $instance
+     * @param MessageInfoRequest $request
+     *
+     * @return MessageInfoResponse
+     */
+    public function messageInfo($project, $instance, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->messageInfoWithOptions($project, $instance, $request, $headers, $runtime);
+    }
+
+    /**
      * Forwards a request with the specified method, path, and parameters to MaxCompute Catalog and returns the catalog response. This operation can be used for semantic models, data scanning, and connections.
      *
      * @param request - OperateOdpsCatalogRequest
@@ -16859,6 +18412,117 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
+     * Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+     *
+     * @param tmpReq - SaveLogviewRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SaveLogviewResponse
+     *
+     * @param string             $project
+     * @param string             $instance
+     * @param SaveLogviewRequest $tmpReq
+     * @param string[]           $headers
+     * @param RuntimeOptions     $runtime
+     *
+     * @return SaveLogviewResponse
+     */
+    public function saveLogviewWithOptions($project, $instance, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new SaveLogviewShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->extendParams) {
+            $request->extendParamsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->extendParams, 'extendParams', 'json');
+        }
+
+        if (null !== $tmpReq->subkeys) {
+            $request->subkeysShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->subkeys, 'subkeys', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->accessId) {
+            @$query['accessId'] = $request->accessId;
+        }
+
+        if (null !== $request->accessKey) {
+            @$query['accessKey'] = $request->accessKey;
+        }
+
+        if (null !== $request->authType) {
+            @$query['authType'] = $request->authType;
+        }
+
+        if (null !== $request->extendParamsShrink) {
+            @$query['extendParams'] = $request->extendParamsShrink;
+        }
+
+        if (null !== $request->h) {
+            @$query['h'] = $request->h;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['instanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->subkeysShrink) {
+            @$query['subkeys'] = $request->subkeysShrink;
+        }
+
+        if (null !== $request->token) {
+            @$query['token'] = $request->token;
+        }
+
+        if (null !== $request->yunKp) {
+            @$query['yunKp'] = $request->yunKp;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SaveLogview',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/inner/logview/project/' . Url::percentEncode($project) . '/instance/' . Url::percentEncode($instance) . '/save',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return SaveLogviewResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+     *
+     * @param request - SaveLogviewRequest
+     *
+     * @returns SaveLogviewResponse
+     *
+     * @param string             $project
+     * @param string             $instance
+     * @param SaveLogviewRequest $request
+     *
+     * @return SaveLogviewResponse
+     */
+    public function saveLogview($project, $instance, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->saveLogviewWithOptions($project, $instance, $request, $headers, $runtime);
+    }
+
+    /**
      * Sets the storage tiers for tables or partitions in batches within the same project. Returns the tables or partitions that failed to be processed along with the failure reasons. Returns an empty list if all operations succeed.
      *
      * @param request - SetTableStorageTierRequest
@@ -17598,7 +19262,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+     * Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication tasks and marks the tasks as switched. If the project passes tenant verification and has no replication tasks pending switchover, the API operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
      *
      * @param request - SwitchCrossRegionReplicationRequest
      * @param headers - map
@@ -17641,7 +19305,7 @@ class MaxCompute extends OpenApiClient
     }
 
     /**
-     * Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+     * Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication tasks and marks the tasks as switched. If the project passes tenant verification and has no replication tasks pending switchover, the API operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
      *
      * @param request - SwitchCrossRegionReplicationRequest
      *
@@ -17802,6 +19466,79 @@ class MaxCompute extends OpenApiClient
         $headers = [];
 
         return $this->triggerMmsTimerWithOptions($sourceId, $timerId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Initiates real-time diagnosis for a SQL job instance in a specified MaxCompute project and returns the diagnostic task ID. You can call GetSQLJobDiagnosis to query the diagnosis results.
+     *
+     * @param request - TriggerSQLJobDiagnosisRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TriggerSQLJobDiagnosisResponse
+     *
+     * @param TriggerSQLJobDiagnosisRequest $request
+     * @param string[]                      $headers
+     * @param RuntimeOptions                $runtime
+     *
+     * @return TriggerSQLJobDiagnosisResponse
+     */
+    public function triggerSQLJobDiagnosisWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['instanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->region) {
+            @$query['region'] = $request->region;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'TriggerSQLJobDiagnosis',
+            'version' => '2022-01-04',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/jobinsight/sql',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return TriggerSQLJobDiagnosisResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Initiates real-time diagnosis for a SQL job instance in a specified MaxCompute project and returns the diagnostic task ID. You can call GetSQLJobDiagnosis to query the diagnosis results.
+     *
+     * @param request - TriggerSQLJobDiagnosisRequest
+     *
+     * @returns TriggerSQLJobDiagnosisResponse
+     *
+     * @param TriggerSQLJobDiagnosisRequest $request
+     *
+     * @return TriggerSQLJobDiagnosisResponse
+     */
+    public function triggerSQLJobDiagnosis($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->triggerSQLJobDiagnosisWithOptions($request, $headers, $runtime);
     }
 
     /**
