@@ -68,6 +68,11 @@ class SendAsyncChatMessageRequest extends Model
     public $locale;
 
     /**
+     * @var string[]
+     */
+    public $mcpCredentialParameters;
+
+    /**
      * @var string
      */
     public $model;
@@ -138,6 +143,7 @@ class SendAsyncChatMessageRequest extends Model
         'enableWebSearch' => 'enableWebSearch',
         'files' => 'files',
         'locale' => 'locale',
+        'mcpCredentialParameters' => 'mcpCredentialParameters',
         'model' => 'model',
         'opsUserCode' => 'opsUserCode',
         'opsUserId' => 'opsUserId',
@@ -162,6 +168,9 @@ class SendAsyncChatMessageRequest extends Model
         }
         if (\is_array($this->files)) {
             Model::validateArray($this->files);
+        }
+        if (\is_array($this->mcpCredentialParameters)) {
+            Model::validateArray($this->mcpCredentialParameters);
         }
         if (\is_array($this->segments)) {
             Model::validateArray($this->segments);
@@ -238,6 +247,15 @@ class SendAsyncChatMessageRequest extends Model
 
         if (null !== $this->locale) {
             $res['locale'] = $this->locale;
+        }
+
+        if (null !== $this->mcpCredentialParameters) {
+            if (\is_array($this->mcpCredentialParameters)) {
+                $res['mcpCredentialParameters'] = [];
+                foreach ($this->mcpCredentialParameters as $key1 => $value1) {
+                    $res['mcpCredentialParameters'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->model) {
@@ -369,6 +387,15 @@ class SendAsyncChatMessageRequest extends Model
 
         if (isset($map['locale'])) {
             $model->locale = $map['locale'];
+        }
+
+        if (isset($map['mcpCredentialParameters'])) {
+            if (!empty($map['mcpCredentialParameters'])) {
+                $model->mcpCredentialParameters = [];
+                foreach ($map['mcpCredentialParameters'] as $key1 => $value1) {
+                    $model->mcpCredentialParameters[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['model'])) {

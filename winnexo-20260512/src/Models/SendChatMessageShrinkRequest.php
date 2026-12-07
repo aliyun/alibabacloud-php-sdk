@@ -66,6 +66,11 @@ class SendChatMessageShrinkRequest extends Model
     /**
      * @var string
      */
+    public $mcpCredentialParametersShrink;
+
+    /**
+     * @var string
+     */
     public $model;
 
     /**
@@ -134,6 +139,7 @@ class SendChatMessageShrinkRequest extends Model
         'enableWebSearch' => 'enableWebSearch',
         'filesShrink' => 'files',
         'locale' => 'locale',
+        'mcpCredentialParametersShrink' => 'mcpCredentialParameters',
         'model' => 'model',
         'opsUserCode' => 'opsUserCode',
         'opsUserId' => 'opsUserId',
@@ -198,6 +204,10 @@ class SendChatMessageShrinkRequest extends Model
 
         if (null !== $this->locale) {
             $res['locale'] = $this->locale;
+        }
+
+        if (null !== $this->mcpCredentialParametersShrink) {
+            $res['mcpCredentialParameters'] = $this->mcpCredentialParametersShrink;
         }
 
         if (null !== $this->model) {
@@ -301,6 +311,10 @@ class SendChatMessageShrinkRequest extends Model
 
         if (isset($map['locale'])) {
             $model->locale = $map['locale'];
+        }
+
+        if (isset($map['mcpCredentialParameters'])) {
+            $model->mcpCredentialParametersShrink = $map['mcpCredentialParameters'];
         }
 
         if (isset($map['model'])) {
