@@ -76,6 +76,9 @@ use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\EkycVerifyResponse;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\EkycVerifyV2AdvanceRequest;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\EkycVerifyV2Request;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\EkycVerifyV2Response;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceAttributeCheckAdvanceRequest;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceAttributeCheckRequest;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceAttributeCheckResponse;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceCompareRequest;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceCompareResponse;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceCompareV2AdvanceRequest;
@@ -92,6 +95,12 @@ use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceLivenessResponse;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceLivenessV2AdvanceRequest;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceLivenessV2Request;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceLivenessV2Response;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceQualityCheckAdvanceRequest;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceQualityCheckRequest;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceQualityCheckResponse;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceSearchAdvanceRequest;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceSearchRequest;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceSearchResponse;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceVerifyIntlAdvanceRequest;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceVerifyIntlRequest;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\FaceVerifyIntlResponse;
@@ -428,7 +437,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -436,7 +445,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $addFaceRecordReq->facePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -1382,7 +1391,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -1390,7 +1399,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $credentialRecognitionIntlV2Req->credentialOcrPictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -1704,7 +1713,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -1712,7 +1721,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $credentialSubmitIntlV2Req->credentialOcrPictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -1877,7 +1886,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -1885,7 +1894,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $credentialVerifyIntlReq->imageFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -2141,7 +2150,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -2149,7 +2158,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $deepfakeDetectIntlStreamReq->faceFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -2798,7 +2807,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -2806,7 +2815,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $docOcrMaxV2Req->idOcrPictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -2993,7 +3002,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -3001,7 +3010,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $docOcrV2Req->idOcrPictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -3396,7 +3405,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -3404,7 +3413,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $ekycVerifyV2Req->facePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -3419,7 +3428,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -3427,11 +3436,172 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $ekycVerifyV2Req->idOcrPictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
         return $this->ekycVerifyV2WithOptions($ekycVerifyV2Req, $runtime);
+    }
+
+    /**
+     * 人脸属性检查.
+     *
+     * @param Request - FaceAttributeCheckRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns FaceAttributeCheckResponse
+     *
+     * @param FaceAttributeCheckRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return FaceAttributeCheckResponse
+     */
+    public function faceAttributeCheckWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->merchantUserId) {
+            @$body['MerchantUserId'] = $request->merchantUserId;
+        }
+
+        if (null !== $request->sourceFacePicture) {
+            @$body['SourceFacePicture'] = $request->sourceFacePicture;
+        }
+
+        if (null !== $request->sourceFacePictureFile) {
+            @$body['SourceFacePictureFile'] = $request->sourceFacePictureFile;
+        }
+
+        if (null !== $request->sourceFacePictureUrl) {
+            @$body['SourceFacePictureUrl'] = $request->sourceFacePictureUrl;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'FaceAttributeCheck',
+            'version' => '2022-08-09',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return FaceAttributeCheckResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 人脸属性检查.
+     *
+     * @param Request - FaceAttributeCheckRequest
+     *
+     * @returns FaceAttributeCheckResponse
+     *
+     * @param FaceAttributeCheckRequest $request
+     *
+     * @return FaceAttributeCheckResponse
+     */
+    public function faceAttributeCheck($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->faceAttributeCheckWithOptions($request, $runtime);
+    }
+
+    /**
+     * @param FaceAttributeCheckAdvanceRequest $request
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return FaceAttributeCheckResponse
+     */
+    public function faceAttributeCheckAdvance($request, $runtime)
+    {
+        // Step 0: init client
+        if (null === $this->_credential) {
+            throw new ClientException([
+                'code' => 'InvalidCredentials',
+                'message' => 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.',
+            ]);
+        }
+
+        $credentialModel = $this->_credential->getCredential();
+        $accessKeyId = $credentialModel->accessKeyId;
+        $accessKeySecret = $credentialModel->accessKeySecret;
+        $securityToken = $credentialModel->securityToken;
+        $credentialType = $credentialModel->type;
+        $openPlatformEndpoint = $this->_openPlatformEndpoint;
+        if (null === $openPlatformEndpoint || '' == $openPlatformEndpoint) {
+            $openPlatformEndpoint = 'openplatform.aliyuncs.com';
+        }
+
+        if (null === $credentialType) {
+            $credentialType = 'access_key';
+        }
+
+        $authConfig = new Config([
+            'accessKeyId' => $accessKeyId,
+            'accessKeySecret' => $accessKeySecret,
+            'securityToken' => $securityToken,
+            'type' => $credentialType,
+            'endpoint' => $openPlatformEndpoint,
+            'protocol' => $this->_protocol,
+            'regionId' => $this->_regionId,
+        ]);
+        $authClient = new OpenApiClient($authConfig);
+        $authRequest = [
+            'Product' => 'Cloudauth-intl',
+            'RegionId' => $this->_regionId,
+        ];
+        $authReq = new OpenApiRequest([
+            'query' => Utils::query($authRequest),
+        ]);
+        $authParams = new Params([
+            'action' => 'AuthorizeFileUpload',
+            'version' => '2019-12-19',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+        $authResponse = [];
+        $fileObj = new FileField([]);
+        $ossHeader = [];
+        $tmpBody = [];
+        $useAccelerate = false;
+        $authResponseBody = [];
+        $faceAttributeCheckReq = new FaceAttributeCheckRequest([]);
+        Utils::convert($request, $faceAttributeCheckReq);
+        if (null !== $request->sourceFacePictureFileObject) {
+            $authResponse = $authClient->callApi($authParams, $authReq, $runtime);
+            $tmpBody = @$authResponse['body'];
+            $useAccelerate = (bool) (@$tmpBody['UseAccelerate']);
+            $authResponseBody = Utils::stringifyMapValue($tmpBody);
+            $fileObj = new FileField([
+                'filename' => @$authResponseBody['ObjectKey'],
+                'content' => $request->sourceFacePictureFileObject,
+                'contentType' => '',
+            ]);
+            $ossHeader = [
+                'host' => @$authResponseBody['Endpoint'],
+                'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
+                'policy' => @$authResponseBody['EncodedPolicy'],
+                'Signature' => @$authResponseBody['Signature'],
+                'key' => @$authResponseBody['ObjectKey'],
+                'file' => $fileObj,
+                'success_action_status' => '201',
+            ];
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
+            $faceAttributeCheckReq->sourceFacePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
+        }
+
+        return $this->faceAttributeCheckWithOptions($faceAttributeCheckReq, $runtime);
     }
 
     /**
@@ -3685,7 +3855,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -3693,7 +3863,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $faceCompareV2Req->sourceFacePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -3708,7 +3878,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -3716,7 +3886,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $faceCompareV2Req->targetFacePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -4291,7 +4461,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -4299,11 +4469,345 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $faceLivenessV2Req->facePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
         return $this->faceLivenessV2WithOptions($faceLivenessV2Req, $runtime);
+    }
+
+    /**
+     * 人脸质量检查.
+     *
+     * @param Request - FaceQualityCheckRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns FaceQualityCheckResponse
+     *
+     * @param FaceQualityCheckRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return FaceQualityCheckResponse
+     */
+    public function faceQualityCheckWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->merchantUserId) {
+            @$body['MerchantUserId'] = $request->merchantUserId;
+        }
+
+        if (null !== $request->sourceFacePicture) {
+            @$body['SourceFacePicture'] = $request->sourceFacePicture;
+        }
+
+        if (null !== $request->sourceFacePictureFile) {
+            @$body['SourceFacePictureFile'] = $request->sourceFacePictureFile;
+        }
+
+        if (null !== $request->sourceFacePictureUrl) {
+            @$body['SourceFacePictureUrl'] = $request->sourceFacePictureUrl;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'FaceQualityCheck',
+            'version' => '2022-08-09',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return FaceQualityCheckResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 人脸质量检查.
+     *
+     * @param Request - FaceQualityCheckRequest
+     *
+     * @returns FaceQualityCheckResponse
+     *
+     * @param FaceQualityCheckRequest $request
+     *
+     * @return FaceQualityCheckResponse
+     */
+    public function faceQualityCheck($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->faceQualityCheckWithOptions($request, $runtime);
+    }
+
+    /**
+     * @param FaceQualityCheckAdvanceRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return FaceQualityCheckResponse
+     */
+    public function faceQualityCheckAdvance($request, $runtime)
+    {
+        // Step 0: init client
+        if (null === $this->_credential) {
+            throw new ClientException([
+                'code' => 'InvalidCredentials',
+                'message' => 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.',
+            ]);
+        }
+
+        $credentialModel = $this->_credential->getCredential();
+        $accessKeyId = $credentialModel->accessKeyId;
+        $accessKeySecret = $credentialModel->accessKeySecret;
+        $securityToken = $credentialModel->securityToken;
+        $credentialType = $credentialModel->type;
+        $openPlatformEndpoint = $this->_openPlatformEndpoint;
+        if (null === $openPlatformEndpoint || '' == $openPlatformEndpoint) {
+            $openPlatformEndpoint = 'openplatform.aliyuncs.com';
+        }
+
+        if (null === $credentialType) {
+            $credentialType = 'access_key';
+        }
+
+        $authConfig = new Config([
+            'accessKeyId' => $accessKeyId,
+            'accessKeySecret' => $accessKeySecret,
+            'securityToken' => $securityToken,
+            'type' => $credentialType,
+            'endpoint' => $openPlatformEndpoint,
+            'protocol' => $this->_protocol,
+            'regionId' => $this->_regionId,
+        ]);
+        $authClient = new OpenApiClient($authConfig);
+        $authRequest = [
+            'Product' => 'Cloudauth-intl',
+            'RegionId' => $this->_regionId,
+        ];
+        $authReq = new OpenApiRequest([
+            'query' => Utils::query($authRequest),
+        ]);
+        $authParams = new Params([
+            'action' => 'AuthorizeFileUpload',
+            'version' => '2019-12-19',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+        $authResponse = [];
+        $fileObj = new FileField([]);
+        $ossHeader = [];
+        $tmpBody = [];
+        $useAccelerate = false;
+        $authResponseBody = [];
+        $faceQualityCheckReq = new FaceQualityCheckRequest([]);
+        Utils::convert($request, $faceQualityCheckReq);
+        if (null !== $request->sourceFacePictureFileObject) {
+            $authResponse = $authClient->callApi($authParams, $authReq, $runtime);
+            $tmpBody = @$authResponse['body'];
+            $useAccelerate = (bool) (@$tmpBody['UseAccelerate']);
+            $authResponseBody = Utils::stringifyMapValue($tmpBody);
+            $fileObj = new FileField([
+                'filename' => @$authResponseBody['ObjectKey'],
+                'content' => $request->sourceFacePictureFileObject,
+                'contentType' => '',
+            ]);
+            $ossHeader = [
+                'host' => @$authResponseBody['Endpoint'],
+                'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
+                'policy' => @$authResponseBody['EncodedPolicy'],
+                'Signature' => @$authResponseBody['Signature'],
+                'key' => @$authResponseBody['ObjectKey'],
+                'file' => $fileObj,
+                'success_action_status' => '201',
+            ];
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
+            $faceQualityCheckReq->sourceFacePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
+        }
+
+        return $this->faceQualityCheckWithOptions($faceQualityCheckReq, $runtime);
+    }
+
+    /**
+     * 人脸检索.
+     *
+     * @param Request - FaceSearchRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns FaceSearchResponse
+     *
+     * @param FaceSearchRequest $request
+     * @param RuntimeOptions    $runtime
+     *
+     * @return FaceSearchResponse
+     */
+    public function faceSearchWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->faceGroupCodes) {
+            @$body['FaceGroupCodes'] = $request->faceGroupCodes;
+        }
+
+        if (null !== $request->faceQualityCheck) {
+            @$body['FaceQualityCheck'] = $request->faceQualityCheck;
+        }
+
+        if (null !== $request->merchantUserId) {
+            @$body['MerchantUserId'] = $request->merchantUserId;
+        }
+
+        if (null !== $request->returnFaces) {
+            @$body['ReturnFaces'] = $request->returnFaces;
+        }
+
+        if (null !== $request->sourceFacePicture) {
+            @$body['SourceFacePicture'] = $request->sourceFacePicture;
+        }
+
+        if (null !== $request->sourceFacePictureFile) {
+            @$body['SourceFacePictureFile'] = $request->sourceFacePictureFile;
+        }
+
+        if (null !== $request->sourceFacePictureUrl) {
+            @$body['SourceFacePictureUrl'] = $request->sourceFacePictureUrl;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'FaceSearch',
+            'version' => '2022-08-09',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return FaceSearchResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 人脸检索.
+     *
+     * @param Request - FaceSearchRequest
+     *
+     * @returns FaceSearchResponse
+     *
+     * @param FaceSearchRequest $request
+     *
+     * @return FaceSearchResponse
+     */
+    public function faceSearch($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->faceSearchWithOptions($request, $runtime);
+    }
+
+    /**
+     * @param FaceSearchAdvanceRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return FaceSearchResponse
+     */
+    public function faceSearchAdvance($request, $runtime)
+    {
+        // Step 0: init client
+        if (null === $this->_credential) {
+            throw new ClientException([
+                'code' => 'InvalidCredentials',
+                'message' => 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.',
+            ]);
+        }
+
+        $credentialModel = $this->_credential->getCredential();
+        $accessKeyId = $credentialModel->accessKeyId;
+        $accessKeySecret = $credentialModel->accessKeySecret;
+        $securityToken = $credentialModel->securityToken;
+        $credentialType = $credentialModel->type;
+        $openPlatformEndpoint = $this->_openPlatformEndpoint;
+        if (null === $openPlatformEndpoint || '' == $openPlatformEndpoint) {
+            $openPlatformEndpoint = 'openplatform.aliyuncs.com';
+        }
+
+        if (null === $credentialType) {
+            $credentialType = 'access_key';
+        }
+
+        $authConfig = new Config([
+            'accessKeyId' => $accessKeyId,
+            'accessKeySecret' => $accessKeySecret,
+            'securityToken' => $securityToken,
+            'type' => $credentialType,
+            'endpoint' => $openPlatformEndpoint,
+            'protocol' => $this->_protocol,
+            'regionId' => $this->_regionId,
+        ]);
+        $authClient = new OpenApiClient($authConfig);
+        $authRequest = [
+            'Product' => 'Cloudauth-intl',
+            'RegionId' => $this->_regionId,
+        ];
+        $authReq = new OpenApiRequest([
+            'query' => Utils::query($authRequest),
+        ]);
+        $authParams = new Params([
+            'action' => 'AuthorizeFileUpload',
+            'version' => '2019-12-19',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+        $authResponse = [];
+        $fileObj = new FileField([]);
+        $ossHeader = [];
+        $tmpBody = [];
+        $useAccelerate = false;
+        $authResponseBody = [];
+        $faceSearchReq = new FaceSearchRequest([]);
+        Utils::convert($request, $faceSearchReq);
+        if (null !== $request->sourceFacePictureFileObject) {
+            $authResponse = $authClient->callApi($authParams, $authReq, $runtime);
+            $tmpBody = @$authResponse['body'];
+            $useAccelerate = (bool) (@$tmpBody['UseAccelerate']);
+            $authResponseBody = Utils::stringifyMapValue($tmpBody);
+            $fileObj = new FileField([
+                'filename' => @$authResponseBody['ObjectKey'],
+                'content' => $request->sourceFacePictureFileObject,
+                'contentType' => '',
+            ]);
+            $ossHeader = [
+                'host' => @$authResponseBody['Endpoint'],
+                'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
+                'policy' => @$authResponseBody['EncodedPolicy'],
+                'Signature' => @$authResponseBody['Signature'],
+                'key' => @$authResponseBody['ObjectKey'],
+                'file' => $fileObj,
+                'success_action_status' => '201',
+            ];
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
+            $faceSearchReq->sourceFacePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
+        }
+
+        return $this->faceSearchWithOptions($faceSearchReq, $runtime);
     }
 
     /**
@@ -4512,7 +5016,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -4520,7 +5024,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $faceVerifyIntlReq->sourceFacePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -4535,7 +5039,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -4543,7 +5047,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $faceVerifyIntlReq->targetFacePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -4966,7 +5470,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -4974,7 +5478,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $idnAuthorityVerifyIntlReq->sourceFacePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -5676,7 +6180,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -5684,7 +6188,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $initializeV2Req->facePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -5699,7 +6203,7 @@ class Cloudauthintl extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -5707,7 +6211,7 @@ class Cloudauthintl extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $initializeV2Req->targetFacePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -6311,5 +6815,25 @@ class Cloudauthintl extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->tempOssUrlIntlWithOptions($request, $runtime);
+    }
+
+    /**
+     * @param string         $bucketName
+     * @param mixed[]        $form
+     * @param bool           $useAccelerate
+     * @param RuntimeOptions $runtime
+     *
+     * @return mixed[]
+     */
+    public function _uploadOSSObject($bucketName, $form, $useAccelerate, $runtime)
+    {
+        $ossPrivateUrl = $this->getOSSPrivateUrl($runtime);
+        if (null !== $ossPrivateUrl && '' != $ossPrivateUrl) {
+            return $this->postOSSObjectWithURL($ossPrivateUrl, $bucketName, $form, $runtime);
+        }
+
+        @$form['host'] = Utils::getEndpoint('' . @$form['host'], $useAccelerate, $this->_endpointType);
+
+        return $this->_postOSSObject($bucketName, $form, $runtime);
     }
 }

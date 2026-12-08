@@ -29,7 +29,7 @@
     "alibabacloud/darabonba": "^1.0.0",
     "alibabacloud/gateway-pop": "^0.0.8",
     "alibabacloud/credentials": "^1.2.2",
-    "alibabacloud/openapi-core": "^1.0.10"
+    "alibabacloud/openapi-core": "^1.0.12"
   },
   "prefer-stable": true
 }
