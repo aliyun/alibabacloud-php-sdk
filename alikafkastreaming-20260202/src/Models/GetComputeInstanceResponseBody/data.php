@@ -61,6 +61,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $securityGroupId;
+
+    /**
+     * @var string
+     */
     public $serviceStatus;
 
     /**
@@ -93,6 +98,7 @@ class data extends Model
         'instanceName' => 'InstanceName',
         'regionId' => 'RegionId',
         'resourceGroupId' => 'ResourceGroupId',
+        'securityGroupId' => 'SecurityGroupId',
         'serviceStatus' => 'ServiceStatus',
         'totalJobs' => 'TotalJobs',
         'totalRunningJobs' => 'TotalRunningJobs',
@@ -149,6 +155,10 @@ class data extends Model
 
         if (null !== $this->resourceGroupId) {
             $res['ResourceGroupId'] = $this->resourceGroupId;
+        }
+
+        if (null !== $this->securityGroupId) {
+            $res['SecurityGroupId'] = $this->securityGroupId;
         }
 
         if (null !== $this->serviceStatus) {
@@ -227,6 +237,10 @@ class data extends Model
 
         if (isset($map['ResourceGroupId'])) {
             $model->resourceGroupId = $map['ResourceGroupId'];
+        }
+
+        if (isset($map['SecurityGroupId'])) {
+            $model->securityGroupId = $map['SecurityGroupId'];
         }
 
         if (isset($map['ServiceStatus'])) {

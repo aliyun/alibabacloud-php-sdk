@@ -1188,10 +1188,10 @@ class AlikafkaStreaming extends OpenApiClient
     }
 
     /**
-     * Configures the network and deploys a compute instance in the pending deployment state.
+     * Configures the network and initiates deployment for a compute instance in the pending deployment state.
      *
      * @remarks
-     * Configures the network and deploys a compute instance in the pending deployment state.
+     * Configures the network and initiates deployment for a compute instance in the pending deployment state.
      * - API version: 2026-02-02
      * - Action: StartComputeInstance
      *
@@ -1227,6 +1227,10 @@ class AlikafkaStreaming extends OpenApiClient
             @$query['RegionId'] = $request->regionId;
         }
 
+        if (null !== $request->securityGroup) {
+            @$query['SecurityGroup'] = $request->securityGroup;
+        }
+
         if (null !== $request->vSwitchIdsShrink) {
             @$query['VSwitchIds'] = $request->vSwitchIdsShrink;
         }
@@ -1254,10 +1258,10 @@ class AlikafkaStreaming extends OpenApiClient
     }
 
     /**
-     * Configures the network and deploys a compute instance in the pending deployment state.
+     * Configures the network and initiates deployment for a compute instance in the pending deployment state.
      *
      * @remarks
-     * Configures the network and deploys a compute instance in the pending deployment state.
+     * Configures the network and initiates deployment for a compute instance in the pending deployment state.
      * - API version: 2026-02-02
      * - Action: StartComputeInstance
      *
@@ -1676,11 +1680,11 @@ class AlikafkaStreaming extends OpenApiClient
     }
 
     /**
-     * Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.
+     * Modifies the CU limit and reserved CUs of a specified computing job.
      *
      * @remarks
      * ## Request description
-     * This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to prevent request failures caused by exceeding limits or violating business logic.
+     * This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to avoid request failures caused by exceeding limits or violating business logic.
      *
      * @param request - UpdateComputeJobCuRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1735,11 +1739,11 @@ class AlikafkaStreaming extends OpenApiClient
     }
 
     /**
-     * Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.
+     * Modifies the CU limit and reserved CUs of a specified computing job.
      *
      * @remarks
      * ## Request description
-     * This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to prevent request failures caused by exceeding limits or violating business logic.
+     * This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided `InstanceId` and `JobName` are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the `CuLimit` and `CuReserved` parameters to avoid request failures caused by exceeding limits or violating business logic.
      *
      * @param request - UpdateComputeJobCuRequest
      *

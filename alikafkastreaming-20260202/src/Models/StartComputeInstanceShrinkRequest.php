@@ -26,6 +26,11 @@ class StartComputeInstanceShrinkRequest extends Model
     /**
      * @var string
      */
+    public $securityGroup;
+
+    /**
+     * @var string
+     */
     public $vSwitchIdsShrink;
 
     /**
@@ -36,6 +41,7 @@ class StartComputeInstanceShrinkRequest extends Model
         'instanceId' => 'InstanceId',
         'instanceName' => 'InstanceName',
         'regionId' => 'RegionId',
+        'securityGroup' => 'SecurityGroup',
         'vSwitchIdsShrink' => 'VSwitchIds',
         'vpcId' => 'VpcId',
     ];
@@ -58,6 +64,10 @@ class StartComputeInstanceShrinkRequest extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->securityGroup) {
+            $res['SecurityGroup'] = $this->securityGroup;
         }
 
         if (null !== $this->vSwitchIdsShrink) {
@@ -89,6 +99,10 @@ class StartComputeInstanceShrinkRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['SecurityGroup'])) {
+            $model->securityGroup = $map['SecurityGroup'];
         }
 
         if (isset($map['VSwitchIds'])) {

@@ -24,6 +24,11 @@ class StartComputeInstanceRequest extends Model
     public $regionId;
 
     /**
+     * @var string
+     */
+    public $securityGroup;
+
+    /**
      * @var string[]
      */
     public $vSwitchIds;
@@ -36,6 +41,7 @@ class StartComputeInstanceRequest extends Model
         'instanceId' => 'InstanceId',
         'instanceName' => 'InstanceName',
         'regionId' => 'RegionId',
+        'securityGroup' => 'SecurityGroup',
         'vSwitchIds' => 'VSwitchIds',
         'vpcId' => 'VpcId',
     ];
@@ -61,6 +67,10 @@ class StartComputeInstanceRequest extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->securityGroup) {
+            $res['SecurityGroup'] = $this->securityGroup;
         }
 
         if (null !== $this->vSwitchIds) {
@@ -99,6 +109,10 @@ class StartComputeInstanceRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['SecurityGroup'])) {
+            $model->securityGroup = $map['SecurityGroup'];
         }
 
         if (isset($map['VSwitchIds'])) {
