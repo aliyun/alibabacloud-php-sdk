@@ -19,6 +19,8 @@ use AlibabaCloud\SDK\Sddp\V20260120\Models\GetDataMaskingColumnCountRequest;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\GetDataMaskingColumnCountResponse;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\GetInstanceAttributeRequest;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\GetInstanceAttributeResponse;
+use AlibabaCloud\SDK\Sddp\V20260120\Models\ListAuditRiskRulesRequest;
+use AlibabaCloud\SDK\Sddp\V20260120\Models\ListAuditRiskRulesResponse;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\ListColumnsRequest;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\ListColumnsResponse;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\ListDataAssetAccountsRequest;
@@ -628,6 +630,115 @@ class Sddp extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getInstanceAttributeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+     *
+     * @param request - ListAuditRiskRulesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAuditRiskRulesResponse
+     *
+     * @param ListAuditRiskRulesRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return ListAuditRiskRulesResponse
+     */
+    public function listAuditRiskRulesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->alarmSource) {
+            @$query['AlarmSource'] = $request->alarmSource;
+        }
+
+        if (null !== $request->currentPage) {
+            @$query['CurrentPage'] = $request->currentPage;
+        }
+
+        if (null !== $request->handleEndTime) {
+            @$query['HandleEndTime'] = $request->handleEndTime;
+        }
+
+        if (null !== $request->handleStartTime) {
+            @$query['HandleStartTime'] = $request->handleStartTime;
+        }
+
+        if (null !== $request->handleStatus) {
+            @$query['HandleStatus'] = $request->handleStatus;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->productCode) {
+            @$query['ProductCode'] = $request->productCode;
+        }
+
+        if (null !== $request->ruleCategoryId) {
+            @$query['RuleCategoryId'] = $request->ruleCategoryId;
+        }
+
+        if (null !== $request->ruleCategoryIds) {
+            @$query['RuleCategoryIds'] = $request->ruleCategoryIds;
+        }
+
+        if (null !== $request->ruleId) {
+            @$query['RuleId'] = $request->ruleId;
+        }
+
+        if (null !== $request->ruleName) {
+            @$query['RuleName'] = $request->ruleName;
+        }
+
+        if (null !== $request->warnLevel) {
+            @$query['WarnLevel'] = $request->warnLevel;
+        }
+
+        if (null !== $request->warnLevelName) {
+            @$query['WarnLevelName'] = $request->warnLevelName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAuditRiskRules',
+            'version' => '2026-01-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAuditRiskRulesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+     *
+     * @param request - ListAuditRiskRulesRequest
+     *
+     * @returns ListAuditRiskRulesResponse
+     *
+     * @param ListAuditRiskRulesRequest $request
+     *
+     * @return ListAuditRiskRulesResponse
+     */
+    public function listAuditRiskRules($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listAuditRiskRulesWithOptions($request, $runtime);
     }
 
     /**
