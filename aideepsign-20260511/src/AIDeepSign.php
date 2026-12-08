@@ -33,6 +33,14 @@ use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\DetectAigcImageRequest;
 use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\DetectAigcImageResponse;
 use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\DetectImageBasicInfoRequest;
 use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\DetectImageBasicInfoResponse;
+use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\EmbedMultiChannelTextWatermarkRequest;
+use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\EmbedMultiChannelTextWatermarkResponse;
+use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\EmbedStreamingTextWatermarkRequest;
+use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\EmbedStreamingTextWatermarkResponse;
+use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\EmbedTextWatermarkRequest;
+use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\EmbedTextWatermarkResponse;
+use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\ExtractTextWatermarkRequest;
+use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\ExtractTextWatermarkResponse;
 use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\GetC2paSignResultRequest;
 use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\GetC2paSignResultResponse;
 use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\GetImageDefectDetectionTaskResultRequest;
@@ -105,13 +113,13 @@ class AIDeepSign extends OpenApiClient
     }
 
     /**
-     * Stops a batch C2PA trusted signing task for a specified OSS bucket.
+     * Stops the batch C2PA trusted signing task for a specified OSS bucket.
      *
      * @remarks
-     * ## Operation description
-     * - This operation stops a batch trusted signing task for a bucket owned by the currently authenticated account. TaskId is the parent task ID of the bucket returned by CreateC2paBucketSignTask.
-     * - When the returned Status is `CANCELING`, the task is completing the stop process. Repeated requests may return the completed `CANCELED` status.
-     * - Call GetC2paSignResult to query the task status and final result.
+     * ## Request description
+     * - This operation stops the batch trusted signing task for a bucket owned by the current authenticated account. TaskId is the parent bucket task ID returned by CreateC2paBucketSignTask.
+     * - If the returned Status is CANCELING, the task is being canceled. Repeated requests may return the completed CANCELED status.
+     * - You can call GetC2paSignResult to query the task status and final result.
      *
      * @param request - CancelC2paBucketSignTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -150,13 +158,13 @@ class AIDeepSign extends OpenApiClient
     }
 
     /**
-     * Stops a batch C2PA trusted signing task for a specified OSS bucket.
+     * Stops the batch C2PA trusted signing task for a specified OSS bucket.
      *
      * @remarks
-     * ## Operation description
-     * - This operation stops a batch trusted signing task for a bucket owned by the currently authenticated account. TaskId is the parent task ID of the bucket returned by CreateC2paBucketSignTask.
-     * - When the returned Status is `CANCELING`, the task is completing the stop process. Repeated requests may return the completed `CANCELED` status.
-     * - Call GetC2paSignResult to query the task status and final result.
+     * ## Request description
+     * - This operation stops the batch trusted signing task for a bucket owned by the current authenticated account. TaskId is the parent bucket task ID returned by CreateC2paBucketSignTask.
+     * - If the returned Status is CANCELING, the task is being canceled. Repeated requests may return the completed CANCELED status.
+     * - You can call GetC2paSignResult to query the task status and final result.
      *
      * @param request - CancelC2paBucketSignTaskRequest
      *
@@ -177,10 +185,10 @@ class AIDeepSign extends OpenApiClient
      * Creates a batch C2PA content credential signing task for files in a specified OSS bucket.
      *
      * @remarks
-     * Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under `SourcePrefix` and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
-     * Before you call this operation, make sure that the `AliyunServiceRoleForAIDeepSign` service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. `SourceType`, `SoftwareAgent`, and `CustomAssertions` are optional parameters. The values specified during creation are applied to each file in the batch.
-     * A successful creation only indicates that the task has been accepted. Save the returned `TaskId` and call `GetC2paSignResult` to query the status and statistics. You can use `PauseC2paBucketSignTask`, `ResumeC2paBucketSignTask`, and `CancelC2paBucketSignTask` to control the task.
-     * The signature files are written to `ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension>` in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as `ai-deepsign-signed/<TaskId>/c2pa_report.json`.
+     * Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under SourcePrefix and supports JPEG/JPG, PNG, MP4, as well as FLAC, M4A, MP3, and WAV audio formats. A single task includes up to 20,000 non-directory objects by default, and the size of a single file cannot exceed 800 MiB.
+     * Before you call this operation, make sure that AliyunServiceRoleForAIDeepSign has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. SourceType, SoftwareAgent, and CustomAssertions are optional parameters. The values specified during creation are applied to each file in the batch.
+     * A successful creation only indicates that the task has been accepted. Save the returned TaskId to query the status and statistics by using GetC2paSignResult. You can use PauseC2paBucketSignTask, ResumeC2paBucketSignTask, and CancelC2paBucketSignTask to control the task.
+     * The signature files are written to ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as ai-deepsign-signed/<TaskId>/c2pa_report.json.
      * This operation is metered based on the number of successfully signed files. The same account can create multiple tasks for the same bucket and prefix, and each task uses an independent output directory. Duplicate creations may result in duplicate signing and metering.
      *
      * @param request - CreateC2paBucketSignTaskRequest
@@ -243,10 +251,10 @@ class AIDeepSign extends OpenApiClient
      * Creates a batch C2PA content credential signing task for files in a specified OSS bucket.
      *
      * @remarks
-     * Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under `SourcePrefix` and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
-     * Before you call this operation, make sure that the `AliyunServiceRoleForAIDeepSign` service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. `SourceType`, `SoftwareAgent`, and `CustomAssertions` are optional parameters. The values specified during creation are applied to each file in the batch.
-     * A successful creation only indicates that the task has been accepted. Save the returned `TaskId` and call `GetC2paSignResult` to query the status and statistics. You can use `PauseC2paBucketSignTask`, `ResumeC2paBucketSignTask`, and `CancelC2paBucketSignTask` to control the task.
-     * The signature files are written to `ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension>` in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as `ai-deepsign-signed/<TaskId>/c2pa_report.json`.
+     * Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under SourcePrefix and supports JPEG/JPG, PNG, MP4, as well as FLAC, M4A, MP3, and WAV audio formats. A single task includes up to 20,000 non-directory objects by default, and the size of a single file cannot exceed 800 MiB.
+     * Before you call this operation, make sure that AliyunServiceRoleForAIDeepSign has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. SourceType, SoftwareAgent, and CustomAssertions are optional parameters. The values specified during creation are applied to each file in the batch.
+     * A successful creation only indicates that the task has been accepted. Save the returned TaskId to query the status and statistics by using GetC2paSignResult. You can use PauseC2paBucketSignTask, ResumeC2paBucketSignTask, and CancelC2paBucketSignTask to control the task.
+     * The signature files are written to ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as ai-deepsign-signed/<TaskId>/c2pa_report.json.
      * This operation is metered based on the number of successfully signed files. The same account can create multiple tasks for the same bucket and prefix, and each task uses an independent output directory. Duplicate creations may result in duplicate signing and metering.
      *
      * @param request - CreateC2paBucketSignTaskRequest
@@ -268,10 +276,10 @@ class AIDeepSign extends OpenApiClient
      * Creates a C2PA content credential signing task for a specified file and returns the task ID.
      *
      * @remarks
-     * Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-     * Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
-     * A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
-     * This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.
+     * Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a `TaskId` for querying the result. The size of a single file cannot exceed 800 MiB.
+     * You can declare the content source, software name, and custom business data by using the optional `SourceType`, `SoftwareAgent`, and `CustomAssertions` parameters. This information is written into the content credentials of the signature file.
+     * A successful creation only indicates that the request is accepted. Save the returned `TaskId` and call `GetC2paSignResult` to query the final status and signing result.
+     * This operation is independent of the synchronous `SignUserImage` operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.
      *
      * @param request - CreateC2paSignTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -357,10 +365,10 @@ class AIDeepSign extends OpenApiClient
      * Creates a C2PA content credential signing task for a specified file and returns the task ID.
      *
      * @remarks
-     * Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-     * Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
-     * A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
-     * This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.
+     * Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a `TaskId` for querying the result. The size of a single file cannot exceed 800 MiB.
+     * You can declare the content source, software name, and custom business data by using the optional `SourceType`, `SoftwareAgent`, and `CustomAssertions` parameters. This information is written into the content credentials of the signature file.
+     * A successful creation only indicates that the request is accepted. Save the returned `TaskId` and call `GetC2paSignResult` to query the final status and signing result.
+     * This operation is independent of the synchronous `SignUserImage` operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.
      *
      * @param request - CreateC2paSignTaskRequest
      *
@@ -793,7 +801,7 @@ class AIDeepSign extends OpenApiClient
      * ## Request description
      * - This operation creates an AI video generation task. The system generates a video based on the positive prompt provided by the user.
      * - By default, the generated video is automatically embedded with a C2PA digital signature.
-     * - After creating the task, use the `TaskId` to call the `GetVideoTaskResult` operation to query the generation result.
+     * - After the task is created, call the `GetVideoTaskResult` operation with the `TaskId` to query the generation result.
      *
      * @param request - CreateVideoTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -878,7 +886,7 @@ class AIDeepSign extends OpenApiClient
      * ## Request description
      * - This operation creates an AI video generation task. The system generates a video based on the positive prompt provided by the user.
      * - By default, the generated video is automatically embedded with a C2PA digital signature.
-     * - After creating the task, use the `TaskId` to call the `GetVideoTaskResult` operation to query the generation result.
+     * - After the task is created, call the `GetVideoTaskResult` operation with the `TaskId` to query the generation result.
      *
      * @param request - CreateVideoTaskRequest
      *
@@ -1105,7 +1113,7 @@ class AIDeepSign extends OpenApiClient
      * Submits a combined task for invisible watermark embedding and C2PA signing.
      *
      * @remarks
-     * Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.
+     * Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.
      *
      * @param request - CreateWatermarkSignTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1195,7 +1203,7 @@ class AIDeepSign extends OpenApiClient
      * Submits a combined task for invisible watermark embedding and C2PA signing.
      *
      * @remarks
-     * Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.
+     * Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.
      *
      * @param request - CreateWatermarkSignTaskRequest
      *
@@ -1356,14 +1364,374 @@ class AIDeepSign extends OpenApiClient
     }
 
     /**
-     * Queries the status and results of a single-file or OSS Bucket batch C2PA signing task.
+     * Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.
      *
      * @remarks
      * ## Request description
-     * - This operation queries the status and final results of tasks created by invoking CreateC2paSignTask or CreateC2paBucketSignTask.
-     * - You can query signing tasks for images, videos, and various audio formats such as FLAC, M4A, MP3, and WAV.
-     * - For BUCKET tasks, intermediate statistics information is not provided when the task is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the task enters the SUCCEEDED or CANCELED state.
-     * - You must provide a valid TaskId when querying. The ID must be the value returned when the task was created. Standard UUID formats are supported and compatible with legacy decimal task IDs.
+     * - This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.
+     * - You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.
+     * - If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.
+     * - Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.
+     * - The prompt channel participates only in the embedding process and is not returned in the response.
+     * - For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.
+     * - The watermark content is generated by the server and cannot be customized.
+     * - All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.
+     *
+     * @param request - EmbedMultiChannelTextWatermarkRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns EmbedMultiChannelTextWatermarkResponse
+     *
+     * @param EmbedMultiChannelTextWatermarkRequest $request
+     * @param RuntimeOptions                        $runtime
+     *
+     * @return EmbedMultiChannelTextWatermarkResponse
+     */
+    public function embedMultiChannelTextWatermarkWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->content) {
+            @$query['Content'] = $request->content;
+        }
+
+        if (null !== $request->prompt) {
+            @$query['Prompt'] = $request->prompt;
+        }
+
+        if (null !== $request->reasoningContent) {
+            @$query['ReasoningContent'] = $request->reasoningContent;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'EmbedMultiChannelTextWatermark',
+            'version' => '2026-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return EmbedMultiChannelTextWatermarkResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.
+     * - You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.
+     * - If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.
+     * - Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.
+     * - The prompt channel participates only in the embedding process and is not returned in the response.
+     * - For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.
+     * - The watermark content is generated by the server and cannot be customized.
+     * - All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.
+     *
+     * @param request - EmbedMultiChannelTextWatermarkRequest
+     *
+     * @returns EmbedMultiChannelTextWatermarkResponse
+     *
+     * @param EmbedMultiChannelTextWatermarkRequest $request
+     *
+     * @return EmbedMultiChannelTextWatermarkResponse
+     */
+    public function embedMultiChannelTextWatermark($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->embedMultiChannelTextWatermarkWithOptions($request, $runtime);
+    }
+
+    /**
+     * Embeds invisible watermarks frame by frame into streaming output text.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.
+     * - The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.
+     * - Each frame synchronously returns the cumulative watermarked full text up to the current point.
+     * - Supported languages are Chinese and English. Other languages are not supported.
+     * - All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.
+     * - Output parameters are Base64-encoded text and must be decoded before publishing.
+     * - The `Content` field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.
+     * - The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.
+     * - Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.
+     *
+     * @param request - EmbedStreamingTextWatermarkRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns EmbedStreamingTextWatermarkResponse
+     *
+     * @param EmbedStreamingTextWatermarkRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return EmbedStreamingTextWatermarkResponse
+     */
+    public function embedStreamingTextWatermarkWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->content) {
+            @$query['Content'] = $request->content;
+        }
+
+        if (null !== $request->contentCommittedBytes) {
+            @$query['ContentCommittedBytes'] = $request->contentCommittedBytes;
+        }
+
+        if (null !== $request->isFinal) {
+            @$query['IsFinal'] = $request->isFinal;
+        }
+
+        if (null !== $request->prompt) {
+            @$query['Prompt'] = $request->prompt;
+        }
+
+        if (null !== $request->reasoningClosed) {
+            @$query['ReasoningClosed'] = $request->reasoningClosed;
+        }
+
+        if (null !== $request->reasoningCommittedBytes) {
+            @$query['ReasoningCommittedBytes'] = $request->reasoningCommittedBytes;
+        }
+
+        if (null !== $request->reasoningContent) {
+            @$query['ReasoningContent'] = $request->reasoningContent;
+        }
+
+        if (null !== $request->watermarkedContent) {
+            @$query['WatermarkedContent'] = $request->watermarkedContent;
+        }
+
+        if (null !== $request->watermarkedReasoningContent) {
+            @$query['WatermarkedReasoningContent'] = $request->watermarkedReasoningContent;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'EmbedStreamingTextWatermark',
+            'version' => '2026-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return EmbedStreamingTextWatermarkResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Embeds invisible watermarks frame by frame into streaming output text.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.
+     * - The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.
+     * - Each frame synchronously returns the cumulative watermarked full text up to the current point.
+     * - Supported languages are Chinese and English. Other languages are not supported.
+     * - All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.
+     * - Output parameters are Base64-encoded text and must be decoded before publishing.
+     * - The `Content` field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.
+     * - The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.
+     * - Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.
+     *
+     * @param request - EmbedStreamingTextWatermarkRequest
+     *
+     * @returns EmbedStreamingTextWatermarkResponse
+     *
+     * @param EmbedStreamingTextWatermarkRequest $request
+     *
+     * @return EmbedStreamingTextWatermarkResponse
+     */
+    public function embedStreamingTextWatermark($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->embedStreamingTextWatermarkWithOptions($request, $runtime);
+    }
+
+    /**
+     * Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.
+     *
+     * @remarks
+     * ## Request instructions
+     * - This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.
+     * - The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.
+     * - If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, `Watermarked=false`.
+     * - Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.
+     * - Only Chinese and English are supported. Other languages will result in a `TextWatermarkUnsupportedLanguage` error.
+     * - All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.
+     *
+     * @param request - EmbedTextWatermarkRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns EmbedTextWatermarkResponse
+     *
+     * @param EmbedTextWatermarkRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return EmbedTextWatermarkResponse
+     */
+    public function embedTextWatermarkWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->content) {
+            @$query['Content'] = $request->content;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'EmbedTextWatermark',
+            'version' => '2026-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return EmbedTextWatermarkResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.
+     *
+     * @remarks
+     * ## Request instructions
+     * - This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.
+     * - The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.
+     * - If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, `Watermarked=false`.
+     * - Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.
+     * - Only Chinese and English are supported. Other languages will result in a `TextWatermarkUnsupportedLanguage` error.
+     * - All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.
+     *
+     * @param request - EmbedTextWatermarkRequest
+     *
+     * @returns EmbedTextWatermarkResponse
+     *
+     * @param EmbedTextWatermarkRequest $request
+     *
+     * @return EmbedTextWatermarkResponse
+     */
+    public function embedTextWatermark($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->embedTextWatermarkWithOptions($request, $runtime);
+    }
+
+    /**
+     * Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.
+     * - Supported languages are Chinese and English. Other languages return a `TextWatermarkUnsupportedLanguage` error.
+     * - All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.
+     * - The watermark content is generated by the server and cannot be customized.
+     * - The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.
+     * - If `Detected` is `false` and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.
+     * - The optional parameter `FromStart` specifies whether to start scanning from the beginning of the text. The default value is `false`. The `IncludePoints` parameter specifies whether to return specific hit point details. By default, hit point details are not returned.
+     *
+     * @param request - ExtractTextWatermarkRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ExtractTextWatermarkResponse
+     *
+     * @param ExtractTextWatermarkRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ExtractTextWatermarkResponse
+     */
+    public function extractTextWatermarkWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->fromStart) {
+            @$query['FromStart'] = $request->fromStart;
+        }
+
+        if (null !== $request->includePoints) {
+            @$query['IncludePoints'] = $request->includePoints;
+        }
+
+        if (null !== $request->text) {
+            @$query['Text'] = $request->text;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ExtractTextWatermark',
+            'version' => '2026-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ExtractTextWatermarkResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.
+     * - Supported languages are Chinese and English. Other languages return a `TextWatermarkUnsupportedLanguage` error.
+     * - All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.
+     * - The watermark content is generated by the server and cannot be customized.
+     * - The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.
+     * - If `Detected` is `false` and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.
+     * - The optional parameter `FromStart` specifies whether to start scanning from the beginning of the text. The default value is `false`. The `IncludePoints` parameter specifies whether to return specific hit point details. By default, hit point details are not returned.
+     *
+     * @param request - ExtractTextWatermarkRequest
+     *
+     * @returns ExtractTextWatermarkResponse
+     *
+     * @param ExtractTextWatermarkRequest $request
+     *
+     * @return ExtractTextWatermarkResponse
+     */
+    public function extractTextWatermark($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->extractTextWatermarkWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the status and results of a single-file or OSS bucket batch C2PA signing task.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation queries the status and final results of a node created by calling `CreateC2paSignTask` or `CreateC2paBucketSignTask`.
+     * - It supports querying signing nodes for images, videos, and multiple audio formats such as FLAC, M4A, MP3, and WAV.
+     * - For `BUCKET` nodes, intermediate statistics information is not provided when the node is in the `PROCESSING`, `PAUSING`, `PAUSED`, or `CANCELING` state. Complete statistics information and the report location are returned only after the node enters the `SUCCEEDED` or `CANCELED` state.
+     * - A valid `TaskId` must be provided for the query. This ID must be the value returned when the node was created. Standard UUID formats and node IDs compatible with legacy decimal formats are supported.
      *
      * @param request - GetC2paSignResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1402,14 +1770,14 @@ class AIDeepSign extends OpenApiClient
     }
 
     /**
-     * Queries the status and results of a single-file or OSS Bucket batch C2PA signing task.
+     * Queries the status and results of a single-file or OSS bucket batch C2PA signing task.
      *
      * @remarks
      * ## Request description
-     * - This operation queries the status and final results of tasks created by invoking CreateC2paSignTask or CreateC2paBucketSignTask.
-     * - You can query signing tasks for images, videos, and various audio formats such as FLAC, M4A, MP3, and WAV.
-     * - For BUCKET tasks, intermediate statistics information is not provided when the task is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the task enters the SUCCEEDED or CANCELED state.
-     * - You must provide a valid TaskId when querying. The ID must be the value returned when the task was created. Standard UUID formats are supported and compatible with legacy decimal task IDs.
+     * - This operation queries the status and final results of a node created by calling `CreateC2paSignTask` or `CreateC2paBucketSignTask`.
+     * - It supports querying signing nodes for images, videos, and multiple audio formats such as FLAC, M4A, MP3, and WAV.
+     * - For `BUCKET` nodes, intermediate statistics information is not provided when the node is in the `PROCESSING`, `PAUSING`, `PAUSED`, or `CANCELING` state. Complete statistics information and the report location are returned only after the node enters the `SUCCEEDED` or `CANCELED` state.
+     * - A valid `TaskId` must be provided for the query. This ID must be the value returned when the node was created. Standard UUID formats and node IDs compatible with legacy decimal formats are supported.
      *
      * @param request - GetC2paSignResultRequest
      *
@@ -1803,9 +2171,9 @@ class AIDeepSign extends OpenApiClient
      * Queries the task result of a video generation node.
      *
      * @remarks
-     * ## Operation description
+     * ## Request description
      * - You can call this operation to query the execution status and result of an asynchronous video generation task created by calling `CreateVideoTask`.
-     * - Poll the task at an interval of 2 to 5 seconds until the task status changes to `succeeded` or `failed`.
+     * - Poll the task status at an interval of 2 to 5 seconds until the task status changes to `succeeded` or `failed`.
      *
      * @param request - GetVideoTaskResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1847,9 +2215,9 @@ class AIDeepSign extends OpenApiClient
      * Queries the task result of a video generation node.
      *
      * @remarks
-     * ## Operation description
+     * ## Request description
      * - You can call this operation to query the execution status and result of an asynchronous video generation task created by calling `CreateVideoTask`.
-     * - Poll the task at an interval of 2 to 5 seconds until the task status changes to `succeeded` or `failed`.
+     * - Poll the task status at an interval of 2 to 5 seconds until the task status changes to `succeeded` or `failed`.
      *
      * @param request - GetVideoTaskResultRequest
      *
@@ -2017,10 +2385,10 @@ class AIDeepSign extends OpenApiClient
     }
 
     /**
-     * Queries the task result of the merged node for invisible watermark embedding and C2PA signing.
+     * Queries the task result of a merged node for invisible watermark embedding and C2PA signing.
      *
      * @remarks
-     * Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.
+     * Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.
      *
      * @param request - GetWatermarkSignTaskResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2063,10 +2431,10 @@ class AIDeepSign extends OpenApiClient
     }
 
     /**
-     * Queries the task result of the merged node for invisible watermark embedding and C2PA signing.
+     * Queries the task result of a merged node for invisible watermark embedding and C2PA signing.
      *
      * @remarks
-     * Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.
+     * Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.
      *
      * @param request - GetWatermarkSignTaskResultRequest
      *
@@ -2084,15 +2452,15 @@ class AIDeepSign extends OpenApiClient
     }
 
     /**
-     * Pauses a batch C2PA trusted signing task for a specified OSS bucket.
+     * Pauses the batch C2PA trusted signing task for a specified OSS bucket.
      *
      * @remarks
-     * ## Operation description
-     * - This operation pauses a batch trusted signing parent task for a bucket that is owned and still controllable by the currently authenticated account.
-     * - The paused state is persisted to the database and remains effective after a service restart.
-     * - If no files have been submitted to the trusted signing service, the task directly enters the `PAUSED` state. If submitted files exist, the task first enters the `PAUSING` state, stops scanning and new submissions, and continues to query the actual results of those files. After all results converge, the task enters the `PAUSED` state.
-     * - Pausing does not interrupt an in-progress individual OSS or trusted signing service invoke, nor does it revoke signatures or metering that have already been completed.
-     * - Invoking this operation repeatedly on a task that is already in the `PAUSING` or `PAUSED` state is idempotent and succeeds.
+     * ## Request description
+     * - This operation pauses the parent batch trusted signing task for a bucket that is owned and controlled by the current authenticated account.
+     * - The paused state is persisted to the database and remains valid after a service restart.
+     * - If no files have been submitted to the trusted signing service, the task directly enters the `PAUSED` state. If files have been submitted, the task first enters the `PAUSING` state, stops scanning and submitting new files, and continues to query the actual results of these files. After all queries converge, the task enters the `PAUSED` state.
+     * - Pausing the task does not interrupt ongoing individual OSS or trusted signing service invocations, nor does it revoke completed signatures or metering.
+     * - If you invoke this operation repeatedly for a task that is already in the `PAUSING` or `PAUSED` state, the operation is idempotent and succeeds.
      * - Tasks in the `SUCCEEDED`, `FAILED`, `CANCELING`, or `CANCELED` state cannot be paused.
      *
      * @param request - PauseC2paBucketSignTaskRequest
@@ -2132,15 +2500,15 @@ class AIDeepSign extends OpenApiClient
     }
 
     /**
-     * Pauses a batch C2PA trusted signing task for a specified OSS bucket.
+     * Pauses the batch C2PA trusted signing task for a specified OSS bucket.
      *
      * @remarks
-     * ## Operation description
-     * - This operation pauses a batch trusted signing parent task for a bucket that is owned and still controllable by the currently authenticated account.
-     * - The paused state is persisted to the database and remains effective after a service restart.
-     * - If no files have been submitted to the trusted signing service, the task directly enters the `PAUSED` state. If submitted files exist, the task first enters the `PAUSING` state, stops scanning and new submissions, and continues to query the actual results of those files. After all results converge, the task enters the `PAUSED` state.
-     * - Pausing does not interrupt an in-progress individual OSS or trusted signing service invoke, nor does it revoke signatures or metering that have already been completed.
-     * - Invoking this operation repeatedly on a task that is already in the `PAUSING` or `PAUSED` state is idempotent and succeeds.
+     * ## Request description
+     * - This operation pauses the parent batch trusted signing task for a bucket that is owned and controlled by the current authenticated account.
+     * - The paused state is persisted to the database and remains valid after a service restart.
+     * - If no files have been submitted to the trusted signing service, the task directly enters the `PAUSED` state. If files have been submitted, the task first enters the `PAUSING` state, stops scanning and submitting new files, and continues to query the actual results of these files. After all queries converge, the task enters the `PAUSED` state.
+     * - Pausing the task does not interrupt ongoing individual OSS or trusted signing service invocations, nor does it revoke completed signatures or metering.
+     * - If you invoke this operation repeatedly for a task that is already in the `PAUSING` or `PAUSED` state, the operation is idempotent and succeeds.
      * - Tasks in the `SUCCEEDED`, `FAILED`, `CANCELING`, or `CANCELED` state cannot be paused.
      *
      * @param request - PauseC2paBucketSignTaskRequest
@@ -2159,15 +2527,15 @@ class AIDeepSign extends OpenApiClient
     }
 
     /**
-     * Resumes a paused or pausing OSS Bucket batch C2PA trusted signing task.
+     * Resumes a paused or pausing batch C2PA trusted signing task for an OSS bucket.
      *
      * @remarks
-     * ## Operation description
-     * - This operation resumes a Bucket batch trusted signing parent task owned by the currently authenticated account.
-     * - After resumption, the task continues execution from the saved scan cursor and per-file stage. It does not rebuild the object list or resubmit trusted signing service tasks that have already been persisted.
-     * - This operation supports resuming from the `PAUSED` or `PAUSING` state. For tasks already in the `PROCESSING` state, repeated calls are idempotent and succeed.
-     * - If the task was previously auto-paused due to failures in shared dependencies such as user OSS, internal OSS, or the trusted signing service, the pause error recorded on the parent task is cleared upon resumption. If the dependencies have not yet recovered, the task may enter the `PAUSING` or `PAUSED` state again with a new reason recorded.
-     * - Before resuming a task that was paused due to permission issues, restore the OSS permissions of `AliyunServiceRoleForAIDeepSign` for the source prefix and output prefix. Otherwise, the task will be auto-paused again.
+     * ## Request description
+     * - This operation resumes a batch trusted signing parent task for a bucket owned by the current authenticated account.
+     * - After resumption, the task continues from the saved scan cursor and file-by-file stage. It does not rebuild the object inventory or resubmit persisted trusted signing service tasks.
+     * - This operation supports resumption from the `PAUSED` or `PAUSING` state. Repeated calls for tasks already in the `PROCESSING` state are idempotent and succeed.
+     * - If the task was previously auto-paused due to shared dependency failures such as user OSS, internal OSS, or the trusted signing service, the pause errors recorded on the parent task are cleared upon resumption. If the dependencies remain unresolved, the task may re-enter the `PAUSING` or `PAUSED` state and record a new cause.
+     * - Before resuming a task paused due to permission issues, restore the OSS permissions of `AliyunServiceRoleForAIDeepSign` for the source and output prefixes. Otherwise, the task will be auto-paused again.
      * - Tasks in the `SUCCEEDED`, `FAILED`, `CANCELING`, or `CANCELED` state cannot be resumed.
      *
      * @param request - ResumeC2paBucketSignTaskRequest
@@ -2207,15 +2575,15 @@ class AIDeepSign extends OpenApiClient
     }
 
     /**
-     * Resumes a paused or pausing OSS Bucket batch C2PA trusted signing task.
+     * Resumes a paused or pausing batch C2PA trusted signing task for an OSS bucket.
      *
      * @remarks
-     * ## Operation description
-     * - This operation resumes a Bucket batch trusted signing parent task owned by the currently authenticated account.
-     * - After resumption, the task continues execution from the saved scan cursor and per-file stage. It does not rebuild the object list or resubmit trusted signing service tasks that have already been persisted.
-     * - This operation supports resuming from the `PAUSED` or `PAUSING` state. For tasks already in the `PROCESSING` state, repeated calls are idempotent and succeed.
-     * - If the task was previously auto-paused due to failures in shared dependencies such as user OSS, internal OSS, or the trusted signing service, the pause error recorded on the parent task is cleared upon resumption. If the dependencies have not yet recovered, the task may enter the `PAUSING` or `PAUSED` state again with a new reason recorded.
-     * - Before resuming a task that was paused due to permission issues, restore the OSS permissions of `AliyunServiceRoleForAIDeepSign` for the source prefix and output prefix. Otherwise, the task will be auto-paused again.
+     * ## Request description
+     * - This operation resumes a batch trusted signing parent task for a bucket owned by the current authenticated account.
+     * - After resumption, the task continues from the saved scan cursor and file-by-file stage. It does not rebuild the object inventory or resubmit persisted trusted signing service tasks.
+     * - This operation supports resumption from the `PAUSED` or `PAUSING` state. Repeated calls for tasks already in the `PROCESSING` state are idempotent and succeed.
+     * - If the task was previously auto-paused due to shared dependency failures such as user OSS, internal OSS, or the trusted signing service, the pause errors recorded on the parent task are cleared upon resumption. If the dependencies remain unresolved, the task may re-enter the `PAUSING` or `PAUSED` state and record a new cause.
+     * - Before resuming a task paused due to permission issues, restore the OSS permissions of `AliyunServiceRoleForAIDeepSign` for the source and output prefixes. Otherwise, the task will be auto-paused again.
      * - Tasks in the `SUCCEEDED`, `FAILED`, `CANCELING`, or `CANCELED` state cannot be resumed.
      *
      * @param request - ResumeC2paBucketSignTaskRequest
