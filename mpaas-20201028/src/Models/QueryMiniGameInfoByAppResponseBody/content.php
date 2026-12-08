@@ -72,7 +72,17 @@ class content extends Model
     /**
      * @var string
      */
+    public $monetizationType;
+
+    /**
+     * @var string
+     */
     public $slogan;
+
+    /**
+     * @var string
+     */
+    public $subType;
 
     /**
      * @var userProfileData
@@ -96,7 +106,9 @@ class content extends Model
         'miniProgramCode' => 'MiniProgramCode',
         'miniProgramId' => 'MiniProgramId',
         'miniProgramName' => 'MiniProgramName',
+        'monetizationType' => 'MonetizationType',
         'slogan' => 'Slogan',
+        'subType' => 'SubType',
         'userProfileData' => 'UserProfileData',
         'version' => 'Version',
     ];
@@ -160,8 +172,16 @@ class content extends Model
             $res['MiniProgramName'] = $this->miniProgramName;
         }
 
+        if (null !== $this->monetizationType) {
+            $res['MonetizationType'] = $this->monetizationType;
+        }
+
         if (null !== $this->slogan) {
             $res['Slogan'] = $this->slogan;
+        }
+
+        if (null !== $this->subType) {
+            $res['SubType'] = $this->subType;
         }
 
         if (null !== $this->userProfileData) {
@@ -231,8 +251,16 @@ class content extends Model
             $model->miniProgramName = $map['MiniProgramName'];
         }
 
+        if (isset($map['MonetizationType'])) {
+            $model->monetizationType = $map['MonetizationType'];
+        }
+
         if (isset($map['Slogan'])) {
             $model->slogan = $map['Slogan'];
+        }
+
+        if (isset($map['SubType'])) {
+            $model->subType = $map['SubType'];
         }
 
         if (isset($map['UserProfileData'])) {

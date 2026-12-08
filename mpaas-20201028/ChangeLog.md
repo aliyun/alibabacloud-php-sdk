@@ -1,3 +1,8 @@
+2026-12-08 Version: 3.6.4
+- Update API QueryMiniGameInfoByApp: add response parameters Body.Content.$.MonetizationType.
+- Update API QueryMiniGameInfoByApp: add response parameters Body.Content.$.SubType.
+
+
 2026-11-19 Version: 3.6.3
 - Generated php 2020-10-28 for mPaaS.
 
