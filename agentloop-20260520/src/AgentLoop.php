@@ -32,6 +32,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateExperimentPlanRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateExperimentPlanResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateExperimentRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateExperimentRunResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateGymRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateGymResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateMultiModalTaskRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateMultiModalTaskResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateOptimizeRunRequest;
@@ -62,6 +64,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteExperimentPlanRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteExperimentPlanResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteExperimentRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteExperimentRunResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteGymRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteGymResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteOptimizeTaskRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteOptimizeTaskResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeletePipelineRequest;
@@ -92,6 +96,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetExperimentPlanRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetExperimentPlanResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetExperimentRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetExperimentRunResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetGymRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetGymResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizeRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizeRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizeTaskRequest;
@@ -102,6 +108,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineStatsRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineStatsResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\InvokeGymActionRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\InvokeGymActionResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListAgentSpacesRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListAgentSpacesResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListAgentSpacesShrinkRequest;
@@ -126,6 +134,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListExperimentPlansRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListExperimentPlansResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListExperimentRunsRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListExperimentRunsResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListGymsRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListGymsResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeRunsRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeRunsResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeTasksRequest;
@@ -176,6 +186,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateExperimentPlanRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateExperimentPlanResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateExperimentRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateExperimentRunResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateGymRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateGymResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateOptimizeRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateOptimizeRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateOptimizeTaskRequest;
@@ -1369,6 +1381,91 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Creates a gym.
+     *
+     * @param request - CreateGymRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateGymResponse
+     *
+     * @param string           $agentSpace
+     * @param CreateGymRequest $request
+     * @param string[]         $headers
+     * @param RuntimeOptions   $runtime
+     *
+     * @return CreateGymResponse
+     */
+    public function createGymWithOptions($agentSpace, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['clientToken'] = $request->clientToken;
+        }
+
+        $body = [];
+        if (null !== $request->config) {
+            @$body['config'] = $request->config;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->gymId) {
+            @$body['gymId'] = $request->gymId;
+        }
+
+        if (null !== $request->type) {
+            @$body['type'] = $request->type;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateGym',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/gyms',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateGymResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a gym.
+     *
+     * @param request - CreateGymRequest
+     *
+     * @returns CreateGymResponse
+     *
+     * @param string           $agentSpace
+     * @param CreateGymRequest $request
+     *
+     * @return CreateGymResponse
+     */
+    public function createGym($agentSpace, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createGymWithOptions($agentSpace, $request, $headers, $runtime);
+    }
+
+    /**
      * Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
      *
      * @param request - CreateMultiModalTaskRequest
@@ -2438,6 +2535,71 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Deletes a gym.
+     *
+     * @param request - DeleteGymRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteGymResponse
+     *
+     * @param string           $agentSpace
+     * @param string           $gymId
+     * @param DeleteGymRequest $request
+     * @param string[]         $headers
+     * @param RuntimeOptions   $runtime
+     *
+     * @return DeleteGymResponse
+     */
+    public function deleteGymWithOptions($agentSpace, $gymId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->force) {
+            @$query['force'] = $request->force;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteGym',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/gyms/' . Url::percentEncode($gymId) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteGymResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a gym.
+     *
+     * @param request - DeleteGymRequest
+     *
+     * @returns DeleteGymResponse
+     *
+     * @param string           $agentSpace
+     * @param string           $gymId
+     * @param DeleteGymRequest $request
+     *
+     * @return DeleteGymResponse
+     */
+    public function deleteGym($agentSpace, $gymId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteGymWithOptions($agentSpace, $gymId, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes an optimization task in a specified AgentSpace.
      *
      * @param request - DeleteOptimizeTaskRequest
@@ -3449,6 +3611,71 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Queries the details of a gym.
+     *
+     * @param request - GetGymRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetGymResponse
+     *
+     * @param string         $agentSpace
+     * @param string         $gymId
+     * @param GetGymRequest  $request
+     * @param string[]       $headers
+     * @param RuntimeOptions $runtime
+     *
+     * @return GetGymResponse
+     */
+    public function getGymWithOptions($agentSpace, $gymId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->includeAssets) {
+            @$query['includeAssets'] = $request->includeAssets;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetGym',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/gyms/' . Url::percentEncode($gymId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetGymResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a gym.
+     *
+     * @param request - GetGymRequest
+     *
+     * @returns GetGymResponse
+     *
+     * @param string        $agentSpace
+     * @param string        $gymId
+     * @param GetGymRequest $request
+     *
+     * @return GetGymResponse
+     */
+    public function getGym($agentSpace, $gymId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getGymWithOptions($agentSpace, $gymId, $request, $headers, $runtime);
+    }
+
+    /**
      * Queries the status, errors, execution progress, type-related results, and artifact references of a specified run.
      *
      * @param request - GetOptimizeRunRequest
@@ -3769,6 +3996,85 @@ class AgentLoop extends OpenApiClient
         $headers = [];
 
         return $this->getPipelineStatsWithOptions($agentSpace, $pipelineName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Triggers a gym action.
+     *
+     * @param request - InvokeGymActionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns InvokeGymActionResponse
+     *
+     * @param string                 $agentSpace
+     * @param string                 $gymId
+     * @param InvokeGymActionRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return InvokeGymActionResponse
+     */
+    public function invokeGymActionWithOptions($agentSpace, $gymId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['clientToken'] = $request->clientToken;
+        }
+
+        $body = [];
+        if (null !== $request->action) {
+            @$body['action'] = $request->action;
+        }
+
+        if (null !== $request->params) {
+            @$body['params'] = $request->params;
+        }
+
+        if (null !== $request->triggerId) {
+            @$body['triggerId'] = $request->triggerId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'InvokeGymAction',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/gyms/' . Url::percentEncode($gymId) . '/actions',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return InvokeGymActionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Triggers a gym action.
+     *
+     * @param request - InvokeGymActionRequest
+     *
+     * @returns InvokeGymActionResponse
+     *
+     * @param string                 $agentSpace
+     * @param string                 $gymId
+     * @param InvokeGymActionRequest $request
+     *
+     * @return InvokeGymActionResponse
+     */
+    public function invokeGymAction($agentSpace, $gymId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->invokeGymActionWithOptions($agentSpace, $gymId, $request, $headers, $runtime);
     }
 
     /**
@@ -4670,6 +4976,89 @@ class AgentLoop extends OpenApiClient
         $headers = [];
 
         return $this->listExperimentRunsWithOptions($agentSpace, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries a list of training gyms.
+     *
+     * @param request - ListGymsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListGymsResponse
+     *
+     * @param string          $agentSpace
+     * @param ListGymsRequest $request
+     * @param string[]        $headers
+     * @param RuntimeOptions  $runtime
+     *
+     * @return ListGymsResponse
+     */
+    public function listGymsWithOptions($agentSpace, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->desiredState) {
+            @$query['desiredState'] = $request->desiredState;
+        }
+
+        if (null !== $request->keyword) {
+            @$query['keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->status) {
+            @$query['status'] = $request->status;
+        }
+
+        if (null !== $request->type) {
+            @$query['type'] = $request->type;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListGyms',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/gyms',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListGymsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries a list of training gyms.
+     *
+     * @param request - ListGymsRequest
+     *
+     * @returns ListGymsResponse
+     *
+     * @param string          $agentSpace
+     * @param ListGymsRequest $request
+     *
+     * @return ListGymsResponse
+     */
+    public function listGyms($agentSpace, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listGymsWithOptions($agentSpace, $request, $headers, $runtime);
     }
 
     /**
@@ -6684,6 +7073,89 @@ class AgentLoop extends OpenApiClient
         $headers = [];
 
         return $this->updateExperimentRunWithOptions($agentSpace, $recordId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates a gym.
+     *
+     * @param request - UpdateGymRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateGymResponse
+     *
+     * @param string           $agentSpace
+     * @param string           $gymId
+     * @param UpdateGymRequest $request
+     * @param string[]         $headers
+     * @param RuntimeOptions   $runtime
+     *
+     * @return UpdateGymResponse
+     */
+    public function updateGymWithOptions($agentSpace, $gymId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['clientToken'] = $request->clientToken;
+        }
+
+        $body = [];
+        if (null !== $request->config) {
+            @$body['config'] = $request->config;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->desiredState) {
+            @$body['desiredState'] = $request->desiredState;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateGym',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/gyms/' . Url::percentEncode($gymId) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateGymResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates a gym.
+     *
+     * @param request - UpdateGymRequest
+     *
+     * @returns UpdateGymResponse
+     *
+     * @param string           $agentSpace
+     * @param string           $gymId
+     * @param UpdateGymRequest $request
+     *
+     * @return UpdateGymResponse
+     */
+    public function updateGym($agentSpace, $gymId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateGymWithOptions($agentSpace, $gymId, $request, $headers, $runtime);
     }
 
     /**
