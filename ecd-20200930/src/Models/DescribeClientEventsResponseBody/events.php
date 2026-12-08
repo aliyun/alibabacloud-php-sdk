@@ -27,6 +27,16 @@ class events extends Model
     /**
      * @var string
      */
+    public $city;
+
+    /**
+     * @var string
+     */
+    public $cityEn;
+
+    /**
+     * @var string
+     */
     public $clientIp;
 
     /**
@@ -132,6 +142,8 @@ class events extends Model
         'aliUid' => 'AliUid',
         'bytesReceived' => 'BytesReceived',
         'bytesSend' => 'BytesSend',
+        'city' => 'City',
+        'cityEn' => 'CityEn',
         'clientIp' => 'ClientIp',
         'clientOS' => 'ClientOS',
         'clientVersion' => 'ClientVersion',
@@ -176,6 +188,14 @@ class events extends Model
 
         if (null !== $this->bytesSend) {
             $res['BytesSend'] = $this->bytesSend;
+        }
+
+        if (null !== $this->city) {
+            $res['City'] = $this->city;
+        }
+
+        if (null !== $this->cityEn) {
+            $res['CityEn'] = $this->cityEn;
         }
 
         if (null !== $this->clientIp) {
@@ -283,6 +303,14 @@ class events extends Model
 
         if (isset($map['BytesSend'])) {
             $model->bytesSend = $map['BytesSend'];
+        }
+
+        if (isset($map['City'])) {
+            $model->city = $map['City'];
+        }
+
+        if (isset($map['CityEn'])) {
+            $model->cityEn = $map['CityEn'];
         }
 
         if (isset($map['ClientIp'])) {
