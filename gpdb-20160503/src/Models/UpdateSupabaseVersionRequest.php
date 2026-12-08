@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class UpdateSupabaseVersionRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $enableMultiTenant;
+
+    /**
      * @var string
      */
     public $minorVersion;
@@ -23,6 +28,7 @@ class UpdateSupabaseVersionRequest extends Model
      */
     public $regionId;
     protected $_name = [
+        'enableMultiTenant' => 'EnableMultiTenant',
         'minorVersion' => 'MinorVersion',
         'projectId' => 'ProjectId',
         'regionId' => 'RegionId',
@@ -36,6 +42,10 @@ class UpdateSupabaseVersionRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->enableMultiTenant) {
+            $res['EnableMultiTenant'] = $this->enableMultiTenant;
+        }
+
         if (null !== $this->minorVersion) {
             $res['MinorVersion'] = $this->minorVersion;
         }
@@ -59,6 +69,10 @@ class UpdateSupabaseVersionRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['EnableMultiTenant'])) {
+            $model->enableMultiTenant = $map['EnableMultiTenant'];
+        }
+
         if (isset($map['MinorVersion'])) {
             $model->minorVersion = $map['MinorVersion'];
         }

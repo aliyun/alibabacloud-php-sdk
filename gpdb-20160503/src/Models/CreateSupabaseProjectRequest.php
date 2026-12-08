@@ -40,6 +40,11 @@ class CreateSupabaseProjectRequest extends Model
     public $diskPerformanceLevel;
 
     /**
+     * @var bool
+     */
+    public $enableMultiTenant;
+
+    /**
      * @var string
      */
     public $engineVersion;
@@ -120,6 +125,7 @@ class CreateSupabaseProjectRequest extends Model
         'clientToken' => 'ClientToken',
         'createOptions' => 'CreateOptions',
         'diskPerformanceLevel' => 'DiskPerformanceLevel',
+        'enableMultiTenant' => 'EnableMultiTenant',
         'engineVersion' => 'EngineVersion',
         'lightweight' => 'Lightweight',
         'payType' => 'PayType',
@@ -170,6 +176,10 @@ class CreateSupabaseProjectRequest extends Model
 
         if (null !== $this->diskPerformanceLevel) {
             $res['DiskPerformanceLevel'] = $this->diskPerformanceLevel;
+        }
+
+        if (null !== $this->enableMultiTenant) {
+            $res['EnableMultiTenant'] = $this->enableMultiTenant;
         }
 
         if (null !== $this->engineVersion) {
@@ -272,6 +282,10 @@ class CreateSupabaseProjectRequest extends Model
 
         if (isset($map['DiskPerformanceLevel'])) {
             $model->diskPerformanceLevel = $map['DiskPerformanceLevel'];
+        }
+
+        if (isset($map['EnableMultiTenant'])) {
+            $model->enableMultiTenant = $map['EnableMultiTenant'];
         }
 
         if (isset($map['EngineVersion'])) {

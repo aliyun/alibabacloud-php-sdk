@@ -44,6 +44,31 @@ class GetSupabaseProjectResponseBody extends Model
     public $diskPerformanceLevel;
 
     /**
+     * @var float
+     */
+    public $elasticMaxCu;
+
+    /**
+     * @var float
+     */
+    public $elasticMinCu;
+
+    /**
+     * @var bool
+     */
+    public $enableDynamicElastic;
+
+    /**
+     * @var bool
+     */
+    public $enableHA;
+
+    /**
+     * @var bool
+     */
+    public $enableMultiTenant;
+
+    /**
      * @var string
      */
     public $engine;
@@ -155,6 +180,11 @@ class GetSupabaseProjectResponseBody extends Model
         'dashboardPassword' => 'DashboardPassword',
         'dashboardUserName' => 'DashboardUserName',
         'diskPerformanceLevel' => 'DiskPerformanceLevel',
+        'elasticMaxCu' => 'ElasticMaxCu',
+        'elasticMinCu' => 'ElasticMinCu',
+        'enableDynamicElastic' => 'EnableDynamicElastic',
+        'enableHA' => 'EnableHA',
+        'enableMultiTenant' => 'EnableMultiTenant',
         'engine' => 'Engine',
         'engineVersion' => 'EngineVersion',
         'eni' => 'Eni',
@@ -212,6 +242,26 @@ class GetSupabaseProjectResponseBody extends Model
 
         if (null !== $this->diskPerformanceLevel) {
             $res['DiskPerformanceLevel'] = $this->diskPerformanceLevel;
+        }
+
+        if (null !== $this->elasticMaxCu) {
+            $res['ElasticMaxCu'] = $this->elasticMaxCu;
+        }
+
+        if (null !== $this->elasticMinCu) {
+            $res['ElasticMinCu'] = $this->elasticMinCu;
+        }
+
+        if (null !== $this->enableDynamicElastic) {
+            $res['EnableDynamicElastic'] = $this->enableDynamicElastic;
+        }
+
+        if (null !== $this->enableHA) {
+            $res['EnableHA'] = $this->enableHA;
+        }
+
+        if (null !== $this->enableMultiTenant) {
+            $res['EnableMultiTenant'] = $this->enableMultiTenant;
         }
 
         if (null !== $this->engine) {
@@ -335,6 +385,26 @@ class GetSupabaseProjectResponseBody extends Model
 
         if (isset($map['DiskPerformanceLevel'])) {
             $model->diskPerformanceLevel = $map['DiskPerformanceLevel'];
+        }
+
+        if (isset($map['ElasticMaxCu'])) {
+            $model->elasticMaxCu = $map['ElasticMaxCu'];
+        }
+
+        if (isset($map['ElasticMinCu'])) {
+            $model->elasticMinCu = $map['ElasticMinCu'];
+        }
+
+        if (isset($map['EnableDynamicElastic'])) {
+            $model->enableDynamicElastic = $map['EnableDynamicElastic'];
+        }
+
+        if (isset($map['EnableHA'])) {
+            $model->enableHA = $map['EnableHA'];
+        }
+
+        if (isset($map['EnableMultiTenant'])) {
+            $model->enableMultiTenant = $map['EnableMultiTenant'];
         }
 
         if (isset($map['Engine'])) {
