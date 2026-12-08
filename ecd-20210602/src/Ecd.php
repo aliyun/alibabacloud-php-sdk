@@ -601,7 +601,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries a list of skills.
+     * Queries the list of skills.
      *
      * @param request - ListSkillsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -660,7 +660,7 @@ class Ecd extends OpenApiClient
     }
 
     /**
-     * Queries a list of skills.
+     * Queries the list of skills.
      *
      * @param request - ListSkillsRequest
      *

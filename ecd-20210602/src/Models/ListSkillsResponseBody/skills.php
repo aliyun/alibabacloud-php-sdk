@@ -51,6 +51,11 @@ class skills extends Model
     public $gmtCreated;
 
     /**
+     * @var bool
+     */
+    public $isBuiltIn;
+
+    /**
      * @var string
      */
     public $skillIconUrl;
@@ -103,6 +108,7 @@ class skills extends Model
         'enable' => 'Enable',
         'envVars' => 'EnvVars',
         'gmtCreated' => 'GmtCreated',
+        'isBuiltIn' => 'IsBuiltIn',
         'skillIconUrl' => 'SkillIconUrl',
         'skillId' => 'SkillId',
         'skillName' => 'SkillName',
@@ -166,6 +172,10 @@ class skills extends Model
 
         if (null !== $this->gmtCreated) {
             $res['GmtCreated'] = $this->gmtCreated;
+        }
+
+        if (null !== $this->isBuiltIn) {
+            $res['IsBuiltIn'] = $this->isBuiltIn;
         }
 
         if (null !== $this->skillIconUrl) {
@@ -264,6 +274,10 @@ class skills extends Model
 
         if (isset($map['GmtCreated'])) {
             $model->gmtCreated = $map['GmtCreated'];
+        }
+
+        if (isset($map['IsBuiltIn'])) {
+            $model->isBuiltIn = $map['IsBuiltIn'];
         }
 
         if (isset($map['SkillIconUrl'])) {

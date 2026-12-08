@@ -1,3 +1,7 @@
+2026-12-08 Version: 1.2.1
+- Update API ListSkills: add response parameters Body.Skills.$.IsBuiltIn.
+
+
 2026-12-03 Version: 1.2.0
 - Support API ListGlobalDesktopRuleRel.
 - Update API ListTenantApp: add request parameters OsType.
