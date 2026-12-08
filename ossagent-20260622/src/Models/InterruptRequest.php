@@ -8,7 +8,12 @@ use AlibabaCloud\Dara\Model;
 
 class InterruptRequest extends Model
 {
+    /**
+     * @var string
+     */
+    public $env;
     protected $_name = [
+        'env' => 'env',
     ];
 
     public function validate()
@@ -18,7 +23,12 @@ class InterruptRequest extends Model
 
     public function toArray($noStream = false)
     {
-        return [];
+        $res = [];
+        if (null !== $this->env) {
+            $res['env'] = $this->env;
+        }
+
+        return $res;
     }
 
     public function toMap($noStream = false)
@@ -28,6 +38,11 @@ class InterruptRequest extends Model
 
     public static function fromMap($map = [])
     {
-        return new self();
+        $model = new self();
+        if (isset($map['env'])) {
+            $model->env = $map['env'];
+        }
+
+        return $model;
     }
 }

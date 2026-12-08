@@ -33,12 +33,18 @@ class ConfirmRequest extends Model
      * @var toolCalls[]
      */
     public $toolCalls;
+
+    /**
+     * @var string
+     */
+    public $env;
     protected $_name = [
         'confirmed' => 'confirmed',
         'phase' => 'phase',
         'reason' => 'reason',
         'sessionId' => 'sessionId',
         'toolCalls' => 'toolCalls',
+        'env' => 'env',
     ];
 
     public function validate()
@@ -79,6 +85,10 @@ class ConfirmRequest extends Model
             }
         }
 
+        if (null !== $this->env) {
+            $res['env'] = $this->env;
+        }
+
         return $res;
     }
 
@@ -115,6 +125,10 @@ class ConfirmRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['env'])) {
+            $model->env = $map['env'];
         }
 
         return $model;

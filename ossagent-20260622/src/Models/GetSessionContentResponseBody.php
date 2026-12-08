@@ -17,16 +17,28 @@ class GetSessionContentResponseBody extends Model
     /**
      * @var string
      */
+    public $contentSync;
+
+    /**
+     * @var string
+     */
     public $requestId;
 
     /**
      * @var string
      */
     public $sessionId;
+
+    /**
+     * @var string
+     */
+    public $status;
     protected $_name = [
         'content' => 'content',
+        'contentSync' => 'contentSync',
         'requestId' => 'requestId',
         'sessionId' => 'sessionId',
+        'status' => 'status',
     ];
 
     public function validate()
@@ -51,12 +63,20 @@ class GetSessionContentResponseBody extends Model
             }
         }
 
+        if (null !== $this->contentSync) {
+            $res['contentSync'] = $this->contentSync;
+        }
+
         if (null !== $this->requestId) {
             $res['requestId'] = $this->requestId;
         }
 
         if (null !== $this->sessionId) {
             $res['sessionId'] = $this->sessionId;
+        }
+
+        if (null !== $this->status) {
+            $res['status'] = $this->status;
         }
 
         return $res;
@@ -81,12 +101,20 @@ class GetSessionContentResponseBody extends Model
             }
         }
 
+        if (isset($map['contentSync'])) {
+            $model->contentSync = $map['contentSync'];
+        }
+
         if (isset($map['requestId'])) {
             $model->requestId = $map['requestId'];
         }
 
         if (isset($map['sessionId'])) {
             $model->sessionId = $map['sessionId'];
+        }
+
+        if (isset($map['status'])) {
+            $model->status = $map['status'];
         }
 
         return $model;

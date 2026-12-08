@@ -10,10 +10,17 @@ use AlibabaCloud\SDK\OssAgent\V20260622\Models\ChatRequest;
 use AlibabaCloud\SDK\OssAgent\V20260622\Models\ChatResponse;
 use AlibabaCloud\SDK\OssAgent\V20260622\Models\ConfirmRequest;
 use AlibabaCloud\SDK\OssAgent\V20260622\Models\ConfirmResponse;
+use AlibabaCloud\SDK\OssAgent\V20260622\Models\GetCreditsQuotaRequest;
+use AlibabaCloud\SDK\OssAgent\V20260622\Models\GetCreditsQuotaResponse;
+use AlibabaCloud\SDK\OssAgent\V20260622\Models\GetCreditsUsageRequest;
+use AlibabaCloud\SDK\OssAgent\V20260622\Models\GetCreditsUsageResponse;
 use AlibabaCloud\SDK\OssAgent\V20260622\Models\GetSessionContentRequest;
 use AlibabaCloud\SDK\OssAgent\V20260622\Models\GetSessionContentResponse;
 use AlibabaCloud\SDK\OssAgent\V20260622\Models\InterruptRequest;
 use AlibabaCloud\SDK\OssAgent\V20260622\Models\InterruptResponse;
+use AlibabaCloud\SDK\OssAgent\V20260622\Models\SetCreditsQuotaRequest;
+use AlibabaCloud\SDK\OssAgent\V20260622\Models\SetCreditsQuotaResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -24,6 +31,9 @@ class OssAgent extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'OssAgent';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('ossagent', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -54,7 +64,7 @@ class OssAgent extends OpenApiClient
     }
 
     /**
-     * Initiates a streaming chat session.
+     * Streams chat messages.
      *
      * @param request - ChatRequest
      * @param headers - map
@@ -71,6 +81,11 @@ class OssAgent extends OpenApiClient
     public function chatWithSSE($request, $headers, $runtime)
     {
         $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['env'] = $request->env;
+        }
+
         $body = [];
         if (null !== $request->messages) {
             @$body['messages'] = $request->messages;
@@ -82,6 +97,7 @@ class OssAgent extends OpenApiClient
 
         $req = new OpenApiRequest([
             'headers' => $headers,
+            'query' => Utils::query($query),
             'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
@@ -113,7 +129,7 @@ class OssAgent extends OpenApiClient
     }
 
     /**
-     * Initiates a streaming chat session.
+     * Streams chat messages.
      *
      * @param request - ChatRequest
      * @param headers - map
@@ -130,6 +146,11 @@ class OssAgent extends OpenApiClient
     public function chatWithOptions($request, $headers, $runtime)
     {
         $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['env'] = $request->env;
+        }
+
         $body = [];
         if (null !== $request->messages) {
             @$body['messages'] = $request->messages;
@@ -141,6 +162,7 @@ class OssAgent extends OpenApiClient
 
         $req = new OpenApiRequest([
             'headers' => $headers,
+            'query' => Utils::query($query),
             'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
@@ -159,7 +181,7 @@ class OssAgent extends OpenApiClient
     }
 
     /**
-     * Initiates a streaming chat session.
+     * Streams chat messages.
      *
      * @param request - ChatRequest
      *
@@ -178,7 +200,7 @@ class OssAgent extends OpenApiClient
     }
 
     /**
-     * Confirms a tool calling operation.
+     * Confirms a tool call.
      *
      * @param request - ConfirmRequest
      * @param headers - map
@@ -195,6 +217,11 @@ class OssAgent extends OpenApiClient
     public function confirmWithSSE($request, $headers, $runtime)
     {
         $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['env'] = $request->env;
+        }
+
         $body = [];
         if (null !== $request->confirmed) {
             @$body['confirmed'] = $request->confirmed;
@@ -218,6 +245,7 @@ class OssAgent extends OpenApiClient
 
         $req = new OpenApiRequest([
             'headers' => $headers,
+            'query' => Utils::query($query),
             'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
@@ -249,7 +277,7 @@ class OssAgent extends OpenApiClient
     }
 
     /**
-     * Confirms a tool calling operation.
+     * Confirms a tool call.
      *
      * @param request - ConfirmRequest
      * @param headers - map
@@ -266,6 +294,11 @@ class OssAgent extends OpenApiClient
     public function confirmWithOptions($request, $headers, $runtime)
     {
         $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['env'] = $request->env;
+        }
+
         $body = [];
         if (null !== $request->confirmed) {
             @$body['confirmed'] = $request->confirmed;
@@ -289,6 +322,7 @@ class OssAgent extends OpenApiClient
 
         $req = new OpenApiRequest([
             'headers' => $headers,
+            'query' => Utils::query($query),
             'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
@@ -307,7 +341,7 @@ class OssAgent extends OpenApiClient
     }
 
     /**
-     * Confirms a tool calling operation.
+     * Confirms a tool call.
      *
      * @param request - ConfirmRequest
      *
@@ -326,7 +360,117 @@ class OssAgent extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a session. You can only query sessions generated by your own account.
+     * Retrieves the monthly Credits usage quota configuration for the Alibaba Cloud account.
+     *
+     * @param request - GetCreditsQuotaRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetCreditsQuotaResponse
+     *
+     * @param GetCreditsQuotaRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetCreditsQuotaResponse
+     */
+    public function getCreditsQuotaWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetCreditsQuota',
+            'version' => '2026-06-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/oss/agent/get_credits_quota.json',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetCreditsQuotaResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the monthly Credits usage quota configuration for the Alibaba Cloud account.
+     *
+     * @param request - GetCreditsQuotaRequest
+     *
+     * @returns GetCreditsQuotaResponse
+     *
+     * @param GetCreditsQuotaRequest $request
+     *
+     * @return GetCreditsQuotaResponse
+     */
+    public function getCreditsQuota($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getCreditsQuotaWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the monthly credits usage of OSS Agent.
+     *
+     * @param request - GetCreditsUsageRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetCreditsUsageResponse
+     *
+     * @param GetCreditsUsageRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetCreditsUsageResponse
+     */
+    public function getCreditsUsageWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetCreditsUsage',
+            'version' => '2026-06-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/oss/agent/get_credits_usage.json',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetCreditsUsageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the monthly credits usage of OSS Agent.
+     *
+     * @param request - GetCreditsUsageRequest
+     *
+     * @returns GetCreditsUsageResponse
+     *
+     * @param GetCreditsUsageRequest $request
+     *
+     * @return GetCreditsUsageResponse
+     */
+    public function getCreditsUsage($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getCreditsUsageWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the detailed content of a session. Only sessions generated by the current account can be queried.
      *
      * @param request - GetSessionContentRequest
      * @param headers - map
@@ -344,6 +488,10 @@ class OssAgent extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->env) {
+            @$query['env'] = $request->env;
+        }
+
         if (null !== $request->sessionId) {
             @$query['sessionId'] = $request->sessionId;
         }
@@ -368,7 +516,7 @@ class OssAgent extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a session. You can only query sessions generated by your own account.
+     * Retrieves the detailed content of a session. Only sessions generated by the current account can be queried.
      *
      * @param request - GetSessionContentRequest
      *
@@ -405,8 +553,14 @@ class OssAgent extends OpenApiClient
     public function interruptWithOptions($sessionId, $request, $headers, $runtime)
     {
         $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['env'] = $request->env;
+        }
+
         $req = new OpenApiRequest([
             'headers' => $headers,
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
             'action' => 'Interrupt',
@@ -441,5 +595,66 @@ class OssAgent extends OpenApiClient
         $headers = [];
 
         return $this->interruptWithOptions($sessionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Sets the monthly Credits usage quota for the Alibaba Cloud account.
+     *
+     * @param request - SetCreditsQuotaRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SetCreditsQuotaResponse
+     *
+     * @param SetCreditsQuotaRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return SetCreditsQuotaResponse
+     */
+    public function setCreditsQuotaWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->quota) {
+            @$body['quota'] = $request->quota;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'SetCreditsQuota',
+            'version' => '2026-06-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/oss/agent/set_credits_quota.json',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return SetCreditsQuotaResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Sets the monthly Credits usage quota for the Alibaba Cloud account.
+     *
+     * @param request - SetCreditsQuotaRequest
+     *
+     * @returns SetCreditsQuotaResponse
+     *
+     * @param SetCreditsQuotaRequest $request
+     *
+     * @return SetCreditsQuotaResponse
+     */
+    public function setCreditsQuota($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->setCreditsQuotaWithOptions($request, $headers, $runtime);
     }
 }

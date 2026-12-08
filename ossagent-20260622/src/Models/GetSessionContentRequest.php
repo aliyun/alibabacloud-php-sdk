@@ -11,8 +11,14 @@ class GetSessionContentRequest extends Model
     /**
      * @var string
      */
+    public $env;
+
+    /**
+     * @var string
+     */
     public $sessionId;
     protected $_name = [
+        'env' => 'env',
         'sessionId' => 'sessionId',
     ];
 
@@ -24,6 +30,10 @@ class GetSessionContentRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->env) {
+            $res['env'] = $this->env;
+        }
+
         if (null !== $this->sessionId) {
             $res['sessionId'] = $this->sessionId;
         }
@@ -39,6 +49,10 @@ class GetSessionContentRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['env'])) {
+            $model->env = $map['env'];
+        }
+
         if (isset($map['sessionId'])) {
             $model->sessionId = $map['sessionId'];
         }

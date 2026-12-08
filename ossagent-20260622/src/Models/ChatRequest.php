@@ -18,9 +18,15 @@ class ChatRequest extends Model
      * @var string
      */
     public $sessionId;
+
+    /**
+     * @var string
+     */
+    public $env;
     protected $_name = [
         'messages' => 'messages',
         'sessionId' => 'sessionId',
+        'env' => 'env',
     ];
 
     public function validate()
@@ -49,6 +55,10 @@ class ChatRequest extends Model
             $res['sessionId'] = $this->sessionId;
         }
 
+        if (null !== $this->env) {
+            $res['env'] = $this->env;
+        }
+
         return $res;
     }
 
@@ -73,6 +83,10 @@ class ChatRequest extends Model
 
         if (isset($map['sessionId'])) {
             $model->sessionId = $map['sessionId'];
+        }
+
+        if (isset($map['env'])) {
+            $model->env = $map['env'];
         }
 
         return $model;
