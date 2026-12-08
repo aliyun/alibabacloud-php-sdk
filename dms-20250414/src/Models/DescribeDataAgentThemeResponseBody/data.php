@@ -34,6 +34,11 @@ class data extends Model
     public $referTo;
 
     /**
+     * @var string[]
+     */
+    public $relatedCustomAgentIds;
+
+    /**
      * @var string
      */
     public $themeFrom;
@@ -58,6 +63,7 @@ class data extends Model
         'description' => 'Description',
         'modifiedAt' => 'ModifiedAt',
         'referTo' => 'ReferTo',
+        'relatedCustomAgentIds' => 'RelatedCustomAgentIds',
         'themeFrom' => 'ThemeFrom',
         'themeId' => 'ThemeId',
         'themeName' => 'ThemeName',
@@ -66,6 +72,9 @@ class data extends Model
 
     public function validate()
     {
+        if (\is_array($this->relatedCustomAgentIds)) {
+            Model::validateArray($this->relatedCustomAgentIds);
+        }
         parent::validate();
     }
 
@@ -90,6 +99,17 @@ class data extends Model
 
         if (null !== $this->referTo) {
             $res['ReferTo'] = $this->referTo;
+        }
+
+        if (null !== $this->relatedCustomAgentIds) {
+            if (\is_array($this->relatedCustomAgentIds)) {
+                $res['RelatedCustomAgentIds'] = [];
+                $n1 = 0;
+                foreach ($this->relatedCustomAgentIds as $item1) {
+                    $res['RelatedCustomAgentIds'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->themeFrom) {
@@ -137,6 +157,17 @@ class data extends Model
 
         if (isset($map['ReferTo'])) {
             $model->referTo = $map['ReferTo'];
+        }
+
+        if (isset($map['RelatedCustomAgentIds'])) {
+            if (!empty($map['RelatedCustomAgentIds'])) {
+                $model->relatedCustomAgentIds = [];
+                $n1 = 0;
+                foreach ($map['RelatedCustomAgentIds'] as $item1) {
+                    $model->relatedCustomAgentIds[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['ThemeFrom'])) {

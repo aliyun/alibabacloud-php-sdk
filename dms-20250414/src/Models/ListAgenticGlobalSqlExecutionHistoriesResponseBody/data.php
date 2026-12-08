@@ -36,6 +36,16 @@ class data extends Model
     /**
      * @var string
      */
+    public $apiId;
+
+    /**
+     * @var string
+     */
+    public $apiName;
+
+    /**
+     * @var string
+     */
     public $catalogUuid;
 
     /**
@@ -113,6 +123,8 @@ class data extends Model
         'actorType' => 'ActorType',
         'affectedRows' => 'AffectedRows',
         'agentOwnerId' => 'AgentOwnerId',
+        'apiId' => 'ApiId',
+        'apiName' => 'ApiName',
         'catalogUuid' => 'CatalogUuid',
         'clientIp' => 'ClientIp',
         'cost' => 'Cost',
@@ -156,6 +168,14 @@ class data extends Model
 
         if (null !== $this->agentOwnerId) {
             $res['AgentOwnerId'] = $this->agentOwnerId;
+        }
+
+        if (null !== $this->apiId) {
+            $res['ApiId'] = $this->apiId;
+        }
+
+        if (null !== $this->apiName) {
+            $res['ApiName'] = $this->apiName;
         }
 
         if (null !== $this->catalogUuid) {
@@ -247,6 +267,14 @@ class data extends Model
 
         if (isset($map['AgentOwnerId'])) {
             $model->agentOwnerId = $map['AgentOwnerId'];
+        }
+
+        if (isset($map['ApiId'])) {
+            $model->apiId = $map['ApiId'];
+        }
+
+        if (isset($map['ApiName'])) {
+            $model->apiName = $map['ApiName'];
         }
 
         if (isset($map['CatalogUuid'])) {
