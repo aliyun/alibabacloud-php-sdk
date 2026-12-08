@@ -6,14 +6,20 @@ namespace AlibabaCloud\SDK\BDRC\V20230808;
 
 use AlibabaCloud\Dara\Models\RuntimeOptions;
 use AlibabaCloud\Dara\Url;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\ArchiveAgentSessionRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\ArchiveAgentSessionResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\CheckRulesRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\CheckRulesResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\CloseBdrcServiceResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\CreateAgentSessionRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\CreateAgentSessionResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\CreateProtectionPolicyRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\CreateProtectionPolicyResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\CreateProtectionPolicyShrinkRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\CreateResourceCategoryRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\CreateResourceCategoryResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\DeleteAgentSessionRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\DeleteAgentSessionResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\DeleteProtectionPolicyRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\DeleteProtectionPolicyResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\DeleteResourceCategoryRequest;
@@ -50,6 +56,12 @@ use AlibabaCloud\SDK\BDRC\V20230808\Models\EnableCheckResourceRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\EnableCheckResourceResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\EnableCrossAccountManagementRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\EnableCrossAccountManagementResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\GenerateAgentFileDownloadLinkRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\GenerateAgentFileDownloadLinkResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\GetAgentSessionRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\GetAgentSessionResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\GetBdrcAgentServiceRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\GetBdrcAgentServiceResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\GetBdrcServiceResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\GetMessageRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\GetMessageResponse;
@@ -57,6 +69,14 @@ use AlibabaCloud\SDK\BDRC\V20230808\Models\GetProtectionPolicyRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\GetProtectionPolicyResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\GetResourceCategoryRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\GetResourceCategoryResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\InterruptAgentSessionRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\InterruptAgentSessionResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\ListAgentEventsRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\ListAgentEventsResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\ListAgentSessionsRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\ListAgentSessionsResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\ListAgentSkillsRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\ListAgentSkillsResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\ListCrossAccountsRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\ListCrossAccountsResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\ListMessagesRequest;
@@ -67,10 +87,20 @@ use AlibabaCloud\SDK\BDRC\V20230808\Models\ListProtectionPolicyApplicationsReque
 use AlibabaCloud\SDK\BDRC\V20230808\Models\ListProtectionPolicyApplicationsResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\ListResourceCategoriesRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\ListResourceCategoriesResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\OpenBdrcAgentServiceRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\OpenBdrcAgentServiceResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\OpenBdrcServiceResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\PrecheckResourceCountRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\PrecheckResourceCountResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\PrecheckResourceCountShrinkRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\SendAgentMessageRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\SendAgentMessageResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\StreamAgentEventsRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\StreamAgentEventsResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\SubmitAgentToolResultRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\SubmitAgentToolResultResponse;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\UpdateAgentSessionRequest;
+use AlibabaCloud\SDK\BDRC\V20230808\Models\UpdateAgentSessionResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\UpdateCrossAccountsRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\UpdateCrossAccountsResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\UpdateCrossAccountsShrinkRequest;
@@ -81,6 +111,7 @@ use AlibabaCloud\SDK\BDRC\V20230808\Models\UpdateResourceCategoryRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\UpdateResourceCategoryResponse;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\UpdateResourcesRequest;
 use AlibabaCloud\SDK\BDRC\V20230808\Models\UpdateResourcesResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -91,12 +122,10 @@ class BDRC extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'BDRC';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
-        $this->_endpointMap = [
-            'cn-shanghai-finance-1' => 'bdrc.cn-shanghai-finance-1.aliyuncs.com',
-            'cn-shanghai' => 'bdrc.cn-shanghai.aliyuncs.com',
-            'ap-southeast-1' => 'bdrc.ap-southeast-1.aliyuncs.com',
-        ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('bdrc', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
     }
@@ -126,7 +155,64 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.
+     * Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.
+     *
+     * @param request - ArchiveAgentSessionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ArchiveAgentSessionResponse
+     *
+     * @param string                     $SessionId
+     * @param ArchiveAgentSessionRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return ArchiveAgentSessionResponse
+     */
+    public function archiveAgentSessionWithOptions($SessionId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'ArchiveAgentSession',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions/' . Url::percentEncode($SessionId) . '/archive',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ArchiveAgentSessionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.
+     *
+     * @param request - ArchiveAgentSessionRequest
+     *
+     * @returns ArchiveAgentSessionResponse
+     *
+     * @param string                     $SessionId
+     * @param ArchiveAgentSessionRequest $request
+     *
+     * @return ArchiveAgentSessionResponse
+     */
+    public function archiveAgentSession($SessionId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->archiveAgentSessionWithOptions($SessionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.
      *
      * @param request - CheckRulesRequest
      * @param headers - map
@@ -172,7 +258,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.
+     * Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.
      *
      * @param request - CheckRulesRequest
      *
@@ -191,7 +277,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Shuts down the Backup and Disaster Recovery Center.
+     * Closes the data disaster recovery center.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -224,7 +310,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Shuts down the Backup and Disaster Recovery Center.
+     * Closes the data disaster recovery center.
      *
      * @returns CloseBdrcServiceResponse
      *
@@ -236,6 +322,71 @@ class BDRC extends OpenApiClient
         $headers = [];
 
         return $this->closeBdrcServiceWithOptions($headers, $runtime);
+    }
+
+    /**
+     * Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.
+     *
+     * @param request - CreateAgentSessionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateAgentSessionResponse
+     *
+     * @param CreateAgentSessionRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return CreateAgentSessionResponse
+     */
+    public function createAgentSessionWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->clientToken) {
+            @$body['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->title) {
+            @$body['Title'] = $request->title;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateAgentSession',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateAgentSessionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.
+     *
+     * @param request - CreateAgentSessionRequest
+     *
+     * @returns CreateAgentSessionResponse
+     *
+     * @param CreateAgentSessionRequest $request
+     *
+     * @return CreateAgentSessionResponse
+     */
+    public function createAgentSession($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createAgentSessionWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -395,6 +546,63 @@ class BDRC extends OpenApiClient
     }
 
     /**
+     * Deletes a specified session and its associated events and file resources. This operation is irreversible.
+     *
+     * @param request - DeleteAgentSessionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteAgentSessionResponse
+     *
+     * @param string                    $SessionId
+     * @param DeleteAgentSessionRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return DeleteAgentSessionResponse
+     */
+    public function deleteAgentSessionWithOptions($SessionId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteAgentSession',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions/' . Url::percentEncode($SessionId) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteAgentSessionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a specified session and its associated events and file resources. This operation is irreversible.
+     *
+     * @param request - DeleteAgentSessionRequest
+     *
+     * @returns DeleteAgentSessionResponse
+     *
+     * @param string                    $SessionId
+     * @param DeleteAgentSessionRequest $request
+     *
+     * @return DeleteAgentSessionResponse
+     */
+    public function deleteAgentSession($SessionId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteAgentSessionWithOptions($SessionId, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes a protection policy.
      *
      * @param request - DeleteProtectionPolicyRequest
@@ -513,7 +721,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Retrieves the check results for data protection rules.
+     * Queries the check results of data protection rules.
      *
      * @param request - DescribeCheckDetailsRequest
      * @param headers - map
@@ -567,7 +775,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Retrieves the check results for data protection rules.
+     * Queries the check results of data protection rules.
      *
      * @param request - DescribeCheckDetailsRequest
      *
@@ -586,7 +794,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Queries statistics on data redundancy types for a cloud service.
+     * Queries statistics information on data redundancy types for cloud services.
      *
      * @param tmpReq - DescribeProductDataRedundancyTypeStatRequest
      * @param headers - map
@@ -642,7 +850,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Queries statistics on data redundancy types for a cloud service.
+     * Queries statistics information on data redundancy types for cloud services.
      *
      * @param request - DescribeProductDataRedundancyTypeStatRequest
      *
@@ -740,10 +948,10 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Queries available regions.
+     * Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.
      *
      * @remarks
-     * BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。
+     * BDRC is a centralized service. This operation is used for features that are related to specific regions.
      *
      * @param request - DescribeRegionsRequest
      * @param headers - map
@@ -779,10 +987,10 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Queries available regions.
+     * Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.
      *
      * @remarks
-     * BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。
+     * BDRC is a centralized service. This operation is used for features that are related to specific regions.
      *
      * @param request - DescribeRegionsRequest
      *
@@ -801,7 +1009,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Query resources.
+     * Queries a list of resources.
      *
      * @param tmpReq - DescribeResourcesRequest
      * @param headers - map
@@ -897,7 +1105,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Query resources.
+     * Queries a list of resources.
      *
      * @param request - DescribeResourcesRequest
      *
@@ -1003,7 +1211,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of an asynchronous task.
+     * Queries the details of an asynchronous task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1037,7 +1245,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of an asynchronous task.
+     * Queries the details of an asynchronous task.
      *
      * @returns DescribeTaskResponse
      *
@@ -1054,7 +1262,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Retrieves asynchronous tasks.
+     * Queries the list of asynchronous tasks.
      *
      * @param request - DescribeTasksRequest
      * @param headers - map
@@ -1108,7 +1316,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Retrieves asynchronous tasks.
+     * Queries the list of asynchronous tasks.
      *
      * @param request - DescribeTasksRequest
      *
@@ -1127,7 +1335,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Lists the most threatened resources.
+     * Queries the list of resources with the most risks.
      *
      * @param tmpReq - DescribeTopRiskyResourcesRequest
      * @param headers - map
@@ -1183,7 +1391,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Lists the most threatened resources.
+     * Queries the list of resources with the most risks.
      *
      * @param request - DescribeTopRiskyResourcesRequest
      *
@@ -1202,7 +1410,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Disables the data protection score for a cloud service.
+     * Disables the data protection scoring for a cloud service.
      *
      * @param request - DisableCheckProductRequest
      * @param headers - map
@@ -1244,7 +1452,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Disables the data protection score for a cloud service.
+     * Disables the data protection scoring for a cloud service.
      *
      * @param request - DisableCheckProductRequest
      *
@@ -1263,7 +1471,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Disables the data protection score for a resource.
+     * Disables the data protection scoring for a resource.
      *
      * @param request - DisableCheckResourceRequest
      * @param headers - map
@@ -1305,7 +1513,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Disables the data protection score for a resource.
+     * Disables the data protection scoring for a resource.
      *
      * @param request - DisableCheckResourceRequest
      *
@@ -1324,7 +1532,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Enables data protection scoring for an Alibaba Cloud service.
+     * Enables the data protection scoring for an Alibaba Cloud service.
      *
      * @param request - EnableCheckProductRequest
      * @param headers - map
@@ -1366,7 +1574,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Enables data protection scoring for an Alibaba Cloud service.
+     * Enables the data protection scoring for an Alibaba Cloud service.
      *
      * @param request - EnableCheckProductRequest
      *
@@ -1385,7 +1593,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Enables data protection scoring for a single resource.
+     * Enables the data protection score for a single resource.
      *
      * @param request - EnableCheckResourceRequest
      * @param headers - map
@@ -1427,7 +1635,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Enables data protection scoring for a single resource.
+     * Enables the data protection score for a single resource.
      *
      * @param request - EnableCheckResourceRequest
      *
@@ -1446,7 +1654,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * 开启跨账号管理.
+     * Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.
      *
      * @param request - EnableCrossAccountManagementRequest
      * @param headers - map
@@ -1482,7 +1690,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * 开启跨账号管理.
+     * Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.
      *
      * @param request - EnableCrossAccountManagementRequest
      *
@@ -1501,7 +1709,182 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Queries the status of the Backup and Disaster Recovery Center.
+     * Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.
+     *
+     * @param request - GenerateAgentFileDownloadLinkRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GenerateAgentFileDownloadLinkResponse
+     *
+     * @param string                               $FileId
+     * @param GenerateAgentFileDownloadLinkRequest $request
+     * @param string[]                             $headers
+     * @param RuntimeOptions                       $runtime
+     *
+     * @return GenerateAgentFileDownloadLinkResponse
+     */
+    public function generateAgentFileDownloadLinkWithOptions($FileId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->sessionId) {
+            @$query['SessionId'] = $request->sessionId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GenerateAgentFileDownloadLink',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/files/' . Url::percentEncode($FileId) . '/generate-download-link',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GenerateAgentFileDownloadLinkResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.
+     *
+     * @param request - GenerateAgentFileDownloadLinkRequest
+     *
+     * @returns GenerateAgentFileDownloadLinkResponse
+     *
+     * @param string                               $FileId
+     * @param GenerateAgentFileDownloadLinkRequest $request
+     *
+     * @return GenerateAgentFileDownloadLinkResponse
+     */
+    public function generateAgentFileDownloadLink($FileId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->generateAgentFileDownloadLinkWithOptions($FileId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.
+     *
+     * @param request - GetAgentSessionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAgentSessionResponse
+     *
+     * @param string                 $SessionId
+     * @param GetAgentSessionRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetAgentSessionResponse
+     */
+    public function getAgentSessionWithOptions($SessionId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetAgentSession',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions/' . Url::percentEncode($SessionId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAgentSessionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.
+     *
+     * @param request - GetAgentSessionRequest
+     *
+     * @returns GetAgentSessionResponse
+     *
+     * @param string                 $SessionId
+     * @param GetAgentSessionRequest $request
+     *
+     * @return GetAgentSessionResponse
+     */
+    public function getAgentSession($SessionId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getAgentSessionWithOptions($SessionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.
+     *
+     * @param request - GetBdrcAgentServiceRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetBdrcAgentServiceResponse
+     *
+     * @param GetBdrcAgentServiceRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return GetBdrcAgentServiceResponse
+     */
+    public function getBdrcAgentServiceWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetBdrcAgentService',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/service',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetBdrcAgentServiceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.
+     *
+     * @param request - GetBdrcAgentServiceRequest
+     *
+     * @returns GetBdrcAgentServiceResponse
+     *
+     * @param GetBdrcAgentServiceRequest $request
+     *
+     * @return GetBdrcAgentServiceResponse
+     */
+    public function getBdrcAgentService($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getBdrcAgentServiceWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the status of the Data Disaster Recovery center.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1534,7 +1917,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Queries the status of the Backup and Disaster Recovery Center.
+     * Queries the status of the Data Disaster Recovery center.
      *
      * @returns GetBdrcServiceResponse
      *
@@ -1724,7 +2107,265 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * 创建跨账号纳管关系.
+     * Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.
+     *
+     * @param request - InterruptAgentSessionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns InterruptAgentSessionResponse
+     *
+     * @param string                       $SessionId
+     * @param InterruptAgentSessionRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return InterruptAgentSessionResponse
+     */
+    public function interruptAgentSessionWithOptions($SessionId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'InterruptAgentSession',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions/' . Url::percentEncode($SessionId) . '/interrupt',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return InterruptAgentSessionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.
+     *
+     * @param request - InterruptAgentSessionRequest
+     *
+     * @returns InterruptAgentSessionResponse
+     *
+     * @param string                       $SessionId
+     * @param InterruptAgentSessionRequest $request
+     *
+     * @return InterruptAgentSessionResponse
+     */
+    public function interruptAgentSession($SessionId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->interruptAgentSessionWithOptions($SessionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.
+     *
+     * @param request - ListAgentEventsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAgentEventsResponse
+     *
+     * @param string                 $SessionId
+     * @param ListAgentEventsRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return ListAgentEventsResponse
+     */
+    public function listAgentEventsWithOptions($SessionId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->order) {
+            @$query['Order'] = $request->order;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAgentEvents',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions/' . Url::percentEncode($SessionId) . '/events',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAgentEventsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.
+     *
+     * @param request - ListAgentEventsRequest
+     *
+     * @returns ListAgentEventsResponse
+     *
+     * @param string                 $SessionId
+     * @param ListAgentEventsRequest $request
+     *
+     * @return ListAgentEventsResponse
+     */
+    public function listAgentEvents($SessionId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listAgentEventsWithOptions($SessionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.
+     *
+     * @param request - ListAgentSessionsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAgentSessionsResponse
+     *
+     * @param ListAgentSessionsRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return ListAgentSessionsResponse
+     */
+    public function listAgentSessionsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAgentSessions',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAgentSessionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.
+     *
+     * @param request - ListAgentSessionsRequest
+     *
+     * @returns ListAgentSessionsResponse
+     *
+     * @param ListAgentSessionsRequest $request
+     *
+     * @return ListAgentSessionsResponse
+     */
+    public function listAgentSessions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listAgentSessionsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.
+     *
+     * @param request - ListAgentSkillsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAgentSkillsResponse
+     *
+     * @param ListAgentSkillsRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return ListAgentSkillsResponse
+     */
+    public function listAgentSkillsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAgentSkills',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/skills',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAgentSkillsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.
+     *
+     * @param request - ListAgentSkillsRequest
+     *
+     * @returns ListAgentSkillsResponse
+     *
+     * @param ListAgentSkillsRequest $request
+     *
+     * @return ListAgentSkillsResponse
+     */
+    public function listAgentSkills($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listAgentSkillsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the list of cross-account management relationships.
      *
      * @param request - ListCrossAccountsRequest
      * @param headers - map
@@ -1786,7 +2427,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * 创建跨账号纳管关系.
+     * Queries the list of cross-account management relationships.
      *
      * @param request - ListCrossAccountsRequest
      *
@@ -1959,7 +2600,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Retrieves the application history of the protection policy.
+     * Retrieves the application history of a protection policy.
      *
      * @param request - ListProtectionPolicyApplicationsRequest
      * @param headers - map
@@ -2022,7 +2663,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Retrieves the application history of the protection policy.
+     * Retrieves the application history of a protection policy.
      *
      * @param request - ListProtectionPolicyApplicationsRequest
      *
@@ -2042,7 +2683,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of resource categories.
+     * Retrieves the list of resource categories.
      *
      * @param request - ListResourceCategoriesRequest
      * @param headers - map
@@ -2092,7 +2733,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of resource categories.
+     * Retrieves the list of resource categories.
      *
      * @param request - ListResourceCategoriesRequest
      *
@@ -2111,7 +2752,62 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Enables the Backup and Disaster Recovery Center.
+     * Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.
+     *
+     * @param request - OpenBdrcAgentServiceRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns OpenBdrcAgentServiceResponse
+     *
+     * @param OpenBdrcAgentServiceRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return OpenBdrcAgentServiceResponse
+     */
+    public function openBdrcAgentServiceWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'OpenBdrcAgentService',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/service/open',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return OpenBdrcAgentServiceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.
+     *
+     * @param request - OpenBdrcAgentServiceRequest
+     *
+     * @returns OpenBdrcAgentServiceResponse
+     *
+     * @param OpenBdrcAgentServiceRequest $request
+     *
+     * @return OpenBdrcAgentServiceResponse
+     */
+    public function openBdrcAgentService($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->openBdrcAgentServiceWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Enables the data disaster recovery center.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2144,7 +2840,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Enables the Backup and Disaster Recovery Center.
+     * Enables the data disaster recovery center.
      *
      * @returns OpenBdrcServiceResponse
      *
@@ -2159,7 +2855,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * 预检查资源数量.
+     * Prechecks the resource count.
      *
      * @param tmpReq - PrecheckResourceCountRequest
      * @param headers - map
@@ -2211,7 +2907,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * 预检查资源数量.
+     * Prechecks the resource count.
      *
      * @param request - PrecheckResourceCountRequest
      *
@@ -2230,7 +2926,327 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * 更新跨账号纳管关系.
+     * Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.
+     *
+     * @param request - SendAgentMessageRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SendAgentMessageResponse
+     *
+     * @param string                  $SessionId
+     * @param SendAgentMessageRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return SendAgentMessageResponse
+     */
+    public function sendAgentMessageWithOptions($SessionId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->message) {
+            @$body['Message'] = $request->message;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'SendAgentMessage',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions/' . Url::percentEncode($SessionId) . '/send-message',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SendAgentMessageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.
+     *
+     * @param request - SendAgentMessageRequest
+     *
+     * @returns SendAgentMessageResponse
+     *
+     * @param string                  $SessionId
+     * @param SendAgentMessageRequest $request
+     *
+     * @return SendAgentMessageResponse
+     */
+    public function sendAgentMessage($SessionId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->sendAgentMessageWithOptions($SessionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).
+     *
+     * @param request - StreamAgentEventsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns StreamAgentEventsResponse
+     *
+     * @param string                   $SessionId
+     * @param StreamAgentEventsRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return StreamAgentEventsResponse
+     */
+    public function streamAgentEventsWithSSE($SessionId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->lastEventId) {
+            @$query['LastEventId'] = $request->lastEventId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'StreamAgentEvents',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions/' . Url::percentEncode($SessionId) . '/events/stream',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+        $sseResp = $this->callSSEApi($params, $req, $runtime);
+
+        foreach ($sseResp as $resp) {
+            if (null !== $resp->event && null !== $resp->event->data) {
+                $data = json_decode($resp->event->data, true);
+
+                yield StreamAgentEventsResponse::fromMap([
+                    'statusCode' => $resp->statusCode,
+                    'headers' => $resp->headers,
+                    'id' => $resp->event->id,
+                    'event' => $resp->event->event,
+                    'body' => $data,
+                ]);
+            }
+        }
+    }
+
+    /**
+     * Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).
+     *
+     * @param request - StreamAgentEventsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns StreamAgentEventsResponse
+     *
+     * @param string                   $SessionId
+     * @param StreamAgentEventsRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return StreamAgentEventsResponse
+     */
+    public function streamAgentEventsWithOptions($SessionId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->lastEventId) {
+            @$query['LastEventId'] = $request->lastEventId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'StreamAgentEvents',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions/' . Url::percentEncode($SessionId) . '/events/stream',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return StreamAgentEventsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).
+     *
+     * @param request - StreamAgentEventsRequest
+     *
+     * @returns StreamAgentEventsResponse
+     *
+     * @param string                   $SessionId
+     * @param StreamAgentEventsRequest $request
+     *
+     * @return StreamAgentEventsResponse
+     */
+    public function streamAgentEvents($SessionId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->streamAgentEventsWithOptions($SessionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.
+     *
+     * @param request - SubmitAgentToolResultRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SubmitAgentToolResultResponse
+     *
+     * @param string                       $SessionId
+     * @param SubmitAgentToolResultRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return SubmitAgentToolResultResponse
+     */
+    public function submitAgentToolResultWithOptions($SessionId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->content) {
+            @$body['Content'] = $request->content;
+        }
+
+        if (null !== $request->customToolUseId) {
+            @$body['CustomToolUseId'] = $request->customToolUseId;
+        }
+
+        if (null !== $request->isError) {
+            @$body['IsError'] = $request->isError;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'SubmitAgentToolResult',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions/' . Url::percentEncode($SessionId) . '/submit-tool-result',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SubmitAgentToolResultResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.
+     *
+     * @param request - SubmitAgentToolResultRequest
+     *
+     * @returns SubmitAgentToolResultResponse
+     *
+     * @param string                       $SessionId
+     * @param SubmitAgentToolResultRequest $request
+     *
+     * @return SubmitAgentToolResultResponse
+     */
+    public function submitAgentToolResult($SessionId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->submitAgentToolResultWithOptions($SessionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.
+     *
+     * @param request - UpdateAgentSessionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateAgentSessionResponse
+     *
+     * @param string                    $SessionId
+     * @param UpdateAgentSessionRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return UpdateAgentSessionResponse
+     */
+    public function updateAgentSessionWithOptions($SessionId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->clientToken) {
+            @$body['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->title) {
+            @$body['Title'] = $request->title;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateAgentSession',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/sessions/' . Url::percentEncode($SessionId) . '',
+            'method' => 'PATCH',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateAgentSessionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.
+     *
+     * @param request - UpdateAgentSessionRequest
+     *
+     * @returns UpdateAgentSessionResponse
+     *
+     * @param string                    $SessionId
+     * @param UpdateAgentSessionRequest $request
+     *
+     * @return UpdateAgentSessionResponse
+     */
+    public function updateAgentSession($SessionId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateAgentSessionWithOptions($SessionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.
      *
      * @param tmpReq - UpdateCrossAccountsRequest
      * @param headers - map
@@ -2286,7 +3302,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * 更新跨账号纳管关系.
+     * Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.
      *
      * @param request - UpdateCrossAccountsRequest
      *
@@ -2390,7 +3406,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Updates a resource category.
+     * Updates a resource categorization.
      *
      * @param request - UpdateResourceCategoryRequest
      * @param headers - map
@@ -2440,7 +3456,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Updates a resource category.
+     * Updates a resource categorization.
      *
      * @param request - UpdateResourceCategoryRequest
      *
@@ -2459,7 +3475,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.
+     * Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.
      *
      * @param request - UpdateResourcesRequest
      * @param headers - map
@@ -2501,7 +3517,7 @@ class BDRC extends OpenApiClient
     }
 
     /**
-     * Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.
+     * Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.
      *
      * @param request - UpdateResourcesRequest
      *
