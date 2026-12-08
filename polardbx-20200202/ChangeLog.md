@@ -1,3 +1,7 @@
+2026-12-08 Version: 3.16.0
+- Support API QueryShow.
+
+
 2026-11-25 Version: 3.15.2
 - Update API DescribeSupabaseInstanceAttribute: add response parameters Body.Data.LatestMinorVersion.
 - Update API DescribeSupabaseInstanceAttribute: add response parameters Body.Data.WebAppsHttpUrl.
