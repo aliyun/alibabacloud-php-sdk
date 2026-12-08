@@ -2216,7 +2216,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Retrieves the detection results of the enhanced audio moderation.
+     * Retrieves the detection results of the enhanced audio moderation service.
      *
      * @param request - VoiceModerationResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2259,7 +2259,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Retrieves the detection results of the enhanced audio moderation.
+     * Retrieves the detection results of the enhanced audio moderation service.
      *
      * @param request - VoiceModerationResultRequest
      *

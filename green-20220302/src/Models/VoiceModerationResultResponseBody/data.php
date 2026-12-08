@@ -5,10 +5,16 @@
 namespace AlibabaCloud\SDK\Green\V20220302\Models\VoiceModerationResultResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Green\V20220302\Models\VoiceModerationResultResponseBody\data\audioSummarys;
 use AlibabaCloud\SDK\Green\V20220302\Models\VoiceModerationResultResponseBody\data\sliceDetails;
 
 class data extends Model
 {
+    /**
+     * @var audioSummarys[]
+     */
+    public $audioSummarys;
+
     /**
      * @var string
      */
@@ -44,6 +50,7 @@ class data extends Model
      */
     public $url;
     protected $_name = [
+        'audioSummarys' => 'AudioSummarys',
         'dataId' => 'DataId',
         'liveId' => 'LiveId',
         'manualTaskId' => 'ManualTaskId',
@@ -55,6 +62,9 @@ class data extends Model
 
     public function validate()
     {
+        if (\is_array($this->audioSummarys)) {
+            Model::validateArray($this->audioSummarys);
+        }
         if (\is_array($this->sliceDetails)) {
             Model::validateArray($this->sliceDetails);
         }
@@ -64,6 +74,17 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->audioSummarys) {
+            if (\is_array($this->audioSummarys)) {
+                $res['AudioSummarys'] = [];
+                $n1 = 0;
+                foreach ($this->audioSummarys as $item1) {
+                    $res['AudioSummarys'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->dataId) {
             $res['DataId'] = $this->dataId;
         }
@@ -110,6 +131,17 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AudioSummarys'])) {
+            if (!empty($map['AudioSummarys'])) {
+                $model->audioSummarys = [];
+                $n1 = 0;
+                foreach ($map['AudioSummarys'] as $item1) {
+                    $model->audioSummarys[$n1] = audioSummarys::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['DataId'])) {
             $model->dataId = $map['DataId'];
         }
