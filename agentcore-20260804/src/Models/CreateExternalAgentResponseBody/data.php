@@ -18,6 +18,16 @@ class data extends Model
     /**
      * @var string
      */
+    public $adoptRuntime;
+
+    /**
+     * @var string
+     */
+    public $adoptionMode;
+
+    /**
+     * @var string
+     */
     public $agentId;
 
     /**
@@ -88,6 +98,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $operatingSystem;
+
+    /**
+     * @var string
+     */
     public $regionId;
 
     /**
@@ -125,6 +140,8 @@ class data extends Model
      */
     public $workspaceId;
     protected $_name = [
+        'adoptRuntime' => 'adoptRuntime',
+        'adoptionMode' => 'adoptionMode',
         'agentId' => 'agentId',
         'configuredSkills' => 'configuredSkills',
         'createMode' => 'createMode',
@@ -139,6 +156,7 @@ class data extends Model
         'model' => 'model',
         'modelSource' => 'modelSource',
         'name' => 'name',
+        'operatingSystem' => 'operatingSystem',
         'regionId' => 'regionId',
         'runtime' => 'runtime',
         'skills' => 'skills',
@@ -178,6 +196,14 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->adoptRuntime) {
+            $res['adoptRuntime'] = $this->adoptRuntime;
+        }
+
+        if (null !== $this->adoptionMode) {
+            $res['adoptionMode'] = $this->adoptionMode;
+        }
+
         if (null !== $this->agentId) {
             $res['agentId'] = $this->agentId;
         }
@@ -241,6 +267,10 @@ class data extends Model
             $res['name'] = $this->name;
         }
 
+        if (null !== $this->operatingSystem) {
+            $res['operatingSystem'] = $this->operatingSystem;
+        }
+
         if (null !== $this->regionId) {
             $res['regionId'] = $this->regionId;
         }
@@ -298,6 +328,14 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['adoptRuntime'])) {
+            $model->adoptRuntime = $map['adoptRuntime'];
+        }
+
+        if (isset($map['adoptionMode'])) {
+            $model->adoptionMode = $map['adoptionMode'];
+        }
+
         if (isset($map['agentId'])) {
             $model->agentId = $map['agentId'];
         }
@@ -359,6 +397,10 @@ class data extends Model
 
         if (isset($map['name'])) {
             $model->name = $map['name'];
+        }
+
+        if (isset($map['operatingSystem'])) {
+            $model->operatingSystem = $map['operatingSystem'];
         }
 
         if (isset($map['regionId'])) {

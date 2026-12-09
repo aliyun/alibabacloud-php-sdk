@@ -11,6 +11,16 @@ class items extends Model
     /**
      * @var string
      */
+    public $adoptRuntime;
+
+    /**
+     * @var string
+     */
+    public $adoptionMode;
+
+    /**
+     * @var string
+     */
     public $agentId;
 
     /**
@@ -63,6 +73,8 @@ class items extends Model
      */
     public $workspaceId;
     protected $_name = [
+        'adoptRuntime' => 'adoptRuntime',
+        'adoptionMode' => 'adoptionMode',
         'agentId' => 'agentId',
         'createMode' => 'createMode',
         'createdAt' => 'createdAt',
@@ -84,6 +96,14 @@ class items extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->adoptRuntime) {
+            $res['adoptRuntime'] = $this->adoptRuntime;
+        }
+
+        if (null !== $this->adoptionMode) {
+            $res['adoptionMode'] = $this->adoptionMode;
+        }
+
         if (null !== $this->agentId) {
             $res['agentId'] = $this->agentId;
         }
@@ -139,6 +159,14 @@ class items extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['adoptRuntime'])) {
+            $model->adoptRuntime = $map['adoptRuntime'];
+        }
+
+        if (isset($map['adoptionMode'])) {
+            $model->adoptionMode = $map['adoptionMode'];
+        }
+
         if (isset($map['agentId'])) {
             $model->agentId = $map['agentId'];
         }

@@ -17,9 +17,15 @@ class networkOptions extends Model
      * @var string
      */
     public $networkType;
+
+    /**
+     * @var string
+     */
+    public $unavailableReasonCode;
     protected $_name = [
         'available' => 'available',
         'networkType' => 'networkType',
+        'unavailableReasonCode' => 'unavailableReasonCode',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class networkOptions extends Model
 
         if (null !== $this->networkType) {
             $res['networkType'] = $this->networkType;
+        }
+
+        if (null !== $this->unavailableReasonCode) {
+            $res['unavailableReasonCode'] = $this->unavailableReasonCode;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class networkOptions extends Model
 
         if (isset($map['networkType'])) {
             $model->networkType = $map['networkType'];
+        }
+
+        if (isset($map['unavailableReasonCode'])) {
+            $model->unavailableReasonCode = $map['unavailableReasonCode'];
         }
 
         return $model;

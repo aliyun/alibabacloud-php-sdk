@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class body extends Model
 {
     /**
+     * @var bool
+     */
+    public $force;
+
+    /**
      * @var string
      */
     public $scope;
@@ -18,6 +23,7 @@ class body extends Model
      */
     public $skillVersion;
     protected $_name = [
+        'force' => 'force',
         'scope' => 'scope',
         'skillVersion' => 'skillVersion',
     ];
@@ -30,6 +36,10 @@ class body extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->force) {
+            $res['force'] = $this->force;
+        }
+
         if (null !== $this->scope) {
             $res['scope'] = $this->scope;
         }
@@ -49,6 +59,10 @@ class body extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['force'])) {
+            $model->force = $map['force'];
+        }
+
         if (isset($map['scope'])) {
             $model->scope = $map['scope'];
         }

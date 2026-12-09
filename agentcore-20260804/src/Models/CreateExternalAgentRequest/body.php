@@ -16,6 +16,16 @@ class body extends Model
     /**
      * @var string
      */
+    public $adoptRuntime;
+
+    /**
+     * @var string
+     */
+    public $adoptionMode;
+
+    /**
+     * @var string
+     */
     public $description;
 
     /**
@@ -44,6 +54,11 @@ class body extends Model
     public $name;
 
     /**
+     * @var string
+     */
+    public $operatingSystem;
+
+    /**
      * @var skills[]
      */
     public $skills;
@@ -58,12 +73,15 @@ class body extends Model
      */
     public $tools;
     protected $_name = [
+        'adoptRuntime' => 'adoptRuntime',
+        'adoptionMode' => 'adoptionMode',
         'description' => 'description',
         'environment' => 'environment',
         'instruction' => 'instruction',
         'model' => 'model',
         'modelSource' => 'modelSource',
         'name' => 'name',
+        'operatingSystem' => 'operatingSystem',
         'skills' => 'skills',
         'template' => 'template',
         'tools' => 'tools',
@@ -92,6 +110,14 @@ class body extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->adoptRuntime) {
+            $res['adoptRuntime'] = $this->adoptRuntime;
+        }
+
+        if (null !== $this->adoptionMode) {
+            $res['adoptionMode'] = $this->adoptionMode;
+        }
+
         if (null !== $this->description) {
             $res['description'] = $this->description;
         }
@@ -114,6 +140,10 @@ class body extends Model
 
         if (null !== $this->name) {
             $res['name'] = $this->name;
+        }
+
+        if (null !== $this->operatingSystem) {
+            $res['operatingSystem'] = $this->operatingSystem;
         }
 
         if (null !== $this->skills) {
@@ -153,6 +183,14 @@ class body extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['adoptRuntime'])) {
+            $model->adoptRuntime = $map['adoptRuntime'];
+        }
+
+        if (isset($map['adoptionMode'])) {
+            $model->adoptionMode = $map['adoptionMode'];
+        }
+
         if (isset($map['description'])) {
             $model->description = $map['description'];
         }
@@ -175,6 +213,10 @@ class body extends Model
 
         if (isset($map['name'])) {
             $model->name = $map['name'];
+        }
+
+        if (isset($map['operatingSystem'])) {
+            $model->operatingSystem = $map['operatingSystem'];
         }
 
         if (isset($map['skills'])) {
