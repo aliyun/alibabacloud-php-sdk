@@ -35,6 +35,11 @@ class queues extends Model
     public $environments;
 
     /**
+     * @var bool
+     */
+    public $exclusive;
+
+    /**
      * @var int
      */
     public $gpuMachineNum;
@@ -119,6 +124,7 @@ class queues extends Model
         'creator' => 'creator',
         'description' => 'description',
         'environments' => 'environments',
+        'exclusive' => 'exclusive',
         'gpuMachineNum' => 'gpuMachineNum',
         'gpuSpec' => 'gpuSpec',
         'instanceId' => 'instanceId',
@@ -186,6 +192,10 @@ class queues extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->exclusive) {
+            $res['exclusive'] = $this->exclusive;
         }
 
         if (null !== $this->gpuMachineNum) {
@@ -302,6 +312,10 @@ class queues extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['exclusive'])) {
+            $model->exclusive = $map['exclusive'];
         }
 
         if (isset($map['gpuMachineNum'])) {

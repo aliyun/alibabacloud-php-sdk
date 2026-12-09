@@ -14,6 +14,11 @@ class resourceSpec extends Model
     public $cu;
 
     /**
+     * @var bool
+     */
+    public $exclusive;
+
+    /**
      * @var int
      */
     public $gpu;
@@ -27,11 +32,18 @@ class resourceSpec extends Model
      * @var int
      */
     public $maxCu;
+
+    /**
+     * @var int
+     */
+    public $minCu;
     protected $_name = [
         'cu' => 'cu',
+        'exclusive' => 'exclusive',
         'gpu' => 'gpu',
         'gpuMachineNum' => 'gpuMachineNum',
         'maxCu' => 'maxCu',
+        'minCu' => 'minCu',
     ];
 
     public function validate()
@@ -46,6 +58,10 @@ class resourceSpec extends Model
             $res['cu'] = $this->cu;
         }
 
+        if (null !== $this->exclusive) {
+            $res['exclusive'] = $this->exclusive;
+        }
+
         if (null !== $this->gpu) {
             $res['gpu'] = $this->gpu;
         }
@@ -56,6 +72,10 @@ class resourceSpec extends Model
 
         if (null !== $this->maxCu) {
             $res['maxCu'] = $this->maxCu;
+        }
+
+        if (null !== $this->minCu) {
+            $res['minCu'] = $this->minCu;
         }
 
         return $res;
@@ -73,6 +93,10 @@ class resourceSpec extends Model
             $model->cu = $map['cu'];
         }
 
+        if (isset($map['exclusive'])) {
+            $model->exclusive = $map['exclusive'];
+        }
+
         if (isset($map['gpu'])) {
             $model->gpu = $map['gpu'];
         }
@@ -83,6 +107,10 @@ class resourceSpec extends Model
 
         if (isset($map['maxCu'])) {
             $model->maxCu = $map['maxCu'];
+        }
+
+        if (isset($map['minCu'])) {
+            $model->minCu = $map['minCu'];
         }
 
         return $model;
