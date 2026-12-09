@@ -26,6 +26,11 @@ class productInfo extends Model
     /**
      * @var string
      */
+    public $chipType;
+
+    /**
+     * @var string
+     */
     public $drReplicationMode;
 
     /**
@@ -76,6 +81,7 @@ class productInfo extends Model
         'adaptiveElasticity' => 'adaptiveElasticity',
         'autoScaling' => 'autoScaling',
         'capacityType' => 'capacityType',
+        'chipType' => 'chipType',
         'drReplicationMode' => 'drReplicationMode',
         'maxDelayTime' => 'maxDelayTime',
         'messageRetentionTime' => 'messageRetentionTime',
@@ -106,6 +112,10 @@ class productInfo extends Model
 
         if (null !== $this->capacityType) {
             $res['capacityType'] = $this->capacityType;
+        }
+
+        if (null !== $this->chipType) {
+            $res['chipType'] = $this->chipType;
         }
 
         if (null !== $this->drReplicationMode) {
@@ -169,6 +179,10 @@ class productInfo extends Model
 
         if (isset($map['capacityType'])) {
             $model->capacityType = $map['capacityType'];
+        }
+
+        if (isset($map['chipType'])) {
+            $model->chipType = $map['chipType'];
         }
 
         if (isset($map['drReplicationMode'])) {

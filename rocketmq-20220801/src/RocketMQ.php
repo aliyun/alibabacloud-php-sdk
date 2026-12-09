@@ -10,8 +10,6 @@ use AlibabaCloud\SDK\RocketMQ\V20220801\Models\AddDisasterRecoveryItemRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\AddDisasterRecoveryItemResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ChangeResourceGroupRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ChangeResourceGroupResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateAgentConversationRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateAgentConversationResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateConsumerGroupRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateConsumerGroupResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateDisasterRecoveryPlanRequest;
@@ -20,16 +18,12 @@ use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateInstanceAccountRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateInstanceAccountResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateInstanceAclRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateInstanceAclResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateInstanceInspectionRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateInstanceInspectionResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateInstanceIpWhitelistRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateInstanceIpWhitelistResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateInstanceRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateInstanceResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateTopicRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\CreateTopicResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteAgentConversationRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteAgentConversationResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteConsumerGroupResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteConsumerGroupSubscriptionRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteConsumerGroupSubscriptionResponse;
@@ -38,8 +32,6 @@ use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteDisasterRecoveryPlanRespons
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteInstanceAccountResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteInstanceAclRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteInstanceAclResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteInstanceInspectionRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteInstanceInspectionResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteInstanceIpWhitelistRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteInstanceIpWhitelistResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\DeleteInstanceIpWhitelistShrinkRequest;
@@ -49,12 +41,6 @@ use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ExecuteMigrationOperationRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ExecuteMigrationOperationResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\FinishMigrationStageRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\FinishMigrationStageResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetAgentConversationEventsRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetAgentConversationEventsResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetAgentConversationRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetAgentConversationResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetAgentConversationTimelineRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetAgentConversationTimelineResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetConsumerGroupLagRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetConsumerGroupLagResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetConsumerGroupResponse;
@@ -68,12 +54,6 @@ use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceAccountRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceAccountResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceAclRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceAclResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceInspectionReportRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceInspectionReportResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceInspectionRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceInspectionResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceInspectionRunRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceInspectionRunResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceIpWhitelistRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceIpWhitelistResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetInstanceIpWhitelistShrinkRequest;
@@ -82,8 +62,6 @@ use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetMessageDetailResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetTopicResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetTraceRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\GetTraceResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListAgentConversationsRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListAgentConversationsResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListAvailableZonesResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListConsumerConnectionsRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListConsumerConnectionsResponse;
@@ -97,18 +75,10 @@ use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListDisasterRecoveryItemsRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListDisasterRecoveryItemsResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListDisasterRecoveryPlansRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListDisasterRecoveryPlansResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInspectionTemplatesRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInspectionTemplatesResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceAccountRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceAccountResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceAclRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceAclResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceInspectionResourcesRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceInspectionResourcesResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceInspectionRunsRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceInspectionRunsResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceInspectionsRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceInspectionsResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceIpWhitelistRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstanceIpWhitelistResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListInstancesRequest;
@@ -134,27 +104,13 @@ use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListTracesRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ListTracesResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ResetConsumeOffsetRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\ResetConsumeOffsetResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\RespondAgentConversationActionRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\RespondAgentConversationActionResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\RunInstanceInspectionRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\RunInstanceInspectionResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\SendAgentConversationMessageRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\SendAgentConversationMessageResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\StartDisasterRecoveryItemResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\SteerAgentConversationRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\SteerAgentConversationResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\StopAgentConversationRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\StopAgentConversationResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\StopDisasterRecoveryItemResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\SyncDisasterRecoveryCheckpointResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\TagResourcesRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\TagResourcesResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UntagResourcesRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UntagResourcesResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateAgentConversationRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateAgentConversationResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateAgentConversationShareScopeRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateAgentConversationShareScopeResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateConsumerGroupRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateConsumerGroupResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateDisasterRecoveryItemRequest;
@@ -165,18 +121,15 @@ use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateInstanceAccountRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateInstanceAccountResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateInstanceAclRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateInstanceAclResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateInstanceInspectionRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateInstanceInspectionResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateInstanceRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateInstanceResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateTopicRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UpdateTopicResponse;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UploadAgentConversationLogRequest;
-use AlibabaCloud\SDK\RocketMQ\V20220801\Models\UploadAgentConversationLogResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\VerifyConsumeMessageRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\VerifyConsumeMessageResponse;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\VerifySendMessageRequest;
 use AlibabaCloud\SDK\RocketMQ\V20220801\Models\VerifySendMessageResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -187,6 +140,9 @@ class RocketMQ extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'RocketMQ';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->_endpointMap = [
             'cn-guangzhou' => 'rocketmq.cn-guangzhou.aliyuncs.com	',
@@ -356,75 +312,6 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * 创建 Agent 诊断会话.
-     *
-     * @param request - CreateAgentConversationRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns CreateAgentConversationResponse
-     *
-     * @param CreateAgentConversationRequest $request
-     * @param string[]                       $headers
-     * @param RuntimeOptions                 $runtime
-     *
-     * @return CreateAgentConversationResponse
-     */
-    public function createAgentConversationWithOptions($request, $headers, $runtime)
-    {
-        $request->validate();
-        $body = [];
-        if (null !== $request->clientToken) {
-            @$body['clientToken'] = $request->clientToken;
-        }
-
-        if (null !== $request->initialMessage) {
-            @$body['initialMessage'] = $request->initialMessage;
-        }
-
-        if (null !== $request->title) {
-            @$body['title'] = $request->title;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'CreateAgentConversation',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return CreateAgentConversationResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 创建 Agent 诊断会话.
-     *
-     * @param request - CreateAgentConversationRequest
-     *
-     * @returns CreateAgentConversationResponse
-     *
-     * @param CreateAgentConversationRequest $request
-     *
-     * @return CreateAgentConversationResponse
-     */
-    public function createAgentConversation($request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->createAgentConversationWithOptions($request, $headers, $runtime);
-    }
-
-    /**
      * Creates a consumer group (ConsumerGroup) for ApsaraMQ for RocketMQ. A consumer group is a load balancing group in ApsaraMQ for RocketMQ that contains multiple consumers with consistent consumption behavior. Consumers must subscribe to related topics by specifying a consumer group to implement message subscription.
      *
      * @remarks
@@ -522,6 +409,14 @@ class RocketMQ extends OpenApiClient
     /**
      * Creates a backup plan.
      *
+     * @remarks
+     * Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.
+     * ## Preparations before invoking
+     * - Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see https://www.aliyun.com/product/eventbridge. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.
+     * - Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.
+     * - Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+     * After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.
+     *
      * @param request - CreateDisasterRecoveryPlanRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -584,6 +479,14 @@ class RocketMQ extends OpenApiClient
     /**
      * Creates a backup plan.
      *
+     * @remarks
+     * Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.
+     * ## Preparations before invoking
+     * - Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see https://www.aliyun.com/product/eventbridge. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.
+     * - Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.
+     * - Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+     * After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.
+     *
      * @param request - CreateDisasterRecoveryPlanRequest
      *
      * @returns CreateDisasterRecoveryPlanResponse
@@ -604,7 +507,7 @@ class RocketMQ extends OpenApiClient
      * Creates an ApsaraMQ for RocketMQ 5.x series instance.
      *
      * @remarks
-     * >Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.
+     * >Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.
      *
      * @param request - CreateInstanceRequest
      * @param headers - map
@@ -715,7 +618,7 @@ class RocketMQ extends OpenApiClient
      * Creates an ApsaraMQ for RocketMQ 5.x series instance.
      *
      * @remarks
-     * >Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.
+     * >Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.
      *
      * @param request - CreateInstanceRequest
      *
@@ -886,87 +789,6 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * 创建实例巡检配置.
-     *
-     * @param request - CreateInstanceInspectionRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns CreateInstanceInspectionResponse
-     *
-     * @param string                          $instanceId
-     * @param CreateInstanceInspectionRequest $request
-     * @param string[]                        $headers
-     * @param RuntimeOptions                  $runtime
-     *
-     * @return CreateInstanceInspectionResponse
-     */
-    public function createInstanceInspectionWithOptions($instanceId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->regionId) {
-            @$query['regionId'] = $request->regionId;
-        }
-
-        $body = [];
-        if (null !== $request->clientToken) {
-            @$body['clientToken'] = $request->clientToken;
-        }
-
-        if (null !== $request->items) {
-            @$body['items'] = $request->items;
-        }
-
-        if (null !== $request->resourceScope) {
-            @$body['resourceScope'] = $request->resourceScope;
-        }
-
-        if (null !== $request->schedule) {
-            @$body['schedule'] = $request->schedule;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'CreateInstanceInspection',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/monitoring/instance-inspections/' . Url::percentEncode($instanceId) . '',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return CreateInstanceInspectionResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 创建实例巡检配置.
-     *
-     * @param request - CreateInstanceInspectionRequest
-     *
-     * @returns CreateInstanceInspectionResponse
-     *
-     * @param string                          $instanceId
-     * @param CreateInstanceInspectionRequest $request
-     *
-     * @return CreateInstanceInspectionResponse
-     */
-    public function createInstanceInspection($instanceId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->createInstanceInspectionWithOptions($instanceId, $request, $headers, $runtime);
-    }
-
-    /**
      * Creates an IP address whitelist for access control.
      *
      * @param request - CreateInstanceIpWhitelistRequest
@@ -1107,63 +929,6 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * 删除 Agent 诊断会话.
-     *
-     * @param request - DeleteAgentConversationRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns DeleteAgentConversationResponse
-     *
-     * @param string                         $conversationId
-     * @param DeleteAgentConversationRequest $request
-     * @param string[]                       $headers
-     * @param RuntimeOptions                 $runtime
-     *
-     * @return DeleteAgentConversationResponse
-     */
-    public function deleteAgentConversationWithOptions($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-        ]);
-        $params = new Params([
-            'action' => 'DeleteAgentConversation',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '',
-            'method' => 'DELETE',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return DeleteAgentConversationResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 删除 Agent 诊断会话.
-     *
-     * @param request - DeleteAgentConversationRequest
-     *
-     * @returns DeleteAgentConversationResponse
-     *
-     * @param string                         $conversationId
-     * @param DeleteAgentConversationRequest $request
-     *
-     * @return DeleteAgentConversationResponse
-     */
-    public function deleteAgentConversation($conversationId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->deleteAgentConversationWithOptions($conversationId, $request, $headers, $runtime);
-    }
-
-    /**
      * Deletes a specified consumer group.
      *
      * @remarks
@@ -1225,7 +990,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Deletes the subscription of a consumer group.
+     * Deletes a consumer group subscription.
      *
      * @param request - DeleteConsumerGroupSubscriptionRequest
      * @param headers - map
@@ -1277,7 +1042,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Deletes the subscription of a consumer group.
+     * Deletes a consumer group subscription.
      *
      * @param request - DeleteConsumerGroupSubscriptionRequest
      *
@@ -1405,9 +1170,9 @@ class RocketMQ extends OpenApiClient
      * Releases an instance.
      *
      * @remarks
-     * > API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-     * *   After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.
-     * *   This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.
+     * >Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
+     * - An instance cannot be recovered after it is deleted. Proceed with caution.
+     * - This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1444,9 +1209,9 @@ class RocketMQ extends OpenApiClient
      * Releases an instance.
      *
      * @remarks
-     * > API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-     * *   After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.
-     * *   This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.
+     * >Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
+     * - An instance cannot be recovered after it is deleted. Proceed with caution.
+     * - This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.
      *
      * @returns DeleteInstanceResponse
      *
@@ -1516,7 +1281,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Deletes the permissions of a specified account for a specified resource in a specified instance.
+     * Revokes the permissions of a specified account for specified resources under a specified instance.
      *
      * @param request - DeleteInstanceAclRequest
      * @param headers - map
@@ -1564,7 +1329,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Deletes the permissions of a specified account for a specified resource in a specified instance.
+     * Revokes the permissions of a specified account for specified resources under a specified instance.
      *
      * @param request - DeleteInstanceAclRequest
      *
@@ -1585,70 +1350,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * 关闭实例巡检配置.
-     *
-     * @param request - DeleteInstanceInspectionRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns DeleteInstanceInspectionResponse
-     *
-     * @param string                          $instanceId
-     * @param DeleteInstanceInspectionRequest $request
-     * @param string[]                        $headers
-     * @param RuntimeOptions                  $runtime
-     *
-     * @return DeleteInstanceInspectionResponse
-     */
-    public function deleteInstanceInspectionWithOptions($instanceId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->regionId) {
-            @$query['regionId'] = $request->regionId;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'DeleteInstanceInspection',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/monitoring/instance-inspections/' . Url::percentEncode($instanceId) . '',
-            'method' => 'DELETE',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return DeleteInstanceInspectionResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 关闭实例巡检配置.
-     *
-     * @param request - DeleteInstanceInspectionRequest
-     *
-     * @returns DeleteInstanceInspectionResponse
-     *
-     * @param string                          $instanceId
-     * @param DeleteInstanceInspectionRequest $request
-     *
-     * @return DeleteInstanceInspectionResponse
-     */
-    public function deleteInstanceInspection($instanceId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->deleteInstanceInspectionWithOptions($instanceId, $request, $headers, $runtime);
-    }
-
-    /**
-     * Deletes a specified global IP whitelist under a specified instance.
+     * Deletes a specified global IP whitelist for a specified instance.
      *
      * @param tmpReq - DeleteInstanceIpWhitelistRequest
      * @param headers - map
@@ -1701,7 +1403,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Deletes a specified global IP whitelist under a specified instance.
+     * Deletes a specified global IP whitelist for a specified instance.
      *
      * @param request - DeleteInstanceIpWhitelistRequest
      *
@@ -1780,7 +1482,17 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Performs a specified operation on a specified migration task.
+     * Executes a specified operation on a specified migration task.
+     *
+     * @remarks
+     * Executes a specified migration operation on a specified migration task.
+     * ## Preparations
+     * - The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.
+     * - The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.
+     * - stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.
+     * - operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.
+     * - Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.
+     * - instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.
      *
      * @param request - ExecuteMigrationOperationRequest
      * @param headers - map
@@ -1831,7 +1543,17 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Performs a specified operation on a specified migration task.
+     * Executes a specified operation on a specified migration task.
+     *
+     * @remarks
+     * Executes a specified migration operation on a specified migration task.
+     * ## Preparations
+     * - The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.
+     * - The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.
+     * - stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.
+     * - operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.
+     * - Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.
+     * - instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.
      *
      * @param request - ExecuteMigrationOperationRequest
      *
@@ -1918,250 +1640,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * 查询 Agent 诊断会话详情.
-     *
-     * @param request - GetAgentConversationRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns GetAgentConversationResponse
-     *
-     * @param string                      $conversationId
-     * @param GetAgentConversationRequest $request
-     * @param string[]                    $headers
-     * @param RuntimeOptions              $runtime
-     *
-     * @return GetAgentConversationResponse
-     */
-    public function getAgentConversationWithOptions($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-        ]);
-        $params = new Params([
-            'action' => 'GetAgentConversation',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return GetAgentConversationResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 查询 Agent 诊断会话详情.
-     *
-     * @param request - GetAgentConversationRequest
-     *
-     * @returns GetAgentConversationResponse
-     *
-     * @param string                      $conversationId
-     * @param GetAgentConversationRequest $request
-     *
-     * @return GetAgentConversationResponse
-     */
-    public function getAgentConversation($conversationId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->getAgentConversationWithOptions($conversationId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 订阅 Agent 诊断会话事件.
-     *
-     * @param request - GetAgentConversationEventsRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns GetAgentConversationEventsResponse
-     *
-     * @param string                            $conversationId
-     * @param GetAgentConversationEventsRequest $request
-     * @param string[]                          $headers
-     * @param RuntimeOptions                    $runtime
-     *
-     * @return GetAgentConversationEventsResponse
-     */
-    public function getAgentConversationEventsWithSSE($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->after) {
-            @$query['after'] = $request->after;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'GetAgentConversationEvents',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '/events',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'string',
-        ]);
-        $sseResp = $this->callSSEApi($params, $req, $runtime);
-
-        foreach ($sseResp as $resp) {
-            if (null !== $resp->event && null !== $resp->event->data) {
-                $data = $resp->event->data;
-
-                yield GetAgentConversationEventsResponse::fromMap([
-                    'statusCode' => $resp->statusCode,
-                    'headers' => $resp->headers,
-                    'id' => $resp->event->id,
-                    'event' => $resp->event->event,
-                    'body' => $data,
-                ]);
-            }
-        }
-    }
-
-    /**
-     * 订阅 Agent 诊断会话事件.
-     *
-     * @param request - GetAgentConversationEventsRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns GetAgentConversationEventsResponse
-     *
-     * @param string                            $conversationId
-     * @param GetAgentConversationEventsRequest $request
-     * @param string[]                          $headers
-     * @param RuntimeOptions                    $runtime
-     *
-     * @return GetAgentConversationEventsResponse
-     */
-    public function getAgentConversationEventsWithOptions($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->after) {
-            @$query['after'] = $request->after;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'GetAgentConversationEvents',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '/events',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'string',
-        ]);
-
-        return GetAgentConversationEventsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 订阅 Agent 诊断会话事件.
-     *
-     * @param request - GetAgentConversationEventsRequest
-     *
-     * @returns GetAgentConversationEventsResponse
-     *
-     * @param string                            $conversationId
-     * @param GetAgentConversationEventsRequest $request
-     *
-     * @return GetAgentConversationEventsResponse
-     */
-    public function getAgentConversationEvents($conversationId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->getAgentConversationEventsWithOptions($conversationId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 查询 Agent 诊断会话时间线
-     *
-     * @param request - GetAgentConversationTimelineRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns GetAgentConversationTimelineResponse
-     *
-     * @param string                              $conversationId
-     * @param GetAgentConversationTimelineRequest $request
-     * @param string[]                            $headers
-     * @param RuntimeOptions                      $runtime
-     *
-     * @return GetAgentConversationTimelineResponse
-     */
-    public function getAgentConversationTimelineWithOptions($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->after) {
-            @$query['after'] = $request->after;
-        }
-
-        if (null !== $request->includeImageData) {
-            @$query['includeImageData'] = $request->includeImageData;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'GetAgentConversationTimeline',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '/timeline',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return GetAgentConversationTimelineResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 查询 Agent 诊断会话时间线
-     *
-     * @param request - GetAgentConversationTimelineRequest
-     *
-     * @returns GetAgentConversationTimelineResponse
-     *
-     * @param string                              $conversationId
-     * @param GetAgentConversationTimelineRequest $request
-     *
-     * @return GetAgentConversationTimelineResponse
-     */
-    public function getAgentConversationTimeline($conversationId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->getAgentConversationTimelineWithOptions($conversationId, $request, $headers, $runtime);
-    }
-
-    /**
-     * Queries the time range in which a consumer offset can be reset for a topic.
+     * Queries the resettable time range for a topic.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2197,7 +1676,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Queries the time range in which a consumer offset can be reset for a topic.
+     * Queries the resettable time range for a topic.
      *
      * @returns GetConsumeTimespanResponse
      *
@@ -2344,7 +1823,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Queries the subscriptions of a consumer group.
+     * Queries the details of the subscription relationship for a consumer group, including information such as client distribution.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2380,7 +1859,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Queries the subscriptions of a consumer group.
+     * Queries the details of the subscription relationship for a consumer group, including information such as client distribution.
      *
      * @returns GetConsumerGroupSubscriptionResponse
      *
@@ -2520,7 +1999,7 @@ class RocketMQ extends OpenApiClient
      * Queries the details of a backup plan.
      *
      * @remarks
-     * Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.
+     * Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2557,7 +2036,7 @@ class RocketMQ extends OpenApiClient
      * Queries the details of a backup plan.
      *
      * @remarks
-     * Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.
+     * Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.
      *
      * @returns GetDisasterRecoveryPlanResponse
      *
@@ -2577,7 +2056,7 @@ class RocketMQ extends OpenApiClient
      * Retrieves the details of a specified instance.
      *
      * @remarks
-     * >Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice>
+     * >Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2614,7 +2093,7 @@ class RocketMQ extends OpenApiClient
      * Retrieves the details of a specified instance.
      *
      * @remarks
-     * >Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice>
+     * >Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
      *
      * @returns GetInstanceResponse
      *
@@ -2760,191 +2239,6 @@ class RocketMQ extends OpenApiClient
         $headers = [];
 
         return $this->getInstanceAclWithOptions($instanceId, $username, $request, $headers, $runtime);
-    }
-
-    /**
-     * 查询实例巡检配置.
-     *
-     * @param request - GetInstanceInspectionRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns GetInstanceInspectionResponse
-     *
-     * @param string                       $instanceId
-     * @param GetInstanceInspectionRequest $request
-     * @param string[]                     $headers
-     * @param RuntimeOptions               $runtime
-     *
-     * @return GetInstanceInspectionResponse
-     */
-    public function getInstanceInspectionWithOptions($instanceId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->regionId) {
-            @$query['regionId'] = $request->regionId;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'GetInstanceInspection',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/monitoring/instance-inspections/' . Url::percentEncode($instanceId) . '',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return GetInstanceInspectionResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 查询实例巡检配置.
-     *
-     * @param request - GetInstanceInspectionRequest
-     *
-     * @returns GetInstanceInspectionResponse
-     *
-     * @param string                       $instanceId
-     * @param GetInstanceInspectionRequest $request
-     *
-     * @return GetInstanceInspectionResponse
-     */
-    public function getInstanceInspection($instanceId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->getInstanceInspectionWithOptions($instanceId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 查询实例风险诊断报告.
-     *
-     * @param request - GetInstanceInspectionReportRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns GetInstanceInspectionReportResponse
-     *
-     * @param string                             $reportId
-     * @param GetInstanceInspectionReportRequest $request
-     * @param string[]                           $headers
-     * @param RuntimeOptions                     $runtime
-     *
-     * @return GetInstanceInspectionReportResponse
-     */
-    public function getInstanceInspectionReportWithOptions($reportId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-        ]);
-        $params = new Params([
-            'action' => 'GetInstanceInspectionReport',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/monitoring/instance-inspections/reports/' . Url::percentEncode($reportId) . '',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return GetInstanceInspectionReportResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 查询实例风险诊断报告.
-     *
-     * @param request - GetInstanceInspectionReportRequest
-     *
-     * @returns GetInstanceInspectionReportResponse
-     *
-     * @param string                             $reportId
-     * @param GetInstanceInspectionReportRequest $request
-     *
-     * @return GetInstanceInspectionReportResponse
-     */
-    public function getInstanceInspectionReport($reportId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->getInstanceInspectionReportWithOptions($reportId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 查询实例巡检结果.
-     *
-     * @param request - GetInstanceInspectionRunRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns GetInstanceInspectionRunResponse
-     *
-     * @param string                          $instanceId
-     * @param string                          $runId
-     * @param GetInstanceInspectionRunRequest $request
-     * @param string[]                        $headers
-     * @param RuntimeOptions                  $runtime
-     *
-     * @return GetInstanceInspectionRunResponse
-     */
-    public function getInstanceInspectionRunWithOptions($instanceId, $runId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->regionId) {
-            @$query['regionId'] = $request->regionId;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'GetInstanceInspectionRun',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/monitoring/instance-inspections/' . Url::percentEncode($instanceId) . '/runs/' . Url::percentEncode($runId) . '',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return GetInstanceInspectionRunResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 查询实例巡检结果.
-     *
-     * @param request - GetInstanceInspectionRunRequest
-     *
-     * @returns GetInstanceInspectionRunResponse
-     *
-     * @param string                          $instanceId
-     * @param string                          $runId
-     * @param GetInstanceInspectionRunRequest $request
-     *
-     * @return GetInstanceInspectionRunResponse
-     */
-    public function getInstanceInspectionRun($instanceId, $runId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->getInstanceInspectionRunWithOptions($instanceId, $runId, $request, $headers, $runtime);
     }
 
     /**
@@ -3125,7 +2419,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Retrieves the message trace for a specified message in a specified topic.
+     * Retrieves the message trace of a specified message in a specified topic.
      *
      * @param request - GetTraceRequest
      * @param headers - map
@@ -3174,7 +2468,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Retrieves the message trace for a specified message in a specified topic.
+     * Retrieves the message trace of a specified message in a specified topic.
      *
      * @param request - GetTraceRequest
      *
@@ -3193,79 +2487,6 @@ class RocketMQ extends OpenApiClient
         $headers = [];
 
         return $this->getTraceWithOptions($instanceId, $topicName, $messageId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 查询 Agent 诊断会话列表.
-     *
-     * @param request - ListAgentConversationsRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns ListAgentConversationsResponse
-     *
-     * @param ListAgentConversationsRequest $request
-     * @param string[]                      $headers
-     * @param RuntimeOptions                $runtime
-     *
-     * @return ListAgentConversationsResponse
-     */
-    public function listAgentConversationsWithOptions($request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->maxResults) {
-            @$query['maxResults'] = $request->maxResults;
-        }
-
-        if (null !== $request->nextToken) {
-            @$query['nextToken'] = $request->nextToken;
-        }
-
-        if (null !== $request->purpose) {
-            @$query['purpose'] = $request->purpose;
-        }
-
-        if (null !== $request->q) {
-            @$query['q'] = $request->q;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'ListAgentConversations',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return ListAgentConversationsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 查询 Agent 诊断会话列表.
-     *
-     * @param request - ListAgentConversationsRequest
-     *
-     * @returns ListAgentConversationsResponse
-     *
-     * @param ListAgentConversationsRequest $request
-     *
-     * @return ListAgentConversationsResponse
-     */
-    public function listAgentConversations($request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->listAgentConversationsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3528,10 +2749,11 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Queries the list of consumer offset synchronization checkpoints.
+     * Queries the consumer offset synchronization list.
      *
      * @remarks
-     * Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.
+     * Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+     * The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.
      *
      * @param request - ListDisasterRecoveryCheckpointsRequest
      * @param headers - map
@@ -3587,10 +2809,11 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Queries the list of consumer offset synchronization checkpoints.
+     * Queries the consumer offset synchronization list.
      *
      * @remarks
-     * Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.
+     * Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+     * The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.
      *
      * @param request - ListDisasterRecoveryCheckpointsRequest
      *
@@ -3759,75 +2982,6 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * 查询巡检模板列表.
-     *
-     * @param request - ListInspectionTemplatesRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns ListInspectionTemplatesResponse
-     *
-     * @param ListInspectionTemplatesRequest $request
-     * @param string[]                       $headers
-     * @param RuntimeOptions                 $runtime
-     *
-     * @return ListInspectionTemplatesResponse
-     */
-    public function listInspectionTemplatesWithOptions($request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->maxResults) {
-            @$query['maxResults'] = $request->maxResults;
-        }
-
-        if (null !== $request->nextToken) {
-            @$query['nextToken'] = $request->nextToken;
-        }
-
-        if (null !== $request->regionId) {
-            @$query['regionId'] = $request->regionId;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'ListInspectionTemplates',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/monitoring/templates',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return ListInspectionTemplatesResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 查询巡检模板列表.
-     *
-     * @param request - ListInspectionTemplatesRequest
-     *
-     * @returns ListInspectionTemplatesResponse
-     *
-     * @param ListInspectionTemplatesRequest $request
-     *
-     * @return ListInspectionTemplatesResponse
-     */
-    public function listInspectionTemplates($request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->listInspectionTemplatesWithOptions($request, $headers, $runtime);
-    }
-
-    /**
      * Retrieves the access accounts for a specified instance.
      *
      * @param request - ListInstanceAccountRequest
@@ -3975,253 +3129,6 @@ class RocketMQ extends OpenApiClient
         $headers = [];
 
         return $this->listInstanceAclWithOptions($instanceId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 查询巡检项关联资源.
-     *
-     * @param request - ListInstanceInspectionResourcesRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns ListInstanceInspectionResourcesResponse
-     *
-     * @param string                                 $instanceId
-     * @param ListInstanceInspectionResourcesRequest $request
-     * @param string[]                               $headers
-     * @param RuntimeOptions                         $runtime
-     *
-     * @return ListInstanceInspectionResourcesResponse
-     */
-    public function listInstanceInspectionResourcesWithOptions($instanceId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->maxResults) {
-            @$query['maxResults'] = $request->maxResults;
-        }
-
-        if (null !== $request->nextToken) {
-            @$query['nextToken'] = $request->nextToken;
-        }
-
-        if (null !== $request->regionId) {
-            @$query['regionId'] = $request->regionId;
-        }
-
-        if (null !== $request->runId) {
-            @$query['runId'] = $request->runId;
-        }
-
-        if (null !== $request->templateCode) {
-            @$query['templateCode'] = $request->templateCode;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'ListInstanceInspectionResources',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/monitoring/instance-inspections/' . Url::percentEncode($instanceId) . '/resources',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return ListInstanceInspectionResourcesResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 查询巡检项关联资源.
-     *
-     * @param request - ListInstanceInspectionResourcesRequest
-     *
-     * @returns ListInstanceInspectionResourcesResponse
-     *
-     * @param string                                 $instanceId
-     * @param ListInstanceInspectionResourcesRequest $request
-     *
-     * @return ListInstanceInspectionResourcesResponse
-     */
-    public function listInstanceInspectionResources($instanceId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->listInstanceInspectionResourcesWithOptions($instanceId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 查询实例巡检历史.
-     *
-     * @param request - ListInstanceInspectionRunsRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns ListInstanceInspectionRunsResponse
-     *
-     * @param string                            $instanceId
-     * @param ListInstanceInspectionRunsRequest $request
-     * @param string[]                          $headers
-     * @param RuntimeOptions                    $runtime
-     *
-     * @return ListInstanceInspectionRunsResponse
-     */
-    public function listInstanceInspectionRunsWithOptions($instanceId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->endTime) {
-            @$query['endTime'] = $request->endTime;
-        }
-
-        if (null !== $request->maxResults) {
-            @$query['maxResults'] = $request->maxResults;
-        }
-
-        if (null !== $request->nextToken) {
-            @$query['nextToken'] = $request->nextToken;
-        }
-
-        if (null !== $request->regionId) {
-            @$query['regionId'] = $request->regionId;
-        }
-
-        if (null !== $request->reportStatus) {
-            @$query['reportStatus'] = $request->reportStatus;
-        }
-
-        if (null !== $request->result) {
-            @$query['result'] = $request->result;
-        }
-
-        if (null !== $request->sortBy) {
-            @$query['sortBy'] = $request->sortBy;
-        }
-
-        if (null !== $request->startTime) {
-            @$query['startTime'] = $request->startTime;
-        }
-
-        if (null !== $request->status) {
-            @$query['status'] = $request->status;
-        }
-
-        if (null !== $request->templateCode) {
-            @$query['templateCode'] = $request->templateCode;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'ListInstanceInspectionRuns',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/monitoring/instance-inspections/' . Url::percentEncode($instanceId) . '/runs',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return ListInstanceInspectionRunsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 查询实例巡检历史.
-     *
-     * @param request - ListInstanceInspectionRunsRequest
-     *
-     * @returns ListInstanceInspectionRunsResponse
-     *
-     * @param string                            $instanceId
-     * @param ListInstanceInspectionRunsRequest $request
-     *
-     * @return ListInstanceInspectionRunsResponse
-     */
-    public function listInstanceInspectionRuns($instanceId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->listInstanceInspectionRunsWithOptions($instanceId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 分页查询已配置的实例诊断；仅返回配置摘要
-     *
-     * @param request - ListInstanceInspectionsRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns ListInstanceInspectionsResponse
-     *
-     * @param ListInstanceInspectionsRequest $request
-     * @param string[]                       $headers
-     * @param RuntimeOptions                 $runtime
-     *
-     * @return ListInstanceInspectionsResponse
-     */
-    public function listInstanceInspectionsWithOptions($request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->maxResults) {
-            @$query['maxResults'] = $request->maxResults;
-        }
-
-        if (null !== $request->nextToken) {
-            @$query['nextToken'] = $request->nextToken;
-        }
-
-        if (null !== $request->regionId) {
-            @$query['regionId'] = $request->regionId;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'ListInstanceInspections',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/monitoring/instance-inspections',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return ListInstanceInspectionsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 分页查询已配置的实例诊断；仅返回配置摘要
-     *
-     * @param request - ListInstanceInspectionsRequest
-     *
-     * @returns ListInstanceInspectionsResponse
-     *
-     * @param ListInstanceInspectionsRequest $request
-     *
-     * @return ListInstanceInspectionsResponse
-     */
-    public function listInstanceInspections($request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->listInstanceInspectionsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -4486,7 +3393,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Query Monitoring Items List.
+     * Queries monitoring metrics.
      *
      * @param request - ListMetricMetaRequest
      * @param headers - map
@@ -4532,7 +3439,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Query Monitoring Items List.
+     * Queries monitoring metrics.
      *
      * @param request - ListMetricMetaRequest
      *
@@ -4650,7 +3557,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Queries the list of migration tasks.
+     * Queries migration tasks.
      *
      * @param request - ListMigrationsRequest
      * @param headers - map
@@ -4708,7 +3615,7 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * Queries the list of migration tasks.
+     * Queries migration tasks.
      *
      * @param request - ListMigrationsRequest
      *
@@ -5154,312 +4061,17 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * 响应 Agent 诊断交互.
-     *
-     * @param request - RespondAgentConversationActionRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns RespondAgentConversationActionResponse
-     *
-     * @param string                                $conversationId
-     * @param string                                $actionId
-     * @param RespondAgentConversationActionRequest $request
-     * @param string[]                              $headers
-     * @param RuntimeOptions                        $runtime
-     *
-     * @return RespondAgentConversationActionResponse
-     */
-    public function respondAgentConversationActionWithOptions($conversationId, $actionId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $body = [];
-        if (null !== $request->answers) {
-            @$body['answers'] = $request->answers;
-        }
-
-        if (null !== $request->decision) {
-            @$body['decision'] = $request->decision;
-        }
-
-        if (null !== $request->note) {
-            @$body['note'] = $request->note;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'RespondAgentConversationAction',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '/actions/' . Url::percentEncode($actionId) . '/respond',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return RespondAgentConversationActionResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 响应 Agent 诊断交互.
-     *
-     * @param request - RespondAgentConversationActionRequest
-     *
-     * @returns RespondAgentConversationActionResponse
-     *
-     * @param string                                $conversationId
-     * @param string                                $actionId
-     * @param RespondAgentConversationActionRequest $request
-     *
-     * @return RespondAgentConversationActionResponse
-     */
-    public function respondAgentConversationAction($conversationId, $actionId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->respondAgentConversationActionWithOptions($conversationId, $actionId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 立即执行实例巡检
-     *
-     * @param request - RunInstanceInspectionRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns RunInstanceInspectionResponse
-     *
-     * @param string                       $instanceId
-     * @param RunInstanceInspectionRequest $request
-     * @param string[]                     $headers
-     * @param RuntimeOptions               $runtime
-     *
-     * @return RunInstanceInspectionResponse
-     */
-    public function runInstanceInspectionWithOptions($instanceId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->regionId) {
-            @$query['regionId'] = $request->regionId;
-        }
-
-        $body = [];
-        if (null !== $request->clientToken) {
-            @$body['clientToken'] = $request->clientToken;
-        }
-
-        if (null !== $request->itemOverrides) {
-            @$body['itemOverrides'] = $request->itemOverrides;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'RunInstanceInspection',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/monitoring/instance-inspections/' . Url::percentEncode($instanceId) . '/runs',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return RunInstanceInspectionResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 立即执行实例巡检
-     *
-     * @param request - RunInstanceInspectionRequest
-     *
-     * @returns RunInstanceInspectionResponse
-     *
-     * @param string                       $instanceId
-     * @param RunInstanceInspectionRequest $request
-     *
-     * @return RunInstanceInspectionResponse
-     */
-    public function runInstanceInspection($instanceId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->runInstanceInspectionWithOptions($instanceId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 发送 Agent 诊断消息.
-     *
-     * @param request - SendAgentConversationMessageRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns SendAgentConversationMessageResponse
-     *
-     * @param string                              $conversationId
-     * @param SendAgentConversationMessageRequest $request
-     * @param string[]                            $headers
-     * @param RuntimeOptions                      $runtime
-     *
-     * @return SendAgentConversationMessageResponse
-     */
-    public function sendAgentConversationMessageWithSSE($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $body = [];
-        if (null !== $request->attachments) {
-            @$body['attachments'] = $request->attachments;
-        }
-
-        if (null !== $request->clientContext) {
-            @$body['clientContext'] = $request->clientContext;
-        }
-
-        if (null !== $request->images) {
-            @$body['images'] = $request->images;
-        }
-
-        if (null !== $request->message) {
-            @$body['message'] = $request->message;
-        }
-
-        if (null !== $request->messageType) {
-            @$body['messageType'] = $request->messageType;
-        }
-
-        if (null !== $request->ticketRequestId) {
-            @$body['ticketRequestId'] = $request->ticketRequestId;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'SendAgentConversationMessage',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '/messages',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'string',
-        ]);
-        $sseResp = $this->callSSEApi($params, $req, $runtime);
-
-        foreach ($sseResp as $resp) {
-            if (null !== $resp->event && null !== $resp->event->data) {
-                $data = $resp->event->data;
-
-                yield SendAgentConversationMessageResponse::fromMap([
-                    'statusCode' => $resp->statusCode,
-                    'headers' => $resp->headers,
-                    'id' => $resp->event->id,
-                    'event' => $resp->event->event,
-                    'body' => $data,
-                ]);
-            }
-        }
-    }
-
-    /**
-     * 发送 Agent 诊断消息.
-     *
-     * @param request - SendAgentConversationMessageRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns SendAgentConversationMessageResponse
-     *
-     * @param string                              $conversationId
-     * @param SendAgentConversationMessageRequest $request
-     * @param string[]                            $headers
-     * @param RuntimeOptions                      $runtime
-     *
-     * @return SendAgentConversationMessageResponse
-     */
-    public function sendAgentConversationMessageWithOptions($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $body = [];
-        if (null !== $request->attachments) {
-            @$body['attachments'] = $request->attachments;
-        }
-
-        if (null !== $request->clientContext) {
-            @$body['clientContext'] = $request->clientContext;
-        }
-
-        if (null !== $request->images) {
-            @$body['images'] = $request->images;
-        }
-
-        if (null !== $request->message) {
-            @$body['message'] = $request->message;
-        }
-
-        if (null !== $request->messageType) {
-            @$body['messageType'] = $request->messageType;
-        }
-
-        if (null !== $request->ticketRequestId) {
-            @$body['ticketRequestId'] = $request->ticketRequestId;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'SendAgentConversationMessage',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '/messages',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'string',
-        ]);
-
-        return SendAgentConversationMessageResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 发送 Agent 诊断消息.
-     *
-     * @param request - SendAgentConversationMessageRequest
-     *
-     * @returns SendAgentConversationMessageResponse
-     *
-     * @param string                              $conversationId
-     * @param SendAgentConversationMessageRequest $request
-     *
-     * @return SendAgentConversationMessageResponse
-     */
-    public function sendAgentConversationMessage($conversationId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->sendAgentConversationMessageWithOptions($conversationId, $request, $headers, $runtime);
-    }
-
-    /**
      * Starts a topic mapping of a Global Replicator task.
+     *
+     * @remarks
+     * 启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。
+     * ## 调用前准备
+     * 调用前需完成以下步骤，并保证资源状态可用：
+     * 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+     * 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。
+     * 3. 调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。
+     * 4. 备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+     * 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5496,6 +4108,16 @@ class RocketMQ extends OpenApiClient
     /**
      * Starts a topic mapping of a Global Replicator task.
      *
+     * @remarks
+     * 启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。
+     * ## 调用前准备
+     * 调用前需完成以下步骤，并保证资源状态可用：
+     * 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+     * 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。
+     * 3. 调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。
+     * 4. 备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+     * 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。
+     *
      * @returns StartDisasterRecoveryItemResponse
      *
      * @param string $planId
@@ -5509,130 +4131,6 @@ class RocketMQ extends OpenApiClient
         $headers = [];
 
         return $this->startDisasterRecoveryItemWithOptions($planId, $itemId, $headers, $runtime);
-    }
-
-    /**
-     * 引导 Agent 诊断会话执行.
-     *
-     * @param request - SteerAgentConversationRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns SteerAgentConversationResponse
-     *
-     * @param string                        $conversationId
-     * @param SteerAgentConversationRequest $request
-     * @param string[]                      $headers
-     * @param RuntimeOptions                $runtime
-     *
-     * @return SteerAgentConversationResponse
-     */
-    public function steerAgentConversationWithOptions($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $body = [];
-        if (null !== $request->commandId) {
-            @$body['commandId'] = $request->commandId;
-        }
-
-        if (null !== $request->message) {
-            @$body['message'] = $request->message;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'SteerAgentConversation',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '/actions/steer',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return SteerAgentConversationResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 引导 Agent 诊断会话执行.
-     *
-     * @param request - SteerAgentConversationRequest
-     *
-     * @returns SteerAgentConversationResponse
-     *
-     * @param string                        $conversationId
-     * @param SteerAgentConversationRequest $request
-     *
-     * @return SteerAgentConversationResponse
-     */
-    public function steerAgentConversation($conversationId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->steerAgentConversationWithOptions($conversationId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 停止 Agent 诊断会话执行.
-     *
-     * @param request - StopAgentConversationRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns StopAgentConversationResponse
-     *
-     * @param string                       $conversationId
-     * @param StopAgentConversationRequest $request
-     * @param string[]                     $headers
-     * @param RuntimeOptions               $runtime
-     *
-     * @return StopAgentConversationResponse
-     */
-    public function stopAgentConversationWithOptions($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-        ]);
-        $params = new Params([
-            'action' => 'StopAgentConversation',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '/actions/stop',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return StopAgentConversationResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 停止 Agent 诊断会话执行.
-     *
-     * @param request - StopAgentConversationRequest
-     *
-     * @returns StopAgentConversationResponse
-     *
-     * @param string                       $conversationId
-     * @param StopAgentConversationRequest $request
-     *
-     * @return StopAgentConversationResponse
-     */
-    public function stopAgentConversation($conversationId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->stopAgentConversationWithOptions($conversationId, $request, $headers, $runtime);
     }
 
     /**
@@ -5691,6 +4189,16 @@ class RocketMQ extends OpenApiClient
     /**
      * Synchronize Disaster Recovery Plan Consumption Progress.
      *
+     * @remarks
+     * 将指定消费进度检查点同步到目标实例。
+     * ## 调用前准备
+     * 调用前需完成以下链路，并保证相关资源未被删除：
+     * 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+     * 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。
+     * 3. 调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。
+     * 4. 调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+     * 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。
+     *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -5726,6 +4234,16 @@ class RocketMQ extends OpenApiClient
 
     /**
      * Synchronize Disaster Recovery Plan Consumption Progress.
+     *
+     * @remarks
+     * 将指定消费进度检查点同步到目标实例。
+     * ## 调用前准备
+     * 调用前需完成以下链路，并保证相关资源未被删除：
+     * 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+     * 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。
+     * 3. 调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。
+     * 4. 调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+     * 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。
      *
      * @returns SyncDisasterRecoveryCheckpointResponse
      *
@@ -5894,136 +4412,6 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * 重命名 Agent 诊断会话.
-     *
-     * @param request - UpdateAgentConversationRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns UpdateAgentConversationResponse
-     *
-     * @param string                         $conversationId
-     * @param UpdateAgentConversationRequest $request
-     * @param string[]                       $headers
-     * @param RuntimeOptions                 $runtime
-     *
-     * @return UpdateAgentConversationResponse
-     */
-    public function updateAgentConversationWithOptions($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $body = [];
-        if (null !== $request->clientToken) {
-            @$body['clientToken'] = $request->clientToken;
-        }
-
-        if (null !== $request->title) {
-            @$body['title'] = $request->title;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'UpdateAgentConversation',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '',
-            'method' => 'PATCH',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return UpdateAgentConversationResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 重命名 Agent 诊断会话.
-     *
-     * @param request - UpdateAgentConversationRequest
-     *
-     * @returns UpdateAgentConversationResponse
-     *
-     * @param string                         $conversationId
-     * @param UpdateAgentConversationRequest $request
-     *
-     * @return UpdateAgentConversationResponse
-     */
-    public function updateAgentConversation($conversationId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->updateAgentConversationWithOptions($conversationId, $request, $headers, $runtime);
-    }
-
-    /**
-     * 更新 Agent 诊断会话分享范围.
-     *
-     * @param request - UpdateAgentConversationShareScopeRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns UpdateAgentConversationShareScopeResponse
-     *
-     * @param string                                   $conversationId
-     * @param UpdateAgentConversationShareScopeRequest $request
-     * @param string[]                                 $headers
-     * @param RuntimeOptions                           $runtime
-     *
-     * @return UpdateAgentConversationShareScopeResponse
-     */
-    public function updateAgentConversationShareScopeWithOptions($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $body = [];
-        if (null !== $request->shareScope) {
-            @$body['shareScope'] = $request->shareScope;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'UpdateAgentConversationShareScope',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '/share-scope',
-            'method' => 'PUT',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return UpdateAgentConversationShareScopeResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 更新 Agent 诊断会话分享范围.
-     *
-     * @param request - UpdateAgentConversationShareScopeRequest
-     *
-     * @returns UpdateAgentConversationShareScopeResponse
-     *
-     * @param string                                   $conversationId
-     * @param UpdateAgentConversationShareScopeRequest $request
-     *
-     * @return UpdateAgentConversationShareScopeResponse
-     */
-    public function updateAgentConversationShareScope($conversationId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->updateAgentConversationShareScopeWithOptions($conversationId, $request, $headers, $runtime);
-    }
-
-    /**
      * Updates the basic information and consumption retry policy of a consumer group.
      *
      * @remarks
@@ -6109,6 +4497,9 @@ class RocketMQ extends OpenApiClient
     /**
      * Updates a topic mapping in a global message backup plan.
      *
+     * @remarks
+     * 更新备份计划中的备份映射任务（例如主题映射列表）。
+     *
      * @param request - UpdateDisasterRecoveryItemRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6152,6 +4543,9 @@ class RocketMQ extends OpenApiClient
 
     /**
      * Updates a topic mapping in a global message backup plan.
+     *
+     * @remarks
+     * 更新备份计划中的备份映射任务（例如主题映射列表）。
      *
      * @param request - UpdateDisasterRecoveryItemRequest
      *
@@ -6494,91 +4888,6 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * 修改实例巡检配置.
-     *
-     * @param request - UpdateInstanceInspectionRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns UpdateInstanceInspectionResponse
-     *
-     * @param string                          $instanceId
-     * @param UpdateInstanceInspectionRequest $request
-     * @param string[]                        $headers
-     * @param RuntimeOptions                  $runtime
-     *
-     * @return UpdateInstanceInspectionResponse
-     */
-    public function updateInstanceInspectionWithOptions($instanceId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $query = [];
-        if (null !== $request->regionId) {
-            @$query['regionId'] = $request->regionId;
-        }
-
-        $body = [];
-        if (null !== $request->clientToken) {
-            @$body['clientToken'] = $request->clientToken;
-        }
-
-        if (null !== $request->items) {
-            @$body['items'] = $request->items;
-        }
-
-        if (null !== $request->resourceScope) {
-            @$body['resourceScope'] = $request->resourceScope;
-        }
-
-        if (null !== $request->revision) {
-            @$body['revision'] = $request->revision;
-        }
-
-        if (null !== $request->schedule) {
-            @$body['schedule'] = $request->schedule;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'query' => Utils::query($query),
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'UpdateInstanceInspection',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/monitoring/instance-inspections/' . Url::percentEncode($instanceId) . '',
-            'method' => 'PUT',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return UpdateInstanceInspectionResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 修改实例巡检配置.
-     *
-     * @param request - UpdateInstanceInspectionRequest
-     *
-     * @returns UpdateInstanceInspectionResponse
-     *
-     * @param string                          $instanceId
-     * @param UpdateInstanceInspectionRequest $request
-     *
-     * @return UpdateInstanceInspectionResponse
-     */
-    public function updateInstanceInspection($instanceId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->updateInstanceInspectionWithOptions($instanceId, $request, $headers, $runtime);
-    }
-
-    /**
      * Updates the remarks for a topic.
      *
      * @param request - UpdateTopicRequest
@@ -6652,82 +4961,16 @@ class RocketMQ extends OpenApiClient
     }
 
     /**
-     * 上传 Agent 会话客户端日志.
-     *
-     * @param request - UploadAgentConversationLogRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns UploadAgentConversationLogResponse
-     *
-     * @param string                            $conversationId
-     * @param UploadAgentConversationLogRequest $request
-     * @param string[]                          $headers
-     * @param RuntimeOptions                    $runtime
-     *
-     * @return UploadAgentConversationLogResponse
-     */
-    public function uploadAgentConversationLogWithOptions($conversationId, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $body = [];
-        if (null !== $request->contentGzipB64) {
-            @$body['contentGzipB64'] = $request->contentGzipB64;
-        }
-
-        if (null !== $request->fileName) {
-            @$body['fileName'] = $request->fileName;
-        }
-
-        if (null !== $request->timeRangeEnd) {
-            @$body['timeRangeEnd'] = $request->timeRangeEnd;
-        }
-
-        if (null !== $request->timeRangeStart) {
-            @$body['timeRangeStart'] = $request->timeRangeStart;
-        }
-
-        $req = new OpenApiRequest([
-            'headers' => $headers,
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'UploadAgentConversationLog',
-            'version' => '2022-08-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/api/v1/conversations/' . Url::percentEncode($conversationId) . '/logs',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return UploadAgentConversationLogResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * 上传 Agent 会话客户端日志.
-     *
-     * @param request - UploadAgentConversationLogRequest
-     *
-     * @returns UploadAgentConversationLogResponse
-     *
-     * @param string                            $conversationId
-     * @param UploadAgentConversationLogRequest $request
-     *
-     * @return UploadAgentConversationLogResponse
-     */
-    public function uploadAgentConversationLog($conversationId, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->uploadAgentConversationLogWithOptions($conversationId, $request, $headers, $runtime);
-    }
-
-    /**
      * Verifies the consumption status of a message in a specific topic on a specific instance.
+     *
+     * @remarks
+     * 验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。
+     * ## 调用前准备
+     * 本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：
+     * - 消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。
+     * - messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。
+     * - clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+     * 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。
      *
      * @param request - VerifyConsumeMessageRequest
      * @param headers - map
@@ -6777,6 +5020,15 @@ class RocketMQ extends OpenApiClient
 
     /**
      * Verifies the consumption status of a message in a specific topic on a specific instance.
+     *
+     * @remarks
+     * 验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。
+     * ## 调用前准备
+     * 本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：
+     * - 消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。
+     * - messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。
+     * - clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+     * 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。
      *
      * @param request - VerifyConsumeMessageRequest
      *
