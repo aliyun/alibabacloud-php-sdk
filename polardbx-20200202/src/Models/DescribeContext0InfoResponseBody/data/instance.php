@@ -61,6 +61,11 @@ class instance extends Model
     public $replicaSets;
 
     /**
+     * @var bool
+     */
+    public $SSLEnabled;
+
+    /**
      * @var string
      */
     public $status;
@@ -95,6 +100,7 @@ class instance extends Model
         'openSearchInstanceName' => 'OpenSearchInstanceName',
         'regionId' => 'RegionId',
         'replicaSets' => 'ReplicaSets',
+        'SSLEnabled' => 'SSLEnabled',
         'status' => 'Status',
         'storageType' => 'StorageType',
         'VPCId' => 'VPCId',
@@ -168,6 +174,10 @@ class instance extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->SSLEnabled) {
+            $res['SSLEnabled'] = $this->SSLEnabled;
         }
 
         if (null !== $this->status) {
@@ -253,6 +263,10 @@ class instance extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['SSLEnabled'])) {
+            $model->SSLEnabled = $map['SSLEnabled'];
         }
 
         if (isset($map['Status'])) {
