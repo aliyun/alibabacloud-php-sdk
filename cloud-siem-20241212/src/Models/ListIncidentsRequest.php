@@ -26,6 +26,11 @@ class ListIncidentsRequest extends Model
     /**
      * @var string
      */
+    public $flow;
+
+    /**
+     * @var string
+     */
     public $incidentName;
 
     /**
@@ -114,6 +119,11 @@ class ListIncidentsRequest extends Model
     public $roleType;
 
     /**
+     * @var string
+     */
+    public $snapshotId;
+
+    /**
      * @var int
      */
     public $startTime;
@@ -126,6 +136,7 @@ class ListIncidentsRequest extends Model
         'alertUuid' => 'AlertUuid',
         'detectionRuleIds' => 'DetectionRuleIds',
         'endTime' => 'EndTime',
+        'flow' => 'Flow',
         'incidentName' => 'IncidentName',
         'incidentStatus' => 'IncidentStatus',
         'incidentStatusList' => 'IncidentStatusList',
@@ -144,6 +155,7 @@ class ListIncidentsRequest extends Model
         'relateEntityId' => 'RelateEntityId',
         'roleFor' => 'RoleFor',
         'roleType' => 'RoleType',
+        'snapshotId' => 'SnapshotId',
         'startTime' => 'StartTime',
         'threatLevel' => 'ThreatLevel',
     ];
@@ -188,6 +200,10 @@ class ListIncidentsRequest extends Model
 
         if (null !== $this->endTime) {
             $res['EndTime'] = $this->endTime;
+        }
+
+        if (null !== $this->flow) {
+            $res['Flow'] = $this->flow;
         }
 
         if (null !== $this->incidentName) {
@@ -283,6 +299,10 @@ class ListIncidentsRequest extends Model
             $res['RoleType'] = $this->roleType;
         }
 
+        if (null !== $this->snapshotId) {
+            $res['SnapshotId'] = $this->snapshotId;
+        }
+
         if (null !== $this->startTime) {
             $res['StartTime'] = $this->startTime;
         }
@@ -326,6 +346,10 @@ class ListIncidentsRequest extends Model
 
         if (isset($map['EndTime'])) {
             $model->endTime = $map['EndTime'];
+        }
+
+        if (isset($map['Flow'])) {
+            $model->flow = $map['Flow'];
         }
 
         if (isset($map['IncidentName'])) {
@@ -419,6 +443,10 @@ class ListIncidentsRequest extends Model
 
         if (isset($map['RoleType'])) {
             $model->roleType = $map['RoleType'];
+        }
+
+        if (isset($map['SnapshotId'])) {
+            $model->snapshotId = $map['SnapshotId'];
         }
 
         if (isset($map['StartTime'])) {
