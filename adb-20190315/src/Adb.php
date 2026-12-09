@@ -297,6 +297,7 @@ use AlibabaCloud\SDK\Adb\V20190315\Models\UntagResourcesRequest;
 use AlibabaCloud\SDK\Adb\V20190315\Models\UntagResourcesResponse;
 use AlibabaCloud\SDK\Adb\V20190315\Models\UpgradeKernelVersionRequest;
 use AlibabaCloud\SDK\Adb\V20190315\Models\UpgradeKernelVersionResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -307,6 +308,9 @@ class Adb extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'adb';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->_endpointMap = [
             'cn-qingdao' => 'adb.aliyuncs.com',
@@ -353,21 +357,6 @@ class Adb extends OpenApiClient
             'eu-west-1-oxs' => 'adb.ap-northeast-1.aliyuncs.com',
             'me-east-1' => 'adb.ap-northeast-1.aliyuncs.com',
             'rus-west-1-pop' => 'adb.ap-northeast-1.aliyuncs.com',
-            'cn-chengdu' => 'adb.cn-chengdu.aliyuncs.com',
-            'cn-wulanchabu' => 'adb.cn-wulanchabu.aliyuncs.com',
-            'cn-zhangjiakou' => 'adb.cn-zhangjiakou.aliyuncs.com',
-            'ap-northeast-2' => 'adb.ap-northeast-2.aliyuncs.com',
-            'ap-northeast-1' => 'adb.ap-northeast-1.aliyuncs.com',
-            'cn-guangzhou' => 'adb.cn-guangzhou.aliyuncs.com',
-            'ap-southeast-3' => 'adb.ap-southeast-3.aliyuncs.com',
-            'cn-huhehaote' => 'adb.cn-huhehaote.aliyuncs.com',
-            'ap-southeast-5' => 'adb.ap-southeast-5.aliyuncs.com',
-            'ap-southeast-6' => 'adb.ap-southeast-6.aliyuncs.com',
-            'ap-southeast-7' => 'adb.ap-southeast-7.aliyuncs.com',
-            'eu-west-1' => 'adb.eu-west-1.aliyuncs.com',
-            'eu-central-1' => 'adb.eu-central-1.aliyuncs.com',
-            'na-south-1' => 'adb.na-south-1.aliyuncs.com',
-            'me-central-1' => 'adb.me-central-1.aliyuncs.com',
         ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('adb', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -398,7 +387,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Applies for a public endpoint for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+     * Applies for a public endpoint for a Data Warehouse Edition cluster.
      *
      * @param request - AllocateClusterPublicConnectionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -457,7 +446,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Applies for a public endpoint for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+     * Applies for a public endpoint for a Data Warehouse Edition cluster.
      *
      * @param request - AllocateClusterPublicConnectionRequest
      *
@@ -475,7 +464,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Applies optimization advice.
+     * Invokes the ApplyAdviceById operation to apply optimization suggestions.
      *
      * @param request - ApplyAdviceByIdRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -534,7 +523,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Applies optimization advice.
+     * Invokes the ApplyAdviceById operation to apply optimization suggestions.
      *
      * @param request - ApplyAdviceByIdRequest
      *
@@ -552,11 +541,11 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Creates an Elastic Network Interface (ENI) in a VPC for a Data Warehouse Edition cluster to enable network access from AnalyticDB for MySQL nodes to your VPC.
+     * Creates elastic network interfaces (ENIs), a type of virtual network interface controller (NIC), for a Data Warehouse Edition cluster to create a VPC network connection and enable network access from ADB nodes to the user VPC.
      *
      * @remarks
      * ### Usage notes
-     * This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode.
+     * This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).
      *
      * @param request - AttachUserENIRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -611,11 +600,11 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Creates an Elastic Network Interface (ENI) in a VPC for a Data Warehouse Edition cluster to enable network access from AnalyticDB for MySQL nodes to your VPC.
+     * Creates elastic network interfaces (ENIs), a type of virtual network interface controller (NIC), for a Data Warehouse Edition cluster to create a VPC network connection and enable network access from ADB nodes to the user VPC.
      *
      * @remarks
      * ### Usage notes
-     * This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode.
+     * This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).
      *
      * @param request - AttachUserENIRequest
      *
@@ -633,7 +622,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Applies multiple optimization suggestions.
+     * Applies multiple optimization suggestions in batches.
      *
      * @param request - BatchApplyAdviceByIdListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -692,7 +681,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Applies multiple optimization suggestions.
+     * Applies multiple optimization suggestions in batches.
      *
      * @param request - BatchApplyAdviceByIdListRequest
      *
@@ -710,12 +699,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * The BindDBResourceGroupWithUser operation attaches a database account to a resource group in a Data Warehouse Edition (V3.0) cluster.
+     * Binds a database account to a resource group in a Data Warehouse Edition cluster.
      *
      * @remarks
-     * ### Notes
-     * - This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode that have 32 or more cores.
-     * - You cannot attach database accounts to the default resource group USER_DEFAULT.
+     * ### Precautions
+     * - This operation is applicable only to elastic mode Cluster Edition (new version) clusters with 32 or more cores.
+     * - The default resource group USER_DEFAULT does not support binding database accounts.
      *
      * @param request - BindDBResourceGroupWithUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -782,12 +771,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * The BindDBResourceGroupWithUser operation attaches a database account to a resource group in a Data Warehouse Edition (V3.0) cluster.
+     * Binds a database account to a resource group in a Data Warehouse Edition cluster.
      *
      * @remarks
-     * ### Notes
-     * - This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode that have 32 or more cores.
-     * - You cannot attach database accounts to the default resource group USER_DEFAULT.
+     * ### Precautions
+     * - This operation is applicable only to elastic mode Cluster Edition (new version) clusters with 32 or more cores.
+     * - The default resource group USER_DEFAULT does not support binding database accounts.
      *
      * @param request - BindDBResourceGroupWithUserRequest
      *
@@ -805,12 +794,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Call the BindDBResourcePoolWithUser operation to attach a resource group to a database account.
+     * Binds a resource group to a database user.
      *
      * @remarks
-     * ### Notes
-     * - This operation is available only for Data Warehouse Edition clusters in elastic mode that have 32 cores or more.
-     * - The default resource group USER_DEFAULT does not support attaching database accounts.
+     * ### Precautions
+     * - This operation is applicable only to Elastic mode Cluster Edition (new version) clusters with 32 or more cores.
+     * - The default resource group USER_DEFAULT does not support binding database accounts.
      *
      * @param request - BindDBResourcePoolWithUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -877,12 +866,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Call the BindDBResourcePoolWithUser operation to attach a resource group to a database account.
+     * Binds a resource group to a database user.
      *
      * @remarks
-     * ### Notes
-     * - This operation is available only for Data Warehouse Edition clusters in elastic mode that have 32 cores or more.
-     * - The default resource group USER_DEFAULT does not support attaching database accounts.
+     * ### Precautions
+     * - This operation is applicable only to Elastic mode Cluster Edition (new version) clusters with 32 or more cores.
+     * - The default resource group USER_DEFAULT does not support binding database accounts.
      *
      * @param request - BindDBResourcePoolWithUserRequest
      *
@@ -900,7 +889,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Cancels O\\\\\\&M events.
+     * Cancels O&M events.
      *
      * @param request - CancelActiveOperationTasksRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -963,7 +952,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Cancels O\\\\\\&M events.
+     * Cancels O&M events.
      *
      * @param request - CancelActiveOperationTasksRequest
      *
@@ -981,7 +970,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Checks whether a service-linked role is created.
+     * Checks whether the service-linked role has been created.
      *
      * @param request - CheckServiceLinkedRoleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1040,7 +1029,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Checks whether a service-linked role is created.
+     * Checks whether the service-linked role has been created.
      *
      * @param request - CheckServiceLinkedRoleRequest
      *
@@ -1058,7 +1047,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * You can call the CreateAccount operation to create an account.
+     * Creates an account.
      *
      * @param tmpReq - CreateAccountRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1139,7 +1128,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * You can call the CreateAccount operation to create an account.
+     * Creates an account.
      *
      * @param request - CreateAccountRequest
      *
@@ -1157,13 +1146,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Create a Data Warehouse cluster.
+     * Creates a Data Warehouse Edition cluster.
      *
      * @remarks
-     * ### Considerations
-     * - After creating a cluster, you are charged based on the cluster specifications you selected. For more information on the billable items and pricing for the Data Warehouse Edition, see [Billable items for Data Warehouse Edition](https://help.aliyun.com/document_detail/303131.html) and [Pricing for Data Warehouse Edition](https://help.aliyun.com/document_detail/135229.html).
-     * <props="china">
-     * - The Data Warehouse Edition is no longer available for new purchases; you can purchase Enterprise Edition or Basic Edition instead. The Enterprise, Basic, and Lakehouse editions all share the same features. For more information, see [product editions](https://help.aliyun.com/document_detail/205001.html).
+     * ### Precautions
+     * - After a cluster is created, you are billed based on the cluster specifications that you selected. For more information about the billable items and pricing of Data Warehouse Edition clusters, see [Billable items of Data Warehouse Edition](https://help.aliyun.com/document_detail/303131.html) and [Pricing of Data Warehouse Edition](https://help.aliyun.com/document_detail/135229.html).
+     * - <props="china">Data Warehouse Edition is no longer available for new purchases. You can purchase Enterprise Edition or Basic Edition. Enterprise Edition, Basic Edition, and Data Lakehouse Edition share the same features. For more information, see [Product editions](https://help.aliyun.com/document_detail/205001.html).
      *
      * @param request - CreateDBClusterRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1334,13 +1322,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Create a Data Warehouse cluster.
+     * Creates a Data Warehouse Edition cluster.
      *
      * @remarks
-     * ### Considerations
-     * - After creating a cluster, you are charged based on the cluster specifications you selected. For more information on the billable items and pricing for the Data Warehouse Edition, see [Billable items for Data Warehouse Edition](https://help.aliyun.com/document_detail/303131.html) and [Pricing for Data Warehouse Edition](https://help.aliyun.com/document_detail/135229.html).
-     * <props="china">
-     * - The Data Warehouse Edition is no longer available for new purchases; you can purchase Enterprise Edition or Basic Edition instead. The Enterprise, Basic, and Lakehouse editions all share the same features. For more information, see [product editions](https://help.aliyun.com/document_detail/205001.html).
+     * ### Precautions
+     * - After a cluster is created, you are billed based on the cluster specifications that you selected. For more information about the billable items and pricing of Data Warehouse Edition clusters, see [Billable items of Data Warehouse Edition](https://help.aliyun.com/document_detail/303131.html) and [Pricing of Data Warehouse Edition](https://help.aliyun.com/document_detail/135229.html).
+     * - <props="china">Data Warehouse Edition is no longer available for new purchases. You can purchase Enterprise Edition or Basic Edition. Enterprise Edition, Basic Edition, and Data Lakehouse Edition share the same features. For more information, see [Product editions](https://help.aliyun.com/document_detail/205001.html).
      *
      * @param request - CreateDBClusterRequest
      *
@@ -1361,11 +1348,11 @@ class Adb extends OpenApiClient
      * Creates a resource group for a cluster.
      *
      * @remarks
-     * Supported product editions:
-     * - **Enterprise Edition**
-     * - **Basic Edition**
-     * - **Data Lakehouse Edition**
-     * - **Data Warehouse Edition (Elastic Mode)**: Requires specifications of 32 cores and 128 GB or higher.
+     * Applicable editions:
+     * - **Enterprise Edition**.
+     * - **Basic Edition**.
+     * - **Data Lakehouse Edition**.
+     * - **Data Warehouse Edition in elastic mode**: The specifications must be at least 32 cores and 128 GB.
      *
      * @param tmpReq - CreateDBResourceGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1477,11 +1464,11 @@ class Adb extends OpenApiClient
      * Creates a resource group for a cluster.
      *
      * @remarks
-     * Supported product editions:
-     * - **Enterprise Edition**
-     * - **Basic Edition**
-     * - **Data Lakehouse Edition**
-     * - **Data Warehouse Edition (Elastic Mode)**: Requires specifications of 32 cores and 128 GB or higher.
+     * Applicable editions:
+     * - **Enterprise Edition**.
+     * - **Basic Edition**.
+     * - **Data Lakehouse Edition**.
+     * - **Data Warehouse Edition in elastic mode**: The specifications must be at least 32 cores and 128 GB.
      *
      * @param request - CreateDBResourceGroupRequest
      *
@@ -1499,11 +1486,11 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * You can call the CreateDBResourcePool operation to create a resource group. This operation applies only to AnalyticDB for MySQL clusters of the new version in elastic mode.
+     * Creates a resource group. This operation is applicable only to AnalyticDB for MySQL Elastic Mode Cluster Edition (New Version) clusters.
      *
      * @remarks
      * ### Precautions
-     * This operation is available only for AnalyticDB for MySQL clusters of the new version in elastic mode that have 32 or more cores.
+     * This operation is applicable only to Elastic Mode Cluster Edition (New Version) clusters with 32 or more cores.
      *
      * @param request - CreateDBResourcePoolRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1570,11 +1557,11 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * You can call the CreateDBResourcePool operation to create a resource group. This operation applies only to AnalyticDB for MySQL clusters of the new version in elastic mode.
+     * Creates a resource group. This operation is applicable only to AnalyticDB for MySQL Elastic Mode Cluster Edition (New Version) clusters.
      *
      * @remarks
      * ### Precautions
-     * This operation is available only for AnalyticDB for MySQL clusters of the new version in elastic mode that have 32 or more cores.
+     * This operation is applicable only to Elastic Mode Cluster Edition (New Version) clusters with 32 or more cores.
      *
      * @param request - CreateDBResourcePoolRequest
      *
@@ -1592,11 +1579,11 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Creates a scheduled scaling plan. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+     * Creates a time-based elastic plan. This operation applies only to Data Warehouse Edition clusters in elastic mode (new version).
      *
      * @remarks
-     * ###
-     * You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+     * ### Usage notes
+     * This operation applies only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.
      *
      * @param request - CreateElasticPlanRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1699,11 +1686,11 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Creates a scheduled scaling plan. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+     * Creates a time-based elastic plan. This operation applies only to Data Warehouse Edition clusters in elastic mode (new version).
      *
      * @remarks
-     * ###
-     * You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+     * ### Usage notes
+     * This operation applies only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.
      *
      * @param request - CreateElasticPlanRequest
      *
@@ -1798,7 +1785,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * The DeleteAccount operation deletes a database account.
+     * Deletes a database account.
      *
      * @param request - DeleteAccountRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1861,7 +1848,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * The DeleteAccount operation deletes a database account.
+     * Deletes a database account.
      *
      * @param request - DeleteAccountRequest
      *
@@ -1942,12 +1929,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Deletes an AnalyticDB for MySQL cluster.
+     * Deletes a Data Warehouse Edition cluster.
      *
      * @remarks
-     *   You cannot delete subscription clusters by calling API operations. After expiration, subscription clusters are automatically released. If you no longer need a cluster, you can unsubscribe from the cluster in the Expenses and Costs console. For information about cluster refunds, see [Refund policy](https://help.aliyun.com/document_detail/471477.html).
-     * *   After you delete a cluster, resources of the cluster are immediately released, and data of the cluster is no longer retained and cannot be restored. Proceed with caution.
-     * *   The cluster that you want to delete must be in the Running state.
+     * - Subscription clusters cannot be deleted by calling the API operation and are automatically released upon expiration. If you confirm that a cluster is no longer needed, you can apply for an unsubscription on the Expenses and Costs page. For more information about cluster refunds, see [Refund policy](https://help.aliyun.com/document_detail/471477.html).
+     * - After a cluster is deleted, its resources are immediately released. Data is not retained and cannot be recovered. Proceed with caution.
+     * - The cluster must be in the Running state.
      *
      * @param request - DeleteDBClusterRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2002,12 +1989,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Deletes an AnalyticDB for MySQL cluster.
+     * Deletes a Data Warehouse Edition cluster.
      *
      * @remarks
-     *   You cannot delete subscription clusters by calling API operations. After expiration, subscription clusters are automatically released. If you no longer need a cluster, you can unsubscribe from the cluster in the Expenses and Costs console. For information about cluster refunds, see [Refund policy](https://help.aliyun.com/document_detail/471477.html).
-     * *   After you delete a cluster, resources of the cluster are immediately released, and data of the cluster is no longer retained and cannot be restored. Proceed with caution.
-     * *   The cluster that you want to delete must be in the Running state.
+     * - Subscription clusters cannot be deleted by calling the API operation and are automatically released upon expiration. If you confirm that a cluster is no longer needed, you can apply for an unsubscription on the Expenses and Costs page. For more information about cluster refunds, see [Refund policy](https://help.aliyun.com/document_detail/471477.html).
+     * - After a cluster is deleted, its resources are immediately released. Data is not retained and cannot be recovered. Proceed with caution.
+     * - The cluster must be in the Running state.
      *
      * @param request - DeleteDBClusterRequest
      *
@@ -2276,7 +2263,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries abnormal SQL patterns within a time range.
+     * Detects patterns with abnormal execution metrics within a specified time range.
      *
      * @param request - DescribeAbnormalPatternDetectionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2347,7 +2334,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries abnormal SQL patterns within a time range.
+     * Detects patterns with abnormal execution metrics within a specified time range.
      *
      * @param request - DescribeAbnormalPatternDetectionRequest
      *
@@ -2450,7 +2437,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the configuration information about O\\\\\\&M tasks.
+     * Queries proactive O&M configurations.
      *
      * @param request - DescribeActiveOperationMaintainConfRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2517,7 +2504,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the configuration information about O\\\\\\&M tasks.
+     * Queries proactive O&M configurations.
      *
      * @param request - DescribeActiveOperationMaintainConfRequest
      *
@@ -2535,7 +2522,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about O\\&M tasks.
+     * Retrieves O&M events.
      *
      * @param request - DescribeActiveOperationTasksRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2638,7 +2625,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about O\\&M tasks.
+     * Retrieves O&M events.
      *
      * @param request - DescribeActiveOperationTasksRequest
      *
@@ -2656,7 +2643,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries whether the suggestion feature is enabled for an AnalyticDB for MySQL cluster.
+     * Queries whether the advice service is enabled.
      *
      * @param request - DescribeAdviceServiceEnabledRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2699,7 +2686,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries whether the suggestion feature is enabled for an AnalyticDB for MySQL cluster.
+     * Queries whether the advice service is enabled.
      *
      * @param request - DescribeAdviceServiceEnabledRequest
      *
@@ -2790,7 +2777,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of databases, tables, and columns in a cluster.
+     * Enumerates all databases, tables, and columns in a specified cluster.
      *
      * @param request - DescribeAllDataSourceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2853,7 +2840,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of databases, tables, and columns in a cluster.
+     * Enumerates all databases, tables, and columns in a specified cluster.
      *
      * @param request - DescribeAllDataSourceRequest
      *
@@ -2871,7 +2858,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Call `DescribeAppliedAdvices` to retrieve applied optimization suggestions.
+     * Queries the applied optimization suggestions.
      *
      * @param request - DescribeAppliedAdvicesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2950,7 +2937,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Call `DescribeAppliedAdvices` to retrieve applied optimization suggestions.
+     * Queries the applied optimization suggestions.
      *
      * @param request - DescribeAppliedAdvicesRequest
      *
@@ -2968,7 +2955,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the SQL audit settings of an AnalyticDB for MySQL cluster.
+     * Queries the audit log settings of a cluster.
      *
      * @param request - DescribeAuditLogConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3027,7 +3014,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the SQL audit settings of an AnalyticDB for MySQL cluster.
+     * Queries the audit log settings of a cluster.
      *
      * @param request - DescribeAuditLogConfigRequest
      *
@@ -3045,11 +3032,11 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Call the DescribeAuditLogRecords operation to query the SQL audit logs of a Data Warehouse Edition cluster.
+     * Queries the SQL audit logs of a Data Warehouse Edition cluster.
      *
      * @remarks
-     * Before you call this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL Audit. Call the [DescribeAuditLogConfig](https://help.aliyun.com/document_detail/190628.html) operation to query the status of SQL Audit. If SQL Audit is disabled, call the [ModifyAuditLogConfig](https://help.aliyun.com/document_detail/190629.html) operation to enable it.
-     * You can query SQL audit logs only when SQL Audit is enabled. You can query only the SQL audit logs from the last 30 days. If you disable SQL Audit and then re-enable it, you can query only the SQL audit logs that are generated after it is re-enabled. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, or **UPSERT INTO VALUES** operations.
+     * Before invoking this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL audit. You can invoke the [DescribeAuditLogConfig](https://help.aliyun.com/document_detail/190628.html) operation to query the enabling status of SQL audit. If SQL audit is not enabled, invoke the [ModifyAuditLogConfig](https://help.aliyun.com/document_detail/190629.html) operation to enable it.
+     * SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If you shutdown SQL audit midway and then re-enable it, only the logs generated after it is re-enabled can be queried. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES** operations.
      *
      * @param request - DescribeAuditLogRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3160,11 +3147,11 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Call the DescribeAuditLogRecords operation to query the SQL audit logs of a Data Warehouse Edition cluster.
+     * Queries the SQL audit logs of a Data Warehouse Edition cluster.
      *
      * @remarks
-     * Before you call this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL Audit. Call the [DescribeAuditLogConfig](https://help.aliyun.com/document_detail/190628.html) operation to query the status of SQL Audit. If SQL Audit is disabled, call the [ModifyAuditLogConfig](https://help.aliyun.com/document_detail/190629.html) operation to enable it.
-     * You can query SQL audit logs only when SQL Audit is enabled. You can query only the SQL audit logs from the last 30 days. If you disable SQL Audit and then re-enable it, you can query only the SQL audit logs that are generated after it is re-enabled. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, or **UPSERT INTO VALUES** operations.
+     * Before invoking this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL audit. You can invoke the [DescribeAuditLogConfig](https://help.aliyun.com/document_detail/190628.html) operation to query the enabling status of SQL audit. If SQL audit is not enabled, invoke the [ModifyAuditLogConfig](https://help.aliyun.com/document_detail/190629.html) operation to enable it.
+     * SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If you shutdown SQL audit midway and then re-enable it, only the logs generated after it is re-enabled can be queried. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES** operations.
      *
      * @param request - DescribeAuditLogRecordsRequest
      *
@@ -3271,7 +3258,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Use `DescribeAvailableAdvices` to get optimization advice.
+     * Queries available optimization suggestions.
      *
      * @param request - DescribeAvailableAdvicesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3346,7 +3333,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Use `DescribeAvailableAdvices` to get optimization advice.
+     * Queries available optimization suggestions.
      *
      * @param request - DescribeAvailableAdvicesRequest
      *
@@ -3364,7 +3351,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the resources of clusters within zones of a region.
+     * Queries the resources available in a specified zone.
      *
      * @param request - DescribeAvailableResourceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3435,7 +3422,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the resources of clusters within zones of a region.
+     * Queries the resources available in a specified zone.
      *
      * @param request - DescribeAvailableResourceRequest
      *
@@ -3526,7 +3513,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Lists backups for an AnalyticDB for MySQL cluster.
+     * Queries the backup list of a cluster.
      *
      * @param request - DescribeBackupsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3613,7 +3600,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Lists backups for an AnalyticDB for MySQL cluster.
+     * Queries the backup list of a cluster.
      *
      * @param request - DescribeBackupsRequest
      *
@@ -3631,7 +3618,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the bad SQL statements that affect cluster stability within a time range.
+     * Queries bad SQL statements that affect instance stability within a specified time range.
      *
      * @param request - DescribeBadSqlDetectionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3702,7 +3689,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the bad SQL statements that affect cluster stability within a time range.
+     * Queries bad SQL statements that affect instance stability within a specified time range.
      *
      * @param request - DescribeBadSqlDetectionRequest
      *
@@ -3720,7 +3707,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of columns in a table within an AnalyticDB for MySQL cluster.
+     * Enumerates the columns of a specified table in an instance.
      *
      * @param request - DescribeColumnsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3783,7 +3770,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of columns in a table within an AnalyticDB for MySQL cluster.
+     * Enumerates the columns of a specified table in an instance.
      *
      * @param request - DescribeColumnsRequest
      *
@@ -3890,7 +3877,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Returns the current number of connections for a specified AnalyticDB for MySQL cluster.
+     * Returns the current number of connections to the specified AnalyticDB for MySQL cluster.
      *
      * @param request - DescribeConnectionCountRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3949,7 +3936,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Returns the current number of connections for a specified AnalyticDB for MySQL cluster.
+     * Returns the current number of connections to the specified AnalyticDB for MySQL cluster.
      *
      * @param request - DescribeConnectionCountRecordsRequest
      *
@@ -3967,7 +3954,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the diagnostic results of the access layer.
+     * Retrieves the access layer diagnostic results.
      *
      * @param request - DescribeControllerDetectionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4038,7 +4025,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the diagnostic results of the access layer.
+     * Retrieves the access layer diagnostic results.
      *
      * @param request - DescribeControllerDetectionRequest
      *
@@ -4056,7 +4043,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of IP address whitelists for an AnalyticDB for MySQL cluster.
+     * Queries the IP address whitelists of a cluster.
      *
      * @param request - DescribeDBClusterAccessWhiteListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4115,7 +4102,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of IP address whitelists for an AnalyticDB for MySQL cluster.
+     * Queries the IP address whitelists of a cluster.
      *
      * @param request - DescribeDBClusterAccessWhiteListRequest
      *
@@ -4133,7 +4120,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * You can call the DescribeDBClusterAttribute operation to view the details of a specified AnalyticDB for MySQL cluster.
+     * Queries the details of a specified AnalyticDB for MySQL cluster.
      *
      * @param request - DescribeDBClusterAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4192,7 +4179,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * You can call the DescribeDBClusterAttribute operation to view the details of a specified AnalyticDB for MySQL cluster.
+     * Queries the details of a specified AnalyticDB for MySQL cluster.
      *
      * @param request - DescribeDBClusterAttributeRequest
      *
@@ -4210,7 +4197,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the health status of an AnalyticDB for MySQL Data Warehouse Edition cluster.
+     * Queries the health status of a Data Warehouse Edition cluster.
      *
      * @param request - DescribeDBClusterHealthStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4253,7 +4240,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the health status of an AnalyticDB for MySQL Data Warehouse Edition cluster.
+     * Queries the health status of a Data Warehouse Edition cluster.
      *
      * @param request - DescribeDBClusterHealthStatusRequest
      *
@@ -4352,10 +4339,10 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the performance data of an AnalyticDB for MySQL cluster.
+     * Queries the performance data of a specified cluster.
      *
      * @remarks
-     * You can call this operation to query the performance data of a cluster over a time range based on its performance metrics. The data is collected every 30 seconds. This operation allows you to query information about slow queries, such as the SQL query duration, number of scanned rows, and amount of scanned data.
+     * Queries the performance monitoring data of a specified cluster within a specific time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring metrics such as SQL query duration, number of scanned rows, and scanned data volume.
      *
      * @param request - DescribeDBClusterPerformanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4430,10 +4417,10 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the performance data of an AnalyticDB for MySQL cluster.
+     * Queries the performance data of a specified cluster.
      *
      * @remarks
-     * You can call this operation to query the performance data of a cluster over a time range based on its performance metrics. The data is collected every 30 seconds. This operation allows you to query information about slow queries, such as the SQL query duration, number of scanned rows, and amount of scanned data.
+     * Queries the performance monitoring data of a specified cluster within a specific time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring metrics such as SQL query duration, number of scanned rows, and scanned data volume.
      *
      * @param request - DescribeDBClusterPerformanceRequest
      *
@@ -4623,7 +4610,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the number of shards in an AnalyticDB for MySQL cluster.
+     * Retrieves the number of shards for an instance.
      *
      * @param request - DescribeDBClusterShardNumberRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4682,7 +4669,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the number of shards in an AnalyticDB for MySQL cluster.
+     * Retrieves the number of shards for an instance.
      *
      * @param request - DescribeDBClusterShardNumberRequest
      *
@@ -4700,7 +4687,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the storage overview information of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster, such as the total data size, hot data size, cold data size, and data growth.
+     * Retrieves the storage overview of an instance, including the total data volume, hot data volume, cold data volume, and data growth.
      *
      * @param request - DescribeDBClusterSpaceSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4743,7 +4730,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the storage overview information of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster, such as the total data size, hot data size, cold data size, and data growth.
+     * Retrieves the storage overview of an instance, including the total data volume, hot data volume, cold data volume, and data growth.
      *
      * @param request - DescribeDBClusterSpaceSummaryRequest
      *
@@ -4834,7 +4821,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * List Data Lakehouse Edition clusters.
+     * Queries the list of Data Warehouse Edition clusters.
      *
      * @param request - DescribeDBClustersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4925,7 +4912,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * List Data Lakehouse Edition clusters.
+     * Queries the list of Data Warehouse Edition clusters.
      *
      * @param request - DescribeDBClustersRequest
      *
@@ -4943,14 +4930,14 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about a resource group for an AnalyticDB for MySQL cluster.
+     * Queries the resource group information of a cluster.
      *
      * @remarks
-     * This operation is suitable for the following editions:
-     * *   **Enterprise Edition**.
-     * *   **Basic Edition**.
-     * *   **Data Lakehouse Edition**.
-     * *   **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more.
+     * Applicable editions:
+     * - **Enterprise Edition**.
+     * - **Basic Edition**.
+     * - **Data Lakehouse Edition**.
+     * - **Data Warehouse Edition in elastic mode**: The specifications must be 32 cores and 128 GB or higher.
      *
      * @param request - DescribeDBResourceGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5009,14 +4996,14 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about a resource group for an AnalyticDB for MySQL cluster.
+     * Queries the resource group information of a cluster.
      *
      * @remarks
-     * This operation is suitable for the following editions:
-     * *   **Enterprise Edition**.
-     * *   **Basic Edition**.
-     * *   **Data Lakehouse Edition**.
-     * *   **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more.
+     * Applicable editions:
+     * - **Enterprise Edition**.
+     * - **Basic Edition**.
+     * - **Data Lakehouse Edition**.
+     * - **Data Warehouse Edition in elastic mode**: The specifications must be 32 cores and 128 GB or higher.
      *
      * @param request - DescribeDBResourceGroupRequest
      *
@@ -5117,7 +5104,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the deduplicated statistics of SQL statements that meet a condition of the resource group, database, username, and source IP address in an AnalyticDB for MySQL cluster.
+     * Queries the deduplicated statistics information of SQL statements that match the specified conditional retrieve conditions across dimensions such as resource group, database name, username, and access source address.
      *
      * @param request - DescribeDiagnosisDimensionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5176,7 +5163,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the deduplicated statistics of SQL statements that meet a condition of the resource group, database, username, and source IP address in an AnalyticDB for MySQL cluster.
+     * Queries the deduplicated statistics information of SQL statements that match the specified conditional retrieve conditions across dimensions such as resource group, database name, username, and access source address.
      *
      * @param request - DescribeDiagnosisDimensionsRequest
      *
@@ -5194,7 +5181,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the monitoring information about queries within a time range.
+     * Queries the execution start time and end time of queries within a specified time range.
      *
      * @param request - DescribeDiagnosisMonitorPerformanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5253,7 +5240,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the monitoring information about queries within a time range.
+     * Queries the execution start time and end time of queries within a specified time range.
      *
      * @param request - DescribeDiagnosisMonitorPerformanceRequest
      *
@@ -5271,7 +5258,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster.
+     * Queries the summary information of SQL statements that meet the specified search conditions in the destination AnalyticDB for MySQL cluster.
      *
      * @param request - DescribeDiagnosisRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5382,7 +5369,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster.
+     * Queries the summary information of SQL statements that meet the specified search conditions in the destination AnalyticDB for MySQL cluster.
      *
      * @param request - DescribeDiagnosisRecordsRequest
      *
@@ -5400,7 +5387,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the execution information about an SQL statement, including the execution plan, execution information, resource usage, and self-diagnostics results.
+     * Retrieves the execution details of an SQL statement, including the execution plan, runtime information, resource usage, and self-diagnostic results.
      *
      * @param request - DescribeDiagnosisSQLInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5435,7 +5422,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the execution information about an SQL statement, including the execution plan, execution information, resource usage, and self-diagnostics results.
+     * Retrieves the execution details of an SQL statement, including the execution plan, runtime information, resource usage, and self-diagnostic results.
      *
      * @param request - DescribeDiagnosisSQLInfoRequest
      *
@@ -5453,7 +5440,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the execution information about distributed tasks in a stage of a query.
+     * Retrieves the execution details of distributed subtasks for a specified query ID and stage ID.
      *
      * @param request - DescribeDiagnosisTasksRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5488,7 +5475,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the execution information about distributed tasks in a stage of a query.
+     * Retrieves the execution details of distributed subtasks for a specified query ID and stage ID.
      *
      * @param request - DescribeDiagnosisTasksRequest
      *
@@ -5571,7 +5558,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * You can call the DescribeEIURange operation to query the range of elastic I/O units (EIUs) available for a Data Lakehouse Edition cluster.
+     * Invokes the DescribeEIURange operation to query the range of available elastic I/O resource counts for a Data Warehouse Edition cluster.
      *
      * @param request - DescribeEIURangeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5662,7 +5649,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * You can call the DescribeEIURange operation to query the range of elastic I/O units (EIUs) available for a Data Lakehouse Edition cluster.
+     * Invokes the DescribeEIURange operation to query the range of available elastic I/O resource counts for a Data Warehouse Edition cluster.
      *
      * @param request - DescribeEIURangeRequest
      *
@@ -5777,11 +5764,11 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries scaling plans of an AnalyticDB for MySQL cluster. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+     * Queries elastic plans. This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).
      *
      * @remarks
-     * ###
-     * You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+     * ### Usage notes
+     * This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.
      *
      * @param request - DescribeElasticPlanRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5848,11 +5835,11 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries scaling plans of an AnalyticDB for MySQL cluster. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+     * Queries elastic plans. This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).
      *
      * @remarks
-     * ###
-     * You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+     * ### Usage notes
+     * This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.
      *
      * @param request - DescribeElasticPlanRequest
      *
@@ -6060,7 +6047,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about historical events in the event center.
+     * Queries the historical events in Time Center.
      *
      * @param request - DescribeHistoryEventsStatRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6135,7 +6122,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about historical events in the event center.
+     * Queries the historical events in Time Center.
      *
      * @param request - DescribeHistoryEventsStatRequest
      *
@@ -6156,7 +6143,7 @@ class Adb extends OpenApiClient
      * Queries the disk usage of all storage nodes.
      *
      * @remarks
-     * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+     * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
      *
      * @param request - DescribeInclinedNodesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6222,7 +6209,7 @@ class Adb extends OpenApiClient
      * Queries the disk usage of all storage nodes.
      *
      * @remarks
-     * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+     * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
      *
      * @param request - DescribeInclinedNodesRequest
      *
@@ -6240,7 +6227,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about skewed tables for an AnalyticDB for MySQL cluster.
+     * Queries the monitoring information of tables.
      *
      * @param request - DescribeInclinedTablesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6319,7 +6306,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about skewed tables for an AnalyticDB for MySQL cluster.
+     * Queries the monitoring information of tables.
      *
      * @param request - DescribeInclinedTablesRequest
      *
@@ -6337,7 +6324,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about the minor version of an AnalyticDB for MySQL cluster.
+     * Queries the kernel version information of a specified Data Warehouse Edition cluster.
      *
      * @param request - DescribeKernelVersionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6396,7 +6383,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about the minor version of an AnalyticDB for MySQL cluster.
+     * Queries the kernel version information of a specified Data Warehouse Edition cluster.
      *
      * @param request - DescribeKernelVersionRequest
      *
@@ -6414,7 +6401,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of Key Management Service (KMS) keys.
+     * Queries the list of user KMS keys.
      *
      * @param request - DescribeKmsKeysRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6473,7 +6460,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of Key Management Service (KMS) keys.
+     * Queries the list of user KMS keys.
      *
      * @param request - DescribeKmsKeysRequest
      *
@@ -6494,7 +6481,7 @@ class Adb extends OpenApiClient
      * Queries the details of asynchronous import and export tasks.
      *
      * @remarks
-     * For more information about the details of asynchronous import and export tasks, see [Asynchronously submit import and export tasks](https://help.aliyun.com/document_detail/160291.html).
+     * For more information about asynchronous commit import and export tasks, refer to [Asynchronous commit import and export tasks](https://help.aliyun.com/document_detail/160291.html).
      *
      * @param request - DescribeLoadTasksRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6584,7 +6571,7 @@ class Adb extends OpenApiClient
      * Queries the details of asynchronous import and export tasks.
      *
      * @remarks
-     * For more information about the details of asynchronous import and export tasks, see [Asynchronously submit import and export tasks](https://help.aliyun.com/document_detail/160291.html).
+     * For more information about asynchronous commit import and export tasks, refer to [Asynchronous commit import and export tasks](https://help.aliyun.com/document_detail/160291.html).
      *
      * @param request - DescribeLoadTasksRecordsRequest
      *
@@ -6602,7 +6589,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about a log shipping job.
+     * Queries the details of an SLS link.
      *
      * @param request - DescribeLogHubAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6673,7 +6660,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about a log shipping job.
+     * Queries the details of an SLS link.
      *
      * @param request - DescribeLogHubAttributeRequest
      *
@@ -6691,7 +6678,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of log keywords in a Logstore.
+     * Queries keywords in a log store.
      *
      * @param request - DescribeLogStoreKeysRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6754,7 +6741,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of log keywords in a Logstore.
+     * Queries keywords in a log store.
      *
      * @param request - DescribeLogStoreKeysRequest
      *
@@ -6772,7 +6759,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the log collection information.
+     * Queries the details of log collection.
      *
      * @param request - DescribeLoghubDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6839,7 +6826,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the log collection information.
+     * Queries the details of log collection.
      *
      * @param request - DescribeLoghubDetailRequest
      *
@@ -6857,7 +6844,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about O\\&M events.
+     * Queries the details of O&M events.
      *
      * @param request - DescribeMaintenanceActionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6932,7 +6919,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about O\\&M events.
+     * Queries the details of O&M events.
      *
      * @param request - DescribeMaintenanceActionRequest
      *
@@ -6950,7 +6937,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the details of the permissions granted to the service account of an AnalyticDB for MySQL cluster.
+     * Queries the authorization details of the cluster service account.
      *
      * @param request - DescribeOperatorPermissionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7005,7 +6992,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the details of the permissions granted to the service account of an AnalyticDB for MySQL cluster.
+     * Queries the authorization details of the cluster service account.
      *
      * @param request - DescribeOperatorPermissionRequest
      *
@@ -7023,7 +7010,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about oversized non-partitioned tables in an AnalyticDB for MySQL cluster.
+     * Queries information about oversized non-partitioned tables.
      *
      * @param request - DescribeOversizeNonPartitionTableInfosRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7106,7 +7093,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about oversized non-partitioned tables in an AnalyticDB for MySQL cluster.
+     * Queries information about oversized non-partitioned tables.
      *
      * @param request - DescribeOversizeNonPartitionTableInfosRequest
      *
@@ -7124,7 +7111,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the metrics of an SQL pattern such as the query duration and average memory usage within a period of time.
+     * Queries the details of various metrics, such as query time and average memory consumption, for an SQL pattern within a specified time period.
      *
      * @param request - DescribePatternPerformanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7179,7 +7166,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the metrics of an SQL pattern such as the query duration and average memory usage within a period of time.
+     * Queries the details of various metrics, such as query time and average memory consumption, for an SQL pattern within a specified time period.
      *
      * @param request - DescribePatternPerformanceRequest
      *
@@ -7197,7 +7184,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the queries that are being executed on a cluster.
+     * Retrieves the running queries of an instance.
      *
      * @param request - DescribeProcessListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7280,7 +7267,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the queries that are being executed on a cluster.
+     * Retrieves the running queries of an instance.
      *
      * @param request - DescribeProcessListRequest
      *
@@ -7551,6 +7538,9 @@ class Adb extends OpenApiClient
     /**
      * Query resubmission configuration.
      *
+     * @remarks
+     * > 调用本接口时需指定地域ID（RegionId），用于选择就近接入点；未指定地域时请求可能被发送到错误的接入点，导致连接失败。
+     *
      * @param request - DescribeResubmitConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -7614,6 +7604,9 @@ class Adb extends OpenApiClient
     /**
      * Query resubmission configuration.
      *
+     * @remarks
+     * > 调用本接口时需指定地域ID（RegionId），用于选择就近接入点；未指定地域时请求可能被发送到错误的接入点，导致连接失败。
+     *
      * @param request - DescribeResubmitConfigRequest
      *
      * @returns DescribeResubmitConfigResponse
@@ -7630,7 +7623,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Call the DescribeSQAConfig operation to query the Short Query Acceleration (SQA) configuration for a cluster.
+     * Queries the short query acceleration (SQA) configuration of a cluster.
      *
      * @param request - DescribeSQAConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7697,7 +7690,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Call the DescribeSQAConfig operation to query the Short Query Acceleration (SQA) configuration for a cluster.
+     * Queries the short query acceleration (SQA) configuration of a cluster.
      *
      * @param request - DescribeSQAConfigRequest
      *
@@ -7715,12 +7708,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Call the `DescribeSQLPatterns` API to retrieve SQL patterns for an AnalyticDB for MySQL cluster within a specified date range.
+     * Queries the SQL patterns in an AnalyticDB for MySQL cluster within a specified date range.
      *
      * @remarks
-     * - Global public endpoint: `adb.aliyuncs.com`.
-     * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. For example: `adb.cn-hangzhou.aliyuncs.com`.
-     * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. For example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+     * - The global public endpoint: `adb.aliyuncs.com`.
+     * - The regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+     * - The regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
      *
      * @param request - DescribeSQLPatternsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7799,12 +7792,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Call the `DescribeSQLPatterns` API to retrieve SQL patterns for an AnalyticDB for MySQL cluster within a specified date range.
+     * Queries the SQL patterns in an AnalyticDB for MySQL cluster within a specified date range.
      *
      * @remarks
-     * - Global public endpoint: `adb.aliyuncs.com`.
-     * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. For example: `adb.cn-hangzhou.aliyuncs.com`.
-     * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. For example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+     * - The global public endpoint: `adb.aliyuncs.com`.
+     * - The regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+     * - The regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
      *
      * @param request - DescribeSQLPatternsRequest
      *
@@ -7822,7 +7815,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the plan information about an SQL statement such as a query statement or an extract-transform-load (ETL) task statement.
+     * Queries the execution plan information of a target SQL statement, such as a query statement or an Extract, Transform, Load (ETL) task statement.
+     *
+     * @remarks
+     * ### 使用说明
+     * - 本接口仅适用于V3.0数仓版集群（集群ID以am-开头），不支持V5.0集群（集群ID以amv-开头）。
+     * - 数仓版集群已停止新购，未持有存量V3.0数仓版集群的用户无法创建新集群使用本接口。
      *
      * @param request - DescribeSQLPlanRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7881,7 +7879,12 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the plan information about an SQL statement such as a query statement or an extract-transform-load (ETL) task statement.
+     * Queries the execution plan information of a target SQL statement, such as a query statement or an Extract, Transform, Load (ETL) task statement.
+     *
+     * @remarks
+     * ### 使用说明
+     * - 本接口仅适用于V3.0数仓版集群（集群ID以am-开头），不支持V5.0集群（集群ID以amv-开头）。
+     * - 数仓版集群已停止新购，未持有存量V3.0数仓版集群的用户无法创建新集群使用本接口。
      *
      * @param request - DescribeSQLPlanRequest
      *
@@ -7899,7 +7902,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about a task.
+     * Queries task information.
      *
      * @param request - DescribeSQLPlanTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7962,7 +7965,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about a task.
+     * Queries task information.
      *
      * @param request - DescribeSQLPlanTaskRequest
      *
@@ -8162,7 +8165,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a time range.
+     * Queries the details of SQL patterns in an AnalyticDB for MySQL cluster for a specified date.
      *
      * @param request - DescribeSqlPatternRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8229,7 +8232,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a time range.
+     * Queries the details of SQL patterns in an AnalyticDB for MySQL cluster for a specified date.
      *
      * @param request - DescribeSqlPatternRequest
      *
@@ -8247,7 +8250,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of instances or clusters that are available for data synchronization.
+     * Queries the list of instances available for synchronization links.
      *
      * @param request - DescribeSyncAvailableDBClusterListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8318,7 +8321,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of instances or clusters that are available for data synchronization.
+     * Queries the list of instances available for synchronization links.
      *
      * @param request - DescribeSyncAvailableDBClusterListRequest
      *
@@ -8336,7 +8339,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of synchronization jobs in an AnalyticDB for MySQL cluster.
+     * Queries the list of cluster synchronization jobs.
      *
      * @param request - DescribeSyncJobListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8419,7 +8422,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of synchronization jobs in an AnalyticDB for MySQL cluster.
+     * Queries the list of cluster synchronization jobs.
      *
      * @param request - DescribeSyncJobListRequest
      *
@@ -8437,7 +8440,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the access count for a specific table or all tables in an AnalyticDB for MySQL cluster on a specified date.
+     * Queries the number of accesses to a specified table or all tables in an AnalyticDB for MySQL cluster on a specified date.
      *
      * @param request - DescribeTableAccessCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8500,7 +8503,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the access count for a specific table or all tables in an AnalyticDB for MySQL cluster on a specified date.
+     * Queries the number of accesses to a specified table or all tables in an AnalyticDB for MySQL cluster on a specified date.
      *
      * @param request - DescribeTableAccessCountRequest
      *
@@ -8518,7 +8521,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the distribution of data in a table among partitions.
+     * Queries the data distribution of a table across shards.
      *
      * @param request - DescribeTableDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8585,7 +8588,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the distribution of data in a table among partitions.
+     * Queries the data distribution of a table across shards.
      *
      * @param request - DescribeTableDetailRequest
      *
@@ -8696,7 +8699,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Retrieves table statistics from a specified AnalyticDB for MySQL cluster.
+     * Queries the details of table statistics in a specified AnalyticDB for MySQL cluster.
      *
      * @remarks
      * > For more information about table statistics, see [Monitoring information](https://help.aliyun.com/document_detail/188721.html).
@@ -8778,7 +8781,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Retrieves table statistics from a specified AnalyticDB for MySQL cluster.
+     * Queries the details of table statistics in a specified AnalyticDB for MySQL cluster.
      *
      * @remarks
      * > For more information about table statistics, see [Monitoring information](https://help.aliyun.com/document_detail/188721.html).
@@ -8880,7 +8883,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about a task.
+     * Queries the progress of related management task flows.
      *
      * @param request - DescribeTaskInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8943,7 +8946,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the information about a task.
+     * Queries the progress of related management task flows.
      *
      * @param request - DescribeTaskInfoRequest
      *
@@ -9050,7 +9053,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of available vSwitches.
+     * Queries the information about available networks. Internal networks are organized by vSwitch.
      *
      * @param request - DescribeVSwitchsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9117,7 +9120,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of available vSwitches.
+     * Queries the information about available networks. Internal networks are organized by vSwitch.
      *
      * @param request - DescribeVSwitchsRequest
      *
@@ -9135,7 +9138,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of available virtual private clouds (VPCs).
+     * Queries the available VPCs in a specified region.
      *
      * @param request - DescribeVpcsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9202,7 +9205,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries a list of available virtual private clouds (VPCs).
+     * Queries the available VPCs in a specified region.
      *
      * @param request - DescribeVpcsRequest
      *
@@ -9449,7 +9452,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Downloads the diagnostic information about SQL statements that meet a condition for an AnalyticDB for MySQL cluster.
+     * Downloads the summary information of SQL queries that meet specified conditions in the target AnalyticDB for MySQL cluster.
      *
      * @param request - DownloadDiagnosisRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9544,7 +9547,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Downloads the diagnostic information about SQL statements that meet a condition for an AnalyticDB for MySQL cluster.
+     * Downloads the summary information of SQL queries that meet specified conditions in the target AnalyticDB for MySQL cluster.
      *
      * @param request - DownloadDiagnosisRecordsRequest
      *
@@ -9803,7 +9806,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Terminates an ongoing query.
+     * Terminates a running task.
      *
      * @param request - KillProcessRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9862,7 +9865,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Terminates an ongoing query.
+     * Terminates a running task.
      *
      * @param request - KillProcessRequest
      *
@@ -9880,7 +9883,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the tags that are added to AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters that have tags added.
+     * Queries the tags bound to one or more AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters bound to one or more tags.
      *
      * @param request - ListTagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9951,7 +9954,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Queries the tags that are added to AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters that have tags added.
+     * Queries the tags bound to one or more AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters bound to one or more tags.
      *
      * @param request - ListTagResourcesRequest
      *
@@ -9969,7 +9972,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or an Enterprise Edition cluster.
+     * Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster.
      *
      * @param request - MigrateDBClusterRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10068,7 +10071,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or an Enterprise Edition cluster.
+     * Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster.
      *
      * @param request - MigrateDBClusterRequest
      *
@@ -10167,7 +10170,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Changes the time configuration of O\\\\\\&M events.
+     * Updates the time configuration for O&M events.
      *
      * @param request - ModifyActiveOperationMaintainConfRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10246,7 +10249,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Changes the time configuration of O\\\\\\&M events.
+     * Updates the time configuration for O&M events.
      *
      * @param request - ModifyActiveOperationMaintainConfRequest
      *
@@ -10701,7 +10704,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Changes the specifications of an AnalyticDB for MySQL cluster.
+     * Upgrades or downgrades a Data Warehouse Edition cluster.
      *
      * @param request - ModifyDBClusterRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10808,7 +10811,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Changes the specifications of an AnalyticDB for MySQL cluster.
+     * Upgrades or downgrades a Data Warehouse Edition cluster.
      *
      * @param request - ModifyDBClusterRequest
      *
@@ -11069,7 +11072,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Changes the billing method of an AnalyticDB for MySQL cluster.
+     * Modifies the billing method of an AnalyticDB for MySQL cluster.
      *
      * @param request - ModifyDBClusterPayTypeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11124,7 +11127,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Changes the billing method of an AnalyticDB for MySQL cluster.
+     * Modifies the billing method of an AnalyticDB for MySQL cluster.
      *
      * @param request - ModifyDBClusterPayTypeRequest
      *
@@ -11306,7 +11309,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Modifies the number of shards for a cluster.
+     * Modifies the number of shards for an instance.
      *
      * @param request - ModifyDBClusterShardNumberRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11385,7 +11388,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Modifies the number of shards for a cluster.
+     * Modifies the number of shards for an instance.
      *
      * @param request - ModifyDBClusterShardNumberRequest
      *
@@ -11492,14 +11495,14 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Modifies the number of nodes or the query execution mode for a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+     * Modifies the number of nodes or the query mode of a resource group in a Data Warehouse Edition cluster.
      *
      * @remarks
-     * This operation is suitable for the following editions:
-     * *   **Enterprise Edition**.
-     * *   **Basic Edition**.
-     * *   **Data Lakehouse Edition**.
-     * *   **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more. The number of nodes cannot be modified for the default resource group USER_DEFAULT.
+     * Applicable editions:
+     * - **Enterprise Edition**.
+     * - **Basic Edition**.
+     * - **Data Lakehouse Edition**.
+     * - **Data Warehouse Edition Elastic Mode**: The specification must be 32 cores and 128 GB or higher. Modifying the number of nodes for the default resource group USER_DEFAULT is not supported.
      *
      * @param tmpReq - ModifyDBResourceGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11612,14 +11615,14 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Modifies the number of nodes or the query execution mode for a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+     * Modifies the number of nodes or the query mode of a resource group in a Data Warehouse Edition cluster.
      *
      * @remarks
-     * This operation is suitable for the following editions:
-     * *   **Enterprise Edition**.
-     * *   **Basic Edition**.
-     * *   **Data Lakehouse Edition**.
-     * *   **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more. The number of nodes cannot be modified for the default resource group USER_DEFAULT.
+     * Applicable editions:
+     * - **Enterprise Edition**.
+     * - **Basic Edition**.
+     * - **Data Lakehouse Edition**.
+     * - **Data Warehouse Edition Elastic Mode**: The specification must be 32 cores and 128 GB or higher. Modifying the number of nodes for the default resource group USER_DEFAULT is not supported.
      *
      * @param request - ModifyDBResourceGroupRequest
      *
@@ -11944,7 +11947,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Changes the status of a log shipping job.
+     * Modifies the Simple Log Service (SLS) link status.
      *
      * @param request - ModifyLogHubStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12015,7 +12018,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Changes the status of a log shipping job.
+     * Modifies the Simple Log Service (SLS) link status.
      *
      * @param request - ModifyLogHubStatusRequest
      *
@@ -12731,7 +12734,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Adds tags to an AnalyticDB for MySQL cluster.
+     * Attaches tags to one or more AnalyticDB for MySQL clusters.
      *
      * @param request - TagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12798,7 +12801,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Adds tags to an AnalyticDB for MySQL cluster.
+     * Attaches tags to one or more AnalyticDB for MySQL clusters.
      *
      * @param request - TagResourcesRequest
      *
@@ -12903,6 +12906,11 @@ class Adb extends OpenApiClient
     /**
      * The UnbindDBResourcePoolWithUser operation detaches a database account from a resource group. This operation applies only to Data Warehouse Edition (V3.0) clusters in elastic mode.
      *
+     * @remarks
+     * ### 使用说明
+     * - 调用本接口前，需先通过CreateDBResourcePool接口创建自定义资源池，并通过BindDBResourcePoolWithUser接口为资源池绑定用户。
+     * - 默认资源池user_default不支持解绑操作，仅支持对自定义资源池执行解绑。
+     *
      * @param request - UnbindDBResourcePoolWithUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -12969,6 +12977,11 @@ class Adb extends OpenApiClient
 
     /**
      * The UnbindDBResourcePoolWithUser operation detaches a database account from a resource group. This operation applies only to Data Warehouse Edition (V3.0) clusters in elastic mode.
+     *
+     * @remarks
+     * ### 使用说明
+     * - 调用本接口前，需先通过CreateDBResourcePool接口创建自定义资源池，并通过BindDBResourcePoolWithUser接口为资源池绑定用户。
+     * - 默认资源池user_default不支持解绑操作，仅支持对自定义资源池执行解绑。
      *
      * @param request - UnbindDBResourcePoolWithUserRequest
      *
@@ -13075,7 +13088,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Updates the minor version of an AnalyticDB for MySQL cluster.
+     * Upgrades the kernel version of the target AnalyticDB for MySQL cluster.
      *
      * @param request - UpgradeKernelVersionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13138,7 +13151,7 @@ class Adb extends OpenApiClient
     }
 
     /**
-     * Updates the minor version of an AnalyticDB for MySQL cluster.
+     * Upgrades the kernel version of the target AnalyticDB for MySQL cluster.
      *
      * @param request - UpgradeKernelVersionRequest
      *
