@@ -16,6 +16,16 @@ class StartContextDatabaseSyncSourceDiscoveryRequest extends Model
     /**
      * @var string
      */
+    public $discoveryScope;
+
+    /**
+     * @var string
+     */
+    public $parentKey;
+
+    /**
+     * @var string
+     */
     public $sourceId;
 
     /**
@@ -24,6 +34,8 @@ class StartContextDatabaseSyncSourceDiscoveryRequest extends Model
     public $workspaceId;
     protected $_name = [
         'clientToken' => 'ClientToken',
+        'discoveryScope' => 'DiscoveryScope',
+        'parentKey' => 'ParentKey',
         'sourceId' => 'SourceId',
         'workspaceId' => 'WorkspaceId',
     ];
@@ -38,6 +50,14 @@ class StartContextDatabaseSyncSourceDiscoveryRequest extends Model
         $res = [];
         if (null !== $this->clientToken) {
             $res['ClientToken'] = $this->clientToken;
+        }
+
+        if (null !== $this->discoveryScope) {
+            $res['DiscoveryScope'] = $this->discoveryScope;
+        }
+
+        if (null !== $this->parentKey) {
+            $res['ParentKey'] = $this->parentKey;
         }
 
         if (null !== $this->sourceId) {
@@ -61,6 +81,14 @@ class StartContextDatabaseSyncSourceDiscoveryRequest extends Model
         $model = new self();
         if (isset($map['ClientToken'])) {
             $model->clientToken = $map['ClientToken'];
+        }
+
+        if (isset($map['DiscoveryScope'])) {
+            $model->discoveryScope = $map['DiscoveryScope'];
+        }
+
+        if (isset($map['ParentKey'])) {
+            $model->parentKey = $map['ParentKey'];
         }
 
         if (isset($map['SourceId'])) {

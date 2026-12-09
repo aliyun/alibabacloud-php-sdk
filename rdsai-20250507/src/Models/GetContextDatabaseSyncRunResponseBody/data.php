@@ -30,6 +30,11 @@ class data extends Model
     public $finishedAt;
 
     /**
+     * @var bool
+     */
+    public $force;
+
+    /**
      * @var int
      */
     public $jobConfigVersion;
@@ -98,6 +103,7 @@ class data extends Model
         'cancelRequestedAt' => 'CancelRequestedAt',
         'dryRun' => 'DryRun',
         'finishedAt' => 'FinishedAt',
+        'force' => 'Force',
         'jobConfigVersion' => 'JobConfigVersion',
         'jobId' => 'JobId',
         'jobName' => 'JobName',
@@ -138,6 +144,10 @@ class data extends Model
 
         if (null !== $this->finishedAt) {
             $res['FinishedAt'] = $this->finishedAt;
+        }
+
+        if (null !== $this->force) {
+            $res['Force'] = $this->force;
         }
 
         if (null !== $this->jobConfigVersion) {
@@ -217,6 +227,10 @@ class data extends Model
 
         if (isset($map['FinishedAt'])) {
             $model->finishedAt = $map['FinishedAt'];
+        }
+
+        if (isset($map['Force'])) {
+            $model->force = $map['Force'];
         }
 
         if (isset($map['JobConfigVersion'])) {

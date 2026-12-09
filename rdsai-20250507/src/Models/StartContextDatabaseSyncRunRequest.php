@@ -19,6 +19,11 @@ class StartContextDatabaseSyncRunRequest extends Model
     public $dryRun;
 
     /**
+     * @var bool
+     */
+    public $force;
+
+    /**
      * @var string
      */
     public $jobId;
@@ -30,6 +35,7 @@ class StartContextDatabaseSyncRunRequest extends Model
     protected $_name = [
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
+        'force' => 'Force',
         'jobId' => 'JobId',
         'workspaceId' => 'WorkspaceId',
     ];
@@ -48,6 +54,10 @@ class StartContextDatabaseSyncRunRequest extends Model
 
         if (null !== $this->dryRun) {
             $res['DryRun'] = $this->dryRun;
+        }
+
+        if (null !== $this->force) {
+            $res['Force'] = $this->force;
         }
 
         if (null !== $this->jobId) {
@@ -75,6 +85,10 @@ class StartContextDatabaseSyncRunRequest extends Model
 
         if (isset($map['DryRun'])) {
             $model->dryRun = $map['DryRun'];
+        }
+
+        if (isset($map['Force'])) {
+            $model->force = $map['Force'];
         }
 
         if (isset($map['JobId'])) {

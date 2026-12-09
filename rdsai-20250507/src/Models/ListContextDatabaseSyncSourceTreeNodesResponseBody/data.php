@@ -11,7 +11,17 @@ class data extends Model
     /**
      * @var string
      */
+    public $childrenDiscoveredAt;
+
+    /**
+     * @var string
+     */
     public $discoveredAt;
+
+    /**
+     * @var bool
+     */
+    public $expanded;
 
     /**
      * @var string
@@ -53,7 +63,9 @@ class data extends Model
      */
     public $unsupportedReason;
     protected $_name = [
+        'childrenDiscoveredAt' => 'ChildrenDiscoveredAt',
         'discoveredAt' => 'DiscoveredAt',
+        'expanded' => 'Expanded',
         'extension' => 'Extension',
         'hasChildren' => 'HasChildren',
         'kind' => 'Kind',
@@ -72,8 +84,16 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->childrenDiscoveredAt) {
+            $res['ChildrenDiscoveredAt'] = $this->childrenDiscoveredAt;
+        }
+
         if (null !== $this->discoveredAt) {
             $res['DiscoveredAt'] = $this->discoveredAt;
+        }
+
+        if (null !== $this->expanded) {
+            $res['Expanded'] = $this->expanded;
         }
 
         if (null !== $this->extension) {
@@ -119,8 +139,16 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ChildrenDiscoveredAt'])) {
+            $model->childrenDiscoveredAt = $map['ChildrenDiscoveredAt'];
+        }
+
         if (isset($map['DiscoveredAt'])) {
             $model->discoveredAt = $map['DiscoveredAt'];
+        }
+
+        if (isset($map['Expanded'])) {
+            $model->expanded = $map['Expanded'];
         }
 
         if (isset($map['Extension'])) {

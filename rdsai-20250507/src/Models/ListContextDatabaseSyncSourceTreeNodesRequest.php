@@ -11,6 +11,21 @@ class ListContextDatabaseSyncSourceTreeNodesRequest extends Model
     /**
      * @var string
      */
+    public $discoveryScope;
+
+    /**
+     * @var int
+     */
+    public $pageSize;
+
+    /**
+     * @var string
+     */
+    public $parentKey;
+
+    /**
+     * @var string
+     */
     public $sourceId;
 
     /**
@@ -18,6 +33,9 @@ class ListContextDatabaseSyncSourceTreeNodesRequest extends Model
      */
     public $workspaceId;
     protected $_name = [
+        'discoveryScope' => 'DiscoveryScope',
+        'pageSize' => 'PageSize',
+        'parentKey' => 'ParentKey',
         'sourceId' => 'SourceId',
         'workspaceId' => 'WorkspaceId',
     ];
@@ -30,6 +48,18 @@ class ListContextDatabaseSyncSourceTreeNodesRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->discoveryScope) {
+            $res['DiscoveryScope'] = $this->discoveryScope;
+        }
+
+        if (null !== $this->pageSize) {
+            $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->parentKey) {
+            $res['ParentKey'] = $this->parentKey;
+        }
+
         if (null !== $this->sourceId) {
             $res['SourceId'] = $this->sourceId;
         }
@@ -49,6 +79,18 @@ class ListContextDatabaseSyncSourceTreeNodesRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DiscoveryScope'])) {
+            $model->discoveryScope = $map['DiscoveryScope'];
+        }
+
+        if (isset($map['PageSize'])) {
+            $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ParentKey'])) {
+            $model->parentKey = $map['ParentKey'];
+        }
+
         if (isset($map['SourceId'])) {
             $model->sourceId = $map['SourceId'];
         }
