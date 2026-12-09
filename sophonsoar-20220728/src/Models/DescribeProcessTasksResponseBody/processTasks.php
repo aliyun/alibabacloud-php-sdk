@@ -74,6 +74,11 @@ class processTasks extends Model
     public $processTime;
 
     /**
+     * @var string
+     */
+    public $protectionConfig;
+
+    /**
      * @var int
      */
     public $removeTime;
@@ -136,6 +141,7 @@ class processTasks extends Model
         'inputParams' => 'InputParams',
         'processStrategyUuid' => 'ProcessStrategyUuid',
         'processTime' => 'ProcessTime',
+        'protectionConfig' => 'ProtectionConfig',
         'removeTime' => 'RemoveTime',
         'reqUuid' => 'ReqUuid',
         'sceneCode' => 'SceneCode',
@@ -206,6 +212,10 @@ class processTasks extends Model
 
         if (null !== $this->processTime) {
             $res['ProcessTime'] = $this->processTime;
+        }
+
+        if (null !== $this->protectionConfig) {
+            $res['ProtectionConfig'] = $this->protectionConfig;
         }
 
         if (null !== $this->removeTime) {
@@ -309,6 +319,10 @@ class processTasks extends Model
 
         if (isset($map['ProcessTime'])) {
             $model->processTime = $map['ProcessTime'];
+        }
+
+        if (isset($map['ProtectionConfig'])) {
+            $model->protectionConfig = $map['ProtectionConfig'];
         }
 
         if (isset($map['RemoveTime'])) {
