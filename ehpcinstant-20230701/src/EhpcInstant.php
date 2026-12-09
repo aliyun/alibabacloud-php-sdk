@@ -11,6 +11,9 @@ use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\AddImageShrinkRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateActionPlanRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateActionPlanResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateActionPlanShrinkRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateFirewallPolicyRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateFirewallPolicyResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateFirewallPolicyShrinkRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateJobRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateJobResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateJobShrinkRequest;
@@ -20,8 +23,14 @@ use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateJobTemplateShrinkRequest
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreatePoolRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreatePoolResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreatePoolShrinkRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateSchedulingPolicyRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateSchedulingPolicyResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateVpcConnectionRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateVpcConnectionResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteActionPlanRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteActionPlanResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteFirewallPolicyRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteFirewallPolicyResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteJobRecordsRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteJobRecordsResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteJobRecordsShrinkRequest;
@@ -32,6 +41,12 @@ use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteJobTemplateRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteJobTemplateResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeletePoolRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeletePoolResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteSchedulingPolicyRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteSchedulingPolicyResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteVpcConnectionRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DeleteVpcConnectionResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DescribeFirewallPolicyRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DescribeFirewallPolicyResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DescribeJobMetricDataRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DescribeJobMetricDataResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DescribeJobMetricDataShrinkRequest;
@@ -40,6 +55,8 @@ use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DescribeJobMetricLastResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DescribeJobMetricLastShrinkRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DescribeJobResultsRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DescribeJobResultsResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DescribeSchedulingPolicyRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\DescribeSchedulingPolicyResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\GetActionPlanRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\GetActionPlanResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\GetAppVersionsRequest;
@@ -66,6 +83,9 @@ use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListExecutorEventsShrinkReques
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListExecutorsRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListExecutorsResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListExecutorsShrinkRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListFirewallPoliciesRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListFirewallPoliciesResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListFirewallPoliciesShrinkRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListImagesRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListImagesResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListImagesShrinkRequest;
@@ -79,8 +99,13 @@ use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListJobTemplatesResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListPoolsRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListPoolsResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListPoolsShrinkRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListSchedulingPoliciesRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListSchedulingPoliciesResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListTagResourcesRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListTagResourcesResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListVpcConnectionsRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListVpcConnectionsResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\ListVpcConnectionsShrinkRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\RemoveImageRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\RemoveImageResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\SynchronizeAppRequest;
@@ -92,6 +117,9 @@ use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UnTagResourcesRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UnTagResourcesResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdateActionPlanRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdateActionPlanResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdateFirewallPolicyRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdateFirewallPolicyResponse;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdateFirewallPolicyShrinkRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdateJobRecordDurationRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdateJobRecordDurationResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdateJobTemplateRequest;
@@ -100,6 +128,8 @@ use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdateJobTemplateShrinkRequest
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdatePoolRequest;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdatePoolResponse;
 use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdatePoolShrinkRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdateSchedulingPolicyRequest;
+use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\UpdateSchedulingPolicyResponse;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -341,6 +371,77 @@ class EhpcInstant extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createActionPlanWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a firewall policy.
+     *
+     * @param tmpReq - CreateFirewallPolicyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateFirewallPolicyResponse
+     *
+     * @param CreateFirewallPolicyRequest $tmpReq
+     * @param RuntimeOptions              $runtime
+     *
+     * @return CreateFirewallPolicyResponse
+     */
+    public function createFirewallPolicyWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateFirewallPolicyShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->firewallRules) {
+            $request->firewallRulesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->firewallRules, 'FirewallRules', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->firewallRulesShrink) {
+            @$query['FirewallRules'] = $request->firewallRulesShrink;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateFirewallPolicy',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateFirewallPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a firewall policy.
+     *
+     * @param request - CreateFirewallPolicyRequest
+     *
+     * @returns CreateFirewallPolicyResponse
+     *
+     * @param CreateFirewallPolicyRequest $request
+     *
+     * @return CreateFirewallPolicyResponse
+     */
+    public function createFirewallPolicy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createFirewallPolicyWithOptions($request, $runtime);
     }
 
     /**
@@ -601,6 +702,136 @@ class EhpcInstant extends OpenApiClient
     }
 
     /**
+     * Creates a scheduling policy.
+     *
+     * @param request - CreateSchedulingPolicyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateSchedulingPolicyResponse
+     *
+     * @param CreateSchedulingPolicyRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return CreateSchedulingPolicyResponse
+     */
+    public function createSchedulingPolicyWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->allocationPolicy) {
+            @$query['AllocationPolicy'] = $request->allocationPolicy;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->timeOut) {
+            @$query['TimeOut'] = $request->timeOut;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateSchedulingPolicy',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateSchedulingPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a scheduling policy.
+     *
+     * @param request - CreateSchedulingPolicyRequest
+     *
+     * @returns CreateSchedulingPolicyResponse
+     *
+     * @param CreateSchedulingPolicyRequest $request
+     *
+     * @return CreateSchedulingPolicyResponse
+     */
+    public function createSchedulingPolicy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createSchedulingPolicyWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates network connectivity.
+     *
+     * @param request - CreateVpcConnectionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateVpcConnectionResponse
+     *
+     * @param CreateVpcConnectionRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return CreateVpcConnectionResponse
+     */
+    public function createVpcConnectionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->vpcId) {
+            @$query['VpcId'] = $request->vpcId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateVpcConnection',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateVpcConnectionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates network connectivity.
+     *
+     * @param request - CreateVpcConnectionRequest
+     *
+     * @returns CreateVpcConnectionResponse
+     *
+     * @param CreateVpcConnectionRequest $request
+     *
+     * @return CreateVpcConnectionResponse
+     */
+    public function createVpcConnection($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createVpcConnectionWithOptions($request, $runtime);
+    }
+
+    /**
      * Delete an execution plan.
      *
      * @remarks
@@ -663,6 +894,63 @@ class EhpcInstant extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteActionPlanWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes a firewall policy.
+     *
+     * @param request - DeleteFirewallPolicyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteFirewallPolicyResponse
+     *
+     * @param DeleteFirewallPolicyRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return DeleteFirewallPolicyResponse
+     */
+    public function deleteFirewallPolicyWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->firewallPolicyId) {
+            @$query['FirewallPolicyId'] = $request->firewallPolicyId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteFirewallPolicy',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteFirewallPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a firewall policy.
+     *
+     * @param request - DeleteFirewallPolicyRequest
+     *
+     * @returns DeleteFirewallPolicyResponse
+     *
+     * @param DeleteFirewallPolicyRequest $request
+     *
+     * @return DeleteFirewallPolicyResponse
+     */
+    public function deleteFirewallPolicy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteFirewallPolicyWithOptions($request, $runtime);
     }
 
     /**
@@ -918,6 +1206,177 @@ class EhpcInstant extends OpenApiClient
     }
 
     /**
+     * Deletes a scheduling policy.
+     *
+     * @param request - DeleteSchedulingPolicyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteSchedulingPolicyResponse
+     *
+     * @param DeleteSchedulingPolicyRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return DeleteSchedulingPolicyResponse
+     */
+    public function deleteSchedulingPolicyWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->schedulingPolicyId) {
+            @$query['SchedulingPolicyId'] = $request->schedulingPolicyId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteSchedulingPolicy',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteSchedulingPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a scheduling policy.
+     *
+     * @param request - DeleteSchedulingPolicyRequest
+     *
+     * @returns DeleteSchedulingPolicyResponse
+     *
+     * @param DeleteSchedulingPolicyRequest $request
+     *
+     * @return DeleteSchedulingPolicyResponse
+     */
+    public function deleteSchedulingPolicy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteSchedulingPolicyWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes network connectivity.
+     *
+     * @param request - DeleteVpcConnectionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteVpcConnectionResponse
+     *
+     * @param DeleteVpcConnectionRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return DeleteVpcConnectionResponse
+     */
+    public function deleteVpcConnectionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->vpcConnectionId) {
+            @$query['VpcConnectionId'] = $request->vpcConnectionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteVpcConnection',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteVpcConnectionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes network connectivity.
+     *
+     * @param request - DeleteVpcConnectionRequest
+     *
+     * @returns DeleteVpcConnectionResponse
+     *
+     * @param DeleteVpcConnectionRequest $request
+     *
+     * @return DeleteVpcConnectionResponse
+     */
+    public function deleteVpcConnection($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteVpcConnectionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the details of a firewall policy.
+     *
+     * @param request - DescribeFirewallPolicyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeFirewallPolicyResponse
+     *
+     * @param DescribeFirewallPolicyRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return DescribeFirewallPolicyResponse
+     */
+    public function describeFirewallPolicyWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->firewallPolicyId) {
+            @$query['FirewallPolicyId'] = $request->firewallPolicyId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeFirewallPolicy',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeFirewallPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a firewall policy.
+     *
+     * @param request - DescribeFirewallPolicyRequest
+     *
+     * @returns DescribeFirewallPolicyResponse
+     *
+     * @param DescribeFirewallPolicyRequest $request
+     *
+     * @return DescribeFirewallPolicyResponse
+     */
+    public function describeFirewallPolicy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeFirewallPolicyWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the monitoring time series dataset of a job by specifying the job array index and monitoring metric parameters.
      *
      * @param tmpReq - DescribeJobMetricDataRequest
@@ -1138,6 +1597,63 @@ class EhpcInstant extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeJobResultsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the details of a scheduling policy.
+     *
+     * @param request - DescribeSchedulingPolicyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeSchedulingPolicyResponse
+     *
+     * @param DescribeSchedulingPolicyRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return DescribeSchedulingPolicyResponse
+     */
+    public function describeSchedulingPolicyWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->schedulingPolicyId) {
+            @$query['SchedulingPolicyId'] = $request->schedulingPolicyId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeSchedulingPolicy',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeSchedulingPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a scheduling policy.
+     *
+     * @param request - DescribeSchedulingPolicyRequest
+     *
+     * @returns DescribeSchedulingPolicyResponse
+     *
+     * @param DescribeSchedulingPolicyRequest $request
+     *
+     * @return DescribeSchedulingPolicyResponse
+     */
+    public function describeSchedulingPolicy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeSchedulingPolicyWithOptions($request, $runtime);
     }
 
     /**
@@ -1851,6 +2367,77 @@ class EhpcInstant extends OpenApiClient
     }
 
     /**
+     * Queries the firewall policy list.
+     *
+     * @param tmpReq - ListFirewallPoliciesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListFirewallPoliciesResponse
+     *
+     * @param ListFirewallPoliciesRequest $tmpReq
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ListFirewallPoliciesResponse
+     */
+    public function listFirewallPoliciesWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListFirewallPoliciesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->filter) {
+            $request->filterShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->filter, 'Filter', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->filterShrink) {
+            @$query['Filter'] = $request->filterShrink;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListFirewallPolicies',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListFirewallPoliciesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the firewall policy list.
+     *
+     * @param request - ListFirewallPoliciesRequest
+     *
+     * @returns ListFirewallPoliciesResponse
+     *
+     * @param ListFirewallPoliciesRequest $request
+     *
+     * @return ListFirewallPoliciesResponse
+     */
+    public function listFirewallPolicies($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listFirewallPoliciesWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the image list.
      *
      * @param tmpReq - ListImagesRequest
@@ -2228,6 +2815,67 @@ class EhpcInstant extends OpenApiClient
     }
 
     /**
+     * Queries scheduling policies.
+     *
+     * @param request - ListSchedulingPoliciesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSchedulingPoliciesResponse
+     *
+     * @param ListSchedulingPoliciesRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return ListSchedulingPoliciesResponse
+     */
+    public function listSchedulingPoliciesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSchedulingPolicies',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSchedulingPoliciesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries scheduling policies.
+     *
+     * @param request - ListSchedulingPoliciesRequest
+     *
+     * @returns ListSchedulingPoliciesResponse
+     *
+     * @param ListSchedulingPoliciesRequest $request
+     *
+     * @return ListSchedulingPoliciesResponse
+     */
+    public function listSchedulingPolicies($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listSchedulingPoliciesWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the tags that are bound to one or more Instant resources.
      *
      * @param request - ListTagResourcesRequest
@@ -2298,6 +2946,77 @@ class EhpcInstant extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listTagResourcesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the list of network connections.
+     *
+     * @param tmpReq - ListVpcConnectionsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListVpcConnectionsResponse
+     *
+     * @param ListVpcConnectionsRequest $tmpReq
+     * @param RuntimeOptions            $runtime
+     *
+     * @return ListVpcConnectionsResponse
+     */
+    public function listVpcConnectionsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListVpcConnectionsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->filter) {
+            $request->filterShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->filter, 'Filter', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->filterShrink) {
+            @$query['Filter'] = $request->filterShrink;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListVpcConnections',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListVpcConnectionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the list of network connections.
+     *
+     * @param request - ListVpcConnectionsRequest
+     *
+     * @returns ListVpcConnectionsResponse
+     *
+     * @param ListVpcConnectionsRequest $request
+     *
+     * @return ListVpcConnectionsResponse
+     */
+    public function listVpcConnections($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listVpcConnectionsWithOptions($request, $runtime);
     }
 
     /**
@@ -2632,6 +3351,81 @@ class EhpcInstant extends OpenApiClient
     }
 
     /**
+     * Updates the firewall policy.
+     *
+     * @param tmpReq - UpdateFirewallPolicyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateFirewallPolicyResponse
+     *
+     * @param UpdateFirewallPolicyRequest $tmpReq
+     * @param RuntimeOptions              $runtime
+     *
+     * @return UpdateFirewallPolicyResponse
+     */
+    public function updateFirewallPolicyWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new UpdateFirewallPolicyShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->firewallRules) {
+            $request->firewallRulesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->firewallRules, 'FirewallRules', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->firewallPolicyId) {
+            @$query['FirewallPolicyId'] = $request->firewallPolicyId;
+        }
+
+        if (null !== $request->firewallRulesShrink) {
+            @$query['FirewallRules'] = $request->firewallRulesShrink;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateFirewallPolicy',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateFirewallPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the firewall policy.
+     *
+     * @param request - UpdateFirewallPolicyRequest
+     *
+     * @returns UpdateFirewallPolicyResponse
+     *
+     * @param UpdateFirewallPolicyRequest $request
+     *
+     * @return UpdateFirewallPolicyResponse
+     */
+    public function updateFirewallPolicy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateFirewallPolicyWithOptions($request, $runtime);
+    }
+
+    /**
      * Updates the job retention period.
      *
      * @param request - UpdateJobRecordDurationRequest
@@ -2836,5 +3630,70 @@ class EhpcInstant extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updatePoolWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the scheduling policy.
+     *
+     * @param request - UpdateSchedulingPolicyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateSchedulingPolicyResponse
+     *
+     * @param UpdateSchedulingPolicyRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return UpdateSchedulingPolicyResponse
+     */
+    public function updateSchedulingPolicyWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->allocationPolicy) {
+            @$query['AllocationPolicy'] = $request->allocationPolicy;
+        }
+
+        if (null !== $request->schedulingPolicyId) {
+            @$query['SchedulingPolicyId'] = $request->schedulingPolicyId;
+        }
+
+        if (null !== $request->timeOut) {
+            @$query['TimeOut'] = $request->timeOut;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateSchedulingPolicy',
+            'version' => '2023-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateSchedulingPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the scheduling policy.
+     *
+     * @param request - UpdateSchedulingPolicyRequest
+     *
+     * @returns UpdateSchedulingPolicyResponse
+     *
+     * @param UpdateSchedulingPolicyRequest $request
+     *
+     * @return UpdateSchedulingPolicyResponse
+     */
+    public function updateSchedulingPolicy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateSchedulingPolicyWithOptions($request, $runtime);
     }
 }
