@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\Dms\V20250414\Models\ModifyCustomAgentRequest\callbackConfi
 use AlibabaCloud\SDK\Dms\V20250414\Models\ModifyCustomAgentRequest\executionConfig;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ModifyCustomAgentRequest\knowledgeConfigList;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ModifyCustomAgentRequest\knowledgeSemanticConfigList;
+use AlibabaCloud\SDK\Dms\V20250414\Models\ModifyCustomAgentRequest\ontologyConfigList;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ModifyCustomAgentRequest\scheduleTaskConfig;
 
 class ModifyCustomAgentRequest extends Model
@@ -69,6 +70,11 @@ class ModifyCustomAgentRequest extends Model
     public $name;
 
     /**
+     * @var ontologyConfigList[]
+     */
+    public $ontologyConfigList;
+
+    /**
      * @var string[]
      */
     public $recommendQuestionList;
@@ -119,6 +125,7 @@ class ModifyCustomAgentRequest extends Model
         'knowledgeConfigList' => 'KnowledgeConfigList',
         'knowledgeSemanticConfigList' => 'KnowledgeSemanticConfigList',
         'name' => 'Name',
+        'ontologyConfigList' => 'OntologyConfigList',
         'recommendQuestionList' => 'RecommendQuestionList',
         'relatedSessionId' => 'RelatedSessionId',
         'scheduleTaskConfig' => 'ScheduleTaskConfig',
@@ -142,6 +149,9 @@ class ModifyCustomAgentRequest extends Model
         }
         if (\is_array($this->knowledgeSemanticConfigList)) {
             Model::validateArray($this->knowledgeSemanticConfigList);
+        }
+        if (\is_array($this->ontologyConfigList)) {
+            Model::validateArray($this->ontologyConfigList);
         }
         if (\is_array($this->recommendQuestionList)) {
             Model::validateArray($this->recommendQuestionList);
@@ -214,6 +224,17 @@ class ModifyCustomAgentRequest extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->ontologyConfigList) {
+            if (\is_array($this->ontologyConfigList)) {
+                $res['OntologyConfigList'] = [];
+                $n1 = 0;
+                foreach ($this->ontologyConfigList as $item1) {
+                    $res['OntologyConfigList'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->recommendQuestionList) {
@@ -329,6 +350,17 @@ class ModifyCustomAgentRequest extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['OntologyConfigList'])) {
+            if (!empty($map['OntologyConfigList'])) {
+                $model->ontologyConfigList = [];
+                $n1 = 0;
+                foreach ($map['OntologyConfigList'] as $item1) {
+                    $model->ontologyConfigList[$n1] = ontologyConfigList::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['RecommendQuestionList'])) {

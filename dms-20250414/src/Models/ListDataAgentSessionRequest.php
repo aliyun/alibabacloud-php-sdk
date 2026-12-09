@@ -34,6 +34,11 @@ class ListDataAgentSessionRequest extends Model
     public $DMSUnit;
 
     /**
+     * @var string[]
+     */
+    public $excludeSessionEntries;
+
+    /**
      * @var bool
      */
     public $isSaved;
@@ -73,6 +78,7 @@ class ListDataAgentSessionRequest extends Model
         'creatorId' => 'CreatorId',
         'customAgentId' => 'CustomAgentId',
         'DMSUnit' => 'DMSUnit',
+        'excludeSessionEntries' => 'ExcludeSessionEntries',
         'isSaved' => 'IsSaved',
         'mode' => 'Mode',
         'pageNumber' => 'PageNumber',
@@ -84,6 +90,9 @@ class ListDataAgentSessionRequest extends Model
 
     public function validate()
     {
+        if (\is_array($this->excludeSessionEntries)) {
+            Model::validateArray($this->excludeSessionEntries);
+        }
         parent::validate();
     }
 
@@ -108,6 +117,17 @@ class ListDataAgentSessionRequest extends Model
 
         if (null !== $this->DMSUnit) {
             $res['DMSUnit'] = $this->DMSUnit;
+        }
+
+        if (null !== $this->excludeSessionEntries) {
+            if (\is_array($this->excludeSessionEntries)) {
+                $res['ExcludeSessionEntries'] = [];
+                $n1 = 0;
+                foreach ($this->excludeSessionEntries as $item1) {
+                    $res['ExcludeSessionEntries'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->isSaved) {
@@ -167,6 +187,17 @@ class ListDataAgentSessionRequest extends Model
 
         if (isset($map['DMSUnit'])) {
             $model->DMSUnit = $map['DMSUnit'];
+        }
+
+        if (isset($map['ExcludeSessionEntries'])) {
+            if (!empty($map['ExcludeSessionEntries'])) {
+                $model->excludeSessionEntries = [];
+                $n1 = 0;
+                foreach ($map['ExcludeSessionEntries'] as $item1) {
+                    $model->excludeSessionEntries[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['IsSaved'])) {

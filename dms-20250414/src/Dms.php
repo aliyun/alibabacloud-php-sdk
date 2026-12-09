@@ -195,6 +195,7 @@ use AlibabaCloud\SDK\Dms\V20250414\Models\ListDataAgentMemoryRequest;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ListDataAgentMemoryResponse;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ListDataAgentSessionRequest;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ListDataAgentSessionResponse;
+use AlibabaCloud\SDK\Dms\V20250414\Models\ListDataAgentSessionShrinkRequest;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ListDataAgentSkillMetaRequest;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ListDataAgentSkillMetaResponse;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ListDataAgentThemeRequest;
@@ -1236,6 +1237,10 @@ class Dms extends OpenApiClient
             $request->knowledgeSemanticConfigListShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->knowledgeSemanticConfigList, 'KnowledgeSemanticConfigList', 'json');
         }
 
+        if (null !== $tmpReq->ontologyConfigList) {
+            $request->ontologyConfigListShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->ontologyConfigList, 'OntologyConfigList', 'json');
+        }
+
         if (null !== $tmpReq->recommendQuestionList) {
             $request->recommendQuestionListShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->recommendQuestionList, 'RecommendQuestionList', 'json');
         }
@@ -1295,6 +1300,10 @@ class Dms extends OpenApiClient
 
         if (null !== $request->name) {
             @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->ontologyConfigListShrink) {
+            @$query['OntologyConfigList'] = $request->ontologyConfigListShrink;
         }
 
         if (null !== $request->recommendQuestionListShrink) {
@@ -3109,7 +3118,7 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Queries the details of a custom agent by custom agent ID.
+     * Retrieves the details of a custom agent by custom agent ID.
      *
      * @param request - DescribeCustomAgentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3152,7 +3161,7 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Queries the details of a custom agent by custom agent ID.
+     * Retrieves the details of a custom agent by custom agent ID.
      *
      * @param request - DescribeCustomAgentRequest
      *
@@ -6467,7 +6476,7 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Lists all custom agents in personal and team workspaces.
+     * ListCustomAgent retrieves all custom agents in personal and workspace spaces.
      *
      * @param request - ListCustomAgentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6530,7 +6539,7 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Lists all custom agents in personal and team workspaces.
+     * ListCustomAgent retrieves all custom agents in personal and workspace spaces.
      *
      * @param request - ListCustomAgentRequest
      *
@@ -7072,21 +7081,27 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of historical session descriptions for Data Agent.
+     * Retrieves a list of historical Data Agent session descriptions.
      *
-     * @param request - ListDataAgentSessionRequest
+     * @param tmpReq - ListDataAgentSessionRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ListDataAgentSessionResponse
      *
-     * @param ListDataAgentSessionRequest $request
+     * @param ListDataAgentSessionRequest $tmpReq
      * @param RuntimeOptions              $runtime
      *
      * @return ListDataAgentSessionResponse
      */
-    public function listDataAgentSessionWithOptions($request, $runtime)
+    public function listDataAgentSessionWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new ListDataAgentSessionShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->excludeSessionEntries) {
+            $request->excludeSessionEntriesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->excludeSessionEntries, 'ExcludeSessionEntries', 'json');
+        }
+
         $query = [];
         if (null !== $request->createEndTime) {
             @$query['CreateEndTime'] = $request->createEndTime;
@@ -7106,6 +7121,10 @@ class Dms extends OpenApiClient
 
         if (null !== $request->DMSUnit) {
             @$query['DMSUnit'] = $request->DMSUnit;
+        }
+
+        if (null !== $request->excludeSessionEntriesShrink) {
+            @$query['ExcludeSessionEntries'] = $request->excludeSessionEntriesShrink;
         }
 
         if (null !== $request->isSaved) {
@@ -7155,7 +7174,7 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of historical session descriptions for Data Agent.
+     * Retrieves a list of historical Data Agent session descriptions.
      *
      * @param request - ListDataAgentSessionRequest
      *
@@ -8321,7 +8340,7 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Modifies a custom agent in a personal or team workspace.
+     * Modifies a custom agent in a personal space or workspace.
      *
      * @param tmpReq - ModifyCustomAgentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8352,6 +8371,10 @@ class Dms extends OpenApiClient
 
         if (null !== $tmpReq->knowledgeSemanticConfigList) {
             $request->knowledgeSemanticConfigListShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->knowledgeSemanticConfigList, 'KnowledgeSemanticConfigList', 'json');
+        }
+
+        if (null !== $tmpReq->ontologyConfigList) {
+            $request->ontologyConfigListShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->ontologyConfigList, 'OntologyConfigList', 'json');
         }
 
         if (null !== $tmpReq->recommendQuestionList) {
@@ -8411,6 +8434,10 @@ class Dms extends OpenApiClient
             @$query['Name'] = $request->name;
         }
 
+        if (null !== $request->ontologyConfigListShrink) {
+            @$query['OntologyConfigList'] = $request->ontologyConfigListShrink;
+        }
+
         if (null !== $request->recommendQuestionListShrink) {
             @$query['RecommendQuestionList'] = $request->recommendQuestionListShrink;
         }
@@ -8462,7 +8489,7 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Modifies a custom agent in a personal or team workspace.
+     * Modifies a custom agent in a personal space or workspace.
      *
      * @param request - ModifyCustomAgentRequest
      *

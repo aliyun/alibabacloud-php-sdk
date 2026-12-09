@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\Dms\V20250414\Models\ListCustomAgentResponseBody\data\conte
 use AlibabaCloud\SDK\Dms\V20250414\Models\ListCustomAgentResponseBody\data\content\executionConfig;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ListCustomAgentResponseBody\data\content\knowledgeConfigList;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ListCustomAgentResponseBody\data\content\knowledgeSemanticConfigList;
+use AlibabaCloud\SDK\Dms\V20250414\Models\ListCustomAgentResponseBody\data\content\ontologyConfigList;
 use AlibabaCloud\SDK\Dms\V20250414\Models\ListCustomAgentResponseBody\data\content\scheduleTaskConfig;
 
 class content extends Model
@@ -134,6 +135,11 @@ class content extends Model
     public $offlineTime;
 
     /**
+     * @var ontologyConfigList[]
+     */
+    public $ontologyConfigList;
+
+    /**
      * @var string[]
      */
     public $recommendQuestionList;
@@ -212,6 +218,7 @@ class content extends Model
         'name' => 'Name',
         'nextRuntime' => 'NextRuntime',
         'offlineTime' => 'OfflineTime',
+        'ontologyConfigList' => 'OntologyConfigList',
         'recommendQuestionList' => 'RecommendQuestionList',
         'region' => 'Region',
         'relatedSessionId' => 'RelatedSessionId',
@@ -238,6 +245,9 @@ class content extends Model
         }
         if (\is_array($this->knowledgeSemanticConfigList)) {
             Model::validateArray($this->knowledgeSemanticConfigList);
+        }
+        if (\is_array($this->ontologyConfigList)) {
+            Model::validateArray($this->ontologyConfigList);
         }
         if (\is_array($this->recommendQuestionList)) {
             Model::validateArray($this->recommendQuestionList);
@@ -362,6 +372,17 @@ class content extends Model
 
         if (null !== $this->offlineTime) {
             $res['OfflineTime'] = $this->offlineTime;
+        }
+
+        if (null !== $this->ontologyConfigList) {
+            if (\is_array($this->ontologyConfigList)) {
+                $res['OntologyConfigList'] = [];
+                $n1 = 0;
+                foreach ($this->ontologyConfigList as $item1) {
+                    $res['OntologyConfigList'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->recommendQuestionList) {
@@ -541,6 +562,17 @@ class content extends Model
 
         if (isset($map['OfflineTime'])) {
             $model->offlineTime = $map['OfflineTime'];
+        }
+
+        if (isset($map['OntologyConfigList'])) {
+            if (!empty($map['OntologyConfigList'])) {
+                $model->ontologyConfigList = [];
+                $n1 = 0;
+                foreach ($map['OntologyConfigList'] as $item1) {
+                    $model->ontologyConfigList[$n1] = ontologyConfigList::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['RecommendQuestionList'])) {

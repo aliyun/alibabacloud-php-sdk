@@ -66,6 +66,11 @@ class ModifyCustomAgentShrinkRequest extends Model
     /**
      * @var string
      */
+    public $ontologyConfigListShrink;
+
+    /**
+     * @var string
+     */
     public $recommendQuestionListShrink;
 
     /**
@@ -114,6 +119,7 @@ class ModifyCustomAgentShrinkRequest extends Model
         'knowledgeConfigListShrink' => 'KnowledgeConfigList',
         'knowledgeSemanticConfigListShrink' => 'KnowledgeSemanticConfigList',
         'name' => 'Name',
+        'ontologyConfigListShrink' => 'OntologyConfigList',
         'recommendQuestionListShrink' => 'RecommendQuestionList',
         'relatedSessionId' => 'RelatedSessionId',
         'scheduleTaskConfigShrink' => 'ScheduleTaskConfig',
@@ -174,6 +180,10 @@ class ModifyCustomAgentShrinkRequest extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->ontologyConfigListShrink) {
+            $res['OntologyConfigList'] = $this->ontologyConfigListShrink;
         }
 
         if (null !== $this->recommendQuestionListShrink) {
@@ -261,6 +271,10 @@ class ModifyCustomAgentShrinkRequest extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['OntologyConfigList'])) {
+            $model->ontologyConfigListShrink = $map['OntologyConfigList'];
         }
 
         if (isset($map['RecommendQuestionList'])) {
