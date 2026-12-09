@@ -185,6 +185,7 @@ use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TransitVisaShrinkRequest;
 use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\ValidatePriceRequest;
 use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\ValidatePriceResponse;
 use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\ValidatePriceShrinkRequest;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -195,6 +196,9 @@ class AirticketOpen extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'airticketOpen';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('airticketopen', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -671,7 +675,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * Cancel the change order.
+     * Cancels a change order.
      *
      * @param request - ChangeCancelRequest
      * @param headers - ChangeCancelHeaders
@@ -726,7 +730,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * Cancel the change order.
+     * Cancels a change order.
      *
      * @param request - ChangeCancelRequest
      *
@@ -745,7 +749,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * Confirms a flight change order.
+     * Confirms a change order.
      *
      * @param request - ChangeConfirmRequest
      * @param headers - ChangeConfirmHeaders
@@ -800,7 +804,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * Confirms a flight change order.
+     * Confirms a change order.
      *
      * @param request - ChangeConfirmRequest
      *
@@ -893,7 +897,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * Queries a paging list of change order summaries by buyer account.
+     * Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.
      *
      * @param request - ChangeDetailListOfBuyerRequest
      * @param headers - ChangeDetailListOfBuyerHeaders
@@ -960,7 +964,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * Queries a paging list of change order summaries by buyer account.
+     * Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.
      *
      * @param request - ChangeDetailListOfBuyerRequest
      *
@@ -2270,7 +2274,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 申请退款。
+     * Requests a refund.
      *
      * @param request - TicketApplyRefundRequest
      * @param headers - map
@@ -2324,7 +2328,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 申请退款。
+     * Requests a refund.
      *
      * @param request - TicketApplyRefundRequest
      *
@@ -2343,7 +2347,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 取消订单。
+     * Cancels an order.
      *
      * @param request - TicketCancelOrderRequest
      * @param headers - map
@@ -2389,7 +2393,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 取消订单。
+     * Cancels an order.
      *
      * @param request - TicketCancelOrderRequest
      *
@@ -2408,7 +2412,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 检查退款。
+     * Checks refund eligibility.
      *
      * @param request - TicketCheckRefundRequest
      * @param headers - map
@@ -2462,7 +2466,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 检查退款。
+     * Checks refund eligibility.
      *
      * @param request - TicketCheckRefundRequest
      *
@@ -2481,7 +2485,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 创建订单。
+     * Creates an order.
      *
      * @param tmpReq - TicketCreateOrderRequest
      * @param headers - map
@@ -2565,7 +2569,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 创建订单。
+     * Creates an order.
      *
      * @param request - TicketCreateOrderRequest
      *
@@ -2584,7 +2588,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 分页查询门票产品。
+     * Queries ticket products by paging.
      *
      * @param request - TicketPageQueryProductRequest
      * @param headers - map
@@ -2638,7 +2642,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 分页查询门票产品。
+     * Queries ticket products by paging.
      *
      * @param request - TicketPageQueryProductRequest
      *
@@ -2657,7 +2661,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 分页查询景区。
+     * Queries scenic spots with paging.
      *
      * @param request - TicketPageQueryScenicRequest
      * @param headers - map
@@ -2707,7 +2711,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 分页查询景区。
+     * Queries scenic spots with paging.
      *
      * @param request - TicketPageQueryScenicRequest
      *
@@ -2726,7 +2730,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 支付订单。
+     * Pays an order.
      *
      * @param request - TicketPayOrderRequest
      * @param headers - map
@@ -2772,7 +2776,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 支付订单。
+     * Pays an order.
      *
      * @param request - TicketPayOrderRequest
      *
@@ -2791,7 +2795,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询订单。
+     * Queries an order.
      *
      * @param request - TicketQueryOrderRequest
      * @param headers - map
@@ -2837,7 +2841,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询订单。
+     * Queries an order.
      *
      * @param request - TicketQueryOrderRequest
      *
@@ -2856,7 +2860,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询门票价库。
+     * Queries the ticket pricing inventory.
      *
      * @param request - TicketQueryPriceStockRequest
      * @param headers - map
@@ -2910,7 +2914,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询门票价库。
+     * Queries the ticket pricing inventory.
      *
      * @param request - TicketQueryPriceStockRequest
      *
@@ -2929,7 +2933,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询门票产品。
+     * Queries ticket products.
      *
      * @param request - TicketQueryProductRequest
      * @param headers - map
@@ -2975,7 +2979,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询门票产品。
+     * Queries ticket products.
      *
      * @param request - TicketQueryProductRequest
      *
@@ -2994,7 +2998,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询退款单。
+     * Queries refund orders.
      *
      * @param request - TicketQueryRefundOrderRequest
      * @param headers - map
@@ -3040,7 +3044,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询退款单。
+     * Queries refund orders.
      *
      * @param request - TicketQueryRefundOrderRequest
      *
@@ -3059,7 +3063,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询门票景区。
+     * Queries scenic spots.
      *
      * @param request - TicketQueryScenicRequest
      * @param headers - map
@@ -3105,7 +3109,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询门票景区。
+     * Queries scenic spots.
      *
      * @param request - TicketQueryScenicRequest
      *
@@ -3124,7 +3128,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询货架。
+     * Queries the shelves.
      *
      * @param request - TicketQueryShelfRequest
      * @param headers - map
@@ -3170,7 +3174,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询货架。
+     * Queries the shelves.
      *
      * @param request - TicketQueryShelfRequest
      *
@@ -3189,7 +3193,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * Pays for and issues a ticket.
+     * Processes payment and issues tickets.
      *
      * @param request - TicketingRequest
      * @param headers - TicketingHeaders
@@ -3244,7 +3248,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * Pays for and issues a ticket.
+     * Processes payment and issues tickets.
      *
      * @param request - TicketingRequest
      *
@@ -3429,7 +3433,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 申请退款.
+     * Applies for a refund.
      *
      * @param request - ApplyRefundRequest
      * @param headers - map
@@ -3483,7 +3487,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 申请退款.
+     * Applies for a refund.
      *
      * @param request - ApplyRefundRequest
      *
@@ -3502,7 +3506,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 批量查询酒店详情.
+     * Queries the details of hotels in batches.
      *
      * @param tmpReq - BatchGetHotelDetailRequest
      * @param headers - map
@@ -3562,7 +3566,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 批量查询酒店详情.
+     * Queries the details of hotels in batches.
      *
      * @param request - BatchGetHotelDetailRequest
      *
@@ -3581,7 +3585,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 取消或退款.
+     * Cancels or refunds an order.
      *
      * @param request - CancelOrRefundRequest
      * @param headers - map
@@ -3631,7 +3635,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 取消或退款.
+     * Cancels or refunds an order.
      *
      * @param request - CancelOrRefundRequest
      *
@@ -3650,7 +3654,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 取消订单.
+     * Cancels an order.
      *
      * @param request - CancelOrderRequest
      * @param headers - map
@@ -3700,7 +3704,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 取消订单.
+     * Cancels an order.
      *
      * @param request - CancelOrderRequest
      *
@@ -3719,7 +3723,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 创单并支付.
+     * Creates an order and processes payment.
      *
      * @param tmpReq - CreateAndPayRequest
      * @param headers - map
@@ -3795,7 +3799,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 创单并支付.
+     * Creates an order and processes payment.
      *
      * @param request - CreateAndPayRequest
      *
@@ -3814,7 +3818,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 创建订单.
+     * Creates an order.
      *
      * @param tmpReq - CreateOrderRequest
      * @param headers - map
@@ -3890,7 +3894,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 创建订单.
+     * Creates an order.
      *
      * @param request - CreateOrderRequest
      *
@@ -4982,7 +4986,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 分销支付.
+     * Processes a distribution payment.
      *
      * @param request - PayRequest
      * @param headers - map
@@ -5032,7 +5036,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 分销支付.
+     * Processes a distribution payment.
      *
      * @param request - PayRequest
      *
@@ -5051,7 +5055,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询酒店报价可用性.
+     * Queries hotel rate availability.
      *
      * @param tmpReq - QueryAvailabilityRequest
      * @param headers - map
@@ -5135,7 +5139,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询酒店报价可用性.
+     * Queries hotel rate availability.
      *
      * @param request - QueryAvailabilityRequest
      *
@@ -5154,7 +5158,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 批量日历报价查询.
+     * Queries calendar rates in batches.
      *
      * @param tmpReq - QueryCalendarAvailabilityRequest
      * @param headers - map
@@ -5238,7 +5242,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 批量日历报价查询.
+     * Queries calendar rates in batches.
      *
      * @param request - QueryCalendarAvailabilityRequest
      *
@@ -5257,7 +5261,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询订单.
+     * Queries an order.
      *
      * @param request - QueryOrderRequest
      * @param headers - map
@@ -5311,7 +5315,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 查询订单.
+     * Queries an order.
      *
      * @param request - QueryOrderRequest
      *
@@ -5330,7 +5334,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 分页查询城市行政区划（中英文）.
+     * Queries city administrative divisions in Chinese and English by using paging.
      *
      * @param request - SearchCityPageRequest
      * @param headers - map
@@ -5388,7 +5392,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 分页查询城市行政区划（中英文）.
+     * Queries city administrative divisions in Chinese and English by using paging.
      *
      * @param request - SearchCityPageRequest
      *
@@ -5407,7 +5411,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 按城市分页查询酒店列表.
+     * Queries a list of hotels by city using paging.
      *
      * @param request - SearchHotelListRequest
      * @param headers - map
@@ -5465,7 +5469,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 按城市分页查询酒店列表.
+     * Queries a list of hotels by city using paging.
      *
      * @param request - SearchHotelListRequest
      *
@@ -5484,7 +5488,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 验价.
+     * Validates the price.
      *
      * @param tmpReq - ValidatePriceRequest
      * @param headers - map
@@ -5556,7 +5560,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * 验价.
+     * Validates the price.
      *
      * @param request - ValidatePriceRequest
      *

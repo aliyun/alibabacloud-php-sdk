@@ -37,6 +37,11 @@ class products extends Model
     public $deliverGuaranteeMinutes;
 
     /**
+     * @var string
+     */
+    public $description;
+
+    /**
      * @var string[]
      */
     public $images;
@@ -110,6 +115,7 @@ class products extends Model
         'buyRule' => 'BuyRule',
         'costIncludeRemark' => 'CostIncludeRemark',
         'deliverGuaranteeMinutes' => 'DeliverGuaranteeMinutes',
+        'description' => 'Description',
         'images' => 'Images',
         'invoiceIssuerType' => 'InvoiceIssuerType',
         'paymentLimitMinutes' => 'PaymentLimitMinutes',
@@ -175,6 +181,10 @@ class products extends Model
 
         if (null !== $this->deliverGuaranteeMinutes) {
             $res['DeliverGuaranteeMinutes'] = $this->deliverGuaranteeMinutes;
+        }
+
+        if (null !== $this->description) {
+            $res['Description'] = $this->description;
         }
 
         if (null !== $this->images) {
@@ -265,6 +275,10 @@ class products extends Model
 
         if (isset($map['DeliverGuaranteeMinutes'])) {
             $model->deliverGuaranteeMinutes = $map['DeliverGuaranteeMinutes'];
+        }
+
+        if (isset($map['Description'])) {
+            $model->description = $map['Description'];
         }
 
         if (isset($map['Images'])) {
