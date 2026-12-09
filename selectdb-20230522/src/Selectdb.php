@@ -15,6 +15,8 @@ use AlibabaCloud\SDK\Selectdb\V20230522\Models\CheckIpExistsInSecurityIpListRequ
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\CheckIpExistsInSecurityIpListResponse;
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\CheckServiceLinkedRoleRequest;
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\CheckServiceLinkedRoleResponse;
+use AlibabaCloud\SDK\Selectdb\V20230522\Models\CreateAIResourceRequest;
+use AlibabaCloud\SDK\Selectdb\V20230522\Models\CreateAIResourceResponse;
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\CreateDBClusterBindingRequest;
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\CreateDBClusterBindingResponse;
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\CreateDBClusterRequest;
@@ -38,6 +40,8 @@ use AlibabaCloud\SDK\Selectdb\V20230522\Models\DeleteElasticRuleRequest;
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\DeleteElasticRuleResponse;
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\DeleteVirtualClusterRequest;
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\DeleteVirtualClusterResponse;
+use AlibabaCloud\SDK\Selectdb\V20230522\Models\DescribeAIResourceRequest;
+use AlibabaCloud\SDK\Selectdb\V20230522\Models\DescribeAIResourceResponse;
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\DescribeAllDBInstanceClassRequest;
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\DescribeAllDBInstanceClassResponse;
 use AlibabaCloud\SDK\Selectdb\V20230522\Models\DescribeDBClusterConfigChangeLogsRequest;
@@ -537,6 +541,71 @@ class Selectdb extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->checkServiceLinkedRoleWithOptions($request, $runtime);
+    }
+
+    /**
+     * Enables the AI function and creates built-in AI resources.
+     *
+     * @param request - CreateAIResourceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateAIResourceResponse
+     *
+     * @param CreateAIResourceRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return CreateAIResourceResponse
+     */
+    public function createAIResourceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->product) {
+            @$query['Product'] = $request->product;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateAIResource',
+            'version' => '2023-05-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateAIResourceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Enables the AI function and creates built-in AI resources.
+     *
+     * @param request - CreateAIResourceRequest
+     *
+     * @returns CreateAIResourceResponse
+     *
+     * @param CreateAIResourceRequest $request
+     *
+     * @return CreateAIResourceResponse
+     */
+    public function createAIResource($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createAIResourceWithOptions($request, $runtime);
     }
 
     /**
@@ -1532,6 +1601,71 @@ class Selectdb extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteVirtualClusterWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves AI resources.
+     *
+     * @param request - DescribeAIResourceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeAIResourceResponse
+     *
+     * @param DescribeAIResourceRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return DescribeAIResourceResponse
+     */
+    public function describeAIResourceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->product) {
+            @$query['Product'] = $request->product;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeAIResource',
+            'version' => '2023-05-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeAIResourceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves AI resources.
+     *
+     * @param request - DescribeAIResourceRequest
+     *
+     * @returns DescribeAIResourceResponse
+     *
+     * @param DescribeAIResourceRequest $request
+     *
+     * @return DescribeAIResourceResponse
+     */
+    public function describeAIResource($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeAIResourceWithOptions($request, $runtime);
     }
 
     /**
