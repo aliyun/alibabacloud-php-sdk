@@ -1,3 +1,8 @@
+2026-12-09 Version: 10.1.1
+- Update API GetResultToReview: add response parameters Body.Data.ManualScoreInfoList.$.Rid.
+- Update API GetResultToReview: add response parameters Body.Data.ManualScoreInfoList.$.RuleName.
+
+
 2026-11-26 Version: 10.1.0
 - Support API CreateHttpEventConfig.
 - Support API DeleteHttpEventConfig.

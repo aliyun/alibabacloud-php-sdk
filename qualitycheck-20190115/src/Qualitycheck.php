@@ -1049,7 +1049,7 @@ class Qualitycheck extends OpenApiClient
     }
 
     /**
-     * 创建HTTP回调事件配置.
+     * Creates an HTTP callback event configuration.
      *
      * @param request - CreateHttpEventConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1092,7 +1092,7 @@ class Qualitycheck extends OpenApiClient
     }
 
     /**
-     * 创建HTTP回调事件配置.
+     * Creates an HTTP callback event configuration.
      *
      * @param request - CreateHttpEventConfigRequest
      *
@@ -3310,7 +3310,7 @@ class Qualitycheck extends OpenApiClient
     }
 
     /**
-     * 获取HTTP回调事件配置.
+     * Retrieves the HTTP callback event configuration.
      *
      * @param request - GetHttpEventConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3353,7 +3353,7 @@ class Qualitycheck extends OpenApiClient
     }
 
     /**
-     * 获取HTTP回调事件配置.
+     * Retrieves the HTTP callback event configuration.
      *
      * @param request - GetHttpEventConfigRequest
      *
@@ -3554,7 +3554,9 @@ class Qualitycheck extends OpenApiClient
     }
 
     /**
-     * Retrieve the next file details for manual verification.
+     * Retrieves the details of the next file for manual verification.
+     *
+     * @deprecated OpenAPI GetNextResultToVerify is deprecated
      *
      * @param request - GetNextResultToVerifyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3596,8 +3598,11 @@ class Qualitycheck extends OpenApiClient
         return GetNextResultToVerifyResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
+    // Deprecated
     /**
-     * Retrieve the next file details for manual verification.
+     * Retrieves the details of the next file for manual verification.
+     *
+     * @deprecated OpenAPI GetNextResultToVerify is deprecated
      *
      * @param request - GetNextResultToVerifyRequest
      *
@@ -6386,7 +6391,7 @@ class Qualitycheck extends OpenApiClient
     }
 
     /**
-     * 测试HTTP回调事件配置.
+     * Tests the HTTP callback event configuration.
      *
      * @param request - TestHttpEventConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6429,7 +6434,7 @@ class Qualitycheck extends OpenApiClient
     }
 
     /**
-     * 测试HTTP回调事件配置.
+     * Tests the HTTP callback event configuration.
      *
      * @param request - TestHttpEventConfigRequest
      *
@@ -6696,7 +6701,7 @@ class Qualitycheck extends OpenApiClient
     }
 
     /**
-     * 修改HTTP回调事件配置.
+     * Updates the HTTP callback event configuration.
      *
      * @param request - UpdateHttpEventConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6739,7 +6744,7 @@ class Qualitycheck extends OpenApiClient
     }
 
     /**
-     * 修改HTTP回调事件配置.
+     * Updates the HTTP callback event configuration.
      *
      * @param request - UpdateHttpEventConfigRequest
      *

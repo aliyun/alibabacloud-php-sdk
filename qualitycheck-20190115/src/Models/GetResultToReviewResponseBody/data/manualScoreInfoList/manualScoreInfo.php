@@ -22,6 +22,16 @@ class manualScoreInfo extends Model
     /**
      * @var int
      */
+    public $rid;
+
+    /**
+     * @var string
+     */
+    public $ruleName;
+
+    /**
+     * @var int
+     */
     public $scoreId;
 
     /**
@@ -41,6 +51,8 @@ class manualScoreInfo extends Model
     protected $_name = [
         'complainHistories' => 'ComplainHistories',
         'complainable' => 'Complainable',
+        'rid' => 'Rid',
+        'ruleName' => 'RuleName',
         'scoreId' => 'ScoreId',
         'scoreNum' => 'ScoreNum',
         'scoreSubId' => 'ScoreSubId',
@@ -64,6 +76,14 @@ class manualScoreInfo extends Model
 
         if (null !== $this->complainable) {
             $res['Complainable'] = $this->complainable;
+        }
+
+        if (null !== $this->rid) {
+            $res['Rid'] = $this->rid;
+        }
+
+        if (null !== $this->ruleName) {
+            $res['RuleName'] = $this->ruleName;
         }
 
         if (null !== $this->scoreId) {
@@ -99,6 +119,14 @@ class manualScoreInfo extends Model
 
         if (isset($map['Complainable'])) {
             $model->complainable = $map['Complainable'];
+        }
+
+        if (isset($map['Rid'])) {
+            $model->rid = $map['Rid'];
+        }
+
+        if (isset($map['RuleName'])) {
+            $model->ruleName = $map['RuleName'];
         }
 
         if (isset($map['ScoreId'])) {
