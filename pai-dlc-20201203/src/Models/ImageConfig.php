@@ -21,6 +21,11 @@ class ImageConfig extends Model
     /**
      * @var string
      */
+    public $imagePullPolicy;
+
+    /**
+     * @var string
+     */
     public $password;
 
     /**
@@ -30,6 +35,7 @@ class ImageConfig extends Model
     protected $_name = [
         'auth' => 'Auth',
         'dockerRegistry' => 'DockerRegistry',
+        'imagePullPolicy' => 'ImagePullPolicy',
         'password' => 'Password',
         'username' => 'Username',
     ];
@@ -48,6 +54,10 @@ class ImageConfig extends Model
 
         if (null !== $this->dockerRegistry) {
             $res['DockerRegistry'] = $this->dockerRegistry;
+        }
+
+        if (null !== $this->imagePullPolicy) {
+            $res['ImagePullPolicy'] = $this->imagePullPolicy;
         }
 
         if (null !== $this->password) {
@@ -75,6 +85,10 @@ class ImageConfig extends Model
 
         if (isset($map['DockerRegistry'])) {
             $model->dockerRegistry = $map['DockerRegistry'];
+        }
+
+        if (isset($map['ImagePullPolicy'])) {
+            $model->imagePullPolicy = $map['ImagePullPolicy'];
         }
 
         if (isset($map['Password'])) {

@@ -19,6 +19,11 @@ class UpdateJobRequest extends Model
     public $description;
 
     /**
+     * @var HotReplaceSpec
+     */
+    public $hotReplaceSpec;
+
+    /**
      * @var JobSpec[]
      */
     public $jobSpecs;
@@ -35,6 +40,7 @@ class UpdateJobRequest extends Model
     protected $_name = [
         'accessibility' => 'Accessibility',
         'description' => 'Description',
+        'hotReplaceSpec' => 'HotReplaceSpec',
         'jobSpecs' => 'JobSpecs',
         'priority' => 'Priority',
         'userCommand' => 'UserCommand',
@@ -42,6 +48,9 @@ class UpdateJobRequest extends Model
 
     public function validate()
     {
+        if (null !== $this->hotReplaceSpec) {
+            $this->hotReplaceSpec->validate();
+        }
         if (\is_array($this->jobSpecs)) {
             Model::validateArray($this->jobSpecs);
         }
@@ -57,6 +66,10 @@ class UpdateJobRequest extends Model
 
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->hotReplaceSpec) {
+            $res['HotReplaceSpec'] = null !== $this->hotReplaceSpec ? $this->hotReplaceSpec->toArray($noStream) : $this->hotReplaceSpec;
         }
 
         if (null !== $this->jobSpecs) {
@@ -95,6 +108,10 @@ class UpdateJobRequest extends Model
 
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['HotReplaceSpec'])) {
+            $model->hotReplaceSpec = HotReplaceSpec::fromMap($map['HotReplaceSpec']);
         }
 
         if (isset($map['JobSpecs'])) {

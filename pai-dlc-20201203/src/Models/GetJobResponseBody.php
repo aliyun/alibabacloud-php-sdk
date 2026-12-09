@@ -240,6 +240,11 @@ class GetJobResponseBody extends Model
     public $thirdpartyLibs;
 
     /**
+     * @var UpdateJobContext
+     */
+    public $updateJobContext;
+
+    /**
      * @var string
      */
     public $userCommand;
@@ -314,6 +319,7 @@ class GetJobResponseBody extends Model
         'tenantId' => 'TenantId',
         'thirdpartyLibDir' => 'ThirdpartyLibDir',
         'thirdpartyLibs' => 'ThirdpartyLibs',
+        'updateJobContext' => 'UpdateJobContext',
         'userCommand' => 'UserCommand',
         'userId' => 'UserId',
         'userVpc' => 'UserVpc',
@@ -365,6 +371,9 @@ class GetJobResponseBody extends Model
         }
         if (\is_array($this->thirdpartyLibs)) {
             Model::validateArray($this->thirdpartyLibs);
+        }
+        if (null !== $this->updateJobContext) {
+            $this->updateJobContext->validate();
         }
         if (null !== $this->userVpc) {
             $this->userVpc->validate();
@@ -619,6 +628,10 @@ class GetJobResponseBody extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->updateJobContext) {
+            $res['UpdateJobContext'] = null !== $this->updateJobContext ? $this->updateJobContext->toArray($noStream) : $this->updateJobContext;
         }
 
         if (null !== $this->userCommand) {
@@ -900,6 +913,10 @@ class GetJobResponseBody extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['UpdateJobContext'])) {
+            $model->updateJobContext = UpdateJobContext::fromMap($map['UpdateJobContext']);
         }
 
         if (isset($map['UserCommand'])) {

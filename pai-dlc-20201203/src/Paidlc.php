@@ -207,11 +207,11 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Creates a job to run in a cluster. You can specify the data source configuration, code source configuration, startup command, and compute resource configuration for each node where the job runs.
+     * Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
      *
      * @remarks
      * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
-     * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+     * >Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
      *
      * @param request - CreateJobRequest
      * @param headers - map
@@ -357,11 +357,11 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Creates a job to run in a cluster. You can specify the data source configuration, code source configuration, startup command, and compute resource configuration for each node where the job runs.
+     * Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
      *
      * @remarks
      * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
-     * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+     * >Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
      *
      * @param request - CreateJobRequest
      *
@@ -464,7 +464,7 @@ class Paidlc extends OpenApiClient
      * Creates a Ray History Server.
      *
      * @remarks
-     * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation. >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+     * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
      *
      * @param request - CreateRayHistoryServerRequest
      * @param headers - map
@@ -533,7 +533,7 @@ class Paidlc extends OpenApiClient
      * Creates a Ray History Server.
      *
      * @remarks
-     * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation. >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+     * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
      *
      * @param request - CreateRayHistoryServerRequest
      *
@@ -1007,7 +1007,7 @@ class Paidlc extends OpenApiClient
      * Retrieves the dashboard URL of a DLC job if it exists.
      *
      * @remarks
-     * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+     * Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
      *
      * @param request - GetDashboardRequest
      * @param headers - map
@@ -1057,7 +1057,7 @@ class Paidlc extends OpenApiClient
      * Retrieves the dashboard URL of a DLC job if it exists.
      *
      * @remarks
-     * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+     * Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
      *
      * @param request - GetDashboardRequest
      *
@@ -1383,11 +1383,11 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves paginated task-level aggregated logs.
+     * Retrieves a paginated list of task-level aggregated logs.
      *
      * @remarks
-     * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-     * >Notice: The total length of parameters for the CreateJob operation (including system-generated parameters) must not exceed 65,536 bytes.
+     * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+     * >Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
      *
      * @param request - GetJobPagedLogsRequest
      * @param headers - map
@@ -1470,11 +1470,11 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves paginated task-level aggregated logs.
+     * Retrieves a paginated list of task-level aggregated logs.
      *
      * @remarks
-     * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-     * >Notice: The total length of parameters for the CreateJob operation (including system-generated parameters) must not exceed 65,536 bytes.
+     * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+     * >Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
      *
      * @param request - GetJobPagedLogsRequest
      *
@@ -1743,7 +1743,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the context of a specific event.
+     * Retrieves the context of an event.
      *
      * @param request - GetPodContextEventsRequest
      * @param headers - map
@@ -1799,7 +1799,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the context of a specific event.
+     * Retrieves the context of an event.
      *
      * @param request - GetPodContextEventsRequest
      *
@@ -2063,7 +2063,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries the system events of a specific node in a job by page.
+     * Retrieves the system events of a specific node in a job by page.
      *
      * @param request - GetPodPagedEventsRequest
      * @param headers - map
@@ -2135,7 +2135,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries the system events of a specific node in a job by page.
+     * Retrieves the system events of a specific node in a job by page.
      *
      * @param request - GetPodPagedEventsRequest
      *
@@ -2411,10 +2411,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
+     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
      *
      * @remarks
-     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
+     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
      *
      * @param request - GetRLSampleRequest
      * @param headers - map
@@ -2469,10 +2469,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
+     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
      *
      * @remarks
-     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
+     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
      *
      * @param request - GetRLSampleRequest
      *
@@ -3376,7 +3376,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
+     * Queries a list of jobs with pagination, sorting, and conditional filtering.
      *
      * @param tmpReq - ListJobsRequest
      * @param headers - map
@@ -3568,7 +3568,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
+     * Queries a list of jobs with pagination, sorting, and conditional filtering.
      *
      * @param request - ListJobsRequest
      *
@@ -4669,6 +4669,10 @@ class Paidlc extends OpenApiClient
 
         if (null !== $request->description) {
             @$body['Description'] = $request->description;
+        }
+
+        if (null !== $request->hotReplaceSpec) {
+            @$body['HotReplaceSpec'] = $request->hotReplaceSpec;
         }
 
         if (null !== $request->jobSpecs) {
