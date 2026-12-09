@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class ExecutePolicyV2Request extends Model
 {
     /**
+     * @var bool
+     */
+    public $all;
+
+    /**
      * @var string
      */
     public $dataSourceId;
@@ -28,6 +33,7 @@ class ExecutePolicyV2Request extends Model
      */
     public $sourceType;
     protected $_name = [
+        'all' => 'All',
         'dataSourceId' => 'DataSourceId',
         'policyId' => 'PolicyId',
         'ruleId' => 'RuleId',
@@ -42,6 +48,10 @@ class ExecutePolicyV2Request extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->all) {
+            $res['All'] = $this->all;
+        }
+
         if (null !== $this->dataSourceId) {
             $res['DataSourceId'] = $this->dataSourceId;
         }
@@ -69,6 +79,10 @@ class ExecutePolicyV2Request extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['All'])) {
+            $model->all = $map['All'];
+        }
+
         if (isset($map['DataSourceId'])) {
             $model->dataSourceId = $map['DataSourceId'];
         }
