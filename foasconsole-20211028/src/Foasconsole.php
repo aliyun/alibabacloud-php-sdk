@@ -5,8 +5,15 @@
 namespace AlibabaCloud\SDK\Foasconsole\V20211028;
 
 use AlibabaCloud\Dara\Models\RuntimeOptions;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\BuyLxCommodityRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\BuyLxCommodityResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CancelCloneNamespaceRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CancelCloneNamespaceResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ChangeResourceGroupRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ChangeResourceGroupResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CloneNamespaceRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CloneNamespaceResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CloneNamespaceShrinkRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CloseFlinkAiServiceRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\CloseFlinkAiServiceResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ConvertHybridInstanceRequest;
@@ -30,6 +37,8 @@ use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DeleteInstanceRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DeleteInstanceResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DeleteNamespaceRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DeleteNamespaceResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DescribeCloneNamespaceRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DescribeCloneNamespaceResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DescribeFlussInstancesRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DescribeFlussInstancesResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\DescribeInstancesRequest;
@@ -49,12 +58,19 @@ use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ListTagResourcesRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ListTagResourcesResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyAiServiceProtectionRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyAiServiceProtectionResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyDnsRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyDnsResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyDnsShrinkRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyElasticResourceSpecRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyElasticResourceSpecResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyElasticResourceSpecShrinkRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyFlussInstanceSpecRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyFlussInstanceSpecResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyFlussInstanceSpecShrinkRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyInstanceMetadataRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyInstanceMetadataResponse;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyInstanceMonitorTypeRequest;
+use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyInstanceMonitorTypeResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyInstanceSpecRequest;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyInstanceSpecResponse;
 use AlibabaCloud\SDK\Foasconsole\V20211028\Models\ModifyInstanceSpecShrinkRequest;
@@ -157,6 +173,131 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
+     * Purchases other Lingxiao resources.
+     *
+     * @param request - BuyLxCommodityRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns BuyLxCommodityResponse
+     *
+     * @param BuyLxCommodityRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return BuyLxCommodityResponse
+     */
+    public function buyLxCommodityWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        $bodyFlat = [];
+        if (null !== $request->buyLxCommodityRequest) {
+            @$bodyFlat['BuyLxCommodityRequest'] = $request->buyLxCommodityRequest;
+        }
+
+        $body = Dara::merge([
+        ], $body, Utils::query($bodyFlat));
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'BuyLxCommodity',
+            'version' => '2021-10-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return BuyLxCommodityResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Purchases other Lingxiao resources.
+     *
+     * @param request - BuyLxCommodityRequest
+     *
+     * @returns BuyLxCommodityResponse
+     *
+     * @param BuyLxCommodityRequest $request
+     *
+     * @return BuyLxCommodityResponse
+     */
+    public function buyLxCommodity($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->buyLxCommodityWithOptions($request, $runtime);
+    }
+
+    /**
+     * Cancels cross-workspace project replication.
+     *
+     * @param request - CancelCloneNamespaceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CancelCloneNamespaceResponse
+     *
+     * @param CancelCloneNamespaceRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return CancelCloneNamespaceResponse
+     */
+    public function cancelCloneNamespaceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespace) {
+            @$query['Namespace'] = $request->namespace;
+        }
+
+        if (null !== $request->region) {
+            @$query['Region'] = $request->region;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CancelCloneNamespace',
+            'version' => '2021-10-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CancelCloneNamespaceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Cancels cross-workspace project replication.
+     *
+     * @param request - CancelCloneNamespaceRequest
+     *
+     * @returns CancelCloneNamespaceResponse
+     *
+     * @param CancelCloneNamespaceRequest $request
+     *
+     * @return CancelCloneNamespaceResponse
+     */
+    public function cancelCloneNamespace($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->cancelCloneNamespaceWithOptions($request, $runtime);
+    }
+
+    /**
      * Modifies the resource group.
      *
      * @param request - ChangeResourceGroupRequest
@@ -222,11 +363,126 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
+     * Copies a project across workspaces.
+     *
+     * @param tmpReq - CloneNamespaceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CloneNamespaceResponse
+     *
+     * @param CloneNamespaceRequest $tmpReq
+     * @param RuntimeOptions        $runtime
+     *
+     * @return CloneNamespaceResponse
+     */
+    public function cloneNamespaceWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CloneNamespaceShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->deploymentIds) {
+            $request->deploymentIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->deploymentIds, 'DeploymentIds', 'json');
+        }
+
+        if (null !== $tmpReq->selectedCloneTypes) {
+            $request->selectedCloneTypesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->selectedCloneTypes, 'SelectedCloneTypes', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->cloneDeploymentWithState) {
+            @$query['CloneDeploymentWithState'] = $request->cloneDeploymentWithState;
+        }
+
+        if (null !== $request->cloneType) {
+            @$query['CloneType'] = $request->cloneType;
+        }
+
+        if (null !== $request->cloneVersion) {
+            @$query['CloneVersion'] = $request->cloneVersion;
+        }
+
+        if (null !== $request->deploymentCloneType) {
+            @$query['DeploymentCloneType'] = $request->deploymentCloneType;
+        }
+
+        if (null !== $request->deploymentIdsShrink) {
+            @$query['DeploymentIds'] = $request->deploymentIdsShrink;
+        }
+
+        if (null !== $request->errorHandlingMode) {
+            @$query['ErrorHandlingMode'] = $request->errorHandlingMode;
+        }
+
+        if (null !== $request->region) {
+            @$query['Region'] = $request->region;
+        }
+
+        if (null !== $request->runningStreamDeploymentCloneMode) {
+            @$query['RunningStreamDeploymentCloneMode'] = $request->runningStreamDeploymentCloneMode;
+        }
+
+        if (null !== $request->selectedCloneTypesShrink) {
+            @$query['SelectedCloneTypes'] = $request->selectedCloneTypesShrink;
+        }
+
+        if (null !== $request->sourceInstanceId) {
+            @$query['SourceInstanceId'] = $request->sourceInstanceId;
+        }
+
+        if (null !== $request->sourceNamespace) {
+            @$query['SourceNamespace'] = $request->sourceNamespace;
+        }
+
+        if (null !== $request->targetInstanceId) {
+            @$query['TargetInstanceId'] = $request->targetInstanceId;
+        }
+
+        if (null !== $request->targetNamespace) {
+            @$query['TargetNamespace'] = $request->targetNamespace;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CloneNamespace',
+            'version' => '2021-10-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CloneNamespaceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Copies a project across workspaces.
+     *
+     * @param request - CloneNamespaceRequest
+     *
+     * @returns CloneNamespaceResponse
+     *
+     * @param CloneNamespaceRequest $request
+     *
+     * @return CloneNamespaceResponse
+     */
+    public function cloneNamespace($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->cloneNamespaceWithOptions($request, $runtime);
+    }
+
+    /**
      * Disables the Flink AI service.
      *
      * @remarks
      * Disables the Flink AI service.
-     * > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
      *
      * @param request - CloseFlinkAiServiceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -269,7 +525,7 @@ class Foasconsole extends OpenApiClient
      *
      * @remarks
      * Disables the Flink AI service.
-     * > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
      *
      * @param request - CloseFlinkAiServiceRequest
      *
@@ -1037,7 +1293,76 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
-     * Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+     * Queries the details of namespace cloning history for a workspace.
+     *
+     * @param request - DescribeCloneNamespaceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeCloneNamespaceResponse
+     *
+     * @param DescribeCloneNamespaceRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return DescribeCloneNamespaceResponse
+     */
+    public function describeCloneNamespaceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->pageIndex) {
+            @$query['PageIndex'] = $request->pageIndex;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->region) {
+            @$query['Region'] = $request->region;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeCloneNamespace',
+            'version' => '2021-10-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeCloneNamespaceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of namespace cloning history for a workspace.
+     *
+     * @param request - DescribeCloneNamespaceRequest
+     *
+     * @returns DescribeCloneNamespaceResponse
+     *
+     * @param DescribeCloneNamespaceRequest $request
+     *
+     * @return DescribeCloneNamespaceResponse
+     */
+    public function describeCloneNamespace($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeCloneNamespaceWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries a paginated list of Apache Fluss streaming storage instances in a specified region. Results can be filtered by instance ID.
      *
      * @param request - DescribeFlussInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1096,7 +1421,7 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
-     * Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+     * Queries a paginated list of Apache Fluss streaming storage instances in a specified region. Results can be filtered by instance ID.
      *
      * @param request - DescribeFlussInstancesRequest
      *
@@ -1117,8 +1442,8 @@ class Foasconsole extends OpenApiClient
      * Queries the details of one or more fully managed Flink workspaces.
      *
      * @remarks
-     * > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - If the billing method is subscription, unsubscribe from the resources on the Unsubscription page in the User Center.
-     * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
+     * > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - For subscription workspaces, unsubscribe from the resources on the Unsubscription page in the User Center.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
      *
      * @param tmpReq - DescribeInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1162,8 +1487,8 @@ class Foasconsole extends OpenApiClient
      * Queries the details of one or more fully managed Flink workspaces.
      *
      * @remarks
-     * > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - If the billing method is subscription, unsubscribe from the resources on the Unsubscription page in the User Center.
-     * > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
+     * > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - For subscription workspaces, unsubscribe from the resources on the Unsubscription page in the User Center.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
      *
      * @param request - DescribeInstancesRequest
      *
@@ -1364,7 +1689,7 @@ class Foasconsole extends OpenApiClient
      *
      * @remarks
      * Retrieves the status of the Flink AI service.
-     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     * > **AI and agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
      *
      * @param request - GetFlinkAiServiceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1407,7 +1732,7 @@ class Foasconsole extends OpenApiClient
      *
      * @remarks
      * Retrieves the status of the Flink AI service.
-     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     * > **AI and agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
      *
      * @param request - GetFlinkAiServiceRequest
      *
@@ -1425,11 +1750,11 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
-     * Queries the usage of the free quota for Flink AI services.
+     * Retrieves the free quota usage for Flink AI.
      *
      * @remarks
-     * Queries the usage of the free quota for Flink AI services.
-     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     * Retrieves the free quota usage for Flink AI.
+     * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [officially packaged skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
      *
      * @param request - GetFlinkAiServiceFreeQuotaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1468,11 +1793,11 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
-     * Queries the usage of the free quota for Flink AI services.
+     * Retrieves the free quota usage for Flink AI.
      *
      * @remarks
-     * Queries the usage of the free quota for Flink AI services.
-     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+     * Retrieves the free quota usage for Flink AI.
+     * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [officially packaged skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
      *
      * @param request - GetFlinkAiServiceFreeQuotaRequest
      *
@@ -1571,11 +1896,11 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
-     * Modifies the shutdown protection for Flink AI services.
+     * Modifies the shutdown protection for a Flink AI service.
      *
      * @remarks
-     * Modifies the shutdown protection for Flink AI services.
-     * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+     * Modifies the shutdown protection for a Flink AI service.
+     * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
      *
      * @param request - ModifyAiServiceProtectionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1618,11 +1943,11 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
-     * Modifies the shutdown protection for Flink AI services.
+     * Modifies the shutdown protection for a Flink AI service.
      *
      * @remarks
-     * Modifies the shutdown protection for Flink AI services.
-     * > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+     * Modifies the shutdown protection for a Flink AI service.
+     * > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
      *
      * @param request - ModifyAiServiceProtectionRequest
      *
@@ -1637,6 +1962,81 @@ class Foasconsole extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->modifyAiServiceProtectionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Adds or deletes DNS domain names configured in a specified workspace.
+     *
+     * @param tmpReq - ModifyDnsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyDnsResponse
+     *
+     * @param ModifyDnsRequest $tmpReq
+     * @param RuntimeOptions   $runtime
+     *
+     * @return ModifyDnsResponse
+     */
+    public function modifyDnsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ModifyDnsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->hostAliases) {
+            $request->hostAliasesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->hostAliases, 'HostAliases', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->clusterId) {
+            @$body['ClusterId'] = $request->clusterId;
+        }
+
+        if (null !== $request->hostAliasesShrink) {
+            @$body['HostAliases'] = $request->hostAliasesShrink;
+        }
+
+        if (null !== $request->instanceId) {
+            @$body['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyDns',
+            'version' => '2021-10-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyDnsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Adds or deletes DNS domain names configured in a specified workspace.
+     *
+     * @param request - ModifyDnsRequest
+     *
+     * @returns ModifyDnsResponse
+     *
+     * @param ModifyDnsRequest $request
+     *
+     * @return ModifyDnsResponse
+     */
+    public function modifyDns($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyDnsWithOptions($request, $runtime);
     }
 
     /**
@@ -1717,7 +2117,7 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
-     * Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+     * Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID for the specification change.
      *
      * @param tmpReq - ModifyFlussInstanceSpecRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1778,7 +2178,7 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
-     * Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+     * Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID for the specification change.
      *
      * @param request - ModifyFlussInstanceSpecRequest
      *
@@ -1793,6 +2193,140 @@ class Foasconsole extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->modifyFlussInstanceSpecWithOptions($request, $runtime);
+    }
+
+    /**
+     * Modifies the metadata of a Flink instance.
+     *
+     * @param request - ModifyInstanceMetadataRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyInstanceMetadataResponse
+     *
+     * @param ModifyInstanceMetadataRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return ModifyInstanceMetadataResponse
+     */
+    public function modifyInstanceMetadataWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->instanceId) {
+            @$body['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->instanceName) {
+            @$body['InstanceName'] = $request->instanceName;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyInstanceMetadata',
+            'version' => '2021-10-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyInstanceMetadataResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the metadata of a Flink instance.
+     *
+     * @param request - ModifyInstanceMetadataRequest
+     *
+     * @returns ModifyInstanceMetadataResponse
+     *
+     * @param ModifyInstanceMetadataRequest $request
+     *
+     * @return ModifyInstanceMetadataResponse
+     */
+    public function modifyInstanceMetadata($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyInstanceMetadataWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the monitoring type.
+     *
+     * @param request - ModifyInstanceMonitorTypeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyInstanceMonitorTypeResponse
+     *
+     * @param ModifyInstanceMonitorTypeRequest $request
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return ModifyInstanceMonitorTypeResponse
+     */
+    public function modifyInstanceMonitorTypeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->instanceId) {
+            @$body['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->monitorType) {
+            @$body['MonitorType'] = $request->monitorType;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->uid) {
+            @$body['Uid'] = $request->uid;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyInstanceMonitorType',
+            'version' => '2021-10-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyInstanceMonitorTypeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the monitoring type.
+     *
+     * @param request - ModifyInstanceMonitorTypeRequest
+     *
+     * @returns ModifyInstanceMonitorTypeResponse
+     *
+     * @param ModifyInstanceMonitorTypeRequest $request
+     *
+     * @return ModifyInstanceMonitorTypeResponse
+     */
+    public function modifyInstanceMonitorType($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyInstanceMonitorTypeWithOptions($request, $runtime);
     }
 
     /**
@@ -2272,7 +2806,7 @@ class Foasconsole extends OpenApiClient
      *
      * @remarks
      * Activates the Flink AI service.
-     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
      *
      * @param request - OpenFlinkAiServiceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2315,7 +2849,7 @@ class Foasconsole extends OpenApiClient
      *
      * @remarks
      * Activates the Flink AI service.
-     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+     * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
      *
      * @param request - OpenFlinkAiServiceRequest
      *
@@ -2948,7 +3482,7 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
-     * Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+     * Disables the pay-as-you-go elastic compute resources for a Realtime Compute for Apache Flink hybrid-billed instance.
      *
      * @param request - TerminateHybridInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2991,7 +3525,7 @@ class Foasconsole extends OpenApiClient
     }
 
     /**
-     * Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+     * Disables the pay-as-you-go elastic compute resources for a Realtime Compute for Apache Flink hybrid-billed instance.
      *
      * @param request - TerminateHybridInstanceRequest
      *
