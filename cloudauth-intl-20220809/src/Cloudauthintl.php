@@ -21,6 +21,8 @@ use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\AddressCompareIntlRequest;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\AddressCompareIntlResponse;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\AddressVerifyIntlRequest;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\AddressVerifyIntlResponse;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\AddressVerifyProRequest;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\AddressVerifyProResponse;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\AddressVerifyV2IntlRequest;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\AddressVerifyV2IntlResponse;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\BankMetaVerifyIntlRequest;
@@ -633,6 +635,77 @@ class Cloudauthintl extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->addressVerifyIntlWithOptions($request, $runtime);
+    }
+
+    /**
+     * 地址核验.
+     *
+     * @remarks
+     * 基于设备相关信息判断当前设备是否位于允许的国家
+     *
+     * @param Request - AddressVerifyProRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AddressVerifyProResponse
+     *
+     * @param AddressVerifyProRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return AddressVerifyProResponse
+     */
+    public function addressVerifyProWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->allowedCountry) {
+            @$body['AllowedCountry'] = $request->allowedCountry;
+        }
+
+        if (null !== $request->deviceToken) {
+            @$body['DeviceToken'] = $request->deviceToken;
+        }
+
+        if (null !== $request->productCode) {
+            @$body['ProductCode'] = $request->productCode;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'AddressVerifyPro',
+            'version' => '2022-08-09',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return AddressVerifyProResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 地址核验.
+     *
+     * @remarks
+     * 基于设备相关信息判断当前设备是否位于允许的国家
+     *
+     * @param Request - AddressVerifyProRequest
+     *
+     * @returns AddressVerifyProResponse
+     *
+     * @param AddressVerifyProRequest $request
+     *
+     * @return AddressVerifyProResponse
+     */
+    public function addressVerifyPro($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->addressVerifyProWithOptions($request, $runtime);
     }
 
     /**
@@ -3444,7 +3517,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * 人脸属性检查.
+     * Checks face attributes.
+     *
+     * @remarks
+     * Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
      *
      * @param Request - FaceAttributeCheckRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3495,7 +3571,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * 人脸属性检查.
+     * Checks face attributes.
+     *
+     * @remarks
+     * Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
      *
      * @param Request - FaceAttributeCheckRequest
      *
@@ -4477,7 +4556,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * 人脸质量检查.
+     * Checks the quality of a face.
+     *
+     * @remarks
+     * Submits a face image and returns the quality score and qualification result.
      *
      * @param Request - FaceQualityCheckRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4528,7 +4610,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * 人脸质量检查.
+     * Checks the quality of a face.
+     *
+     * @remarks
+     * Submits a face image and returns the quality score and qualification result.
      *
      * @param Request - FaceQualityCheckRequest
      *
@@ -4638,7 +4723,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * 人脸检索.
+     * Searches for a face.
+     *
+     * @remarks
+     * Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
      *
      * @param Request - FaceSearchRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4701,7 +4789,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * 人脸检索.
+     * Searches for a face.
+     *
+     * @remarks
+     * Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
      *
      * @param Request - FaceSearchRequest
      *
