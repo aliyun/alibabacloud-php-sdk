@@ -11,6 +11,11 @@ class ListIndicesRequest extends Model
     /**
      * @var string
      */
+    public $indexId;
+
+    /**
+     * @var string
+     */
     public $indexName;
 
     /**
@@ -23,6 +28,7 @@ class ListIndicesRequest extends Model
      */
     public $pageSize;
     protected $_name = [
+        'indexId' => 'IndexId',
         'indexName' => 'IndexName',
         'pageNumber' => 'PageNumber',
         'pageSize' => 'PageSize',
@@ -36,6 +42,10 @@ class ListIndicesRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->indexId) {
+            $res['IndexId'] = $this->indexId;
+        }
+
         if (null !== $this->indexName) {
             $res['IndexName'] = $this->indexName;
         }
@@ -59,6 +69,10 @@ class ListIndicesRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['IndexId'])) {
+            $model->indexId = $map['IndexId'];
+        }
+
         if (isset($map['IndexName'])) {
             $model->indexName = $map['IndexName'];
         }
