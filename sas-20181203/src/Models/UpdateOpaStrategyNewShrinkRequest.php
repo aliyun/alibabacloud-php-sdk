@@ -45,6 +45,11 @@ class UpdateOpaStrategyNewShrinkRequest extends Model
     public $maliciousImage;
 
     /**
+     * @var string
+     */
+    public $registryScopeShrink;
+
+    /**
      * @var int
      */
     public $ruleAction;
@@ -86,6 +91,7 @@ class UpdateOpaStrategyNewShrinkRequest extends Model
         'imageName' => 'ImageName',
         'label' => 'Label',
         'maliciousImage' => 'MaliciousImage',
+        'registryScopeShrink' => 'RegistryScope',
         'ruleAction' => 'RuleAction',
         'scopes' => 'Scopes',
         'strategyId' => 'StrategyId',
@@ -155,6 +161,10 @@ class UpdateOpaStrategyNewShrinkRequest extends Model
 
         if (null !== $this->maliciousImage) {
             $res['MaliciousImage'] = $this->maliciousImage;
+        }
+
+        if (null !== $this->registryScopeShrink) {
+            $res['RegistryScope'] = $this->registryScopeShrink;
         }
 
         if (null !== $this->ruleAction) {
@@ -250,6 +260,10 @@ class UpdateOpaStrategyNewShrinkRequest extends Model
 
         if (isset($map['MaliciousImage'])) {
             $model->maliciousImage = $map['MaliciousImage'];
+        }
+
+        if (isset($map['RegistryScope'])) {
+            $model->registryScopeShrink = $map['RegistryScope'];
         }
 
         if (isset($map['RuleAction'])) {

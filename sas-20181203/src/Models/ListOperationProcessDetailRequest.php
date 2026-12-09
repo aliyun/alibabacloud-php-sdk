@@ -31,6 +31,11 @@ class ListOperationProcessDetailRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $startTime;
 
     /**
@@ -47,6 +52,7 @@ class ListOperationProcessDetailRequest extends Model
         'endTime' => 'EndTime',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'startTime' => 'StartTime',
         'statusCodes' => 'StatusCodes',
         'taskIds' => 'TaskIds',
@@ -80,6 +86,10 @@ class ListOperationProcessDetailRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->startTime) {
@@ -133,6 +143,10 @@ class ListOperationProcessDetailRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['StartTime'])) {

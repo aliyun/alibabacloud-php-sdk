@@ -44,6 +44,11 @@ class k8sAccessInfos extends Model
     public $cpuArch;
 
     /**
+     * @var string
+     */
+    public $deploymentConfig;
+
+    /**
      * @var int
      */
     public $expireDate;
@@ -59,6 +64,11 @@ class k8sAccessInfos extends Model
     public $groupName;
 
     /**
+     * @var string
+     */
+    public $groupPolicy;
+
+    /**
      * @var int
      */
     public $id;
@@ -67,6 +77,16 @@ class k8sAccessInfos extends Model
      * @var string
      */
     public $installKey;
+
+    /**
+     * @var string
+     */
+    public $installPolicyVersion;
+
+    /**
+     * @var int
+     */
+    public $installationId;
 
     /**
      * @var string
@@ -80,11 +100,15 @@ class k8sAccessInfos extends Model
         'clusterId' => 'ClusterId',
         'clusterName' => 'ClusterName',
         'cpuArch' => 'CpuArch',
+        'deploymentConfig' => 'DeploymentConfig',
         'expireDate' => 'ExpireDate',
         'groupId' => 'GroupId',
         'groupName' => 'GroupName',
+        'groupPolicy' => 'GroupPolicy',
         'id' => 'Id',
         'installKey' => 'InstallKey',
+        'installPolicyVersion' => 'InstallPolicyVersion',
+        'installationId' => 'InstallationId',
         'vendor' => 'Vendor',
     ];
 
@@ -124,6 +148,10 @@ class k8sAccessInfos extends Model
             $res['CpuArch'] = $this->cpuArch;
         }
 
+        if (null !== $this->deploymentConfig) {
+            $res['DeploymentConfig'] = $this->deploymentConfig;
+        }
+
         if (null !== $this->expireDate) {
             $res['ExpireDate'] = $this->expireDate;
         }
@@ -136,12 +164,24 @@ class k8sAccessInfos extends Model
             $res['GroupName'] = $this->groupName;
         }
 
+        if (null !== $this->groupPolicy) {
+            $res['GroupPolicy'] = $this->groupPolicy;
+        }
+
         if (null !== $this->id) {
             $res['Id'] = $this->id;
         }
 
         if (null !== $this->installKey) {
             $res['InstallKey'] = $this->installKey;
+        }
+
+        if (null !== $this->installPolicyVersion) {
+            $res['InstallPolicyVersion'] = $this->installPolicyVersion;
+        }
+
+        if (null !== $this->installationId) {
+            $res['InstallationId'] = $this->installationId;
         }
 
         if (null !== $this->vendor) {
@@ -187,6 +227,10 @@ class k8sAccessInfos extends Model
             $model->cpuArch = $map['CpuArch'];
         }
 
+        if (isset($map['DeploymentConfig'])) {
+            $model->deploymentConfig = $map['DeploymentConfig'];
+        }
+
         if (isset($map['ExpireDate'])) {
             $model->expireDate = $map['ExpireDate'];
         }
@@ -199,12 +243,24 @@ class k8sAccessInfos extends Model
             $model->groupName = $map['GroupName'];
         }
 
+        if (isset($map['GroupPolicy'])) {
+            $model->groupPolicy = $map['GroupPolicy'];
+        }
+
         if (isset($map['Id'])) {
             $model->id = $map['Id'];
         }
 
         if (isset($map['InstallKey'])) {
             $model->installKey = $map['InstallKey'];
+        }
+
+        if (isset($map['InstallPolicyVersion'])) {
+            $model->installPolicyVersion = $map['InstallPolicyVersion'];
+        }
+
+        if (isset($map['InstallationId'])) {
+            $model->installationId = $map['InstallationId'];
         }
 
         if (isset($map['Vendor'])) {

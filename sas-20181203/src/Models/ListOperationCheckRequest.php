@@ -32,6 +32,11 @@ class ListOperationCheckRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $startTime;
 
     /**
@@ -43,6 +48,7 @@ class ListOperationCheckRequest extends Model
         'endTime' => 'EndTime',
         'lang' => 'Lang',
         'operationTaskInstances' => 'OperationTaskInstances',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'startTime' => 'StartTime',
         'type' => 'Type',
     ];
@@ -79,6 +85,10 @@ class ListOperationCheckRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->startTime) {
@@ -121,6 +131,10 @@ class ListOperationCheckRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['StartTime'])) {

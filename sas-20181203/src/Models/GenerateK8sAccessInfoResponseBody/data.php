@@ -44,6 +44,11 @@ class data extends Model
     public $cpuArch;
 
     /**
+     * @var string
+     */
+    public $deploymentConfig;
+
+    /**
      * @var int
      */
     public $expireDate;
@@ -56,7 +61,22 @@ class data extends Model
     /**
      * @var string
      */
+    public $groupPolicy;
+
+    /**
+     * @var string
+     */
     public $installKey;
+
+    /**
+     * @var string
+     */
+    public $installPolicyVersion;
+
+    /**
+     * @var int
+     */
+    public $installationId;
     protected $_name = [
         'aliUid' => 'AliUid',
         'auditLogStore' => 'AuditLogStore',
@@ -65,9 +85,13 @@ class data extends Model
         'clusterId' => 'ClusterId',
         'clusterName' => 'ClusterName',
         'cpuArch' => 'CpuArch',
+        'deploymentConfig' => 'DeploymentConfig',
         'expireDate' => 'ExpireDate',
         'groupId' => 'GroupId',
+        'groupPolicy' => 'GroupPolicy',
         'installKey' => 'InstallKey',
+        'installPolicyVersion' => 'InstallPolicyVersion',
+        'installationId' => 'InstallationId',
     ];
 
     public function validate()
@@ -106,6 +130,10 @@ class data extends Model
             $res['CpuArch'] = $this->cpuArch;
         }
 
+        if (null !== $this->deploymentConfig) {
+            $res['DeploymentConfig'] = $this->deploymentConfig;
+        }
+
         if (null !== $this->expireDate) {
             $res['ExpireDate'] = $this->expireDate;
         }
@@ -114,8 +142,20 @@ class data extends Model
             $res['GroupId'] = $this->groupId;
         }
 
+        if (null !== $this->groupPolicy) {
+            $res['GroupPolicy'] = $this->groupPolicy;
+        }
+
         if (null !== $this->installKey) {
             $res['InstallKey'] = $this->installKey;
+        }
+
+        if (null !== $this->installPolicyVersion) {
+            $res['InstallPolicyVersion'] = $this->installPolicyVersion;
+        }
+
+        if (null !== $this->installationId) {
+            $res['InstallationId'] = $this->installationId;
         }
 
         return $res;
@@ -157,6 +197,10 @@ class data extends Model
             $model->cpuArch = $map['CpuArch'];
         }
 
+        if (isset($map['DeploymentConfig'])) {
+            $model->deploymentConfig = $map['DeploymentConfig'];
+        }
+
         if (isset($map['ExpireDate'])) {
             $model->expireDate = $map['ExpireDate'];
         }
@@ -165,8 +209,20 @@ class data extends Model
             $model->groupId = $map['GroupId'];
         }
 
+        if (isset($map['GroupPolicy'])) {
+            $model->groupPolicy = $map['GroupPolicy'];
+        }
+
         if (isset($map['InstallKey'])) {
             $model->installKey = $map['InstallKey'];
+        }
+
+        if (isset($map['InstallPolicyVersion'])) {
+            $model->installPolicyVersion = $map['InstallPolicyVersion'];
+        }
+
+        if (isset($map['InstallationId'])) {
+            $model->installationId = $map['InstallationId'];
         }
 
         return $model;

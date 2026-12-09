@@ -18,9 +18,15 @@ class ChangeAssetRefreshTaskConfigRequest extends Model
      * @var string
      */
     public $regionId;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'assetRefreshConfigs' => 'AssetRefreshConfigs',
         'regionId' => 'RegionId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -49,6 +55,10 @@ class ChangeAssetRefreshTaskConfigRequest extends Model
             $res['RegionId'] = $this->regionId;
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -73,6 +83,10 @@ class ChangeAssetRefreshTaskConfigRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

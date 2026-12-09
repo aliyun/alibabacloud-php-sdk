@@ -21,6 +21,11 @@ class AddClientUserDefineRuleRequest extends Model
     /**
      * @var string
      */
+    public $direction;
+
+    /**
+     * @var string
+     */
     public $domain;
 
     /**
@@ -100,6 +105,7 @@ class AddClientUserDefineRuleRequest extends Model
     protected $_name = [
         'actionType' => 'ActionType',
         'cmdline' => 'Cmdline',
+        'direction' => 'Direction',
         'domain' => 'Domain',
         'filePath' => 'FilePath',
         'IP' => 'IP',
@@ -132,6 +138,10 @@ class AddClientUserDefineRuleRequest extends Model
 
         if (null !== $this->cmdline) {
             $res['Cmdline'] = $this->cmdline;
+        }
+
+        if (null !== $this->direction) {
+            $res['Direction'] = $this->direction;
         }
 
         if (null !== $this->domain) {
@@ -215,6 +225,10 @@ class AddClientUserDefineRuleRequest extends Model
 
         if (isset($map['Cmdline'])) {
             $model->cmdline = $map['Cmdline'];
+        }
+
+        if (isset($map['Direction'])) {
+            $model->direction = $map['Direction'];
         }
 
         if (isset($map['Domain'])) {

@@ -26,12 +26,22 @@ class ListCheckRuleRequest extends Model
     /**
      * @var string
      */
+    public $effectStatus;
+
+    /**
+     * @var string
+     */
     public $lang;
 
     /**
      * @var int
      */
     public $pageSize;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
 
     /**
      * @var string
@@ -51,8 +61,10 @@ class ListCheckRuleRequest extends Model
         'checkId' => 'CheckId',
         'checkName' => 'CheckName',
         'currentPage' => 'CurrentPage',
+        'effectStatus' => 'EffectStatus',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleType' => 'RuleType',
         'scopeType' => 'ScopeType',
         'taskSources' => 'TaskSources',
@@ -81,12 +93,20 @@ class ListCheckRuleRequest extends Model
             $res['CurrentPage'] = $this->currentPage;
         }
 
+        if (null !== $this->effectStatus) {
+            $res['EffectStatus'] = $this->effectStatus;
+        }
+
         if (null !== $this->lang) {
             $res['Lang'] = $this->lang;
         }
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleType) {
@@ -131,12 +151,20 @@ class ListCheckRuleRequest extends Model
             $model->currentPage = $map['CurrentPage'];
         }
 
+        if (isset($map['EffectStatus'])) {
+            $model->effectStatus = $map['EffectStatus'];
+        }
+
         if (isset($map['Lang'])) {
             $model->lang = $map['Lang'];
         }
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleType'])) {

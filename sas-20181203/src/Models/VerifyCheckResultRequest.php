@@ -24,6 +24,11 @@ class VerifyCheckResultRequest extends Model
     public $instanceIds;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $taskSource;
@@ -31,6 +36,7 @@ class VerifyCheckResultRequest extends Model
         'checkIds' => 'CheckIds',
         'force' => 'Force',
         'instanceIds' => 'InstanceIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'taskSource' => 'TaskSource',
     ];
 
@@ -74,6 +80,10 @@ class VerifyCheckResultRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->taskSource) {
             $res['TaskSource'] = $this->taskSource;
         }
@@ -113,6 +123,10 @@ class VerifyCheckResultRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TaskSource'])) {

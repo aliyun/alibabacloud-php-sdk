@@ -18,9 +18,15 @@ class GenerateK8sAccessInfoResponseBody extends Model
      * @var string
      */
     public $requestId;
+
+    /**
+     * @var bool
+     */
+    public $success;
     protected $_name = [
         'data' => 'Data',
         'requestId' => 'RequestId',
+        'success' => 'Success',
     ];
 
     public function validate()
@@ -42,6 +48,10 @@ class GenerateK8sAccessInfoResponseBody extends Model
             $res['RequestId'] = $this->requestId;
         }
 
+        if (null !== $this->success) {
+            $res['Success'] = $this->success;
+        }
+
         return $res;
     }
 
@@ -59,6 +69,10 @@ class GenerateK8sAccessInfoResponseBody extends Model
 
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['Success'])) {
+            $model->success = $map['Success'];
         }
 
         return $model;

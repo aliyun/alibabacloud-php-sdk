@@ -27,11 +27,17 @@ class ListCheckRuleInstanceRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $ruleId;
     protected $_name = [
         'currentPage' => 'CurrentPage',
         'instanceList' => 'InstanceList',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleId' => 'RuleId',
     ];
 
@@ -63,6 +69,10 @@ class ListCheckRuleInstanceRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleId) {
@@ -97,6 +107,10 @@ class ListCheckRuleInstanceRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleId'])) {

@@ -12,8 +12,14 @@ class UpdateFileUploadLimitRequest extends Model
      * @var int
      */
     public $limit;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'limit' => 'Limit',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class UpdateFileUploadLimitRequest extends Model
         $res = [];
         if (null !== $this->limit) {
             $res['Limit'] = $this->limit;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class UpdateFileUploadLimitRequest extends Model
         $model = new self();
         if (isset($map['Limit'])) {
             $model->limit = $map['Limit'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

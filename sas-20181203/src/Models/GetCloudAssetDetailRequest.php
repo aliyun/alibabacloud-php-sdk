@@ -27,11 +27,17 @@ class GetCloudAssetDetailRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $vendor;
     protected $_name = [
         'assetSubType' => 'AssetSubType',
         'assetType' => 'AssetType',
         'cloudAssetInstances' => 'CloudAssetInstances',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'vendor' => 'Vendor',
     ];
 
@@ -63,6 +69,10 @@ class GetCloudAssetDetailRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->vendor) {
@@ -97,6 +107,10 @@ class GetCloudAssetDetailRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Vendor'])) {

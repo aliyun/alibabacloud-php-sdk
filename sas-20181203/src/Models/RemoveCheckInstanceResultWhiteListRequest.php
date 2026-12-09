@@ -17,9 +17,15 @@ class RemoveCheckInstanceResultWhiteListRequest extends Model
      * @var string[]
      */
     public $instanceIds;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'checkId' => 'CheckId',
         'instanceIds' => 'InstanceIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -48,6 +54,10 @@ class RemoveCheckInstanceResultWhiteListRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -72,6 +82,10 @@ class RemoveCheckInstanceResultWhiteListRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

@@ -9,6 +9,16 @@ use AlibabaCloud\Dara\Model;
 class GetRulesCountResponseBody extends Model
 {
     /**
+     * @var int
+     */
+    public $networkRuleCount;
+
+    /**
+     * @var int
+     */
+    public $processRuleCount;
+
+    /**
      * @var string
      */
     public $requestId;
@@ -23,6 +33,8 @@ class GetRulesCountResponseBody extends Model
      */
     public $totalUserDefineRuleCount;
     protected $_name = [
+        'networkRuleCount' => 'NetworkRuleCount',
+        'processRuleCount' => 'ProcessRuleCount',
         'requestId' => 'RequestId',
         'totalSystemClientRuleCount' => 'TotalSystemClientRuleCount',
         'totalUserDefineRuleCount' => 'TotalUserDefineRuleCount',
@@ -36,6 +48,14 @@ class GetRulesCountResponseBody extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->networkRuleCount) {
+            $res['NetworkRuleCount'] = $this->networkRuleCount;
+        }
+
+        if (null !== $this->processRuleCount) {
+            $res['ProcessRuleCount'] = $this->processRuleCount;
+        }
+
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
         }
@@ -59,6 +79,14 @@ class GetRulesCountResponseBody extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['NetworkRuleCount'])) {
+            $model->networkRuleCount = $map['NetworkRuleCount'];
+        }
+
+        if (isset($map['ProcessRuleCount'])) {
+            $model->processRuleCount = $map['ProcessRuleCount'];
+        }
+
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
         }

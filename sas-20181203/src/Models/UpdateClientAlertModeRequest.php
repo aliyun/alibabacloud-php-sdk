@@ -14,11 +14,17 @@ class UpdateClientAlertModeRequest extends Model
     public $mode;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $uuids;
     protected $_name = [
         'mode' => 'Mode',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuids' => 'Uuids',
     ];
 
@@ -35,6 +41,10 @@ class UpdateClientAlertModeRequest extends Model
         $res = [];
         if (null !== $this->mode) {
             $res['Mode'] = $this->mode;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuids) {
@@ -61,6 +71,10 @@ class UpdateClientAlertModeRequest extends Model
         $model = new self();
         if (isset($map['Mode'])) {
             $model->mode = $map['Mode'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Uuids'])) {

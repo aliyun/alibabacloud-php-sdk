@@ -1,0 +1,292 @@
+<?php
+
+// This file is auto-generated, don't edit it. Thanks.
+
+namespace AlibabaCloud\SDK\Sas\V20181203\Models\ListCheckConfigsResponseBody;
+
+use AlibabaCloud\Dara\Model;
+
+class checkConfigs extends Model
+{
+    /**
+     * @var int
+     */
+    public $checkItemCount;
+
+    /**
+     * @var int
+     */
+    public $cloudProductCount;
+
+    /**
+     * @var string
+     */
+    public $configId;
+
+    /**
+     * @var int[]
+     */
+    public $daysOfMonth;
+
+    /**
+     * @var int[]
+     */
+    public $daysOfWeek;
+
+    /**
+     * @var bool
+     */
+    public $enableAutoCheck;
+
+    /**
+     * @var int
+     */
+    public $endTime;
+
+    /**
+     * @var int
+     */
+    public $endTimeSeconds;
+
+    /**
+     * @var string
+     */
+    public $frequency;
+
+    /**
+     * @var string
+     */
+    public $gmtCreateTime;
+
+    /**
+     * @var string
+     */
+    public $gmtModifiedTime;
+
+    /**
+     * @var bool
+     */
+    public $isDefault;
+
+    /**
+     * @var int
+     */
+    public $startTime;
+
+    /**
+     * @var int
+     */
+    public $startTimeSeconds;
+
+    /**
+     * @var string
+     */
+    public $strategyName;
+
+    /**
+     * @var string
+     */
+    public $type;
+    protected $_name = [
+        'checkItemCount' => 'CheckItemCount',
+        'cloudProductCount' => 'CloudProductCount',
+        'configId' => 'ConfigId',
+        'daysOfMonth' => 'DaysOfMonth',
+        'daysOfWeek' => 'DaysOfWeek',
+        'enableAutoCheck' => 'EnableAutoCheck',
+        'endTime' => 'EndTime',
+        'endTimeSeconds' => 'EndTimeSeconds',
+        'frequency' => 'Frequency',
+        'gmtCreateTime' => 'GmtCreateTime',
+        'gmtModifiedTime' => 'GmtModifiedTime',
+        'isDefault' => 'IsDefault',
+        'startTime' => 'StartTime',
+        'startTimeSeconds' => 'StartTimeSeconds',
+        'strategyName' => 'StrategyName',
+        'type' => 'Type',
+    ];
+
+    public function validate()
+    {
+        if (\is_array($this->daysOfMonth)) {
+            Model::validateArray($this->daysOfMonth);
+        }
+        if (\is_array($this->daysOfWeek)) {
+            Model::validateArray($this->daysOfWeek);
+        }
+        parent::validate();
+    }
+
+    public function toArray($noStream = false)
+    {
+        $res = [];
+        if (null !== $this->checkItemCount) {
+            $res['CheckItemCount'] = $this->checkItemCount;
+        }
+
+        if (null !== $this->cloudProductCount) {
+            $res['CloudProductCount'] = $this->cloudProductCount;
+        }
+
+        if (null !== $this->configId) {
+            $res['ConfigId'] = $this->configId;
+        }
+
+        if (null !== $this->daysOfMonth) {
+            if (\is_array($this->daysOfMonth)) {
+                $res['DaysOfMonth'] = [];
+                $n1 = 0;
+                foreach ($this->daysOfMonth as $item1) {
+                    $res['DaysOfMonth'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->daysOfWeek) {
+            if (\is_array($this->daysOfWeek)) {
+                $res['DaysOfWeek'] = [];
+                $n1 = 0;
+                foreach ($this->daysOfWeek as $item1) {
+                    $res['DaysOfWeek'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->enableAutoCheck) {
+            $res['EnableAutoCheck'] = $this->enableAutoCheck;
+        }
+
+        if (null !== $this->endTime) {
+            $res['EndTime'] = $this->endTime;
+        }
+
+        if (null !== $this->endTimeSeconds) {
+            $res['EndTimeSeconds'] = $this->endTimeSeconds;
+        }
+
+        if (null !== $this->frequency) {
+            $res['Frequency'] = $this->frequency;
+        }
+
+        if (null !== $this->gmtCreateTime) {
+            $res['GmtCreateTime'] = $this->gmtCreateTime;
+        }
+
+        if (null !== $this->gmtModifiedTime) {
+            $res['GmtModifiedTime'] = $this->gmtModifiedTime;
+        }
+
+        if (null !== $this->isDefault) {
+            $res['IsDefault'] = $this->isDefault;
+        }
+
+        if (null !== $this->startTime) {
+            $res['StartTime'] = $this->startTime;
+        }
+
+        if (null !== $this->startTimeSeconds) {
+            $res['StartTimeSeconds'] = $this->startTimeSeconds;
+        }
+
+        if (null !== $this->strategyName) {
+            $res['StrategyName'] = $this->strategyName;
+        }
+
+        if (null !== $this->type) {
+            $res['Type'] = $this->type;
+        }
+
+        return $res;
+    }
+
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
+    public static function fromMap($map = [])
+    {
+        $model = new self();
+        if (isset($map['CheckItemCount'])) {
+            $model->checkItemCount = $map['CheckItemCount'];
+        }
+
+        if (isset($map['CloudProductCount'])) {
+            $model->cloudProductCount = $map['CloudProductCount'];
+        }
+
+        if (isset($map['ConfigId'])) {
+            $model->configId = $map['ConfigId'];
+        }
+
+        if (isset($map['DaysOfMonth'])) {
+            if (!empty($map['DaysOfMonth'])) {
+                $model->daysOfMonth = [];
+                $n1 = 0;
+                foreach ($map['DaysOfMonth'] as $item1) {
+                    $model->daysOfMonth[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['DaysOfWeek'])) {
+            if (!empty($map['DaysOfWeek'])) {
+                $model->daysOfWeek = [];
+                $n1 = 0;
+                foreach ($map['DaysOfWeek'] as $item1) {
+                    $model->daysOfWeek[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['EnableAutoCheck'])) {
+            $model->enableAutoCheck = $map['EnableAutoCheck'];
+        }
+
+        if (isset($map['EndTime'])) {
+            $model->endTime = $map['EndTime'];
+        }
+
+        if (isset($map['EndTimeSeconds'])) {
+            $model->endTimeSeconds = $map['EndTimeSeconds'];
+        }
+
+        if (isset($map['Frequency'])) {
+            $model->frequency = $map['Frequency'];
+        }
+
+        if (isset($map['GmtCreateTime'])) {
+            $model->gmtCreateTime = $map['GmtCreateTime'];
+        }
+
+        if (isset($map['GmtModifiedTime'])) {
+            $model->gmtModifiedTime = $map['GmtModifiedTime'];
+        }
+
+        if (isset($map['IsDefault'])) {
+            $model->isDefault = $map['IsDefault'];
+        }
+
+        if (isset($map['StartTime'])) {
+            $model->startTime = $map['StartTime'];
+        }
+
+        if (isset($map['StartTimeSeconds'])) {
+            $model->startTimeSeconds = $map['StartTimeSeconds'];
+        }
+
+        if (isset($map['StrategyName'])) {
+            $model->strategyName = $map['StrategyName'];
+        }
+
+        if (isset($map['Type'])) {
+            $model->type = $map['Type'];
+        }
+
+        return $model;
+    }
+}

@@ -21,10 +21,16 @@ class ListAssetRefreshTaskConfigRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $targetId;
     protected $_name = [
         'refreshConfigType' => 'RefreshConfigType',
         'regionId' => 'RegionId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'targetId' => 'TargetId',
     ];
 
@@ -42,6 +48,10 @@ class ListAssetRefreshTaskConfigRequest extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->targetId) {
@@ -65,6 +75,10 @@ class ListAssetRefreshTaskConfigRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TargetId'])) {

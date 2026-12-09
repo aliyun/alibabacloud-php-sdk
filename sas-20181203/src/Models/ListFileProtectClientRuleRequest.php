@@ -19,6 +19,11 @@ class ListFileProtectClientRuleRequest extends Model
     public $currentPage;
 
     /**
+     * @var string
+     */
+    public $fileName;
+
+    /**
      * @var int
      */
     public $pageSize;
@@ -40,6 +45,7 @@ class ListFileProtectClientRuleRequest extends Model
     protected $_name = [
         'alertLevel' => 'AlertLevel',
         'currentPage' => 'CurrentPage',
+        'fileName' => 'FileName',
         'pageSize' => 'PageSize',
         'platform' => 'Platform',
         'ruleAction' => 'RuleAction',
@@ -60,6 +66,10 @@ class ListFileProtectClientRuleRequest extends Model
 
         if (null !== $this->currentPage) {
             $res['CurrentPage'] = $this->currentPage;
+        }
+
+        if (null !== $this->fileName) {
+            $res['FileName'] = $this->fileName;
         }
 
         if (null !== $this->pageSize) {
@@ -95,6 +105,10 @@ class ListFileProtectClientRuleRequest extends Model
 
         if (isset($map['CurrentPage'])) {
             $model->currentPage = $map['CurrentPage'];
+        }
+
+        if (isset($map['FileName'])) {
+            $model->fileName = $map['FileName'];
         }
 
         if (isset($map['PageSize'])) {

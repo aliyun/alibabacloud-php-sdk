@@ -24,6 +24,11 @@ class ChangeCheckScopeConfigInstanceRequest extends Model
     public $deleteAssetUuids;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $selectionKey;
@@ -31,6 +36,7 @@ class ChangeCheckScopeConfigInstanceRequest extends Model
         'addAssetUuids' => 'AddAssetUuids',
         'configId' => 'ConfigId',
         'deleteAssetUuids' => 'DeleteAssetUuids',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'selectionKey' => 'SelectionKey',
     ];
 
@@ -74,6 +80,10 @@ class ChangeCheckScopeConfigInstanceRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->selectionKey) {
             $res['SelectionKey'] = $this->selectionKey;
         }
@@ -113,6 +123,10 @@ class ChangeCheckScopeConfigInstanceRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SelectionKey'])) {

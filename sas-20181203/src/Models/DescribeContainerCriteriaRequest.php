@@ -14,11 +14,17 @@ class DescribeContainerCriteriaRequest extends Model
     public $groupField;
 
     /**
+     * @var bool
+     */
+    public $includeMulticloud;
+
+    /**
      * @var string
      */
     public $value;
     protected $_name = [
         'groupField' => 'GroupField',
+        'includeMulticloud' => 'IncludeMulticloud',
         'value' => 'Value',
     ];
 
@@ -32,6 +38,10 @@ class DescribeContainerCriteriaRequest extends Model
         $res = [];
         if (null !== $this->groupField) {
             $res['GroupField'] = $this->groupField;
+        }
+
+        if (null !== $this->includeMulticloud) {
+            $res['IncludeMulticloud'] = $this->includeMulticloud;
         }
 
         if (null !== $this->value) {
@@ -51,6 +61,10 @@ class DescribeContainerCriteriaRequest extends Model
         $model = new self();
         if (isset($map['GroupField'])) {
             $model->groupField = $map['GroupField'];
+        }
+
+        if (isset($map['IncludeMulticloud'])) {
+            $model->includeMulticloud = $map['IncludeMulticloud'];
         }
 
         if (isset($map['Value'])) {

@@ -19,12 +19,18 @@ class CreateServiceLinkedRoleRequest extends Model
     public $dryRun;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $serviceLinkedRole;
     protected $_name = [
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'serviceLinkedRole' => 'ServiceLinkedRole',
     ];
 
@@ -42,6 +48,10 @@ class CreateServiceLinkedRoleRequest extends Model
 
         if (null !== $this->dryRun) {
             $res['DryRun'] = $this->dryRun;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->serviceLinkedRole) {
@@ -65,6 +75,10 @@ class CreateServiceLinkedRoleRequest extends Model
 
         if (isset($map['DryRun'])) {
             $model->dryRun = $map['DryRun'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ServiceLinkedRole'])) {

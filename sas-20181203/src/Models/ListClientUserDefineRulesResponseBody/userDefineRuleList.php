@@ -31,6 +31,11 @@ class userDefineRuleList extends Model
     /**
      * @var string
      */
+    public $ruleCategory;
+
+    /**
+     * @var string
+     */
     public $switchId;
 
     /**
@@ -42,6 +47,7 @@ class userDefineRuleList extends Model
         'id' => 'Id',
         'name' => 'Name',
         'platform' => 'Platform',
+        'ruleCategory' => 'RuleCategory',
         'switchId' => 'SwitchId',
         'type' => 'Type',
     ];
@@ -68,6 +74,10 @@ class userDefineRuleList extends Model
 
         if (null !== $this->platform) {
             $res['Platform'] = $this->platform;
+        }
+
+        if (null !== $this->ruleCategory) {
+            $res['RuleCategory'] = $this->ruleCategory;
         }
 
         if (null !== $this->switchId) {
@@ -103,6 +113,10 @@ class userDefineRuleList extends Model
 
         if (isset($map['Platform'])) {
             $model->platform = $map['Platform'];
+        }
+
+        if (isset($map['RuleCategory'])) {
+            $model->ruleCategory = $map['RuleCategory'];
         }
 
         if (isset($map['SwitchId'])) {

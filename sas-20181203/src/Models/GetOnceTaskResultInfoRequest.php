@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class GetOnceTaskResultInfoRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $taskId;
@@ -23,6 +28,7 @@ class GetOnceTaskResultInfoRequest extends Model
      */
     public $taskType;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'taskId' => 'TaskId',
         'taskName' => 'TaskName',
         'taskType' => 'TaskType',
@@ -36,6 +42,10 @@ class GetOnceTaskResultInfoRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->taskId) {
             $res['TaskId'] = $this->taskId;
         }
@@ -59,6 +69,10 @@ class GetOnceTaskResultInfoRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['TaskId'])) {
             $model->taskId = $map['TaskId'];
         }

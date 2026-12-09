@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Sas\V20181203\Models;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Sas\V20181203\Models\UpdateOpaStrategyNewRequest\alarmDetail;
+use AlibabaCloud\SDK\Sas\V20181203\Models\UpdateOpaStrategyNewRequest\registryScope;
 use AlibabaCloud\SDK\Sas\V20181203\Models\UpdateOpaStrategyNewRequest\scopes;
 
 class UpdateOpaStrategyNewRequest extends Model
@@ -44,6 +45,11 @@ class UpdateOpaStrategyNewRequest extends Model
      * @var bool
      */
     public $maliciousImage;
+
+    /**
+     * @var registryScope
+     */
+    public $registryScope;
 
     /**
      * @var int
@@ -87,6 +93,7 @@ class UpdateOpaStrategyNewRequest extends Model
         'imageName' => 'ImageName',
         'label' => 'Label',
         'maliciousImage' => 'MaliciousImage',
+        'registryScope' => 'RegistryScope',
         'ruleAction' => 'RuleAction',
         'scopes' => 'Scopes',
         'strategyId' => 'StrategyId',
@@ -106,6 +113,9 @@ class UpdateOpaStrategyNewRequest extends Model
         }
         if (\is_array($this->label)) {
             Model::validateArray($this->label);
+        }
+        if (null !== $this->registryScope) {
+            $this->registryScope->validate();
         }
         if (\is_array($this->scopes)) {
             Model::validateArray($this->scopes);
@@ -159,6 +169,10 @@ class UpdateOpaStrategyNewRequest extends Model
 
         if (null !== $this->maliciousImage) {
             $res['MaliciousImage'] = $this->maliciousImage;
+        }
+
+        if (null !== $this->registryScope) {
+            $res['RegistryScope'] = null !== $this->registryScope ? $this->registryScope->toArray($noStream) : $this->registryScope;
         }
 
         if (null !== $this->ruleAction) {
@@ -254,6 +268,10 @@ class UpdateOpaStrategyNewRequest extends Model
 
         if (isset($map['MaliciousImage'])) {
             $model->maliciousImage = $map['MaliciousImage'];
+        }
+
+        if (isset($map['RegistryScope'])) {
+            $model->registryScope = registryScope::fromMap($map['RegistryScope']);
         }
 
         if (isset($map['RuleAction'])) {

@@ -24,6 +24,11 @@ class ListCheckResultRequest extends Model
     public $checkTypes;
 
     /**
+     * @var string[]
+     */
+    public $configIds;
+
+    /**
      * @var int
      */
     public $currentPage;
@@ -47,6 +52,16 @@ class ListCheckResultRequest extends Model
      * @var string
      */
     public $lang;
+
+    /**
+     * @var int
+     */
+    public $lastCheckTimeEnd;
+
+    /**
+     * @var int
+     */
+    public $lastCheckTimeStart;
 
     /**
      * @var string[]
@@ -111,11 +126,14 @@ class ListCheckResultRequest extends Model
         'checkIds' => 'CheckIds',
         'checkKey' => 'CheckKey',
         'checkTypes' => 'CheckTypes',
+        'configIds' => 'ConfigIds',
         'currentPage' => 'CurrentPage',
         'customParam' => 'CustomParam',
         'instanceIds' => 'InstanceIds',
         'instanceTypes' => 'InstanceTypes',
         'lang' => 'Lang',
+        'lastCheckTimeEnd' => 'LastCheckTimeEnd',
+        'lastCheckTimeStart' => 'LastCheckTimeStart',
         'operationTypes' => 'OperationTypes',
         'pageSize' => 'PageSize',
         'regionId' => 'RegionId',
@@ -137,6 +155,9 @@ class ListCheckResultRequest extends Model
         }
         if (\is_array($this->checkTypes)) {
             Model::validateArray($this->checkTypes);
+        }
+        if (\is_array($this->configIds)) {
+            Model::validateArray($this->configIds);
         }
         if (\is_array($this->instanceIds)) {
             Model::validateArray($this->instanceIds);
@@ -203,6 +224,17 @@ class ListCheckResultRequest extends Model
             }
         }
 
+        if (null !== $this->configIds) {
+            if (\is_array($this->configIds)) {
+                $res['ConfigIds'] = [];
+                $n1 = 0;
+                foreach ($this->configIds as $item1) {
+                    $res['ConfigIds'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->currentPage) {
             $res['CurrentPage'] = $this->currentPage;
         }
@@ -235,6 +267,14 @@ class ListCheckResultRequest extends Model
 
         if (null !== $this->lang) {
             $res['Lang'] = $this->lang;
+        }
+
+        if (null !== $this->lastCheckTimeEnd) {
+            $res['LastCheckTimeEnd'] = $this->lastCheckTimeEnd;
+        }
+
+        if (null !== $this->lastCheckTimeStart) {
+            $res['LastCheckTimeStart'] = $this->lastCheckTimeStart;
         }
 
         if (null !== $this->operationTypes) {
@@ -385,6 +425,17 @@ class ListCheckResultRequest extends Model
             }
         }
 
+        if (isset($map['ConfigIds'])) {
+            if (!empty($map['ConfigIds'])) {
+                $model->configIds = [];
+                $n1 = 0;
+                foreach ($map['ConfigIds'] as $item1) {
+                    $model->configIds[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['CurrentPage'])) {
             $model->currentPage = $map['CurrentPage'];
         }
@@ -417,6 +468,14 @@ class ListCheckResultRequest extends Model
 
         if (isset($map['Lang'])) {
             $model->lang = $map['Lang'];
+        }
+
+        if (isset($map['LastCheckTimeEnd'])) {
+            $model->lastCheckTimeEnd = $map['LastCheckTimeEnd'];
+        }
+
+        if (isset($map['LastCheckTimeStart'])) {
+            $model->lastCheckTimeStart = $map['LastCheckTimeStart'];
         }
 
         if (isset($map['OperationTypes'])) {

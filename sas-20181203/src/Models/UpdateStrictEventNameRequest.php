@@ -22,10 +22,16 @@ class UpdateStrictEventNameRequest extends Model
      * @var string
      */
     public $operator;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'eventNameList' => 'EventNameList',
         'lang' => 'Lang',
         'operator' => 'Operator',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -58,6 +64,10 @@ class UpdateStrictEventNameRequest extends Model
             $res['Operator'] = $this->operator;
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -86,6 +96,10 @@ class UpdateStrictEventNameRequest extends Model
 
         if (isset($map['Operator'])) {
             $model->operator = $map['Operator'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

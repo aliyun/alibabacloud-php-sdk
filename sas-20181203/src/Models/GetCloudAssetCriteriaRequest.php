@@ -15,11 +15,17 @@ class GetCloudAssetCriteriaRequest extends Model
     public $cloudAssetTypes;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $value;
     protected $_name = [
         'cloudAssetTypes' => 'CloudAssetTypes',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'value' => 'Value',
     ];
 
@@ -43,6 +49,10 @@ class GetCloudAssetCriteriaRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->value) {
@@ -69,6 +79,10 @@ class GetCloudAssetCriteriaRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Value'])) {

@@ -21,6 +21,11 @@ class userDefineRuleDetail extends Model
     /**
      * @var string
      */
+    public $direction;
+
+    /**
+     * @var string
+     */
     public $domain;
 
     /**
@@ -110,6 +115,7 @@ class userDefineRuleDetail extends Model
     protected $_name = [
         'actionType' => 'ActionType',
         'cmdline' => 'Cmdline',
+        'direction' => 'Direction',
         'domain' => 'Domain',
         'filePath' => 'FilePath',
         'gmtCreate' => 'GmtCreate',
@@ -144,6 +150,10 @@ class userDefineRuleDetail extends Model
 
         if (null !== $this->cmdline) {
             $res['Cmdline'] = $this->cmdline;
+        }
+
+        if (null !== $this->direction) {
+            $res['Direction'] = $this->direction;
         }
 
         if (null !== $this->domain) {
@@ -235,6 +245,10 @@ class userDefineRuleDetail extends Model
 
         if (isset($map['Cmdline'])) {
             $model->cmdline = $map['Cmdline'];
+        }
+
+        if (isset($map['Direction'])) {
+            $model->direction = $map['Direction'];
         }
 
         if (isset($map['Domain'])) {

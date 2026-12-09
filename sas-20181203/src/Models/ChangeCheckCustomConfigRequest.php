@@ -29,11 +29,17 @@ class ChangeCheckCustomConfigRequest extends Model
      * @var repairConfigs[]
      */
     public $repairConfigs;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'checkId' => 'CheckId',
         'customConfigs' => 'CustomConfigs',
         'regionId' => 'RegionId',
         'repairConfigs' => 'RepairConfigs',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -80,6 +86,10 @@ class ChangeCheckCustomConfigRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -119,6 +129,10 @@ class ChangeCheckCustomConfigRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

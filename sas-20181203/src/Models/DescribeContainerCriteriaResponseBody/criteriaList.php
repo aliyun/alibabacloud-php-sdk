@@ -11,6 +11,11 @@ class criteriaList extends Model
     /**
      * @var string
      */
+    public $multiValues;
+
+    /**
+     * @var string
+     */
     public $name;
 
     /**
@@ -23,6 +28,7 @@ class criteriaList extends Model
      */
     public $values;
     protected $_name = [
+        'multiValues' => 'MultiValues',
         'name' => 'Name',
         'type' => 'Type',
         'values' => 'Values',
@@ -36,6 +42,10 @@ class criteriaList extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->multiValues) {
+            $res['MultiValues'] = $this->multiValues;
+        }
+
         if (null !== $this->name) {
             $res['Name'] = $this->name;
         }
@@ -59,6 +69,10 @@ class criteriaList extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['MultiValues'])) {
+            $model->multiValues = $map['MultiValues'];
+        }
+
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
         }

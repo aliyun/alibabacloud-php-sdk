@@ -26,11 +26,17 @@ class ListK8sAccessInfoRequest extends Model
     /**
      * @var string
      */
+    public $clusterId;
+
+    /**
+     * @var string
+     */
     public $lang;
     protected $_name = [
         'aliyunYundunGatewayApiName' => 'AliyunYundunGatewayApiName',
         'aliyunYundunGatewayPopName' => 'AliyunYundunGatewayPopName',
         'aliyunYundunGatewayProjectName' => 'AliyunYundunGatewayProjectName',
+        'clusterId' => 'ClusterId',
         'lang' => 'Lang',
     ];
 
@@ -52,6 +58,10 @@ class ListK8sAccessInfoRequest extends Model
 
         if (null !== $this->aliyunYundunGatewayProjectName) {
             $res['AliyunYundunGatewayProjectName'] = $this->aliyunYundunGatewayProjectName;
+        }
+
+        if (null !== $this->clusterId) {
+            $res['ClusterId'] = $this->clusterId;
         }
 
         if (null !== $this->lang) {
@@ -79,6 +89,10 @@ class ListK8sAccessInfoRequest extends Model
 
         if (isset($map['AliyunYundunGatewayProjectName'])) {
             $model->aliyunYundunGatewayProjectName = $map['AliyunYundunGatewayProjectName'];
+        }
+
+        if (isset($map['ClusterId'])) {
+            $model->clusterId = $map['ClusterId'];
         }
 
         if (isset($map['Lang'])) {

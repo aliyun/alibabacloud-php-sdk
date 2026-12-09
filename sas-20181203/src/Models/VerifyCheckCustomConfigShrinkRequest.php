@@ -31,6 +31,11 @@ class VerifyCheckCustomConfigShrinkRequest extends Model
     public $repairConfigs;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $type;
@@ -39,6 +44,7 @@ class VerifyCheckCustomConfigShrinkRequest extends Model
         'customCheckConfigShrink' => 'CustomCheckConfig',
         'customConfigs' => 'CustomConfigs',
         'repairConfigs' => 'RepairConfigs',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'type' => 'Type',
     ];
 
@@ -86,6 +92,10 @@ class VerifyCheckCustomConfigShrinkRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->type) {
             $res['Type'] = $this->type;
         }
@@ -129,6 +139,10 @@ class VerifyCheckCustomConfigShrinkRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Type'])) {

@@ -19,6 +19,11 @@ class DeleteFileProtectClientRuleRequest extends Model
     public $excludeIdList;
 
     /**
+     * @var string
+     */
+    public $fileName;
+
+    /**
      * @var int[]
      */
     public $idList;
@@ -45,6 +50,7 @@ class DeleteFileProtectClientRuleRequest extends Model
     protected $_name = [
         'alertLevel' => 'AlertLevel',
         'excludeIdList' => 'ExcludeIdList',
+        'fileName' => 'FileName',
         'idList' => 'IdList',
         'platform' => 'Platform',
         'ruleAction' => 'RuleAction',
@@ -79,6 +85,10 @@ class DeleteFileProtectClientRuleRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->fileName) {
+            $res['FileName'] = $this->fileName;
         }
 
         if (null !== $this->idList) {
@@ -132,6 +142,10 @@ class DeleteFileProtectClientRuleRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['FileName'])) {
+            $model->fileName = $map['FileName'];
         }
 
         if (isset($map['IdList'])) {

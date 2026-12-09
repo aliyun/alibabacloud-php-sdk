@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaStrategyDetailNewResponseB
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaStrategyDetailNewResponseBody\data\alarmDetail;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaStrategyDetailNewResponseBody\data\registryScope;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaStrategyDetailNewResponseBody\data\scopes;
 
 class data extends Model
@@ -61,6 +62,11 @@ class data extends Model
     public $pageSize;
 
     /**
+     * @var registryScope
+     */
+    public $registryScope;
+
+    /**
      * @var int
      */
     public $ruleAction;
@@ -105,6 +111,7 @@ class data extends Model
         'lang' => 'Lang',
         'maliciousImage' => 'MaliciousImage',
         'pageSize' => 'PageSize',
+        'registryScope' => 'RegistryScope',
         'ruleAction' => 'RuleAction',
         'scopes' => 'Scopes',
         'strategyId' => 'StrategyId',
@@ -124,6 +131,9 @@ class data extends Model
         }
         if (\is_array($this->label)) {
             Model::validateArray($this->label);
+        }
+        if (null !== $this->registryScope) {
+            $this->registryScope->validate();
         }
         if (\is_array($this->scopes)) {
             Model::validateArray($this->scopes);
@@ -189,6 +199,10 @@ class data extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->registryScope) {
+            $res['RegistryScope'] = null !== $this->registryScope ? $this->registryScope->toArray($noStream) : $this->registryScope;
         }
 
         if (null !== $this->ruleAction) {
@@ -296,6 +310,10 @@ class data extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['RegistryScope'])) {
+            $model->registryScope = registryScope::fromMap($map['RegistryScope']);
         }
 
         if (isset($map['RuleAction'])) {

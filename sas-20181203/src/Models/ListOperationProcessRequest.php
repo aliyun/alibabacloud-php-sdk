@@ -11,6 +11,11 @@ class ListOperationProcessRequest extends Model
     /**
      * @var int
      */
+    public $checkId;
+
+    /**
+     * @var int
+     */
     public $currentPage;
 
     /**
@@ -19,9 +24,29 @@ class ListOperationProcessRequest extends Model
     public $endTime;
 
     /**
+     * @var string
+     */
+    public $instanceId;
+
+    /**
      * @var int
      */
     public $pageSize;
+
+    /**
+     * @var bool
+     */
+    public $realtime;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var string
+     */
+    public $serviceName;
 
     /**
      * @var int
@@ -48,9 +73,14 @@ class ListOperationProcessRequest extends Model
      */
     public $taskTypes;
     protected $_name = [
+        'checkId' => 'CheckId',
         'currentPage' => 'CurrentPage',
         'endTime' => 'EndTime',
+        'instanceId' => 'InstanceId',
         'pageSize' => 'PageSize',
+        'realtime' => 'Realtime',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
+        'serviceName' => 'ServiceName',
         'startTime' => 'StartTime',
         'statusCodes' => 'StatusCodes',
         'taskIds' => 'TaskIds',
@@ -78,6 +108,10 @@ class ListOperationProcessRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->checkId) {
+            $res['CheckId'] = $this->checkId;
+        }
+
         if (null !== $this->currentPage) {
             $res['CurrentPage'] = $this->currentPage;
         }
@@ -86,8 +120,24 @@ class ListOperationProcessRequest extends Model
             $res['EndTime'] = $this->endTime;
         }
 
+        if (null !== $this->instanceId) {
+            $res['InstanceId'] = $this->instanceId;
+        }
+
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->realtime) {
+            $res['Realtime'] = $this->realtime;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
+        if (null !== $this->serviceName) {
+            $res['ServiceName'] = $this->serviceName;
         }
 
         if (null !== $this->startTime) {
@@ -149,6 +199,10 @@ class ListOperationProcessRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['CheckId'])) {
+            $model->checkId = $map['CheckId'];
+        }
+
         if (isset($map['CurrentPage'])) {
             $model->currentPage = $map['CurrentPage'];
         }
@@ -157,8 +211,24 @@ class ListOperationProcessRequest extends Model
             $model->endTime = $map['EndTime'];
         }
 
+        if (isset($map['InstanceId'])) {
+            $model->instanceId = $map['InstanceId'];
+        }
+
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['Realtime'])) {
+            $model->realtime = $map['Realtime'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
+        if (isset($map['ServiceName'])) {
+            $model->serviceName = $map['ServiceName'];
         }
 
         if (isset($map['StartTime'])) {

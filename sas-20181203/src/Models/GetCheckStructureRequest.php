@@ -29,6 +29,11 @@ class GetCheckStructureRequest extends Model
     public $regionId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $taskSources;
@@ -37,6 +42,7 @@ class GetCheckStructureRequest extends Model
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
         'regionId' => 'RegionId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'taskSources' => 'TaskSources',
     ];
 
@@ -65,6 +71,10 @@ class GetCheckStructureRequest extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->taskSources) {
@@ -103,6 +113,10 @@ class GetCheckStructureRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TaskSources'])) {

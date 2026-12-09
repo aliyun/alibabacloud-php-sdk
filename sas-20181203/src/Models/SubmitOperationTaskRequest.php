@@ -36,6 +36,11 @@ class SubmitOperationTaskRequest extends Model
     public $repairTempParam;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $type;
@@ -45,6 +50,7 @@ class SubmitOperationTaskRequest extends Model
         'operationTaskInstances' => 'OperationTaskInstances',
         'relationKey' => 'RelationKey',
         'repairTempParam' => 'RepairTempParam',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'type' => 'Type',
     ];
 
@@ -96,6 +102,10 @@ class SubmitOperationTaskRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->type) {
             $res['Type'] = $this->type;
         }
@@ -143,6 +153,10 @@ class SubmitOperationTaskRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Type'])) {

@@ -19,6 +19,11 @@ class OperateCommonTargetConfigRequest extends Model
     public $fieldValue;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -40,6 +45,7 @@ class OperateCommonTargetConfigRequest extends Model
     protected $_name = [
         'fieldName' => 'FieldName',
         'fieldValue' => 'FieldValue',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'targetOperations' => 'TargetOperations',
         'targetType' => 'TargetType',
@@ -60,6 +66,10 @@ class OperateCommonTargetConfigRequest extends Model
 
         if (null !== $this->fieldValue) {
             $res['FieldValue'] = $this->fieldValue;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -95,6 +105,10 @@ class OperateCommonTargetConfigRequest extends Model
 
         if (isset($map['FieldValue'])) {
             $model->fieldValue = $map['FieldValue'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

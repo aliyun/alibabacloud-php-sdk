@@ -24,6 +24,11 @@ class ListClientUserDefineRulesRequest extends Model
     public $pageSize;
 
     /**
+     * @var string
+     */
+    public $ruleCategory;
+
+    /**
      * @var int[]
      */
     public $type;
@@ -31,6 +36,7 @@ class ListClientUserDefineRulesRequest extends Model
         'currentPage' => 'CurrentPage',
         'name' => 'Name',
         'pageSize' => 'PageSize',
+        'ruleCategory' => 'RuleCategory',
         'type' => 'Type',
     ];
 
@@ -55,6 +61,10 @@ class ListClientUserDefineRulesRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->ruleCategory) {
+            $res['RuleCategory'] = $this->ruleCategory;
         }
 
         if (null !== $this->type) {
@@ -89,6 +99,10 @@ class ListClientUserDefineRulesRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['RuleCategory'])) {
+            $model->ruleCategory = $map['RuleCategory'];
         }
 
         if (isset($map['Type'])) {

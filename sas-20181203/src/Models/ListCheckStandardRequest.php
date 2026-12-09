@@ -29,6 +29,11 @@ class ListCheckStandardRequest extends Model
     public $lang;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $taskSources;
@@ -42,6 +47,7 @@ class ListCheckStandardRequest extends Model
         'instanceSubTypes' => 'InstanceSubTypes',
         'instanceTypes' => 'InstanceTypes',
         'lang' => 'Lang',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'taskSources' => 'TaskSources',
         'vendors' => 'Vendors',
     ];
@@ -104,6 +110,10 @@ class ListCheckStandardRequest extends Model
 
         if (null !== $this->lang) {
             $res['Lang'] = $this->lang;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->taskSources) {
@@ -174,6 +184,10 @@ class ListCheckStandardRequest extends Model
 
         if (isset($map['Lang'])) {
             $model->lang = $map['Lang'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TaskSources'])) {

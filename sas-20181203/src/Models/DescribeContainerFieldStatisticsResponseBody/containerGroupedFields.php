@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerFieldStatisticsResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerFieldStatisticsResponseBody\containerGroupedFields\vendorSummaries;
 
 class containerGroupedFields extends Model
 {
@@ -27,6 +28,11 @@ class containerGroupedFields extends Model
      * @var int
      */
     public $imageCount;
+
+    /**
+     * @var string
+     */
+    public $installPolicyVersion;
 
     /**
      * @var int
@@ -72,11 +78,22 @@ class containerGroupedFields extends Model
      * @var int
      */
     public $riskPodCount;
+
+    /**
+     * @var bool
+     */
+    public $unifiedListSupported;
+
+    /**
+     * @var vendorSummaries[]
+     */
+    public $vendorSummaries;
     protected $_name = [
         'appCount' => 'AppCount',
         'clusterCount' => 'ClusterCount',
         'containerCount' => 'ContainerCount',
         'imageCount' => 'ImageCount',
+        'installPolicyVersion' => 'InstallPolicyVersion',
         'instanceCount' => 'InstanceCount',
         'namespaceCount' => 'NamespaceCount',
         'podCount' => 'PodCount',
@@ -86,10 +103,15 @@ class containerGroupedFields extends Model
         'riskImageCount' => 'RiskImageCount',
         'riskInstanceCount' => 'RiskInstanceCount',
         'riskPodCount' => 'RiskPodCount',
+        'unifiedListSupported' => 'UnifiedListSupported',
+        'vendorSummaries' => 'VendorSummaries',
     ];
 
     public function validate()
     {
+        if (\is_array($this->vendorSummaries)) {
+            Model::validateArray($this->vendorSummaries);
+        }
         parent::validate();
     }
 
@@ -110,6 +132,10 @@ class containerGroupedFields extends Model
 
         if (null !== $this->imageCount) {
             $res['ImageCount'] = $this->imageCount;
+        }
+
+        if (null !== $this->installPolicyVersion) {
+            $res['InstallPolicyVersion'] = $this->installPolicyVersion;
         }
 
         if (null !== $this->instanceCount) {
@@ -148,6 +174,21 @@ class containerGroupedFields extends Model
             $res['RiskPodCount'] = $this->riskPodCount;
         }
 
+        if (null !== $this->unifiedListSupported) {
+            $res['UnifiedListSupported'] = $this->unifiedListSupported;
+        }
+
+        if (null !== $this->vendorSummaries) {
+            if (\is_array($this->vendorSummaries)) {
+                $res['VendorSummaries'] = [];
+                $n1 = 0;
+                foreach ($this->vendorSummaries as $item1) {
+                    $res['VendorSummaries'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         return $res;
     }
 
@@ -173,6 +214,10 @@ class containerGroupedFields extends Model
 
         if (isset($map['ImageCount'])) {
             $model->imageCount = $map['ImageCount'];
+        }
+
+        if (isset($map['InstallPolicyVersion'])) {
+            $model->installPolicyVersion = $map['InstallPolicyVersion'];
         }
 
         if (isset($map['InstanceCount'])) {
@@ -209,6 +254,21 @@ class containerGroupedFields extends Model
 
         if (isset($map['RiskPodCount'])) {
             $model->riskPodCount = $map['RiskPodCount'];
+        }
+
+        if (isset($map['UnifiedListSupported'])) {
+            $model->unifiedListSupported = $map['UnifiedListSupported'];
+        }
+
+        if (isset($map['VendorSummaries'])) {
+            if (!empty($map['VendorSummaries'])) {
+                $model->vendorSummaries = [];
+                $n1 = 0;
+                foreach ($map['VendorSummaries'] as $item1) {
+                    $model->vendorSummaries[$n1] = vendorSummaries::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         return $model;

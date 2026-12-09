@@ -26,6 +26,11 @@ class RemoveCheckResultWhiteListRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $ruleId;
 
     /**
@@ -36,6 +41,7 @@ class RemoveCheckResultWhiteListRequest extends Model
         'checkGroupId' => 'CheckGroupId',
         'checkIds' => 'CheckIds',
         'instanceIds' => 'InstanceIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleId' => 'RuleId',
         'type' => 'Type',
     ];
@@ -78,6 +84,10 @@ class RemoveCheckResultWhiteListRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleId) {
@@ -123,6 +133,10 @@ class RemoveCheckResultWhiteListRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleId'])) {

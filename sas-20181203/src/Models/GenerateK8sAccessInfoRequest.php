@@ -41,12 +41,22 @@ class GenerateK8sAccessInfoRequest extends Model
     /**
      * @var string
      */
+    public $clusterId;
+
+    /**
+     * @var string
+     */
     public $clusterName;
 
     /**
      * @var string
      */
     public $cpuArch;
+
+    /**
+     * @var string[]
+     */
+    public $deploymentProfileCodes;
 
     /**
      * @var int
@@ -61,6 +71,11 @@ class GenerateK8sAccessInfoRequest extends Model
     /**
      * @var string
      */
+    public $installPolicyVersion;
+
+    /**
+     * @var string
+     */
     public $vendor;
     protected $_name = [
         'aliyunYundunGatewayApiName' => 'AliyunYundunGatewayApiName',
@@ -69,15 +84,21 @@ class GenerateK8sAccessInfoRequest extends Model
         'auditLogStore' => 'AuditLogStore',
         'auditProject' => 'AuditProject',
         'auditRegionId' => 'AuditRegionId',
+        'clusterId' => 'ClusterId',
         'clusterName' => 'ClusterName',
         'cpuArch' => 'CpuArch',
+        'deploymentProfileCodes' => 'DeploymentProfileCodes',
         'expireDate' => 'ExpireDate',
         'groupId' => 'GroupId',
+        'installPolicyVersion' => 'InstallPolicyVersion',
         'vendor' => 'Vendor',
     ];
 
     public function validate()
     {
+        if (\is_array($this->deploymentProfileCodes)) {
+            Model::validateArray($this->deploymentProfileCodes);
+        }
         parent::validate();
     }
 
@@ -108,6 +129,10 @@ class GenerateK8sAccessInfoRequest extends Model
             $res['AuditRegionId'] = $this->auditRegionId;
         }
 
+        if (null !== $this->clusterId) {
+            $res['ClusterId'] = $this->clusterId;
+        }
+
         if (null !== $this->clusterName) {
             $res['ClusterName'] = $this->clusterName;
         }
@@ -116,12 +141,27 @@ class GenerateK8sAccessInfoRequest extends Model
             $res['CpuArch'] = $this->cpuArch;
         }
 
+        if (null !== $this->deploymentProfileCodes) {
+            if (\is_array($this->deploymentProfileCodes)) {
+                $res['DeploymentProfileCodes'] = [];
+                $n1 = 0;
+                foreach ($this->deploymentProfileCodes as $item1) {
+                    $res['DeploymentProfileCodes'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->expireDate) {
             $res['ExpireDate'] = $this->expireDate;
         }
 
         if (null !== $this->groupId) {
             $res['GroupId'] = $this->groupId;
+        }
+
+        if (null !== $this->installPolicyVersion) {
+            $res['InstallPolicyVersion'] = $this->installPolicyVersion;
         }
 
         if (null !== $this->vendor) {
@@ -163,6 +203,10 @@ class GenerateK8sAccessInfoRequest extends Model
             $model->auditRegionId = $map['AuditRegionId'];
         }
 
+        if (isset($map['ClusterId'])) {
+            $model->clusterId = $map['ClusterId'];
+        }
+
         if (isset($map['ClusterName'])) {
             $model->clusterName = $map['ClusterName'];
         }
@@ -171,12 +215,27 @@ class GenerateK8sAccessInfoRequest extends Model
             $model->cpuArch = $map['CpuArch'];
         }
 
+        if (isset($map['DeploymentProfileCodes'])) {
+            if (!empty($map['DeploymentProfileCodes'])) {
+                $model->deploymentProfileCodes = [];
+                $n1 = 0;
+                foreach ($map['DeploymentProfileCodes'] as $item1) {
+                    $model->deploymentProfileCodes[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['ExpireDate'])) {
             $model->expireDate = $map['ExpireDate'];
         }
 
         if (isset($map['GroupId'])) {
             $model->groupId = $map['GroupId'];
+        }
+
+        if (isset($map['InstallPolicyVersion'])) {
+            $model->installPolicyVersion = $map['InstallPolicyVersion'];
         }
 
         if (isset($map['Vendor'])) {

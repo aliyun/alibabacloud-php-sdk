@@ -29,6 +29,11 @@ class OperateCommonOverallConfigRequest extends Model
     public $noTargetAsOn;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -42,6 +47,7 @@ class OperateCommonOverallConfigRequest extends Model
         'config' => 'Config',
         'dryRun' => 'DryRun',
         'noTargetAsOn' => 'NoTargetAsOn',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'type' => 'Type',
     ];
@@ -68,6 +74,10 @@ class OperateCommonOverallConfigRequest extends Model
 
         if (null !== $this->noTargetAsOn) {
             $res['NoTargetAsOn'] = $this->noTargetAsOn;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -103,6 +113,10 @@ class OperateCommonOverallConfigRequest extends Model
 
         if (isset($map['NoTargetAsOn'])) {
             $model->noTargetAsOn = $map['NoTargetAsOn'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

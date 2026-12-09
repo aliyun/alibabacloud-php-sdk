@@ -30,6 +30,11 @@ class AddAssetSelectionCriteriaRequest extends Model
     public $dryRun;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $selectionKey;
@@ -43,6 +48,7 @@ class AddAssetSelectionCriteriaRequest extends Model
         'criteria' => 'Criteria',
         'criteriaOperation' => 'CriteriaOperation',
         'dryRun' => 'DryRun',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'selectionKey' => 'SelectionKey',
         'targetOperationList' => 'TargetOperationList',
     ];
@@ -72,6 +78,10 @@ class AddAssetSelectionCriteriaRequest extends Model
 
         if (null !== $this->dryRun) {
             $res['DryRun'] = $this->dryRun;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->selectionKey) {
@@ -114,6 +124,10 @@ class AddAssetSelectionCriteriaRequest extends Model
 
         if (isset($map['DryRun'])) {
             $model->dryRun = $map['DryRun'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SelectionKey'])) {

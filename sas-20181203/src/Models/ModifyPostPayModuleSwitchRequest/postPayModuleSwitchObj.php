@@ -36,12 +36,22 @@ class postPayModuleSwitchObj extends Model
     /**
      * @var int
      */
+    public $cspmInstance;
+
+    /**
+     * @var int
+     */
     public $ctdr;
 
     /**
      * @var int
      */
     public $ctdrStorage;
+
+    /**
+     * @var int
+     */
+    public $imageScan;
 
     /**
      * @var int
@@ -78,8 +88,10 @@ class postPayModuleSwitchObj extends Model
         'antiRansomware' => 'AntiRansomware',
         'basicService' => 'BasicService',
         'cspm' => 'Cspm',
+        'cspmInstance' => 'CspmInstance',
         'ctdr' => 'Ctdr',
         'ctdrStorage' => 'CtdrStorage',
+        'imageScan' => 'ImageScan',
         'postHost' => 'PostHost',
         'rasp' => 'Rasp',
         'sdk' => 'Sdk',
@@ -116,12 +128,20 @@ class postPayModuleSwitchObj extends Model
             $res['Cspm'] = $this->cspm;
         }
 
+        if (null !== $this->cspmInstance) {
+            $res['CspmInstance'] = $this->cspmInstance;
+        }
+
         if (null !== $this->ctdr) {
             $res['Ctdr'] = $this->ctdr;
         }
 
         if (null !== $this->ctdrStorage) {
             $res['CtdrStorage'] = $this->ctdrStorage;
+        }
+
+        if (null !== $this->imageScan) {
+            $res['ImageScan'] = $this->imageScan;
         }
 
         if (null !== $this->postHost) {
@@ -179,12 +199,20 @@ class postPayModuleSwitchObj extends Model
             $model->cspm = $map['Cspm'];
         }
 
+        if (isset($map['CspmInstance'])) {
+            $model->cspmInstance = $map['CspmInstance'];
+        }
+
         if (isset($map['Ctdr'])) {
             $model->ctdr = $map['Ctdr'];
         }
 
         if (isset($map['CtdrStorage'])) {
             $model->ctdrStorage = $map['CtdrStorage'];
+        }
+
+        if (isset($map['ImageScan'])) {
+            $model->imageScan = $map['ImageScan'];
         }
 
         if (isset($map['PostHost'])) {

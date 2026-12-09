@@ -14,6 +14,11 @@ class GenerateOnceTaskRequest extends Model
     public $param;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -29,6 +34,7 @@ class GenerateOnceTaskRequest extends Model
     public $taskType;
     protected $_name = [
         'param' => 'Param',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
         'taskName' => 'TaskName',
         'taskType' => 'TaskType',
@@ -44,6 +50,10 @@ class GenerateOnceTaskRequest extends Model
         $res = [];
         if (null !== $this->param) {
             $res['Param'] = $this->param;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -71,6 +81,10 @@ class GenerateOnceTaskRequest extends Model
         $model = new self();
         if (isset($map['Param'])) {
             $model->param = $map['Param'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

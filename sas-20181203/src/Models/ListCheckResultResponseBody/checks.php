@@ -50,6 +50,11 @@ class checks extends Model
     public $checkType;
 
     /**
+     * @var int
+     */
+    public $firstCheckTime;
+
+    /**
      * @var string
      */
     public $instanceSubType;
@@ -117,6 +122,7 @@ class checks extends Model
         'checkSaleType' => 'CheckSaleType',
         'checkShowName' => 'CheckShowName',
         'checkType' => 'CheckType',
+        'firstCheckTime' => 'FirstCheckTime',
         'instanceSubType' => 'InstanceSubType',
         'instanceType' => 'InstanceType',
         'lastCheckTime' => 'LastCheckTime',
@@ -179,6 +185,10 @@ class checks extends Model
 
         if (null !== $this->checkType) {
             $res['CheckType'] = $this->checkType;
+        }
+
+        if (null !== $this->firstCheckTime) {
+            $res['FirstCheckTime'] = $this->firstCheckTime;
         }
 
         if (null !== $this->instanceSubType) {
@@ -277,6 +287,10 @@ class checks extends Model
 
         if (isset($map['CheckType'])) {
             $model->checkType = $map['CheckType'];
+        }
+
+        if (isset($map['FirstCheckTime'])) {
+            $model->firstCheckTime = $map['FirstCheckTime'];
         }
 
         if (isset($map['InstanceSubType'])) {

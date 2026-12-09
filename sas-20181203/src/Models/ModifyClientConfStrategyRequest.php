@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class ModifyClientConfStrategyRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $tag;
@@ -33,6 +38,7 @@ class ModifyClientConfStrategyRequest extends Model
      */
     public $uuids;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'tag' => 'Tag',
         'tagExt' => 'TagExt',
         'tagValue' => 'TagValue',
@@ -51,6 +57,10 @@ class ModifyClientConfStrategyRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->tag) {
             $res['Tag'] = $this->tag;
         }
@@ -89,6 +99,10 @@ class ModifyClientConfStrategyRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['Tag'])) {
             $model->tag = $map['Tag'];
         }

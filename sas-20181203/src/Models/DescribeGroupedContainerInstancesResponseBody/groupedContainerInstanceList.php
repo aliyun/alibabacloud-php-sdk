@@ -9,6 +9,21 @@ use AlibabaCloud\Dara\Model;
 class groupedContainerInstanceList extends Model
 {
     /**
+     * @var string[]
+     */
+    public $agentDeploymentProfiles;
+
+    /**
+     * @var string
+     */
+    public $agentInstallState;
+
+    /**
+     * @var bool
+     */
+    public $agentInstallSupported;
+
+    /**
      * @var int
      */
     public $alarmCount;
@@ -21,12 +36,32 @@ class groupedContainerInstanceList extends Model
     /**
      * @var string
      */
+    public $auditLogStatus;
+
+    /**
+     * @var string
+     */
+    public $auditLogSupport;
+
+    /**
+     * @var string
+     */
     public $clusterId;
 
     /**
      * @var string
      */
+    public $clusterKind;
+
+    /**
+     * @var string
+     */
     public $clusterName;
+
+    /**
+     * @var string
+     */
+    public $clusterProduct;
 
     /**
      * @var string
@@ -47,6 +82,11 @@ class groupedContainerInstanceList extends Model
      * @var int
      */
     public $hcCount;
+
+    /**
+     * @var int
+     */
+    public $hostCount;
 
     /**
      * @var string
@@ -84,6 +124,16 @@ class groupedContainerInstanceList extends Model
     public $imageUuid;
 
     /**
+     * @var string
+     */
+    public $installUnsupportedReason;
+
+    /**
+     * @var int
+     */
+    public $installedHostCount;
+
+    /**
      * @var int
      */
     public $instanceCount;
@@ -99,6 +149,11 @@ class groupedContainerInstanceList extends Model
     public $namespace;
 
     /**
+     * @var int
+     */
+    public $nodeCount;
+
+    /**
      * @var string
      */
     public $pod;
@@ -111,7 +166,32 @@ class groupedContainerInstanceList extends Model
     /**
      * @var string
      */
+    public $providerAccountId;
+
+    /**
+     * @var string
+     */
+    public $providerClusterId;
+
+    /**
+     * @var int
+     */
+    public $providerCreatedAt;
+
+    /**
+     * @var string
+     */
+    public $providerRegionId;
+
+    /**
+     * @var string
+     */
     public $regionId;
+
+    /**
+     * @var string
+     */
+    public $riskAssessmentState;
 
     /**
      * @var int
@@ -129,6 +209,11 @@ class groupedContainerInstanceList extends Model
     public $riskStatus;
 
     /**
+     * @var string
+     */
+    public $sourceType;
+
+    /**
      * @var int
      */
     public $syncOpen;
@@ -141,16 +226,29 @@ class groupedContainerInstanceList extends Model
     /**
      * @var int
      */
+    public $vendor;
+
+    /**
+     * @var int
+     */
     public $vulCount;
     protected $_name = [
+        'agentDeploymentProfiles' => 'AgentDeploymentProfiles',
+        'agentInstallState' => 'AgentInstallState',
+        'agentInstallSupported' => 'AgentInstallSupported',
         'alarmCount' => 'AlarmCount',
         'appName' => 'AppName',
+        'auditLogStatus' => 'AuditLogStatus',
+        'auditLogSupport' => 'AuditLogSupport',
         'clusterId' => 'ClusterId',
+        'clusterKind' => 'ClusterKind',
         'clusterName' => 'ClusterName',
+        'clusterProduct' => 'ClusterProduct',
         'clusterType' => 'ClusterType',
         'createTime' => 'CreateTime',
         'custerState' => 'CusterState',
         'hcCount' => 'HcCount',
+        'hostCount' => 'HostCount',
         'hostIp' => 'HostIp',
         'image' => 'Image',
         'imageDigest' => 'ImageDigest',
@@ -158,28 +256,60 @@ class groupedContainerInstanceList extends Model
         'imageRepoNamespace' => 'ImageRepoNamespace',
         'imageRepoTag' => 'ImageRepoTag',
         'imageUuid' => 'ImageUuid',
+        'installUnsupportedReason' => 'InstallUnsupportedReason',
+        'installedHostCount' => 'InstalledHostCount',
         'instanceCount' => 'InstanceCount',
         'instanceId' => 'InstanceId',
         'namespace' => 'Namespace',
+        'nodeCount' => 'NodeCount',
         'pod' => 'Pod',
         'podIp' => 'PodIp',
+        'providerAccountId' => 'ProviderAccountId',
+        'providerClusterId' => 'ProviderClusterId',
+        'providerCreatedAt' => 'ProviderCreatedAt',
+        'providerRegionId' => 'ProviderRegionId',
         'regionId' => 'RegionId',
+        'riskAssessmentState' => 'RiskAssessmentState',
         'riskInstanceCount' => 'RiskInstanceCount',
         'riskLevel' => 'RiskLevel',
         'riskStatus' => 'RiskStatus',
+        'sourceType' => 'SourceType',
         'syncOpen' => 'SyncOpen',
         'syncStatus' => 'SyncStatus',
+        'vendor' => 'Vendor',
         'vulCount' => 'VulCount',
     ];
 
     public function validate()
     {
+        if (\is_array($this->agentDeploymentProfiles)) {
+            Model::validateArray($this->agentDeploymentProfiles);
+        }
         parent::validate();
     }
 
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agentDeploymentProfiles) {
+            if (\is_array($this->agentDeploymentProfiles)) {
+                $res['AgentDeploymentProfiles'] = [];
+                $n1 = 0;
+                foreach ($this->agentDeploymentProfiles as $item1) {
+                    $res['AgentDeploymentProfiles'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->agentInstallState) {
+            $res['AgentInstallState'] = $this->agentInstallState;
+        }
+
+        if (null !== $this->agentInstallSupported) {
+            $res['AgentInstallSupported'] = $this->agentInstallSupported;
+        }
+
         if (null !== $this->alarmCount) {
             $res['AlarmCount'] = $this->alarmCount;
         }
@@ -188,12 +318,28 @@ class groupedContainerInstanceList extends Model
             $res['AppName'] = $this->appName;
         }
 
+        if (null !== $this->auditLogStatus) {
+            $res['AuditLogStatus'] = $this->auditLogStatus;
+        }
+
+        if (null !== $this->auditLogSupport) {
+            $res['AuditLogSupport'] = $this->auditLogSupport;
+        }
+
         if (null !== $this->clusterId) {
             $res['ClusterId'] = $this->clusterId;
         }
 
+        if (null !== $this->clusterKind) {
+            $res['ClusterKind'] = $this->clusterKind;
+        }
+
         if (null !== $this->clusterName) {
             $res['ClusterName'] = $this->clusterName;
+        }
+
+        if (null !== $this->clusterProduct) {
+            $res['ClusterProduct'] = $this->clusterProduct;
         }
 
         if (null !== $this->clusterType) {
@@ -210,6 +356,10 @@ class groupedContainerInstanceList extends Model
 
         if (null !== $this->hcCount) {
             $res['HcCount'] = $this->hcCount;
+        }
+
+        if (null !== $this->hostCount) {
+            $res['HostCount'] = $this->hostCount;
         }
 
         if (null !== $this->hostIp) {
@@ -240,6 +390,14 @@ class groupedContainerInstanceList extends Model
             $res['ImageUuid'] = $this->imageUuid;
         }
 
+        if (null !== $this->installUnsupportedReason) {
+            $res['InstallUnsupportedReason'] = $this->installUnsupportedReason;
+        }
+
+        if (null !== $this->installedHostCount) {
+            $res['InstalledHostCount'] = $this->installedHostCount;
+        }
+
         if (null !== $this->instanceCount) {
             $res['InstanceCount'] = $this->instanceCount;
         }
@@ -252,6 +410,10 @@ class groupedContainerInstanceList extends Model
             $res['Namespace'] = $this->namespace;
         }
 
+        if (null !== $this->nodeCount) {
+            $res['NodeCount'] = $this->nodeCount;
+        }
+
         if (null !== $this->pod) {
             $res['Pod'] = $this->pod;
         }
@@ -260,8 +422,28 @@ class groupedContainerInstanceList extends Model
             $res['PodIp'] = $this->podIp;
         }
 
+        if (null !== $this->providerAccountId) {
+            $res['ProviderAccountId'] = $this->providerAccountId;
+        }
+
+        if (null !== $this->providerClusterId) {
+            $res['ProviderClusterId'] = $this->providerClusterId;
+        }
+
+        if (null !== $this->providerCreatedAt) {
+            $res['ProviderCreatedAt'] = $this->providerCreatedAt;
+        }
+
+        if (null !== $this->providerRegionId) {
+            $res['ProviderRegionId'] = $this->providerRegionId;
+        }
+
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->riskAssessmentState) {
+            $res['RiskAssessmentState'] = $this->riskAssessmentState;
         }
 
         if (null !== $this->riskInstanceCount) {
@@ -276,12 +458,20 @@ class groupedContainerInstanceList extends Model
             $res['RiskStatus'] = $this->riskStatus;
         }
 
+        if (null !== $this->sourceType) {
+            $res['SourceType'] = $this->sourceType;
+        }
+
         if (null !== $this->syncOpen) {
             $res['SyncOpen'] = $this->syncOpen;
         }
 
         if (null !== $this->syncStatus) {
             $res['SyncStatus'] = $this->syncStatus;
+        }
+
+        if (null !== $this->vendor) {
+            $res['Vendor'] = $this->vendor;
         }
 
         if (null !== $this->vulCount) {
@@ -299,6 +489,25 @@ class groupedContainerInstanceList extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AgentDeploymentProfiles'])) {
+            if (!empty($map['AgentDeploymentProfiles'])) {
+                $model->agentDeploymentProfiles = [];
+                $n1 = 0;
+                foreach ($map['AgentDeploymentProfiles'] as $item1) {
+                    $model->agentDeploymentProfiles[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['AgentInstallState'])) {
+            $model->agentInstallState = $map['AgentInstallState'];
+        }
+
+        if (isset($map['AgentInstallSupported'])) {
+            $model->agentInstallSupported = $map['AgentInstallSupported'];
+        }
+
         if (isset($map['AlarmCount'])) {
             $model->alarmCount = $map['AlarmCount'];
         }
@@ -307,12 +516,28 @@ class groupedContainerInstanceList extends Model
             $model->appName = $map['AppName'];
         }
 
+        if (isset($map['AuditLogStatus'])) {
+            $model->auditLogStatus = $map['AuditLogStatus'];
+        }
+
+        if (isset($map['AuditLogSupport'])) {
+            $model->auditLogSupport = $map['AuditLogSupport'];
+        }
+
         if (isset($map['ClusterId'])) {
             $model->clusterId = $map['ClusterId'];
         }
 
+        if (isset($map['ClusterKind'])) {
+            $model->clusterKind = $map['ClusterKind'];
+        }
+
         if (isset($map['ClusterName'])) {
             $model->clusterName = $map['ClusterName'];
+        }
+
+        if (isset($map['ClusterProduct'])) {
+            $model->clusterProduct = $map['ClusterProduct'];
         }
 
         if (isset($map['ClusterType'])) {
@@ -329,6 +554,10 @@ class groupedContainerInstanceList extends Model
 
         if (isset($map['HcCount'])) {
             $model->hcCount = $map['HcCount'];
+        }
+
+        if (isset($map['HostCount'])) {
+            $model->hostCount = $map['HostCount'];
         }
 
         if (isset($map['HostIp'])) {
@@ -359,6 +588,14 @@ class groupedContainerInstanceList extends Model
             $model->imageUuid = $map['ImageUuid'];
         }
 
+        if (isset($map['InstallUnsupportedReason'])) {
+            $model->installUnsupportedReason = $map['InstallUnsupportedReason'];
+        }
+
+        if (isset($map['InstalledHostCount'])) {
+            $model->installedHostCount = $map['InstalledHostCount'];
+        }
+
         if (isset($map['InstanceCount'])) {
             $model->instanceCount = $map['InstanceCount'];
         }
@@ -371,6 +608,10 @@ class groupedContainerInstanceList extends Model
             $model->namespace = $map['Namespace'];
         }
 
+        if (isset($map['NodeCount'])) {
+            $model->nodeCount = $map['NodeCount'];
+        }
+
         if (isset($map['Pod'])) {
             $model->pod = $map['Pod'];
         }
@@ -379,8 +620,28 @@ class groupedContainerInstanceList extends Model
             $model->podIp = $map['PodIp'];
         }
 
+        if (isset($map['ProviderAccountId'])) {
+            $model->providerAccountId = $map['ProviderAccountId'];
+        }
+
+        if (isset($map['ProviderClusterId'])) {
+            $model->providerClusterId = $map['ProviderClusterId'];
+        }
+
+        if (isset($map['ProviderCreatedAt'])) {
+            $model->providerCreatedAt = $map['ProviderCreatedAt'];
+        }
+
+        if (isset($map['ProviderRegionId'])) {
+            $model->providerRegionId = $map['ProviderRegionId'];
+        }
+
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['RiskAssessmentState'])) {
+            $model->riskAssessmentState = $map['RiskAssessmentState'];
         }
 
         if (isset($map['RiskInstanceCount'])) {
@@ -395,12 +656,20 @@ class groupedContainerInstanceList extends Model
             $model->riskStatus = $map['RiskStatus'];
         }
 
+        if (isset($map['SourceType'])) {
+            $model->sourceType = $map['SourceType'];
+        }
+
         if (isset($map['SyncOpen'])) {
             $model->syncOpen = $map['SyncOpen'];
         }
 
         if (isset($map['SyncStatus'])) {
             $model->syncStatus = $map['SyncStatus'];
+        }
+
+        if (isset($map['Vendor'])) {
+            $model->vendor = $map['Vendor'];
         }
 
         if (isset($map['VulCount'])) {

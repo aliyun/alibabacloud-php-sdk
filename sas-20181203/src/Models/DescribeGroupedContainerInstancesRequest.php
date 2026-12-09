@@ -29,6 +29,11 @@ class DescribeGroupedContainerInstancesRequest extends Model
     public $groupField;
 
     /**
+     * @var bool
+     */
+    public $includeMulticloud;
+
+    /**
      * @var string
      */
     public $logicalExp;
@@ -42,6 +47,7 @@ class DescribeGroupedContainerInstancesRequest extends Model
         'currentPage' => 'CurrentPage',
         'fieldValue' => 'FieldValue',
         'groupField' => 'GroupField',
+        'includeMulticloud' => 'IncludeMulticloud',
         'logicalExp' => 'LogicalExp',
         'pageSize' => 'PageSize',
     ];
@@ -68,6 +74,10 @@ class DescribeGroupedContainerInstancesRequest extends Model
 
         if (null !== $this->groupField) {
             $res['GroupField'] = $this->groupField;
+        }
+
+        if (null !== $this->includeMulticloud) {
+            $res['IncludeMulticloud'] = $this->includeMulticloud;
         }
 
         if (null !== $this->logicalExp) {
@@ -103,6 +113,10 @@ class DescribeGroupedContainerInstancesRequest extends Model
 
         if (isset($map['GroupField'])) {
             $model->groupField = $map['GroupField'];
+        }
+
+        if (isset($map['IncludeMulticloud'])) {
+            $model->includeMulticloud = $map['IncludeMulticloud'];
         }
 
         if (isset($map['LogicalExp'])) {

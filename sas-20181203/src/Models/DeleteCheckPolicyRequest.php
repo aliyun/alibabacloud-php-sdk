@@ -17,9 +17,15 @@ class DeleteCheckPolicyRequest extends Model
      * @var string
      */
     public $policyType;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'policyIds' => 'PolicyIds',
         'policyType' => 'PolicyType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -48,6 +54,10 @@ class DeleteCheckPolicyRequest extends Model
             $res['PolicyType'] = $this->policyType;
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -72,6 +82,10 @@ class DeleteCheckPolicyRequest extends Model
 
         if (isset($map['PolicyType'])) {
             $model->policyType = $map['PolicyType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

@@ -40,6 +40,26 @@ class checkRules extends Model
     public $checkShowName;
 
     /**
+     * @var int
+     */
+    public $effectEndTime;
+
+    /**
+     * @var int
+     */
+    public $effectStartTime;
+
+    /**
+     * @var string
+     */
+    public $effectStatus;
+
+    /**
+     * @var string
+     */
+    public $effectType;
+
+    /**
      * @var string
      */
     public $instanceSubType;
@@ -85,6 +105,10 @@ class checkRules extends Model
         'checkId' => 'CheckId',
         'checkPolicies' => 'CheckPolicies',
         'checkShowName' => 'CheckShowName',
+        'effectEndTime' => 'EffectEndTime',
+        'effectStartTime' => 'EffectStartTime',
+        'effectStatus' => 'EffectStatus',
+        'effectType' => 'EffectType',
         'instanceSubType' => 'InstanceSubType',
         'instanceType' => 'InstanceType',
         'remark' => 'Remark',
@@ -135,6 +159,22 @@ class checkRules extends Model
 
         if (null !== $this->checkShowName) {
             $res['CheckShowName'] = $this->checkShowName;
+        }
+
+        if (null !== $this->effectEndTime) {
+            $res['EffectEndTime'] = $this->effectEndTime;
+        }
+
+        if (null !== $this->effectStartTime) {
+            $res['EffectStartTime'] = $this->effectStartTime;
+        }
+
+        if (null !== $this->effectStatus) {
+            $res['EffectStatus'] = $this->effectStatus;
+        }
+
+        if (null !== $this->effectType) {
+            $res['EffectType'] = $this->effectType;
         }
 
         if (null !== $this->instanceSubType) {
@@ -209,6 +249,22 @@ class checkRules extends Model
 
         if (isset($map['CheckShowName'])) {
             $model->checkShowName = $map['CheckShowName'];
+        }
+
+        if (isset($map['EffectEndTime'])) {
+            $model->effectEndTime = $map['EffectEndTime'];
+        }
+
+        if (isset($map['EffectStartTime'])) {
+            $model->effectStartTime = $map['EffectStartTime'];
+        }
+
+        if (isset($map['EffectStatus'])) {
+            $model->effectStatus = $map['EffectStatus'];
+        }
+
+        if (isset($map['EffectType'])) {
+            $model->effectType = $map['EffectType'];
         }
 
         if (isset($map['InstanceSubType'])) {

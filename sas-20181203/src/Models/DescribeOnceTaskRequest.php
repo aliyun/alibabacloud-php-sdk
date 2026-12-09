@@ -24,6 +24,11 @@ class DescribeOnceTaskRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $rootTaskId;
@@ -51,6 +56,7 @@ class DescribeOnceTaskRequest extends Model
         'currentPage' => 'CurrentPage',
         'endTimeQuery' => 'EndTimeQuery',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'rootTaskId' => 'RootTaskId',
         'source' => 'Source',
         'startTimeQuery' => 'StartTimeQuery',
@@ -76,6 +82,10 @@ class DescribeOnceTaskRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->rootTaskId) {
@@ -119,6 +129,10 @@ class DescribeOnceTaskRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RootTaskId'])) {

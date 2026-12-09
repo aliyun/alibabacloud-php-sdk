@@ -38,6 +38,11 @@ class ListCloudAssetSchemasRequest extends Model
      * @var int
      */
     public $pageSize;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'associatedDataOnly' => 'AssociatedDataOnly',
         'cloudAssetTypes' => 'CloudAssetTypes',
@@ -45,6 +50,7 @@ class ListCloudAssetSchemasRequest extends Model
         'dataNames' => 'DataNames',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -99,6 +105,10 @@ class ListCloudAssetSchemasRequest extends Model
             $res['PageSize'] = $this->pageSize;
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -146,6 +156,10 @@ class ListCloudAssetSchemasRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

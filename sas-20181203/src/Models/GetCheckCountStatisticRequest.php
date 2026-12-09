@@ -14,6 +14,11 @@ class GetCheckCountStatisticRequest extends Model
     public $lang;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $statisticType;
@@ -29,6 +34,7 @@ class GetCheckCountStatisticRequest extends Model
     public $vendors;
     protected $_name = [
         'lang' => 'Lang',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'statisticType' => 'StatisticType',
         'taskSources' => 'TaskSources',
         'vendors' => 'Vendors',
@@ -50,6 +56,10 @@ class GetCheckCountStatisticRequest extends Model
         $res = [];
         if (null !== $this->lang) {
             $res['Lang'] = $this->lang;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->statisticType) {
@@ -91,6 +101,10 @@ class GetCheckCountStatisticRequest extends Model
         $model = new self();
         if (isset($map['Lang'])) {
             $model->lang = $map['Lang'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['StatisticType'])) {

@@ -36,6 +36,11 @@ class DescribeCheckWarningDetailRequest extends Model
     /**
      * @var string
      */
+    public $source;
+
+    /**
+     * @var string
+     */
     public $sourceIp;
 
     /**
@@ -48,6 +53,7 @@ class DescribeCheckWarningDetailRequest extends Model
         'containerName' => 'ContainerName',
         'lang' => 'Lang',
         'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
+        'source' => 'Source',
         'sourceIp' => 'SourceIp',
         'uuid' => 'Uuid',
     ];
@@ -78,6 +84,10 @@ class DescribeCheckWarningDetailRequest extends Model
 
         if (null !== $this->resourceDirectoryAccountId) {
             $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
+        if (null !== $this->source) {
+            $res['Source'] = $this->source;
         }
 
         if (null !== $this->sourceIp) {
@@ -117,6 +127,10 @@ class DescribeCheckWarningDetailRequest extends Model
 
         if (isset($map['ResourceDirectoryAccountId'])) {
             $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
+        if (isset($map['Source'])) {
+            $model->source = $map['Source'];
         }
 
         if (isset($map['SourceIp'])) {

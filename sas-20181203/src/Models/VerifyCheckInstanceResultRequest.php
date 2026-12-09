@@ -34,6 +34,11 @@ class VerifyCheckInstanceResultRequest extends Model
     public $instanceIds;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $taskSource;
@@ -43,6 +48,7 @@ class VerifyCheckInstanceResultRequest extends Model
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
         'instanceIds' => 'InstanceIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'taskSource' => 'TaskSource',
     ];
 
@@ -94,6 +100,10 @@ class VerifyCheckInstanceResultRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->taskSource) {
             $res['TaskSource'] = $this->taskSource;
         }
@@ -141,6 +151,10 @@ class VerifyCheckInstanceResultRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TaskSource'])) {

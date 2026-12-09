@@ -24,6 +24,11 @@ class DeleteK8sAccessInfoRequest extends Model
     public $aliyunYundunGatewayProjectName;
 
     /**
+     * @var string
+     */
+    public $clusterId;
+
+    /**
      * @var int
      */
     public $id;
@@ -31,6 +36,7 @@ class DeleteK8sAccessInfoRequest extends Model
         'aliyunYundunGatewayApiName' => 'AliyunYundunGatewayApiName',
         'aliyunYundunGatewayPopName' => 'AliyunYundunGatewayPopName',
         'aliyunYundunGatewayProjectName' => 'AliyunYundunGatewayProjectName',
+        'clusterId' => 'ClusterId',
         'id' => 'Id',
     ];
 
@@ -52,6 +58,10 @@ class DeleteK8sAccessInfoRequest extends Model
 
         if (null !== $this->aliyunYundunGatewayProjectName) {
             $res['AliyunYundunGatewayProjectName'] = $this->aliyunYundunGatewayProjectName;
+        }
+
+        if (null !== $this->clusterId) {
+            $res['ClusterId'] = $this->clusterId;
         }
 
         if (null !== $this->id) {
@@ -79,6 +89,10 @@ class DeleteK8sAccessInfoRequest extends Model
 
         if (isset($map['AliyunYundunGatewayProjectName'])) {
             $model->aliyunYundunGatewayProjectName = $map['AliyunYundunGatewayProjectName'];
+        }
+
+        if (isset($map['ClusterId'])) {
+            $model->clusterId = $map['ClusterId'];
         }
 
         if (isset($map['Id'])) {

@@ -49,6 +49,11 @@ class ListCheckInstanceResultRequest extends Model
     public $regionIdKey;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $sortTypes;
@@ -66,6 +71,7 @@ class ListCheckInstanceResultRequest extends Model
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
         'regionIdKey' => 'RegionIdKey',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sortTypes' => 'SortTypes',
         'statuses' => 'Statuses',
     ];
@@ -124,6 +130,10 @@ class ListCheckInstanceResultRequest extends Model
 
         if (null !== $this->regionIdKey) {
             $res['RegionIdKey'] = $this->regionIdKey;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sortTypes) {
@@ -196,6 +206,10 @@ class ListCheckInstanceResultRequest extends Model
 
         if (isset($map['RegionIdKey'])) {
             $model->regionIdKey = $map['RegionIdKey'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SortTypes'])) {

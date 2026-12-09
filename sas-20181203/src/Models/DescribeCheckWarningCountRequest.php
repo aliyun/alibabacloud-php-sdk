@@ -11,11 +11,6 @@ class DescribeCheckWarningCountRequest extends Model
     /**
      * @var int
      */
-    public $aliUid;
-
-    /**
-     * @var int
-     */
     public $checkId;
 
     /**
@@ -28,7 +23,6 @@ class DescribeCheckWarningCountRequest extends Model
      */
     public $status;
     protected $_name = [
-        'aliUid' => 'AliUid',
         'checkId' => 'CheckId',
         'riskId' => 'RiskId',
         'status' => 'Status',
@@ -42,10 +36,6 @@ class DescribeCheckWarningCountRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
-        if (null !== $this->aliUid) {
-            $res['AliUid'] = $this->aliUid;
-        }
-
         if (null !== $this->checkId) {
             $res['CheckId'] = $this->checkId;
         }
@@ -69,10 +59,6 @@ class DescribeCheckWarningCountRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
-        if (isset($map['AliUid'])) {
-            $model->aliUid = $map['AliUid'];
-        }
-
         if (isset($map['CheckId'])) {
             $model->checkId = $map['CheckId'];
         }

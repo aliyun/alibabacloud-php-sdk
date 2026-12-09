@@ -52,6 +52,11 @@ class data extends Model
      * @var int
      */
     public $totalCount;
+
+    /**
+     * @var string
+     */
+    public $uuids;
     protected $_name = [
         'canCreate' => 'CanCreate',
         'collectTime' => 'CollectTime',
@@ -62,6 +67,7 @@ class data extends Model
         'status' => 'Status',
         'taskId' => 'TaskId',
         'totalCount' => 'TotalCount',
+        'uuids' => 'Uuids',
     ];
 
     public function validate()
@@ -106,6 +112,10 @@ class data extends Model
 
         if (null !== $this->totalCount) {
             $res['TotalCount'] = $this->totalCount;
+        }
+
+        if (null !== $this->uuids) {
+            $res['Uuids'] = $this->uuids;
         }
 
         return $res;
@@ -153,6 +163,10 @@ class data extends Model
 
         if (isset($map['TotalCount'])) {
             $model->totalCount = $map['TotalCount'];
+        }
+
+        if (isset($map['Uuids'])) {
+            $model->uuids = $map['Uuids'];
         }
 
         return $model;

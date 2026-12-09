@@ -24,6 +24,21 @@ class AddCheckResultWhiteListRequest extends Model
     public $dryRun;
 
     /**
+     * @var int
+     */
+    public $effectEndTime;
+
+    /**
+     * @var int
+     */
+    public $effectStartTime;
+
+    /**
+     * @var string
+     */
+    public $effectType;
+
+    /**
      * @var string[]
      */
     public $instanceIds;
@@ -34,6 +49,11 @@ class AddCheckResultWhiteListRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleType;
@@ -41,8 +61,12 @@ class AddCheckResultWhiteListRequest extends Model
         'checkIds' => 'CheckIds',
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
+        'effectEndTime' => 'EffectEndTime',
+        'effectStartTime' => 'EffectStartTime',
+        'effectType' => 'EffectType',
         'instanceIds' => 'InstanceIds',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleType' => 'RuleType',
     ];
 
@@ -79,6 +103,18 @@ class AddCheckResultWhiteListRequest extends Model
             $res['DryRun'] = $this->dryRun;
         }
 
+        if (null !== $this->effectEndTime) {
+            $res['EffectEndTime'] = $this->effectEndTime;
+        }
+
+        if (null !== $this->effectStartTime) {
+            $res['EffectStartTime'] = $this->effectStartTime;
+        }
+
+        if (null !== $this->effectType) {
+            $res['EffectType'] = $this->effectType;
+        }
+
         if (null !== $this->instanceIds) {
             if (\is_array($this->instanceIds)) {
                 $res['InstanceIds'] = [];
@@ -92,6 +128,10 @@ class AddCheckResultWhiteListRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleType) {
@@ -128,6 +168,18 @@ class AddCheckResultWhiteListRequest extends Model
             $model->dryRun = $map['DryRun'];
         }
 
+        if (isset($map['EffectEndTime'])) {
+            $model->effectEndTime = $map['EffectEndTime'];
+        }
+
+        if (isset($map['EffectStartTime'])) {
+            $model->effectStartTime = $map['EffectStartTime'];
+        }
+
+        if (isset($map['EffectType'])) {
+            $model->effectType = $map['EffectType'];
+        }
+
         if (isset($map['InstanceIds'])) {
             if (!empty($map['InstanceIds'])) {
                 $model->instanceIds = [];
@@ -141,6 +193,10 @@ class AddCheckResultWhiteListRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleType'])) {

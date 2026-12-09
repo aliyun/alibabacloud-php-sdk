@@ -24,6 +24,11 @@ class OperateSuspiciousOverallConfigRequest extends Model
     public $noTargetAsOn;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -36,6 +41,7 @@ class OperateSuspiciousOverallConfigRequest extends Model
         'config' => 'Config',
         'lang' => 'Lang',
         'noTargetAsOn' => 'NoTargetAsOn',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'type' => 'Type',
     ];
@@ -58,6 +64,10 @@ class OperateSuspiciousOverallConfigRequest extends Model
 
         if (null !== $this->noTargetAsOn) {
             $res['NoTargetAsOn'] = $this->noTargetAsOn;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -89,6 +99,10 @@ class OperateSuspiciousOverallConfigRequest extends Model
 
         if (isset($map['NoTargetAsOn'])) {
             $model->noTargetAsOn = $map['NoTargetAsOn'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

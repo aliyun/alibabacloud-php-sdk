@@ -49,6 +49,11 @@ class UpdateCheckItemShrinkRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $riskLevel;
@@ -81,6 +86,7 @@ class UpdateCheckItemShrinkRequest extends Model
         'instanceSubType' => 'InstanceSubType',
         'instanceType' => 'InstanceType',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskLevel' => 'RiskLevel',
         'sectionIds' => 'SectionIds',
         'solutionShrink' => 'Solution',
@@ -129,6 +135,10 @@ class UpdateCheckItemShrinkRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskLevel) {
@@ -199,6 +209,10 @@ class UpdateCheckItemShrinkRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskLevel'])) {

@@ -49,6 +49,11 @@ class ListCheckPoliciesRequest extends Model
     public $policyType;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $type;
@@ -61,6 +66,7 @@ class ListCheckPoliciesRequest extends Model
         'policyId' => 'PolicyId',
         'policyShowName' => 'PolicyShowName',
         'policyType' => 'PolicyType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'type' => 'Type',
     ];
 
@@ -112,6 +118,10 @@ class ListCheckPoliciesRequest extends Model
 
         if (null !== $this->policyType) {
             $res['PolicyType'] = $this->policyType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->type) {
@@ -166,6 +176,10 @@ class ListCheckPoliciesRequest extends Model
 
         if (isset($map['PolicyType'])) {
             $model->policyType = $map['PolicyType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Type'])) {

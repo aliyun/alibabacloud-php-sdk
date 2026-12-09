@@ -83,6 +83,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ChangeUserLangRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ChangeUserLangResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CheckSecurityEventIdRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CheckSecurityEventIdResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\CheckStsTokenAuthRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CheckStsTokenAuthResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CheckTrialFixCountRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CheckTrialFixCountResponse;
@@ -112,6 +113,9 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\CreateBatchUploadUrlRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateBatchUploadUrlResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateBinarySecurityPolicyRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateBinarySecurityPolicyResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\CreateCheckConfigRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\CreateCheckConfigResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\CreateCheckConfigShrinkRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateCheckItemRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateCheckItemResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateCheckItemShrinkRequest;
@@ -233,6 +237,8 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteBaselineCheckWhiteRecordRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteBaselineCheckWhiteRecordResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteBinarySecurityPolicyRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteBinarySecurityPolicyResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteCheckConfigRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteCheckConfigResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteCheckItemRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteCheckItemResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteCheckPolicyRequest;
@@ -344,11 +350,13 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAgentInstallStatusResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAgentlessSensitiveFileByKeyRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAgentlessSensitiveFileByKeyResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAgentlessSensitiveFileByKeyShrinkRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAIAssetSummaryRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAIAssetSummaryResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAlarmEventDetailRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAlarmEventDetailResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAlarmEventStackInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAlarmEventStackInfoResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAllEntityRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAllEntityResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAllGroupsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAllGroupsResponse;
@@ -358,6 +366,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAllRegionsStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAllRegionsStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAntiBruteForceRulesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAntiBruteForceRulesResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAppVulScanCycleRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAppVulScanCycleResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAssetDetailByUuidRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAssetDetailByUuidResponse;
@@ -367,11 +376,13 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAssetsScaProcessNumRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAssetsScaProcessNumResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAssetsSecurityEventSummaryRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAssetsSecurityEventSummaryResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAssetSummaryRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAssetSummaryResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAttackAnalysisDataRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAttackAnalysisDataResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAttestorsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAttestorsResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAutoDelConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeAutoDelConfigResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBackupClientsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBackupClientsResponse;
@@ -385,6 +396,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBackupPoliciesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBackupPoliciesResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBackupPolicyRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBackupPolicyResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBackupRestoreCountRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBackupRestoreCountResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBinarySecurityPoliciesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBinarySecurityPoliciesResponse;
@@ -392,9 +404,11 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBruteForceRecordsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBruteForceRecordsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBruteForceSummaryRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeBruteForceSummaryResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCanAccessVpcSaleRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCanAccessVpcSaleResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCanFixVulListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCanFixVulListResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCanTrySasRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCanTrySasResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeChartDataRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeChartDataResponse;
@@ -458,6 +472,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerAppsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerAppsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerCriteriaRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerCriteriaResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerFieldStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerFieldStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerGroupedFieldDetailRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerGroupedFieldDetailResponse;
@@ -475,7 +490,9 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerTagsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeContainerTagsResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCountNotScannedImageRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCountNotScannedImageResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCountScannedImageRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCountScannedImageResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCriteriaRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeCriteriaResponse;
@@ -499,6 +516,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDataSourceRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDataSourceResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDefaultKeyInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDefaultKeyInfoResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDefaultProxyInstallVersionRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDefaultProxyInstallVersionResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDingTalkRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDingTalkResponse;
@@ -524,6 +542,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDynamicDictRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDynamicDictResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDynamicDictUploadInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeDynamicDictUploadInfoResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeEmgUserAgreementRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeEmgUserAgreementResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeEmgVulItemRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeEmgVulItemResponse;
@@ -545,9 +564,11 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeExposedInstanceListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeExposedInstanceListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeExposedStatisticsDetailRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeExposedStatisticsDetailResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeExposedStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeExposedStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeFieldStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeFieldStatisticsResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeFixUsedCountRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeFixUsedCountResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeFrontVulPatchListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeFrontVulPatchListResponse;
@@ -605,6 +626,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageEventOperationConditionRe
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageEventOperationConditionResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageEventOperationPageRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageEventOperationPageResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageFixCycleConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageFixCycleConfigResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageFixTaskRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageFixTaskResponse;
@@ -631,7 +653,9 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageRepoListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageRepoListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageRiskLevelStatisticRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageRiskLevelStatisticResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageScanAuthCountRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageScanAuthCountResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageSecurityScanCountRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageSecurityScanCountResponse;
@@ -641,6 +665,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageSensitiveFileByKeyShrinkR
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageSensitiveFileListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageSensitiveFileListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageSensitiveFileListShrinkRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageVulListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageVulListResponse;
@@ -648,7 +673,9 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageVulWhiteListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeImageVulWhiteListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstallCaptchaRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstallCaptchaResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstallCodeRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstallCodeResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstallCodesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstallCodesResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstanceAntiBruteForceRulesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstanceAntiBruteForceRulesResponse;
@@ -658,9 +685,11 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstanceStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstanceStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstanceVulStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeInstanceVulStatisticsResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeLatestScanTaskRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeLatestScanTaskResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeLoginBaseConfigsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeLoginBaseConfigsResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeLoginSwitchConfigsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeLoginSwitchConfigsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeLogMetaRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeLogMetaResponse;
@@ -672,7 +701,9 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeMachineCanRebootRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeMachineCanRebootResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeMatchedMaliciousNamesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeMatchedMaliciousNamesResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeModuleConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeModuleConfigResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeMonitorAccountsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeMonitorAccountsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeNeedAsyncQueryRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeNeedAsyncQueryResponse;
@@ -804,7 +835,9 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeStrictEventNameRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeStrictEventNameResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSummaryInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSummaryInfoResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSupervisonInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSupervisonInfoResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSupportRegionRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSupportRegionResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSuspEventDetailRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSuspEventDetailResponse;
@@ -819,6 +852,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSuspEventUserSettingRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSuspEventUserSettingResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSuspiciousOverallConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSuspiciousOverallConfigResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSuspiciousSecurityEventyStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSuspiciousSecurityEventyStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSuspiciousUUIDConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeSuspiciousUUIDConfigResponse;
@@ -842,10 +876,13 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUniBackupPoliciesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUniBackupPoliciesResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUniBackupPolicyDetailRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUniBackupPolicyDetailResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUniBackupStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUniBackupStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUniRecoverableListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUniRecoverableListResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUniSupportRegionRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUniSupportRegionResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUserBackupMachinesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUserBackupMachinesResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUserBaselineAuthorizationRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUserBaselineAuthorizationResponse;
@@ -855,6 +892,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUuidsByVulNamesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUuidsByVulNamesResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUuidVulNumClassifyStatisticRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeUuidVulNumClassifyStatisticResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVendorListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVendorListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVersionConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVersionConfigResponse;
@@ -864,6 +902,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVpcHoneyPotCriteriaRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVpcHoneyPotCriteriaResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVpcHoneyPotListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVpcHoneyPotListResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVpcListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVpcListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulCheckTaskStatusDetailRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulCheckTaskStatusDetailResponse;
@@ -875,11 +914,13 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulDetailsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulDetailsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulExportInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulExportInfoResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulFixStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulFixStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulListPageRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulListPageResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulListResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulMetaCountStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulMetaCountStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulNumStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeVulNumStatisticsResponse;
@@ -897,12 +938,15 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockBindListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockBindListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockConfigListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockConfigListResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockExclusiveFileTypeRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockExclusiveFileTypeResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockFileChangeStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockFileChangeStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockFileEventsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockFileEventsResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockFileTypeSummaryRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockFileTypeSummaryResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockInclusiveFileTypeRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockInclusiveFileTypeResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockProcessBlockStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockProcessBlockStatisticsResponse;
@@ -910,6 +954,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockProcessListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockProcessListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockStatusRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockStatusResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockTotalFileChangeCountRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebLockTotalFileChangeCountResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebPathRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeWebPathResponse;
@@ -939,6 +984,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\EnableCustomBlockRecordRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\EnableCustomBlockRecordResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\EnableCustomInstanceBlockRecordRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\EnableCustomInstanceBlockRecordResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\EnableServiceAccessResourceDirectoryRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\EnableServiceAccessResourceDirectoryResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ExecStrategyRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ExecStrategyResponse;
@@ -997,15 +1043,21 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackEventDetailRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackEventDetailResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackPathEventDetailRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackPathEventDetailResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackPathEventStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackPathEventStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackPathSensitiveAssetConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackPathSensitiveAssetConfigResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackPathWhitelistRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackPathWhitelistResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackTypeListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetAttackTypeListResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetAuthSummaryRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetAuthSummaryResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetAuthVersionStatisticRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetAuthVersionStatisticResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetBackupAutoConfigStatusRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetBackupAutoConfigStatusResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetBackupStorageCountRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetBackupStorageCountResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetBuildRiskDefineRuleConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetBuildRiskDefineRuleConfigResponse;
@@ -1049,6 +1101,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\GetClusterRuleSummaryRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetClusterRuleSummaryResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetClusterScannerYamlRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetClusterScannerYamlResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetClusterStrategyCountRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetClusterStrategyCountResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetClusterSuspEventStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetClusterSuspEventStatisticsResponse;
@@ -1058,14 +1111,17 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\GetConsoleFuncGrayStatusRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetConsoleFuncGrayStatusResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetContainerDefenseRuleDetailRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetContainerDefenseRuleDetailResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetCurrentVersionPublishRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetCurrentVersionPublishResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetDataTrendRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetDataTrendResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetDefenceCountRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetDefenceCountResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetDockerhubImageRiskRankInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetDockerhubImageRiskRankInfoResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetDockerhubImageRiskStatisticRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetDockerhubImageRiskStatisticResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileDetectApiInvokeInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileDetectApiInvokeInfoResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileDetectReportRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileDetectReportResponse;
@@ -1079,6 +1135,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectClientRuleDashboardReque
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectClientRuleDashboardResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectClientRuleRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectClientRuleResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectDashboardRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectDashboardResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectEventCountRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectEventCountResponse;
@@ -1086,6 +1143,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectEventRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectEventResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectRuleRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileProtectRuleResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileUploadLimitRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFileUploadLimitResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFunctionTrialStatusRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetFunctionTrialStatusResponse;
@@ -1113,6 +1171,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\GetInstallCodeForUuidRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetInstallCodeForUuidResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetInstanceAlarmStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetInstanceAlarmStatisticsResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetInstanceAuthRangeRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetInstanceAuthRangeResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetInterceptionRuleDetailRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetInterceptionRuleDetailResponse;
@@ -1139,6 +1198,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\GetObjectScanEventRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetObjectScanEventResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOnceTaskResultInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOnceTaskResultInfoResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaClusterBaseLineListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaClusterBaseLineListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaClusterImageListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaClusterImageListResponse;
@@ -1150,6 +1210,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaPluginStatusRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaPluginStatusResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaStrategyDetailNewRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaStrategyDetailNewResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaStrategyTemplateSummaryRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOpaStrategyTemplateSummaryResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOssBucketScanStatisticRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOssBucketScanStatisticResponse;
@@ -1157,9 +1218,13 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\GetOssScanConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetOssScanConfigResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetPropertyScheduleConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetPropertyScheduleConfigResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetPublishCronRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetPublishCronResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetRdTreeRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetRdTreeResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetRegistryScanDayNumRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetRegistryScanDayNumResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetRulesCountRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetRulesCountResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetSasContainerWebDefenseRuleApplicationRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetSasContainerWebDefenseRuleApplicationResponse;
@@ -1185,14 +1250,17 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\GetSuspiciousStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetSuspiciousStatisticsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetSwitchRegionDetailRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetSwitchRegionDetailResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetTenantCheckAvailableRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetTenantCheckAvailableResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetUnknownThreatDetectStatisticRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetUnknownThreatDetectStatisticResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetUserLangRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetUserLangResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetValidDeductInstancesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetValidDeductInstancesResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetVirusScanConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetVirusScanConfigResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetVirusScanLatestTaskStatisticRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetVirusScanLatestTaskStatisticResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetVulStatisticsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetVulStatisticsResponse;
@@ -1233,6 +1301,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\InstallUniBackupAgentRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\InstallUniBackupAgentResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\JoinWebLockProcessWhiteListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\JoinWebLockProcessWhiteListResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListAccountsInResourceDirectoryRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAccountsInResourceDirectoryResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAegisContainerPluginRuleRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAegisContainerPluginRuleResponse;
@@ -1243,6 +1312,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessAssetRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessAssetResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessMaliciousFilesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessMaliciousFilesResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessRegionRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessRegionResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessRelateMaliciousRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessRelateMaliciousResponse;
@@ -1251,6 +1321,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessRiskUuidResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessTaskRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessTaskResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAgentlessTaskShrinkRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListAssetCleanConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAssetCleanConfigResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAssetInfoPublishRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListAssetInfoPublishResponse;
@@ -1277,6 +1348,8 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ListBackupRecordResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListBaselineCheckWhiteRecordRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListBaselineCheckWhiteRecordResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListBaselineCheckWhiteRecordShrinkRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListCheckConfigsRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListCheckConfigsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListCheckInstanceResultRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListCheckInstanceResultResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListCheckItemRequest;
@@ -1303,6 +1376,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ListClientAlertModeRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListClientAlertModeResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListClientUserDefineRulesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListClientUserDefineRulesResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListClientUserDefineRuleTypesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListClientUserDefineRuleTypesResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListCloudAssetInstancesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListCloudAssetInstancesResponse;
@@ -1322,6 +1396,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ListClusterPluginInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListClusterPluginInfoResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListCompressFileDetectResultRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListCompressFileDetectResultResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListContainerDefenseRuleClustersRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListContainerDefenseRuleClustersResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListContainerDefenseRuleRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListContainerDefenseRuleResponse;
@@ -1389,6 +1464,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ListK8sAccessInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListK8sAccessInfoResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListKspmInstancesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListKspmInstancesResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListLogShipperRegionsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListLogShipperRegionsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListMachineAppsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListMachineAppsResponse;
@@ -1419,6 +1495,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ListPluginForUuidResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListPluginForUuidShrinkRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListPodRiskRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListPodRiskResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListPrivateK8sRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListPrivateK8sResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListPrivateRegistryListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListPrivateRegistryListResponse;
@@ -1426,6 +1503,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ListPrivateRegistryTypeRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListPrivateRegistryTypeResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListPublishBatchRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListPublishBatchResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListRdDefaultSyncListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListRdDefaultSyncListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListRuleTargetAllRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListRuleTargetAllResponse;
@@ -1433,11 +1511,13 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ListSasContainerWebDefenseRuleRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListSasContainerWebDefenseRuleResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListSupportAttackPathAssetRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListSupportAttackPathAssetResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListSupportObjectSuffixRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListSupportObjectSuffixResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListSystemAggregationRulesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListSystemAggregationRulesResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListSystemClientRulesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListSystemClientRulesResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListSystemClientRuleTypesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListSystemClientRuleTypesResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListSystemRuleAggregationTypesRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListSystemRuleAggregationTypesResponse;
@@ -1691,6 +1771,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\QueryGroupedSecurityEventMarkMissListR
 use AlibabaCloud\SDK\Sas\V20181203\Models\QueryGroupedSecurityEventMarkMissListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\QueryGroupIdByGroupNameRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\QueryGroupIdByGroupNameResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\QueryGuidTaskListRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\QueryGuidTaskListResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\QueryJenkinsImageRegistryPersistenceDayRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\QueryJenkinsImageRegistryPersistenceDayResponse;
@@ -1755,9 +1836,11 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\SetSyncRefreshRegionRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\SetSyncRefreshRegionResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\StartBaselineSecurityCheckRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\StartBaselineSecurityCheckResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\StartDiscoverDatabaseTaskRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\StartDiscoverDatabaseTaskResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\StartHoneypotRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\StartHoneypotResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\StartIdcProbeScanRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\StartIdcProbeScanResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\StartPreCheckDatabaseRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\StartPreCheckDatabaseResponse;
@@ -1769,6 +1852,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitCheckRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitCheckResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitOperationTaskRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitOperationTaskResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitTenantCheckRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitTenantCheckResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\TriggerCheckResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\UnbindAegisRequest;
@@ -2003,6 +2087,10 @@ class Sas extends OpenApiClient
             @$query['DryRun'] = $request->dryRun;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->selectionKey) {
             @$query['SelectionKey'] = $request->selectionKey;
         }
@@ -2153,6 +2241,18 @@ class Sas extends OpenApiClient
             @$query['DryRun'] = $request->dryRun;
         }
 
+        if (null !== $request->effectEndTime) {
+            @$query['EffectEndTime'] = $request->effectEndTime;
+        }
+
+        if (null !== $request->effectStartTime) {
+            @$query['EffectStartTime'] = $request->effectStartTime;
+        }
+
+        if (null !== $request->effectType) {
+            @$query['EffectType'] = $request->effectType;
+        }
+
         if (null !== $request->instanceIds) {
             @$query['InstanceIds'] = $request->instanceIds;
         }
@@ -2163,6 +2263,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->remark) {
             @$query['Remark'] = $request->remark;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->ruleType) {
@@ -2206,7 +2310,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds check items to the whitelist for cloud platform configuration checks.
+     * Adds check items to the whitelist for cloud service configuration checks.
      *
      * @param request - AddCheckResultWhiteListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2234,12 +2338,28 @@ class Sas extends OpenApiClient
             @$query['DryRun'] = $request->dryRun;
         }
 
+        if (null !== $request->effectEndTime) {
+            @$query['EffectEndTime'] = $request->effectEndTime;
+        }
+
+        if (null !== $request->effectStartTime) {
+            @$query['EffectStartTime'] = $request->effectStartTime;
+        }
+
+        if (null !== $request->effectType) {
+            @$query['EffectType'] = $request->effectType;
+        }
+
         if (null !== $request->instanceIds) {
             @$query['InstanceIds'] = $request->instanceIds;
         }
 
         if (null !== $request->remark) {
             @$query['Remark'] = $request->remark;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->ruleType) {
@@ -2265,7 +2385,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds check items to the whitelist for cloud platform configuration checks.
+     * Adds check items to the whitelist for cloud service configuration checks.
      *
      * @param request - AddCheckResultWhiteListRequest
      *
@@ -2283,7 +2403,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a user-defined defense rule.
+     * Creates a custom defense rule.
      *
      * @param request - AddClientUserDefineRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2305,6 +2425,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->cmdline) {
             @$query['Cmdline'] = $request->cmdline;
+        }
+
+        if (null !== $request->direction) {
+            @$query['Direction'] = $request->direction;
         }
 
         if (null !== $request->domain) {
@@ -2390,7 +2514,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a user-defined defense rule.
+     * Creates a custom defense rule.
      *
      * @param request - AddClientUserDefineRuleRequest
      *
@@ -3153,10 +3277,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Connects to a self-managed image registry.
+     * Connects to a self-managed image repository.
      *
      * @remarks
-     * When you call this operation, the service connects to and verifies the target image registry. Make sure that the image registry address is accessible and that the username and password are valid.
+     * When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and that the username and password are valid.
      *
      * @param request - AddPrivateRegistryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3243,10 +3367,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Connects to a self-managed image registry.
+     * Connects to a self-managed image repository.
      *
      * @remarks
-     * When you call this operation, the service connects to and verifies the target image registry. Make sure that the image registry address is accessible and that the username and password are valid.
+     * When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and that the username and password are valid.
      *
      * @param request - AddPrivateRegistryRequest
      *
@@ -3402,6 +3526,9 @@ class Sas extends OpenApiClient
     /**
      * Creates a rule for container tamper-proofing.
      *
+     * @remarks
+     * 调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。
+     *
      * @param request - AddSasContainerWebDefenseRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -3444,6 +3571,9 @@ class Sas extends OpenApiClient
 
     /**
      * Creates a rule for container tamper-proofing.
+     *
+     * @remarks
+     * 调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。
      *
      * @param request - AddSasContainerWebDefenseRuleRequest
      *
@@ -3662,7 +3792,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds a process to behavior analytics.
+     * Adds intelligent behavior analytics processes.
      *
      * @param request - AddUnknownThreatDetectProcessRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3713,7 +3843,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds a process to behavior analytics.
+     * Adds intelligent behavior analytics processes.
      *
      * @param request - AddUnknownThreatDetectProcessRequest
      *
@@ -3731,7 +3861,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a honeypot.
+     * Creates a cloud honeypot instance.
      *
      * @param request - AddVpcHoneyPotRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3770,7 +3900,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a honeypot.
+     * Creates a cloud honeypot instance.
      *
      * @param request - AddVpcHoneyPotRequest
      *
@@ -4093,7 +4223,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Binds authorization information to servers.
+     * Binds authorization licenses to servers.
      *
      * @param request - BindAuthToMachineRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4184,7 +4314,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Binds authorization information to servers.
+     * Binds authorization licenses to servers.
      *
      * @param request - BindAuthToMachineRequest
      *
@@ -4344,6 +4474,10 @@ class Sas extends OpenApiClient
             @$query['RegionId'] = $request->regionId;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -4384,7 +4518,7 @@ class Sas extends OpenApiClient
      * Modifies the configuration items for cloud platform configuration checks.
      *
      * @remarks
-     * Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the system returns IllegalParam (paramName=configId). If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns NoDefaultStrategy. In this case, use CreateCheckConfig to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be switched. The system only accepts 6HOURLY and four on-the-hour time windows for requests to the default policy, and will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed scheduling will execute tasks sequentially by second within the same minute, and the concurrency is 1. During periods of high concurrency, the system may skip and not execute some policies in the current run without makeup runs on the same day. Callers that have strong consistency requirements for the time to execute should avoid peak hours.
+     * Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the IllegalParam error (paramName=configId) is returned. If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns the NoDefaultStrategy error. In this case, you must invoke the CreateCheckConfig operation to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be changed. Requests for the default policy only accept 6HOURLY and four hourly time windows. The system will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed schedules execute sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current execution of some policies without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as hourly marks.
      *
      * @param tmpReq - ChangeCheckConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4524,7 +4658,7 @@ class Sas extends OpenApiClient
      * Modifies the configuration items for cloud platform configuration checks.
      *
      * @remarks
-     * Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the system returns IllegalParam (paramName=configId). If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns NoDefaultStrategy. In this case, use CreateCheckConfig to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be switched. The system only accepts 6HOURLY and four on-the-hour time windows for requests to the default policy, and will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed scheduling will execute tasks sequentially by second within the same minute, and the concurrency is 1. During periods of high concurrency, the system may skip and not execute some policies in the current run without makeup runs on the same day. Callers that have strong consistency requirements for the time to execute should avoid peak hours.
+     * Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the IllegalParam error (paramName=configId) is returned. If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns the NoDefaultStrategy error. In this case, you must invoke the CreateCheckConfig operation to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be changed. Requests for the default policy only accept 6HOURLY and four hourly time windows. The system will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed schedules execute sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current execution of some policies without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as hourly marks.
      *
      * @param request - ChangeCheckConfigRequest
      *
@@ -4542,7 +4676,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the custom configuration of a check item.
+     * Modifies the custom configurations of a check item.
      *
      * @param request - ChangeCheckCustomConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4574,6 +4708,10 @@ class Sas extends OpenApiClient
             @$query['RepairConfigs'] = $request->repairConfigs;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -4593,7 +4731,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the custom configuration of a check item.
+     * Modifies the custom configurations of a check item.
      *
      * @param request - ChangeCheckCustomConfigRequest
      *
@@ -4611,7 +4749,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the instances in a check scope configuration.
+     * Modifies the scan scope configuration instance.
      *
      * @param request - ChangeCheckScopeConfigInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4639,6 +4777,10 @@ class Sas extends OpenApiClient
             @$query['DeleteAssetUuids'] = $request->deleteAssetUuids;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->selectionKey) {
             @$query['SelectionKey'] = $request->selectionKey;
         }
@@ -4662,7 +4804,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the instances in a check scope configuration.
+     * Modifies the scan scope configuration instance.
      *
      * @param request - ChangeCheckScopeConfigInstanceRequest
      *
@@ -4871,19 +5013,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Authenticates an STS token and returns the Alibaba Cloud account ID.
+     * Authenticates the STS token and returns the Alibaba Cloud account ID.
      *
+     * @param request - CheckStsTokenAuthRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns CheckStsTokenAuthResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param CheckStsTokenAuthRequest $request
+     * @param RuntimeOptions           $runtime
      *
      * @return CheckStsTokenAuthResponse
      */
-    public function checkStsTokenAuthWithOptions($runtime)
+    public function checkStsTokenAuthWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'CheckStsTokenAuth',
             'version' => '2018-12-03',
@@ -4900,17 +5052,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Authenticates an STS token and returns the Alibaba Cloud account ID.
+     * Authenticates the STS token and returns the Alibaba Cloud account ID.
+     *
+     * @param request - CheckStsTokenAuthRequest
      *
      * @returns CheckStsTokenAuthResponse
      *
+     * @param CheckStsTokenAuthRequest $request
+     *
      * @return CheckStsTokenAuthResponse
      */
-    public function checkStsTokenAuth()
+    public function checkStsTokenAuth($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->checkStsTokenAuthWithOptions($runtime);
+        return $this->checkStsTokenAuthWithOptions($request, $runtime);
     }
 
     /**
@@ -5400,6 +5556,10 @@ class Sas extends OpenApiClient
             @$query['Platform'] = $request->platform;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->targetType) {
             @$query['TargetType'] = $request->targetType;
         }
@@ -5579,7 +5739,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a witness.
+     * Creates an attester.
      *
      * @param request - CreateAttestorRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5642,7 +5802,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a witness.
+     * Creates an attester.
      *
      * @param request - CreateAttestorRequest
      *
@@ -5747,7 +5907,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the parameters that are required to upload a file for detection.
+     * Retrieves file upload parameters in batches.
      *
      * @param request - CreateBatchUploadUrlRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5790,7 +5950,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the parameters that are required to upload a file for detection.
+     * Retrieves file upload parameters in batches.
      *
      * @param request - CreateBatchUploadUrlRequest
      *
@@ -5889,7 +6049,148 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+     * Creates a check policy configuration for the cloud platform.
+     *
+     * @remarks
+     * Creates a check policy configuration for the cloud platform. The policy ConfigId is generated by the server as a UUID and cannot be specified when you call the operation. When SystemConfig is set to true, the server completes the check cycle, time window, and check items based on the system-recommended configuration (Frequency is fixed to DAILY). In this case, StrategyName, Frequency, StartTime, EndTime, and AddedCheck are optional. This operation is the only way for a new tenant to create the first policy. The server converts the hourly time window of the system template into seconds of the current day by multiplying by 3600 before storing it in the database. The maximum number of policies is 20, which includes the system default policy. If the limit is exceeded, an IllegalParam error (paramName=strategyCount) is returned. The time window supports two sets of parameters: hourly (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. For multiple policy frequencies, the server does not have independent second-level storage columns. If only hourly parameters are provided, they are converted by multiplying StartTime and EndTime by 3600 and then written to the existing startTime and endTime columns. Note: Scan results in the current phase do not include the policy dimension, and detection results are not attributed to specific policies. Timed scheduling executes sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run without retrying them later that day. Callers with strong consistency requirements for when to execute should avoid peak hours such as the top of the hour. Type specifies the policy type. Valid values: ai_recommend (intelligent recommendation policy, with a maximum of one per Alibaba Cloud account), user (user-configured policy), and default (default policy). If the caller does not provide this parameter, the API layer processes it as user, whereas the default value in the database column is default. The two are intentionally different.
+     *
+     * @param tmpReq - CreateCheckConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateCheckConfigResponse
+     *
+     * @param CreateCheckConfigRequest $tmpReq
+     * @param RuntimeOptions           $runtime
+     *
+     * @return CreateCheckConfigResponse
+     */
+    public function createCheckConfigWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateCheckConfigShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->configRequirementIds) {
+            $request->configRequirementIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->configRequirementIds, 'ConfigRequirementIds', 'json');
+        }
+
+        if (null !== $tmpReq->configStandardIds) {
+            $request->configStandardIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->configStandardIds, 'ConfigStandardIds', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->addedCheck) {
+            @$query['AddedCheck'] = $request->addedCheck;
+        }
+
+        if (null !== $request->configRequirementIdsShrink) {
+            @$query['ConfigRequirementIds'] = $request->configRequirementIdsShrink;
+        }
+
+        if (null !== $request->configStandardIdsShrink) {
+            @$query['ConfigStandardIds'] = $request->configStandardIdsShrink;
+        }
+
+        if (null !== $request->cycleDays) {
+            @$query['CycleDays'] = $request->cycleDays;
+        }
+
+        if (null !== $request->daysOfMonth) {
+            @$query['DaysOfMonth'] = $request->daysOfMonth;
+        }
+
+        if (null !== $request->enableAddCheck) {
+            @$query['EnableAddCheck'] = $request->enableAddCheck;
+        }
+
+        if (null !== $request->enableAutoCheck) {
+            @$query['EnableAutoCheck'] = $request->enableAutoCheck;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->endTimeSeconds) {
+            @$query['EndTimeSeconds'] = $request->endTimeSeconds;
+        }
+
+        if (null !== $request->frequency) {
+            @$query['Frequency'] = $request->frequency;
+        }
+
+        if (null !== $request->removedCheck) {
+            @$query['RemovedCheck'] = $request->removedCheck;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->startTimeSeconds) {
+            @$query['StartTimeSeconds'] = $request->startTimeSeconds;
+        }
+
+        if (null !== $request->strategyName) {
+            @$query['StrategyName'] = $request->strategyName;
+        }
+
+        if (null !== $request->systemConfig) {
+            @$query['SystemConfig'] = $request->systemConfig;
+        }
+
+        if (null !== $request->type) {
+            @$query['Type'] = $request->type;
+        }
+
+        if (null !== $request->vendors) {
+            @$query['Vendors'] = $request->vendors;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateCheckConfig',
+            'version' => '2018-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateCheckConfigResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a check policy configuration for the cloud platform.
+     *
+     * @remarks
+     * Creates a check policy configuration for the cloud platform. The policy ConfigId is generated by the server as a UUID and cannot be specified when you call the operation. When SystemConfig is set to true, the server completes the check cycle, time window, and check items based on the system-recommended configuration (Frequency is fixed to DAILY). In this case, StrategyName, Frequency, StartTime, EndTime, and AddedCheck are optional. This operation is the only way for a new tenant to create the first policy. The server converts the hourly time window of the system template into seconds of the current day by multiplying by 3600 before storing it in the database. The maximum number of policies is 20, which includes the system default policy. If the limit is exceeded, an IllegalParam error (paramName=strategyCount) is returned. The time window supports two sets of parameters: hourly (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. For multiple policy frequencies, the server does not have independent second-level storage columns. If only hourly parameters are provided, they are converted by multiplying StartTime and EndTime by 3600 and then written to the existing startTime and endTime columns. Note: Scan results in the current phase do not include the policy dimension, and detection results are not attributed to specific policies. Timed scheduling executes sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run without retrying them later that day. Callers with strong consistency requirements for when to execute should avoid peak hours such as the top of the hour. Type specifies the policy type. Valid values: ai_recommend (intelligent recommendation policy, with a maximum of one per Alibaba Cloud account), user (user-configured policy), and default (default policy). If the caller does not provide this parameter, the API layer processes it as user, whereas the default value in the database column is default. The two are intentionally different.
+     *
+     * @param request - CreateCheckConfigRequest
+     *
+     * @returns CreateCheckConfigResponse
+     *
+     * @param CreateCheckConfigRequest $request
+     *
+     * @return CreateCheckConfigResponse
+     */
+    public function createCheckConfig($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createCheckConfigWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a custom check item in Cloud Security Posture Management (CSPM).
      *
      * @param tmpReq - CreateCheckItemRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5947,6 +6248,10 @@ class Sas extends OpenApiClient
             @$query['Remark'] = $request->remark;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->riskLevel) {
             @$query['RiskLevel'] = $request->riskLevel;
         }
@@ -5986,7 +6291,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+     * Creates a custom check item in Cloud Security Posture Management (CSPM).
      *
      * @param request - CreateCheckItemRequest
      *
@@ -6004,7 +6309,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Create Policy.
+     * Creates a standard, requirement, or section for custom check item classifications in Cloud Security Posture Management (CSPM).
      *
      * @param request - CreateCheckPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6032,6 +6337,10 @@ class Sas extends OpenApiClient
             @$query['PolicyType'] = $request->policyType;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->type) {
             @$query['Type'] = $request->type;
         }
@@ -6055,7 +6364,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Create Policy.
+     * Creates a standard, requirement, or section for custom check item classifications in Cloud Security Posture Management (CSPM).
      *
      * @param request - CreateCheckPolicyRequest
      *
@@ -6282,7 +6591,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates custom weak password rules.
+     * Adds a custom weak password rule.
+     *
+     * @remarks
+     * Before calling this operation, call DescribeCustomizedDictUploadInfo to obtain the dictionary file upload information, including the host, key, and temporary access credentials. Upload the weak password dictionary file to the specified Object Storage Service (OSS) address, and then call this operation to import the file. After the dictionary is imported, you can query it by calling DescribeCustomizedDict or delete it by calling DeleteCustomizedDict.
      *
      * @param request - CreateCustomizedDictRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6329,7 +6641,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates custom weak password rules.
+     * Adds a custom weak password rule.
+     *
+     * @remarks
+     * Before calling this operation, call DescribeCustomizedDictUploadInfo to obtain the dictionary file upload information, including the host, key, and temporary access credentials. Upload the weak password dictionary file to the specified Object Storage Service (OSS) address, and then call this operation to import the file. After the dictionary is imported, you can query it by calling DescribeCustomizedDict or delete it by calling DeleteCustomizedDict.
      *
      * @param request - CreateCustomizedDictRequest
      *
@@ -6514,21 +6829,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Initiates deep analysis for a malicious file.
+     * Initiates a deep analysis of a malicious file.
      *
      * @remarks
-     * Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
-     * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the corresponding alert details. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
-     * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phase. Valid values for the event name (event):
+     * Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
+     * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+     * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):
      * - accepted: The request is accepted.
      * - authorized: The purchase verification for the source is passed.
      * - alertResolved: The file hash is parsed from the alert or input parameters.
      * - fileReady: The file download link is ready.
      * - dispatched: The file is delivered to the detection engine, including the requestId.
-     * - result: The analysis result is matched. This is optional and pushed after asynchronous processing is complete.
-     * - done: The current analysis process is complete.
+     * - result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.
+     * - done: The current analysis process is completed.
      * - error: A processing exception occurs, including the error code and message.
-     * The data body of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.
+     * The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.
      *
      * @param request - CreateFileDeepAnalyzeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6596,21 +6911,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Initiates deep analysis for a malicious file.
+     * Initiates a deep analysis of a malicious file.
      *
      * @remarks
-     * Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
-     * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the corresponding alert details. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
-     * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phase. Valid values for the event name (event):
+     * Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
+     * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+     * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):
      * - accepted: The request is accepted.
      * - authorized: The purchase verification for the source is passed.
      * - alertResolved: The file hash is parsed from the alert or input parameters.
      * - fileReady: The file download link is ready.
      * - dispatched: The file is delivered to the detection engine, including the requestId.
-     * - result: The analysis result is matched. This is optional and pushed after asynchronous processing is complete.
-     * - done: The current analysis process is complete.
+     * - result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.
+     * - done: The current analysis process is completed.
      * - error: A processing exception occurs, including the error code and message.
-     * The data body of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.
+     * The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.
      *
      * @param request - CreateFileDeepAnalyzeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6665,21 +6980,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Initiates deep analysis for a malicious file.
+     * Initiates a deep analysis of a malicious file.
      *
      * @remarks
-     * Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
-     * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the corresponding alert details. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
-     * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phase. Valid values for the event name (event):
+     * Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
+     * [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+     * [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):
      * - accepted: The request is accepted.
      * - authorized: The purchase verification for the source is passed.
      * - alertResolved: The file hash is parsed from the alert or input parameters.
      * - fileReady: The file download link is ready.
      * - dispatched: The file is delivered to the detection engine, including the requestId.
-     * - result: The analysis result is matched. This is optional and pushed after asynchronous processing is complete.
-     * - done: The current analysis process is complete.
+     * - result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.
+     * - done: The current analysis process is completed.
      * - error: A processing exception occurs, including the error code and message.
-     * The data body of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.
+     * The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.
      *
      * @param request - CreateFileDeepAnalyzeRequest
      *
@@ -7103,6 +7418,10 @@ class Sas extends OpenApiClient
             @$query['Limit'] = $request->limit;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -7228,7 +7547,7 @@ class Sas extends OpenApiClient
      * Creates a honeypot management node.
      *
      * @remarks
-     * Before creating a management node, make sure that your account has a sufficient honeypot probe quota. Call [DescribeHoneyPotAuth](~~DescribeHoneyPotAuth~~) and [ListHoneypotNode](~~ListHoneypotNode~~) to query the quota and node usage. If the quota is insufficient, call [DeleteHoneypotNode](~~DeleteHoneypotNode~~) to release existing nodes or purchase more probe capacity.
+     * Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.
      *
      * @param request - CreateHoneypotNodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7282,7 +7601,7 @@ class Sas extends OpenApiClient
      * Creates a honeypot management node.
      *
      * @remarks
-     * Before creating a management node, make sure that your account has a sufficient honeypot probe quota. Call [DescribeHoneyPotAuth](~~DescribeHoneyPotAuth~~) and [ListHoneypotNode](~~ListHoneypotNode~~) to query the quota and node usage. If the quota is insufficient, call [DeleteHoneypotNode](~~DeleteHoneypotNode~~) to release existing nodes or purchase more probe capacity.
+     * Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.
      *
      * @param request - CreateHoneypotNodeRequest
      *
@@ -7470,10 +7789,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a listener or forwarding service for a specified probe.
+     * Creates a listening or forwarding service for a specified probe.
      *
      * @remarks
-     * Before calling this operation to create a probe service, prepare the honeypot infrastructure: purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance. After creating these resources, you can call this operation.
+     * Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.
      *
      * @param request - CreateHoneypotProbeBindRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7528,10 +7847,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a listener or forwarding service for a specified probe.
+     * Creates a listening or forwarding service for a specified probe.
      *
      * @remarks
-     * Before calling this operation to create a probe service, prepare the honeypot infrastructure: purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance. After creating these resources, you can call this operation.
+     * Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.
      *
      * @param request - CreateHoneypotProbeBindRequest
      *
@@ -7614,7 +7933,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a container firewall blocking rule.
+     * Creates a micro-segmentation interception rule.
      *
      * @param tmpReq - CreateInterceptionRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7695,7 +8014,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a container firewall blocking rule.
+     * Creates a micro-segmentation interception rule.
      *
      * @param request - CreateInterceptionRuleRequest
      *
@@ -8286,7 +8605,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a rule to block at-risk images.
+     * Creates a policy to block risky images.
      *
      * @param tmpReq - CreateOpaStrategyNewRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8305,6 +8624,10 @@ class Sas extends OpenApiClient
         Utils::convert($tmpReq, $request);
         if (null !== $tmpReq->alarmDetail) {
             $request->alarmDetailShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->alarmDetail, 'AlarmDetail', 'json');
+        }
+
+        if (null !== $tmpReq->registryScope) {
+            $request->registryScopeShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->registryScope, 'RegistryScope', 'json');
         }
 
         $query = [];
@@ -8334,6 +8657,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->maliciousImage) {
             @$query['MaliciousImage'] = $request->maliciousImage;
+        }
+
+        if (null !== $request->registryScopeShrink) {
+            @$query['RegistryScope'] = $request->registryScopeShrink;
         }
 
         if (null !== $request->ruleAction) {
@@ -8383,7 +8710,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a rule to block at-risk images.
+     * Creates a policy to block risky images.
      *
      * @param request - CreateOpaStrategyNewRequest
      *
@@ -8878,10 +9205,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates an automatic control policy for new accounts in the multi-account security management feature of Security Center. Member accounts under the automatic control policy folder are automatically added to the monitored account list.
+     * Creates an automatic control policy for new accounts in Security Center for the multi-account management feature. Member accounts in the folders specified by the automatic control policy are automatically added to the monitored account list.
      *
      * @remarks
-     * Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center. Before calling this operation, enable the multi-account security management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~).
+     * You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. Before you call this operation, you must enable the multi-account management feature by calling the [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~) operation.
      *
      * @param request - CreateRdDefaultSyncListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8920,10 +9247,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates an automatic control policy for new accounts in the multi-account security management feature of Security Center. Member accounts under the automatic control policy folder are automatically added to the monitored account list.
+     * Creates an automatic control policy for new accounts in Security Center for the multi-account management feature. Member accounts in the folders specified by the automatic control policy are automatically added to the monitored account list.
      *
      * @remarks
-     * Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center. Before calling this operation, enable the multi-account security management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~).
+     * You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. Before you call this operation, you must enable the multi-account management feature by calling the [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~) operation.
      *
      * @param request - CreateRdDefaultSyncListRequest
      *
@@ -8942,6 +9269,9 @@ class Sas extends OpenApiClient
 
     /**
      * Creates a restoration task.
+     *
+     * @remarks
+     * 调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。
      *
      * @param request - CreateRestoreJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9010,6 +9340,9 @@ class Sas extends OpenApiClient
     /**
      * Creates a restoration task.
      *
+     * @remarks
+     * 调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。
+     *
      * @param request - CreateRestoreJobRequest
      *
      * @returns CreateRestoreJobResponse
@@ -9026,10 +9359,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Starts a Security Center trial.
+     * Enables the Security Center trial.
      *
      * @remarks
-     * Starts a Security Center trial. Before calling this operation, call GetCanTrySas to check trial eligibility and retrieve the TryVersion and TryType values. You can start a trial only when TryType is not 0.
+     * Enables the Security Center trial. Before you call this operation, call GetCanTrySas to check the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.
      *
      * @param tmpReq - CreateSasTrialRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9100,10 +9433,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Starts a Security Center trial.
+     * Enables the Security Center trial.
      *
      * @remarks
-     * Starts a Security Center trial. Before calling this operation, call GetCanTrySas to check trial eligibility and retrieve the TryVersion and TryType values. You can start a trial only when TryType is not 0.
+     * Enables the Security Center trial. Before you call this operation, call GetCanTrySas to check the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.
      *
      * @param request - CreateSasTrialRequest
      *
@@ -9121,7 +9454,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a service-linked role and authorizes Security Center to access cloud resources.
+     * Creates a service-linked role and grants Security Center access to cloud resources.
      *
      * @remarks
      * For more information about service-linked roles, see [Service-linked roles](https://help.aliyun.com/document_detail/160674.html).
@@ -9148,6 +9481,10 @@ class Sas extends OpenApiClient
             @$query['DryRun'] = $request->dryRun;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->serviceLinkedRole) {
             @$query['ServiceLinkedRole'] = $request->serviceLinkedRole;
         }
@@ -9171,7 +9508,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a service-linked role and authorizes Security Center to access cloud resources.
+     * Creates a service-linked role and grants Security Center access to cloud resources.
      *
      * @remarks
      * For more information about service-linked roles, see [Service-linked roles](https://help.aliyun.com/document_detail/160674.html).
@@ -9195,10 +9532,10 @@ class Sas extends OpenApiClient
      * Creates a service trail.
      *
      * @remarks
-     * The **ActionTrail data delivery** feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the **ActionTrail data delivery** switch in the Security Center console and authorize the service-linked role for Security Center (**AliyunServiceRoleForSas**) to deliver ActionTrail data to the Logstore of Security Center.
-     * For more information about the **AliyunServiceRoleForSas** service-linked role for Security Center, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
+     * The **ActionTrail data delivery** feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the **ActionTrail data delivery** switch in the Security Center console and authorize the service-linked role for Security Center (**AliyunServiceRoleForSas**) to deliver ActionTrail data to a Logstore in Security Center.
+     * For more information about the **AliyunServiceRoleForSas** service-linked role, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
      * ### Before you begin ###
-     * Before you call this operation, make sure that the **ActionTrail data delivery** switch is turned on. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
+     * Before you call this operation, you must turn on the **ActionTrail data delivery** switch. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
      *
      * @param request - CreateServiceTrailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9216,6 +9553,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->regionId) {
             @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -9240,10 +9581,10 @@ class Sas extends OpenApiClient
      * Creates a service trail.
      *
      * @remarks
-     * The **ActionTrail data delivery** feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the **ActionTrail data delivery** switch in the Security Center console and authorize the service-linked role for Security Center (**AliyunServiceRoleForSas**) to deliver ActionTrail data to the Logstore of Security Center.
-     * For more information about the **AliyunServiceRoleForSas** service-linked role for Security Center, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
+     * The **ActionTrail data delivery** feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the **ActionTrail data delivery** switch in the Security Center console and authorize the service-linked role for Security Center (**AliyunServiceRoleForSas**) to deliver ActionTrail data to a Logstore in Security Center.
+     * For more information about the **AliyunServiceRoleForSas** service-linked role, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
      * ### Before you begin ###
-     * Before you call this operation, make sure that the **ActionTrail data delivery** switch is turned on. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
+     * Before you call this operation, you must turn on the **ActionTrail data delivery** switch. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
      *
      * @param request - CreateServiceTrailRequest
      *
@@ -10025,7 +10366,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Delete attack path sensitive asset.
+     * Deletes sensitive assets in an attack path.
      *
      * @param request - DeleteAttackPathSensitiveAssetConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10064,7 +10405,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Delete attack path sensitive asset.
+     * Deletes sensitive assets in an attack path.
      *
      * @param request - DeleteAttackPathSensitiveAssetConfigRequest
      *
@@ -10082,7 +10423,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes an attack path whitelist entry.
+     * Deletes an attack path whitelist.
      *
      * @param request - DeleteAttackPathWhitelistRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10121,7 +10462,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes an attack path whitelist entry.
+     * Deletes an attack path whitelist.
      *
      * @param request - DeleteAttackPathWhitelistRequest
      *
@@ -10139,7 +10480,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes an attestor.
+     * Deletes an attester.
      *
      * @param request - DeleteAttestorRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10186,7 +10527,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes an attestor.
+     * Deletes an attester.
      *
      * @param request - DeleteAttestorRequest
      *
@@ -10525,7 +10866,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a binary security policy from the container signature feature.
+     * Deletes a binary security policy in container image signing.
      *
      * @param request - DeleteBinarySecurityPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10572,7 +10913,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a binary security policy from the container signature feature.
+     * Deletes a binary security policy in container image signing.
      *
      * @param request - DeleteBinarySecurityPolicyRequest
      *
@@ -10590,7 +10931,74 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes user-defined check items in the Cloud Security Posture Management (CSPM) custom check item feature.
+     * Deletes a cloud platform configuration check policy.
+     *
+     * @remarks
+     * Deletes the specified check policy and performs a cascade delete on the check item details under the policy. When a scan node starts to execute, it will not break. You can also delete the default system policy (ConfigId=default). You cannot recover deleted policies. You cannot recreate a deleted default system policy, and you can only invoke CreateCheckConfig to create a custom policy. If ConfigId is empty, the IllegalParam error is returned.
+     *
+     * @param request - DeleteCheckConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteCheckConfigResponse
+     *
+     * @param DeleteCheckConfigRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return DeleteCheckConfigResponse
+     */
+    public function deleteCheckConfigWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->configId) {
+            @$query['ConfigId'] = $request->configId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteCheckConfig',
+            'version' => '2018-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteCheckConfigResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a cloud platform configuration check policy.
+     *
+     * @remarks
+     * Deletes the specified check policy and performs a cascade delete on the check item details under the policy. When a scan node starts to execute, it will not break. You can also delete the default system policy (ConfigId=default). You cannot recover deleted policies. You cannot recreate a deleted default system policy, and you can only invoke CreateCheckConfig to create a custom policy. If ConfigId is empty, the IllegalParam error is returned.
+     *
+     * @param request - DeleteCheckConfigRequest
+     *
+     * @returns DeleteCheckConfigResponse
+     *
+     * @param DeleteCheckConfigRequest $request
+     *
+     * @return DeleteCheckConfigResponse
+     */
+    public function deleteCheckConfig($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteCheckConfigWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
      *
      * @param request - DeleteCheckItemRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10608,6 +11016,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->checkIds) {
             @$query['CheckIds'] = $request->checkIds;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -10629,7 +11041,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes user-defined check items in the Cloud Security Posture Management (CSPM) custom check item feature.
+     * Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
      *
      * @param request - DeleteCheckItemRequest
      *
@@ -10647,7 +11059,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Delete custom scope directories in Cloud Security Posture Management (CSPM) custom checks. You can remove assigned standards, requirements, or sections.
+     * Deletes custom categories for custom check items in Cloud Security Posture Management (CSPM), including standards, requirements, and sections.
      *
      * @param request - DeleteCheckPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10671,6 +11083,10 @@ class Sas extends OpenApiClient
             @$query['PolicyType'] = $request->policyType;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -10690,7 +11106,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Delete custom scope directories in Cloud Security Posture Management (CSPM) custom checks. You can remove assigned standards, requirements, or sections.
+     * Deletes custom categories for custom check items in Cloud Security Posture Management (CSPM), including standards, requirements, and sections.
      *
      * @param request - DeleteCheckPolicyRequest
      *
@@ -11233,7 +11649,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a web tamper-proofing rule.
+     * Deletes a file protection rule.
      *
      * @param request - DeleteFileProtectClientRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11255,6 +11671,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->excludeIdList) {
             @$query['ExcludeIdList'] = $request->excludeIdList;
+        }
+
+        if (null !== $request->fileName) {
+            @$query['FileName'] = $request->fileName;
         }
 
         if (null !== $request->idList) {
@@ -11296,7 +11716,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a web tamper-proofing rule.
+     * Deletes a file protection rule.
      *
      * @param request - DeleteFileProtectClientRuleRequest
      *
@@ -11560,7 +11980,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a specified honeypot template configuration.
+     * Deletes the configuration of a specified honeypot template.
      *
      * @param request - DeleteHoneypotPresetRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11603,7 +12023,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a specified honeypot template configuration.
+     * Deletes the configuration of a specified honeypot template.
      *
      * @param request - DeleteHoneypotPresetRequest
      *
@@ -11621,7 +12041,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a specified probe.
+     * Deletes a specified honeypot probe.
      *
      * @param request - DeleteHoneypotProbeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11664,7 +12084,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a specified probe.
+     * Deletes a specified honeypot probe.
      *
      * @param request - DeleteHoneypotProbeRequest
      *
@@ -11682,7 +12102,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Delete the probe service.
+     * Deletes the probe service.
      *
      * @param request - DeleteHoneypotProbeBindRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11729,7 +12149,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Delete the probe service.
+     * Deletes the probe service.
      *
      * @param request - DeleteHoneypotProbeBindRequest
      *
@@ -12241,6 +12661,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->aliyunYundunGatewayProjectName) {
             @$query['AliyunYundunGatewayProjectName'] = $request->aliyunYundunGatewayProjectName;
+        }
+
+        if (null !== $request->clusterId) {
+            @$query['ClusterId'] = $request->clusterId;
         }
 
         if (null !== $request->id) {
@@ -12889,7 +13313,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes ActionTrail data delivery.
+     * Deletes the ActionTrail data delivery.
      *
      * @param request - DeleteServiceTrailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12907,6 +13331,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->regionId) {
             @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -12928,7 +13356,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes ActionTrail data delivery.
+     * Deletes the ActionTrail data delivery.
      *
      * @param request - DeleteServiceTrailRequest
      *
@@ -12946,10 +13374,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a policy task that is in the waiting state from the task center.
+     * Deletes policy tasks in the waiting state from the task center.
      *
      * @remarks
-     * Only the Enterprise and Ultimate editions of Security Center support this API call. Other editions are not supported.
+     * This API operation is supported only by the Business and Ultimate editions of Security Center. Other editions are not supported.
      *
      * @param request - DeleteSoarStrategyTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12988,10 +13416,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a policy task that is in the waiting state from the task center.
+     * Deletes policy tasks in the waiting state from the task center.
      *
      * @remarks
-     * Only the Enterprise and Ultimate editions of Security Center support this API call. Other editions are not supported.
+     * This API operation is supported only by the Business and Ultimate editions of Security Center. Other editions are not supported.
      *
      * @param request - DeleteSoarStrategyTaskRequest
      *
@@ -13263,7 +13691,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes one or more Unknown Threat Detect processes.
+     * Deletes an intelligent behavior analytics process.
      *
      * @param request - DeleteUnknownThreatDetectProcessRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13302,7 +13730,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes one or more Unknown Threat Detect processes.
+     * Deletes an intelligent behavior analytics process.
      *
      * @param request - DeleteUnknownThreatDetectProcessRequest
      *
@@ -13320,7 +13748,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a behavior analytics policy.
+     * Deletes the intelligent behavior analytics policy.
      *
      * @param request - DeleteUnknownThreatDetectStrategyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13359,7 +13787,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a behavior analytics policy.
+     * Deletes the intelligent behavior analytics policy.
      *
      * @param request - DeleteUnknownThreatDetectStrategyRequest
      *
@@ -13564,19 +13992,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the overview of user AI assets.
+     * Retrieves an overview of AI assets.
      *
+     * @param request - DescribeAIAssetSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeAIAssetSummaryResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeAIAssetSummaryRequest $request
+     * @param RuntimeOptions                $runtime
      *
      * @return DescribeAIAssetSummaryResponse
      */
-    public function describeAIAssetSummaryWithOptions($runtime)
+    public function describeAIAssetSummaryWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeAIAssetSummary',
             'version' => '2018-12-03',
@@ -13593,17 +14031,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the overview of user AI assets.
+     * Retrieves an overview of AI assets.
+     *
+     * @param request - DescribeAIAssetSummaryRequest
      *
      * @returns DescribeAIAssetSummaryResponse
      *
+     * @param DescribeAIAssetSummaryRequest $request
+     *
      * @return DescribeAIAssetSummaryResponse
      */
-    public function describeAIAssetSummary()
+    public function describeAIAssetSummary($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeAIAssetSummaryWithOptions($runtime);
+        return $this->describeAIAssetSummaryWithOptions($request, $runtime);
     }
 
     /**
@@ -13668,7 +14110,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries information about leaked AccessKey pairs in your assets.
+     * Queries the leaked AccessKey information in your assets.
      *
      * @param request - DescribeAccesskeyLeakListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13727,7 +14169,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries information about leaked AccessKey pairs in your assets.
+     * Queries the leaked AccessKey information in your assets.
      *
      * @param request - DescribeAccesskeyLeakListRequest
      *
@@ -14232,19 +14674,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of all server assets, including asset group IDs and asset names.
+     * Queries a list of all server assets, including asset group IDs and asset names.
      *
+     * @param request - DescribeAllEntityRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeAllEntityResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeAllEntityRequest $request
+     * @param RuntimeOptions           $runtime
      *
      * @return DescribeAllEntityResponse
      */
-    public function describeAllEntityWithOptions($runtime)
+    public function describeAllEntityWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeAllEntity',
             'version' => '2018-12-03',
@@ -14261,17 +14713,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of all server assets, including asset group IDs and asset names.
+     * Queries a list of all server assets, including asset group IDs and asset names.
+     *
+     * @param request - DescribeAllEntityRequest
      *
      * @returns DescribeAllEntityResponse
      *
+     * @param DescribeAllEntityRequest $request
+     *
      * @return DescribeAllEntityResponse
      */
-    public function describeAllEntity()
+    public function describeAllEntity($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeAllEntityWithOptions($runtime);
+        return $this->describeAllEntityWithOptions($request, $runtime);
     }
 
     /**
@@ -14332,7 +14788,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of all image baseline check items.
+     * Queries the list of all image baseline checks.
      *
      * @param request - DescribeAllImageBaselineRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14371,7 +14827,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of all image baseline check items.
+     * Queries the list of all image baseline checks.
      *
      * @param request - DescribeAllImageBaselineRequest
      *
@@ -14462,7 +14918,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the brute-force attacks prevention rules that you have created.
+     * Queries the rules against brute-force attacks that you have created.
      *
      * @param request - DescribeAntiBruteForceRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14521,7 +14977,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the brute-force attacks prevention rules that you have created.
+     * Queries the rules against brute-force attacks that you have created.
      *
      * @param request - DescribeAntiBruteForceRulesRequest
      *
@@ -14541,17 +14997,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the application vulnerability scanning epoch.
      *
+     * @param request - DescribeAppVulScanCycleRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeAppVulScanCycleResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeAppVulScanCycleRequest $request
+     * @param RuntimeOptions                 $runtime
      *
      * @return DescribeAppVulScanCycleResponse
      */
-    public function describeAppVulScanCycleWithOptions($runtime)
+    public function describeAppVulScanCycleWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeAppVulScanCycle',
             'version' => '2018-12-03',
@@ -14570,22 +15036,26 @@ class Sas extends OpenApiClient
     /**
      * Queries the application vulnerability scanning epoch.
      *
+     * @param request - DescribeAppVulScanCycleRequest
+     *
      * @returns DescribeAppVulScanCycleResponse
+     *
+     * @param DescribeAppVulScanCycleRequest $request
      *
      * @return DescribeAppVulScanCycleResponse
      */
-    public function describeAppVulScanCycle()
+    public function describeAppVulScanCycle($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeAppVulScanCycleWithOptions($runtime);
+        return $this->describeAppVulScanCycleWithOptions($request, $runtime);
     }
 
     /**
-     * Queries the details and extended information of a server asset by UUID.
+     * Queries the details and extended information of a server asset based on the UUID.
      *
      * @remarks
-     * This operation is about to be deprecated. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
+     * This service will be retired soon. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
      *
      * @deprecated openAPI DescribeAssetDetailByUuid is deprecated, please use Sas::2018-12-03::GetAssetDetailByUuid instead
      *
@@ -14635,10 +15105,10 @@ class Sas extends OpenApiClient
 
     // Deprecated
     /**
-     * Queries the details and extended information of a server asset by UUID.
+     * Queries the details and extended information of a server asset based on the UUID.
      *
      * @remarks
-     * This operation is about to be deprecated. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
+     * This service will be retired soon. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
      *
      * @deprecated openAPI DescribeAssetDetailByUuid is deprecated, please use Sas::2018-12-03::GetAssetDetailByUuid instead
      *
@@ -14723,19 +15193,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the core count statistics information of assets that are protected by Security Center.
+     * Queries the core count statistics information of assets protected by Security Center.
      *
+     * @param request - DescribeAssetSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeAssetSummaryResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeAssetSummaryRequest $request
+     * @param RuntimeOptions              $runtime
      *
      * @return DescribeAssetSummaryResponse
      */
-    public function describeAssetSummaryWithOptions($runtime)
+    public function describeAssetSummaryWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeAssetSummary',
             'version' => '2018-12-03',
@@ -14752,17 +15232,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the core count statistics information of assets that are protected by Security Center.
+     * Queries the core count statistics information of assets protected by Security Center.
+     *
+     * @param request - DescribeAssetSummaryRequest
      *
      * @returns DescribeAssetSummaryResponse
      *
+     * @param DescribeAssetSummaryRequest $request
+     *
      * @return DescribeAssetSummaryResponse
      */
-    public function describeAssetSummary()
+    public function describeAssetSummary($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeAssetSummaryWithOptions($runtime);
+        return $this->describeAssetSummaryWithOptions($request, $runtime);
     }
 
     /**
@@ -14827,7 +15311,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries risk statistics for container assets.
+     * Queries the risk statistics of container assets.
      *
      * @param request - DescribeAssetsSecurityEventSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14882,7 +15366,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries risk statistics for container assets.
+     * Queries the risk statistics of container assets.
      *
      * @param request - DescribeAssetsSecurityEventSummaryRequest
      *
@@ -14900,7 +15384,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics of attack analysis.
+     * Queries attack analysis data.
      *
      * @deprecated openAPI DescribeAttackAnalysisData is deprecated, please use Sas::2018-12-03::ListAttackEventInfo instead
      *
@@ -14970,7 +15454,7 @@ class Sas extends OpenApiClient
 
     // Deprecated
     /**
-     * Queries the statistics of attack analysis.
+     * Queries attack analysis data.
      *
      * @deprecated openAPI DescribeAttackAnalysisData is deprecated, please use Sas::2018-12-03::ListAttackEventInfo instead
      *
@@ -14990,7 +15474,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries a list of witnesses.
+     * Queries attestors.
      *
      * @param request - DescribeAttestorsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15045,7 +15529,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries a list of witnesses.
+     * Queries attestors.
      *
      * @param request - DescribeAttestorsRequest
      *
@@ -15063,19 +15547,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of days during which a detected vulnerability is retained before the vulnerability is automatically deleted.
+     * Queries the number of days that Security Center retains vulnerabilities before automatic deletion.
      *
+     * @param request - DescribeAutoDelConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeAutoDelConfigResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeAutoDelConfigRequest $request
+     * @param RuntimeOptions               $runtime
      *
      * @return DescribeAutoDelConfigResponse
      */
-    public function describeAutoDelConfigWithOptions($runtime)
+    public function describeAutoDelConfigWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeAutoDelConfig',
             'version' => '2018-12-03',
@@ -15092,17 +15586,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of days during which a detected vulnerability is retained before the vulnerability is automatically deleted.
+     * Queries the number of days that Security Center retains vulnerabilities before automatic deletion.
+     *
+     * @param request - DescribeAutoDelConfigRequest
      *
      * @returns DescribeAutoDelConfigResponse
      *
+     * @param DescribeAutoDelConfigRequest $request
+     *
      * @return DescribeAutoDelConfigResponse
      */
-    public function describeAutoDelConfig()
+    public function describeAutoDelConfig($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeAutoDelConfigWithOptions($runtime);
+        return $this->describeAutoDelConfigWithOptions($request, $runtime);
     }
 
     /**
@@ -15238,7 +15736,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries backup files.
+     * Queries recoverable backup files.
+     *
+     * @remarks
+     * Before calling this operation, ensure that a backup client is installed on the server specified by the Uuid parameter. The client record is created when the server is added to an anti-ransomware policy. If no backup client record exists, the DataNotExist (BackupClient) error is returned.
      *
      * @param request - DescribeBackupFilesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15293,7 +15794,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries backup files.
+     * Queries recoverable backup files.
+     *
+     * @remarks
+     * Before calling this operation, ensure that a backup client is installed on the server specified by the Uuid parameter. The client record is created when the server is added to an anti-ransomware policy. If no backup client record exists, the DataNotExist (BackupClient) error is returned.
      *
      * @param request - DescribeBackupFilesRequest
      *
@@ -15506,22 +16010,32 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the data of anti-ransomware restoration tasks.
+     * Queries the statistics of anti-ransomware restoration tasks.
      *
      * @remarks
-     * If you have created anti-ransomware restoration tasks, you can call this operation to query the number of anti-ransomware restoration tasks in the **Restored** and **Restoring** states.
+     * If you have created anti-ransomware restoration tasks, you can call this operation to query the number of **restored** and **restoring** tasks.
      *
+     * @param request - DescribeBackupRestoreCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeBackupRestoreCountResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeBackupRestoreCountRequest $request
+     * @param RuntimeOptions                    $runtime
      *
      * @return DescribeBackupRestoreCountResponse
      */
-    public function describeBackupRestoreCountWithOptions($runtime)
+    public function describeBackupRestoreCountWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeBackupRestoreCount',
             'version' => '2018-12-03',
@@ -15538,20 +16052,24 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the data of anti-ransomware restoration tasks.
+     * Queries the statistics of anti-ransomware restoration tasks.
      *
      * @remarks
-     * If you have created anti-ransomware restoration tasks, you can call this operation to query the number of anti-ransomware restoration tasks in the **Restored** and **Restoring** states.
+     * If you have created anti-ransomware restoration tasks, you can call this operation to query the number of **restored** and **restoring** tasks.
+     *
+     * @param request - DescribeBackupRestoreCountRequest
      *
      * @returns DescribeBackupRestoreCountResponse
      *
+     * @param DescribeBackupRestoreCountRequest $request
+     *
      * @return DescribeBackupRestoreCountResponse
      */
-    public function describeBackupRestoreCount()
+    public function describeBackupRestoreCount($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeBackupRestoreCountWithOptions($runtime);
+        return $this->describeBackupRestoreCountWithOptions($request, $runtime);
     }
 
     /**
@@ -15774,19 +16292,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Check if the asset can be sold by VPC.
+     * Determines whether purchasing by VPC is supported. If supported, you only need to purchase authorizations for assets in the whitelisted VPCs.
      *
+     * @param request - DescribeCanAccessVpcSaleRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeCanAccessVpcSaleResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeCanAccessVpcSaleRequest $request
+     * @param RuntimeOptions                  $runtime
      *
      * @return DescribeCanAccessVpcSaleResponse
      */
-    public function describeCanAccessVpcSaleWithOptions($runtime)
+    public function describeCanAccessVpcSaleWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeCanAccessVpcSale',
             'version' => '2018-12-03',
@@ -15803,17 +16331,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Check if the asset can be sold by VPC.
+     * Determines whether purchasing by VPC is supported. If supported, you only need to purchase authorizations for assets in the whitelisted VPCs.
+     *
+     * @param request - DescribeCanAccessVpcSaleRequest
      *
      * @returns DescribeCanAccessVpcSaleResponse
      *
+     * @param DescribeCanAccessVpcSaleRequest $request
+     *
      * @return DescribeCanAccessVpcSaleResponse
      */
-    public function describeCanAccessVpcSale()
+    public function describeCanAccessVpcSale($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeCanAccessVpcSaleWithOptions($runtime);
+        return $this->describeCanAccessVpcSaleWithOptions($request, $runtime);
     }
 
     /**
@@ -15982,19 +16514,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Checks the permissions on the trial use of Security Center.
+     * Queries the trial permissions of Security Center.
      *
+     * @param request - DescribeCanTrySasRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeCanTrySasResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeCanTrySasRequest $request
+     * @param RuntimeOptions           $runtime
      *
      * @return DescribeCanTrySasResponse
      */
-    public function describeCanTrySasWithOptions($runtime)
+    public function describeCanTrySasWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeCanTrySas',
             'version' => '2018-12-03',
@@ -16011,17 +16553,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Checks the permissions on the trial use of Security Center.
+     * Queries the trial permissions of Security Center.
+     *
+     * @param request - DescribeCanTrySasRequest
      *
      * @returns DescribeCanTrySasResponse
      *
+     * @param DescribeCanTrySasRequest $request
+     *
      * @return DescribeCanTrySasResponse
      */
-    public function describeCanTrySas()
+    public function describeCanTrySas($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeCanTrySasWithOptions($runtime);
+        return $this->describeCanTrySasWithOptions($request, $runtime);
     }
 
     /**
@@ -16348,7 +16894,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of alerts that are triggered by a check item.
+     * Queries the number of alerts for a check item.
      *
      * @param request - DescribeCheckWarningCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16364,10 +16910,6 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
-        if (null !== $request->aliUid) {
-            @$query['AliUid'] = $request->aliUid;
-        }
-
         if (null !== $request->checkId) {
             @$query['CheckId'] = $request->checkId;
         }
@@ -16399,7 +16941,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of alerts that are triggered by a check item.
+     * Queries the number of alerts for a check item.
      *
      * @param request - DescribeCheckWarningCountRequest
      *
@@ -16451,6 +16993,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->resourceDirectoryAccountId) {
             @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        if (null !== $request->source) {
+            @$query['Source'] = $request->source;
         }
 
         if (null !== $request->sourceIp) {
@@ -16591,7 +17137,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics of baseline check results, such as the number of servers checked, the number of check items, and the latest check pass rate.
+     * Queries the statistics of baseline check results, such as the number of servers checked, the number of baseline check items, and the recent check pass rate.
      *
      * @param request - DescribeCheckWarningSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16686,7 +17232,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics of baseline check results, such as the number of servers checked, the number of check items, and the latest check pass rate.
+     * Queries the statistics of baseline check results, such as the number of servers checked, the number of baseline check items, and the recent check pass rate.
      *
      * @param request - DescribeCheckWarningSummaryRequest
      *
@@ -16817,6 +17363,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->strategyTag) {
             @$query['StrategyTag'] = $request->strategyTag;
         }
@@ -16862,7 +17412,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the server configuration information for clients with different tags.
+     * Queries the machine configuration information for clients with different tags.
      *
      * @param request - DescribeClientConfStrategyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16878,6 +17428,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->tag) {
             @$query['Tag'] = $request->tag;
         }
@@ -16905,7 +17459,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the server configuration information for clients with different tags.
+     * Queries the machine configuration information for clients with different tags.
      *
      * @param request - DescribeClientConfStrategyRequest
      *
@@ -16980,10 +17534,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries asset information that meets the conditional criteria through Settings, such as searching for specified assets by conditions like the asset instance name or the area to which the asset instance belongs. Currently, both paging and NextToken methods are provided for conditional query, and the NextToken method is recommended.
+     * Performs a conditional query to retrieve conditional asset information based on search Settings, such as the asset instance name or the area to which the asset instance belongs. Both paging and the NextToken method are supported, but the NextToken method is recommended.
      *
      * @remarks
-     * You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. You can also set logical relationships between different search conditions to search for assets that meet multiple conditions.
+     * You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can also specify the logical relationship between different search conditions to search for assets that meet multiple conditions.
      *
      * @param request - DescribeCloudCenterInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17070,10 +17624,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries asset information that meets the conditional criteria through Settings, such as searching for specified assets by conditions like the asset instance name or the area to which the asset instance belongs. Currently, both paging and NextToken methods are provided for conditional query, and the NextToken method is recommended.
+     * Performs a conditional query to retrieve conditional asset information based on search Settings, such as the asset instance name or the area to which the asset instance belongs. Both paging and the NextToken method are supported, but the NextToken method is recommended.
      *
      * @remarks
-     * You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. You can also set logical relationships between different search conditions to search for assets that meet multiple conditions.
+     * You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can also specify the logical relationship between different search conditions to search for assets that meet multiple conditions.
      *
      * @param request - DescribeCloudCenterInstancesRequest
      *
@@ -17822,7 +18376,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the global configuration of the main switch.
+     * Queries the global configuration of the master switch.
      *
      * @param request - DescribeCommonOverallConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17838,6 +18392,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -17865,7 +18423,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the global configuration of the main switch.
+     * Queries the global configuration of the master switch.
      *
      * @param request - DescribeCommonOverallConfigRequest
      *
@@ -18001,7 +18559,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the servers configured for a specified switch type.
+     * Queries the server information configured for a specified switch type.
      *
      * @param request - DescribeCommonTargetResultListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -18017,6 +18575,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -18044,7 +18606,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the servers configured for a specified switch type.
+     * Queries the server information configured for a specified switch type.
      *
      * @param request - DescribeCommonTargetResultListRequest
      *
@@ -18208,6 +18770,10 @@ class Sas extends OpenApiClient
             @$query['GroupField'] = $request->groupField;
         }
 
+        if (null !== $request->includeMulticloud) {
+            @$query['IncludeMulticloud'] = $request->includeMulticloud;
+        }
+
         if (null !== $request->value) {
             @$query['Value'] = $request->value;
         }
@@ -18249,19 +18815,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistical information about containers.
+     * Queries container statistics.
      *
+     * @param request - DescribeContainerFieldStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeContainerFieldStatisticsResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeContainerFieldStatisticsRequest $request
+     * @param RuntimeOptions                          $runtime
      *
      * @return DescribeContainerFieldStatisticsResponse
      */
-    public function describeContainerFieldStatisticsWithOptions($runtime)
+    public function describeContainerFieldStatisticsWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeContainerFieldStatistics',
             'version' => '2018-12-03',
@@ -18278,17 +18854,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistical information about containers.
+     * Queries container statistics.
+     *
+     * @param request - DescribeContainerFieldStatisticsRequest
      *
      * @returns DescribeContainerFieldStatisticsResponse
      *
+     * @param DescribeContainerFieldStatisticsRequest $request
+     *
      * @return DescribeContainerFieldStatisticsResponse
      */
-    public function describeContainerFieldStatistics()
+    public function describeContainerFieldStatistics($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeContainerFieldStatisticsWithOptions($runtime);
+        return $this->describeContainerFieldStatisticsWithOptions($request, $runtime);
     }
 
     /**
@@ -18481,6 +19061,9 @@ class Sas extends OpenApiClient
     /**
      * Queries the Kritis status of a Container Service for Kubernetes cluster.
      *
+     * @remarks
+     * 调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。
+     *
      * @param request - DescribeContainerServiceK8sClusterKritisStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -18527,6 +19110,9 @@ class Sas extends OpenApiClient
 
     /**
      * Queries the Kritis status of a Container Service for Kubernetes cluster.
+     *
+     * @remarks
+     * 调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。
      *
      * @param request - DescribeContainerServiceK8sClusterKritisStatusRequest
      *
@@ -18820,19 +19406,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of images that are not scanned.
+     * Queries the number of unscanned images.
      *
+     * @param request - DescribeCountNotScannedImageRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeCountNotScannedImageResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeCountNotScannedImageRequest $request
+     * @param RuntimeOptions                      $runtime
      *
      * @return DescribeCountNotScannedImageResponse
      */
-    public function describeCountNotScannedImageWithOptions($runtime)
+    public function describeCountNotScannedImageWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeCountNotScannedImage',
             'version' => '2018-12-03',
@@ -18849,33 +19445,47 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of images that are not scanned.
+     * Queries the number of unscanned images.
+     *
+     * @param request - DescribeCountNotScannedImageRequest
      *
      * @returns DescribeCountNotScannedImageResponse
      *
+     * @param DescribeCountNotScannedImageRequest $request
+     *
      * @return DescribeCountNotScannedImageResponse
      */
-    public function describeCountNotScannedImage()
+    public function describeCountNotScannedImage($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeCountNotScannedImageWithOptions($runtime);
+        return $this->describeCountNotScannedImageWithOptions($request, $runtime);
     }
 
     /**
      * Retrieves statistics on scanned images.
      *
+     * @param request - DescribeCountScannedImageRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeCountScannedImageResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeCountScannedImageRequest $request
+     * @param RuntimeOptions                   $runtime
      *
      * @return DescribeCountScannedImageResponse
      */
-    public function describeCountScannedImageWithOptions($runtime)
+    public function describeCountScannedImageWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeCountScannedImage',
             'version' => '2018-12-03',
@@ -18894,15 +19504,19 @@ class Sas extends OpenApiClient
     /**
      * Retrieves statistics on scanned images.
      *
+     * @param request - DescribeCountScannedImageRequest
+     *
      * @returns DescribeCountScannedImageResponse
+     *
+     * @param DescribeCountScannedImageRequest $request
      *
      * @return DescribeCountScannedImageResponse
      */
-    public function describeCountScannedImage()
+    public function describeCountScannedImage($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeCountScannedImageWithOptions($runtime);
+        return $this->describeCountScannedImageWithOptions($request, $runtime);
     }
 
     /**
@@ -19332,7 +19946,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the information about the OSS bucket that stores custom weak password files.
+     * Retrieves the OSS bucket information for storing custom weak password files.
      *
      * @param request - DescribeCustomizedDictUploadInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19371,7 +19985,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the information about the OSS bucket that stores custom weak password files.
+     * Retrieves the OSS bucket information for storing custom weak password files.
      *
      * @param request - DescribeCustomizedDictUploadInfoRequest
      *
@@ -19588,7 +20202,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the keywords used to generate a custom dictionary in custom weak password detection.
+     * Retrieves the keywords used to generate custom dictionaries for custom weak passwords.
      *
      * @param request - DescribeDefaultKeyInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19627,7 +20241,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the keywords used to generate a custom dictionary in custom weak password detection.
+     * Retrieves the keywords used to generate custom dictionaries for custom weak passwords.
      *
      * @param request - DescribeDefaultKeyInfoRequest
      *
@@ -19645,19 +20259,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the default installation version of the hybrid cloud proxy.
+     * Queries the default installation version of the hybrid cloud agent.
      *
+     * @param request - DescribeDefaultProxyInstallVersionRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeDefaultProxyInstallVersionResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeDefaultProxyInstallVersionRequest $request
+     * @param RuntimeOptions                            $runtime
      *
      * @return DescribeDefaultProxyInstallVersionResponse
      */
-    public function describeDefaultProxyInstallVersionWithOptions($runtime)
+    public function describeDefaultProxyInstallVersionWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeDefaultProxyInstallVersion',
             'version' => '2018-12-03',
@@ -19674,17 +20298,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the default installation version of the hybrid cloud proxy.
+     * Queries the default installation version of the hybrid cloud agent.
+     *
+     * @param request - DescribeDefaultProxyInstallVersionRequest
      *
      * @returns DescribeDefaultProxyInstallVersionResponse
      *
+     * @param DescribeDefaultProxyInstallVersionRequest $request
+     *
      * @return DescribeDefaultProxyInstallVersionResponse
      */
-    public function describeDefaultProxyInstallVersion()
+    public function describeDefaultProxyInstallVersion($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeDefaultProxyInstallVersionWithOptions($runtime);
+        return $this->describeDefaultProxyInstallVersionWithOptions($request, $runtime);
     }
 
     /**
@@ -19753,7 +20381,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of your domain name assets.
+     * Queries the number of domain name assets.
      *
      * @param request - DescribeDomainCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19792,7 +20420,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of your domain name assets.
+     * Queries the number of domain name assets.
      *
      * @param request - DescribeDomainCountRequest
      *
@@ -19810,7 +20438,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of your domain name assets.
+     * Queries the details of your domain assets.
+     *
+     * @remarks
+     * DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。
      *
      * @param request - DescribeDomainDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19853,7 +20484,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of your domain name assets.
+     * Queries the details of your domain assets.
+     *
+     * @remarks
+     * DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。
      *
      * @param request - DescribeDomainDetailRequest
      *
@@ -19871,7 +20505,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries information about your domain name assets.
+     * Queries the information about your domain name assets.
      *
      * @param request - DescribeDomainListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19926,7 +20560,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries information about your domain name assets.
+     * Queries the information about your domain name assets.
      *
      * @param request - DescribeDomainListRequest
      *
@@ -20009,7 +20643,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries websites with risks and their associated security information from the website security report, including the number of vulnerabilities and alerts.
+     * Queries the websites with risks in the website security report and their associated security information, including the number of vulnerabilities and alerts.
      *
      * @param request - DescribeDomainSecureRiskListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20056,7 +20690,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries websites with risks and their associated security information from the website security report, including the number of vulnerabilities and alerts.
+     * Queries the websites with risks in the website security report and their associated security information, including the number of vulnerabilities and alerts.
      *
      * @param request - DescribeDomainSecureRiskListRequest
      *
@@ -20139,7 +20773,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics of a website security report, including the number of websites and security events.
+     * Queries the statistical data of website security reports, including the number of websites and security events.
      *
      * @param request - DescribeDomainSecureStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20182,7 +20816,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics of a website security report, including the number of websites and security events.
+     * Queries the statistical data of website security reports, including the number of websites and security events.
      *
      * @param request - DescribeDomainSecureStatisticsRequest
      *
@@ -20200,7 +20834,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the security suggestions in a website security report.
+     * Queries the security recommendations in the website security report.
      *
      * @param request - DescribeDomainSecureSuggestsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20243,7 +20877,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the security suggestions in a website security report.
+     * Queries the security recommendations in the website security report.
      *
      * @param request - DescribeDomainSecureSuggestsRequest
      *
@@ -20261,7 +20895,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the vulnerability list in a website security report.
+     * Queries the list of vulnerabilities in the website security report.
      *
      * @param request - DescribeDomainSecureVulListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20312,7 +20946,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the vulnerability list in a website security report.
+     * Queries the list of vulnerabilities in the website security report.
      *
      * @param request - DescribeDomainSecureVulListRequest
      *
@@ -20454,19 +21088,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the emergency vulnerability user authorization agreement.
+     * Queries the user authorization agreement for urgent vulnerabilities.
      *
+     * @param request - DescribeEmgUserAgreementRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeEmgUserAgreementResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeEmgUserAgreementRequest $request
+     * @param RuntimeOptions                  $runtime
      *
      * @return DescribeEmgUserAgreementResponse
      */
-    public function describeEmgUserAgreementWithOptions($runtime)
+    public function describeEmgUserAgreementWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeEmgUserAgreement',
             'version' => '2018-12-03',
@@ -20483,17 +21127,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the emergency vulnerability user authorization agreement.
+     * Queries the user authorization agreement for urgent vulnerabilities.
+     *
+     * @param request - DescribeEmgUserAgreementRequest
      *
      * @returns DescribeEmgUserAgreementResponse
      *
+     * @param DescribeEmgUserAgreementRequest $request
+     *
      * @return DescribeEmgUserAgreementResponse
      */
-    public function describeEmgUserAgreement()
+    public function describeEmgUserAgreement($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeEmgUserAgreementWithOptions($runtime);
+        return $this->describeEmgUserAgreementWithOptions($request, $runtime);
     }
 
     /**
@@ -21152,17 +21800,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the statistics of asset exposure analysis.
      *
+     * @param request - DescribeExposedStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeExposedStatisticsResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeExposedStatisticsRequest $request
+     * @param RuntimeOptions                   $runtime
      *
      * @return DescribeExposedStatisticsResponse
      */
-    public function describeExposedStatisticsWithOptions($runtime)
+    public function describeExposedStatisticsWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeExposedStatistics',
             'version' => '2018-12-03',
@@ -21181,15 +21839,19 @@ class Sas extends OpenApiClient
     /**
      * Queries the statistics of asset exposure analysis.
      *
+     * @param request - DescribeExposedStatisticsRequest
+     *
      * @returns DescribeExposedStatisticsResponse
+     *
+     * @param DescribeExposedStatisticsRequest $request
      *
      * @return DescribeExposedStatisticsResponse
      */
-    public function describeExposedStatistics()
+    public function describeExposedStatistics($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeExposedStatisticsWithOptions($runtime);
+        return $this->describeExposedStatisticsWithOptions($request, $runtime);
     }
 
     /**
@@ -21351,19 +22013,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of vulnerability fixes used by a pay-as-you-go user.
+     * Queries the number of vulnerability fixes used by pay-as-you-go users.
      *
+     * @param request - DescribeFixUsedCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeFixUsedCountResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeFixUsedCountRequest $request
+     * @param RuntimeOptions              $runtime
      *
      * @return DescribeFixUsedCountResponse
      */
-    public function describeFixUsedCountWithOptions($runtime)
+    public function describeFixUsedCountWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeFixUsedCount',
             'version' => '2018-12-03',
@@ -21380,17 +22052,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of vulnerability fixes used by a pay-as-you-go user.
+     * Queries the number of vulnerability fixes used by pay-as-you-go users.
+     *
+     * @param request - DescribeFixUsedCountRequest
      *
      * @returns DescribeFixUsedCountResponse
      *
+     * @param DescribeFixUsedCountRequest $request
+     *
      * @return DescribeFixUsedCountResponse
      */
-    public function describeFixUsedCount()
+    public function describeFixUsedCount($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeFixUsedCountWithOptions($runtime);
+        return $this->describeFixUsedCountWithOptions($request, $runtime);
     }
 
     /**
@@ -21593,7 +22269,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of containers based on the specified group type.
+     * Queries a list of containers based on the group type.
      *
      * @param request - DescribeGroupedContainerInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21625,6 +22301,10 @@ class Sas extends OpenApiClient
             @$query['GroupField'] = $request->groupField;
         }
 
+        if (null !== $request->includeMulticloud) {
+            @$query['IncludeMulticloud'] = $request->includeMulticloud;
+        }
+
         if (null !== $request->logicalExp) {
             @$query['LogicalExp'] = $request->logicalExp;
         }
@@ -21652,7 +22332,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of containers based on the specified group type.
+     * Queries a list of containers based on the group type.
      *
      * @param request - DescribeGroupedContainerInstancesRequest
      *
@@ -22127,7 +22807,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of authorized honeypot instances.
+     * Queries the number of honeypot instance authorizations.
      *
      * @param request - DescribeHoneyPotAuthRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22166,7 +22846,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of authorized honeypot instances.
+     * Queries the number of honeypot instance authorizations.
      *
      * @param request - DescribeHoneyPotAuthRequest
      *
@@ -22184,7 +22864,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the top 5 VPCs or assets by number of security alerts.
+     * Queries the top 5 VPCs or assets ranked by the number of security alerts.
      *
      * @param request - DescribeHoneyPotSuspStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22235,7 +22915,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the top 5 VPCs or assets by number of security alerts.
+     * Queries the top 5 VPCs or assets ranked by the number of security alerts.
      *
      * @param request - DescribeHoneyPotSuspStatisticsRequest
      *
@@ -22730,6 +23410,9 @@ class Sas extends OpenApiClient
     /**
      * Queries the digest of an image.
      *
+     * @remarks
+     * Queries the digest of an image in Container Registry Enterprise Edition. Before you invoke this operation, make sure that Container Registry Enterprise Edition is activated, an Enterprise instance with an ID in the cri-xxx format is created in the target region, and an image is pushed to an image repository with an ID in the crr-xxx format under the instance. The server verifies the image by invoking the GetRepository and GetRepoTag operations of Container Registry Enterprise Edition. If the verification fails, a data not found fault is returned.
+     *
      * @param request - DescribeImageRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -22780,6 +23463,9 @@ class Sas extends OpenApiClient
 
     /**
      * Queries the digest of an image.
+     *
+     * @remarks
+     * Queries the digest of an image in Container Registry Enterprise Edition. Before you invoke this operation, make sure that Container Registry Enterprise Edition is activated, an Enterprise instance with an ID in the cri-xxx format is created in the target region, and an image is pushed to an image repository with an ID in the crr-xxx format under the instance. The server verifies the image by invoking the GetRepository and GetRepoTag operations of Container Registry Enterprise Edition. If the verification fails, a data not found fault is returned.
      *
      * @param request - DescribeImageRequest
      *
@@ -23543,19 +24229,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the scheduled image fix configuration.
+     * Queries the scheduled image repair configuration.
      *
+     * @param request - DescribeImageFixCycleConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeImageFixCycleConfigResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeImageFixCycleConfigRequest $request
+     * @param RuntimeOptions                     $runtime
      *
      * @return DescribeImageFixCycleConfigResponse
      */
-    public function describeImageFixCycleConfigWithOptions($runtime)
+    public function describeImageFixCycleConfigWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeImageFixCycleConfig',
             'version' => '2018-12-03',
@@ -23572,17 +24268,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the scheduled image fix configuration.
+     * Queries the scheduled image repair configuration.
+     *
+     * @param request - DescribeImageFixCycleConfigRequest
      *
      * @returns DescribeImageFixCycleConfigResponse
      *
+     * @param DescribeImageFixCycleConfigRequest $request
+     *
      * @return DescribeImageFixCycleConfigResponse
      */
-    public function describeImageFixCycleConfig()
+    public function describeImageFixCycleConfig($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeImageFixCycleConfigWithOptions($runtime);
+        return $this->describeImageFixCycleConfigWithOptions($request, $runtime);
     }
 
     /**
@@ -23869,7 +24569,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of image information.
+     * Retrieves a list of images.
      *
      * @param request - DescribeImageInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23924,7 +24624,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of image information.
+     * Retrieves a list of images.
      *
      * @param request - DescribeImageInstancesRequest
      *
@@ -24527,19 +25227,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of images that have security risk alerts, including vulnerabilities, baselines, and malicious sample risks.
+     * Queries the number of images that have security risk alerts, including vulnerability, baseline, and malicious sample risks.
      *
+     * @param request - DescribeImageRiskLevelStatisticRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeImageRiskLevelStatisticResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeImageRiskLevelStatisticRequest $request
+     * @param RuntimeOptions                         $runtime
      *
      * @return DescribeImageRiskLevelStatisticResponse
      */
-    public function describeImageRiskLevelStatisticWithOptions($runtime)
+    public function describeImageRiskLevelStatisticWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeImageRiskLevelStatistic',
             'version' => '2018-12-03',
@@ -24556,33 +25266,47 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of images that have security risk alerts, including vulnerabilities, baselines, and malicious sample risks.
+     * Queries the number of images that have security risk alerts, including vulnerability, baseline, and malicious sample risks.
+     *
+     * @param request - DescribeImageRiskLevelStatisticRequest
      *
      * @returns DescribeImageRiskLevelStatisticResponse
      *
+     * @param DescribeImageRiskLevelStatisticRequest $request
+     *
      * @return DescribeImageRiskLevelStatisticResponse
      */
-    public function describeImageRiskLevelStatistic()
+    public function describeImageRiskLevelStatistic($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeImageRiskLevelStatisticWithOptions($runtime);
+        return $this->describeImageRiskLevelStatisticWithOptions($request, $runtime);
     }
 
     /**
      * Queries the authorization quota information for image security scanning.
      *
+     * @param request - DescribeImageScanAuthCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeImageScanAuthCountResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeImageScanAuthCountRequest $request
+     * @param RuntimeOptions                    $runtime
      *
      * @return DescribeImageScanAuthCountResponse
      */
-    public function describeImageScanAuthCountWithOptions($runtime)
+    public function describeImageScanAuthCountWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeImageScanAuthCount',
             'version' => '2018-12-03',
@@ -24601,15 +25325,19 @@ class Sas extends OpenApiClient
     /**
      * Queries the authorization quota information for image security scanning.
      *
+     * @param request - DescribeImageScanAuthCountRequest
+     *
      * @returns DescribeImageScanAuthCountResponse
+     *
+     * @param DescribeImageScanAuthCountRequest $request
      *
      * @return DescribeImageScanAuthCountResponse
      */
-    public function describeImageScanAuthCount()
+    public function describeImageScanAuthCount($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeImageScanAuthCountWithOptions($runtime);
+        return $this->describeImageScanAuthCountWithOptions($request, $runtime);
     }
 
     /**
@@ -24884,23 +25612,33 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the risk statistics information of container image assets.
+     * Invokes the DescribeImageStatistics operation to query the risk statistics information for container image assets.
      *
      * @remarks
-     * Security Center supports scanning container images only in **Enterprise instances** of Container Registry for security risks and provides statistics.
-     * > Security Center does not support scanning container images in **default instances** of Container Registry for security risks and does not provide statistics for **default instances**.
+     * Security Center only supports scanning container images in **Enterprise Edition instances** of Container Registry for security risks and providing statistical data.
+     * > Security Center does not support scanning container images in **Enterprise instances** of Container Registry for security risks, and does not provide statistical data for **Enterprise instances**.
      *
+     * @param request - DescribeImageStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeImageStatisticsResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeImageStatisticsRequest $request
+     * @param RuntimeOptions                 $runtime
      *
      * @return DescribeImageStatisticsResponse
      */
-    public function describeImageStatisticsWithOptions($runtime)
+    public function describeImageStatisticsWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeImageStatistics',
             'version' => '2018-12-03',
@@ -24917,21 +25655,25 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the risk statistics information of container image assets.
+     * Invokes the DescribeImageStatistics operation to query the risk statistics information for container image assets.
      *
      * @remarks
-     * Security Center supports scanning container images only in **Enterprise instances** of Container Registry for security risks and provides statistics.
-     * > Security Center does not support scanning container images in **default instances** of Container Registry for security risks and does not provide statistics for **default instances**.
+     * Security Center only supports scanning container images in **Enterprise Edition instances** of Container Registry for security risks and providing statistical data.
+     * > Security Center does not support scanning container images in **Enterprise instances** of Container Registry for security risks, and does not provide statistical data for **Enterprise instances**.
+     *
+     * @param request - DescribeImageStatisticsRequest
      *
      * @returns DescribeImageStatisticsResponse
      *
+     * @param DescribeImageStatisticsRequest $request
+     *
      * @return DescribeImageStatisticsResponse
      */
-    public function describeImageStatistics()
+    public function describeImageStatistics($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeImageStatisticsWithOptions($runtime);
+        return $this->describeImageStatisticsWithOptions($request, $runtime);
     }
 
     /**
@@ -25258,17 +26000,27 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the installation verification key for the agent client installation command.
      *
+     * @param request - DescribeInstallCodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeInstallCodeResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeInstallCodeRequest $request
+     * @param RuntimeOptions             $runtime
      *
      * @return DescribeInstallCodeResponse
      */
-    public function describeInstallCodeWithOptions($runtime)
+    public function describeInstallCodeWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeInstallCode',
             'version' => '2018-12-03',
@@ -25287,36 +26039,50 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the installation verification key for the agent client installation command.
      *
+     * @param request - DescribeInstallCodeRequest
+     *
      * @returns DescribeInstallCodeResponse
+     *
+     * @param DescribeInstallCodeRequest $request
      *
      * @return DescribeInstallCodeResponse
      */
-    public function describeInstallCode()
+    public function describeInstallCode($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeInstallCodeWithOptions($runtime);
+        return $this->describeInstallCodeWithOptions($request, $runtime);
     }
 
     /**
-     * Queries the list of installation commands for manually installing the Security Center agent.
+     * Queries the installation commands for manually installing the Security Center agent.
      *
      * @remarks
-     * This operation queries the installation commands used to manually install the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+     * This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
      * ### QPS limits
-     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
      *
+     * @param request - DescribeInstallCodesRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeInstallCodesResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeInstallCodesRequest $request
+     * @param RuntimeOptions              $runtime
      *
      * @return DescribeInstallCodesResponse
      */
-    public function describeInstallCodesWithOptions($runtime)
+    public function describeInstallCodesWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeInstallCodes',
             'version' => '2018-12-03',
@@ -25333,22 +26099,26 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of installation commands for manually installing the Security Center agent.
+     * Queries the installation commands for manually installing the Security Center agent.
      *
      * @remarks
-     * This operation queries the installation commands used to manually install the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+     * This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
      * ### QPS limits
-     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+     *
+     * @param request - DescribeInstallCodesRequest
      *
      * @returns DescribeInstallCodesResponse
      *
+     * @param DescribeInstallCodesRequest $request
+     *
      * @return DescribeInstallCodesResponse
      */
-    public function describeInstallCodes()
+    public function describeInstallCodes($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeInstallCodesWithOptions($runtime);
+        return $this->describeInstallCodesWithOptions($request, $runtime);
     }
 
     /**
@@ -25612,19 +26382,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the progress of the most recent virus scan task.
+     * Queries the progress of the latest virus scan task.
      *
+     * @param request - DescribeLatestScanTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeLatestScanTaskResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeLatestScanTaskRequest $request
+     * @param RuntimeOptions                $runtime
      *
      * @return DescribeLatestScanTaskResponse
      */
-    public function describeLatestScanTaskWithOptions($runtime)
+    public function describeLatestScanTaskWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeLatestScanTask',
             'version' => '2018-12-03',
@@ -25641,17 +26421,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the progress of the most recent virus scan task.
+     * Queries the progress of the latest virus scan task.
+     *
+     * @param request - DescribeLatestScanTaskRequest
      *
      * @returns DescribeLatestScanTaskResponse
      *
+     * @param DescribeLatestScanTaskRequest $request
+     *
      * @return DescribeLatestScanTaskResponse
      */
-    public function describeLatestScanTask()
+    public function describeLatestScanTask($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeLatestScanTaskWithOptions($runtime);
+        return $this->describeLatestScanTaskWithOptions($request, $runtime);
     }
 
     /**
@@ -25742,6 +26526,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->from) {
             @$query['From'] = $request->from;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -25850,19 +26638,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the alerting status for unapproved logon IP addresses, unapproved logon time ranges, or unapproved logon accounts.
+     * Queries the alert switch information for unusual logon IP addresses, unusual logon times, and unusual logon accounts.
      *
+     * @param request - DescribeLoginSwitchConfigsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeLoginSwitchConfigsResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeLoginSwitchConfigsRequest $request
+     * @param RuntimeOptions                    $runtime
      *
      * @return DescribeLoginSwitchConfigsResponse
      */
-    public function describeLoginSwitchConfigsWithOptions($runtime)
+    public function describeLoginSwitchConfigsWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeLoginSwitchConfigs',
             'version' => '2018-12-03',
@@ -25879,17 +26677,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the alerting status for unapproved logon IP addresses, unapproved logon time ranges, or unapproved logon accounts.
+     * Queries the alert switch information for unusual logon IP addresses, unusual logon times, and unusual logon accounts.
+     *
+     * @param request - DescribeLoginSwitchConfigsRequest
      *
      * @returns DescribeLoginSwitchConfigsResponse
      *
+     * @param DescribeLoginSwitchConfigsRequest $request
+     *
      * @return DescribeLoginSwitchConfigsResponse
      */
-    public function describeLoginSwitchConfigs()
+    public function describeLoginSwitchConfigs($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeLoginSwitchConfigsWithOptions($runtime);
+        return $this->describeLoginSwitchConfigsWithOptions($request, $runtime);
     }
 
     /**
@@ -26078,17 +26880,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the settings of the Asset Fingerprints module.
      *
+     * @param request - DescribeModuleConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeModuleConfigResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeModuleConfigRequest $request
+     * @param RuntimeOptions              $runtime
      *
      * @return DescribeModuleConfigResponse
      */
-    public function describeModuleConfigWithOptions($runtime)
+    public function describeModuleConfigWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeModuleConfig',
             'version' => '2018-12-03',
@@ -26107,34 +26919,48 @@ class Sas extends OpenApiClient
     /**
      * Queries the settings of the Asset Fingerprints module.
      *
+     * @param request - DescribeModuleConfigRequest
+     *
      * @returns DescribeModuleConfigResponse
+     *
+     * @param DescribeModuleConfigRequest $request
      *
      * @return DescribeModuleConfigResponse
      */
-    public function describeModuleConfig()
+    public function describeModuleConfig($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeModuleConfigWithOptions($runtime);
+        return $this->describeModuleConfigWithOptions($request, $runtime);
     }
 
     /**
      * Queries the list of monitored accounts for multi-account management.
      *
      * @remarks
-     * The caller must be a resource directory management account or a Security Center delegated administrator account. Before invoking this operation, verify the role of the current account in the resource directory. Member accounts must be configured as delegated administrators by the management account before they can execute management operations.
+     * The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.
      *
+     * @param request - DescribeMonitorAccountsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeMonitorAccountsResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeMonitorAccountsRequest $request
+     * @param RuntimeOptions                 $runtime
      *
      * @return DescribeMonitorAccountsResponse
      */
-    public function describeMonitorAccountsWithOptions($runtime)
+    public function describeMonitorAccountsWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeMonitorAccounts',
             'version' => '2018-12-03',
@@ -26154,17 +26980,21 @@ class Sas extends OpenApiClient
      * Queries the list of monitored accounts for multi-account management.
      *
      * @remarks
-     * The caller must be a resource directory management account or a Security Center delegated administrator account. Before invoking this operation, verify the role of the current account in the resource directory. Member accounts must be configured as delegated administrators by the management account before they can execute management operations.
+     * The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.
+     *
+     * @param request - DescribeMonitorAccountsRequest
      *
      * @returns DescribeMonitorAccountsResponse
      *
+     * @param DescribeMonitorAccountsRequest $request
+     *
      * @return DescribeMonitorAccountsResponse
      */
-    public function describeMonitorAccounts()
+    public function describeMonitorAccounts($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeMonitorAccountsWithOptions($runtime);
+        return $this->describeMonitorAccountsWithOptions($request, $runtime);
     }
 
     /**
@@ -26490,6 +27320,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->rootTaskId) {
@@ -27262,7 +28096,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of the middleware list on the Asset Fingerprints investigation page.
+     * Queries the details of the middleware list on the asset fingerprints investigation page.
      *
      * @param request - DescribePropertyScaDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -27393,7 +28227,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of the middleware list on the Asset Fingerprints investigation page.
+     * Queries the details of the middleware list on the asset fingerprints investigation page.
      *
      * @param request - DescribePropertyScaDetailRequest
      *
@@ -27800,7 +28634,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries middleware types.
+     * Queries the middleware types for Asset Fingerprints.
      *
      * @param request - DescribePropertyTypeScaItemRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -27847,7 +28681,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries middleware types.
+     * Queries the middleware types for Asset Fingerprints.
      *
      * @param request - DescribePropertyTypeScaItemRequest
      *
@@ -27928,7 +28762,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the asset fingerprint information of server accounts.
+     * Queries the fingerprint information of account assets on a server.
      *
      * @param request - DescribePropertyUserDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -28011,7 +28845,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the asset fingerprint information of server accounts.
+     * Queries the fingerprint information of account assets on a server.
      *
      * @param request - DescribePropertyUserDetailRequest
      *
@@ -28523,10 +29357,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the check results of cloud service configurations by check item type or name.
+     * Queries the check results of check items. You can perform a filtered query by category or name.
      *
      * @remarks
-     * This operation is phased out. You can use the [ListCheckResult](~~ListCheckResult~~) operation.
+     * This API operation is deprecated. Use the upgraded operation [ListCheckResult](~~ListCheckResult~~) instead.
      *
      * @deprecated OpenAPI DescribeRiskCheckResult is deprecated
      *
@@ -28612,10 +29446,10 @@ class Sas extends OpenApiClient
 
     // Deprecated
     /**
-     * Queries the check results of cloud service configurations by check item type or name.
+     * Queries the check results of check items. You can perform a filtered query by category or name.
      *
      * @remarks
-     * This operation is phased out. You can use the [ListCheckResult](~~ListCheckResult~~) operation.
+     * This API operation is deprecated. Use the upgraded operation [ListCheckResult](~~ListCheckResult~~) instead.
      *
      * @deprecated OpenAPI DescribeRiskCheckResult is deprecated
      *
@@ -28638,7 +29472,7 @@ class Sas extends OpenApiClient
      * Queries the summary of cloud service configuration check results, including the number of risk items, risk rate, number of affected assets, check time, and statistics by type.
      *
      * @remarks
-     * This operation is deprecated. Use the GetCheckSummary operation instead.
+     * This API operation is deprecated. Use the upgraded GetCheckSummary operation instead.
      *
      * @deprecated OpenAPI DescribeRiskCheckSummary is deprecated
      *
@@ -28695,7 +29529,7 @@ class Sas extends OpenApiClient
      * Queries the summary of cloud service configuration check results, including the number of risk items, risk rate, number of affected assets, check time, and statistics by type.
      *
      * @remarks
-     * This operation is deprecated. Use the GetCheckSummary operation instead.
+     * This API operation is deprecated. Use the upgraded GetCheckSummary operation instead.
      *
      * @deprecated OpenAPI DescribeRiskCheckSummary is deprecated
      *
@@ -30043,7 +30877,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the execution results of the playbook corresponding to a policy in Task Center.
+     * Retrieves the execution results of the playbook corresponding to the policy in the task center.
      *
      * @remarks
      * Only the Enterprise and Ultimate editions of Security Center support this API operation.
@@ -30093,7 +30927,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the execution results of the playbook corresponding to a policy in Task Center.
+     * Retrieves the execution results of the playbook corresponding to the policy in the task center.
      *
      * @remarks
      * Only the Enterprise and Ultimate editions of Security Center support this API operation.
@@ -30370,10 +31204,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the execution results of a policy task in the task center.
+     * Queries the execution results of strategy tasks in the task center.
      *
      * @remarks
-     * Only the Enterprise and Ultimate editions of Security Center support this API call. Other editions are not supported.
+     * Only the Enterprise and Ultimate editions of Security Center support this API operation.
      *
      * @param request - DescribeSoarStrategyTaskResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -30408,10 +31242,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the execution results of a policy task in the task center.
+     * Queries the execution results of strategy tasks in the task center.
      *
      * @remarks
-     * Only the Enterprise and Ultimate editions of Security Center support this API call. Other editions are not supported.
+     * Only the Enterprise and Ultimate editions of Security Center support this API operation.
      *
      * @param request - DescribeSoarStrategyTaskResultRequest
      *
@@ -30563,7 +31397,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries baseline check policies.
+     * Queries baseline check strategies.
      *
      * @param request - DescribeStrategyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -30614,7 +31448,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries baseline check policies.
+     * Queries baseline check strategies.
      *
      * @param request - DescribeStrategyRequest
      *
@@ -30632,7 +31466,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a baseline check policy.
+     * Retrieves the details of a baseline policy.
      *
      * @param request - DescribeStrategyDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -30679,7 +31513,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a baseline check policy.
+     * Retrieves the details of a baseline policy.
      *
      * @param request - DescribeStrategyDetailRequest
      *
@@ -30947,17 +31781,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the discovery time of the latest system vulnerability.
      *
+     * @param request - DescribeSupervisonInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeSupervisonInfoResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeSupervisonInfoRequest $request
+     * @param RuntimeOptions                $runtime
      *
      * @return DescribeSupervisonInfoResponse
      */
-    public function describeSupervisonInfoWithOptions($runtime)
+    public function describeSupervisonInfoWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeSupervisonInfo',
             'version' => '2018-12-03',
@@ -30976,31 +31820,45 @@ class Sas extends OpenApiClient
     /**
      * Queries the discovery time of the latest system vulnerability.
      *
+     * @param request - DescribeSupervisonInfoRequest
+     *
      * @returns DescribeSupervisonInfoResponse
+     *
+     * @param DescribeSupervisonInfoRequest $request
      *
      * @return DescribeSupervisonInfoResponse
      */
-    public function describeSupervisonInfo()
+    public function describeSupervisonInfo($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeSupervisonInfoWithOptions($runtime);
+        return $this->describeSupervisonInfoWithOptions($request, $runtime);
     }
 
     /**
      * Queries the regions supported by anti-ransomware.
      *
+     * @param request - DescribeSupportRegionRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeSupportRegionResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeSupportRegionRequest $request
+     * @param RuntimeOptions               $runtime
      *
      * @return DescribeSupportRegionResponse
      */
-    public function describeSupportRegionWithOptions($runtime)
+    public function describeSupportRegionWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeSupportRegion',
             'version' => '2018-12-03',
@@ -31019,15 +31877,19 @@ class Sas extends OpenApiClient
     /**
      * Queries the regions supported by anti-ransomware.
      *
+     * @param request - DescribeSupportRegionRequest
+     *
      * @returns DescribeSupportRegionResponse
+     *
+     * @param DescribeSupportRegionRequest $request
      *
      * @return DescribeSupportRegionResponse
      */
-    public function describeSupportRegion()
+    public function describeSupportRegion($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeSupportRegionWithOptions($runtime);
+        return $this->describeSupportRegionWithOptions($request, $runtime);
     }
 
     /**
@@ -31536,6 +32398,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -31583,17 +32449,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the statistics on security alert events.
      *
+     * @param request - DescribeSuspiciousSecurityEventyStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeSuspiciousSecurityEventyStatisticsResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeSuspiciousSecurityEventyStatisticsRequest $request
+     * @param RuntimeOptions                                    $runtime
      *
      * @return DescribeSuspiciousSecurityEventyStatisticsResponse
      */
-    public function describeSuspiciousSecurityEventyStatisticsWithOptions($runtime)
+    public function describeSuspiciousSecurityEventyStatisticsWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeSuspiciousSecurityEventyStatistics',
             'version' => '2018-12-03',
@@ -31612,19 +32488,23 @@ class Sas extends OpenApiClient
     /**
      * Queries the statistics on security alert events.
      *
+     * @param request - DescribeSuspiciousSecurityEventyStatisticsRequest
+     *
      * @returns DescribeSuspiciousSecurityEventyStatisticsResponse
+     *
+     * @param DescribeSuspiciousSecurityEventyStatisticsRequest $request
      *
      * @return DescribeSuspiciousSecurityEventyStatisticsResponse
      */
-    public function describeSuspiciousSecurityEventyStatistics()
+    public function describeSuspiciousSecurityEventyStatistics($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeSuspiciousSecurityEventyStatisticsWithOptions($runtime);
+        return $this->describeSuspiciousSecurityEventyStatisticsWithOptions($request, $runtime);
     }
 
     /**
-     * Queries the UUIDs of assets for which proactive defense is enabled based on the defense type.
+     * Queries the UUIDs of assets for which proactive defense is effective based on the defense type.
      *
      * @param request - DescribeSuspiciousUUIDConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -31640,6 +32520,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->type) {
             @$query['Type'] = $request->type;
         }
@@ -31663,7 +32547,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the UUIDs of assets for which proactive defense is enabled based on the defense type.
+     * Queries the UUIDs of assets for which proactive defense is effective based on the defense type.
      *
      * @param request - DescribeSuspiciousUUIDConfigRequest
      *
@@ -32014,7 +32898,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the tracing information of a security alert.
+     * Queries the tracing information of security alerts.
      *
      * @param request - DescribeTraceInfoDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -32077,7 +32961,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the tracing information of a security alert.
+     * Queries the tracing information of security alerts.
      *
      * @param request - DescribeTraceInfoDetailRequest
      *
@@ -32379,19 +33263,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics information of anti-ransomware backup for databases.
+     * Queries the statistics information on database anti-ransomware backups.
      *
+     * @param request - DescribeUniBackupStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeUniBackupStatisticsResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeUniBackupStatisticsRequest $request
+     * @param RuntimeOptions                     $runtime
      *
      * @return DescribeUniBackupStatisticsResponse
      */
-    public function describeUniBackupStatisticsWithOptions($runtime)
+    public function describeUniBackupStatisticsWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeUniBackupStatistics',
             'version' => '2018-12-03',
@@ -32408,17 +33302,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics information of anti-ransomware backup for databases.
+     * Queries the statistics information on database anti-ransomware backups.
+     *
+     * @param request - DescribeUniBackupStatisticsRequest
      *
      * @returns DescribeUniBackupStatisticsResponse
      *
+     * @param DescribeUniBackupStatisticsRequest $request
+     *
      * @return DescribeUniBackupStatisticsResponse
      */
-    public function describeUniBackupStatistics()
+    public function describeUniBackupStatistics($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeUniBackupStatisticsWithOptions($runtime);
+        return $this->describeUniBackupStatisticsWithOptions($request, $runtime);
     }
 
     /**
@@ -32491,19 +33389,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the region that is supported by anti-ransomware for databases.
+     * Queries the regions supported by database anti-ransomware.
      *
+     * @param request - DescribeUniSupportRegionRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeUniSupportRegionResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeUniSupportRegionRequest $request
+     * @param RuntimeOptions                  $runtime
      *
      * @return DescribeUniSupportRegionResponse
      */
-    public function describeUniSupportRegionWithOptions($runtime)
+    public function describeUniSupportRegionWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeUniSupportRegion',
             'version' => '2018-12-03',
@@ -32520,33 +33428,47 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the region that is supported by anti-ransomware for databases.
+     * Queries the regions supported by database anti-ransomware.
+     *
+     * @param request - DescribeUniSupportRegionRequest
      *
      * @returns DescribeUniSupportRegionResponse
      *
+     * @param DescribeUniSupportRegionRequest $request
+     *
      * @return DescribeUniSupportRegionResponse
      */
-    public function describeUniSupportRegion()
+    public function describeUniSupportRegion($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeUniSupportRegionWithOptions($runtime);
+        return $this->describeUniSupportRegionWithOptions($request, $runtime);
     }
 
     /**
-     * Queries the servers that have the anti-ransomware backup policy enabled.
+     * Queries servers that have the anti-ransomware backup policy enabled.
      *
+     * @param request - DescribeUserBackupMachinesRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeUserBackupMachinesResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeUserBackupMachinesRequest $request
+     * @param RuntimeOptions                    $runtime
      *
      * @return DescribeUserBackupMachinesResponse
      */
-    public function describeUserBackupMachinesWithOptions($runtime)
+    public function describeUserBackupMachinesWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeUserBackupMachines',
             'version' => '2018-12-03',
@@ -32563,17 +33485,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the servers that have the anti-ransomware backup policy enabled.
+     * Queries servers that have the anti-ransomware backup policy enabled.
+     *
+     * @param request - DescribeUserBackupMachinesRequest
      *
      * @returns DescribeUserBackupMachinesResponse
      *
+     * @param DescribeUserBackupMachinesRequest $request
+     *
      * @return DescribeUserBackupMachinesResponse
      */
-    public function describeUserBackupMachines()
+    public function describeUserBackupMachines($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeUserBackupMachinesWithOptions($runtime);
+        return $this->describeUserBackupMachinesWithOptions($request, $runtime);
     }
 
     /**
@@ -32699,7 +33625,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries vulnerability count statistics by UUID.
+     * Queries the statistics on the number of vulnerabilities by UUID.
      *
      * @param request - DescribeUuidVulNumClassifyStatisticRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -32742,7 +33668,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries vulnerability count statistics by UUID.
+     * Queries the statistics on the number of vulnerabilities by UUID.
      *
      * @param request - DescribeUuidVulNumClassifyStatisticRequest
      *
@@ -32877,19 +33803,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the supported vendor information for Security Center.
+     * Retrieves the information about service providers supported by Security Center.
      *
+     * @param request - DescribeVendorListRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeVendorListResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeVendorListRequest $request
+     * @param RuntimeOptions            $runtime
      *
      * @return DescribeVendorListResponse
      */
-    public function describeVendorListWithOptions($runtime)
+    public function describeVendorListWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeVendorList',
             'version' => '2018-12-03',
@@ -32906,17 +33842,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the supported vendor information for Security Center.
+     * Retrieves the information about service providers supported by Security Center.
+     *
+     * @param request - DescribeVendorListRequest
      *
      * @returns DescribeVendorListResponse
      *
+     * @param DescribeVendorListRequest $request
+     *
      * @return DescribeVendorListResponse
      */
-    public function describeVendorList()
+    public function describeVendorList($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeVendorListWithOptions($runtime);
+        return $this->describeVendorListWithOptions($request, $runtime);
     }
 
     /**
@@ -33099,10 +34039,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of VPC honeypot probes.
+     * Queries the list of honeypot probes in VPCs.
      *
      * @remarks
-     * If you specify only the Action parameter without specifying any other request parameters, Security Center returns the list of all VPCs regardless of whether honeypot instances are created in the VPCs.
+     * If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.
      *
      * @param request - DescribeVpcHoneyPotListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -33161,10 +34101,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of VPC honeypot probes.
+     * Queries the list of honeypot probes in VPCs.
      *
      * @remarks
-     * If you specify only the Action parameter without specifying any other request parameters, Security Center returns the list of all VPCs regardless of whether honeypot instances are created in the VPCs.
+     * If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.
      *
      * @param request - DescribeVpcHoneyPotListRequest
      *
@@ -33182,19 +34122,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the information about virtual private clouds (VPCs).
+     * Queries the list of VPCs protected by Security Center.
      *
+     * @param request - DescribeVpcListRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeVpcListResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeVpcListRequest $request
+     * @param RuntimeOptions         $runtime
      *
      * @return DescribeVpcListResponse
      */
-    public function describeVpcListWithOptions($runtime)
+    public function describeVpcListWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeVpcList',
             'version' => '2018-12-03',
@@ -33211,17 +34161,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the information about virtual private clouds (VPCs).
+     * Queries the list of VPCs protected by Security Center.
+     *
+     * @param request - DescribeVpcListRequest
      *
      * @returns DescribeVpcListResponse
      *
+     * @param DescribeVpcListRequest $request
+     *
      * @return DescribeVpcListResponse
      */
-    public function describeVpcList()
+    public function describeVpcList($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeVpcListWithOptions($runtime);
+        return $this->describeVpcListWithOptions($request, $runtime);
     }
 
     /**
@@ -33552,19 +34506,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics of vulnerability fixes.
+     * Retrieves vulnerability fix statistics.
      *
+     * @param request - DescribeVulFixStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeVulFixStatisticsResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeVulFixStatisticsRequest $request
+     * @param RuntimeOptions                  $runtime
      *
      * @return DescribeVulFixStatisticsResponse
      */
-    public function describeVulFixStatisticsWithOptions($runtime)
+    public function describeVulFixStatisticsWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeVulFixStatistics',
             'version' => '2018-12-03',
@@ -33581,17 +34545,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics of vulnerability fixes.
+     * Retrieves vulnerability fix statistics.
+     *
+     * @param request - DescribeVulFixStatisticsRequest
      *
      * @returns DescribeVulFixStatisticsResponse
      *
+     * @param DescribeVulFixStatisticsRequest $request
+     *
      * @return DescribeVulFixStatisticsResponse
      */
-    public function describeVulFixStatistics()
+    public function describeVulFixStatistics($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeVulFixStatisticsWithOptions($runtime);
+        return $this->describeVulFixStatisticsWithOptions($request, $runtime);
     }
 
     /**
@@ -33811,17 +34779,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the statistics of vulnerabilities in Security Center.
      *
+     * @param request - DescribeVulMetaCountStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeVulMetaCountStatisticsResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeVulMetaCountStatisticsRequest $request
+     * @param RuntimeOptions                        $runtime
      *
      * @return DescribeVulMetaCountStatisticsResponse
      */
-    public function describeVulMetaCountStatisticsWithOptions($runtime)
+    public function describeVulMetaCountStatisticsWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeVulMetaCountStatistics',
             'version' => '2018-12-03',
@@ -33840,15 +34818,19 @@ class Sas extends OpenApiClient
     /**
      * Queries the statistics of vulnerabilities in Security Center.
      *
+     * @param request - DescribeVulMetaCountStatisticsRequest
+     *
      * @returns DescribeVulMetaCountStatisticsResponse
+     *
+     * @param DescribeVulMetaCountStatisticsRequest $request
      *
      * @return DescribeVulMetaCountStatisticsResponse
      */
-    public function describeVulMetaCountStatistics()
+    public function describeVulMetaCountStatistics($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeVulMetaCountStatisticsWithOptions($runtime);
+        return $this->describeVulMetaCountStatisticsWithOptions($request, $runtime);
     }
 
     /**
@@ -34416,19 +35398,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the types of files that are excluded from web tamper proofing.
+     * Queries the excluded file types.
      *
+     * @param request - DescribeWebLockExclusiveFileTypeRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeWebLockExclusiveFileTypeResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeWebLockExclusiveFileTypeRequest $request
+     * @param RuntimeOptions                          $runtime
      *
      * @return DescribeWebLockExclusiveFileTypeResponse
      */
-    public function describeWebLockExclusiveFileTypeWithOptions($runtime)
+    public function describeWebLockExclusiveFileTypeWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeWebLockExclusiveFileType',
             'version' => '2018-12-03',
@@ -34445,17 +35437,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the types of files that are excluded from web tamper proofing.
+     * Queries the excluded file types.
+     *
+     * @param request - DescribeWebLockExclusiveFileTypeRequest
      *
      * @returns DescribeWebLockExclusiveFileTypeResponse
      *
+     * @param DescribeWebLockExclusiveFileTypeRequest $request
+     *
      * @return DescribeWebLockExclusiveFileTypeResponse
      */
-    public function describeWebLockExclusiveFileType()
+    public function describeWebLockExclusiveFileType($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeWebLockExclusiveFileTypeWithOptions($runtime);
+        return $this->describeWebLockExclusiveFileTypeWithOptions($request, $runtime);
     }
 
     /**
@@ -34601,19 +35597,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the summary of WebLock file types.
+     * Queries the WebLock file type summary.
      *
+     * @param request - DescribeWebLockFileTypeSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeWebLockFileTypeSummaryResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeWebLockFileTypeSummaryRequest $request
+     * @param RuntimeOptions                        $runtime
      *
      * @return DescribeWebLockFileTypeSummaryResponse
      */
-    public function describeWebLockFileTypeSummaryWithOptions($runtime)
+    public function describeWebLockFileTypeSummaryWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeWebLockFileTypeSummary',
             'version' => '2018-12-03',
@@ -34630,33 +35636,47 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the summary of WebLock file types.
+     * Queries the WebLock file type summary.
+     *
+     * @param request - DescribeWebLockFileTypeSummaryRequest
      *
      * @returns DescribeWebLockFileTypeSummaryResponse
      *
+     * @param DescribeWebLockFileTypeSummaryRequest $request
+     *
      * @return DescribeWebLockFileTypeSummaryResponse
      */
-    public function describeWebLockFileTypeSummary()
+    public function describeWebLockFileTypeSummary($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeWebLockFileTypeSummaryWithOptions($runtime);
+        return $this->describeWebLockFileTypeSummaryWithOptions($request, $runtime);
     }
 
     /**
-     * Queries the file types supported by tamper-proofing protection.
+     * Queries the file types protected by tamper-proofing.
      *
+     * @param request - DescribeWebLockInclusiveFileTypeRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeWebLockInclusiveFileTypeResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeWebLockInclusiveFileTypeRequest $request
+     * @param RuntimeOptions                          $runtime
      *
      * @return DescribeWebLockInclusiveFileTypeResponse
      */
-    public function describeWebLockInclusiveFileTypeWithOptions($runtime)
+    public function describeWebLockInclusiveFileTypeWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeWebLockInclusiveFileType',
             'version' => '2018-12-03',
@@ -34673,17 +35693,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the file types supported by tamper-proofing protection.
+     * Queries the file types protected by tamper-proofing.
+     *
+     * @param request - DescribeWebLockInclusiveFileTypeRequest
      *
      * @returns DescribeWebLockInclusiveFileTypeResponse
      *
+     * @param DescribeWebLockInclusiveFileTypeRequest $request
+     *
      * @return DescribeWebLockInclusiveFileTypeResponse
      */
-    public function describeWebLockInclusiveFileType()
+    public function describeWebLockInclusiveFileType($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeWebLockInclusiveFileTypeWithOptions($runtime);
+        return $this->describeWebLockInclusiveFileTypeWithOptions($request, $runtime);
     }
 
     /**
@@ -34882,19 +35906,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of times that the files protected by web tamper proofing are changed.
+     * Queries the statistics on modified web tamper-proofed files.
      *
+     * @param request - DescribeWebLockTotalFileChangeCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns DescribeWebLockTotalFileChangeCountResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param DescribeWebLockTotalFileChangeCountRequest $request
+     * @param RuntimeOptions                             $runtime
      *
      * @return DescribeWebLockTotalFileChangeCountResponse
      */
-    public function describeWebLockTotalFileChangeCountWithOptions($runtime)
+    public function describeWebLockTotalFileChangeCountWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'DescribeWebLockTotalFileChangeCount',
             'version' => '2018-12-03',
@@ -34911,17 +35945,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of times that the files protected by web tamper proofing are changed.
+     * Queries the statistics on modified web tamper-proofed files.
+     *
+     * @param request - DescribeWebLockTotalFileChangeCountRequest
      *
      * @returns DescribeWebLockTotalFileChangeCountResponse
      *
+     * @param DescribeWebLockTotalFileChangeCountRequest $request
+     *
      * @return DescribeWebLockTotalFileChangeCountResponse
      */
-    public function describeWebLockTotalFileChangeCount()
+    public function describeWebLockTotalFileChangeCount($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->describeWebLockTotalFileChangeCountWithOptions($runtime);
+        return $this->describeWebLockTotalFileChangeCountWithOptions($request, $runtime);
     }
 
     /**
@@ -35393,10 +36431,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics of application whitelist policy.
+     * Queries the statistics information of the application whitelist policy.
      *
      * @remarks
-     * Application whitelist is a China-site public preview feature that is no longer open for new applications. Users who have already applied for or are using this feature can call this operation as usual.
+     * The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
      *
      * @param request - DescribeWhiteListStrategyStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -35451,10 +36489,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics of application whitelist policy.
+     * Queries the statistics information of the application whitelist policy.
      *
      * @remarks
-     * Application whitelist is a China-site public preview feature that is no longer open for new applications. Users who have already applied for or are using this feature can call this operation as usual.
+     * The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
      *
      * @param request - DescribeWhiteListStrategyStatisticsRequest
      *
@@ -35472,10 +36510,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of the servers on which an application whitelist policy takes effect.
+     * Queries the number of servers to which an application whitelist policy is applied.
      *
      * @remarks
-     * The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.
+     * The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
      *
      * @param request - DescribeWhiteListStrategyUuidCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -35526,10 +36564,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of the servers on which an application whitelist policy takes effect.
+     * Queries the number of servers to which an application whitelist policy is applied.
      *
      * @remarks
-     * The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.
+     * The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
      *
      * @param request - DescribeWhiteListStrategyUuidCountRequest
      *
@@ -35548,6 +36586,9 @@ class Sas extends OpenApiClient
 
     /**
      * Tests whether DingTalk notification configurations are valid.
+     *
+     * @remarks
+     * 被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。
      *
      * @param request - DingTalkOnlineTestRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -35588,6 +36629,9 @@ class Sas extends OpenApiClient
     /**
      * Tests whether DingTalk notification configurations are valid.
      *
+     * @remarks
+     * 被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。
+     *
      * @param request - DingTalkOnlineTestRequest
      *
      * @returns DingTalkOnlineTestResponse
@@ -35605,6 +36649,9 @@ class Sas extends OpenApiClient
 
     /**
      * Disables an IP address blocking policy that is in effect.
+     *
+     * @remarks
+     * 暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。
      *
      * @param request - DisableBruteForceRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -35664,6 +36711,9 @@ class Sas extends OpenApiClient
 
     /**
      * Disables an IP address blocking policy that is in effect.
+     *
+     * @remarks
+     * 暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。
      *
      * @param request - DisableBruteForceRecordRequest
      *
@@ -35746,7 +36796,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Enables an IP address blocking policy for a specified server.
+     * Enables the blocking record for an IP address blocked due to brute-force attacks on a specific server.
+     *
+     * @remarks
+     * Brute-force blocking records are automatically generated by the system when actual brute-force attacks are detected and cannot be manually created by using the API. If DescribeBruteForceRecords returns an empty list, it indicates that the current account has no records that can be enabled.
      *
      * @param request - EnableBruteForceRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -35805,7 +36858,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Enables an IP address blocking policy for a specified server.
+     * Enables the blocking record for an IP address blocked due to brute-force attacks on a specific server.
+     *
+     * @remarks
+     * Brute-force blocking records are automatically generated by the system when actual brute-force attacks are detected and cannot be manually created by using the API. If DescribeBruteForceRecords returns an empty list, it indicates that the current account has no records that can be enabled.
      *
      * @param request - EnableBruteForceRecordRequest
      *
@@ -35823,7 +36879,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Enables a custom IP address blocking policy.
+     * Enables the recording of specific custom blocked IP addresses.
      *
      * @param request - EnableCustomBlockRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -35870,7 +36926,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Enables a custom IP address blocking policy.
+     * Enables the recording of specific custom blocked IP addresses.
      *
      * @param request - EnableCustomBlockRecordRequest
      *
@@ -35891,7 +36947,7 @@ class Sas extends OpenApiClient
      * Enables the status of a specific instance in a custom rule.
      *
      * @remarks
-     * Before calling this operation, associate the target instance with a specified blocking rule by calling [ModifyCustomBlockRecord](~~ModifyCustomBlockRecord~~). You can call [CreateCustomBlockRecord](~~CreateCustomBlockRecord~~) to create a rule, call [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) to query rules, and then perform the association and enablement operations.
+     * Before calling this operation, associate the target instance with a specified blocking rule by calling ModifyCustomBlockRecord. You can create a rule by calling CreateCustomBlockRecord and query rules by calling DescribeCustomBlockRecords before performing the association and enabling operations.
      *
      * @param request - EnableCustomInstanceBlockRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -35945,7 +37001,7 @@ class Sas extends OpenApiClient
      * Enables the status of a specific instance in a custom rule.
      *
      * @remarks
-     * Before calling this operation, associate the target instance with a specified blocking rule by calling [ModifyCustomBlockRecord](~~ModifyCustomBlockRecord~~). You can call [CreateCustomBlockRecord](~~CreateCustomBlockRecord~~) to create a rule, call [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) to query rules, and then perform the association and enablement operations.
+     * Before calling this operation, associate the target instance with a specified blocking rule by calling ModifyCustomBlockRecord. You can create a rule by calling CreateCustomBlockRecord and query rules by calling DescribeCustomBlockRecords before performing the association and enabling operations.
      *
      * @param request - EnableCustomInstanceBlockRecordRequest
      *
@@ -35963,22 +37019,32 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Enables the multi-account security management feature of Security Center.
+     * Enables the multi-account management feature of Security Center.
      *
      * @remarks
      * You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
      *
+     * @param request - EnableServiceAccessResourceDirectoryRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns EnableServiceAccessResourceDirectoryResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param EnableServiceAccessResourceDirectoryRequest $request
+     * @param RuntimeOptions                              $runtime
      *
      * @return EnableServiceAccessResourceDirectoryResponse
      */
-    public function enableServiceAccessResourceDirectoryWithOptions($runtime)
+    public function enableServiceAccessResourceDirectoryWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'EnableServiceAccessResourceDirectory',
             'version' => '2018-12-03',
@@ -35995,20 +37061,24 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Enables the multi-account security management feature of Security Center.
+     * Enables the multi-account management feature of Security Center.
      *
      * @remarks
      * You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
      *
+     * @param request - EnableServiceAccessResourceDirectoryRequest
+     *
      * @returns EnableServiceAccessResourceDirectoryResponse
+     *
+     * @param EnableServiceAccessResourceDirectoryRequest $request
      *
      * @return EnableServiceAccessResourceDirectoryResponse
      */
-    public function enableServiceAccessResourceDirectory()
+    public function enableServiceAccessResourceDirectory($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->enableServiceAccessResourceDirectoryWithOptions($runtime);
+        return $this->enableServiceAccessResourceDirectoryWithOptions($request, $runtime);
     }
 
     /**
@@ -36874,6 +37944,9 @@ class Sas extends OpenApiClient
     /**
      * Generate K8s cluster scan access configuration.
      *
+     * @remarks
+     * 调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。
+     *
      * @param request - GenerateClusterScannerWebhookYamlRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -36916,6 +37989,9 @@ class Sas extends OpenApiClient
 
     /**
      * Generate K8s cluster scan access configuration.
+     *
+     * @remarks
+     * 调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。
      *
      * @param request - GenerateClusterScannerWebhookYamlRequest
      *
@@ -37002,7 +38078,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Generates an access command for a self-managed Kubernetes cluster.
+     * Generates the access command for a self-managed Kubernetes cluster.
+     *
+     * @remarks
+     * If ClusterId is provided, the system reuses the discovered multi-cloud cluster identity of the current tenant. If ClusterId is not provided, the system generates installation information based on the original access method for self-managed clusters.
      *
      * @param request - GenerateK8sAccessInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -37042,6 +38121,10 @@ class Sas extends OpenApiClient
             @$query['AuditRegionId'] = $request->auditRegionId;
         }
 
+        if (null !== $request->clusterId) {
+            @$query['ClusterId'] = $request->clusterId;
+        }
+
         if (null !== $request->clusterName) {
             @$query['ClusterName'] = $request->clusterName;
         }
@@ -37050,12 +38133,20 @@ class Sas extends OpenApiClient
             @$query['CpuArch'] = $request->cpuArch;
         }
 
+        if (null !== $request->deploymentProfileCodes) {
+            @$query['DeploymentProfileCodes'] = $request->deploymentProfileCodes;
+        }
+
         if (null !== $request->expireDate) {
             @$query['ExpireDate'] = $request->expireDate;
         }
 
         if (null !== $request->groupId) {
             @$query['GroupId'] = $request->groupId;
+        }
+
+        if (null !== $request->installPolicyVersion) {
+            @$query['InstallPolicyVersion'] = $request->installPolicyVersion;
         }
 
         if (null !== $request->vendor) {
@@ -37081,7 +38172,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Generates an access command for a self-managed Kubernetes cluster.
+     * Generates the access command for a self-managed Kubernetes cluster.
+     *
+     * @remarks
+     * If ClusterId is provided, the system reuses the discovered multi-cloud cluster identity of the current tenant. If ClusterId is not provided, the system generates installation information based on the original access method for self-managed clusters.
      *
      * @param request - GenerateK8sAccessInfoRequest
      *
@@ -37117,6 +38211,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->param) {
             @$query['Param'] = $request->param;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->source) {
@@ -37422,10 +38520,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the agentless detection risk statistics for 1 to 100 resources in a single batch.
+     * Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.
      *
      * @remarks
-     * Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data is keyed by UUID, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
+     * Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
      *
      * @param request - GetAgentlessTaskCountBatchRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -37470,10 +38568,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the agentless detection risk statistics for 1 to 100 resources in a single batch.
+     * Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.
      *
      * @remarks
-     * Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data is keyed by UUID, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
+     * Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
      *
      * @param request - GetAgentlessTaskCountBatchRequest
      *
@@ -37784,7 +38882,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of Asset Fingerprints for startup items, kernel modules, or web sites.
+     * Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
      *
      * @param request - GetAssetsPropertyDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -37859,7 +38957,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of Asset Fingerprints for startup items, kernel modules, or web sites.
+     * Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
      *
      * @param request - GetAssetsPropertyDetailRequest
      *
@@ -37958,7 +39056,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves attack analysis dashboard information.
+     * Retrieves the attack analysis dashboard information.
      *
      * @param request - GetAttackEventDashboardRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -38005,7 +39103,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves attack analysis dashboard information.
+     * Retrieves the attack analysis dashboard information.
      *
      * @param request - GetAttackEventDashboardRequest
      *
@@ -38026,7 +39124,7 @@ class Sas extends OpenApiClient
      * Retrieves the details of an attack analysis event.
      *
      * @remarks
-     * Before calling this operation to retrieve the details of an attack analysis event, call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
+     * Before calling this operation to retrieve the details of an attack analysis event, you must call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
      *
      * @param request - GetAttackEventDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -38072,7 +39170,7 @@ class Sas extends OpenApiClient
      * Retrieves the details of an attack analysis event.
      *
      * @remarks
-     * Before calling this operation to retrieve the details of an attack analysis event, call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
+     * Before calling this operation to retrieve the details of an attack analysis event, you must call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
      *
      * @param request - GetAttackEventDetailRequest
      *
@@ -38157,17 +39255,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the statistics of attack path events.
      *
+     * @param request - GetAttackPathEventStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetAttackPathEventStatisticsResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetAttackPathEventStatisticsRequest $request
+     * @param RuntimeOptions                      $runtime
      *
      * @return GetAttackPathEventStatisticsResponse
      */
-    public function getAttackPathEventStatisticsWithOptions($runtime)
+    public function getAttackPathEventStatisticsWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetAttackPathEventStatistics',
             'version' => '2018-12-03',
@@ -38186,19 +39294,23 @@ class Sas extends OpenApiClient
     /**
      * Queries the statistics of attack path events.
      *
+     * @param request - GetAttackPathEventStatisticsRequest
+     *
      * @returns GetAttackPathEventStatisticsResponse
+     *
+     * @param GetAttackPathEventStatisticsRequest $request
      *
      * @return GetAttackPathEventStatisticsResponse
      */
-    public function getAttackPathEventStatistics()
+    public function getAttackPathEventStatistics($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getAttackPathEventStatisticsWithOptions($runtime);
+        return $this->getAttackPathEventStatisticsWithOptions($request, $runtime);
     }
 
     /**
-     * Queries the sensitive assets in an attack path.
+     * Queries sensitive assets in attack paths.
      *
      * @param request - GetAttackPathSensitiveAssetConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -38241,7 +39353,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the sensitive assets in an attack path.
+     * Queries sensitive assets in attack paths.
      *
      * @param request - GetAttackPathSensitiveAssetConfigRequest
      *
@@ -38316,19 +39428,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of attack types for the attack analysis event display.
+     * Retrieves the list of attack types for attack analysis events.
      *
+     * @param request - GetAttackTypeListRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetAttackTypeListResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetAttackTypeListRequest $request
+     * @param RuntimeOptions           $runtime
      *
      * @return GetAttackTypeListResponse
      */
-    public function getAttackTypeListWithOptions($runtime)
+    public function getAttackTypeListWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetAttackTypeList',
             'version' => '2018-12-03',
@@ -38345,33 +39467,47 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of attack types for the attack analysis event display.
+     * Retrieves the list of attack types for attack analysis events.
+     *
+     * @param request - GetAttackTypeListRequest
      *
      * @returns GetAttackTypeListResponse
      *
+     * @param GetAttackTypeListRequest $request
+     *
      * @return GetAttackTypeListResponse
      */
-    public function getAttackTypeList()
+    public function getAttackTypeList($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getAttackTypeListWithOptions($runtime);
+        return $this->getAttackTypeListWithOptions($request, $runtime);
     }
 
     /**
      * Retrieves authorization statistics.
      *
+     * @param request - GetAuthSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetAuthSummaryResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetAuthSummaryRequest $request
+     * @param RuntimeOptions        $runtime
      *
      * @return GetAuthSummaryResponse
      */
-    public function getAuthSummaryWithOptions($runtime)
+    public function getAuthSummaryWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetAuthSummary',
             'version' => '2018-12-03',
@@ -38390,31 +39526,45 @@ class Sas extends OpenApiClient
     /**
      * Retrieves authorization statistics.
      *
+     * @param request - GetAuthSummaryRequest
+     *
      * @returns GetAuthSummaryResponse
+     *
+     * @param GetAuthSummaryRequest $request
      *
      * @return GetAuthSummaryResponse
      */
-    public function getAuthSummary()
+    public function getAuthSummary($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getAuthSummaryWithOptions($runtime);
+        return $this->getAuthSummaryWithOptions($request, $runtime);
     }
 
     /**
-     * Query asset authorization quantity statistics.
+     * Queries the statistics information on the number of asset authorizations.
      *
+     * @param request - GetAuthVersionStatisticRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetAuthVersionStatisticResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetAuthVersionStatisticRequest $request
+     * @param RuntimeOptions                 $runtime
      *
      * @return GetAuthVersionStatisticResponse
      */
-    public function getAuthVersionStatisticWithOptions($runtime)
+    public function getAuthVersionStatisticWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetAuthVersionStatistic',
             'version' => '2018-12-03',
@@ -38431,33 +39581,47 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Query asset authorization quantity statistics.
+     * Queries the statistics information on the number of asset authorizations.
+     *
+     * @param request - GetAuthVersionStatisticRequest
      *
      * @returns GetAuthVersionStatisticResponse
      *
+     * @param GetAuthVersionStatisticRequest $request
+     *
      * @return GetAuthVersionStatisticResponse
      */
-    public function getAuthVersionStatistic()
+    public function getAuthVersionStatistic($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getAuthVersionStatisticWithOptions($runtime);
+        return $this->getAuthVersionStatisticWithOptions($request, $runtime);
     }
 
     /**
-     * Queries whether the anti-ransomware managed service supports automatic configuration of anti-ransomware server backup policies.
+     * Queries whether the managed anti-ransomware service supports automatic configuration of anti-ransomware server backup policies.
      *
+     * @param request - GetBackupAutoConfigStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetBackupAutoConfigStatusResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetBackupAutoConfigStatusRequest $request
+     * @param RuntimeOptions                   $runtime
      *
      * @return GetBackupAutoConfigStatusResponse
      */
-    public function getBackupAutoConfigStatusWithOptions($runtime)
+    public function getBackupAutoConfigStatusWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetBackupAutoConfigStatus',
             'version' => '2018-12-03',
@@ -38474,33 +39638,47 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries whether the anti-ransomware managed service supports automatic configuration of anti-ransomware server backup policies.
+     * Queries whether the managed anti-ransomware service supports automatic configuration of anti-ransomware server backup policies.
+     *
+     * @param request - GetBackupAutoConfigStatusRequest
      *
      * @returns GetBackupAutoConfigStatusResponse
      *
+     * @param GetBackupAutoConfigStatusRequest $request
+     *
      * @return GetBackupAutoConfigStatusResponse
      */
-    public function getBackupAutoConfigStatus()
+    public function getBackupAutoConfigStatus($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getBackupAutoConfigStatusWithOptions($runtime);
+        return $this->getBackupAutoConfigStatusWithOptions($request, $runtime);
     }
 
     /**
      * Queries the used anti-ransomware storage capacity.
      *
+     * @param request - GetBackupStorageCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetBackupStorageCountResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetBackupStorageCountRequest $request
+     * @param RuntimeOptions               $runtime
      *
      * @return GetBackupStorageCountResponse
      */
-    public function getBackupStorageCountWithOptions($runtime)
+    public function getBackupStorageCountWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetBackupStorageCount',
             'version' => '2018-12-03',
@@ -38519,15 +39697,19 @@ class Sas extends OpenApiClient
     /**
      * Queries the used anti-ransomware storage capacity.
      *
+     * @param request - GetBackupStorageCountRequest
+     *
      * @returns GetBackupStorageCountResponse
+     *
+     * @param GetBackupStorageCountRequest $request
      *
      * @return GetBackupStorageCountResponse
      */
-    public function getBackupStorageCount()
+    public function getBackupStorageCount($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getBackupStorageCountWithOptions($runtime);
+        return $this->getBackupStorageCountWithOptions($request, $runtime);
     }
 
     /**
@@ -38588,7 +39770,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries whether you have trial permissions for Security Center.
+     * Queries the trial eligibility for Security Center.
      *
      * @param request - GetCanTrySasRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -38631,7 +39813,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries whether you have trial permissions for Security Center.
+     * Queries the trial eligibility for Security Center.
      *
      * @param request - GetCanTrySasRequest
      *
@@ -38652,7 +39834,7 @@ class Sas extends OpenApiClient
      * Retrieves the configuration items for cloud platform configuration checks.
      *
      * @remarks
-     * Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists set to false. Callers must determine whether the policy exists based on Exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime on multi-policy rows are derived approximate values obtained by rounding the second-level values and are not active for reverse-engineering the exact window. For the system default policy (Frequency=6HOURLY) row, the second-level output parameters are always null (not 0), and callers must perform null checks. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During periods of high concurrency, the current execution of some policies may be skipped without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as the top of the hour.
+     * Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists=false. The caller must determine whether the policy exists based on Exists. Contract solidification: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are directly passed through. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to reverse-engineer the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform null checks. Timed scheduling tasks execute sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip and not execute some policies for the current run without makeup runs on the same day. Callers with strong consistency requirements for when to execute should avoid concentrated periods such as the top of the hour.
      *
      * @param request - GetCheckConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -38698,7 +39880,7 @@ class Sas extends OpenApiClient
      * Retrieves the configuration items for cloud platform configuration checks.
      *
      * @remarks
-     * Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists set to false. Callers must determine whether the policy exists based on Exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime on multi-policy rows are derived approximate values obtained by rounding the second-level values and are not active for reverse-engineering the exact window. For the system default policy (Frequency=6HOURLY) row, the second-level output parameters are always null (not 0), and callers must perform null checks. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During periods of high concurrency, the current execution of some policies may be skipped without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as the top of the hour.
+     * Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists=false. The caller must determine whether the policy exists based on Exists. Contract solidification: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are directly passed through. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to reverse-engineer the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform null checks. Timed scheduling tasks execute sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip and not execute some policies for the current run without makeup runs on the same day. Callers with strong consistency requirements for when to execute should avoid concentrated periods such as the top of the hour.
      *
      * @param request - GetCheckConfigRequest
      *
@@ -38716,7 +39898,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries statistics on the number of risk items in cloud security posture management (CSPM) for cloud services.
+     * Queries the statistics on the number of Cloud Security Posture Management (CSPM) risk items across cloud services.
      *
      * @param request - GetCheckCountStatisticRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -38734,6 +39916,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->statisticType) {
@@ -38767,7 +39953,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries statistics on the number of risk items in cloud security posture management (CSPM) for cloud services.
+     * Queries the statistics on the number of Cloud Security Posture Management (CSPM) risk items across cloud services.
      *
      * @param request - GetCheckCountStatisticRequest
      *
@@ -38785,7 +39971,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details about a check item that is used for configuration assessment.
+     * Queries the details of a cloud platform configuration check item.
      *
      * @param request - GetCheckDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -38813,6 +39999,10 @@ class Sas extends OpenApiClient
             @$query['RegionId'] = $request->regionId;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -38832,7 +40022,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details about a check item that is used for configuration assessment.
+     * Queries the details of a cloud platform configuration check item.
      *
      * @param request - GetCheckDetailRequest
      *
@@ -38911,7 +40101,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics on risk scenarios and check items that are used in the risk scenarios, including the statistics on low-risk, medium-risk, and high-risk items by baseline type.
+     * Queries the statistics information of high, medium, and low baseline check items for risk scenarios and their corresponding baseline categorization.
      *
      * @param request - GetCheckRiskStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -38939,6 +40129,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -38958,7 +40152,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics on risk scenarios and check items that are used in the risk scenarios, including the statistics on low-risk, medium-risk, and high-risk items by baseline type.
+     * Queries the statistics information of high, medium, and low baseline check items for risk scenarios and their corresponding baseline categorization.
      *
      * @param request - GetCheckRiskStatisticsRequest
      *
@@ -39033,7 +40227,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the check scope configuration.
+     * Queries the scan scope configuration.
      *
      * @param request - GetCheckScopeConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -39076,7 +40270,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the check scope configuration.
+     * Queries the scan scope configuration.
      *
      * @param request - GetCheckScopeConfigRequest
      *
@@ -39097,7 +40291,7 @@ class Sas extends OpenApiClient
      * Queries the directory structure of the check item list.
      *
      * @remarks
-     * The cloud platform configuration check feature requires a purchase before use.
+     * The cloud configuration check feature must be purchased before use.
      *
      * @param request - GetCheckStructureRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -39129,6 +40323,10 @@ class Sas extends OpenApiClient
             @$query['RegionId'] = $request->regionId;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->taskSources) {
             @$query['TaskSources'] = $request->taskSources;
         }
@@ -39155,7 +40353,7 @@ class Sas extends OpenApiClient
      * Queries the directory structure of the check item list.
      *
      * @remarks
-     * The cloud platform configuration check feature requires a purchase before use.
+     * The cloud configuration check feature must be purchased before use.
      *
      * @param request - GetCheckStructureRequest
      *
@@ -39388,7 +40586,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries custom rules for malicious behavior defense.
+     * Queries the custom rules for malicious behavior defense.
      *
      * @param request - GetClientUserDefineRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -39427,7 +40625,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries custom rules for malicious behavior defense.
+     * Queries the custom rules for malicious behavior defense.
      *
      * @param request - GetClientUserDefineRuleRequest
      *
@@ -39445,7 +40643,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the filter conditions that are used to search for cloud assets.
+     * Retrieves the query conditions for a list of cloud assets.
      *
      * @param request - GetCloudAssetCriteriaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -39463,6 +40661,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->cloudAssetTypes) {
             @$query['CloudAssetTypes'] = $request->cloudAssetTypes;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->value) {
@@ -39488,7 +40690,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the filter conditions that are used to search for cloud assets.
+     * Retrieves the query conditions for a list of cloud assets.
      *
      * @param request - GetCloudAssetCriteriaRequest
      *
@@ -39506,7 +40708,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Obtains the details of cloud assets.
+     * Retrieves the details of cloud assets.
      *
      * @param request - GetCloudAssetDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -39534,6 +40736,10 @@ class Sas extends OpenApiClient
             @$query['CloudAssetInstances'] = $request->cloudAssetInstances;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->vendor) {
             @$query['Vendor'] = $request->vendor;
         }
@@ -39557,7 +40763,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Obtains the details of cloud assets.
+     * Retrieves the details of cloud assets.
      *
      * @param request - GetCloudAssetDetailRequest
      *
@@ -39705,7 +40911,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the risk statistics of check items for a cluster.
+     * Queries the risk statistics for cluster check items.
      *
      * @param request - GetClusterCheckSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -39744,7 +40950,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the risk statistics of check items for a cluster.
+     * Queries the risk statistics for cluster check items.
      *
      * @param request - GetClusterCheckSummaryRequest
      *
@@ -39819,7 +41025,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the scan integration configuration for a Kubernetes cluster.
+     * Queries the scan integration configuration of a Kubernetes cluster.
      *
      * @param request - GetClusterScannerYamlRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -39858,7 +41064,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the scan integration configuration for a Kubernetes cluster.
+     * Queries the scan integration configuration of a Kubernetes cluster.
      *
      * @param request - GetClusterScannerYamlRequest
      *
@@ -39876,19 +41082,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of policies in each cluster.
+     * Queries the number of policies contained in each cluster.
      *
+     * @param request - GetClusterStrategyCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetClusterStrategyCountResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetClusterStrategyCountRequest $request
+     * @param RuntimeOptions                 $runtime
      *
      * @return GetClusterStrategyCountResponse
      */
-    public function getClusterStrategyCountWithOptions($runtime)
+    public function getClusterStrategyCountWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetClusterStrategyCount',
             'version' => '2018-12-03',
@@ -39905,17 +41121,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of policies in each cluster.
+     * Queries the number of policies contained in each cluster.
+     *
+     * @param request - GetClusterStrategyCountRequest
      *
      * @returns GetClusterStrategyCountResponse
      *
+     * @param GetClusterStrategyCountRequest $request
+     *
      * @return GetClusterStrategyCountResponse
      */
-    public function getClusterStrategyCount()
+    public function getClusterStrategyCount($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getClusterStrategyCountWithOptions($runtime);
+        return $this->getClusterStrategyCountWithOptions($request, $runtime);
     }
 
     /**
@@ -39996,6 +41216,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->type) {
             @$query['Type'] = $request->type;
         }
@@ -40161,17 +41385,27 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the release information of the current client version.
      *
+     * @param request - GetCurrentVersionPublishRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetCurrentVersionPublishResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetCurrentVersionPublishRequest $request
+     * @param RuntimeOptions                  $runtime
      *
      * @return GetCurrentVersionPublishResponse
      */
-    public function getCurrentVersionPublishWithOptions($runtime)
+    public function getCurrentVersionPublishWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetCurrentVersionPublish',
             'version' => '2018-12-03',
@@ -40190,15 +41424,19 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the release information of the current client version.
      *
+     * @param request - GetCurrentVersionPublishRequest
+     *
      * @returns GetCurrentVersionPublishResponse
+     *
+     * @param GetCurrentVersionPublishRequest $request
      *
      * @return GetCurrentVersionPublishResponse
      */
-    public function getCurrentVersionPublish()
+    public function getCurrentVersionPublish($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getCurrentVersionPublishWithOptions($runtime);
+        return $this->getCurrentVersionPublishWithOptions($request, $runtime);
     }
 
     /**
@@ -40275,19 +41513,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of alerting events handled by accurate access control and web tamper-proofing.
+     * Queries the number of alerts handled by precision defense and web tamper-proofing.
      *
+     * @param request - GetDefenceCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetDefenceCountResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetDefenceCountRequest $request
+     * @param RuntimeOptions         $runtime
      *
      * @return GetDefenceCountResponse
      */
-    public function getDefenceCountWithOptions($runtime)
+    public function getDefenceCountWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetDefenceCount',
             'version' => '2018-12-03',
@@ -40304,17 +41552,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of alerting events handled by accurate access control and web tamper-proofing.
+     * Queries the number of alerts handled by precision defense and web tamper-proofing.
+     *
+     * @param request - GetDefenceCountRequest
      *
      * @returns GetDefenceCountResponse
      *
+     * @param GetDefenceCountRequest $request
+     *
      * @return GetDefenceCountResponse
      */
-    public function getDefenceCount()
+    public function getDefenceCount($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getDefenceCountWithOptions($runtime);
+        return $this->getDefenceCountWithOptions($request, $runtime);
     }
 
     /**
@@ -40434,17 +41686,27 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the usage information of the malicious file detection SDK.
      *
+     * @param request - GetFileDetectApiInvokeInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetFileDetectApiInvokeInfoResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetFileDetectApiInvokeInfoRequest $request
+     * @param RuntimeOptions                    $runtime
      *
      * @return GetFileDetectApiInvokeInfoResponse
      */
-    public function getFileDetectApiInvokeInfoWithOptions($runtime)
+    public function getFileDetectApiInvokeInfoWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetFileDetectApiInvokeInfo',
             'version' => '2018-12-03',
@@ -40463,15 +41725,19 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the usage information of the malicious file detection SDK.
      *
+     * @param request - GetFileDetectApiInvokeInfoRequest
+     *
      * @returns GetFileDetectApiInvokeInfoResponse
+     *
+     * @param GetFileDetectApiInvokeInfoRequest $request
      *
      * @return GetFileDetectApiInvokeInfoResponse
      */
-    public function getFileDetectApiInvokeInfo()
+    public function getFileDetectApiInvokeInfo($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getFileDetectApiInvokeInfoWithOptions($runtime);
+        return $this->getFileDetectApiInvokeInfoWithOptions($request, $runtime);
     }
 
     /**
@@ -40759,7 +42025,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a file protection rule.
+     * Retrieves file protection rules.
      *
      * @param request - GetFileProtectClientRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -40798,7 +42064,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a file protection rule.
+     * Retrieves file protection rules.
      *
      * @param request - GetFileProtectClientRuleRequest
      *
@@ -40816,7 +42082,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the overview dashboard of file protection rules.
+     * Retrieves the dashboard for file tamper-proofing rules.
      *
      * @param request - GetFileProtectClientRuleDashboardRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -40848,7 +42114,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the overview dashboard of file protection rules.
+     * Retrieves the dashboard for file tamper-proofing rules.
      *
      * @param request - GetFileProtectClientRuleDashboardRequest
      *
@@ -40866,19 +42132,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves information about the core file monitoring feature, including the number of effective rules and the installation status of the Security Center agent on servers.
+     * Retrieves the dashboard information for the core file monitoring feature, including the number of active rules and the plug-in installation status.
      *
+     * @param request - GetFileProtectDashboardRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetFileProtectDashboardResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetFileProtectDashboardRequest $request
+     * @param RuntimeOptions                 $runtime
      *
      * @return GetFileProtectDashboardResponse
      */
-    public function getFileProtectDashboardWithOptions($runtime)
+    public function getFileProtectDashboardWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetFileProtectDashboard',
             'version' => '2018-12-03',
@@ -40895,17 +42171,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves information about the core file monitoring feature, including the number of effective rules and the installation status of the Security Center agent on servers.
+     * Retrieves the dashboard information for the core file monitoring feature, including the number of active rules and the plug-in installation status.
+     *
+     * @param request - GetFileProtectDashboardRequest
      *
      * @returns GetFileProtectDashboardResponse
      *
+     * @param GetFileProtectDashboardRequest $request
+     *
      * @return GetFileProtectDashboardResponse
      */
-    public function getFileProtectDashboard()
+    public function getFileProtectDashboard($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getFileProtectDashboardWithOptions($runtime);
+        return $this->getFileProtectDashboardWithOptions($request, $runtime);
     }
 
     /**
@@ -41082,17 +42362,27 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the QPS limit for file uploads configured by the user.
      *
+     * @param request - GetFileUploadLimitRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetFileUploadLimitResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetFileUploadLimitRequest $request
+     * @param RuntimeOptions            $runtime
      *
      * @return GetFileUploadLimitResponse
      */
-    public function getFileUploadLimitWithOptions($runtime)
+    public function getFileUploadLimitWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetFileUploadLimit',
             'version' => '2018-12-03',
@@ -41111,15 +42401,19 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the QPS limit for file uploads configured by the user.
      *
+     * @param request - GetFileUploadLimitRequest
+     *
      * @returns GetFileUploadLimitResponse
+     *
+     * @param GetFileUploadLimitRequest $request
      *
      * @return GetFileUploadLimitResponse
      */
-    public function getFileUploadLimit()
+    public function getFileUploadLimit($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getFileUploadLimitWithOptions($runtime);
+        return $this->getFileUploadLimitWithOptions($request, $runtime);
     }
 
     /**
@@ -41180,7 +42474,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Obtains the URL that is used to upload a file to a honeypot.
+     * Retrieves the file upload policy information, such as the upload address, for uploading files to a honeypot.
      *
      * @param request - GetHoneyPotUploadPolicyInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -41219,7 +42513,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Obtains the URL that is used to upload a file to a honeypot.
+     * Retrieves the file upload policy information, such as the upload address, for uploading files to a honeypot.
      *
      * @param request - GetHoneyPotUploadPolicyInfoRequest
      *
@@ -41237,7 +42531,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the statistics on attack events from honeypot attack sources.
+     * Retrieves the statistics information of attack events from honeypot attack sources.
      *
      * @param request - GetHoneypotAttackStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -41304,7 +42598,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the statistics on attack events from honeypot attack sources.
+     * Retrieves the statistics information of attack events from honeypot attack sources.
      *
      * @param request - GetHoneypotAttackStatisticsRequest
      *
@@ -41322,7 +42616,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Obtain attack trend statistics for a single attack source.
+     * Retrieves the attack trend statistics information for a single attack source.
      *
      * @param request - GetHoneypotEventTrendRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -41377,7 +42671,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Obtain attack trend statistics for a single attack source.
+     * Retrieves the attack trend statistics information for a single attack source.
      *
      * @param request - GetHoneypotEventTrendRequest
      *
@@ -41395,7 +42689,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a specified management node.
+     * Queries the details of a honeypot management node.
      *
      * @param request - GetHoneypotNodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -41438,7 +42732,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a specified management node.
+     * Queries the details of a honeypot management node.
      *
      * @param request - GetHoneypotNodeRequest
      *
@@ -41456,7 +42750,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the monitoring data of cloud honeypot management nodes.
+     * Queries the monitoring data of a cloud honeypot management node.
      *
      * @param request - GetHoneypotNodeMetricListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -41523,7 +42817,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the monitoring data of cloud honeypot management nodes.
+     * Queries the monitoring data of a cloud honeypot management node.
      *
      * @param request - GetHoneypotNodeMetricListRequest
      *
@@ -41541,7 +42835,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of a specified honeypot template.
+     * Retrieves the configuration of a specified honeypot template.
      *
      * @param request - GetHoneypotPresetRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -41584,7 +42878,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of a specified honeypot template.
+     * Retrieves the configuration of a specified honeypot template.
      *
      * @param request - GetHoneypotPresetRequest
      *
@@ -41605,7 +42899,7 @@ class Sas extends OpenApiClient
      * Queries the details of a specified honeypot probe.
      *
      * @remarks
-     * Retrieves the details of a specified honeypot probe. Before calling this operation, call ListHoneypotProbe to query the probe status. Call this operation only for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
+     * Retrieves the details of a specified honeypot probe. Call ListHoneypotProbe to query the probe status before calling this operation. Call this operation only on ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
      *
      * @param request - GetHoneypotProbeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -41651,7 +42945,7 @@ class Sas extends OpenApiClient
      * Queries the details of a specified honeypot probe.
      *
      * @remarks
-     * Retrieves the details of a specified honeypot probe. Before calling this operation, call ListHoneypotProbe to query the probe status. Call this operation only for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
+     * Retrieves the details of a specified honeypot probe. Call ListHoneypotProbe to query the probe status before calling this operation. Call this operation only on ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
      *
      * @param request - GetHoneypotProbeRequest
      *
@@ -41844,7 +43138,12 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the Security Center agent installation code for a specified asset by UUID.
+     * Queries the Security Center client installation code for a specified asset by UUID.
+     *
+     * @remarks
+     * Prerequisites: The Uuid must belong to an existing third-party cloud asset under the current account. You can query the asset by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC or OUT assets. If you pass the UUID of such an asset, an IllegalParameter error is returned. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system performs automatic creation and returns one.
+     * > Invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+     * Note: This operation supports only third-party cloud assets, such as assets from Tencent Cloud, Huawei Cloud, AWS, Azure, and Volcano Engine, where the Vendor is not ALIYUN, OUT, or IDC. If you pass the UUID of an Alibaba Cloud ECS instance, an on-premises IDC asset, or an OUT asset, an IllegalParameter error (HTTP 400, error code -101) is returned. You do not need to invoke AddInstallCode to create an installation code in advance. If the asset does not have a valid installation code, the system automatically creates one.
      *
      * @param request - GetInstallCodeForUuidRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -41883,7 +43182,12 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the Security Center agent installation code for a specified asset by UUID.
+     * Queries the Security Center client installation code for a specified asset by UUID.
+     *
+     * @remarks
+     * Prerequisites: The Uuid must belong to an existing third-party cloud asset under the current account. You can query the asset by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC or OUT assets. If you pass the UUID of such an asset, an IllegalParameter error is returned. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system performs automatic creation and returns one.
+     * > Invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+     * Note: This operation supports only third-party cloud assets, such as assets from Tencent Cloud, Huawei Cloud, AWS, Azure, and Volcano Engine, where the Vendor is not ALIYUN, OUT, or IDC. If you pass the UUID of an Alibaba Cloud ECS instance, an on-premises IDC asset, or an OUT asset, an IllegalParameter error (HTTP 400, error code -101) is returned. You do not need to invoke AddInstallCode to create an installation code in advance. If the asset does not have a valid installation code, the system automatically creates one.
      *
      * @param request - GetInstallCodeForUuidRequest
      *
@@ -41968,17 +43272,27 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the valid value ranges for instance authorizations.
      *
+     * @param request - GetInstanceAuthRangeRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetInstanceAuthRangeResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetInstanceAuthRangeRequest $request
+     * @param RuntimeOptions              $runtime
      *
      * @return GetInstanceAuthRangeResponse
      */
-    public function getInstanceAuthRangeWithOptions($runtime)
+    public function getInstanceAuthRangeWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetInstanceAuthRange',
             'version' => '2018-12-03',
@@ -41997,15 +43311,19 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the valid value ranges for instance authorizations.
      *
+     * @param request - GetInstanceAuthRangeRequest
+     *
      * @returns GetInstanceAuthRangeResponse
+     *
+     * @param GetInstanceAuthRangeRequest $request
      *
      * @return GetInstanceAuthRangeResponse
      */
-    public function getInstanceAuthRange()
+    public function getInstanceAuthRange($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getInstanceAuthRangeWithOptions($runtime);
+        return $this->getInstanceAuthRangeWithOptions($request, $runtime);
     }
 
     /**
@@ -42674,7 +43992,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the execution results of a one-time scan task, such as an asset fingerprint collection task, a vulnerability scan, or an image security scan.
+     * Queries the results after you execute one-time scan nodes, including Asset Fingerprints collection, vulnerability scanning, and image security scanning nodes.
      *
      * @param request - GetOnceTaskResultInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -42690,6 +44008,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->taskId) {
             @$query['TaskId'] = $request->taskId;
         }
@@ -42721,7 +44043,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the execution results of a one-time scan task, such as an asset fingerprint collection task, a vulnerability scan, or an image security scan.
+     * Queries the results after you execute one-time scan nodes, including Asset Fingerprints collection, vulnerability scanning, and image security scanning nodes.
      *
      * @param request - GetOnceTaskResultInfoRequest
      *
@@ -42741,17 +44063,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the baselines that are supported by at-risk image blocking.
      *
+     * @param request - GetOpaClusterBaseLineListRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetOpaClusterBaseLineListResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetOpaClusterBaseLineListRequest $request
+     * @param RuntimeOptions                   $runtime
      *
      * @return GetOpaClusterBaseLineListResponse
      */
-    public function getOpaClusterBaseLineListWithOptions($runtime)
+    public function getOpaClusterBaseLineListWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetOpaClusterBaseLineList',
             'version' => '2018-12-03',
@@ -42770,15 +44102,19 @@ class Sas extends OpenApiClient
     /**
      * Queries the baselines that are supported by at-risk image blocking.
      *
+     * @param request - GetOpaClusterBaseLineListRequest
+     *
      * @returns GetOpaClusterBaseLineListResponse
+     *
+     * @param GetOpaClusterBaseLineListRequest $request
      *
      * @return GetOpaClusterBaseLineListResponse
      */
-    public function getOpaClusterBaseLineList()
+    public function getOpaClusterBaseLineList($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getOpaClusterBaseLineListWithOptions($runtime);
+        return $this->getOpaClusterBaseLineListWithOptions($request, $runtime);
     }
 
     /**
@@ -43105,17 +44441,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the usage statistics information of risky image blocking policy templates for container proactive defense.
      *
+     * @param request - GetOpaStrategyTemplateSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetOpaStrategyTemplateSummaryResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetOpaStrategyTemplateSummaryRequest $request
+     * @param RuntimeOptions                       $runtime
      *
      * @return GetOpaStrategyTemplateSummaryResponse
      */
-    public function getOpaStrategyTemplateSummaryWithOptions($runtime)
+    public function getOpaStrategyTemplateSummaryWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetOpaStrategyTemplateSummary',
             'version' => '2018-12-03',
@@ -43134,15 +44480,19 @@ class Sas extends OpenApiClient
     /**
      * Queries the usage statistics information of risky image blocking policy templates for container proactive defense.
      *
+     * @param request - GetOpaStrategyTemplateSummaryRequest
+     *
      * @returns GetOpaStrategyTemplateSummaryResponse
+     *
+     * @param GetOpaStrategyTemplateSummaryRequest $request
      *
      * @return GetOpaStrategyTemplateSummaryResponse
      */
-    public function getOpaStrategyTemplateSummary()
+    public function getOpaStrategyTemplateSummary($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getOpaStrategyTemplateSummaryWithOptions($runtime);
+        return $this->getOpaStrategyTemplateSummaryWithOptions($request, $runtime);
     }
 
     /**
@@ -43207,7 +44557,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the scan policy configuration.
+     * Retrieves the configuration of a scan policy.
      *
      * @param request - GetOssScanConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -43250,7 +44600,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the scan policy configuration.
+     * Retrieves the configuration of a scan policy.
      *
      * @param request - GetOssScanConfigRequest
      *
@@ -43331,17 +44681,27 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the client upgrade time configuration.
      *
+     * @param request - GetPublishCronRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetPublishCronResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetPublishCronRequest $request
+     * @param RuntimeOptions        $runtime
      *
      * @return GetPublishCronResponse
      */
-    public function getPublishCronWithOptions($runtime)
+    public function getPublishCronWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetPublishCron',
             'version' => '2018-12-03',
@@ -43360,34 +44720,48 @@ class Sas extends OpenApiClient
     /**
      * Retrieves the client upgrade time configuration.
      *
+     * @param request - GetPublishCronRequest
+     *
      * @returns GetPublishCronResponse
+     *
+     * @param GetPublishCronRequest $request
      *
      * @return GetPublishCronResponse
      */
-    public function getPublishCron()
+    public function getPublishCron($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getPublishCronWithOptions($runtime);
+        return $this->getPublishCronWithOptions($request, $runtime);
     }
 
     /**
-     * Queries the directory structure of the resource organization under a resource directory by using the multi-account management feature.
+     * Queries the directory structure of resource organizations in a resource directory for multi-account security management.
      *
      * @remarks
-     * Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+     * You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
      *
+     * @param request - GetRdTreeRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetRdTreeResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetRdTreeRequest $request
+     * @param RuntimeOptions   $runtime
      *
      * @return GetRdTreeResponse
      */
-    public function getRdTreeWithOptions($runtime)
+    public function getRdTreeWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetRdTree',
             'version' => '2018-12-03',
@@ -43404,36 +44778,50 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the directory structure of the resource organization under a resource directory by using the multi-account management feature.
+     * Queries the directory structure of resource organizations in a resource directory for multi-account security management.
      *
      * @remarks
-     * Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+     * You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+     *
+     * @param request - GetRdTreeRequest
      *
      * @returns GetRdTreeResponse
      *
+     * @param GetRdTreeRequest $request
+     *
      * @return GetRdTreeResponse
      */
-    public function getRdTree()
+    public function getRdTree($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getRdTreeWithOptions($runtime);
+        return $this->getRdTreeWithOptions($request, $runtime);
     }
 
     /**
-     * Queries the time range for image security scanning.
+     * Queries the time range for image security scans.
      *
+     * @param request - GetRegistryScanDayNumRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetRegistryScanDayNumResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetRegistryScanDayNumRequest $request
+     * @param RuntimeOptions               $runtime
      *
      * @return GetRegistryScanDayNumResponse
      */
-    public function getRegistryScanDayNumWithOptions($runtime)
+    public function getRegistryScanDayNumWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetRegistryScanDayNum',
             'version' => '2018-12-03',
@@ -43450,33 +44838,47 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the time range for image security scanning.
+     * Queries the time range for image security scans.
+     *
+     * @param request - GetRegistryScanDayNumRequest
      *
      * @returns GetRegistryScanDayNumResponse
      *
+     * @param GetRegistryScanDayNumRequest $request
+     *
      * @return GetRegistryScanDayNumResponse
      */
-    public function getRegistryScanDayNum()
+    public function getRegistryScanDayNum($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getRegistryScanDayNumWithOptions($runtime);
+        return $this->getRegistryScanDayNumWithOptions($request, $runtime);
     }
 
     /**
-     * Queries the number of system defense rules and user-defined rules.
+     * Counts the number of system defense rules and user-defined rules.
      *
+     * @param request - GetRulesCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetRulesCountResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetRulesCountRequest $request
+     * @param RuntimeOptions       $runtime
      *
      * @return GetRulesCountResponse
      */
-    public function getRulesCountWithOptions($runtime)
+    public function getRulesCountWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetRulesCount',
             'version' => '2018-12-03',
@@ -43493,17 +44895,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of system defense rules and user-defined rules.
+     * Counts the number of system defense rules and user-defined rules.
+     *
+     * @param request - GetRulesCountRequest
      *
      * @returns GetRulesCountResponse
      *
+     * @param GetRulesCountRequest $request
+     *
      * @return GetRulesCountResponse
      */
-    public function getRulesCount()
+    public function getRulesCount($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getRulesCountWithOptions($runtime);
+        return $this->getRulesCountWithOptions($request, $runtime);
     }
 
     /**
@@ -43743,7 +45149,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries custom check items for sensitive file tampering.
+     * Queries custom check items for sensitive files.
      *
      * @param request - GetSensitiveDefineRuleConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -43786,7 +45192,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries custom check items for sensitive file tampering.
+     * Queries custom check items for sensitive files.
      *
      * @param request - GetSensitiveDefineRuleConfigRequest
      *
@@ -43958,6 +45364,10 @@ class Sas extends OpenApiClient
             @$query['RegionId'] = $request->regionId;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -44052,7 +45462,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of modules supported for authorization.
+     * Retrieves the list of authorized modules.
      *
      * @param request - GetSupportedModulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -44091,7 +45501,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of modules supported for authorization.
+     * Retrieves the list of authorized modules.
      *
      * @param request - GetSupportedModulesRequest
      *
@@ -44235,19 +45645,25 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries whether a free one-click scan can be submitted. The scan scope includes free vulnerability scanning categories and free CSPM check items.
+     * Queries whether you can submit a free one-click check. The check scope includes free vulnerability check categories and free Cloud Security Posture Management (CSPM) check items.
      *
+     * @param request - GetTenantCheckAvailableRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetTenantCheckAvailableResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetTenantCheckAvailableRequest $request
+     * @param RuntimeOptions                 $runtime
      *
      * @return GetTenantCheckAvailableResponse
      */
-    public function getTenantCheckAvailableWithOptions($runtime)
+    public function getTenantCheckAvailableWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = Utils::query($request->toMap());
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetTenantCheckAvailable',
             'version' => '2018-12-03',
@@ -44264,21 +45680,25 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries whether a free one-click scan can be submitted. The scan scope includes free vulnerability scanning categories and free CSPM check items.
+     * Queries whether you can submit a free one-click check. The check scope includes free vulnerability check categories and free Cloud Security Posture Management (CSPM) check items.
+     *
+     * @param request - GetTenantCheckAvailableRequest
      *
      * @returns GetTenantCheckAvailableResponse
      *
+     * @param GetTenantCheckAvailableRequest $request
+     *
      * @return GetTenantCheckAvailableResponse
      */
-    public function getTenantCheckAvailable()
+    public function getTenantCheckAvailable($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getTenantCheckAvailableWithOptions($runtime);
+        return $this->getTenantCheckAvailableWithOptions($request, $runtime);
     }
 
     /**
-     * Retrieves behavior analytics statistics information.
+     * Retrieves intelligent behavior analytics statistics information.
      *
      * @param request - GetUnknownThreatDetectStatisticRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -44310,7 +45730,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves behavior analytics statistics information.
+     * Retrieves intelligent behavior analytics statistics information.
      *
      * @param request - GetUnknownThreatDetectStatisticRequest
      *
@@ -44328,19 +45748,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the log analysis language settings.
+     * Queries the language settings for log analysis.
      *
+     * @param request - GetUserLangRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetUserLangResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetUserLangRequest $request
+     * @param RuntimeOptions     $runtime
      *
      * @return GetUserLangResponse
      */
-    public function getUserLangWithOptions($runtime)
+    public function getUserLangWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetUserLang',
             'version' => '2018-12-03',
@@ -44357,17 +45787,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the log analysis language settings.
+     * Queries the language settings for log analysis.
+     *
+     * @param request - GetUserLangRequest
      *
      * @returns GetUserLangResponse
      *
+     * @param GetUserLangRequest $request
+     *
      * @return GetUserLangResponse
      */
-    public function getUserLang()
+    public function getUserLang($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getUserLangWithOptions($runtime);
+        return $this->getUserLangWithOptions($request, $runtime);
     }
 
     /**
@@ -44493,19 +45927,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the scan information of the latest virus scan.
+     * Retrieves the information about the latest virus scan.
      *
+     * @param request - GetVirusScanLatestTaskStatisticRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetVirusScanLatestTaskStatisticResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param GetVirusScanLatestTaskStatisticRequest $request
+     * @param RuntimeOptions                         $runtime
      *
      * @return GetVirusScanLatestTaskStatisticResponse
      */
-    public function getVirusScanLatestTaskStatisticWithOptions($runtime)
+    public function getVirusScanLatestTaskStatisticWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'GetVirusScanLatestTaskStatistic',
             'version' => '2018-12-03',
@@ -44522,17 +45966,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the scan information of the latest virus scan.
+     * Retrieves the information about the latest virus scan.
+     *
+     * @param request - GetVirusScanLatestTaskStatisticRequest
      *
      * @returns GetVirusScanLatestTaskStatisticResponse
      *
+     * @param GetVirusScanLatestTaskStatisticRequest $request
+     *
      * @return GetVirusScanLatestTaskStatisticResponse
      */
-    public function getVirusScanLatestTaskStatistic()
+    public function getVirusScanLatestTaskStatistic($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->getVirusScanLatestTaskStatisticWithOptions($runtime);
+        return $this->getVirusScanLatestTaskStatisticWithOptions($request, $runtime);
     }
 
     /**
@@ -44605,7 +46053,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves information about a vulnerability whitelist.
+     * Queries the details of a vulnerability whitelist.
      *
      * @param request - GetVulWhitelistRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -44644,7 +46092,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves information about a vulnerability whitelist.
+     * Queries the details of a vulnerability whitelist.
      *
      * @param request - GetVulWhitelistRequest
      *
@@ -45555,10 +47003,11 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Installs the CloudMonitor agent on specified servers.
+     * Installs the CloudMonitor agent on a specified server.
      *
      * @remarks
-     * > Before installation, ensure that the Security Center agent on your server is online and that your server has Normal access to Alibaba Cloud services.
+     * > Before installation, ensure that the Security Center agent on your server is online and that the server network can access Alibaba Cloud services.
+     * Before calling this operation, ensure that the Security Center agent is installed on the target server by calling OperateAgentClientInstall and is online as confirmed by DescribeAgentInstallStatus. If the agent is offline, this operation returns AgentNotOnline.
      *
      * @param request - InstallCloudMonitorRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -45613,10 +47062,11 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Installs the CloudMonitor agent on specified servers.
+     * Installs the CloudMonitor agent on a specified server.
      *
      * @remarks
-     * > Before installation, ensure that the Security Center agent on your server is online and that your server has Normal access to Alibaba Cloud services.
+     * > Before installation, ensure that the Security Center agent on your server is online and that the server network can access Alibaba Cloud services.
+     * Before calling this operation, ensure that the Security Center agent is installed on the target server by calling OperateAgentClientInstall and is online as confirmed by DescribeAgentInstallStatus. If the agent is offline, this operation returns AgentNotOnline.
      *
      * @param request - InstallCloudMonitorRequest
      *
@@ -45635,6 +47085,9 @@ class Sas extends OpenApiClient
 
     /**
      * Installs the Security Center agent on a proxy server in a hybrid cloud.
+     *
+     * @remarks
+     * 调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。
      *
      * @param request - InstallHybridProxyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -45682,6 +47135,9 @@ class Sas extends OpenApiClient
 
     /**
      * Installs the Security Center agent on a proxy server in a hybrid cloud.
+     *
+     * @remarks
+     * 调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。
      *
      * @param request - InstallHybridProxyRequest
      *
@@ -45886,22 +47342,32 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Obtient la liste des comptes gérés pour la gouvernance multi-comptes.
+     * Queries the list of multi-account management accounts.
      *
      * @remarks
-     * Appelez cette opération à l\\"aide du compte de gestion du répertoire de ressources ou du compte administrateur délégué de Security Center.
+     * You must use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
      *
+     * @param request - ListAccountsInResourceDirectoryRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ListAccountsInResourceDirectoryResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param ListAccountsInResourceDirectoryRequest $request
+     * @param RuntimeOptions                         $runtime
      *
      * @return ListAccountsInResourceDirectoryResponse
      */
-    public function listAccountsInResourceDirectoryWithOptions($runtime)
+    public function listAccountsInResourceDirectoryWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'ListAccountsInResourceDirectory',
             'version' => '2018-12-03',
@@ -45918,24 +47384,28 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Obtient la liste des comptes gérés pour la gouvernance multi-comptes.
+     * Queries the list of multi-account management accounts.
      *
      * @remarks
-     * Appelez cette opération à l\\"aide du compte de gestion du répertoire de ressources ou du compte administrateur délégué de Security Center.
+     * You must use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+     *
+     * @param request - ListAccountsInResourceDirectoryRequest
      *
      * @returns ListAccountsInResourceDirectoryResponse
      *
+     * @param ListAccountsInResourceDirectoryRequest $request
+     *
      * @return ListAccountsInResourceDirectoryResponse
      */
-    public function listAccountsInResourceDirectory()
+    public function listAccountsInResourceDirectory($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->listAccountsInResourceDirectoryWithOptions($runtime);
+        return $this->listAccountsInResourceDirectoryWithOptions($request, $runtime);
     }
 
     /**
-     * Query user configurations.
+     * Queries user configurations.
      *
      * @param request - ListAegisContainerPluginRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -45990,7 +47460,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Query user configurations.
+     * Queries user configurations.
      *
      * @param request - ListAegisContainerPluginRuleRequest
      *
@@ -46071,10 +47541,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries agentless scan assets.
+     * Queries agentless detection assets.
      *
      * @remarks
-     * Queries the list of assets for agentless scanning.
+     * Queries the list of assets for agentless detection.
      *
      * @param request - ListAgentlessAssetRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -46145,10 +47615,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries agentless scan assets.
+     * Queries agentless detection assets.
      *
      * @remarks
-     * Queries the list of assets for agentless scanning.
+     * Queries the list of assets for agentless detection.
      *
      * @param request - ListAgentlessAssetRequest
      *
@@ -46166,7 +47636,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of malicious files detected by agentless detection.
+     * Retrieves the list of malicious files detected by agentless scans.
      *
      * @param request - ListAgentlessMaliciousFilesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -46249,7 +47719,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of malicious files detected by agentless detection.
+     * Retrieves the list of malicious files detected by agentless scans.
      *
      * @param request - ListAgentlessMaliciousFilesRequest
      *
@@ -46267,19 +47737,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the regions supported by agentless detection.
+     * Retrieves the regions supported for agentless detection.
      *
+     * @param request - ListAgentlessRegionRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ListAgentlessRegionResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param ListAgentlessRegionRequest $request
+     * @param RuntimeOptions             $runtime
      *
      * @return ListAgentlessRegionResponse
      */
-    public function listAgentlessRegionWithOptions($runtime)
+    public function listAgentlessRegionWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'ListAgentlessRegion',
             'version' => '2018-12-03',
@@ -46296,17 +47776,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the regions supported by agentless detection.
+     * Retrieves the regions supported for agentless detection.
+     *
+     * @param request - ListAgentlessRegionRequest
      *
      * @returns ListAgentlessRegionResponse
      *
+     * @param ListAgentlessRegionRequest $request
+     *
      * @return ListAgentlessRegionResponse
      */
-    public function listAgentlessRegion()
+    public function listAgentlessRegion($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->listAgentlessRegionWithOptions($runtime);
+        return $this->listAgentlessRegionWithOptions($request, $runtime);
     }
 
     /**
@@ -46605,17 +48089,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the configurations for cleaning offline hosts whose provider cannot be identified.
      *
+     * @param request - ListAssetCleanConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ListAssetCleanConfigResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param ListAssetCleanConfigRequest $request
+     * @param RuntimeOptions              $runtime
      *
      * @return ListAssetCleanConfigResponse
      */
-    public function listAssetCleanConfigWithOptions($runtime)
+    public function listAssetCleanConfigWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'ListAssetCleanConfig',
             'version' => '2018-12-03',
@@ -46634,15 +48128,19 @@ class Sas extends OpenApiClient
     /**
      * Queries the configurations for cleaning offline hosts whose provider cannot be identified.
      *
+     * @param request - ListAssetCleanConfigRequest
+     *
      * @returns ListAssetCleanConfigResponse
+     *
+     * @param ListAssetCleanConfigRequest $request
      *
      * @return ListAssetCleanConfigResponse
      */
-    public function listAssetCleanConfig()
+    public function listAssetCleanConfig($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->listAssetCleanConfigWithOptions($runtime);
+        return $this->listAssetCleanConfigWithOptions($request, $runtime);
     }
 
     /**
@@ -46731,6 +48229,10 @@ class Sas extends OpenApiClient
             @$query['RegionId'] = $request->regionId;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->targetId) {
             @$query['TargetId'] = $request->targetId;
         }
@@ -46788,6 +48290,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->selectionKey) {
             @$query['SelectionKey'] = $request->selectionKey;
         }
@@ -46857,6 +48363,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->selectionKey) {
             @$query['SelectionKey'] = $request->selectionKey;
         }
@@ -46898,7 +48408,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of attack analysis events.
+     * Retrieves a list of attack analysis events.
      *
      * @param request - ListAttackEventInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -46969,7 +48479,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of attack analysis events.
+     * Retrieves a list of attack analysis events.
      *
      * @param request - ListAttackEventInfoRequest
      *
@@ -46987,7 +48497,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the attack path events.
+     * Queries the list of attack path events.
      *
      * @param request - ListAttackPathEventRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -47058,7 +48568,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the attack path events.
+     * Queries the list of attack path events.
      *
      * @param request - ListAttackPathEventRequest
      *
@@ -47218,7 +48728,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Query Attack Path List.
+     * Queries the list of attack paths.
      *
      * @param request - ListAvailableAttackPathRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -47257,7 +48767,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Query Attack Path List.
+     * Queries the list of attack paths.
      *
      * @param request - ListAvailableAttackPathRequest
      *
@@ -47500,6 +49010,85 @@ class Sas extends OpenApiClient
     }
 
     /**
+     * Queries the cloud platform configuration check policies.
+     *
+     * @remarks
+     * Queries the cloud platform check policies of the current account in pages. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, which includes the system default policy row. Therefore, the threshold for disabling the creation button is 20, and you do not need to subtract one from TotalCount to calculate the available quota. The minimum value of PageNumber is 1. Valid values of PageSize: 1 to 20. If the value exceeds the limit, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are passed through for multiple policies. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact time window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run and will not rerun them on the same day. Callers with strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If this parameter is not specified, no filtering by type is performed and all policies under the account are returned. It is also returned as an output parameter of CheckConfigs with the original database column value. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).
+     *
+     * @param request - ListCheckConfigsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListCheckConfigsResponse
+     *
+     * @param ListCheckConfigsRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return ListCheckConfigsResponse
+     */
+    public function listCheckConfigsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        if (null !== $request->strategyName) {
+            @$query['StrategyName'] = $request->strategyName;
+        }
+
+        if (null !== $request->type) {
+            @$query['Type'] = $request->type;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListCheckConfigs',
+            'version' => '2018-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListCheckConfigsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the cloud platform configuration check policies.
+     *
+     * @remarks
+     * Queries the cloud platform check policies of the current account in pages. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, which includes the system default policy row. Therefore, the threshold for disabling the creation button is 20, and you do not need to subtract one from TotalCount to calculate the available quota. The minimum value of PageNumber is 1. Valid values of PageSize: 1 to 20. If the value exceeds the limit, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are passed through for multiple policies. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact time window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run and will not rerun them on the same day. Callers with strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If this parameter is not specified, no filtering by type is performed and all policies under the account are returned. It is also returned as an output parameter of CheckConfigs with the original database column value. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).
+     *
+     * @param request - ListCheckConfigsRequest
+     *
+     * @returns ListCheckConfigsResponse
+     *
+     * @param ListCheckConfigsRequest $request
+     *
+     * @return ListCheckConfigsResponse
+     */
+    public function listCheckConfigs($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listCheckConfigsWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the instances that failed the cloud platform configuration check items.
      *
      * @param request - ListCheckInstanceResultRequest
@@ -47548,6 +49137,10 @@ class Sas extends OpenApiClient
             @$query['RegionIdKey'] = $request->regionIdKey;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sortTypes) {
             @$query['SortTypes'] = $request->sortTypes;
         }
@@ -47593,7 +49186,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of check items that support custom configuration.
+     * Queries the list of check items that support custom configuration.
      *
      * @param request - ListCheckItemRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -47621,6 +49214,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->taskSources) {
             @$query['TaskSources'] = $request->taskSources;
         }
@@ -47644,7 +49241,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of check items that support custom configuration.
+     * Queries the list of check items that support custom configuration.
      *
      * @param request - ListCheckItemRequest
      *
@@ -47884,7 +49481,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * List custom check items for situational awareness.
+     * Queries the custom check items of Cloud Security Posture Management (CSPM).
      *
      * @param request - ListCheckItemsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -47919,7 +49516,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * List custom check items for situational awareness.
+     * Queries the custom check items of Cloud Security Posture Management (CSPM).
      *
      * @param request - ListCheckItemsRequest
      *
@@ -47937,7 +49534,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * List User Policies.
+     * Queries the standards, requirements, or sections in the classification settings of custom check items in Cloud Security Posture Management (CSPM).
      *
      * @param request - ListCheckPoliciesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -47972,7 +49569,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * List User Policies.
+     * Queries the standards, requirements, or sections in the classification settings of custom check items in Cloud Security Posture Management (CSPM).
      *
      * @param request - ListCheckPoliciesRequest
      *
@@ -47990,7 +49587,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of the risk items that are detected in the configuration checks on cloud services.
+     * Queries the details of cloud platform configuration check risk items for cloud services.
      *
      * @param request - ListCheckResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -48018,6 +49615,10 @@ class Sas extends OpenApiClient
             @$query['CheckTypes'] = $request->checkTypes;
         }
 
+        if (null !== $request->configIds) {
+            @$query['ConfigIds'] = $request->configIds;
+        }
+
         if (null !== $request->currentPage) {
             @$query['CurrentPage'] = $request->currentPage;
         }
@@ -48036,6 +49637,14 @@ class Sas extends OpenApiClient
 
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->lastCheckTimeEnd) {
+            @$query['LastCheckTimeEnd'] = $request->lastCheckTimeEnd;
+        }
+
+        if (null !== $request->lastCheckTimeStart) {
+            @$query['LastCheckTimeStart'] = $request->lastCheckTimeStart;
         }
 
         if (null !== $request->operationTypes) {
@@ -48105,7 +49714,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of the risk items that are detected in the configuration checks on cloud services.
+     * Queries the details of cloud platform configuration check risk items for cloud services.
      *
      * @param request - ListCheckResultRequest
      *
@@ -48123,7 +49732,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Display cloud product configuration check rules.
+     * Queries the check rules for Cloud Security Posture Management.
      *
      * @param request - ListCheckRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -48158,7 +49767,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Display cloud product configuration check rules.
+     * Queries the check rules for Cloud Security Posture Management.
      *
      * @param request - ListCheckRuleRequest
      *
@@ -48176,7 +49785,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries all instances under a Cloud Security Posture Management (CSPM) rule.
+     * Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
      *
      * @param request - ListCheckRuleInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -48211,7 +49820,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries all instances under a Cloud Security Posture Management (CSPM) rule.
+     * Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
      *
      * @param request - ListCheckRuleInstanceRequest
      *
@@ -48259,6 +49868,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->taskSources) {
@@ -48387,7 +50000,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the alert settings of assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
+     * Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
      *
      * @param request - ListClientAlertModeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -48422,7 +50035,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the alert settings of assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
+     * Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
      *
      * @param request - ListClientAlertModeRequest
      *
@@ -48442,17 +50055,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the supported types of custom defense rules.
      *
+     * @param request - ListClientUserDefineRuleTypesRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ListClientUserDefineRuleTypesResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param ListClientUserDefineRuleTypesRequest $request
+     * @param RuntimeOptions                       $runtime
      *
      * @return ListClientUserDefineRuleTypesResponse
      */
-    public function listClientUserDefineRuleTypesWithOptions($runtime)
+    public function listClientUserDefineRuleTypesWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'ListClientUserDefineRuleTypes',
             'version' => '2018-12-03',
@@ -48471,19 +50094,23 @@ class Sas extends OpenApiClient
     /**
      * Queries the supported types of custom defense rules.
      *
+     * @param request - ListClientUserDefineRuleTypesRequest
+     *
      * @returns ListClientUserDefineRuleTypesResponse
+     *
+     * @param ListClientUserDefineRuleTypesRequest $request
      *
      * @return ListClientUserDefineRuleTypesResponse
      */
-    public function listClientUserDefineRuleTypes()
+    public function listClientUserDefineRuleTypes($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->listClientUserDefineRuleTypesWithOptions($runtime);
+        return $this->listClientUserDefineRuleTypesWithOptions($request, $runtime);
     }
 
     /**
-     * Queries custom defense rules.
+     * Queries the list of user-defined defense rules.
      *
      * @param request - ListClientUserDefineRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -48511,6 +50138,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->ruleCategory) {
+            @$query['RuleCategory'] = $request->ruleCategory;
+        }
+
         if (null !== $request->type) {
             @$query['Type'] = $request->type;
         }
@@ -48534,7 +50165,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries custom defense rules.
+     * Queries the list of user-defined defense rules.
      *
      * @param request - ListClientUserDefineRulesRequest
      *
@@ -48552,7 +50183,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of cloud product assets.
+     * Queries the list of cloud service assets.
      *
      * @param request - ListCloudAssetInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -48623,7 +50254,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of cloud product assets.
+     * Queries the list of cloud service assets.
      *
      * @param request - ListCloudAssetInstancesRequest
      *
@@ -48662,6 +50293,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -48704,7 +50339,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Get the list of cloud product asset structure.
+     * Queries the asset schemas of cloud services.
      *
      * @param request - ListCloudAssetSchemasRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -48744,6 +50379,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -48763,7 +50402,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Get the list of cloud product asset structure.
+     * Queries the asset schemas of cloud services.
      *
      * @param request - ListCloudAssetSchemasRequest
      *
@@ -48927,7 +50566,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the status details of the container firewall.
+     * Queries the details of the container firewall status.
      *
      * @param request - ListClusterCnnfStatusDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -48966,7 +50605,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the status details of the container firewall.
+     * Queries the details of the container firewall status.
      *
      * @param request - ListClusterCnnfStatusDetailRequest
      *
@@ -49061,7 +50700,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the status of plug-ins on clusters.
+     * Lists the status of cluster plugins.
      *
      * @param request - ListClusterPluginInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -49108,7 +50747,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the status of plug-ins on clusters.
+     * Lists the status of cluster plugins.
      *
      * @param request - ListClusterPluginInfoRequest
      *
@@ -49221,7 +50860,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries a list of non-image program defense rules.
+     * Queries the defense rules for non-image programs.
      *
      * @param request - ListContainerDefenseRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -49280,7 +50919,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries a list of non-image program defense rules.
+     * Queries the defense rules for non-image programs.
      *
      * @param request - ListContainerDefenseRuleRequest
      *
@@ -49298,19 +50937,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves all clusters associated with non-image-based program defense rules.
+     * Retrieves a list of all clusters included in non-image program defense rules.
      *
+     * @param request - ListContainerDefenseRuleClustersRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ListContainerDefenseRuleClustersResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param ListContainerDefenseRuleClustersRequest $request
+     * @param RuntimeOptions                          $runtime
      *
      * @return ListContainerDefenseRuleClustersResponse
      */
-    public function listContainerDefenseRuleClustersWithOptions($runtime)
+    public function listContainerDefenseRuleClustersWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'ListContainerDefenseRuleClusters',
             'version' => '2018-12-03',
@@ -49327,17 +50976,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves all clusters associated with non-image-based program defense rules.
+     * Retrieves a list of all clusters included in non-image program defense rules.
+     *
+     * @param request - ListContainerDefenseRuleClustersRequest
      *
      * @returns ListContainerDefenseRuleClustersResponse
      *
+     * @param ListContainerDefenseRuleClustersRequest $request
+     *
      * @return ListContainerDefenseRuleClustersResponse
      */
-    public function listContainerDefenseRuleClusters()
+    public function listContainerDefenseRuleClusters($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->listContainerDefenseRuleClustersWithOptions($runtime);
+        return $this->listContainerDefenseRuleClustersWithOptions($request, $runtime);
     }
 
     /**
@@ -49471,7 +51124,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of servers associated with tamper-proofing.
+     * Queries the list of servers bound to tamper-proofing.
      *
      * @param request - ListFileProtectBindMachineRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -49506,7 +51159,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of servers associated with tamper-proofing.
+     * Queries the list of servers bound to tamper-proofing.
      *
      * @param request - ListFileProtectBindMachineRequest
      *
@@ -49524,7 +51177,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of file protection events.
+     * Queries the list of file protection events.
      *
      * @param request - ListFileProtectClientEventRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -49559,7 +51212,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of file protection events.
+     * Queries the list of file protection events.
      *
      * @param request - ListFileProtectClientEventRequest
      *
@@ -49577,7 +51230,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of file protection rules.
+     * Queries a list of file protection rules.
      *
      * @param request - ListFileProtectClientRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -49599,6 +51252,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->currentPage) {
             @$query['CurrentPage'] = $request->currentPage;
+        }
+
+        if (null !== $request->fileName) {
+            @$query['FileName'] = $request->fileName;
         }
 
         if (null !== $request->pageSize) {
@@ -49636,7 +51293,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of file protection rules.
+     * Queries a list of file protection rules.
      *
      * @param request - ListFileProtectClientRuleRequest
      *
@@ -50024,7 +51681,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries a list of honeypots.
+     * Queries the list of honeypots.
      *
      * @param request - ListHoneypotRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -50083,7 +51740,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries a list of honeypots.
+     * Queries the list of honeypots.
      *
      * @param request - ListHoneypotRequest
      *
@@ -50101,7 +51758,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the information about alert events that are generated.
+     * Retrieves information about honeypot alert events.
      *
      * @param request - ListHoneypotAlarmEventsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -50136,7 +51793,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the information about alert events that are generated.
+     * Retrieves information about honeypot alert events.
      *
      * @param request - ListHoneypotAlarmEventsRequest
      *
@@ -50231,7 +51888,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of attack sources that launched attacks on honeypots.
+     * Retrieves the list of attack sources that attacked honeypots.
      *
      * @param request - ListHoneypotAttackerSourceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -50294,7 +51951,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of attack sources that launched attacks on honeypots.
+     * Retrieves the list of attack sources that attacked honeypots.
      *
      * @param request - ListHoneypotAttackerSourceRequest
      *
@@ -50312,7 +51969,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a honeypot attack event.
+     * Queries the details of a honeypot attack event.
      *
      * @param request - ListHoneypotEventFlowsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -50371,7 +52028,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a honeypot attack event.
+     * Queries the details of a honeypot attack event.
      *
      * @param request - ListHoneypotEventFlowsRequest
      *
@@ -50389,7 +52046,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves intrusion events of a honeypot.
+     * Queries the intrusion events of honeypots.
      *
      * @param request - ListHoneypotEventsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -50424,7 +52081,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves intrusion events of a honeypot.
+     * Queries the intrusion events of honeypots.
      *
      * @param request - ListHoneypotEventsRequest
      *
@@ -50442,7 +52099,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the information about management nodes.
+     * Queries a list of honeypot nodes.
      *
      * @param request - ListHoneypotNodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -50493,7 +52150,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the information about management nodes.
+     * Queries a list of honeypot nodes.
      *
      * @param request - ListHoneypotNodeRequest
      *
@@ -50511,7 +52168,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries honeypot templates.
+     * Queries the list of honeypot templates.
      *
      * @param request - ListHoneypotPresetRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -50574,7 +52231,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries honeypot templates.
+     * Queries the list of honeypot templates.
      *
      * @param request - ListHoneypotPresetRequest
      *
@@ -50669,7 +52326,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries probe IDs by probe type and node ID.
+     * Queries probe IDs based on the probe type and node ID.
      *
      * @param request - ListHoneypotProbeUuidRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -50716,7 +52373,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries probe IDs by probe type and node ID.
+     * Queries probe IDs based on the probe type and node ID.
      *
      * @param request - ListHoneypotProbeUuidRequest
      *
@@ -51177,7 +52834,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries container firewall interception records.
+     * Queries micro-segmentation interception records.
      *
      * @param request - ListInterceptionHistoryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -51244,7 +52901,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries container firewall interception records.
+     * Queries micro-segmentation interception records.
      *
      * @param request - ListInterceptionHistoryRequest
      *
@@ -51420,10 +53077,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Lists K8s access information.
+     * Lists the Kubernetes access information.
      *
      * @remarks
-     * Lists K8s access information.
+     * Queries the Kubernetes access information.
      *
      * @param request - ListK8sAccessInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -51451,6 +53108,10 @@ class Sas extends OpenApiClient
             @$query['AliyunYundunGatewayProjectName'] = $request->aliyunYundunGatewayProjectName;
         }
 
+        if (null !== $request->clusterId) {
+            @$query['ClusterId'] = $request->clusterId;
+        }
+
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
         }
@@ -51474,10 +53135,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Lists K8s access information.
+     * Lists the Kubernetes access information.
      *
      * @remarks
-     * Lists K8s access information.
+     * Queries the Kubernetes access information.
      *
      * @param request - ListK8sAccessInfoRequest
      *
@@ -51574,17 +53235,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the regions supported for log delivery in pay-as-you-go mode.
      *
+     * @param request - ListLogShipperRegionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ListLogShipperRegionsResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param ListLogShipperRegionsRequest $request
+     * @param RuntimeOptions               $runtime
      *
      * @return ListLogShipperRegionsResponse
      */
-    public function listLogShipperRegionsWithOptions($runtime)
+    public function listLogShipperRegionsWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'ListLogShipperRegions',
             'version' => '2018-12-03',
@@ -51603,15 +53274,19 @@ class Sas extends OpenApiClient
     /**
      * Queries the regions supported for log delivery in pay-as-you-go mode.
      *
+     * @param request - ListLogShipperRegionsRequest
+     *
      * @returns ListLogShipperRegionsResponse
+     *
+     * @param ListLogShipperRegionsRequest $request
      *
      * @return ListLogShipperRegionsResponse
      */
-    public function listLogShipperRegions()
+    public function listLogShipperRegions($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->listLogShipperRegionsWithOptions($runtime);
+        return $this->listLogShipperRegionsWithOptions($request, $runtime);
     }
 
     /**
@@ -52093,7 +53768,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries a list of operation tasks.
+     * Queries the list of operation tasks.
      *
      * @remarks
      * Currently, only check operation task queries are supported.
@@ -52112,6 +53787,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->checkId) {
+            @$query['CheckId'] = $request->checkId;
+        }
+
         if (null !== $request->currentPage) {
             @$query['CurrentPage'] = $request->currentPage;
         }
@@ -52120,8 +53799,24 @@ class Sas extends OpenApiClient
             @$query['EndTime'] = $request->endTime;
         }
 
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->realtime) {
+            @$query['Realtime'] = $request->realtime;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        if (null !== $request->serviceName) {
+            @$query['ServiceName'] = $request->serviceName;
         }
 
         if (null !== $request->startTime) {
@@ -52163,7 +53858,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries a list of operation tasks.
+     * Queries the list of operation tasks.
      *
      * @remarks
      * Currently, only check operation task queries are supported.
@@ -52184,10 +53879,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the subtask list of an operation task.
+     * Queries the subtasks of an operation task.
      *
      * @remarks
-     * Currently, only check operation subtask queries are supported. Before calling this operation, call the ListOperationProcess operation to obtain operation tasks. The TaskIds parameter of this operation can be obtained from the ListOperationProcess operation.
+     * Currently, only the query of check operation subtasks is supported. Before you call this operation, you must call the ListOperationProcess operation to obtain operation tasks. You can obtain valid task IDs for the TaskIds parameter of this operation from the ListOperationProcess operation.
      *
      * @param request - ListOperationProcessDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -52217,6 +53912,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->startTime) {
@@ -52250,10 +53949,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the subtask list of an operation task.
+     * Queries the subtasks of an operation task.
      *
      * @remarks
-     * Currently, only check operation subtask queries are supported. Before calling this operation, call the ListOperationProcess operation to obtain operation tasks. The TaskIds parameter of this operation can be obtained from the ListOperationProcess operation.
+     * Currently, only the query of check operation subtasks is supported. Before you call this operation, you must call the ListOperationProcess operation to obtain operation tasks. You can obtain valid task IDs for the TaskIds parameter of this operation from the ListOperationProcess operation.
      *
      * @param request - ListOperationProcessDetailRequest
      *
@@ -52271,7 +53970,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Display the list of cloud product configuration check, repair, and rollback tasks.
+     * Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).
      *
      * @param request - ListOperationTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -52306,7 +54005,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Display the list of cloud product configuration check, repair, and rollback tasks.
+     * Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).
      *
      * @param request - ListOperationTaskRequest
      *
@@ -52677,17 +54376,27 @@ class Sas extends OpenApiClient
     /**
      * Retrieves information about self-managed Kubernetes clusters that are connected to Security Center.
      *
+     * @param request - ListPrivateK8sRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ListPrivateK8sResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param ListPrivateK8sRequest $request
+     * @param RuntimeOptions        $runtime
      *
      * @return ListPrivateK8sResponse
      */
-    public function listPrivateK8sWithOptions($runtime)
+    public function listPrivateK8sWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'ListPrivateK8s',
             'version' => '2018-12-03',
@@ -52706,15 +54415,19 @@ class Sas extends OpenApiClient
     /**
      * Retrieves information about self-managed Kubernetes clusters that are connected to Security Center.
      *
+     * @param request - ListPrivateK8sRequest
+     *
      * @returns ListPrivateK8sResponse
+     *
+     * @param ListPrivateK8sRequest $request
      *
      * @return ListPrivateK8sResponse
      */
-    public function listPrivateK8s()
+    public function listPrivateK8s($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->listPrivateK8sWithOptions($runtime);
+        return $this->listPrivateK8sWithOptions($request, $runtime);
     }
 
     /**
@@ -52832,7 +54545,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the custom upgrade and release batches of the current user.
+     * Queries the custom upgrade release batches of the current user.
      *
      * @param request - ListPublishBatchRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -52883,7 +54596,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the custom upgrade and release batches of the current user.
+     * Queries the custom upgrade release batches of the current user.
      *
      * @param request - ListPublishBatchRequest
      *
@@ -52901,23 +54614,33 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the automatic control policy for new accounts in Security Center under the multi-account security management feature. Member accounts under the automatic control policy folder are automatically added to the monitoring account list.
+     * Queries the automatic control policy for newly added accounts in Security Center for the multi-account management feature. Member accounts under the automatic control policy directory are automatically added to the monitored account list.
      *
      * @remarks
-     * Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
-     * Before calling this operation, enable the multi-account security management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
+     * Use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+     * Before calling this operation, enable the multi-account management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
      *
+     * @param request - ListRdDefaultSyncListRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ListRdDefaultSyncListResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param ListRdDefaultSyncListRequest $request
+     * @param RuntimeOptions               $runtime
      *
      * @return ListRdDefaultSyncListResponse
      */
-    public function listRdDefaultSyncListWithOptions($runtime)
+    public function listRdDefaultSyncListWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'ListRdDefaultSyncList',
             'version' => '2018-12-03',
@@ -52934,21 +54657,25 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the automatic control policy for new accounts in Security Center under the multi-account security management feature. Member accounts under the automatic control policy folder are automatically added to the monitoring account list.
+     * Queries the automatic control policy for newly added accounts in Security Center for the multi-account management feature. Member accounts under the automatic control policy directory are automatically added to the monitored account list.
      *
      * @remarks
-     * Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
-     * Before calling this operation, enable the multi-account security management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
+     * Use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+     * Before calling this operation, enable the multi-account management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
+     *
+     * @param request - ListRdDefaultSyncListRequest
      *
      * @returns ListRdDefaultSyncListResponse
      *
+     * @param ListRdDefaultSyncListRequest $request
+     *
      * @return ListRdDefaultSyncListResponse
      */
-    public function listRdDefaultSyncList()
+    public function listRdDefaultSyncList($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->listRdDefaultSyncListWithOptions($runtime);
+        return $this->listRdDefaultSyncListWithOptions($request, $runtime);
     }
 
     /**
@@ -53078,7 +54805,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the cloud service asset types supported by attack path analysis.
+     * Queries the cloud service asset types supported by attack paths.
      *
      * @param request - ListSupportAttackPathAssetRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -53129,7 +54856,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the cloud service asset types supported by attack path analysis.
+     * Queries the cloud service asset types supported by attack paths.
      *
      * @param request - ListSupportAttackPathAssetRequest
      *
@@ -53147,19 +54874,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the supported file type suffixes.
+     * Queries the supported file name extensions.
      *
+     * @param request - ListSupportObjectSuffixRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ListSupportObjectSuffixResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param ListSupportObjectSuffixRequest $request
+     * @param RuntimeOptions                 $runtime
      *
      * @return ListSupportObjectSuffixResponse
      */
-    public function listSupportObjectSuffixWithOptions($runtime)
+    public function listSupportObjectSuffixWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'ListSupportObjectSuffix',
             'version' => '2018-12-03',
@@ -53176,17 +54913,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the supported file type suffixes.
+     * Queries the supported file name extensions.
+     *
+     * @param request - ListSupportObjectSuffixRequest
      *
      * @returns ListSupportObjectSuffixResponse
      *
+     * @param ListSupportObjectSuffixRequest $request
+     *
      * @return ListSupportObjectSuffixResponse
      */
-    public function listSupportObjectSuffix()
+    public function listSupportObjectSuffix($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->listSupportObjectSuffixWithOptions($runtime);
+        return $this->listSupportObjectSuffixWithOptions($request, $runtime);
     }
 
     /**
@@ -53245,17 +54986,27 @@ class Sas extends OpenApiClient
     /**
      * Queries the system rule types.
      *
+     * @param request - ListSystemClientRuleTypesRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ListSystemClientRuleTypesResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param ListSystemClientRuleTypesRequest $request
+     * @param RuntimeOptions                   $runtime
      *
      * @return ListSystemClientRuleTypesResponse
      */
-    public function listSystemClientRuleTypesWithOptions($runtime)
+    public function listSystemClientRuleTypesWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'ListSystemClientRuleTypes',
             'version' => '2018-12-03',
@@ -53274,15 +55025,19 @@ class Sas extends OpenApiClient
     /**
      * Queries the system rule types.
      *
+     * @param request - ListSystemClientRuleTypesRequest
+     *
      * @returns ListSystemClientRuleTypesResponse
+     *
+     * @param ListSystemClientRuleTypesRequest $request
      *
      * @return ListSystemClientRuleTypesResponse
      */
-    public function listSystemClientRuleTypes()
+    public function listSystemClientRuleTypes($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->listSystemClientRuleTypesWithOptions($runtime);
+        return $this->listSystemClientRuleTypesWithOptions($request, $runtime);
     }
 
     /**
@@ -53712,7 +55467,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of intelligent behavior analytics alerting events.
+     * Queries the intelligent behavior analytics alerting list.
      *
      * @param request - ListUnknownThreatDetectEventRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -53787,7 +55542,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of intelligent behavior analytics alerting events.
+     * Queries the intelligent behavior analytics alerting list.
      *
      * @param request - ListUnknownThreatDetectEventRequest
      *
@@ -54652,7 +56407,11 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Tags member accounts in multi-account management. Tags selected member accounts as accounts of interest. Accounts of interest are displayed at the top of the drop-down list above the left-side navigation pane in the Security Center console.
+     * Tags member accounts in multi-account management by marking selected member accounts as key accounts, which are prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+     *
+     * @remarks
+     * Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory, and ensure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
+     * Only the management account or delegated administrator account of a resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.
      *
      * @param request - MarkMonitorAccountsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -54691,7 +56450,11 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Tags member accounts in multi-account management. Tags selected member accounts as accounts of interest. Accounts of interest are displayed at the top of the drop-down list above the left-side navigation pane in the Security Center console.
+     * Tags member accounts in multi-account management by marking selected member accounts as key accounts, which are prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+     *
+     * @remarks
+     * Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory, and ensure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
+     * Only the management account or delegated administrator account of a resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.
      *
      * @param request - MarkMonitorAccountsRequest
      *
@@ -55508,7 +57271,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the rule settings of Cloud Security Posture Management (CSPM).
+     * Modifies the rule settings of Cloud Security Posture Management.
      *
      * @param request - ModifyCheckRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -55532,8 +57295,24 @@ class Sas extends OpenApiClient
             @$query['DeleteInstanceList'] = $request->deleteInstanceList;
         }
 
+        if (null !== $request->effectEndTime) {
+            @$query['EffectEndTime'] = $request->effectEndTime;
+        }
+
+        if (null !== $request->effectStartTime) {
+            @$query['EffectStartTime'] = $request->effectStartTime;
+        }
+
+        if (null !== $request->effectType) {
+            @$query['EffectType'] = $request->effectType;
+        }
+
         if (null !== $request->remark) {
             @$query['Remark'] = $request->remark;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->ruleId) {
@@ -55567,7 +57346,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the rule settings of Cloud Security Posture Management (CSPM).
+     * Modifies the rule settings of Cloud Security Posture Management.
      *
      * @param request - ModifyCheckRuleRequest
      *
@@ -55660,7 +57439,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the resource configurations of the Security Center agent.
+     * Modifies the resource configuration of the client.
      *
      * @param request - ModifyClientConfSetupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -55676,6 +57455,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->strategyConfig) {
             @$query['StrategyConfig'] = $request->strategyConfig;
         }
@@ -55707,7 +57490,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the resource configurations of the Security Center agent.
+     * Modifies the resource configuration of the client.
      *
      * @param request - ModifyClientConfSetupRequest
      *
@@ -55741,6 +57524,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->tag) {
             @$query['Tag'] = $request->tag;
         }
@@ -55820,6 +57607,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->cmdline) {
             @$query['Cmdline'] = $request->cmdline;
+        }
+
+        if (null !== $request->direction) {
+            @$query['Direction'] = $request->direction;
         }
 
         if (null !== $request->domain) {
@@ -56221,6 +58012,9 @@ class Sas extends OpenApiClient
     /**
      * Modifies a rule for non-image program defense.
      *
+     * @remarks
+     * 修改规则时，需同时提供 **RuleId**（规则的唯一标识）和 **Scope**（规则生效范围），未提供时服务返回 HTTP 400 错误。
+     *
      * @param tmpReq - ModifyContainerDefenseRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -56293,6 +58087,9 @@ class Sas extends OpenApiClient
 
     /**
      * Modifies a rule for non-image program defense.
+     *
+     * @remarks
+     * 修改规则时，需同时提供 **RuleId**（规则的唯一标识）和 **Scope**（规则生效范围），未提供时服务返回 HTTP 400 错误。
      *
      * @param request - ModifyContainerDefenseRuleRequest
      *
@@ -56594,7 +58391,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the rule record of a custom blocked IP address.
+     * Modifies custom IP blocking rule records.
      *
      * @param request - ModifyCustomBlockRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -56649,7 +58446,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the rule record of a custom blocked IP address.
+     * Modifies custom IP blocking rule records.
      *
      * @param request - ModifyCustomBlockRecordRequest
      *
@@ -57241,7 +59038,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the configuration of an image registry.
+     * Modifies the transfer time configuration of an image registry.
      *
      * @param request - ModifyImageRegistryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -57306,7 +59103,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the configuration of an image registry.
+     * Modifies the transfer time configuration of an image registry.
      *
      * @param request - ModifyImageRegistryRequest
      *
@@ -57993,7 +59790,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Handles detected vulnerabilities. Supported operations include fixing, verifying, and ignoring vulnerabilities.
+     * Processes detected vulnerabilities by performing operations such as fixing, verifying, and ignoring them.
      *
      * @param request - ModifyOperateVulRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -58060,7 +59857,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Handles detected vulnerabilities. Supported operations include fixing, verifying, and ignoring vulnerabilities.
+     * Processes detected vulnerabilities by performing operations such as fixing, verifying, and ignoring them.
      *
      * @param request - ModifyOperateVulRequest
      *
@@ -58180,7 +59977,7 @@ class Sas extends OpenApiClient
      * Adds a process to or removes a process from the application whitelist.
      *
      * @remarks
-     * The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
+     * The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.
      *
      * @param request - ModifyProcessWhiteListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -58238,7 +60035,7 @@ class Sas extends OpenApiClient
      * Adds a process to or removes a process from the application whitelist.
      *
      * @remarks
-     * The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
+     * The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.
      *
      * @param request - ModifyProcessWhiteListRequest
      *
@@ -58928,7 +60725,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Enables the quick scan feature on the Vulnerability Management page in the console.
+     * Enables the one-click scan feature on the Vulnerability Management page in the console.
      *
      * @param request - ModifyStartVulScanRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -58983,7 +60780,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Enables the quick scan feature on the Vulnerability Management page in the console.
+     * Enables the one-click scan feature on the Vulnerability Management page in the console.
      *
      * @param request - ModifyStartVulScanRequest
      *
@@ -59339,7 +61136,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Enables or disables a honeypot.
+     * Suspends or starts a cloud honeypot instance.
      *
      * @deprecated OpenAPI ModifyVpcHoneyPot is deprecated
      *
@@ -59385,7 +61182,7 @@ class Sas extends OpenApiClient
 
     // Deprecated
     /**
-     * Enables or disables a honeypot.
+     * Suspends or starts a cloud honeypot instance.
      *
      * @deprecated OpenAPI ModifyVpcHoneyPot is deprecated
      *
@@ -59604,7 +61401,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the servers that are added to a vulnerability whitelist.
+     * Modifies the list of servers in the vulnerability whitelist.
      *
      * @param request - ModifyVulWhitelistTargetRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -59655,7 +61452,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the servers that are added to a vulnerability whitelist.
+     * Modifies the list of servers in the vulnerability whitelist.
      *
      * @param request - ModifyVulWhitelistTargetRequest
      *
@@ -59851,6 +61648,9 @@ class Sas extends OpenApiClient
     /**
      * Sets the status of a tamper-proofing process.
      *
+     * @remarks
+     * 调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。
+     *
      * @param request - ModifyWebLockProcessStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -59905,6 +61705,9 @@ class Sas extends OpenApiClient
 
     /**
      * Sets the status of a tamper-proofing process.
+     *
+     * @remarks
+     * 调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。
      *
      * @param request - ModifyWebLockProcessStatusRequest
      *
@@ -59988,7 +61791,8 @@ class Sas extends OpenApiClient
      * Creates web tamper-proofing protection for a specified server and enables the protection.
      *
      * @remarks
-     * Before you invoke this operation, purchase and allocate the web tamper-proofing value-added service authorization for the specified server. You can query the number of active authorizations by using the WhiteCount field of [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations through the console or by invoking [BindAuthToMachine](~~BindAuthToMachine~~).
+     * Before you invoke this operation, you must purchase and allocate web tamper-proofing value-added service authorizations for the specified server. You can query the number of available authorizations by using the WhiteCount field in [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations by using the console or [BindAuthToMachine](~~BindAuthToMachine~~).
+     * The number of purchased authorizations must be greater than 0. Otherwise, the error code -300 (need buy) is returned. The number of servers for which protection is enabled must be less than the number of purchased authorizations. Otherwise, the error code -2002 (WebLock auth is up to limit.) is returned.
      *
      * @param request - ModifyWebLockStartRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -60062,7 +61866,8 @@ class Sas extends OpenApiClient
      * Creates web tamper-proofing protection for a specified server and enables the protection.
      *
      * @remarks
-     * Before you invoke this operation, purchase and allocate the web tamper-proofing value-added service authorization for the specified server. You can query the number of active authorizations by using the WhiteCount field of [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations through the console or by invoking [BindAuthToMachine](~~BindAuthToMachine~~).
+     * Before you invoke this operation, you must purchase and allocate web tamper-proofing value-added service authorizations for the specified server. You can query the number of available authorizations by using the WhiteCount field in [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations by using the console or [BindAuthToMachine](~~BindAuthToMachine~~).
+     * The number of purchased authorizations must be greater than 0. Otherwise, the error code -300 (need buy) is returned. The number of servers for which protection is enabled must be less than the number of purchased authorizations. Otherwise, the error code -2002 (WebLock auth is up to limit.) is returned.
      *
      * @param request - ModifyWebLockStartRequest
      *
@@ -60547,7 +62352,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Installs the Security Center agent on servers.
+     * Installs the Security Center agent on a server.
      *
      * @param request - OperateAgentClientInstallRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -60602,7 +62407,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Installs the Security Center agent on servers.
+     * Installs the Security Center agent on a server.
      *
      * @param request - OperateAgentClientInstallRequest
      *
@@ -60621,6 +62426,9 @@ class Sas extends OpenApiClient
 
     /**
      * Adds or deletes container applications for tamper proofing.
+     *
+     * @remarks
+     * 调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。
      *
      * @param request - OperateApplicationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -60665,6 +62473,9 @@ class Sas extends OpenApiClient
     /**
      * Adds or deletes container applications for tamper proofing.
      *
+     * @remarks
+     * 调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。
+     *
      * @param request - OperateApplicationRequest
      *
      * @returns OperateApplicationResponse
@@ -60681,13 +62492,13 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Operates on a bucket scan task.
+     * Operates a bucket scan task.
      *
      * @remarks
-     * Before calling this operation, the following prerequisites must be met:
-     * 1. The OSS bucket has been discovered by Security Center (SAS). You can call the ListOssBucket operation to query the bucket.
-     * 2. An active scan task exists for the bucket. You can call the CreateOssBucketScanTask operation to create a scan task.
-     * The complete API call chain is: PutBucket → RefreshOssBucketScanInfo → CreateOssBucketScanTask → OperateBucketScanTask. Additional implicit prerequisites, such as activating the service in the console, may also apply.
+     * Before you call this operation to manage a bucket scan task, make sure that the following prerequisites are met:
+     * 1. The OSS bucket has been discovered by Security Center. You can query the bucket by calling the ListOssBucket operation.
+     * 2. An active scan task exists for the bucket. The scan task is created by calling the CreateOssBucketScanTask operation.
+     * The complete dependent API call chain is: PutBucket → RefreshOssBucketScanInfo → CreateOssBucketScanTask → OperateBucketScanTask. In addition, implicit prerequisites such as service activation in the console may exist.
      *
      * @param request - OperateBucketScanTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -60734,13 +62545,13 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Operates on a bucket scan task.
+     * Operates a bucket scan task.
      *
      * @remarks
-     * Before calling this operation, the following prerequisites must be met:
-     * 1. The OSS bucket has been discovered by Security Center (SAS). You can call the ListOssBucket operation to query the bucket.
-     * 2. An active scan task exists for the bucket. You can call the CreateOssBucketScanTask operation to create a scan task.
-     * The complete API call chain is: PutBucket → RefreshOssBucketScanInfo → CreateOssBucketScanTask → OperateBucketScanTask. Additional implicit prerequisites, such as activating the service in the console, may also apply.
+     * Before you call this operation to manage a bucket scan task, make sure that the following prerequisites are met:
+     * 1. The OSS bucket has been discovered by Security Center. You can query the bucket by calling the ListOssBucket operation.
+     * 2. An active scan task exists for the bucket. The scan task is created by calling the CreateOssBucketScanTask operation.
+     * The complete dependent API call chain is: PutBucket → RefreshOssBucketScanInfo → CreateOssBucketScanTask → OperateBucketScanTask. In addition, implicit prerequisites such as service activation in the console may exist.
      *
      * @param request - OperateBucketScanTaskRequest
      *
@@ -60788,6 +62599,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->noTargetAsOn) {
             @$query['NoTargetAsOn'] = $request->noTargetAsOn;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->sourceIp) {
@@ -60857,6 +62672,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->fieldValue) {
             @$query['FieldValue'] = $request->fieldValue;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->sourceIp) {
@@ -61078,6 +62897,10 @@ class Sas extends OpenApiClient
             @$query['NoTargetAsOn'] = $request->noTargetAsOn;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -61141,6 +62964,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->sourceIp) {
@@ -61257,7 +63084,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the unknown threat detection settings for specified servers.
+     * Modifies the server settings for intelligent behavior analytics.
      *
      * @param request - OperateUnknownThreatDetectMachineRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -61304,7 +63131,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the unknown threat detection settings for specified servers.
+     * Modifies the server settings for intelligent behavior analytics.
      *
      * @param request - OperateUnknownThreatDetectMachineRequest
      *
@@ -61939,10 +63766,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates an image scan task that is not limited by a single primary task.
+     * Creates an image scan task that is not limited by a single main task.
      *
      * @remarks
-     * Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images covered by the image scan node and the number of authorizations consumed. This ensures that sufficient authorizations are available for the image scan node and prevents the image scan node from a break due to insufficient authorizations.
+     * Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the [PublicSyncAndCreateImageScanTask](~~PublicSyncAndCreateImageScanTask~~) operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.
      *
      * @param request - PublicCreateImageScanTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -62013,10 +63840,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates an image scan task that is not limited by a single primary task.
+     * Creates an image scan task that is not limited by a single main task.
      *
      * @remarks
-     * Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images covered by the image scan node and the number of authorizations consumed. This ensures that sufficient authorizations are available for the image scan node and prevents the image scan node from a break due to insufficient authorizations.
+     * Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the [PublicSyncAndCreateImageScanTask](~~PublicSyncAndCreateImageScanTask~~) operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.
      *
      * @param request - PublicCreateImageScanTaskRequest
      *
@@ -62131,7 +63958,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds images to Security Center and creates an image scan task to scan the images.
+     * Imports an image to the asset center and creates a scan task for the image.
      *
      * @param request - PublicSyncAndCreateImageScanTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -62174,7 +64001,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds images to Security Center and creates an image scan task to scan the images.
+     * Imports an image to the asset center and creates a scan task for the image.
      *
      * @param request - PublicSyncAndCreateImageScanTaskRequest
      *
@@ -62482,19 +64309,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the completion status and reward information of onboarding tasks. Security Center provides rewards such as value-added service authorizations and log analysis storage capacity for users who complete tasks. You can call this API operation to query the completion status and reward information of configured tasks.
+     * Security Center provides rewards such as value-added service authorization quotas and log analysis storage capacity for users who complete tasks. Call this operation to query the completion status and reward information of configured tasks.
      *
+     * @param request - QueryGuidTaskListRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns QueryGuidTaskListResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param QueryGuidTaskListRequest $request
+     * @param RuntimeOptions           $runtime
      *
      * @return QueryGuidTaskListResponse
      */
-    public function queryGuidTaskListWithOptions($runtime)
+    public function queryGuidTaskListWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'QueryGuidTaskList',
             'version' => '2018-12-03',
@@ -62511,17 +64348,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the completion status and reward information of onboarding tasks. Security Center provides rewards such as value-added service authorizations and log analysis storage capacity for users who complete tasks. You can call this API operation to query the completion status and reward information of configured tasks.
+     * Security Center provides rewards such as value-added service authorization quotas and log analysis storage capacity for users who complete tasks. Call this operation to query the completion status and reward information of configured tasks.
+     *
+     * @param request - QueryGuidTaskListRequest
      *
      * @returns QueryGuidTaskListResponse
      *
+     * @param QueryGuidTaskListRequest $request
+     *
      * @return QueryGuidTaskListResponse
      */
-    public function queryGuidTaskList()
+    public function queryGuidTaskList($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->queryGuidTaskListWithOptions($runtime);
+        return $this->queryGuidTaskListWithOptions($request, $runtime);
     }
 
     /**
@@ -62785,6 +64626,14 @@ class Sas extends OpenApiClient
             @$query['AssetType'] = $request->assetType;
         }
 
+        if (null !== $request->authIds) {
+            @$query['AuthIds'] = $request->authIds;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->cloudAssetSubType) {
             @$query['CloudAssetSubType'] = $request->cloudAssetSubType;
         }
@@ -62793,8 +64642,16 @@ class Sas extends OpenApiClient
             @$query['CloudAssetType'] = $request->cloudAssetType;
         }
 
+        if (null !== $request->clusterIds) {
+            @$query['ClusterIds'] = $request->clusterIds;
+        }
+
         if (null !== $request->resourceDirectoryAccountId) {
             @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        if (null !== $request->scopeIds) {
+            @$query['ScopeIds'] = $request->scopeIds;
         }
 
         if (null !== $request->vendor) {
@@ -62838,7 +64695,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Refreshes container asset data in the asset center.
+     * Refreshes the container asset data in the asset center.
      *
      * @param request - RefreshContainerAssetsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -62877,7 +64734,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Refreshes container asset data in the asset center.
+     * Refreshes the container asset data in the asset center.
      *
      * @param request - RefreshContainerAssetsRequest
      *
@@ -63070,7 +64927,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Removes the whitelist status at the instance dimension.
+     * Removes the instance-level whitelist status.
      *
      * @param request - RemoveCheckInstanceResultWhiteListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -63094,6 +64951,10 @@ class Sas extends OpenApiClient
             @$query['InstanceIds'] = $request->instanceIds;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -63113,7 +64974,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Removes the whitelist status at the instance dimension.
+     * Removes the instance-level whitelist status.
      *
      * @param request - RemoveCheckInstanceResultWhiteListRequest
      *
@@ -63131,7 +64992,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Removes the check items of the configuration assessment feature from the whitelist.
+     * Removes a check item from the whitelist for cloud platform configuration checks.
      *
      * @param request - RemoveCheckResultWhiteListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -63157,6 +65018,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->instanceIds) {
             @$query['InstanceIds'] = $request->instanceIds;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->ruleId) {
@@ -63186,7 +65051,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Removes the check items of the configuration assessment feature from the whitelist.
+     * Removes a check item from the whitelist for cloud platform configuration checks.
      *
      * @param request - RemoveCheckResultWhiteListRequest
      *
@@ -63267,6 +65132,9 @@ class Sas extends OpenApiClient
     /**
      * Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.
      *
+     * @remarks
+     * 调用前需确认账户已开通日志后付费模式：可调用 [DescribeLogShipperStatus](~~DescribeLogShipperStatus~~) 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。
+     *
      * @param request - ResetLogShipperRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -63313,6 +65181,9 @@ class Sas extends OpenApiClient
 
     /**
      * Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.
+     *
+     * @remarks
+     * 调用前需确认账户已开通日志后付费模式：可调用 [DescribeLogShipperStatus](~~DescribeLogShipperStatus~~) 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。
      *
      * @param request - ResetLogShipperRequest
      *
@@ -63928,7 +65799,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Manages the servers to which an application whitelist policy is applied.
+     * Modifies the servers configured in an application whitelist policy.
      *
      * @param request - SaveWhiteListStrategyAssetsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -63983,7 +65854,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Manages the servers to which an application whitelist policy is applied.
+     * Modifies the servers configured in an application whitelist policy.
      *
      * @param request - SaveWhiteListStrategyAssetsRequest
      *
@@ -64450,7 +66321,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Sets the region list for asset refresh and synchronization.
+     * Sets the list of regions for asset refresh synchronization.
      *
      * @param request - SetSyncRefreshRegionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -64472,6 +66343,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->regionIds) {
             @$query['RegionIds'] = $request->regionIds;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->vendor) {
@@ -64497,7 +66372,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Sets the region list for asset refresh and synchronization.
+     * Sets the list of regions for asset refresh synchronization.
      *
      * @param request - SetSyncRefreshRegionRequest
      *
@@ -64601,17 +66476,27 @@ class Sas extends OpenApiClient
     /**
      * Starts a database scan task.
      *
+     * @param request - StartDiscoverDatabaseTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns StartDiscoverDatabaseTaskResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param StartDiscoverDatabaseTaskRequest $request
+     * @param RuntimeOptions                   $runtime
      *
      * @return StartDiscoverDatabaseTaskResponse
      */
-    public function startDiscoverDatabaseTaskWithOptions($runtime)
+    public function startDiscoverDatabaseTaskWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'StartDiscoverDatabaseTask',
             'version' => '2018-12-03',
@@ -64630,19 +66515,23 @@ class Sas extends OpenApiClient
     /**
      * Starts a database scan task.
      *
+     * @param request - StartDiscoverDatabaseTaskRequest
+     *
      * @returns StartDiscoverDatabaseTaskResponse
+     *
+     * @param StartDiscoverDatabaseTaskRequest $request
      *
      * @return StartDiscoverDatabaseTaskResponse
      */
-    public function startDiscoverDatabaseTask()
+    public function startDiscoverDatabaseTask($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->startDiscoverDatabaseTaskWithOptions($runtime);
+        return $this->startDiscoverDatabaseTaskWithOptions($request, $runtime);
     }
 
     /**
-     * Starts a honeypot.
+     * Enables a honeypot.
      *
      * @param request - StartHoneypotRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -64685,7 +66574,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Starts a honeypot.
+     * Enables a honeypot.
      *
      * @param request - StartHoneypotRequest
      *
@@ -64705,17 +66594,30 @@ class Sas extends OpenApiClient
     /**
      * Starts an IDC scan task.
      *
+     * @remarks
+     * 调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。
+     *
+     * @param request - StartIdcProbeScanRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns StartIdcProbeScanResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param StartIdcProbeScanRequest $request
+     * @param RuntimeOptions           $runtime
      *
      * @return StartIdcProbeScanResponse
      */
-    public function startIdcProbeScanWithOptions($runtime)
+    public function startIdcProbeScanWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'StartIdcProbeScan',
             'version' => '2018-12-03',
@@ -64734,15 +66636,22 @@ class Sas extends OpenApiClient
     /**
      * Starts an IDC scan task.
      *
+     * @remarks
+     * 调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。
+     *
+     * @param request - StartIdcProbeScanRequest
+     *
      * @returns StartIdcProbeScanResponse
+     *
+     * @param StartIdcProbeScanRequest $request
      *
      * @return StartIdcProbeScanResponse
      */
-    public function startIdcProbeScan()
+    public function startIdcProbeScan($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->startIdcProbeScanWithOptions($runtime);
+        return $this->startIdcProbeScanWithOptions($request, $runtime);
     }
 
     /**
@@ -64871,7 +66780,7 @@ class Sas extends OpenApiClient
      * Stops a honeypot.
      *
      * @remarks
-     * Before calling this operation, ensure that you have sufficient honeypot probe quota. First, create a management node by calling CreateHoneypotNode, then create a honeypot by calling CreateHoneypot. Wait until the honeypot enters the running state before calling this operation.
+     * Before you call this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.
      *
      * @param request - StopHoneypotRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -64917,7 +66826,7 @@ class Sas extends OpenApiClient
      * Stops a honeypot.
      *
      * @remarks
-     * Before calling this operation, ensure that you have sufficient honeypot probe quota. First, create a management node by calling CreateHoneypotNode, then create a honeypot by calling CreateHoneypot. Wait until the honeypot enters the running state before calling this operation.
+     * Before you call this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.
      *
      * @param request - StopHoneypotRequest
      *
@@ -65046,6 +66955,10 @@ class Sas extends OpenApiClient
             @$query['RepairTempParam'] = $request->repairTempParam;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->type) {
             @$query['Type'] = $request->type;
         }
@@ -65087,19 +67000,29 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Submits a free one-click scan. The scan scope includes free vulnerability scanning categories and free Cloud Security Posture Management (CSPM) check items.
+     * Submits a free one-click detection task. The detection scope includes free vulnerability detection categories and free Cloud Security Posture Management (CSPM) check items.
      *
+     * @param request - SubmitTenantCheckRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns SubmitTenantCheckResponse
      *
-     * @param RuntimeOptions $runtime
+     * @param SubmitTenantCheckRequest $request
+     * @param RuntimeOptions           $runtime
      *
      * @return SubmitTenantCheckResponse
      */
-    public function submitTenantCheckWithOptions($runtime)
+    public function submitTenantCheckWithOptions($request, $runtime)
     {
-        $req = new OpenApiRequest([]);
+        $request->validate();
+        $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'SubmitTenantCheck',
             'version' => '2018-12-03',
@@ -65116,17 +67039,21 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Submits a free one-click scan. The scan scope includes free vulnerability scanning categories and free Cloud Security Posture Management (CSPM) check items.
+     * Submits a free one-click detection task. The detection scope includes free vulnerability detection categories and free Cloud Security Posture Management (CSPM) check items.
+     *
+     * @param request - SubmitTenantCheckRequest
      *
      * @returns SubmitTenantCheckResponse
      *
+     * @param SubmitTenantCheckRequest $request
+     *
      * @return SubmitTenantCheckResponse
      */
-    public function submitTenantCheck()
+    public function submitTenantCheck($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->submitTenantCheckWithOptions($runtime);
+        return $this->submitTenantCheckWithOptions($request, $runtime);
     }
 
     /**
@@ -65234,7 +67161,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Cancel marking for members. Remove followed members from the list. In the Security Center console, the drop-down list above the left-side navigation pane no longer displays the members.
+     * Cancels the tagging of member accounts, removes the focus on the accounts, and prevents them from being prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+     *
+     * @remarks
+     * You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. The accounts specified in AccountIds must exist in the resource directory. You can call ListAccountsInResourceDirectory to query the accounts. Before using this operation for the first time, you must call EnableServiceAccessResourceDirectory to enable the multi-account management feature.
      *
      * @param request - UnMarkMonitorAccountsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -65273,7 +67203,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Cancel marking for members. Remove followed members from the list. In the Security Center console, the drop-down list above the left-side navigation pane no longer displays the members.
+     * Cancels the tagging of member accounts, removes the focus on the accounts, and prevents them from being prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+     *
+     * @remarks
+     * You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. The accounts specified in AccountIds must exist in the resource directory. You can call ListAccountsInResourceDirectory to query the accounts. Before using this operation for the first time, you must call EnableServiceAccessResourceDirectory to enable the multi-account management feature.
      *
      * @param request - UnMarkMonitorAccountsRequest
      *
@@ -65555,7 +67488,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the sensitive asset configuration for attack path analysis.
+     * Updates the sensitive asset configuration for attack paths.
      *
      * @param request - UpdateAttackPathSensitiveAssetConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -65598,7 +67531,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the sensitive asset configuration for attack path analysis.
+     * Updates the sensitive asset configuration for attack paths.
      *
      * @param request - UpdateAttackPathSensitiveAssetConfigRequest
      *
@@ -65778,7 +67711,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+     * Updates a custom check item in the custom check item feature of Cloud Security Posture Management (CSPM).
      *
      * @param tmpReq - UpdateCheckItemRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -65840,6 +67773,10 @@ class Sas extends OpenApiClient
             @$query['Remark'] = $request->remark;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->riskLevel) {
             @$query['RiskLevel'] = $request->riskLevel;
         }
@@ -65879,7 +67816,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+     * Updates a custom check item in the custom check item feature of Cloud Security Posture Management (CSPM).
      *
      * @param request - UpdateCheckItemRequest
      *
@@ -65897,7 +67834,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Update Custom Policy.
+     * Modifies the standard, requirement, or section in the classification settings of a custom check item in Cloud Security Posture Management (CSPM).
      *
      * @param request - UpdateCheckPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -65929,6 +67866,10 @@ class Sas extends OpenApiClient
             @$query['PolicyType'] = $request->policyType;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->type) {
             @$query['Type'] = $request->type;
         }
@@ -65952,7 +67893,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Update Custom Policy.
+     * Modifies the standard, requirement, or section in the classification settings of a custom check item in Cloud Security Posture Management (CSPM).
      *
      * @param request - UpdateCheckPolicyRequest
      *
@@ -66063,6 +68004,10 @@ class Sas extends OpenApiClient
             @$query['Mode'] = $request->mode;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->uuids) {
             @$query['Uuids'] = $request->uuids;
         }
@@ -66120,6 +68065,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->targetDefault) {
             @$query['TargetDefault'] = $request->targetDefault;
         }
@@ -66230,7 +68179,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the status of file tamper-proofing events.
+     * Updates the status of a file protection event.
      *
      * @param request - UpdateFileProtectClientEventRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -66337,7 +68286,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the status of file tamper-proofing events.
+     * Updates the status of a file protection event.
      *
      * @param request - UpdateFileProtectClientEventRequest
      *
@@ -66448,7 +68397,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the status of file tamper-proofing rules.
+     * Updates the status of file protection rules.
      *
      * @param request - UpdateFileProtectClientRuleStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -66470,6 +68419,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->excludeIdList) {
             @$query['ExcludeIdList'] = $request->excludeIdList;
+        }
+
+        if (null !== $request->fileName) {
+            @$query['FileName'] = $request->fileName;
         }
 
         if (null !== $request->idList) {
@@ -66515,7 +68468,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the status of file tamper-proofing rules.
+     * Updates the status of file protection rules.
      *
      * @param request - UpdateFileProtectClientRuleStatusRequest
      *
@@ -66852,6 +68805,10 @@ class Sas extends OpenApiClient
             @$query['Limit'] = $request->limit;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -67100,7 +69057,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the properties of a specified probe.
+     * Updates the attributes of a specified probe.
+     *
+     * @remarks
+     * The target probe must be initialized. If you call this operation during initialization, the HoneypotProbeNotExist error is returned. Call ListHoneypotProbe to query the probe status and update the probe after initialization is complete.
      *
      * @param request - UpdateHoneypotProbeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -67159,7 +69119,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the properties of a specified probe.
+     * Updates the attributes of a specified probe.
+     *
+     * @remarks
+     * The target probe must be initialized. If you call this operation during initialization, the HoneypotProbeNotExist error is returned. Call ListHoneypotProbe to query the probe status and update the probe after initialization is complete.
      *
      * @param request - UpdateHoneypotProbeRequest
      *
@@ -67177,7 +69140,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies a probe service.
+     * Modifies a honeypot probe service.
      *
      * @param request - UpdateHoneypotProbeBindRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -67260,7 +69223,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies a probe service.
+     * Modifies a honeypot probe service.
      *
      * @param request - UpdateHoneypotProbeBindRequest
      *
@@ -67704,7 +69667,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Manages multi-account authorization by editing allocation assignments in the administrator account.
+     * Modifies the authorization allocation in multi-account authorization management.
      *
      * @param request - UpdateMultiUserInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -67743,7 +69706,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Manages multi-account authorization by editing allocation assignments in the administrator account.
+     * Modifies the authorization allocation in multi-account authorization management.
      *
      * @param request - UpdateMultiUserInstancesRequest
      *
@@ -67782,6 +69745,10 @@ class Sas extends OpenApiClient
             $request->alarmDetailShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->alarmDetail, 'AlarmDetail', 'json');
         }
 
+        if (null !== $tmpReq->registryScope) {
+            $request->registryScopeShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->registryScope, 'RegistryScope', 'json');
+        }
+
         $query = [];
         if (null !== $request->alarmDetailShrink) {
             @$query['AlarmDetail'] = $request->alarmDetailShrink;
@@ -67809,6 +69776,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->maliciousImage) {
             @$query['MaliciousImage'] = $request->maliciousImage;
+        }
+
+        if (null !== $request->registryScopeShrink) {
+            @$query['RegistryScope'] = $request->registryScopeShrink;
         }
 
         if (null !== $request->ruleAction) {
@@ -67999,6 +69970,9 @@ class Sas extends OpenApiClient
     /**
      * Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.
      *
+     * @remarks
+     * 调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。
+     *
      * @param request - UpdatePostPaidBindRelRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -68061,6 +70035,9 @@ class Sas extends OpenApiClient
 
     /**
      * Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.
+     *
+     * @remarks
+     * 调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。
      *
      * @param request - UpdatePostPaidBindRelRequest
      *
@@ -68431,6 +70408,10 @@ class Sas extends OpenApiClient
             @$query['Operator'] = $request->operator;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -68469,6 +70450,9 @@ class Sas extends OpenApiClient
 
     /**
      * Updates the machines included in a batch.
+     *
+     * @remarks
+     * 调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。
      *
      * @param request - UpdateTargetListByBatchRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -68513,6 +70497,9 @@ class Sas extends OpenApiClient
     /**
      * Updates the machines included in a batch.
      *
+     * @remarks
+     * 调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。
+     *
      * @param request - UpdateTargetListByBatchRequest
      *
      * @returns UpdateTargetListByBatchResponse
@@ -68529,7 +70516,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the remark for a specified unknown threat detection process.
+     * Updates the process details of intelligent behavior analytics.
+     *
+     * @remarks
+     * 调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。
      *
      * @param request - UpdateUnknownThreatDetectProcessRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -68572,7 +70562,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the remark for a specified unknown threat detection process.
+     * Updates the process details of intelligent behavior analytics.
+     *
+     * @remarks
+     * 调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。
      *
      * @param request - UpdateUnknownThreatDetectProcessRequest
      *
@@ -68590,7 +70583,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates an intelligent behavior analytics policy.
+     * Updates the intelligent behavior analytics policy.
      *
      * @param request - UpdateUnknownThreatDetectStrategyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -68645,7 +70638,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates an intelligent behavior analytics policy.
+     * Updates the intelligent behavior analytics policy.
      *
      * @param request - UpdateUnknownThreatDetectStrategyRequest
      *
@@ -68663,7 +70656,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the IP address whitelist of an image repository.
+     * Updates the IP address whitelist of an image registry.
      *
      * @param request - UpdateWhiteListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -68706,7 +70699,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Updates the IP address whitelist of an image repository.
+     * Updates the IP address whitelist of an image registry.
      *
      * @param request - UpdateWhiteListRequest
      *
@@ -68727,7 +70720,7 @@ class Sas extends OpenApiClient
      * Modifies the status of an application whitelist policy.
      *
      * @remarks
-     * Application whitelist is a China-site public preview feature that no longer accepts new applications. Users who have already applied for or are using this feature can call this operation as usual.
+     * The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.
      *
      * @param request - UpdateWhiteListStrategyStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -68781,7 +70774,7 @@ class Sas extends OpenApiClient
      * Modifies the status of an application whitelist policy.
      *
      * @remarks
-     * Application whitelist is a China-site public preview feature that no longer accepts new applications. Users who have already applied for or are using this feature can call this operation as usual.
+     * The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.
      *
      * @param request - UpdateWhiteListStrategyStatusRequest
      *
@@ -68879,10 +70872,10 @@ class Sas extends OpenApiClient
      * Upgrades the version of a specified honeypot management node.
      *
      * @remarks
-     * Before calling this operation to upgrade a honeypot management node version, ensure the following prerequisites are met:
-     * 1. A honeypot management node already exists. If no node exists, call the CreateHoneypotNode operation to create one first.
+     * Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:
+     * 1. A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.
      * 2. The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.
-     * 3. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the NodeId of the management node to be upgraded.
+     * 3. You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.
      *
      * @param request - UpgradeHoneypotNodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -68932,10 +70925,10 @@ class Sas extends OpenApiClient
      * Upgrades the version of a specified honeypot management node.
      *
      * @remarks
-     * Before calling this operation to upgrade a honeypot management node version, ensure the following prerequisites are met:
-     * 1. A honeypot management node already exists. If no node exists, call the CreateHoneypotNode operation to create one first.
+     * Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:
+     * 1. A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.
      * 2. The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.
-     * 3. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the NodeId of the management node to be upgraded.
+     * 3. You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.
      *
      * @param request - UpgradeHoneypotNodeRequest
      *
@@ -69017,7 +71010,7 @@ class Sas extends OpenApiClient
      * Creates and confirms a record after a honeypot file is uploaded.
      *
      * @remarks
-     * Before calling this operation, complete the following steps in order:
+     * Before you call this operation, complete the following steps in sequence:
      * 1. Call [CreateHoneypotNode](~~CreateHoneypotNode~~) to create a management node, or call [ListHoneypotNode](~~ListHoneypotNode~~) to query existing nodes and obtain a valid NodeId.
      * 2. Call [GetHoneyPotUploadPolicyInfo](~~GetHoneyPotUploadPolicyInfo~~) to obtain the OSS upload credentials, upload policy, and Data.Key.
      * 3. Use the returned STS credentials to upload the file to the specified bucket by using the OSS PostObject protocol.
@@ -69087,7 +71080,7 @@ class Sas extends OpenApiClient
      * Creates and confirms a record after a honeypot file is uploaded.
      *
      * @remarks
-     * Before calling this operation, complete the following steps in order:
+     * Before you call this operation, complete the following steps in sequence:
      * 1. Call [CreateHoneypotNode](~~CreateHoneypotNode~~) to create a management node, or call [ListHoneypotNode](~~ListHoneypotNode~~) to query existing nodes and obtain a valid NodeId.
      * 2. Call [GetHoneyPotUploadPolicyInfo](~~GetHoneyPotUploadPolicyInfo~~) to obtain the OSS upload credentials, upload policy, and Data.Key.
      * 3. Use the returned STS credentials to upload the file to the specified bucket by using the OSS PostObject protocol.
@@ -69109,7 +71102,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Verifies existing baseline risks. If the verification passes, the status of the risk items is updated to passed.
+     * Verifies existing baseline risks. If the verification succeeds, the status of the risk item is updated to passed.
      *
      * @param request - ValidateHcWarningsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -69160,7 +71153,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Verifies existing baseline risks. If the verification passes, the status of the risk items is updated to passed.
+     * Verifies existing baseline risks. If the verification succeeds, the status of the risk item is updated to passed.
      *
      * @param request - ValidateHcWarningsRequest
      *
@@ -69178,7 +71171,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Authenticates whether the configuration information entered by a user is compliant with the requirements of the corresponding parameter settings.
+     * Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
      *
      * @param tmpReq - VerifyCheckCustomConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -69216,6 +71209,10 @@ class Sas extends OpenApiClient
             @$query['RepairConfigs'] = $request->repairConfigs;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->type) {
             @$query['Type'] = $request->type;
         }
@@ -69239,7 +71236,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Authenticates whether the configuration information entered by a user is compliant with the requirements of the corresponding parameter settings.
+     * Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
      *
      * @param request - VerifyCheckCustomConfigRequest
      *
@@ -69291,6 +71288,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->instanceIds) {
             @$query['InstanceIds'] = $request->instanceIds;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->taskSource) {
@@ -69360,6 +71361,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->instanceIds) {
             @$query['InstanceIds'] = $request->instanceIds;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->taskSource) {
