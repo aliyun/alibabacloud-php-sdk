@@ -16,6 +16,7 @@ use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\DescribeInstanceResponseBody
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\DescribeInstanceResponseBody\result\masterConfiguration;
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\DescribeInstanceResponseBody\result\networkConfig;
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\DescribeInstanceResponseBody\result\nodeSpec;
+use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\DescribeInstanceResponseBody\result\nodeSpread;
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\DescribeInstanceResponseBody\result\synonymsDicts;
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\DescribeInstanceResponseBody\result\tags;
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\DescribeInstanceResponseBody\result\warmNodeConfiguration;
@@ -226,6 +227,11 @@ class result extends Model
     public $nodeSpec;
 
     /**
+     * @var nodeSpread[]
+     */
+    public $nodeSpread;
+
+    /**
      * @var string
      */
     public $paymentType;
@@ -365,6 +371,7 @@ class result extends Model
         'networkConfig' => 'networkConfig',
         'nodeAmount' => 'nodeAmount',
         'nodeSpec' => 'nodeSpec',
+        'nodeSpread' => 'nodeSpread',
         'paymentType' => 'paymentType',
         'port' => 'port',
         'postpaidServiceStatus' => 'postpaidServiceStatus',
@@ -442,6 +449,9 @@ class result extends Model
         }
         if (null !== $this->nodeSpec) {
             $this->nodeSpec->validate();
+        }
+        if (\is_array($this->nodeSpread)) {
+            Model::validateArray($this->nodeSpread);
         }
         if (\is_array($this->privateNetworkIpWhiteList)) {
             Model::validateArray($this->privateNetworkIpWhiteList);
@@ -701,6 +711,17 @@ class result extends Model
 
         if (null !== $this->nodeSpec) {
             $res['nodeSpec'] = null !== $this->nodeSpec ? $this->nodeSpec->toArray($noStream) : $this->nodeSpec;
+        }
+
+        if (null !== $this->nodeSpread) {
+            if (\is_array($this->nodeSpread)) {
+                $res['nodeSpread'] = [];
+                $n1 = 0;
+                foreach ($this->nodeSpread as $item1) {
+                    $res['nodeSpread'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->paymentType) {
@@ -1060,6 +1081,17 @@ class result extends Model
 
         if (isset($map['nodeSpec'])) {
             $model->nodeSpec = nodeSpec::fromMap($map['nodeSpec']);
+        }
+
+        if (isset($map['nodeSpread'])) {
+            if (!empty($map['nodeSpread'])) {
+                $model->nodeSpread = [];
+                $n1 = 0;
+                foreach ($map['nodeSpread'] as $item1) {
+                    $model->nodeSpread[$n1] = nodeSpread::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['paymentType'])) {

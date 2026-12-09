@@ -393,6 +393,7 @@ use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\ValidateSlrPermissionRequest
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\ValidateSlrPermissionResponse;
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\ValidateTransferableNodesRequest;
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\ValidateTransferableNodesResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -403,6 +404,9 @@ class Elasticsearch extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'elasticsearch';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('elasticsearch', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -1478,7 +1482,7 @@ class Elasticsearch extends OpenApiClient
      * @remarks
      * Before you call this operation, note the following items:
      * - Make sure that you fully understand the billing methods and pricing of Logstash. <props="china"><ph>For more information, see [Billing](https://help.aliyun.com/document_detail/260882.html).</ph>
-     * - You must complete real-name verification before creating an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+     * - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
      *
      * @param request - CreateLogstashRequest
      * @param headers - map
@@ -1559,7 +1563,7 @@ class Elasticsearch extends OpenApiClient
      * @remarks
      * Before you call this operation, note the following items:
      * - Make sure that you fully understand the billing methods and pricing of Logstash. <props="china"><ph>For more information, see [Billing](https://help.aliyun.com/document_detail/260882.html).</ph>
-     * - You must complete real-name verification before creating an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+     * - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
      *
      * @param request - CreateLogstashRequest
      *
@@ -1920,7 +1924,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Deletes a composite index template for Elasticsearch.
+     * Deletes a composable index template for Elasticsearch.
      *
      * @remarks
      * For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
@@ -1958,7 +1962,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Deletes a composite index template for Elasticsearch.
+     * Deletes a composable index template for Elasticsearch.
      *
      * @remarks
      * For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
@@ -2578,7 +2582,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Deletes a cross-cluster OSS reference repository from an instance.
+     * Deletes a cross-cluster OSS reference repository for an instance.
      *
      * @param request - DeleteSnapshotRepoRequest
      * @param headers - map
@@ -2625,7 +2629,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Deletes a cross-cluster OSS reference repository from an instance.
+     * Deletes a cross-cluster OSS reference repository for an instance.
      *
      * @param request - DeleteSnapshotRepoRequest
      *
@@ -2710,10 +2714,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.
+     * Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.
      *
      * @remarks
-     * > Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
+     * > Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2747,10 +2751,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.
+     * Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.
      *
      * @remarks
-     * > Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
+     * > Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
      *
      * @returns DescribeAckOperatorResponse
      *
@@ -2818,10 +2822,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries the details of a composable index template in Elasticsearch.
+     * Queries the details of an Elasticsearch composable template.
      *
      * @remarks
-     * For more information, see [Use OpenStore to store massive amounts of data](https://help.aliyun.com/document_detail/317694.html).
+     * For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2856,10 +2860,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries the details of a composable index template in Elasticsearch.
+     * Queries the details of an Elasticsearch composable template.
      *
      * @remarks
-     * For more information, see [Use OpenStore to store massive amounts of data](https://help.aliyun.com/document_detail/317694.html).
+     * For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
      *
      * @returns DescribeComponentIndexResponse
      *
@@ -3121,7 +3125,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Retrieves the dynamic metrics of a cluster.
+     * Retrieves dynamic cluster metrics.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3155,7 +3159,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Retrieves the dynamic metrics of a cluster.
+     * Retrieves dynamic cluster metrics.
      *
      * @returns DescribeDynamicSettingsResponse
      *
@@ -3949,11 +3953,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Invokes EnableKibanaPvlNetwork to enable private network access to Kibana.
+     * Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.
      *
      * @remarks
-     * 1. This API is supported only for cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
-     * 2. The Kibana node specifications must be greater than 1 vCPU and 2 GB.
+     * 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.
      *
      * @param request - EnableKibanaPvlNetworkRequest
      * @param headers - map
@@ -4018,11 +4021,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Invokes EnableKibanaPvlNetwork to enable private network access to Kibana.
+     * Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.
      *
      * @remarks
-     * 1. This API is supported only for cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
-     * 2. The Kibana node specifications must be greater than 1 vCPU and 2 GB.
+     * 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.
      *
      * @param request - EnableKibanaPvlNetworkRequest
      *
@@ -4350,7 +4352,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of Grafana alerts.
+     * Retrieves a list of Grafana alerts.
      *
      * @param request - GetEmonGrafanaAlertsRequest
      * @param headers - map
@@ -4393,7 +4395,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of Grafana alerts.
+     * Retrieves a list of Grafana alerts.
      *
      * @param request - GetEmonGrafanaAlertsRequest
      *
@@ -4821,7 +4823,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Retrieves the nodes that are available for data migration based on the specified node type and count.
+     * Retrieves the nodes available for data migration based on the specified node type and count.
      *
      * @param request - GetTransferableNodesRequest
      * @param headers - map
@@ -4868,7 +4870,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Retrieves the nodes that are available for data migration based on the specified node type and count.
+     * Retrieves the nodes available for data migration based on the specified node type and count.
      *
      * @param request - GetTransferableNodesRequest
      *
@@ -4888,7 +4890,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.
+     * Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.
      *
      * @param request - GrayPublishRequest
      * @param headers - map
@@ -4931,7 +4933,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.
+     * Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.
      *
      * @param request - GrayPublishRequest
      *
@@ -5101,7 +5103,7 @@ class Elasticsearch extends OpenApiClient
      * Installs the ACK Operator on a specified container service cluster.
      *
      * @remarks
-     * > Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.
+     * > Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.
      *
      * @param request - InstallAckOperatorRequest
      * @param headers - map
@@ -5148,7 +5150,7 @@ class Elasticsearch extends OpenApiClient
      * Installs the ACK Operator on a specified container service cluster.
      *
      * @remarks
-     * > Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.
+     * > Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.
      *
      * @param request - InstallAckOperatorRequest
      *
@@ -5368,14 +5370,14 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Installs custom user plugins that have been uploaded to the Elasticsearch console.
+     * Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.
      *
      * @remarks
-     * > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
-     * To install custom plugins, follow these steps:
+     * > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
+     * To install a custom plugin, follow these steps:
      * - Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.
      * - Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.
-     * - Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
+     * - Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
      *
      * @param request - InstallUserPluginsRequest
      * @param headers - map
@@ -5419,14 +5421,14 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Installs custom user plugins that have been uploaded to the Elasticsearch console.
+     * Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.
      *
      * @remarks
-     * > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
-     * To install custom plugins, follow these steps:
+     * > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
+     * To install a custom plugin, follow these steps:
      * - Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.
      * - Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.
-     * - Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
+     * - Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
      *
      * @param request - InstallUserPluginsRequest
      *
@@ -5688,10 +5690,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.
+     * Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.
      *
      * @remarks
-     * Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.
+     * For RAM user authorization, refer to the following example and replace the region and account information as needed.
      * ```
      * {
      *     "Version": "1",
@@ -5764,10 +5766,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.
+     * Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.
      *
      * @remarks
-     * Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.
+     * For RAM user authorization, refer to the following example and replace the region and account information as needed.
      * ```
      * {
      *     "Version": "1",
@@ -5873,10 +5875,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.
+     * Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.
      *
      * @remarks
-     * This operation is not recommended and will be taken offline soon.
+     * This operation is deprecated and will be retired soon.
      *
      * @param request - ListAckNamespacesRequest
      * @param headers - map
@@ -5923,10 +5925,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.
+     * Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.
      *
      * @remarks
-     * This operation is not recommended and will be taken offline soon.
+     * This operation is deprecated and will be retired soon.
      *
      * @param request - ListAckNamespacesRequest
      *
@@ -6750,7 +6752,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Retrieves historical reports of intelligent O&M.
+     * Retrieves the historical reports of intelligent O&M.
      *
      * @param request - ListDiagnoseReportRequest
      * @param headers - map
@@ -6817,7 +6819,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Retrieves historical reports of intelligent O&M.
+     * Retrieves the historical reports of intelligent O&M.
      *
      * @param request - ListDiagnoseReportRequest
      *
@@ -7482,7 +7484,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries a list of Elasticsearch instances.
+     * Retrieves a list of Elasticsearch instances.
      *
      * @param request - ListInstanceRequest
      * @param headers - map
@@ -7568,7 +7570,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries a list of Elasticsearch instances.
+     * Retrieves a list of Elasticsearch instances.
      *
      * @param request - ListInstanceRequest
      *
@@ -7587,7 +7589,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries the list of hardware O&M events triggered for an Elasticsearch cluster.
+     * Queries the hardware O&M events triggered by an Elasticsearch cluster.
      *
      * @param tmpReq - ListInstanceHistoryEventsRequest
      * @param headers - map
@@ -7692,7 +7694,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries the list of hardware O&M events triggered for an Elasticsearch cluster.
+     * Queries the hardware O&M events triggered by an Elasticsearch cluster.
      *
      * @param request - ListInstanceHistoryEventsRequest
      *
@@ -7711,10 +7713,11 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries the list of indices in a cluster.
+     * Retrieves the list of indexes in a cluster.
      *
      * @remarks
-     * The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
+     * The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API
+     * ](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
      *
      * @param request - ListInstanceIndicesRequest
      * @param headers - map
@@ -7777,10 +7780,11 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries the list of indices in a cluster.
+     * Retrieves the list of indexes in a cluster.
      *
      * @remarks
-     * The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
+     * The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API
+     * ](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
      *
      * @param request - ListInstanceIndicesRequest
      *
@@ -7867,7 +7871,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.
+     * Queries the details of Kibana private network access.
      *
      * @remarks
      * This API operation supports only cloud-native instances.
@@ -7904,7 +7908,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.
+     * Queries the details of Kibana private network access.
      *
      * @remarks
      * This API operation supports only cloud-native instances.
@@ -8320,7 +8324,7 @@ class Elasticsearch extends OpenApiClient
      * Retrieves a list of pipeline IDs for a Logstash instance.
      *
      * @remarks
-     * > Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console of some regions.
+     * > Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.
      *
      * @param request - ListPipelineIdsRequest
      * @param headers - map
@@ -8361,7 +8365,7 @@ class Elasticsearch extends OpenApiClient
      * Retrieves a list of pipeline IDs for a Logstash instance.
      *
      * @remarks
-     * > Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console of some regions.
+     * > Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.
      *
      * @param request - ListPipelineIdsRequest
      *
@@ -8659,7 +8663,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Aggregates event records.
+     * Retrieves event statistics.
      *
      * @param request - ListStatsEventRecordsRequest
      * @param headers - map
@@ -8717,7 +8721,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Aggregates event records.
+     * Retrieves event statistics.
      *
      * @param request - ListStatsEventRecordsRequest
      *
@@ -8817,7 +8821,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries all labels created by the user in the current region.
+     * Queries all tags created by the user in the current region.
      *
      * @param request - ListTagsRequest
      * @param headers - map
@@ -8863,7 +8867,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries all labels created by the user in the current region.
+     * Queries all tags created by the user in the current region.
      *
      * @param request - ListTagsRequest
      *
@@ -8882,7 +8886,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries the list of user-defined plug-ins.
+     * Lists user-defined plugins.
      *
      * @param request - ListUserPluginRequest
      * @param headers - map
@@ -8933,7 +8937,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries the list of user-defined plug-ins.
+     * Lists user-defined plugins.
      *
      * @param request - ListUserPluginRequest
      *
@@ -8953,7 +8957,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries the status of endpoints in the VPC of the service account.
+     * Queries the status of VPC endpoints in the VPC of the service account.
      *
      * @param request - ListVpcEndpointsRequest
      * @param headers - map
@@ -9000,7 +9004,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Queries the status of endpoints in the VPC of the service account.
+     * Queries the status of VPC endpoints in the VPC of the service account.
      *
      * @param request - ListVpcEndpointsRequest
      *
@@ -9098,7 +9102,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Updates an ECS instance on which a collector is installed.
+     * Updates an ECS instance where a collector is installed.
      *
      * @param request - ModifyDeployMachineRequest
      * @param headers - map
@@ -9142,7 +9146,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Updates an ECS instance on which a collector is installed.
+     * Updates an ECS instance where a collector is installed.
      *
      * @param request - ModifyDeployMachineRequest
      *
@@ -9220,13 +9224,13 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Modifies and enables the maintenance window for an instance.
+     * Modifies the maintenance window of an instance and enables the maintenance window feature.
      *
      * @remarks
-     * Before calling this operation, note the following information:
-     * - Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.
-     * - On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.
-     * - During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.
+     * Before you call this operation, take note of the following items:
+     * - Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.
+     * - On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.
+     * - During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.
      *
      * @param request - ModifyInstanceMaintainTimeRequest
      * @param headers - map
@@ -9270,13 +9274,13 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Modifies and enables the maintenance window for an instance.
+     * Modifies the maintenance window of an instance and enables the maintenance window feature.
      *
      * @remarks
-     * Before calling this operation, note the following information:
-     * - Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.
-     * - On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.
-     * - During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.
+     * Before you call this operation, take note of the following items:
+     * - Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.
+     * - On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.
+     * - During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.
      *
      * @param request - ModifyInstanceMaintainTimeRequest
      *
@@ -9296,7 +9300,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Modifies the scheduled execution time for a restart event in the Event Center. The system restarts the specified node of the associated instance at the scheduled time.
+     * Modifies the scheduled execution time for O&M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.
      *
      * @param request - ModifyScheduleExecuteTimeRequest
      * @param headers - map
@@ -9343,7 +9347,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Modifies the scheduled execution time for a restart event in the Event Center. The system restarts the specified node of the associated instance at the scheduled time.
+     * Modifies the scheduled execution time for O&M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.
      *
      * @param request - ModifyScheduleExecuteTimeRequest
      *
@@ -9864,7 +9868,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Retries the installation of a collector that failed to install during creation.
+     * Retries the installation of collectors that failed to install during creation.
      *
      * @param request - ReinstallCollectorRequest
      * @param headers - map
@@ -9908,7 +9912,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Retries the installation of a collector that failed to install during creation.
+     * Retries the installation of collectors that failed to install during creation.
      *
      * @param request - ReinstallCollectorRequest
      *
@@ -9928,7 +9932,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Removes an uploaded but uninstalled plugin from the plugin repository.
+     * Removes uploaded but uninstalled plugins from the plugin repository.
      *
      * @param request - RemovePluginRequest
      * @param headers - map
@@ -9966,7 +9970,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Removes an uploaded but uninstalled plugin from the plugin repository.
+     * Removes uploaded but uninstalled plugins from the plugin repository.
      *
      * @param request - RemovePluginRequest
      *
@@ -10114,7 +10118,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Restarts a collector to perform data collection.
+     * Restarts the collector to perform data collection.
      *
      * @param request - RestartCollectorRequest
      * @param headers - map
@@ -10157,7 +10161,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Restarts a collector to perform data collection.
+     * Restarts the collector to perform data collection.
      *
      * @param request - RestartCollectorRequest
      *
@@ -10466,7 +10470,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Creates a new index for a data stream or index alias.
+     * Creates a new index for a data stream or an index alias.
      *
      * @param request - RolloverDataStreamRequest
      * @param headers - map
@@ -10510,7 +10514,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Creates a new index for a data stream or index alias.
+     * Creates a new index for a data stream or an index alias.
      *
      * @param request - RolloverDataStreamRequest
      *
@@ -10679,7 +10683,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Starts the collector to collect data.
+     * Starts a collector to collect data.
      *
      * @param request - StartCollectorRequest
      * @param headers - map
@@ -10722,7 +10726,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Starts the collector to collect data.
+     * Starts a collector to collect data.
      *
      * @param request - StartCollectorRequest
      *
@@ -11357,7 +11361,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Uninstalls system plug-ins from an Elasticsearch instance.
+     * Uninstalls a system plugin from an Elasticsearch instance.
      *
      * @param request - UninstallPluginRequest
      * @param headers - map
@@ -11405,7 +11409,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Uninstalls system plug-ins from an Elasticsearch instance.
+     * Uninstalls a system plugin from an Elasticsearch instance.
      *
      * @param request - UninstallPluginRequest
      *
@@ -11425,14 +11429,14 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Deletes the tag relationships of specified resources for a given instance.
+     * Deletes the user resource tag associations for a specified instance.
      *
      * @remarks
-     * When calling this operation, note the following:
-     * - Only user tags can be deleted.
+     * When you call this operation, note the following items:
+     * - You can delete only user-defined tags.
      *
-     *     > User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.
-     * - If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.
+     *     > User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.
+     * - If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.
      *
      * @param request - UntagResourcesRequest
      * @param headers - map
@@ -11490,14 +11494,14 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Deletes the tag relationships of specified resources for a given instance.
+     * Deletes the user resource tag associations for a specified instance.
      *
      * @remarks
-     * When calling this operation, note the following:
-     * - Only user tags can be deleted.
+     * When you call this operation, note the following items:
+     * - You can delete only user-defined tags.
      *
-     *     > User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.
-     * - If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.
+     *     > User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.
+     * - If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.
      *
      * @param request - UntagResourcesRequest
      *
@@ -11933,7 +11937,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Updates a composite template for Elasticsearch.
+     * Updates a composable template for Elasticsearch.
      *
      * @remarks
      * For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
@@ -11984,7 +11988,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Updates a composite template for Elasticsearch.
+     * Updates a composable template for Elasticsearch.
      *
      * @remarks
      * For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
@@ -12696,17 +12700,17 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.
+     * Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.
      *
      * @remarks
      * When you call this operation, take note of the following items:
-     * - You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).
-     * - If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.
-     * - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.
-     * - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:
-     *   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
-     *   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Migration solution selection guide](https://help.aliyun.com/document_detail/96650.html).</ph>
-     * For more precautions, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
+     * - You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).
+     * - If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.
+     * - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.
+     * - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:
+     *   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
+     *   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Select a migration solution](https://help.aliyun.com/document_detail/96650.html).</ph>
+     * For more information, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
      *
      * @param request - UpdateInstanceRequest
      * @param headers - map
@@ -12803,17 +12807,17 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.
+     * Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.
      *
      * @remarks
      * When you call this operation, take note of the following items:
-     * - You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).
-     * - If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.
-     * - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.
-     * - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:
-     *   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
-     *   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Migration solution selection guide](https://help.aliyun.com/document_detail/96650.html).</ph>
-     * For more precautions, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
+     * - You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).
+     * - If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.
+     * - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.
+     * - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:
+     *   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
+     *   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Select a migration solution](https://help.aliyun.com/document_detail/96650.html).</ph>
+     * For more information, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
      *
      * @param request - UpdateInstanceRequest
      *
@@ -12833,7 +12837,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Changes the billing method of an Elasticsearch instance by converting a pay-as-you-go instance to a subscription instance.
+     * Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.
      *
      * @param request - UpdateInstanceChargeTypeRequest
      * @param headers - map
@@ -12886,7 +12890,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Changes the billing method of an Elasticsearch instance by converting a pay-as-you-go instance to a subscription instance.
+     * Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.
      *
      * @param request - UpdateInstanceChargeTypeRequest
      *
@@ -13064,11 +13068,11 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Updates Kibana private network access.
+     * Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.
      *
      * @remarks
-     * 1. This API supports only cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork operation.
-     * 2. The Kibana node specifications must be 1 vCPU and 2 GiB of memory or higher.
+     * 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
+     * 2. The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.
      *
      * @param request - UpdateKibanaPvlNetworkRequest
      * @param headers - map
@@ -13125,11 +13129,11 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Updates Kibana private network access.
+     * Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.
      *
      * @remarks
-     * 1. This API supports only cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork operation.
-     * 2. The Kibana node specifications must be 1 vCPU and 2 GiB of memory or higher.
+     * 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
+     * 2. The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.
      *
      * @param request - UpdateKibanaPvlNetworkRequest
      *
@@ -13598,8 +13602,8 @@ class Elasticsearch extends OpenApiClient
      * Updates the configuration of a specified Logstash instance.
      *
      * @remarks
-     * When you invoke this operation, note the following:
-     * You cannot update the information when the instance status is activating, invalid, or freeze (inactive).
+     * When you call this operation, note the following:
+     * You cannot update information when the instance is in the activating, invalid, or inactive state.
      *
      * @param request - UpdateLogstashSettingsRequest
      * @param headers - map
@@ -13646,8 +13650,8 @@ class Elasticsearch extends OpenApiClient
      * Updates the configuration of a specified Logstash instance.
      *
      * @remarks
-     * When you invoke this operation, note the following:
-     * You cannot update the information when the instance status is activating, invalid, or freeze (inactive).
+     * When you call this operation, note the following:
+     * You cannot update information when the instance is in the activating, invalid, or inactive state.
      *
      * @param request - UpdateLogstashSettingsRequest
      *
@@ -14070,7 +14074,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.
+     * Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.
      *
      * @param request - UpdateReadWritePolicyRequest
      * @param headers - map
@@ -14114,7 +14118,7 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.
+     * Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.
      *
      * @param request - UpdateReadWritePolicyRequest
      *
@@ -14506,10 +14510,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.
+     * Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.
      *
      * @remarks
-     * > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade versions](https://help.aliyun.com/document_detail/148786.html).
+     * > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade the version](https://help.aliyun.com/document_detail/148786.html).
      *
      * @param request - UpgradeEngineVersionRequest
      * @param headers - map
@@ -14545,6 +14549,10 @@ class Elasticsearch extends OpenApiClient
             @$body['plugins'] = $request->plugins;
         }
 
+        if (null !== $request->skipSnapshotCheck) {
+            @$body['skipSnapshotCheck'] = $request->skipSnapshotCheck;
+        }
+
         if (null !== $request->type) {
             @$body['type'] = $request->type;
         }
@@ -14574,10 +14582,10 @@ class Elasticsearch extends OpenApiClient
     }
 
     /**
-     * Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.
+     * Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.
      *
      * @remarks
-     * > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade versions](https://help.aliyun.com/document_detail/148786.html).
+     * > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade the version](https://help.aliyun.com/document_detail/148786.html).
      *
      * @param request - UpgradeEngineVersionRequest
      *
@@ -14929,9 +14937,9 @@ class Elasticsearch extends OpenApiClient
      *
      * @remarks
      * ### Precautions
-     * - Make sure that you fully understand the billing methods and pricing of Elasticsearch before you call this operation. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
-     * - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
-     * - You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.
+     * - Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
+     * - To create an instance, you must pass real-name verification. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+     * - You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.
      *
      * @param request - CreateInstanceRequest
      * @param headers - map
@@ -15055,9 +15063,9 @@ class Elasticsearch extends OpenApiClient
      *
      * @remarks
      * ### Precautions
-     * - Make sure that you fully understand the billing methods and pricing of Elasticsearch before you call this operation. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
-     * - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
-     * - You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.
+     * - Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
+     * - To create an instance, you must pass real-name verification. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+     * - You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.
      *
      * @param request - CreateInstanceRequest
      *

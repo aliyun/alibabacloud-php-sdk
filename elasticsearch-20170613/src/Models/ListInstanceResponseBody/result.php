@@ -15,6 +15,7 @@ use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\ListInstanceResponseBody\res
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\ListInstanceResponseBody\result\tags;
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\ListInstanceResponseBody\result\zoneInfos;
 use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\SearchNodeConfiguration;
+use AlibabaCloud\SDK\Elasticsearch\V20170613\Models\WarmNodeConfiguration;
 
 class result extends Model
 {
@@ -189,6 +190,11 @@ class result extends Model
     public $vpcInstanceId;
 
     /**
+     * @var WarmNodeConfiguration
+     */
+    public $warmNodeConfiguration;
+
+    /**
      * @var int
      */
     public $zoneCount;
@@ -232,6 +238,7 @@ class result extends Model
         'tags' => 'tags',
         'updatedAt' => 'updatedAt',
         'vpcInstanceId' => 'vpcInstanceId',
+        'warmNodeConfiguration' => 'warmNodeConfiguration',
         'zoneCount' => 'zoneCount',
         'zoneInfos' => 'zoneInfos',
     ];
@@ -279,6 +286,9 @@ class result extends Model
         }
         if (\is_array($this->tags)) {
             Model::validateArray($this->tags);
+        }
+        if (null !== $this->warmNodeConfiguration) {
+            $this->warmNodeConfiguration->validate();
         }
         if (\is_array($this->zoneInfos)) {
             Model::validateArray($this->zoneInfos);
@@ -470,6 +480,10 @@ class result extends Model
 
         if (null !== $this->vpcInstanceId) {
             $res['vpcInstanceId'] = $this->vpcInstanceId;
+        }
+
+        if (null !== $this->warmNodeConfiguration) {
+            $res['warmNodeConfiguration'] = null !== $this->warmNodeConfiguration ? $this->warmNodeConfiguration->toArray($noStream) : $this->warmNodeConfiguration;
         }
 
         if (null !== $this->zoneCount) {
@@ -679,6 +693,10 @@ class result extends Model
 
         if (isset($map['vpcInstanceId'])) {
             $model->vpcInstanceId = $map['vpcInstanceId'];
+        }
+
+        if (isset($map['warmNodeConfiguration'])) {
+            $model->warmNodeConfiguration = WarmNodeConfiguration::fromMap($map['warmNodeConfiguration']);
         }
 
         if (isset($map['zoneCount'])) {

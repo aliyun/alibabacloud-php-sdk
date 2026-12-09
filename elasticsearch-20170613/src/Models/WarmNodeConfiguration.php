@@ -26,6 +26,11 @@ class WarmNodeConfiguration extends Model
     /**
      * @var string
      */
+    public $diskPreference;
+
+    /**
+     * @var string
+     */
     public $diskType;
 
     /**
@@ -41,6 +46,7 @@ class WarmNodeConfiguration extends Model
         'amount' => 'amount',
         'disk' => 'disk',
         'diskEncryption' => 'diskEncryption',
+        'diskPreference' => 'diskPreference',
         'diskType' => 'diskType',
         'performanceLevel' => 'performanceLevel',
         'spec' => 'spec',
@@ -64,6 +70,10 @@ class WarmNodeConfiguration extends Model
 
         if (null !== $this->diskEncryption) {
             $res['diskEncryption'] = $this->diskEncryption;
+        }
+
+        if (null !== $this->diskPreference) {
+            $res['diskPreference'] = $this->diskPreference;
         }
 
         if (null !== $this->diskType) {
@@ -99,6 +109,10 @@ class WarmNodeConfiguration extends Model
 
         if (isset($map['diskEncryption'])) {
             $model->diskEncryption = $map['diskEncryption'];
+        }
+
+        if (isset($map['diskPreference'])) {
+            $model->diskPreference = $map['diskPreference'];
         }
 
         if (isset($map['diskType'])) {

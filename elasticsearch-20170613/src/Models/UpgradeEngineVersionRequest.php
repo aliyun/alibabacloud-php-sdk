@@ -15,6 +15,11 @@ class UpgradeEngineVersionRequest extends Model
     public $plugins;
 
     /**
+     * @var bool
+     */
+    public $skipSnapshotCheck;
+
+    /**
      * @var string
      */
     public $type;
@@ -40,6 +45,7 @@ class UpgradeEngineVersionRequest extends Model
     public $updateStrategy;
     protected $_name = [
         'plugins' => 'plugins',
+        'skipSnapshotCheck' => 'skipSnapshotCheck',
         'type' => 'type',
         'version' => 'version',
         'clientToken' => 'clientToken',
@@ -67,6 +73,10 @@ class UpgradeEngineVersionRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->skipSnapshotCheck) {
+            $res['skipSnapshotCheck'] = $this->skipSnapshotCheck;
         }
 
         if (null !== $this->type) {
@@ -109,6 +119,10 @@ class UpgradeEngineVersionRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['skipSnapshotCheck'])) {
+            $model->skipSnapshotCheck = $map['skipSnapshotCheck'];
         }
 
         if (isset($map['type'])) {

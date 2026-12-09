@@ -51,6 +51,11 @@ class result extends Model
     /**
      * @var string
      */
+    public $spreadState;
+
+    /**
+     * @var string
+     */
     public $zoneId;
     protected $_name = [
         'cpuPercent' => 'cpuPercent',
@@ -61,6 +66,7 @@ class result extends Model
         'loadOneM' => 'loadOneM',
         'nodeType' => 'nodeType',
         'port' => 'port',
+        'spreadState' => 'spreadState',
         'zoneId' => 'zoneId',
     ];
 
@@ -102,6 +108,10 @@ class result extends Model
 
         if (null !== $this->port) {
             $res['port'] = $this->port;
+        }
+
+        if (null !== $this->spreadState) {
+            $res['spreadState'] = $this->spreadState;
         }
 
         if (null !== $this->zoneId) {
@@ -149,6 +159,10 @@ class result extends Model
 
         if (isset($map['port'])) {
             $model->port = $map['port'];
+        }
+
+        if (isset($map['spreadState'])) {
+            $model->spreadState = $map['spreadState'];
         }
 
         if (isset($map['zoneId'])) {
