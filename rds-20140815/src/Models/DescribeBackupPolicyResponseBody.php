@@ -76,6 +76,11 @@ class DescribeBackupPolicyResponseBody extends Model
     public $compressType;
 
     /**
+     * @var bool
+     */
+    public $disablePublicAccess;
+
+    /**
      * @var string
      */
     public $enableBackupLog;
@@ -96,6 +101,11 @@ class DescribeBackupPolicyResponseBody extends Model
     public $enablePitrProtection;
 
     /**
+     * @var int
+     */
+    public $highFrequencyBackupRetentionPeriod;
+
+    /**
      * @var string
      */
     public $highSpaceUsageProtection;
@@ -104,6 +114,11 @@ class DescribeBackupPolicyResponseBody extends Model
      * @var int
      */
     public $incBackupInterval;
+
+    /**
+     * @var int
+     */
+    public $incrementBackupRetentionPeriod;
 
     /**
      * @var int
@@ -193,12 +208,15 @@ class DescribeBackupPolicyResponseBody extends Model
         'backupRetentionPeriod' => 'BackupRetentionPeriod',
         'category' => 'Category',
         'compressType' => 'CompressType',
+        'disablePublicAccess' => 'DisablePublicAccess',
         'enableBackupLog' => 'EnableBackupLog',
         'enableImmutableBackup' => 'EnableImmutableBackup',
         'enableIncrementDataBackup' => 'EnableIncrementDataBackup',
         'enablePitrProtection' => 'EnablePitrProtection',
+        'highFrequencyBackupRetentionPeriod' => 'HighFrequencyBackupRetentionPeriod',
         'highSpaceUsageProtection' => 'HighSpaceUsageProtection',
         'incBackupInterval' => 'IncBackupInterval',
+        'incrementBackupRetentionPeriod' => 'IncrementBackupRetentionPeriod',
         'localLogRetentionHours' => 'LocalLogRetentionHours',
         'localLogRetentionSpace' => 'LocalLogRetentionSpace',
         'logBackupFrequency' => 'LogBackupFrequency',
@@ -282,6 +300,10 @@ class DescribeBackupPolicyResponseBody extends Model
             $res['CompressType'] = $this->compressType;
         }
 
+        if (null !== $this->disablePublicAccess) {
+            $res['DisablePublicAccess'] = $this->disablePublicAccess;
+        }
+
         if (null !== $this->enableBackupLog) {
             $res['EnableBackupLog'] = $this->enableBackupLog;
         }
@@ -298,12 +320,20 @@ class DescribeBackupPolicyResponseBody extends Model
             $res['EnablePitrProtection'] = $this->enablePitrProtection;
         }
 
+        if (null !== $this->highFrequencyBackupRetentionPeriod) {
+            $res['HighFrequencyBackupRetentionPeriod'] = $this->highFrequencyBackupRetentionPeriod;
+        }
+
         if (null !== $this->highSpaceUsageProtection) {
             $res['HighSpaceUsageProtection'] = $this->highSpaceUsageProtection;
         }
 
         if (null !== $this->incBackupInterval) {
             $res['IncBackupInterval'] = $this->incBackupInterval;
+        }
+
+        if (null !== $this->incrementBackupRetentionPeriod) {
+            $res['IncrementBackupRetentionPeriod'] = $this->incrementBackupRetentionPeriod;
         }
 
         if (null !== $this->localLogRetentionHours) {
@@ -429,6 +459,10 @@ class DescribeBackupPolicyResponseBody extends Model
             $model->compressType = $map['CompressType'];
         }
 
+        if (isset($map['DisablePublicAccess'])) {
+            $model->disablePublicAccess = $map['DisablePublicAccess'];
+        }
+
         if (isset($map['EnableBackupLog'])) {
             $model->enableBackupLog = $map['EnableBackupLog'];
         }
@@ -445,12 +479,20 @@ class DescribeBackupPolicyResponseBody extends Model
             $model->enablePitrProtection = $map['EnablePitrProtection'];
         }
 
+        if (isset($map['HighFrequencyBackupRetentionPeriod'])) {
+            $model->highFrequencyBackupRetentionPeriod = $map['HighFrequencyBackupRetentionPeriod'];
+        }
+
         if (isset($map['HighSpaceUsageProtection'])) {
             $model->highSpaceUsageProtection = $map['HighSpaceUsageProtection'];
         }
 
         if (isset($map['IncBackupInterval'])) {
             $model->incBackupInterval = $map['IncBackupInterval'];
+        }
+
+        if (isset($map['IncrementBackupRetentionPeriod'])) {
+            $model->incrementBackupRetentionPeriod = $map['IncrementBackupRetentionPeriod'];
         }
 
         if (isset($map['LocalLogRetentionHours'])) {

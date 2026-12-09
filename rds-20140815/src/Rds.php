@@ -11901,7 +11901,7 @@ class Rds extends OpenApiClient
      * Queries the backup settings of an ApsaraDB RDS instance.
      *
      * @remarks
-     * ### Applicable engines
+     * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
@@ -11975,7 +11975,7 @@ class Rds extends OpenApiClient
      * Queries the backup settings of an ApsaraDB RDS instance.
      *
      * @remarks
-     * ### Applicable engines
+     * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
@@ -19845,7 +19845,7 @@ class Rds extends OpenApiClient
      * Queries the configuration of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
      *
      * @remarks
-     * ### Applicable engines
+     * ### Applicable engine
      * ApsaraDB RDS for PostgreSQL.
      *
      * @param request - DescribePGHbaConfigRequest
@@ -19912,7 +19912,7 @@ class Rds extends OpenApiClient
      * Queries the configuration of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
      *
      * @remarks
-     * ### Applicable engines
+     * ### Applicable engine
      * ApsaraDB RDS for PostgreSQL.
      *
      * @param request - DescribePGHbaConfigRequest
@@ -28326,7 +28326,7 @@ class Rds extends OpenApiClient
      * - ApsaraDB RDS for SQL Server
      * - ApsaraDB RDS for MariaDB
      * ### Related feature documentation
-     * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+     * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
      * - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
      * - [Automatic backup policy settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
      * - [Automatic backup policy settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
@@ -28402,6 +28402,10 @@ class Rds extends OpenApiClient
             @$query['DBInstanceId'] = $request->DBInstanceId;
         }
 
+        if (null !== $request->disablePublicAccess) {
+            @$query['DisablePublicAccess'] = $request->disablePublicAccess;
+        }
+
         if (null !== $request->enableAdvancedBackupPolicy) {
             @$query['EnableAdvancedBackupPolicy'] = $request->enableAdvancedBackupPolicy;
         }
@@ -28422,12 +28426,20 @@ class Rds extends OpenApiClient
             @$query['EnablePitrProtection'] = $request->enablePitrProtection;
         }
 
+        if (null !== $request->highFrequencyBackupRetentionPeriod) {
+            @$query['HighFrequencyBackupRetentionPeriod'] = $request->highFrequencyBackupRetentionPeriod;
+        }
+
         if (null !== $request->highSpaceUsageProtection) {
             @$query['HighSpaceUsageProtection'] = $request->highSpaceUsageProtection;
         }
 
         if (null !== $request->incBackupInterval) {
             @$query['IncBackupInterval'] = $request->incBackupInterval;
+        }
+
+        if (null !== $request->incrementBackupRetentionPeriod) {
+            @$query['IncrementBackupRetentionPeriod'] = $request->incrementBackupRetentionPeriod;
         }
 
         if (null !== $request->localLogRetentionHours) {
@@ -28506,7 +28518,7 @@ class Rds extends OpenApiClient
      * - ApsaraDB RDS for SQL Server
      * - ApsaraDB RDS for MariaDB
      * ### Related feature documentation
-     * >Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+     * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
      * - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
      * - [Automatic backup policy settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
      * - [Automatic backup policy settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
@@ -33399,12 +33411,12 @@ class Rds extends OpenApiClient
      * Modifies the pg_hba.conf file configuration of an ApsaraDB RDS for PostgreSQL instance.
      *
      * @remarks
-     * ### Applicable engines
+     * ### Supported engines
      * ApsaraDB RDS for PostgreSQL
-     * ### Related feature documentation
-     * >Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.
-     * - [Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain](https://help.aliyun.com/document_detail/349288.html)
-     * - [PostgreSQL pg_hba.conf introduction](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
+     * ### Related documentation
+     * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+     * - [Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain](https://help.aliyun.com/document_detail/349288.html)
+     * - [Introduction to PostgreSQL pg_hba.conf](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
      *
      * @param request - ModifyPGHbaConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -33474,12 +33486,12 @@ class Rds extends OpenApiClient
      * Modifies the pg_hba.conf file configuration of an ApsaraDB RDS for PostgreSQL instance.
      *
      * @remarks
-     * ### Applicable engines
+     * ### Supported engines
      * ApsaraDB RDS for PostgreSQL
-     * ### Related feature documentation
-     * >Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.
-     * - [Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain](https://help.aliyun.com/document_detail/349288.html)
-     * - [PostgreSQL pg_hba.conf introduction](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
+     * ### Related documentation
+     * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+     * - [Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain](https://help.aliyun.com/document_detail/349288.html)
+     * - [Introduction to PostgreSQL pg_hba.conf](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
      *
      * @param request - ModifyPGHbaConfigRequest
      *
