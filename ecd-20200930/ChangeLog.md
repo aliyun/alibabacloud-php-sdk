@@ -1,3 +1,7 @@
+2026-12-09 Version: 5.15.0
+- Support API GetP2PToken.
+
+
 2026-12-08 Version: 5.14.1
 - Update API DescribeClientEvents: add response parameters Body.Events.$.City.
 - Update API DescribeClientEvents: add response parameters Body.Events.$.CityEn.

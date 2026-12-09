@@ -447,6 +447,8 @@ use AlibabaCloud\SDK\Ecd\V20200930\Models\GetExportTransferFileRecordsResultRequ
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetExportTransferFileRecordsResultResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetOfficeSiteSsoStatusRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetOfficeSiteSsoStatusResponse;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\GetP2PTokenRequest;
+use AlibabaCloud\SDK\Ecd\V20200930\Models\GetP2PTokenResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetPeripheralDriverSwitchStatusRequest;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetPeripheralDriverSwitchStatusResponse;
 use AlibabaCloud\SDK\Ecd\V20200930\Models\GetSamlIdpMetadataRequest;
@@ -19809,6 +19811,67 @@ class Ecd extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getOfficeSiteSsoStatusWithOptions($request, $runtime);
+    }
+
+    /**
+     * Obtains the on-device network redirection credential.
+     *
+     * @param request - GetP2PTokenRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetP2PTokenResponse
+     *
+     * @param GetP2PTokenRequest $request
+     * @param RuntimeOptions     $runtime
+     *
+     * @return GetP2PTokenResponse
+     */
+    public function getP2PTokenWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->desktopId) {
+            @$query['DesktopId'] = $request->desktopId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetP2PToken',
+            'version' => '2020-09-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetP2PTokenResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Obtains the on-device network redirection credential.
+     *
+     * @param request - GetP2PTokenRequest
+     *
+     * @returns GetP2PTokenResponse
+     *
+     * @param GetP2PTokenRequest $request
+     *
+     * @return GetP2PTokenResponse
+     */
+    public function getP2PToken($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getP2PTokenWithOptions($request, $runtime);
     }
 
     /**
