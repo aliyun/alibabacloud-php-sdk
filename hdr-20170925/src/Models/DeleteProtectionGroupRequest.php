@@ -12,8 +12,14 @@ class DeleteProtectionGroupRequest extends Model
      * @var string
      */
     public $groupId;
+
+    /**
+     * @var string
+     */
+    public $sitePairId;
     protected $_name = [
         'groupId' => 'GroupId',
+        'sitePairId' => 'SitePairId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DeleteProtectionGroupRequest extends Model
         $res = [];
         if (null !== $this->groupId) {
             $res['GroupId'] = $this->groupId;
+        }
+
+        if (null !== $this->sitePairId) {
+            $res['SitePairId'] = $this->sitePairId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DeleteProtectionGroupRequest extends Model
         $model = new self();
         if (isset($map['GroupId'])) {
             $model->groupId = $map['GroupId'];
+        }
+
+        if (isset($map['SitePairId'])) {
+            $model->sitePairId = $map['SitePairId'];
         }
 
         return $model;

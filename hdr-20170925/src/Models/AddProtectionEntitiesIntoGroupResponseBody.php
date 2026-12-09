@@ -16,6 +16,11 @@ class AddProtectionEntitiesIntoGroupResponseBody extends Model
     /**
      * @var string
      */
+    public $entityIds;
+
+    /**
+     * @var string
+     */
     public $message;
 
     /**
@@ -39,6 +44,7 @@ class AddProtectionEntitiesIntoGroupResponseBody extends Model
     public $taskType;
     protected $_name = [
         'code' => 'Code',
+        'entityIds' => 'EntityIds',
         'message' => 'Message',
         'requestId' => 'RequestId',
         'success' => 'Success',
@@ -56,6 +62,10 @@ class AddProtectionEntitiesIntoGroupResponseBody extends Model
         $res = [];
         if (null !== $this->code) {
             $res['Code'] = $this->code;
+        }
+
+        if (null !== $this->entityIds) {
+            $res['EntityIds'] = $this->entityIds;
         }
 
         if (null !== $this->message) {
@@ -91,6 +101,10 @@ class AddProtectionEntitiesIntoGroupResponseBody extends Model
         $model = new self();
         if (isset($map['Code'])) {
             $model->code = $map['Code'];
+        }
+
+        if (isset($map['EntityIds'])) {
+            $model->entityIds = $map['EntityIds'];
         }
 
         if (isset($map['Message'])) {

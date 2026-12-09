@@ -11,6 +11,11 @@ class DescribeNetworkMappingsRequest extends Model
     /**
      * @var string
      */
+    public $networkMappingId;
+
+    /**
+     * @var string
+     */
     public $sitePairId;
 
     /**
@@ -23,6 +28,7 @@ class DescribeNetworkMappingsRequest extends Model
      */
     public $zoneMappingId;
     protected $_name = [
+        'networkMappingId' => 'NetworkMappingId',
         'sitePairId' => 'SitePairId',
         'siteScopeType' => 'SiteScopeType',
         'zoneMappingId' => 'ZoneMappingId',
@@ -36,6 +42,10 @@ class DescribeNetworkMappingsRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->networkMappingId) {
+            $res['NetworkMappingId'] = $this->networkMappingId;
+        }
+
         if (null !== $this->sitePairId) {
             $res['SitePairId'] = $this->sitePairId;
         }
@@ -59,6 +69,10 @@ class DescribeNetworkMappingsRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['NetworkMappingId'])) {
+            $model->networkMappingId = $map['NetworkMappingId'];
+        }
+
         if (isset($map['SitePairId'])) {
             $model->sitePairId = $map['SitePairId'];
         }

@@ -12,8 +12,20 @@ class DescribeZoneMappingsRequest extends Model
      * @var string
      */
     public $sitePairId;
+
+    /**
+     * @var string
+     */
+    public $siteScopeType;
+
+    /**
+     * @var string
+     */
+    public $zoneMappingId;
     protected $_name = [
         'sitePairId' => 'SitePairId',
+        'siteScopeType' => 'SiteScopeType',
+        'zoneMappingId' => 'ZoneMappingId',
     ];
 
     public function validate()
@@ -26,6 +38,14 @@ class DescribeZoneMappingsRequest extends Model
         $res = [];
         if (null !== $this->sitePairId) {
             $res['SitePairId'] = $this->sitePairId;
+        }
+
+        if (null !== $this->siteScopeType) {
+            $res['SiteScopeType'] = $this->siteScopeType;
+        }
+
+        if (null !== $this->zoneMappingId) {
+            $res['ZoneMappingId'] = $this->zoneMappingId;
         }
 
         return $res;
@@ -41,6 +61,14 @@ class DescribeZoneMappingsRequest extends Model
         $model = new self();
         if (isset($map['SitePairId'])) {
             $model->sitePairId = $map['SitePairId'];
+        }
+
+        if (isset($map['SiteScopeType'])) {
+            $model->siteScopeType = $map['SiteScopeType'];
+        }
+
+        if (isset($map['ZoneMappingId'])) {
+            $model->zoneMappingId = $map['ZoneMappingId'];
         }
 
         return $model;

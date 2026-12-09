@@ -17,6 +17,11 @@ class sitePair extends Model
     public $allowActions;
 
     /**
+     * @var string
+     */
+    public $createTime;
+
+    /**
      * @var int
      */
     public $createdTime;
@@ -127,6 +132,7 @@ class sitePair extends Model
     public $version;
     protected $_name = [
         'allowActions' => 'AllowActions',
+        'createTime' => 'CreateTime',
         'createdTime' => 'CreatedTime',
         'organizationId' => 'OrganizationId',
         'primaryCloudId' => 'PrimaryCloudId',
@@ -180,6 +186,10 @@ class sitePair extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->createTime) {
+            $res['CreateTime'] = $this->createTime;
         }
 
         if (null !== $this->createdTime) {
@@ -290,6 +300,10 @@ class sitePair extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['CreateTime'])) {
+            $model->createTime = $map['CreateTime'];
         }
 
         if (isset($map['CreatedTime'])) {

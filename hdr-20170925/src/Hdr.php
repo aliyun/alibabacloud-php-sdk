@@ -1179,6 +1179,10 @@ class Hdr extends OpenApiClient
             @$body['GroupId'] = $request->groupId;
         }
 
+        if (null !== $request->sitePairId) {
+            @$body['SitePairId'] = $request->sitePairId;
+        }
+
         $req = new OpenApiRequest([
             'body' => Utils::parseToMap($body),
         ]);
@@ -1565,7 +1569,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the list of disaster recovery site pairs.
+     * Queries the disaster recovery site pairs.
      *
      * @param request - DescribeDrSitePairsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1620,7 +1624,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the list of disaster recovery site pairs.
+     * Queries the disaster recovery site pairs.
      *
      * @param request - DescribeDrSitePairsRequest
      *
@@ -1707,7 +1711,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries network mappings.
+     * Queries the network mappings.
      *
      * @param request - DescribeNetworkMappingsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1723,6 +1727,10 @@ class Hdr extends OpenApiClient
     {
         $request->validate();
         $body = [];
+        if (null !== $request->networkMappingId) {
+            @$body['NetworkMappingId'] = $request->networkMappingId;
+        }
+
         if (null !== $request->sitePairId) {
             @$body['SitePairId'] = $request->sitePairId;
         }
@@ -1754,7 +1762,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries network mappings.
+     * Queries the network mappings.
      *
      * @param request - DescribeNetworkMappingsRequest
      *
@@ -1858,7 +1866,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries protection groups.
+     * Queries a list of protection groups.
      *
      * @param request - DescribeProtectionGroupsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1933,7 +1941,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries protection groups.
+     * Queries a list of protection groups.
      *
      * @param request - DescribeProtectionGroupsRequest
      *
@@ -2386,7 +2394,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the list of security group mappings for a site pair.
+     * Queries the security group mappings of a site pair.
      *
      * @param request - DescribeSitePairSecurityGroupMappingsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2402,6 +2410,10 @@ class Hdr extends OpenApiClient
     {
         $request->validate();
         $body = [];
+        if (null !== $request->securityGroupMappingId) {
+            @$body['SecurityGroupMappingId'] = $request->securityGroupMappingId;
+        }
+
         if (null !== $request->sitePairId) {
             @$body['SitePairId'] = $request->sitePairId;
         }
@@ -2429,7 +2441,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the list of security group mappings for a site pair.
+     * Queries the security group mappings of a site pair.
      *
      * @param request - DescribeSitePairSecurityGroupMappingsRequest
      *
@@ -2760,7 +2772,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the zone mapping list.
+     * Queries the list of zone mappings.
      *
      * @param request - DescribeZoneMappingsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2778,6 +2790,14 @@ class Hdr extends OpenApiClient
         $body = [];
         if (null !== $request->sitePairId) {
             @$body['SitePairId'] = $request->sitePairId;
+        }
+
+        if (null !== $request->siteScopeType) {
+            @$body['SiteScopeType'] = $request->siteScopeType;
+        }
+
+        if (null !== $request->zoneMappingId) {
+            @$body['ZoneMappingId'] = $request->zoneMappingId;
         }
 
         $req = new OpenApiRequest([
@@ -2799,7 +2819,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Queries the zone mapping list.
+     * Queries the list of zone mappings.
      *
      * @param request - DescribeZoneMappingsRequest
      *
@@ -3497,7 +3517,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Reverses the registration of a protected instance.
+     * Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.
      *
      * @param request - ReversedRegisterServerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3588,7 +3608,7 @@ class Hdr extends OpenApiClient
     }
 
     /**
-     * Reverses the registration of a protected instance.
+     * Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.
      *
      * @param request - ReversedRegisterServerRequest
      *

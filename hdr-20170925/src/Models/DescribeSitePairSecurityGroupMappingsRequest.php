@@ -11,6 +11,11 @@ class DescribeSitePairSecurityGroupMappingsRequest extends Model
     /**
      * @var string
      */
+    public $securityGroupMappingId;
+
+    /**
+     * @var string
+     */
     public $sitePairId;
 
     /**
@@ -18,6 +23,7 @@ class DescribeSitePairSecurityGroupMappingsRequest extends Model
      */
     public $siteScopeType;
     protected $_name = [
+        'securityGroupMappingId' => 'SecurityGroupMappingId',
         'sitePairId' => 'SitePairId',
         'siteScopeType' => 'SiteScopeType',
     ];
@@ -30,6 +36,10 @@ class DescribeSitePairSecurityGroupMappingsRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->securityGroupMappingId) {
+            $res['SecurityGroupMappingId'] = $this->securityGroupMappingId;
+        }
+
         if (null !== $this->sitePairId) {
             $res['SitePairId'] = $this->sitePairId;
         }
@@ -49,6 +59,10 @@ class DescribeSitePairSecurityGroupMappingsRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['SecurityGroupMappingId'])) {
+            $model->securityGroupMappingId = $map['SecurityGroupMappingId'];
+        }
+
         if (isset($map['SitePairId'])) {
             $model->sitePairId = $map['SitePairId'];
         }

@@ -16,6 +16,11 @@ class securityGroupMapping extends Model
     /**
      * @var string
      */
+    public $createTime;
+
+    /**
+     * @var string
+     */
     public $errorCode;
 
     /**
@@ -76,9 +81,15 @@ class securityGroupMapping extends Model
     /**
      * @var string
      */
+    public $siteScopeType;
+
+    /**
+     * @var string
+     */
     public $status;
     protected $_name = [
         'autoSyncRule' => 'AutoSyncRule',
+        'createTime' => 'CreateTime',
         'errorCode' => 'ErrorCode',
         'errorParams' => 'ErrorParams',
         'primaryInfrastructureId' => 'PrimaryInfrastructureId',
@@ -91,6 +102,7 @@ class securityGroupMapping extends Model
         'secondarySecurityGroupName' => 'SecondarySecurityGroupName',
         'securityGroupMappingId' => 'SecurityGroupMappingId',
         'sitePairId' => 'SitePairId',
+        'siteScopeType' => 'SiteScopeType',
         'status' => 'Status',
     ];
 
@@ -104,6 +116,10 @@ class securityGroupMapping extends Model
         $res = [];
         if (null !== $this->autoSyncRule) {
             $res['AutoSyncRule'] = $this->autoSyncRule;
+        }
+
+        if (null !== $this->createTime) {
+            $res['CreateTime'] = $this->createTime;
         }
 
         if (null !== $this->errorCode) {
@@ -154,6 +170,10 @@ class securityGroupMapping extends Model
             $res['SitePairId'] = $this->sitePairId;
         }
 
+        if (null !== $this->siteScopeType) {
+            $res['SiteScopeType'] = $this->siteScopeType;
+        }
+
         if (null !== $this->status) {
             $res['Status'] = $this->status;
         }
@@ -171,6 +191,10 @@ class securityGroupMapping extends Model
         $model = new self();
         if (isset($map['AutoSyncRule'])) {
             $model->autoSyncRule = $map['AutoSyncRule'];
+        }
+
+        if (isset($map['CreateTime'])) {
+            $model->createTime = $map['CreateTime'];
         }
 
         if (isset($map['ErrorCode'])) {
@@ -219,6 +243,10 @@ class securityGroupMapping extends Model
 
         if (isset($map['SitePairId'])) {
             $model->sitePairId = $map['SitePairId'];
+        }
+
+        if (isset($map['SiteScopeType'])) {
+            $model->siteScopeType = $map['SiteScopeType'];
         }
 
         if (isset($map['Status'])) {

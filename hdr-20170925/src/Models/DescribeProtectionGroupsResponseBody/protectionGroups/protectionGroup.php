@@ -17,6 +17,11 @@ class protectionGroup extends Model
     /**
      * @var string
      */
+    public $createTime;
+
+    /**
+     * @var string
+     */
     public $direction;
 
     /**
@@ -115,6 +120,11 @@ class protectionGroup extends Model
     public $replicaBandwidth;
 
     /**
+     * @var bool
+     */
+    public $replicationEnabled;
+
+    /**
      * @var int
      */
     public $rpo;
@@ -145,6 +155,7 @@ class protectionGroup extends Model
     public $totalTargetInstances;
     protected $_name = [
         'allowActions' => 'AllowActions',
+        'createTime' => 'CreateTime',
         'direction' => 'Direction',
         'drStorageSetId' => 'DrStorageSetId',
         'drStorageSetName' => 'DrStorageSetName',
@@ -165,6 +176,7 @@ class protectionGroup extends Model
         'productStorageSetName' => 'ProductStorageSetName',
         'realRpo' => 'RealRpo',
         'replicaBandwidth' => 'ReplicaBandwidth',
+        'replicationEnabled' => 'ReplicationEnabled',
         'rpo' => 'Rpo',
         'secondaryZoneId' => 'SecondaryZoneId',
         'sitePairId' => 'SitePairId',
@@ -196,6 +208,10 @@ class protectionGroup extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->createTime) {
+            $res['CreateTime'] = $this->createTime;
         }
 
         if (null !== $this->direction) {
@@ -285,6 +301,10 @@ class protectionGroup extends Model
             $res['ReplicaBandwidth'] = $this->replicaBandwidth;
         }
 
+        if (null !== $this->replicationEnabled) {
+            $res['ReplicationEnabled'] = $this->replicationEnabled;
+        }
+
         if (null !== $this->rpo) {
             $res['Rpo'] = $this->rpo;
         }
@@ -329,6 +349,10 @@ class protectionGroup extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['CreateTime'])) {
+            $model->createTime = $map['CreateTime'];
         }
 
         if (isset($map['Direction'])) {
@@ -416,6 +440,10 @@ class protectionGroup extends Model
 
         if (isset($map['ReplicaBandwidth'])) {
             $model->replicaBandwidth = $map['ReplicaBandwidth'];
+        }
+
+        if (isset($map['ReplicationEnabled'])) {
+            $model->replicationEnabled = $map['ReplicationEnabled'];
         }
 
         if (isset($map['Rpo'])) {

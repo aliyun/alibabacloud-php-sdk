@@ -11,6 +11,11 @@ class networkMapping extends Model
     /**
      * @var string
      */
+    public $createTime;
+
+    /**
+     * @var string
+     */
     public $errorCode;
 
     /**
@@ -71,8 +76,19 @@ class networkMapping extends Model
     /**
      * @var string
      */
+    public $siteScopeType;
+
+    /**
+     * @var string
+     */
     public $status;
+
+    /**
+     * @var string
+     */
+    public $zoneMappingId;
     protected $_name = [
+        'createTime' => 'CreateTime',
         'errorCode' => 'ErrorCode',
         'errorParams' => 'ErrorParams',
         'networkMappingId' => 'NetworkMappingId',
@@ -85,7 +101,9 @@ class networkMapping extends Model
         'secondaryNetworkId' => 'SecondaryNetworkId',
         'secondaryNetworkName' => 'SecondaryNetworkName',
         'sitePairId' => 'SitePairId',
+        'siteScopeType' => 'SiteScopeType',
         'status' => 'Status',
+        'zoneMappingId' => 'ZoneMappingId',
     ];
 
     public function validate()
@@ -96,6 +114,10 @@ class networkMapping extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->createTime) {
+            $res['CreateTime'] = $this->createTime;
+        }
+
         if (null !== $this->errorCode) {
             $res['ErrorCode'] = $this->errorCode;
         }
@@ -144,8 +166,16 @@ class networkMapping extends Model
             $res['SitePairId'] = $this->sitePairId;
         }
 
+        if (null !== $this->siteScopeType) {
+            $res['SiteScopeType'] = $this->siteScopeType;
+        }
+
         if (null !== $this->status) {
             $res['Status'] = $this->status;
+        }
+
+        if (null !== $this->zoneMappingId) {
+            $res['ZoneMappingId'] = $this->zoneMappingId;
         }
 
         return $res;
@@ -159,6 +189,10 @@ class networkMapping extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['CreateTime'])) {
+            $model->createTime = $map['CreateTime'];
+        }
+
         if (isset($map['ErrorCode'])) {
             $model->errorCode = $map['ErrorCode'];
         }
@@ -207,8 +241,16 @@ class networkMapping extends Model
             $model->sitePairId = $map['SitePairId'];
         }
 
+        if (isset($map['SiteScopeType'])) {
+            $model->siteScopeType = $map['SiteScopeType'];
+        }
+
         if (isset($map['Status'])) {
             $model->status = $map['Status'];
+        }
+
+        if (isset($map['ZoneMappingId'])) {
+            $model->zoneMappingId = $map['ZoneMappingId'];
         }
 
         return $model;

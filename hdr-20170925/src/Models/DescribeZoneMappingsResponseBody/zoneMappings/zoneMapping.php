@@ -11,6 +11,11 @@ class zoneMapping extends Model
     /**
      * @var string
      */
+    public $createTime;
+
+    /**
+     * @var string
+     */
     public $primaryInfrastructureId;
 
     /**
@@ -63,6 +68,7 @@ class zoneMapping extends Model
      */
     public $zoneMappingId;
     protected $_name = [
+        'createTime' => 'CreateTime',
         'primaryInfrastructureId' => 'PrimaryInfrastructureId',
         'primaryRegionId' => 'PrimaryRegionId',
         'primaryZoneId' => 'PrimaryZoneId',
@@ -84,6 +90,10 @@ class zoneMapping extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->createTime) {
+            $res['CreateTime'] = $this->createTime;
+        }
+
         if (null !== $this->primaryInfrastructureId) {
             $res['PrimaryInfrastructureId'] = $this->primaryInfrastructureId;
         }
@@ -139,6 +149,10 @@ class zoneMapping extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['CreateTime'])) {
+            $model->createTime = $map['CreateTime'];
+        }
+
         if (isset($map['PrimaryInfrastructureId'])) {
             $model->primaryInfrastructureId = $map['PrimaryInfrastructureId'];
         }
