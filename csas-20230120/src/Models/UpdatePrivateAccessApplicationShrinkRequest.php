@@ -82,6 +82,11 @@ class UpdatePrivateAccessApplicationShrinkRequest extends Model
     /**
      * @var string
      */
+    public $portalDisplayShrink;
+
+    /**
+     * @var string
+     */
     public $protocol;
 
     /**
@@ -113,6 +118,7 @@ class UpdatePrivateAccessApplicationShrinkRequest extends Model
         'modifyType' => 'ModifyType',
         'name' => 'Name',
         'portRanges' => 'PortRanges',
+        'portalDisplayShrink' => 'PortalDisplay',
         'protocol' => 'Protocol',
         'status' => 'Status',
         'tagIds' => 'TagIds',
@@ -214,6 +220,10 @@ class UpdatePrivateAccessApplicationShrinkRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->portalDisplayShrink) {
+            $res['PortalDisplay'] = $this->portalDisplayShrink;
         }
 
         if (null !== $this->protocol) {
@@ -325,6 +335,10 @@ class UpdatePrivateAccessApplicationShrinkRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['PortalDisplay'])) {
+            $model->portalDisplayShrink = $map['PortalDisplay'];
         }
 
         if (isset($map['Protocol'])) {

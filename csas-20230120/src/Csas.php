@@ -518,7 +518,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction commit. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove the records.
+     * Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction is committed. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove records.
      *
      * @param request - AddDeviceBelongIdentifiersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -560,7 +560,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction commit. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove the records.
+     * Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction is committed. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove records.
      *
      * @param request - AddDeviceBelongIdentifiersRequest
      *
@@ -2246,7 +2246,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Creates a private access application within the current Alibaba Cloud account.
+     * Creates a private access application under the current Alibaba Cloud account.
      *
      * @remarks
      * By default, you can create up to 500 private access applications.
@@ -2272,6 +2272,10 @@ class Csas extends OpenApiClient
 
         if (null !== $tmpReq->l7Config) {
             $request->l7ConfigShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->l7Config, 'L7Config', 'json');
+        }
+
+        if (null !== $tmpReq->portalDisplay) {
+            $request->portalDisplayShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->portalDisplay, 'PortalDisplay', 'json');
         }
 
         if (null !== $tmpReq->unauthorizedAccessConfig) {
@@ -2328,6 +2332,10 @@ class Csas extends OpenApiClient
             @$bodyFlat['PortRanges'] = $request->portRanges;
         }
 
+        if (null !== $request->portalDisplayShrink) {
+            @$body['PortalDisplay'] = $request->portalDisplayShrink;
+        }
+
         if (null !== $request->protocol) {
             @$body['Protocol'] = $request->protocol;
         }
@@ -2365,7 +2373,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Creates a private access application within the current Alibaba Cloud account.
+     * Creates a private access application under the current Alibaba Cloud account.
      *
      * @remarks
      * By default, you can create up to 500 private access applications.
@@ -7146,7 +7154,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the details of a private access application within the current Alibaba Cloud account.
+     * Queries the details of a private access application under the current Alibaba Cloud account.
      *
      * @param request - GetPrivateAccessApplicationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7181,7 +7189,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the details of a private access application within the current Alibaba Cloud account.
+     * Queries the details of a private access application under the current Alibaba Cloud account.
      *
      * @param request - GetPrivateAccessApplicationRequest
      *
@@ -8615,7 +8623,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Performs a paging query on the device ownership identifiers of the current tenant. You can filter the results by identifier type, record ID, or the intersection of both. The IDs returned by the batch add operation can be used to query newly added records. The returned record IDs can be used for batch removal.
+     * Performs a paged query of the device ownership identities of the current tenant. The paging mechanism supports filtering by identity type, record ID, or the intersection of both. The IDs returned by the batch add operation are active and can be used to query newly added records. The returned record IDs are active and can be used for batch removal.
      *
      * @param request - ListDeviceBelongIdentifiersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8681,7 +8689,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Performs a paging query on the device ownership identifiers of the current tenant. You can filter the results by identifier type, record ID, or the intersection of both. The IDs returned by the batch add operation can be used to query newly added records. The returned record IDs can be used for batch removal.
+     * Performs a paged query of the device ownership identities of the current tenant. The paging mechanism supports filtering by identity type, record ID, or the intersection of both. The IDs returned by the batch add operation are active and can be used to query newly added records. The returned record IDs are active and can be used for batch removal.
      *
      * @param request - ListDeviceBelongIdentifiersRequest
      *
@@ -10228,7 +10236,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the information about all private access applications under the current Alibaba Cloud account.
+     * Queries the details of all private access applications within the current Alibaba Cloud account.
      *
      * @param request - ListPrivateAccessApplicationsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10307,7 +10315,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the information about all private access applications under the current Alibaba Cloud account.
+     * Queries the details of all private access applications within the current Alibaba Cloud account.
      *
      * @param request - ListPrivateAccessApplicationsRequest
      *
@@ -14185,6 +14193,10 @@ class Csas extends OpenApiClient
             $request->l7ConfigShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->l7Config, 'L7Config', 'json');
         }
 
+        if (null !== $tmpReq->portalDisplay) {
+            $request->portalDisplayShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->portalDisplay, 'PortalDisplay', 'json');
+        }
+
         if (null !== $tmpReq->unauthorizedAccessConfig) {
             $request->unauthorizedAccessConfigShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->unauthorizedAccessConfig, 'UnauthorizedAccessConfig', 'json');
         }
@@ -14245,6 +14257,10 @@ class Csas extends OpenApiClient
 
         if (null !== $request->portRanges) {
             @$bodyFlat['PortRanges'] = $request->portRanges;
+        }
+
+        if (null !== $request->portalDisplayShrink) {
+            @$body['PortalDisplay'] = $request->portalDisplayShrink;
         }
 
         if (null !== $request->protocol) {

@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Csas\V20230120\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Csas\V20230120\Models\UpdatePrivateAccessApplicationRequest\portalDisplay;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdatePrivateAccessApplicationRequest\portRanges;
 
 class UpdatePrivateAccessApplicationRequest extends Model
@@ -80,6 +81,11 @@ class UpdatePrivateAccessApplicationRequest extends Model
     public $portRanges;
 
     /**
+     * @var portalDisplay
+     */
+    public $portalDisplay;
+
+    /**
      * @var string
      */
     public $protocol;
@@ -113,6 +119,7 @@ class UpdatePrivateAccessApplicationRequest extends Model
         'modifyType' => 'ModifyType',
         'name' => 'Name',
         'portRanges' => 'PortRanges',
+        'portalDisplay' => 'PortalDisplay',
         'protocol' => 'Protocol',
         'status' => 'Status',
         'tagIds' => 'TagIds',
@@ -135,6 +142,9 @@ class UpdatePrivateAccessApplicationRequest extends Model
         }
         if (\is_array($this->portRanges)) {
             Model::validateArray($this->portRanges);
+        }
+        if (null !== $this->portalDisplay) {
+            $this->portalDisplay->validate();
         }
         if (\is_array($this->tagIds)) {
             Model::validateArray($this->tagIds);
@@ -223,6 +233,10 @@ class UpdatePrivateAccessApplicationRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->portalDisplay) {
+            $res['PortalDisplay'] = null !== $this->portalDisplay ? $this->portalDisplay->toArray($noStream) : $this->portalDisplay;
         }
 
         if (null !== $this->protocol) {
@@ -334,6 +348,10 @@ class UpdatePrivateAccessApplicationRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['PortalDisplay'])) {
+            $model->portalDisplay = portalDisplay::fromMap($map['PortalDisplay']);
         }
 
         if (isset($map['Protocol'])) {

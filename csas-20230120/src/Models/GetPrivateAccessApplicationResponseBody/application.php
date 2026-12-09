@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Csas\V20230120\Models\GetPrivateAccessApplicationResp
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Csas\V20230120\Models\AddressGroup;
+use AlibabaCloud\SDK\Csas\V20230120\Models\GetPrivateAccessApplicationResponseBody\application\portalDisplay;
 use AlibabaCloud\SDK\Csas\V20230120\Models\GetPrivateAccessApplicationResponseBody\application\portRanges;
 use AlibabaCloud\SDK\Csas\V20230120\Models\HealthCheckConfig;
 use AlibabaCloud\SDK\Csas\V20230120\Models\PAApplicationUnauthorizedAccessConfig;
@@ -99,6 +100,11 @@ class application extends Model
     public $portRanges;
 
     /**
+     * @var portalDisplay
+     */
+    public $portalDisplay;
+
+    /**
      * @var string
      */
     public $protocol;
@@ -135,6 +141,7 @@ class application extends Model
         'name' => 'Name',
         'policyIds' => 'PolicyIds',
         'portRanges' => 'PortRanges',
+        'portalDisplay' => 'PortalDisplay',
         'protocol' => 'Protocol',
         'status' => 'Status',
         'tagIds' => 'TagIds',
@@ -163,6 +170,9 @@ class application extends Model
         }
         if (\is_array($this->portRanges)) {
             Model::validateArray($this->portRanges);
+        }
+        if (null !== $this->portalDisplay) {
+            $this->portalDisplay->validate();
         }
         if (\is_array($this->tagIds)) {
             Model::validateArray($this->tagIds);
@@ -277,6 +287,10 @@ class application extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->portalDisplay) {
+            $res['PortalDisplay'] = null !== $this->portalDisplay ? $this->portalDisplay->toArray($noStream) : $this->portalDisplay;
         }
 
         if (null !== $this->protocol) {
@@ -414,6 +428,10 @@ class application extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['PortalDisplay'])) {
+            $model->portalDisplay = portalDisplay::fromMap($map['PortalDisplay']);
         }
 
         if (isset($map['Protocol'])) {
