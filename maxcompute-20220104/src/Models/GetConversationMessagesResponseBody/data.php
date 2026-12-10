@@ -5,11 +5,17 @@
 namespace AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetConversationMessagesResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetConversationMessagesResponseBody\data\executionError;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetConversationMessagesResponseBody\data\messages;
 use AlibabaCloud\SDK\MaxCompute\V20220104\Models\GetConversationMessagesResponseBody\data\runRefresh;
 
 class data extends Model
 {
+    /**
+     * @var executionError
+     */
+    public $executionError;
+
     /**
      * @var int
      */
@@ -35,6 +41,7 @@ class data extends Model
      */
     public $status;
     protected $_name = [
+        'executionError' => 'executionError',
         'maxResults' => 'maxResults',
         'messages' => 'messages',
         'nextToken' => 'nextToken',
@@ -44,6 +51,9 @@ class data extends Model
 
     public function validate()
     {
+        if (null !== $this->executionError) {
+            $this->executionError->validate();
+        }
         if (\is_array($this->messages)) {
             Model::validateArray($this->messages);
         }
@@ -56,6 +66,10 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->executionError) {
+            $res['executionError'] = null !== $this->executionError ? $this->executionError->toArray($noStream) : $this->executionError;
+        }
+
         if (null !== $this->maxResults) {
             $res['maxResults'] = $this->maxResults;
         }
@@ -94,6 +108,10 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['executionError'])) {
+            $model->executionError = executionError::fromMap($map['executionError']);
+        }
+
         if (isset($map['maxResults'])) {
             $model->maxResults = $map['maxResults'];
         }

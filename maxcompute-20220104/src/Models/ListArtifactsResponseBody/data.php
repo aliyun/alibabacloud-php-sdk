@@ -23,10 +23,22 @@ class data extends Model
      * @var string
      */
     public $nextToken;
+
+    /**
+     * @var string
+     */
+    public $reportContent;
+
+    /**
+     * @var bool
+     */
+    public $sharedSystemTask;
     protected $_name = [
         'artifacts' => 'artifacts',
         'maxResults' => 'maxResults',
         'nextToken' => 'nextToken',
+        'reportContent' => 'reportContent',
+        'sharedSystemTask' => 'sharedSystemTask',
     ];
 
     public function validate()
@@ -59,6 +71,14 @@ class data extends Model
             $res['nextToken'] = $this->nextToken;
         }
 
+        if (null !== $this->reportContent) {
+            $res['reportContent'] = $this->reportContent;
+        }
+
+        if (null !== $this->sharedSystemTask) {
+            $res['sharedSystemTask'] = $this->sharedSystemTask;
+        }
+
         return $res;
     }
 
@@ -87,6 +107,14 @@ class data extends Model
 
         if (isset($map['nextToken'])) {
             $model->nextToken = $map['nextToken'];
+        }
+
+        if (isset($map['reportContent'])) {
+            $model->reportContent = $map['reportContent'];
+        }
+
+        if (isset($map['sharedSystemTask'])) {
+            $model->sharedSystemTask = $map['sharedSystemTask'];
         }
 
         return $model;

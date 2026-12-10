@@ -36,6 +36,11 @@ class ListArtifactsRequest extends Model
     /**
      * @var string
      */
+    public $reportPath;
+
+    /**
+     * @var string
+     */
     public $search;
 
     /**
@@ -48,6 +53,7 @@ class ListArtifactsRequest extends Model
         'managedOnly' => 'managedOnly',
         'maxResults' => 'maxResults',
         'nextToken' => 'nextToken',
+        'reportPath' => 'reportPath',
         'search' => 'search',
         'type' => 'type',
     ];
@@ -78,6 +84,10 @@ class ListArtifactsRequest extends Model
 
         if (null !== $this->nextToken) {
             $res['nextToken'] = $this->nextToken;
+        }
+
+        if (null !== $this->reportPath) {
+            $res['reportPath'] = $this->reportPath;
         }
 
         if (null !== $this->search) {
@@ -117,6 +127,10 @@ class ListArtifactsRequest extends Model
 
         if (isset($map['nextToken'])) {
             $model->nextToken = $map['nextToken'];
+        }
+
+        if (isset($map['reportPath'])) {
+            $model->reportPath = $map['reportPath'];
         }
 
         if (isset($map['search'])) {
