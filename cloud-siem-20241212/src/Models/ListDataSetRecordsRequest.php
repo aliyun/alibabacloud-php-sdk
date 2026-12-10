@@ -16,6 +16,11 @@ class ListDataSetRecordsRequest extends Model
     /**
      * @var string
      */
+    public $dataSetRecordId;
+
+    /**
+     * @var string
+     */
     public $filter;
 
     /**
@@ -64,6 +69,7 @@ class ListDataSetRecordsRequest extends Model
     public $roleFor;
     protected $_name = [
         'dataSetId' => 'DataSetId',
+        'dataSetRecordId' => 'DataSetRecordId',
         'filter' => 'Filter',
         'lang' => 'Lang',
         'maxResults' => 'MaxResults',
@@ -86,6 +92,10 @@ class ListDataSetRecordsRequest extends Model
         $res = [];
         if (null !== $this->dataSetId) {
             $res['DataSetId'] = $this->dataSetId;
+        }
+
+        if (null !== $this->dataSetRecordId) {
+            $res['DataSetRecordId'] = $this->dataSetRecordId;
         }
 
         if (null !== $this->filter) {
@@ -141,6 +151,10 @@ class ListDataSetRecordsRequest extends Model
         $model = new self();
         if (isset($map['DataSetId'])) {
             $model->dataSetId = $map['DataSetId'];
+        }
+
+        if (isset($map['DataSetRecordId'])) {
+            $model->dataSetRecordId = $map['DataSetRecordId'];
         }
 
         if (isset($map['Filter'])) {

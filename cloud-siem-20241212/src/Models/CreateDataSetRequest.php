@@ -22,6 +22,11 @@ class CreateDataSetRequest extends Model
     /**
      * @var string
      */
+    public $dataSetFieldNames;
+
+    /**
+     * @var string
+     */
     public $dataSetFileName;
 
     /**
@@ -61,6 +66,7 @@ class CreateDataSetRequest extends Model
     protected $_name = [
         'dataSetDescription' => 'DataSetDescription',
         'dataSetFieldKeyName' => 'DataSetFieldKeyName',
+        'dataSetFieldNames' => 'DataSetFieldNames',
         'dataSetFileName' => 'DataSetFileName',
         'dataSetName' => 'DataSetName',
         'dataSetStatus' => 'DataSetStatus',
@@ -88,6 +94,10 @@ class CreateDataSetRequest extends Model
 
         if (null !== $this->dataSetFieldKeyName) {
             $res['DataSetFieldKeyName'] = $this->dataSetFieldKeyName;
+        }
+
+        if (null !== $this->dataSetFieldNames) {
+            $res['DataSetFieldNames'] = $this->dataSetFieldNames;
         }
 
         if (null !== $this->dataSetFileName) {
@@ -146,6 +156,10 @@ class CreateDataSetRequest extends Model
 
         if (isset($map['DataSetFieldKeyName'])) {
             $model->dataSetFieldKeyName = $map['DataSetFieldKeyName'];
+        }
+
+        if (isset($map['DataSetFieldNames'])) {
+            $model->dataSetFieldNames = $map['DataSetFieldNames'];
         }
 
         if (isset($map['DataSetFileName'])) {

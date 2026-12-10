@@ -18,6 +18,8 @@ use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateCopilotConversationRequest
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateCopilotConversationResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataIngestionRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataIngestionResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataSetRecordRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataSetRecordResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataSetRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataSetResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataSourceRequest;
@@ -1007,6 +1009,10 @@ class Cloudsiem extends OpenApiClient
             @$body['DataSetFieldKeyName'] = $request->dataSetFieldKeyName;
         }
 
+        if (null !== $request->dataSetFieldNames) {
+            @$body['DataSetFieldNames'] = $request->dataSetFieldNames;
+        }
+
         if (null !== $request->dataSetFileName) {
             @$body['DataSetFileName'] = $request->dataSetFileName;
         }
@@ -1076,6 +1082,81 @@ class Cloudsiem extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createDataSetWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a record in a specified dataset.
+     *
+     * @remarks
+     * Creates a record in a specified dataset.
+     *
+     * @param request - CreateDataSetRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateDataSetRecordResponse
+     *
+     * @param CreateDataSetRecordRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return CreateDataSetRecordResponse
+     */
+    public function createDataSetRecordWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->clientToken) {
+            @$body['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->dataSetId) {
+            @$body['DataSetId'] = $request->dataSetId;
+        }
+
+        if (null !== $request->dataSetRecordValues) {
+            @$body['DataSetRecordValues'] = $request->dataSetRecordValues;
+        }
+
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateDataSetRecord',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateDataSetRecordResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a record in a specified dataset.
+     *
+     * @remarks
+     * Creates a record in a specified dataset.
+     *
+     * @param request - CreateDataSetRecordRequest
+     *
+     * @returns CreateDataSetRecordResponse
+     *
+     * @param CreateDataSetRecordRequest $request
+     *
+     * @return CreateDataSetRecordResponse
+     */
+    public function createDataSetRecord($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createDataSetRecordWithOptions($request, $runtime);
     }
 
     /**
@@ -5497,6 +5578,10 @@ class Cloudsiem extends OpenApiClient
         $body = [];
         if (null !== $request->dataSetId) {
             @$body['DataSetId'] = $request->dataSetId;
+        }
+
+        if (null !== $request->dataSetRecordId) {
+            @$body['DataSetRecordId'] = $request->dataSetRecordId;
         }
 
         if (null !== $request->filter) {
