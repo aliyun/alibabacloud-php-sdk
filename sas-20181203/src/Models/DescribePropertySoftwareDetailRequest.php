@@ -54,6 +54,11 @@ class DescribePropertySoftwareDetailRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $softwareVersion;
@@ -77,6 +82,7 @@ class DescribePropertySoftwareDetailRequest extends Model
         'pageSize' => 'PageSize',
         'path' => 'Path',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'softwareVersion' => 'SoftwareVersion',
         'useNextToken' => 'UseNextToken',
         'uuid' => 'Uuid',
@@ -124,6 +130,10 @@ class DescribePropertySoftwareDetailRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->softwareVersion) {
@@ -183,6 +193,10 @@ class DescribePropertySoftwareDetailRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SoftwareVersion'])) {

@@ -45,6 +45,11 @@ class GetAssetsPropertyDetailRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var searchCriteriaList[]
      */
     public $searchCriteriaList;
@@ -66,6 +71,7 @@ class GetAssetsPropertyDetailRequest extends Model
         'nextToken' => 'NextToken',
         'pageSize' => 'PageSize',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'searchCriteriaList' => 'SearchCriteriaList',
         'useNextToken' => 'UseNextToken',
         'uuid' => 'Uuid',
@@ -108,6 +114,10 @@ class GetAssetsPropertyDetailRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->searchCriteriaList) {
@@ -166,6 +176,10 @@ class GetAssetsPropertyDetailRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SearchCriteriaList'])) {
