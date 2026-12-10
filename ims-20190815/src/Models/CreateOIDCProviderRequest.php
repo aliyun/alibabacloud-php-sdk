@@ -16,6 +16,11 @@ class CreateOIDCProviderRequest extends Model
     /**
      * @var string
      */
+    public $customConditionClaims;
+
+    /**
+     * @var string
+     */
     public $description;
 
     /**
@@ -39,6 +44,7 @@ class CreateOIDCProviderRequest extends Model
     public $OIDCProviderName;
     protected $_name = [
         'clientIds' => 'ClientIds',
+        'customConditionClaims' => 'CustomConditionClaims',
         'description' => 'Description',
         'fingerprints' => 'Fingerprints',
         'issuanceLimitTime' => 'IssuanceLimitTime',
@@ -56,6 +62,10 @@ class CreateOIDCProviderRequest extends Model
         $res = [];
         if (null !== $this->clientIds) {
             $res['ClientIds'] = $this->clientIds;
+        }
+
+        if (null !== $this->customConditionClaims) {
+            $res['CustomConditionClaims'] = $this->customConditionClaims;
         }
 
         if (null !== $this->description) {
@@ -91,6 +101,10 @@ class CreateOIDCProviderRequest extends Model
         $model = new self();
         if (isset($map['ClientIds'])) {
             $model->clientIds = $map['ClientIds'];
+        }
+
+        if (isset($map['CustomConditionClaims'])) {
+            $model->customConditionClaims = $map['CustomConditionClaims'];
         }
 
         if (isset($map['Description'])) {

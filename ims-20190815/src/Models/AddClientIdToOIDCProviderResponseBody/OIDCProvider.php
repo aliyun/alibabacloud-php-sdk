@@ -26,6 +26,11 @@ class OIDCProvider extends Model
     /**
      * @var string
      */
+    public $customConditionClaims;
+
+    /**
+     * @var string
+     */
     public $description;
 
     /**
@@ -66,6 +71,7 @@ class OIDCProvider extends Model
         'arn' => 'Arn',
         'clientIds' => 'ClientIds',
         'createDate' => 'CreateDate',
+        'customConditionClaims' => 'CustomConditionClaims',
         'description' => 'Description',
         'fingerprints' => 'Fingerprints',
         'gmtCreate' => 'GmtCreate',
@@ -94,6 +100,10 @@ class OIDCProvider extends Model
 
         if (null !== $this->createDate) {
             $res['CreateDate'] = $this->createDate;
+        }
+
+        if (null !== $this->customConditionClaims) {
+            $res['CustomConditionClaims'] = $this->customConditionClaims;
         }
 
         if (null !== $this->description) {
@@ -149,6 +159,10 @@ class OIDCProvider extends Model
 
         if (isset($map['CreateDate'])) {
             $model->createDate = $map['CreateDate'];
+        }
+
+        if (isset($map['CustomConditionClaims'])) {
+            $model->customConditionClaims = $map['CustomConditionClaims'];
         }
 
         if (isset($map['Description'])) {

@@ -14,6 +14,11 @@ class UpdateOIDCProviderRequest extends Model
     public $clientIds;
 
     /**
+     * @var string
+     */
+    public $customConditionClaims;
+
+    /**
      * @var int
      */
     public $issuanceLimitTime;
@@ -29,6 +34,7 @@ class UpdateOIDCProviderRequest extends Model
     public $OIDCProviderName;
     protected $_name = [
         'clientIds' => 'ClientIds',
+        'customConditionClaims' => 'CustomConditionClaims',
         'issuanceLimitTime' => 'IssuanceLimitTime',
         'newDescription' => 'NewDescription',
         'OIDCProviderName' => 'OIDCProviderName',
@@ -44,6 +50,10 @@ class UpdateOIDCProviderRequest extends Model
         $res = [];
         if (null !== $this->clientIds) {
             $res['ClientIds'] = $this->clientIds;
+        }
+
+        if (null !== $this->customConditionClaims) {
+            $res['CustomConditionClaims'] = $this->customConditionClaims;
         }
 
         if (null !== $this->issuanceLimitTime) {
@@ -71,6 +81,10 @@ class UpdateOIDCProviderRequest extends Model
         $model = new self();
         if (isset($map['ClientIds'])) {
             $model->clientIds = $map['ClientIds'];
+        }
+
+        if (isset($map['CustomConditionClaims'])) {
+            $model->customConditionClaims = $map['CustomConditionClaims'];
         }
 
         if (isset($map['IssuanceLimitTime'])) {
