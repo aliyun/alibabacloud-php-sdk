@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Nis\V20211216\Models\SendNapalStreamMessageResponseBody\taskArtifactUpdate\artifact;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Nis\V20211216\Models\SendNapalStreamMessageResponseBody\taskArtifactUpdate\artifact\parts\metadata;
 
 class parts extends Model
 {
@@ -24,6 +25,11 @@ class parts extends Model
     public $mediaType;
 
     /**
+     * @var metadata
+     */
+    public $metadata;
+
+    /**
      * @var string
      */
     public $raw;
@@ -41,6 +47,7 @@ class parts extends Model
         'data' => 'Data',
         'filename' => 'Filename',
         'mediaType' => 'MediaType',
+        'metadata' => 'Metadata',
         'raw' => 'Raw',
         'text' => 'Text',
         'url' => 'Url',
@@ -48,6 +55,9 @@ class parts extends Model
 
     public function validate()
     {
+        if (null !== $this->metadata) {
+            $this->metadata->validate();
+        }
         parent::validate();
     }
 
@@ -64,6 +74,10 @@ class parts extends Model
 
         if (null !== $this->mediaType) {
             $res['MediaType'] = $this->mediaType;
+        }
+
+        if (null !== $this->metadata) {
+            $res['Metadata'] = null !== $this->metadata ? $this->metadata->toArray($noStream) : $this->metadata;
         }
 
         if (null !== $this->raw) {
@@ -99,6 +113,10 @@ class parts extends Model
 
         if (isset($map['MediaType'])) {
             $model->mediaType = $map['MediaType'];
+        }
+
+        if (isset($map['Metadata'])) {
+            $model->metadata = metadata::fromMap($map['Metadata']);
         }
 
         if (isset($map['Raw'])) {

@@ -35,6 +35,11 @@ class CreateNetworkPathRequest extends Model
     public $resourceGroupId;
 
     /**
+     * @var int
+     */
+    public $sourceAliUid;
+
+    /**
      * @var string
      */
     public $sourceId;
@@ -60,6 +65,11 @@ class CreateNetworkPathRequest extends Model
     public $tag;
 
     /**
+     * @var int
+     */
+    public $targetAliUid;
+
+    /**
      * @var string
      */
     public $targetId;
@@ -78,21 +88,29 @@ class CreateNetworkPathRequest extends Model
      * @var string
      */
     public $targetType;
+
+    /**
+     * @var bool
+     */
+    public $useMultiAccount;
     protected $_name = [
         'networkPathDescription' => 'NetworkPathDescription',
         'networkPathName' => 'NetworkPathName',
         'protocol' => 'Protocol',
         'regionId' => 'RegionId',
         'resourceGroupId' => 'ResourceGroupId',
+        'sourceAliUid' => 'SourceAliUid',
         'sourceId' => 'SourceId',
         'sourceIpAddress' => 'SourceIpAddress',
         'sourcePort' => 'SourcePort',
         'sourceType' => 'SourceType',
         'tag' => 'Tag',
+        'targetAliUid' => 'TargetAliUid',
         'targetId' => 'TargetId',
         'targetIpAddress' => 'TargetIpAddress',
         'targetPort' => 'TargetPort',
         'targetType' => 'TargetType',
+        'useMultiAccount' => 'UseMultiAccount',
     ];
 
     public function validate()
@@ -126,6 +144,10 @@ class CreateNetworkPathRequest extends Model
             $res['ResourceGroupId'] = $this->resourceGroupId;
         }
 
+        if (null !== $this->sourceAliUid) {
+            $res['SourceAliUid'] = $this->sourceAliUid;
+        }
+
         if (null !== $this->sourceId) {
             $res['SourceId'] = $this->sourceId;
         }
@@ -153,6 +175,10 @@ class CreateNetworkPathRequest extends Model
             }
         }
 
+        if (null !== $this->targetAliUid) {
+            $res['TargetAliUid'] = $this->targetAliUid;
+        }
+
         if (null !== $this->targetId) {
             $res['TargetId'] = $this->targetId;
         }
@@ -167,6 +193,10 @@ class CreateNetworkPathRequest extends Model
 
         if (null !== $this->targetType) {
             $res['TargetType'] = $this->targetType;
+        }
+
+        if (null !== $this->useMultiAccount) {
+            $res['UseMultiAccount'] = $this->useMultiAccount;
         }
 
         return $res;
@@ -200,6 +230,10 @@ class CreateNetworkPathRequest extends Model
             $model->resourceGroupId = $map['ResourceGroupId'];
         }
 
+        if (isset($map['SourceAliUid'])) {
+            $model->sourceAliUid = $map['SourceAliUid'];
+        }
+
         if (isset($map['SourceId'])) {
             $model->sourceId = $map['SourceId'];
         }
@@ -227,6 +261,10 @@ class CreateNetworkPathRequest extends Model
             }
         }
 
+        if (isset($map['TargetAliUid'])) {
+            $model->targetAliUid = $map['TargetAliUid'];
+        }
+
         if (isset($map['TargetId'])) {
             $model->targetId = $map['TargetId'];
         }
@@ -241,6 +279,10 @@ class CreateNetworkPathRequest extends Model
 
         if (isset($map['TargetType'])) {
             $model->targetType = $map['TargetType'];
+        }
+
+        if (isset($map['UseMultiAccount'])) {
+            $model->useMultiAccount = $map['UseMultiAccount'];
         }
 
         return $model;
