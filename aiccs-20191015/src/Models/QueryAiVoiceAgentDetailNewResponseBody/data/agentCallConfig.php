@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Aiccs\V20191015\Models\QueryAiVoiceAgentDetailNewResp
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Aiccs\V20191015\Models\QueryAiVoiceAgentDetailNewResponseBody\data\agentCallConfig\eventConfig;
+use AlibabaCloud\SDK\Aiccs\V20191015\Models\QueryAiVoiceAgentDetailNewResponseBody\data\agentCallConfig\hangupConfig;
 use AlibabaCloud\SDK\Aiccs\V20191015\Models\QueryAiVoiceAgentDetailNewResponseBody\data\agentCallConfig\transferConfig;
 use AlibabaCloud\SDK\Aiccs\V20191015\Models\QueryAiVoiceAgentDetailNewResponseBody\data\agentCallConfig\ttsConfig;
 
@@ -15,6 +16,11 @@ class agentCallConfig extends Model
      * @var eventConfig
      */
     public $eventConfig;
+
+    /**
+     * @var hangupConfig
+     */
+    public $hangupConfig;
 
     /**
      * @var string
@@ -47,6 +53,7 @@ class agentCallConfig extends Model
     public $vocabId;
     protected $_name = [
         'eventConfig' => 'EventConfig',
+        'hangupConfig' => 'HangupConfig',
         'prologue' => 'Prologue',
         'recordingFile' => 'RecordingFile',
         'startWordType' => 'StartWordType',
@@ -59,6 +66,9 @@ class agentCallConfig extends Model
     {
         if (null !== $this->eventConfig) {
             $this->eventConfig->validate();
+        }
+        if (null !== $this->hangupConfig) {
+            $this->hangupConfig->validate();
         }
         if (null !== $this->transferConfig) {
             $this->transferConfig->validate();
@@ -74,6 +84,10 @@ class agentCallConfig extends Model
         $res = [];
         if (null !== $this->eventConfig) {
             $res['EventConfig'] = null !== $this->eventConfig ? $this->eventConfig->toArray($noStream) : $this->eventConfig;
+        }
+
+        if (null !== $this->hangupConfig) {
+            $res['HangupConfig'] = null !== $this->hangupConfig ? $this->hangupConfig->toArray($noStream) : $this->hangupConfig;
         }
 
         if (null !== $this->prologue) {
@@ -113,6 +127,10 @@ class agentCallConfig extends Model
         $model = new self();
         if (isset($map['EventConfig'])) {
             $model->eventConfig = eventConfig::fromMap($map['EventConfig']);
+        }
+
+        if (isset($map['HangupConfig'])) {
+            $model->hangupConfig = hangupConfig::fromMap($map['HangupConfig']);
         }
 
         if (isset($map['Prologue'])) {

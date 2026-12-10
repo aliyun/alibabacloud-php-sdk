@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Aiccs\V20191015\Models\QueryAiVoiceAgentDetailRespons
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Aiccs\V20191015\Models\QueryAiVoiceAgentDetailResponseBody\data\aiVoiceAgentCallConfig\eventConfig;
+use AlibabaCloud\SDK\Aiccs\V20191015\Models\QueryAiVoiceAgentDetailResponseBody\data\aiVoiceAgentCallConfig\hangupConfig;
 use AlibabaCloud\SDK\Aiccs\V20191015\Models\QueryAiVoiceAgentDetailResponseBody\data\aiVoiceAgentCallConfig\ttsConfig;
 
 class aiVoiceAgentCallConfig extends Model
@@ -14,6 +15,11 @@ class aiVoiceAgentCallConfig extends Model
      * @var eventConfig
      */
     public $eventConfig;
+
+    /**
+     * @var hangupConfig
+     */
+    public $hangupConfig;
 
     /**
      * @var ttsConfig
@@ -26,6 +32,7 @@ class aiVoiceAgentCallConfig extends Model
     public $vocabId;
     protected $_name = [
         'eventConfig' => 'EventConfig',
+        'hangupConfig' => 'HangupConfig',
         'ttsConfig' => 'TtsConfig',
         'vocabId' => 'VocabId',
     ];
@@ -34,6 +41,9 @@ class aiVoiceAgentCallConfig extends Model
     {
         if (null !== $this->eventConfig) {
             $this->eventConfig->validate();
+        }
+        if (null !== $this->hangupConfig) {
+            $this->hangupConfig->validate();
         }
         if (null !== $this->ttsConfig) {
             $this->ttsConfig->validate();
@@ -46,6 +56,10 @@ class aiVoiceAgentCallConfig extends Model
         $res = [];
         if (null !== $this->eventConfig) {
             $res['EventConfig'] = null !== $this->eventConfig ? $this->eventConfig->toArray($noStream) : $this->eventConfig;
+        }
+
+        if (null !== $this->hangupConfig) {
+            $res['HangupConfig'] = null !== $this->hangupConfig ? $this->hangupConfig->toArray($noStream) : $this->hangupConfig;
         }
 
         if (null !== $this->ttsConfig) {
@@ -69,6 +83,10 @@ class aiVoiceAgentCallConfig extends Model
         $model = new self();
         if (isset($map['EventConfig'])) {
             $model->eventConfig = eventConfig::fromMap($map['EventConfig']);
+        }
+
+        if (isset($map['HangupConfig'])) {
+            $model->hangupConfig = hangupConfig::fromMap($map['HangupConfig']);
         }
 
         if (isset($map['TtsConfig'])) {

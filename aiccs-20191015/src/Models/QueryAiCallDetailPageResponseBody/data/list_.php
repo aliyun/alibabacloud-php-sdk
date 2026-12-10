@@ -81,6 +81,16 @@ class list_ extends Model
     /**
      * @var string
      */
+    public $experimentGroupName;
+
+    /**
+     * @var string
+     */
+    public $experimentName;
+
+    /**
+     * @var string
+     */
     public $failedReason;
 
     /**
@@ -142,6 +152,8 @@ class list_ extends Model
         'conversationTurnCount' => 'ConversationTurnCount',
         'detailId' => 'DetailId',
         'encryptionType' => 'EncryptionType',
+        'experimentGroupName' => 'ExperimentGroupName',
+        'experimentName' => 'ExperimentName',
         'failedReason' => 'FailedReason',
         'importedTime' => 'ImportedTime',
         'majorIntent' => 'MajorIntent',
@@ -216,6 +228,14 @@ class list_ extends Model
 
         if (null !== $this->encryptionType) {
             $res['EncryptionType'] = $this->encryptionType;
+        }
+
+        if (null !== $this->experimentGroupName) {
+            $res['ExperimentGroupName'] = $this->experimentGroupName;
+        }
+
+        if (null !== $this->experimentName) {
+            $res['ExperimentName'] = $this->experimentName;
         }
 
         if (null !== $this->failedReason) {
@@ -323,6 +343,14 @@ class list_ extends Model
 
         if (isset($map['EncryptionType'])) {
             $model->encryptionType = $map['EncryptionType'];
+        }
+
+        if (isset($map['ExperimentGroupName'])) {
+            $model->experimentGroupName = $map['ExperimentGroupName'];
+        }
+
+        if (isset($map['ExperimentName'])) {
+            $model->experimentName = $map['ExperimentName'];
         }
 
         if (isset($map['FailedReason'])) {
