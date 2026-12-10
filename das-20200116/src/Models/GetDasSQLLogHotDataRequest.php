@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\DAS\V20200116\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\DAS\V20200116\Models\GetDasSQLLogHotDataRequest\filters;
 
 class GetDasSQLLogHotDataRequest extends Model
 {
@@ -32,6 +33,11 @@ class GetDasSQLLogHotDataRequest extends Model
      * @var string
      */
     public $fail;
+
+    /**
+     * @var filters[]
+     */
+    public $filters;
 
     /**
      * @var string
@@ -153,6 +159,7 @@ class GetDasSQLLogHotDataRequest extends Model
         'DBName' => 'DBName',
         'end' => 'End',
         'fail' => 'Fail',
+        'filters' => 'Filters',
         'hostAddress' => 'HostAddress',
         'instanceId' => 'InstanceId',
         'logicalOperator' => 'LogicalOperator',
@@ -180,6 +187,9 @@ class GetDasSQLLogHotDataRequest extends Model
 
     public function validate()
     {
+        if (\is_array($this->filters)) {
+            Model::validateArray($this->filters);
+        }
         parent::validate();
     }
 
@@ -204,6 +214,17 @@ class GetDasSQLLogHotDataRequest extends Model
 
         if (null !== $this->fail) {
             $res['Fail'] = $this->fail;
+        }
+
+        if (null !== $this->filters) {
+            if (\is_array($this->filters)) {
+                $res['Filters'] = [];
+                $n1 = 0;
+                foreach ($this->filters as $item1) {
+                    $res['Filters'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->hostAddress) {
@@ -327,6 +348,17 @@ class GetDasSQLLogHotDataRequest extends Model
 
         if (isset($map['Fail'])) {
             $model->fail = $map['Fail'];
+        }
+
+        if (isset($map['Filters'])) {
+            if (!empty($map['Filters'])) {
+                $model->filters = [];
+                $n1 = 0;
+                foreach ($map['Filters'] as $item1) {
+                    $model->filters[$n1] = filters::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['HostAddress'])) {
