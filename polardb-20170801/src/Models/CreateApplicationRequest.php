@@ -198,6 +198,11 @@ class CreateApplicationRequest extends Model
     public $securityIPType;
 
     /**
+     * @var bool
+     */
+    public $shouldUseModelSpace;
+
+    /**
      * @var string
      */
     public $skillTemplateId;
@@ -278,6 +283,7 @@ class CreateApplicationRequest extends Model
         'securityIPArrayName' => 'SecurityIPArrayName',
         'securityIPList' => 'SecurityIPList',
         'securityIPType' => 'SecurityIPType',
+        'shouldUseModelSpace' => 'ShouldUseModelSpace',
         'skillTemplateId' => 'SkillTemplateId',
         'storages' => 'Storages',
         'tag' => 'Tag',
@@ -494,6 +500,10 @@ class CreateApplicationRequest extends Model
 
         if (null !== $this->securityIPType) {
             $res['SecurityIPType'] = $this->securityIPType;
+        }
+
+        if (null !== $this->shouldUseModelSpace) {
+            $res['ShouldUseModelSpace'] = $this->shouldUseModelSpace;
         }
 
         if (null !== $this->skillTemplateId) {
@@ -727,6 +737,10 @@ class CreateApplicationRequest extends Model
 
         if (isset($map['SecurityIPType'])) {
             $model->securityIPType = $map['SecurityIPType'];
+        }
+
+        if (isset($map['ShouldUseModelSpace'])) {
+            $model->shouldUseModelSpace = $map['ShouldUseModelSpace'];
         }
 
         if (isset($map['SkillTemplateId'])) {

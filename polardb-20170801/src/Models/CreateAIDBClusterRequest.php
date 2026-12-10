@@ -35,6 +35,11 @@ class CreateAIDBClusterRequest extends Model
     public $clientToken;
 
     /**
+     * @var string[]
+     */
+    public $containerEnv;
+
+    /**
      * @var string
      */
     public $createPublicEndpoint;
@@ -53,6 +58,21 @@ class CreateAIDBClusterRequest extends Model
      * @var string
      */
     public $DBNodeClass;
+
+    /**
+     * @var string
+     */
+    public $deployForm;
+
+    /**
+     * @var string
+     */
+    public $directCommand;
+
+    /**
+     * @var string
+     */
+    public $displayModelName;
 
     /**
      * @var string
@@ -194,10 +214,14 @@ class CreateAIDBClusterRequest extends Model
         'autoUseCoupon' => 'AutoUseCoupon',
         'capacity' => 'Capacity',
         'clientToken' => 'ClientToken',
+        'containerEnv' => 'ContainerEnv',
         'createPublicEndpoint' => 'CreatePublicEndpoint',
         'DBClusterDescription' => 'DBClusterDescription',
         'DBClusterId' => 'DBClusterId',
         'DBNodeClass' => 'DBNodeClass',
+        'deployForm' => 'DeployForm',
+        'directCommand' => 'DirectCommand',
+        'displayModelName' => 'DisplayModelName',
         'extension' => 'Extension',
         'inferenceEngine' => 'InferenceEngine',
         'kubeClusterId' => 'KubeClusterId',
@@ -229,6 +253,9 @@ class CreateAIDBClusterRequest extends Model
 
     public function validate()
     {
+        if (\is_array($this->containerEnv)) {
+            Model::validateArray($this->containerEnv);
+        }
         if (\is_array($this->timeSlices)) {
             Model::validateArray($this->timeSlices);
         }
@@ -258,6 +285,15 @@ class CreateAIDBClusterRequest extends Model
             $res['ClientToken'] = $this->clientToken;
         }
 
+        if (null !== $this->containerEnv) {
+            if (\is_array($this->containerEnv)) {
+                $res['ContainerEnv'] = [];
+                foreach ($this->containerEnv as $key1 => $value1) {
+                    $res['ContainerEnv'][$key1] = $value1;
+                }
+            }
+        }
+
         if (null !== $this->createPublicEndpoint) {
             $res['CreatePublicEndpoint'] = $this->createPublicEndpoint;
         }
@@ -272,6 +308,18 @@ class CreateAIDBClusterRequest extends Model
 
         if (null !== $this->DBNodeClass) {
             $res['DBNodeClass'] = $this->DBNodeClass;
+        }
+
+        if (null !== $this->deployForm) {
+            $res['DeployForm'] = $this->deployForm;
+        }
+
+        if (null !== $this->directCommand) {
+            $res['DirectCommand'] = $this->directCommand;
+        }
+
+        if (null !== $this->displayModelName) {
+            $res['DisplayModelName'] = $this->displayModelName;
         }
 
         if (null !== $this->extension) {
@@ -420,6 +468,15 @@ class CreateAIDBClusterRequest extends Model
             $model->clientToken = $map['ClientToken'];
         }
 
+        if (isset($map['ContainerEnv'])) {
+            if (!empty($map['ContainerEnv'])) {
+                $model->containerEnv = [];
+                foreach ($map['ContainerEnv'] as $key1 => $value1) {
+                    $model->containerEnv[$key1] = $value1;
+                }
+            }
+        }
+
         if (isset($map['CreatePublicEndpoint'])) {
             $model->createPublicEndpoint = $map['CreatePublicEndpoint'];
         }
@@ -434,6 +491,18 @@ class CreateAIDBClusterRequest extends Model
 
         if (isset($map['DBNodeClass'])) {
             $model->DBNodeClass = $map['DBNodeClass'];
+        }
+
+        if (isset($map['DeployForm'])) {
+            $model->deployForm = $map['DeployForm'];
+        }
+
+        if (isset($map['DirectCommand'])) {
+            $model->directCommand = $map['DirectCommand'];
+        }
+
+        if (isset($map['DisplayModelName'])) {
+            $model->displayModelName = $map['DisplayModelName'];
         }
 
         if (isset($map['Extension'])) {

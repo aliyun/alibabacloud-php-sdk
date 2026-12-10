@@ -43,6 +43,11 @@ class CreateApplicationResponseBody extends Model
      * @var string
      */
     public $resourceGroupId;
+
+    /**
+     * @var bool
+     */
+    public $useModelSpace;
     protected $_name = [
         'applicationId' => 'ApplicationId',
         'components' => 'Components',
@@ -51,6 +56,7 @@ class CreateApplicationResponseBody extends Model
         'requestId' => 'RequestId',
         'resourceAvailable' => 'ResourceAvailable',
         'resourceGroupId' => 'ResourceGroupId',
+        'useModelSpace' => 'UseModelSpace',
     ];
 
     public function validate()
@@ -99,6 +105,10 @@ class CreateApplicationResponseBody extends Model
             $res['ResourceGroupId'] = $this->resourceGroupId;
         }
 
+        if (null !== $this->useModelSpace) {
+            $res['UseModelSpace'] = $this->useModelSpace;
+        }
+
         return $res;
     }
 
@@ -143,6 +153,10 @@ class CreateApplicationResponseBody extends Model
 
         if (isset($map['ResourceGroupId'])) {
             $model->resourceGroupId = $map['ResourceGroupId'];
+        }
+
+        if (isset($map['UseModelSpace'])) {
+            $model->useModelSpace = $map['UseModelSpace'];
         }
 
         return $model;

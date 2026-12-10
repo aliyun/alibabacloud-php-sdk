@@ -190,6 +190,11 @@ class CreateApplicationShrinkRequest extends Model
     public $securityIPType;
 
     /**
+     * @var bool
+     */
+    public $shouldUseModelSpace;
+
+    /**
      * @var string
      */
     public $skillTemplateId;
@@ -270,6 +275,7 @@ class CreateApplicationShrinkRequest extends Model
         'securityIPArrayName' => 'SecurityIPArrayName',
         'securityIPList' => 'SecurityIPList',
         'securityIPType' => 'SecurityIPType',
+        'shouldUseModelSpace' => 'ShouldUseModelSpace',
         'skillTemplateId' => 'SkillTemplateId',
         'storagesShrink' => 'Storages',
         'tag' => 'Tag',
@@ -434,6 +440,10 @@ class CreateApplicationShrinkRequest extends Model
 
         if (null !== $this->securityIPType) {
             $res['SecurityIPType'] = $this->securityIPType;
+        }
+
+        if (null !== $this->shouldUseModelSpace) {
+            $res['ShouldUseModelSpace'] = $this->shouldUseModelSpace;
         }
 
         if (null !== $this->skillTemplateId) {
@@ -632,6 +642,10 @@ class CreateApplicationShrinkRequest extends Model
 
         if (isset($map['SecurityIPType'])) {
             $model->securityIPType = $map['SecurityIPType'];
+        }
+
+        if (isset($map['ShouldUseModelSpace'])) {
+            $model->shouldUseModelSpace = $map['ShouldUseModelSpace'];
         }
 
         if (isset($map['SkillTemplateId'])) {

@@ -91,6 +91,7 @@ use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateAIDBClusterDatasetRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateAIDBClusterDatasetResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateAIDBClusterRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateAIDBClusterResponse;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateAIDBClusterShrinkRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateAIDBClusterTaskRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateAIDBClusterTaskResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateAINodesRequest;
@@ -641,6 +642,8 @@ use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeMetaListRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeMetaListResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeModelApisRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeModelApisResponse;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeModelClassListRequest;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeModelClassListResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeModelServicesRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeModelServicesResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeModifyParameterLogRequest;
@@ -862,6 +865,7 @@ use AlibabaCloud\SDK\Polardb\V20170801\Models\ModifyAIDBClusterDescriptionReques
 use AlibabaCloud\SDK\Polardb\V20170801\Models\ModifyAIDBClusterDescriptionResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\ModifyAIDBClusterModelRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\ModifyAIDBClusterModelResponse;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\ModifyAIDBClusterModelShrinkRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\ModifyAIDBClusterTaskRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\ModifyAIDBClusterTaskResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\ModifyApplicationBackupPolicyRequest;
@@ -1994,10 +1998,10 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Applies a prompt policy to an instance.
+     * Applies prompt policies to an instance.
      *
      * @remarks
-     * Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.
+     * Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.
      *
      * @param tmpReq - ApplyApplicationPromptsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2054,10 +2058,10 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Applies a prompt policy to an instance.
+     * Applies prompt policies to an instance.
      *
      * @remarks
-     * Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.
+     * Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.
      *
      * @param request - ApplyApplicationPromptsRequest
      *
@@ -2359,14 +2363,14 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.
+     * Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.
      *
      * @remarks
-     * Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.
-     * ### Before you begin
+     * Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.
+     * ### Limits
      * - This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
      * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
-     * >Notice: This is a notice.</notice>
+     * >Notice: This is the notice content.</notice>
      *
      * @param request - BindResourceControlRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2421,14 +2425,14 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.
+     * Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.
      *
      * @remarks
-     * Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.
-     * ### Before you begin
+     * Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.
+     * ### Limits
      * - This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
      * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
-     * >Notice: This is a notice.</notice>
+     * >Notice: This is the notice content.</notice>
      *
      * @param request - BindResourceControlRequest
      *
@@ -3074,7 +3078,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Checks the database name for ApsaraDB PolarDB on ENS.
+     * Checks an ApsaraDB database name for PolarDB on ENS.
      *
      * @param request - CheckDBNameZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3133,7 +3137,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Checks the database name for ApsaraDB PolarDB on ENS.
+     * Checks an ApsaraDB database name for PolarDB on ENS.
      *
      * @param request - CheckDBNameZonalRequest
      *
@@ -3333,7 +3337,7 @@ class Polardb extends OpenApiClient
      *
      * @remarks
      * ## Before you begin
-     * Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
+     * Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
      *
      * @param request - CheckPolarFsQuotaConsistencyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3388,7 +3392,7 @@ class Polardb extends OpenApiClient
      *
      * @remarks
      * ## Before you begin
-     * Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
+     * Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
      *
      * @param request - CheckPolarFsQuotaConsistencyRequest
      *
@@ -3817,19 +3821,25 @@ class Polardb extends OpenApiClient
     /**
      * Creates an AI cluster.
      *
-     * @param request - CreateAIDBClusterRequest
+     * @param tmpReq - CreateAIDBClusterRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns CreateAIDBClusterResponse
      *
-     * @param CreateAIDBClusterRequest $request
+     * @param CreateAIDBClusterRequest $tmpReq
      * @param RuntimeOptions           $runtime
      *
      * @return CreateAIDBClusterResponse
      */
-    public function createAIDBClusterWithOptions($request, $runtime)
+    public function createAIDBClusterWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new CreateAIDBClusterShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->containerEnv) {
+            $request->containerEnvShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->containerEnv, 'ContainerEnv', 'json');
+        }
+
         $query = [];
         if (null !== $request->ackAdmin) {
             @$query['AckAdmin'] = $request->ackAdmin;
@@ -3851,6 +3861,10 @@ class Polardb extends OpenApiClient
             @$query['ClientToken'] = $request->clientToken;
         }
 
+        if (null !== $request->containerEnvShrink) {
+            @$query['ContainerEnv'] = $request->containerEnvShrink;
+        }
+
         if (null !== $request->createPublicEndpoint) {
             @$query['CreatePublicEndpoint'] = $request->createPublicEndpoint;
         }
@@ -3865,6 +3879,18 @@ class Polardb extends OpenApiClient
 
         if (null !== $request->DBNodeClass) {
             @$query['DBNodeClass'] = $request->DBNodeClass;
+        }
+
+        if (null !== $request->deployForm) {
+            @$query['DeployForm'] = $request->deployForm;
+        }
+
+        if (null !== $request->directCommand) {
+            @$query['DirectCommand'] = $request->directCommand;
+        }
+
+        if (null !== $request->displayModelName) {
+            @$query['DisplayModelName'] = $request->displayModelName;
         }
 
         if (null !== $request->extension) {
@@ -5219,6 +5245,10 @@ class Polardb extends OpenApiClient
             @$query['SecurityIPType'] = $request->securityIPType;
         }
 
+        if (null !== $request->shouldUseModelSpace) {
+            @$query['ShouldUseModelSpace'] = $request->shouldUseModelSpace;
+        }
+
         if (null !== $request->skillTemplateId) {
             @$query['SkillTemplateId'] = $request->skillTemplateId;
         }
@@ -5658,7 +5688,7 @@ class Polardb extends OpenApiClient
      * Creates API keys in batches.
      *
      * @remarks
-     * Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.
+     * Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.
      *
      * @param request - CreateBatchConsumerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5724,7 +5754,7 @@ class Polardb extends OpenApiClient
      * Creates API keys in batches.
      *
      * @remarks
-     * Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.
+     * Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.
      *
      * @param request - CreateBatchConsumerRequest
      *
@@ -7519,8 +7549,8 @@ class Polardb extends OpenApiClient
      *
      * @remarks
      * The cluster must meet the following conditions. Otherwise, the creation fails:
-     * - The cluster is in the Running state.
-     * - The lock mode of the cluster is Normal.
+     * - The cluster is in the running state.
+     * - The lock mode of the cluster is normal.
      *
      * @param request - CreateDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7615,8 +7645,8 @@ class Polardb extends OpenApiClient
      *
      * @remarks
      * The cluster must meet the following conditions. Otherwise, the creation fails:
-     * - The cluster is in the Running state.
-     * - The lock mode of the cluster is Normal.
+     * - The cluster is in the running state.
+     * - The lock mode of the cluster is normal.
      *
      * @param request - CreateDatabaseRequest
      *
@@ -7634,12 +7664,12 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Creates an ApsaraDB PolarDB edge database.
+     * Creates a database in an ApsaraDB PolarDB on ENS edge cluster.
      *
      * @remarks
-     * Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.
+     * Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.
      * ## Before you begin
-     * Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.
+     * Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.
      *
      * @param request - CreateDatabaseZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7726,12 +7756,12 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Creates an ApsaraDB PolarDB edge database.
+     * Creates a database in an ApsaraDB PolarDB on ENS edge cluster.
      *
      * @remarks
-     * Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.
+     * Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.
      * ## Before you begin
-     * Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.
+     * Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.
      *
      * @param request - CreateDatabaseZonalRequest
      *
@@ -10959,7 +10989,7 @@ class Polardb extends OpenApiClient
      * Deletes an account for a PolarDB on ENS cluster.
      *
      * @remarks
-     * Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.
+     * Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.
      *
      * @param request - DeleteAccountZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11021,7 +11051,7 @@ class Polardb extends OpenApiClient
      * Deletes an account for a PolarDB on ENS cluster.
      *
      * @remarks
-     * Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.
+     * Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.
      *
      * @param request - DeleteAccountZonalRequest
      *
@@ -11552,10 +11582,10 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Deletes the prompt policy for an application.
+     * Deletes an application prompt policy.
      *
      * @remarks
-     * Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.
+     * Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.
      *
      * @param request - DeleteApplicationPromptRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11598,10 +11628,10 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Deletes the prompt policy for an application.
+     * Deletes an application prompt policy.
      *
      * @remarks
-     * Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.
+     * Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.
      *
      * @param request - DeleteApplicationPromptRequest
      *
@@ -12549,11 +12579,11 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Deletes a database from a PolarDB cluster.
+     * Deletes a database in a PolarDB cluster.
      *
      * @remarks
      * > - The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.
-     * > - The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.
+     * > - The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.
      *
      * @param request - DeleteDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12620,11 +12650,11 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Deletes a database from a PolarDB cluster.
+     * Deletes a database in a PolarDB cluster.
      *
      * @remarks
      * > - The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.
-     * > - The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.
+     * > - The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.
      *
      * @param request - DeleteDatabaseRequest
      *
@@ -14329,9 +14359,9 @@ class Polardb extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - `PolarFsInstanceId` is a required parameter that specifies the PolarFS instance to operate.
+     * - The `PolarFsInstanceId` parameter is required and specifies the PolarFS instance to operate on.
      * - The `DBClusterId` parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.
-     * - The `Objects` parameter is a required array of character strings that lists all object paths to delete.
+     * - The `Objects` parameter is a required array of character strings that lists all object paths to be deleted.
      *
      * @param tmpReq - DeletePolarFsObjectsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14388,9 +14418,9 @@ class Polardb extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - `PolarFsInstanceId` is a required parameter that specifies the PolarFS instance to operate.
+     * - The `PolarFsInstanceId` parameter is required and specifies the PolarFS instance to operate on.
      * - The `DBClusterId` parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.
-     * - The `Objects` parameter is a required array of character strings that lists all object paths to delete.
+     * - The `Objects` parameter is a required array of character strings that lists all object paths to be deleted.
      *
      * @param request - DeletePolarFsObjectsRequest
      *
@@ -14971,12 +15001,24 @@ class Polardb extends OpenApiClient
             @$query['DBClusterId'] = $request->DBClusterId;
         }
 
+        if (null !== $request->modelSpaceName) {
+            @$query['ModelSpaceName'] = $request->modelSpaceName;
+        }
+
         if (null !== $request->ownerAccount) {
             @$query['OwnerAccount'] = $request->ownerAccount;
         }
 
         if (null !== $request->ownerId) {
             @$query['OwnerId'] = $request->ownerId;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
         }
 
         if (null !== $request->resourceOwnerAccount) {
@@ -18885,7 +18927,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of models in an AI cluster.
+     * Retrieves the list of models in an AI cluster.
      *
      * @param request - DescribeAvailableModelsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -18901,16 +18943,32 @@ class Polardb extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->deployForm) {
+            @$query['DeployForm'] = $request->deployForm;
+        }
+
         if (null !== $request->kubeType) {
             @$query['KubeType'] = $request->kubeType;
+        }
+
+        if (null !== $request->modelName) {
+            @$query['ModelName'] = $request->modelName;
         }
 
         if (null !== $request->modelType) {
             @$query['ModelType'] = $request->modelType;
         }
 
+        if (null !== $request->pricingOnly) {
+            @$query['PricingOnly'] = $request->pricingOnly;
+        }
+
         if (null !== $request->regionId) {
             @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->tuneArch) {
+            @$query['TuneArch'] = $request->tuneArch;
         }
 
         $req = new OpenApiRequest([
@@ -18932,7 +18990,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of models in an AI cluster.
+     * Retrieves the list of models in an AI cluster.
      *
      * @param request - DescribeAvailableModelsRequest
      *
@@ -20274,7 +20332,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the policies for automatically triggered tasks.
+     * Queries periodic task policies.
      *
      * @param request - DescribeCronJobPolicyServerlessRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20345,7 +20403,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the policies for automatically triggered tasks.
+     * Queries periodic task policies.
      *
      * @param request - DescribeCronJobPolicyServerlessRequest
      *
@@ -20967,13 +21025,13 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the key usage details for a specified PolarDB cluster.
+     * Queries the key usage details of a specified PolarDB instance.
      *
      * @remarks
-     * ## Description
-     * - Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.
-     * - The `DBClusterId`Parameter is required. It specifies the ID of the PolarDB cluster to query.
-     * - Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.
+     * ## Operation description
+     * - This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.
+     * - The `DBClusterId` parameter is required and specifies the PolarDB instance ID to query.
+     * - Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.
      *
      * @param request - DescribeDBClusterEncryptionKeyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21016,13 +21074,13 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the key usage details for a specified PolarDB cluster.
+     * Queries the key usage details of a specified PolarDB instance.
      *
      * @remarks
-     * ## Description
-     * - Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.
-     * - The `DBClusterId`Parameter is required. It specifies the ID of the PolarDB cluster to query.
-     * - Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.
+     * ## Operation description
+     * - This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.
+     * - The `DBClusterId` parameter is required and specifies the PolarDB instance ID to query.
+     * - Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.
      *
      * @param request - DescribeDBClusterEncryptionKeyRequest
      *
@@ -22210,7 +22268,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the version of a PolarDB on ENS cluster.
+     * Queries the version of PolarDB on ENS.
      *
      * @param request - DescribeDBClusterVersionZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22269,7 +22327,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the version of a PolarDB on ENS cluster.
+     * Queries the version of PolarDB on ENS.
      *
      * @param request - DescribeDBClusterVersionZonalRequest
      *
@@ -25157,7 +25215,7 @@ class Polardb extends OpenApiClient
      * Queries high-availability logs of an instance.
      *
      * @remarks
-     * >-  Only PolarDB for MySQL supports this operation.
+     * >- This operation is supported only by PolarDB for MySQL.
      *
      * @param request - DescribeHALogsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25223,7 +25281,7 @@ class Polardb extends OpenApiClient
      * Queries high-availability logs of an instance.
      *
      * @remarks
-     * >-  Only PolarDB for MySQL supports this operation.
+     * >- This operation is supported only by PolarDB for MySQL.
      *
      * @param request - DescribeHALogsRequest
      *
@@ -27547,6 +27605,79 @@ class Polardb extends OpenApiClient
     }
 
     /**
+     * Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.
+     *
+     * @param request - DescribeModelClassListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeModelClassListResponse
+     *
+     * @param DescribeModelClassListRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return DescribeModelClassListResponse
+     */
+    public function describeModelClassListWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->classCode) {
+            @$query['ClassCode'] = $request->classCode;
+        }
+
+        if (null !== $request->modelName) {
+            @$query['ModelName'] = $request->modelName;
+        }
+
+        if (null !== $request->modelType) {
+            @$query['ModelType'] = $request->modelType;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->relatedDBType) {
+            @$query['RelatedDBType'] = $request->relatedDBType;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeModelClassList',
+            'version' => '2017-08-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeModelClassListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.
+     *
+     * @param request - DescribeModelClassListRequest
+     *
+     * @returns DescribeModelClassListResponse
+     *
+     * @param DescribeModelClassListRequest $request
+     *
+     * @return DescribeModelClassListResponse
+     */
+    public function describeModelClassList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeModelClassListWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the list of model services.
      *
      * @param request - DescribeModelServicesRequest
@@ -29616,7 +29747,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the PolarFS path mapping list.
+     * Queries the list of PolarFS path mappings.
      *
      * @param request - DescribePolarFsMappingRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -29667,7 +29798,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the PolarFS path mapping list.
+     * Queries the list of PolarFS path mappings.
      *
      * @param request - DescribePolarFsMappingRequest
      *
@@ -29852,8 +29983,8 @@ class Polardb extends OpenApiClient
      * @remarks
      * ## Request description
      * - This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the `QuotaNameMatch` and `PatternMatch` parameters.
-     * - The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.
-     * - `PolarFsInstanceId` is required and is used to specify the Polarlakebase instance to query.
+     * - The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.
+     * - `PolarFsInstanceId` is a required parameter used to specify the Polarlakebase instance to query.
      * - Optional parameters such as `QuotaNameMatch` and `PatternMatch` can be used to further filter the matching quota rules.
      * - The returned data includes but is not limited to the total number of quota rules, the number of rules on the current page, and specific rule details (such as rule ID, name, description, and capacity limit).
      *
@@ -29915,8 +30046,8 @@ class Polardb extends OpenApiClient
      * @remarks
      * ## Request description
      * - This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the `QuotaNameMatch` and `PatternMatch` parameters.
-     * - The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.
-     * - `PolarFsInstanceId` is required and is used to specify the Polarlakebase instance to query.
+     * - The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.
+     * - `PolarFsInstanceId` is a required parameter used to specify the Polarlakebase instance to query.
      * - Optional parameters such as `QuotaNameMatch` and `PatternMatch` can be used to further filter the matching quota rules.
      * - The returned data includes but is not limited to the total number of quota rules, the number of rules on the current page, and specific rule details (such as rule ID, name, description, and capacity limit).
      *
@@ -32299,13 +32430,13 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Disables Orca for a cluster.
+     * Disables the Orca feature for a cluster.
      *
      * @remarks
      * ## Before you begin
-     * Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.
+     * Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.
      * ## Before you begin
-     * Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.
+     * Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.
      *
      * @param request - DisableDBClusterOrcaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -32364,13 +32495,13 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Disables Orca for a cluster.
+     * Disables the Orca feature for a cluster.
      *
      * @remarks
      * ## Before you begin
-     * Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.
+     * Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.
      * ## Before you begin
-     * Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.
+     * Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.
      *
      * @param request - DisableDBClusterOrcaRequest
      *
@@ -32746,7 +32877,7 @@ class Polardb extends OpenApiClient
      * Enables the dataset management service for a cold storage instance.
      *
      * @remarks
-     * Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.
+     * Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.
      *
      * @param request - EnableAIDBClusterDatasetServiceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -32812,7 +32943,7 @@ class Polardb extends OpenApiClient
      * Enables the dataset management service for a cold storage instance.
      *
      * @remarks
-     * Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.
+     * Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.
      *
      * @param request - EnableAIDBClusterDatasetServiceRequest
      *
@@ -32830,7 +32961,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Enables the column store table feature for the specified PolarDB cluster.
+     * Enables the column store table feature for a specified PolarDB cluster.
      *
      * @param request - EnableDBClusterCTableRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -32869,7 +33000,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Enables the column store table feature for the specified PolarDB cluster.
+     * Enables the column store table feature for a specified PolarDB cluster.
      *
      * @param request - EnableDBClusterCTableRequest
      *
@@ -33548,14 +33679,14 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
+     * Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
      *
      * @remarks
-     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
-     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.
+     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.
      * - If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.
      * - If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.
-     * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+     * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
      * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.
      *
      * @param request - EnableSearchServerlessRequest
@@ -33615,14 +33746,14 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
+     * Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
      *
      * @remarks
-     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
-     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.
+     * Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.
      * - If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.
      * - If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.
-     * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+     * - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
      * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.
      *
      * @param request - EnableSearchServerlessRequest
@@ -33896,12 +34027,12 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Performs a primary/secondary switchover.
+     * Switches the primary node of an edge cluster.
      *
      * @remarks
-     * Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
+     * Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
      * ## Before you begin
-     * Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.
+     * Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.
      *
      * @param request - FailoverDBClusterZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -33972,12 +34103,12 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Performs a primary/secondary switchover.
+     * Switches the primary node of an edge cluster.
      *
      * @remarks
-     * Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
+     * Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
      * ## Before you begin
-     * Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.
+     * Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.
      *
      * @param request - FailoverDBClusterZonalRequest
      *
@@ -34440,10 +34571,10 @@ class Polardb extends OpenApiClient
      *
      * @remarks
      * >* An account can be associated with one or more databases.
-     * >* If the target account already has access permissions to the specified database, the operation directly returns a success response.
-     * >* The cluster must be in the running state. Otherwise, the operation fails.
+     * >* If the target account already has access permissions for the specified database, the request succeeds directly.
+     * >* The cluster must be in the Running state. Otherwise, the operation failed.
      * >* Only PolarDB for MySQL is supported.
-     * >* A privileged account has permissions on all databases in the cluster by default and does not require authorization.
+     * >* Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.
      *
      * @param request - GrantAccountPrivilegeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -34522,10 +34653,10 @@ class Polardb extends OpenApiClient
      *
      * @remarks
      * >* An account can be associated with one or more databases.
-     * >* If the target account already has access permissions to the specified database, the operation directly returns a success response.
-     * >* The cluster must be in the running state. Otherwise, the operation fails.
+     * >* If the target account already has access permissions for the specified database, the request succeeds directly.
+     * >* The cluster must be in the Running state. Otherwise, the operation failed.
      * >* Only PolarDB for MySQL is supported.
-     * >* A privileged account has permissions on all databases in the cluster by default and does not require authorization.
+     * >* Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.
      *
      * @param request - GrantAccountPrivilegeRequest
      *
@@ -34543,7 +34674,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Modifies the privileges of an account in a PolarDB on ENS cluster.
+     * Modifies the account permissions of PolarDB on ENS.
      *
      * @param request - GrantAccountPrivilegeZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -34614,7 +34745,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Modifies the privileges of an account in a PolarDB on ENS cluster.
+     * Modifies the account permissions of PolarDB on ENS.
      *
      * @param request - GrantAccountPrivilegeZonalRequest
      *
@@ -35465,24 +35596,46 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Modifies the AI cluster model or the customer-facing invocation name.
+     * Modifies the model or display name of an AI cluster.
      *
-     * @param request - ModifyAIDBClusterModelRequest
+     * @param tmpReq - ModifyAIDBClusterModelRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns ModifyAIDBClusterModelResponse
      *
-     * @param ModifyAIDBClusterModelRequest $request
+     * @param ModifyAIDBClusterModelRequest $tmpReq
      * @param RuntimeOptions                $runtime
      *
      * @return ModifyAIDBClusterModelResponse
      */
-    public function modifyAIDBClusterModelWithOptions($request, $runtime)
+    public function modifyAIDBClusterModelWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new ModifyAIDBClusterModelShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->environmentVariables) {
+            $request->environmentVariablesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->environmentVariables, 'EnvironmentVariables', 'json');
+        }
+
+        if (null !== $tmpReq->removeEnvironmentVariables) {
+            $request->removeEnvironmentVariablesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->removeEnvironmentVariables, 'RemoveEnvironmentVariables', 'json');
+        }
+
         $query = [];
+        if (null !== $request->customOssBucketName) {
+            @$query['CustomOssBucketName'] = $request->customOssBucketName;
+        }
+
+        if (null !== $request->customOssBucketPath) {
+            @$query['CustomOssBucketPath'] = $request->customOssBucketPath;
+        }
+
         if (null !== $request->DBClusterId) {
             @$query['DBClusterId'] = $request->DBClusterId;
+        }
+
+        if (null !== $request->directCommand) {
+            @$query['DirectCommand'] = $request->directCommand;
         }
 
         if (null !== $request->displayModelName) {
@@ -35493,6 +35646,14 @@ class Polardb extends OpenApiClient
             @$query['DryRun'] = $request->dryRun;
         }
 
+        if (null !== $request->environmentVariablesShrink) {
+            @$query['EnvironmentVariables'] = $request->environmentVariablesShrink;
+        }
+
+        if (null !== $request->expectedRegistrationVersion) {
+            @$query['ExpectedRegistrationVersion'] = $request->expectedRegistrationVersion;
+        }
+
         if (null !== $request->modelName) {
             @$query['ModelName'] = $request->modelName;
         }
@@ -35501,8 +35662,32 @@ class Polardb extends OpenApiClient
             @$query['RegionId'] = $request->regionId;
         }
 
+        if (null !== $request->registryPassword) {
+            @$query['RegistryPassword'] = $request->registryPassword;
+        }
+
+        if (null !== $request->registryUsername) {
+            @$query['RegistryUsername'] = $request->registryUsername;
+        }
+
+        if (null !== $request->removeEnvironmentVariablesShrink) {
+            @$query['RemoveEnvironmentVariables'] = $request->removeEnvironmentVariablesShrink;
+        }
+
+        if (null !== $request->resetInstanceOverride) {
+            @$query['ResetInstanceOverride'] = $request->resetInstanceOverride;
+        }
+
         if (null !== $request->restartMode) {
             @$query['RestartMode'] = $request->restartMode;
+        }
+
+        if (null !== $request->scope) {
+            @$query['Scope'] = $request->scope;
+        }
+
+        if (null !== $request->userImage) {
+            @$query['UserImage'] = $request->userImage;
         }
 
         if (null !== $request->workerBatchSize) {
@@ -35528,7 +35713,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Modifies the AI cluster model or the customer-facing invocation name.
+     * Modifies the model or display name of an AI cluster.
      *
      * @param request - ModifyAIDBClusterModelRequest
      *
@@ -37511,7 +37696,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Modifies a scheduled task policy.
+     * Modifies the policy for a scheduled task.
      *
      * @param request - ModifyCronJobPolicyServerlessRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -37630,7 +37815,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Modifies a scheduled task policy.
+     * Modifies the policy for a scheduled task.
      *
      * @param request - ModifyCronJobPolicyServerlessRequest
      *
@@ -37769,7 +37954,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.
+     * Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.
      *
      * @param request - ModifyDBClusterAccessWhitelistRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -37864,7 +38049,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.
+     * Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.
      *
      * @param request - ModifyDBClusterAccessWhitelistRequest
      *
@@ -38587,7 +38772,7 @@ class Polardb extends OpenApiClient
      * Modifies the endpoint of PolarDB on ENS.
      *
      * @remarks
-     * This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.
+     * This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.
      *
      * @param request - ModifyDBClusterEndpointZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -38685,7 +38870,7 @@ class Polardb extends OpenApiClient
      * Modifies the endpoint of PolarDB on ENS.
      *
      * @remarks
-     * This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.
+     * This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.
      *
      * @param request - ModifyDBClusterEndpointZonalRequest
      *
@@ -38786,7 +38971,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.
+     * Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.
      *
      * @remarks
      * If you call this operation before the switchover, a switchover is performed.
@@ -38868,7 +39053,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.
+     * Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.
      *
      * @remarks
      * If you call this operation before the switchover, a switchover is performed.
@@ -42450,7 +42635,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Modifies the bucket credentials for the PolarFS path mapping.
+     * Modifies the bucket credentials for a PolarFS path mapping.
      *
      * @param request - ModifyPolarFsMappingAuthRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -42509,7 +42694,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Modifies the bucket credentials for the PolarFS path mapping.
+     * Modifies the bucket credentials for a PolarFS path mapping.
      *
      * @param request - ModifyPolarFsMappingAuthRequest
      *
@@ -43163,7 +43348,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Modifies task information in Task Center.
+     * Updates task information in the task center.
      *
      * @param request - ModifyTaskInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -43230,7 +43415,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Modifies task information in Task Center.
+     * Updates task information in the task center.
      *
      * @param request - ModifyTaskInfoRequest
      *
@@ -43797,6 +43982,10 @@ class Polardb extends OpenApiClient
         }
 
         $query = [];
+        if (null !== $request->baseModel) {
+            @$query['BaseModel'] = $request->baseModel;
+        }
+
         if (null !== $request->containerEnvShrink) {
             @$query['ContainerEnv'] = $request->containerEnvShrink;
         }
@@ -43837,6 +44026,18 @@ class Polardb extends OpenApiClient
             @$query['ModelParams'] = $request->modelParamsShrink;
         }
 
+        if (null !== $request->pfsInstanceId) {
+            @$query['PfsInstanceId'] = $request->pfsInstanceId;
+        }
+
+        if (null !== $request->pfsPath) {
+            @$query['PfsPath'] = $request->pfsPath;
+        }
+
+        if (null !== $request->publicWeightId) {
+            @$query['PublicWeightId'] = $request->publicWeightId;
+        }
+
         if (null !== $request->regionId) {
             @$query['RegionId'] = $request->regionId;
         }
@@ -43847,6 +44048,10 @@ class Polardb extends OpenApiClient
 
         if (null !== $request->registryUsername) {
             @$query['RegistryUsername'] = $request->registryUsername;
+        }
+
+        if (null !== $request->source) {
+            @$query['Source'] = $request->source;
         }
 
         $req = new OpenApiRequest([
@@ -44191,7 +44396,7 @@ class Polardb extends OpenApiClient
      * Removes a paired PolarClaw device.
      *
      * @remarks
-     * Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.
+     * Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.
      *
      * @param request - RemovePolarClawDevicePairRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -44237,7 +44442,7 @@ class Polardb extends OpenApiClient
      * Removes a paired PolarClaw device.
      *
      * @remarks
-     * Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.
+     * Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.
      *
      * @param request - RemovePolarClawDevicePairRequest
      *
@@ -44488,7 +44693,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Resets an account in a PolarDB for Xscale cluster.
+     * Resets the account of a PolarDB edge cluster.
      *
      * @param request - ResetAccountZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -44555,7 +44760,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Resets an account in a PolarDB for Xscale cluster.
+     * Resets the account of a PolarDB edge cluster.
      *
      * @param request - ResetAccountZonalRequest
      *
@@ -45244,13 +45449,13 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Restarts a node of an edge cluster for PolarDB on ENS.
+     * Restarts a node in a PolarDB on ENS cluster.
      *
      * @remarks
-     * ## 前提条件
-     * 本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。
-     * ## 地域说明
-     * 本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。
+     * ## Before you begin
+     * This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.
+     * ## Region information
+     * The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.
      *
      * @param request - RestartDBNodeZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -45313,13 +45518,13 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Restarts a node of an edge cluster for PolarDB on ENS.
+     * Restarts a node in a PolarDB on ENS cluster.
      *
      * @remarks
-     * ## 前提条件
-     * 本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。
-     * ## 地域说明
-     * 本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。
+     * ## Before you begin
+     * This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.
+     * ## Region information
+     * The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.
      *
      * @param request - RestartDBNodeZonalRequest
      *
@@ -45779,7 +45984,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Revokes account permissions.
+     * Revokes account privileges.
      *
      * @param request - RevokeAccountPrivilegeZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -45846,7 +46051,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Revokes account permissions.
+     * Revokes account privileges.
      *
      * @param request - RevokeAccountPrivilegeZonalRequest
      *
@@ -46732,12 +46937,12 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.
+     * Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.
      *
      * @remarks
-     * Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.
-     * ### Before you begin
-     * - This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
+     * Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.
+     * ### Limits
+     * - Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
      * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
      * >Notice: This is a notice.</notice>
      *
@@ -46794,12 +46999,12 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.
+     * Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.
      *
      * @remarks
-     * Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.
-     * ### Before you begin
-     * - This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
+     * Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.
+     * ### Limits
+     * - Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
      * - The cluster kernel parameter loose_enable_resource_control must be set to ON.
      * >Notice: This is a notice.</notice>
      *
@@ -48255,7 +48460,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Upgrades the minor engine version of a PolarDB on ENS cluster.
+     * Upgrades the minor version of a PolarDB on ENS cluster.
      *
      * @param request - UpgradeDBClusterVersionZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -48346,7 +48551,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Upgrades the minor engine version of a PolarDB on ENS cluster.
+     * Upgrades the minor version of a PolarDB on ENS cluster.
      *
      * @param request - UpgradeDBClusterVersionZonalRequest
      *

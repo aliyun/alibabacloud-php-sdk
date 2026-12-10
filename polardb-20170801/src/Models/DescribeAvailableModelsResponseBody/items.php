@@ -10,6 +10,16 @@ use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeAvailableModelsResponseBod
 class items extends Model
 {
     /**
+     * @var string
+     */
+    public $baseModelName;
+
+    /**
+     * @var string
+     */
+    public $commandPreview;
+
+    /**
      * @var string[]
      */
     public $containerEnv;
@@ -27,7 +37,22 @@ class items extends Model
     /**
      * @var string
      */
+    public $customOssBucketName;
+
+    /**
+     * @var string
+     */
+    public $customOssBucketPath;
+
+    /**
+     * @var string
+     */
     public $DBInstanceClass;
+
+    /**
+     * @var string
+     */
+    public $defaultModelInputRange;
 
     /**
      * @var string
@@ -75,6 +100,16 @@ class items extends Model
     public $minimumMemory;
 
     /**
+     * @var int
+     */
+    public $modelId;
+
+    /**
+     * @var string[]
+     */
+    public $modelInputRanges;
+
+    /**
      * @var string
      */
     public $modelName;
@@ -92,12 +127,47 @@ class items extends Model
     /**
      * @var string
      */
+    public $modelSpec;
+
+    /**
+     * @var string
+     */
     public $modelType;
 
     /**
      * @var string
      */
     public $ossPath;
+
+    /**
+     * @var string
+     */
+    public $pfsInstanceId;
+
+    /**
+     * @var string
+     */
+    public $pfsPath;
+
+    /**
+     * @var string
+     */
+    public $publicWeightId;
+
+    /**
+     * @var string
+     */
+    public $regionId;
+
+    /**
+     * @var string
+     */
+    public $registrationVersion;
+
+    /**
+     * @var string
+     */
+    public $source;
 
     /**
      * @var string[]
@@ -109,10 +179,15 @@ class items extends Model
      */
     public $tuneArch;
     protected $_name = [
+        'baseModelName' => 'BaseModelName',
+        'commandPreview' => 'CommandPreview',
         'containerEnv' => 'ContainerEnv',
         'customImageSource' => 'CustomImageSource',
         'customModelName' => 'CustomModelName',
+        'customOssBucketName' => 'CustomOssBucketName',
+        'customOssBucketPath' => 'CustomOssBucketPath',
         'DBInstanceClass' => 'DBInstanceClass',
+        'defaultModelInputRange' => 'DefaultModelInputRange',
         'directCommand' => 'DirectCommand',
         'displayModelName' => 'DisplayModelName',
         'gmtModified' => 'GmtModified',
@@ -122,11 +197,20 @@ class items extends Model
         'inferenceEngine' => 'InferenceEngine',
         'minimumCpu' => 'MinimumCpu',
         'minimumMemory' => 'MinimumMemory',
+        'modelId' => 'ModelId',
+        'modelInputRanges' => 'ModelInputRanges',
         'modelName' => 'ModelName',
         'modelParams' => 'ModelParams',
         'modelSeries' => 'ModelSeries',
+        'modelSpec' => 'ModelSpec',
         'modelType' => 'ModelType',
         'ossPath' => 'OssPath',
+        'pfsInstanceId' => 'PfsInstanceId',
+        'pfsPath' => 'PfsPath',
+        'publicWeightId' => 'PublicWeightId',
+        'regionId' => 'RegionId',
+        'registrationVersion' => 'RegistrationVersion',
+        'source' => 'Source',
         'supportedGpuModels' => 'SupportedGpuModels',
         'tuneArch' => 'TuneArch',
     ];
@@ -138,6 +222,9 @@ class items extends Model
         }
         if (\is_array($this->gpuRequired)) {
             Model::validateArray($this->gpuRequired);
+        }
+        if (\is_array($this->modelInputRanges)) {
+            Model::validateArray($this->modelInputRanges);
         }
         if (\is_array($this->modelParams)) {
             Model::validateArray($this->modelParams);
@@ -151,6 +238,14 @@ class items extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->baseModelName) {
+            $res['BaseModelName'] = $this->baseModelName;
+        }
+
+        if (null !== $this->commandPreview) {
+            $res['CommandPreview'] = $this->commandPreview;
+        }
+
         if (null !== $this->containerEnv) {
             if (\is_array($this->containerEnv)) {
                 $res['ContainerEnv'] = [];
@@ -168,8 +263,20 @@ class items extends Model
             $res['CustomModelName'] = $this->customModelName;
         }
 
+        if (null !== $this->customOssBucketName) {
+            $res['CustomOssBucketName'] = $this->customOssBucketName;
+        }
+
+        if (null !== $this->customOssBucketPath) {
+            $res['CustomOssBucketPath'] = $this->customOssBucketPath;
+        }
+
         if (null !== $this->DBInstanceClass) {
             $res['DBInstanceClass'] = $this->DBInstanceClass;
+        }
+
+        if (null !== $this->defaultModelInputRange) {
+            $res['DefaultModelInputRange'] = $this->defaultModelInputRange;
         }
 
         if (null !== $this->directCommand) {
@@ -215,6 +322,21 @@ class items extends Model
             $res['MinimumMemory'] = $this->minimumMemory;
         }
 
+        if (null !== $this->modelId) {
+            $res['ModelId'] = $this->modelId;
+        }
+
+        if (null !== $this->modelInputRanges) {
+            if (\is_array($this->modelInputRanges)) {
+                $res['ModelInputRanges'] = [];
+                $n1 = 0;
+                foreach ($this->modelInputRanges as $item1) {
+                    $res['ModelInputRanges'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->modelName) {
             $res['ModelName'] = $this->modelName;
         }
@@ -232,12 +354,40 @@ class items extends Model
             $res['ModelSeries'] = $this->modelSeries;
         }
 
+        if (null !== $this->modelSpec) {
+            $res['ModelSpec'] = $this->modelSpec;
+        }
+
         if (null !== $this->modelType) {
             $res['ModelType'] = $this->modelType;
         }
 
         if (null !== $this->ossPath) {
             $res['OssPath'] = $this->ossPath;
+        }
+
+        if (null !== $this->pfsInstanceId) {
+            $res['PfsInstanceId'] = $this->pfsInstanceId;
+        }
+
+        if (null !== $this->pfsPath) {
+            $res['PfsPath'] = $this->pfsPath;
+        }
+
+        if (null !== $this->publicWeightId) {
+            $res['PublicWeightId'] = $this->publicWeightId;
+        }
+
+        if (null !== $this->regionId) {
+            $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->registrationVersion) {
+            $res['RegistrationVersion'] = $this->registrationVersion;
+        }
+
+        if (null !== $this->source) {
+            $res['Source'] = $this->source;
         }
 
         if (null !== $this->supportedGpuModels) {
@@ -266,6 +416,14 @@ class items extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['BaseModelName'])) {
+            $model->baseModelName = $map['BaseModelName'];
+        }
+
+        if (isset($map['CommandPreview'])) {
+            $model->commandPreview = $map['CommandPreview'];
+        }
+
         if (isset($map['ContainerEnv'])) {
             if (!empty($map['ContainerEnv'])) {
                 $model->containerEnv = [];
@@ -283,8 +441,20 @@ class items extends Model
             $model->customModelName = $map['CustomModelName'];
         }
 
+        if (isset($map['CustomOssBucketName'])) {
+            $model->customOssBucketName = $map['CustomOssBucketName'];
+        }
+
+        if (isset($map['CustomOssBucketPath'])) {
+            $model->customOssBucketPath = $map['CustomOssBucketPath'];
+        }
+
         if (isset($map['DBInstanceClass'])) {
             $model->DBInstanceClass = $map['DBInstanceClass'];
+        }
+
+        if (isset($map['DefaultModelInputRange'])) {
+            $model->defaultModelInputRange = $map['DefaultModelInputRange'];
         }
 
         if (isset($map['DirectCommand'])) {
@@ -330,6 +500,21 @@ class items extends Model
             $model->minimumMemory = $map['MinimumMemory'];
         }
 
+        if (isset($map['ModelId'])) {
+            $model->modelId = $map['ModelId'];
+        }
+
+        if (isset($map['ModelInputRanges'])) {
+            if (!empty($map['ModelInputRanges'])) {
+                $model->modelInputRanges = [];
+                $n1 = 0;
+                foreach ($map['ModelInputRanges'] as $item1) {
+                    $model->modelInputRanges[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['ModelName'])) {
             $model->modelName = $map['ModelName'];
         }
@@ -347,12 +532,40 @@ class items extends Model
             $model->modelSeries = $map['ModelSeries'];
         }
 
+        if (isset($map['ModelSpec'])) {
+            $model->modelSpec = $map['ModelSpec'];
+        }
+
         if (isset($map['ModelType'])) {
             $model->modelType = $map['ModelType'];
         }
 
         if (isset($map['OssPath'])) {
             $model->ossPath = $map['OssPath'];
+        }
+
+        if (isset($map['PfsInstanceId'])) {
+            $model->pfsInstanceId = $map['PfsInstanceId'];
+        }
+
+        if (isset($map['PfsPath'])) {
+            $model->pfsPath = $map['PfsPath'];
+        }
+
+        if (isset($map['PublicWeightId'])) {
+            $model->publicWeightId = $map['PublicWeightId'];
+        }
+
+        if (isset($map['RegionId'])) {
+            $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['RegistrationVersion'])) {
+            $model->registrationVersion = $map['RegistrationVersion'];
+        }
+
+        if (isset($map['Source'])) {
+            $model->source = $map['Source'];
         }
 
         if (isset($map['SupportedGpuModels'])) {

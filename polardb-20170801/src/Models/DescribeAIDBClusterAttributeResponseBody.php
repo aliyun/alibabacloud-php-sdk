@@ -7,6 +7,9 @@ namespace AlibabaCloud\SDK\Polardb\V20170801\Models;
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeAIDBClusterAttributeResponseBody\DBNodes;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeAIDBClusterAttributeResponseBody\endpointList;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeAIDBClusterAttributeResponseBody\items;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeAIDBClusterAttributeResponseBody\securityIPGroups;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeAIDBClusterAttributeResponseBody\supportedApis;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeAIDBClusterAttributeResponseBody\timeSlicesInfo;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeAIDBClusterAttributeResponseBody\vnodeKubernetesConfig;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeAIDBClusterAttributeResponseBody\volumes;
@@ -26,7 +29,17 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
     /**
      * @var string
      */
+    public $baseModelName;
+
+    /**
+     * @var string
+     */
     public $command;
+
+    /**
+     * @var string[]
+     */
+    public $containerEnv;
 
     /**
      * @var string
@@ -37,6 +50,21 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
      * @var int
      */
     public $currentCapacity;
+
+    /**
+     * @var string
+     */
+    public $customModelName;
+
+    /**
+     * @var string
+     */
+    public $customOssBucketName;
+
+    /**
+     * @var string
+     */
+    public $customOssBucketPath;
 
     /**
      * @var string
@@ -81,12 +109,32 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
     /**
      * @var string
      */
+    public $deployForm;
+
+    /**
+     * @var string
+     */
+    public $directCommand;
+
+    /**
+     * @var string
+     */
+    public $displayModelName;
+
+    /**
+     * @var string
+     */
     public $ecsSecurityGroupId;
 
     /**
      * @var endpointList[]
      */
     public $endpointList;
+
+    /**
+     * @var bool
+     */
+    public $engineMetricCollectEnabled;
 
     /**
      * @var string
@@ -104,6 +152,16 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
     public $gatewayId;
 
     /**
+     * @var bool
+     */
+    public $gpuMetricCollectEnabled;
+
+    /**
+     * @var string
+     */
+    public $imageName;
+
+    /**
      * @var string
      */
     public $inferenceEngine;
@@ -112,6 +170,11 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
      * @var string
      */
     public $internalIp;
+
+    /**
+     * @var items[]
+     */
+    public $items;
 
     /**
      * @var string
@@ -139,9 +202,19 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
     public $maxTPM;
 
     /**
+     * @var mixed
+     */
+    public $modelId;
+
+    /**
      * @var string
      */
     public $modelName;
+
+    /**
+     * @var mixed[]
+     */
+    public $modelParams;
 
     /**
      * @var string
@@ -156,7 +229,22 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
     /**
      * @var string
      */
+    public $ossPath;
+
+    /**
+     * @var string
+     */
     public $payType;
+
+    /**
+     * @var string
+     */
+    public $pfsInstanceId;
+
+    /**
+     * @var string
+     */
+    public $pfsPath;
 
     /**
      * @var string
@@ -167,6 +255,11 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
      * @var string
      */
     public $publicIp;
+
+    /**
+     * @var string
+     */
+    public $publicWeightId;
 
     /**
      * @var string
@@ -184,9 +277,24 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
     public $runType;
 
     /**
+     * @var securityIPGroups[]
+     */
+    public $securityIPGroups;
+
+    /**
+     * @var string
+     */
+    public $source;
+
+    /**
      * @var string
      */
     public $storageType;
+
+    /**
+     * @var supportedApis[]
+     */
+    public $supportedApis;
 
     /**
      * @var timeSlicesInfo
@@ -230,9 +338,14 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
     protected $_name = [
         'aiNodeType' => 'AiNodeType',
         'apiKey' => 'ApiKey',
+        'baseModelName' => 'BaseModelName',
         'command' => 'Command',
+        'containerEnv' => 'ContainerEnv',
         'creationTime' => 'CreationTime',
         'currentCapacity' => 'CurrentCapacity',
+        'customModelName' => 'CustomModelName',
+        'customOssBucketName' => 'CustomOssBucketName',
+        'customOssBucketPath' => 'CustomOssBucketPath',
         'customOssPath' => 'CustomOssPath',
         'DBClusterDescription' => 'DBClusterDescription',
         'DBClusterId' => 'DBClusterId',
@@ -241,28 +354,44 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
         'DBNodes' => 'DBNodes',
         'DBVersion' => 'DBVersion',
         'dedicatedHostModel' => 'DedicatedHostModel',
+        'deployForm' => 'DeployForm',
+        'directCommand' => 'DirectCommand',
+        'displayModelName' => 'DisplayModelName',
         'ecsSecurityGroupId' => 'EcsSecurityGroupId',
         'endpointList' => 'EndpointList',
+        'engineMetricCollectEnabled' => 'EngineMetricCollectEnabled',
         'expireTime' => 'ExpireTime',
         'expired' => 'Expired',
         'gatewayId' => 'GatewayId',
+        'gpuMetricCollectEnabled' => 'GpuMetricCollectEnabled',
+        'imageName' => 'ImageName',
         'inferenceEngine' => 'InferenceEngine',
         'internalIp' => 'InternalIp',
+        'items' => 'Items',
         'KVCacheInstanceId' => 'KVCacheInstanceId',
         'kubeClusterId' => 'KubeClusterId',
         'lockMode' => 'LockMode',
         'maxQPM' => 'MaxQPM',
         'maxTPM' => 'MaxTPM',
+        'modelId' => 'ModelId',
         'modelName' => 'ModelName',
+        'modelParams' => 'ModelParams',
         'modelSpaceName' => 'ModelSpaceName',
         'modelType' => 'ModelType',
+        'ossPath' => 'OssPath',
         'payType' => 'PayType',
+        'pfsInstanceId' => 'PfsInstanceId',
+        'pfsPath' => 'PfsPath',
         'previousCustomOssPath' => 'PreviousCustomOssPath',
         'publicIp' => 'PublicIp',
+        'publicWeightId' => 'PublicWeightId',
         'regionId' => 'RegionId',
         'requestId' => 'RequestId',
         'runType' => 'RunType',
+        'securityIPGroups' => 'SecurityIPGroups',
+        'source' => 'Source',
         'storageType' => 'StorageType',
+        'supportedApis' => 'SupportedApis',
         'timeSlicesInfo' => 'TimeSlicesInfo',
         'timeSlicesType' => 'TimeSlicesType',
         'VPCId' => 'VPCId',
@@ -275,11 +404,26 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
 
     public function validate()
     {
+        if (\is_array($this->containerEnv)) {
+            Model::validateArray($this->containerEnv);
+        }
         if (\is_array($this->DBNodes)) {
             Model::validateArray($this->DBNodes);
         }
         if (\is_array($this->endpointList)) {
             Model::validateArray($this->endpointList);
+        }
+        if (\is_array($this->items)) {
+            Model::validateArray($this->items);
+        }
+        if (\is_array($this->modelParams)) {
+            Model::validateArray($this->modelParams);
+        }
+        if (\is_array($this->securityIPGroups)) {
+            Model::validateArray($this->securityIPGroups);
+        }
+        if (\is_array($this->supportedApis)) {
+            Model::validateArray($this->supportedApis);
         }
         if (null !== $this->timeSlicesInfo) {
             $this->timeSlicesInfo->validate();
@@ -304,8 +448,21 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $res['ApiKey'] = $this->apiKey;
         }
 
+        if (null !== $this->baseModelName) {
+            $res['BaseModelName'] = $this->baseModelName;
+        }
+
         if (null !== $this->command) {
             $res['Command'] = $this->command;
+        }
+
+        if (null !== $this->containerEnv) {
+            if (\is_array($this->containerEnv)) {
+                $res['ContainerEnv'] = [];
+                foreach ($this->containerEnv as $key1 => $value1) {
+                    $res['ContainerEnv'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->creationTime) {
@@ -314,6 +471,18 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
 
         if (null !== $this->currentCapacity) {
             $res['CurrentCapacity'] = $this->currentCapacity;
+        }
+
+        if (null !== $this->customModelName) {
+            $res['CustomModelName'] = $this->customModelName;
+        }
+
+        if (null !== $this->customOssBucketName) {
+            $res['CustomOssBucketName'] = $this->customOssBucketName;
+        }
+
+        if (null !== $this->customOssBucketPath) {
+            $res['CustomOssBucketPath'] = $this->customOssBucketPath;
         }
 
         if (null !== $this->customOssPath) {
@@ -355,6 +524,18 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $res['DedicatedHostModel'] = $this->dedicatedHostModel;
         }
 
+        if (null !== $this->deployForm) {
+            $res['DeployForm'] = $this->deployForm;
+        }
+
+        if (null !== $this->directCommand) {
+            $res['DirectCommand'] = $this->directCommand;
+        }
+
+        if (null !== $this->displayModelName) {
+            $res['DisplayModelName'] = $this->displayModelName;
+        }
+
         if (null !== $this->ecsSecurityGroupId) {
             $res['EcsSecurityGroupId'] = $this->ecsSecurityGroupId;
         }
@@ -370,6 +551,10 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             }
         }
 
+        if (null !== $this->engineMetricCollectEnabled) {
+            $res['EngineMetricCollectEnabled'] = $this->engineMetricCollectEnabled;
+        }
+
         if (null !== $this->expireTime) {
             $res['ExpireTime'] = $this->expireTime;
         }
@@ -382,12 +567,31 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $res['GatewayId'] = $this->gatewayId;
         }
 
+        if (null !== $this->gpuMetricCollectEnabled) {
+            $res['GpuMetricCollectEnabled'] = $this->gpuMetricCollectEnabled;
+        }
+
+        if (null !== $this->imageName) {
+            $res['ImageName'] = $this->imageName;
+        }
+
         if (null !== $this->inferenceEngine) {
             $res['InferenceEngine'] = $this->inferenceEngine;
         }
 
         if (null !== $this->internalIp) {
             $res['InternalIp'] = $this->internalIp;
+        }
+
+        if (null !== $this->items) {
+            if (\is_array($this->items)) {
+                $res['Items'] = [];
+                $n1 = 0;
+                foreach ($this->items as $item1) {
+                    $res['Items'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->KVCacheInstanceId) {
@@ -410,8 +614,21 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $res['MaxTPM'] = $this->maxTPM;
         }
 
+        if (null !== $this->modelId) {
+            $res['ModelId'] = $this->modelId;
+        }
+
         if (null !== $this->modelName) {
             $res['ModelName'] = $this->modelName;
+        }
+
+        if (null !== $this->modelParams) {
+            if (\is_array($this->modelParams)) {
+                $res['ModelParams'] = [];
+                foreach ($this->modelParams as $key1 => $value1) {
+                    $res['ModelParams'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->modelSpaceName) {
@@ -422,8 +639,20 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $res['ModelType'] = $this->modelType;
         }
 
+        if (null !== $this->ossPath) {
+            $res['OssPath'] = $this->ossPath;
+        }
+
         if (null !== $this->payType) {
             $res['PayType'] = $this->payType;
+        }
+
+        if (null !== $this->pfsInstanceId) {
+            $res['PfsInstanceId'] = $this->pfsInstanceId;
+        }
+
+        if (null !== $this->pfsPath) {
+            $res['PfsPath'] = $this->pfsPath;
         }
 
         if (null !== $this->previousCustomOssPath) {
@@ -432,6 +661,10 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
 
         if (null !== $this->publicIp) {
             $res['PublicIp'] = $this->publicIp;
+        }
+
+        if (null !== $this->publicWeightId) {
+            $res['PublicWeightId'] = $this->publicWeightId;
         }
 
         if (null !== $this->regionId) {
@@ -446,8 +679,34 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $res['RunType'] = $this->runType;
         }
 
+        if (null !== $this->securityIPGroups) {
+            if (\is_array($this->securityIPGroups)) {
+                $res['SecurityIPGroups'] = [];
+                $n1 = 0;
+                foreach ($this->securityIPGroups as $item1) {
+                    $res['SecurityIPGroups'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->source) {
+            $res['Source'] = $this->source;
+        }
+
         if (null !== $this->storageType) {
             $res['StorageType'] = $this->storageType;
+        }
+
+        if (null !== $this->supportedApis) {
+            if (\is_array($this->supportedApis)) {
+                $res['SupportedApis'] = [];
+                $n1 = 0;
+                foreach ($this->supportedApis as $item1) {
+                    $res['SupportedApis'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->timeSlicesInfo) {
@@ -508,8 +767,21 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $model->apiKey = $map['ApiKey'];
         }
 
+        if (isset($map['BaseModelName'])) {
+            $model->baseModelName = $map['BaseModelName'];
+        }
+
         if (isset($map['Command'])) {
             $model->command = $map['Command'];
+        }
+
+        if (isset($map['ContainerEnv'])) {
+            if (!empty($map['ContainerEnv'])) {
+                $model->containerEnv = [];
+                foreach ($map['ContainerEnv'] as $key1 => $value1) {
+                    $model->containerEnv[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['CreationTime'])) {
@@ -518,6 +790,18 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
 
         if (isset($map['CurrentCapacity'])) {
             $model->currentCapacity = $map['CurrentCapacity'];
+        }
+
+        if (isset($map['CustomModelName'])) {
+            $model->customModelName = $map['CustomModelName'];
+        }
+
+        if (isset($map['CustomOssBucketName'])) {
+            $model->customOssBucketName = $map['CustomOssBucketName'];
+        }
+
+        if (isset($map['CustomOssBucketPath'])) {
+            $model->customOssBucketPath = $map['CustomOssBucketPath'];
         }
 
         if (isset($map['CustomOssPath'])) {
@@ -559,6 +843,18 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $model->dedicatedHostModel = $map['DedicatedHostModel'];
         }
 
+        if (isset($map['DeployForm'])) {
+            $model->deployForm = $map['DeployForm'];
+        }
+
+        if (isset($map['DirectCommand'])) {
+            $model->directCommand = $map['DirectCommand'];
+        }
+
+        if (isset($map['DisplayModelName'])) {
+            $model->displayModelName = $map['DisplayModelName'];
+        }
+
         if (isset($map['EcsSecurityGroupId'])) {
             $model->ecsSecurityGroupId = $map['EcsSecurityGroupId'];
         }
@@ -574,6 +870,10 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             }
         }
 
+        if (isset($map['EngineMetricCollectEnabled'])) {
+            $model->engineMetricCollectEnabled = $map['EngineMetricCollectEnabled'];
+        }
+
         if (isset($map['ExpireTime'])) {
             $model->expireTime = $map['ExpireTime'];
         }
@@ -586,12 +886,31 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $model->gatewayId = $map['GatewayId'];
         }
 
+        if (isset($map['GpuMetricCollectEnabled'])) {
+            $model->gpuMetricCollectEnabled = $map['GpuMetricCollectEnabled'];
+        }
+
+        if (isset($map['ImageName'])) {
+            $model->imageName = $map['ImageName'];
+        }
+
         if (isset($map['InferenceEngine'])) {
             $model->inferenceEngine = $map['InferenceEngine'];
         }
 
         if (isset($map['InternalIp'])) {
             $model->internalIp = $map['InternalIp'];
+        }
+
+        if (isset($map['Items'])) {
+            if (!empty($map['Items'])) {
+                $model->items = [];
+                $n1 = 0;
+                foreach ($map['Items'] as $item1) {
+                    $model->items[$n1] = items::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['KVCacheInstanceId'])) {
@@ -614,8 +933,21 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $model->maxTPM = $map['MaxTPM'];
         }
 
+        if (isset($map['ModelId'])) {
+            $model->modelId = $map['ModelId'];
+        }
+
         if (isset($map['ModelName'])) {
             $model->modelName = $map['ModelName'];
+        }
+
+        if (isset($map['ModelParams'])) {
+            if (!empty($map['ModelParams'])) {
+                $model->modelParams = [];
+                foreach ($map['ModelParams'] as $key1 => $value1) {
+                    $model->modelParams[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['ModelSpaceName'])) {
@@ -626,8 +958,20 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $model->modelType = $map['ModelType'];
         }
 
+        if (isset($map['OssPath'])) {
+            $model->ossPath = $map['OssPath'];
+        }
+
         if (isset($map['PayType'])) {
             $model->payType = $map['PayType'];
+        }
+
+        if (isset($map['PfsInstanceId'])) {
+            $model->pfsInstanceId = $map['PfsInstanceId'];
+        }
+
+        if (isset($map['PfsPath'])) {
+            $model->pfsPath = $map['PfsPath'];
         }
 
         if (isset($map['PreviousCustomOssPath'])) {
@@ -636,6 +980,10 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
 
         if (isset($map['PublicIp'])) {
             $model->publicIp = $map['PublicIp'];
+        }
+
+        if (isset($map['PublicWeightId'])) {
+            $model->publicWeightId = $map['PublicWeightId'];
         }
 
         if (isset($map['RegionId'])) {
@@ -650,8 +998,34 @@ class DescribeAIDBClusterAttributeResponseBody extends Model
             $model->runType = $map['RunType'];
         }
 
+        if (isset($map['SecurityIPGroups'])) {
+            if (!empty($map['SecurityIPGroups'])) {
+                $model->securityIPGroups = [];
+                $n1 = 0;
+                foreach ($map['SecurityIPGroups'] as $item1) {
+                    $model->securityIPGroups[$n1] = securityIPGroups::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['Source'])) {
+            $model->source = $map['Source'];
+        }
+
         if (isset($map['StorageType'])) {
             $model->storageType = $map['StorageType'];
+        }
+
+        if (isset($map['SupportedApis'])) {
+            if (!empty($map['SupportedApis'])) {
+                $model->supportedApis = [];
+                $n1 = 0;
+                foreach ($map['SupportedApis'] as $item1) {
+                    $model->supportedApis[$n1] = supportedApis::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['TimeSlicesInfo'])) {

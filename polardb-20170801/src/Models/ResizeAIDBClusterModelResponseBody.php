@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Polardb\V20170801\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\ResizeAIDBClusterModelResponseBody\pricingPreview;
 
 class ResizeAIDBClusterModelResponseBody extends Model
 {
@@ -26,12 +27,22 @@ class ResizeAIDBClusterModelResponseBody extends Model
     /**
      * @var int
      */
+    public $plannedCapacity;
+
+    /**
+     * @var int
+     */
     public $poolHitCapacity;
 
     /**
      * @var float
      */
     public $poolHitRatio;
+
+    /**
+     * @var pricingPreview
+     */
+    public $pricingPreview;
 
     /**
      * @var string
@@ -51,8 +62,10 @@ class ResizeAIDBClusterModelResponseBody extends Model
         'currentCapacity' => 'CurrentCapacity',
         'DBClusterId' => 'DBClusterId',
         'dryRun' => 'DryRun',
+        'plannedCapacity' => 'PlannedCapacity',
         'poolHitCapacity' => 'PoolHitCapacity',
         'poolHitRatio' => 'PoolHitRatio',
+        'pricingPreview' => 'PricingPreview',
         'requestId' => 'RequestId',
         'requiredDelta' => 'RequiredDelta',
         'targetCapacity' => 'TargetCapacity',
@@ -60,6 +73,9 @@ class ResizeAIDBClusterModelResponseBody extends Model
 
     public function validate()
     {
+        if (null !== $this->pricingPreview) {
+            $this->pricingPreview->validate();
+        }
         parent::validate();
     }
 
@@ -78,12 +94,20 @@ class ResizeAIDBClusterModelResponseBody extends Model
             $res['DryRun'] = $this->dryRun;
         }
 
+        if (null !== $this->plannedCapacity) {
+            $res['PlannedCapacity'] = $this->plannedCapacity;
+        }
+
         if (null !== $this->poolHitCapacity) {
             $res['PoolHitCapacity'] = $this->poolHitCapacity;
         }
 
         if (null !== $this->poolHitRatio) {
             $res['PoolHitRatio'] = $this->poolHitRatio;
+        }
+
+        if (null !== $this->pricingPreview) {
+            $res['PricingPreview'] = null !== $this->pricingPreview ? $this->pricingPreview->toArray($noStream) : $this->pricingPreview;
         }
 
         if (null !== $this->requestId) {
@@ -121,12 +145,20 @@ class ResizeAIDBClusterModelResponseBody extends Model
             $model->dryRun = $map['DryRun'];
         }
 
+        if (isset($map['PlannedCapacity'])) {
+            $model->plannedCapacity = $map['PlannedCapacity'];
+        }
+
         if (isset($map['PoolHitCapacity'])) {
             $model->poolHitCapacity = $map['PoolHitCapacity'];
         }
 
         if (isset($map['PoolHitRatio'])) {
             $model->poolHitRatio = $map['PoolHitRatio'];
+        }
+
+        if (isset($map['PricingPreview'])) {
+            $model->pricingPreview = pricingPreview::fromMap($map['PricingPreview']);
         }
 
         if (isset($map['RequestId'])) {

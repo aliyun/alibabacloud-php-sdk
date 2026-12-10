@@ -11,6 +11,11 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends Model
     /**
      * @var string
      */
+    public $baseModel;
+
+    /**
+     * @var string
+     */
     public $containerEnvShrink;
 
     /**
@@ -61,6 +66,21 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends Model
     /**
      * @var string
      */
+    public $pfsInstanceId;
+
+    /**
+     * @var string
+     */
+    public $pfsPath;
+
+    /**
+     * @var string
+     */
+    public $publicWeightId;
+
+    /**
+     * @var string
+     */
     public $regionId;
 
     /**
@@ -72,7 +92,13 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends Model
      * @var string
      */
     public $registryUsername;
+
+    /**
+     * @var string
+     */
+    public $source;
     protected $_name = [
+        'baseModel' => 'BaseModel',
         'containerEnvShrink' => 'ContainerEnv',
         'customOssBucketName' => 'CustomOssBucketName',
         'customOssBucketPath' => 'CustomOssBucketPath',
@@ -83,9 +109,13 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends Model
         'inferenceEngine' => 'InferenceEngine',
         'modelName' => 'ModelName',
         'modelParamsShrink' => 'ModelParams',
+        'pfsInstanceId' => 'PfsInstanceId',
+        'pfsPath' => 'PfsPath',
+        'publicWeightId' => 'PublicWeightId',
         'regionId' => 'RegionId',
         'registryPassword' => 'RegistryPassword',
         'registryUsername' => 'RegistryUsername',
+        'source' => 'Source',
     ];
 
     public function validate()
@@ -96,6 +126,10 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->baseModel) {
+            $res['BaseModel'] = $this->baseModel;
+        }
+
         if (null !== $this->containerEnvShrink) {
             $res['ContainerEnv'] = $this->containerEnvShrink;
         }
@@ -136,6 +170,18 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends Model
             $res['ModelParams'] = $this->modelParamsShrink;
         }
 
+        if (null !== $this->pfsInstanceId) {
+            $res['PfsInstanceId'] = $this->pfsInstanceId;
+        }
+
+        if (null !== $this->pfsPath) {
+            $res['PfsPath'] = $this->pfsPath;
+        }
+
+        if (null !== $this->publicWeightId) {
+            $res['PublicWeightId'] = $this->publicWeightId;
+        }
+
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
         }
@@ -146,6 +192,10 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends Model
 
         if (null !== $this->registryUsername) {
             $res['RegistryUsername'] = $this->registryUsername;
+        }
+
+        if (null !== $this->source) {
+            $res['Source'] = $this->source;
         }
 
         return $res;
@@ -159,6 +209,10 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['BaseModel'])) {
+            $model->baseModel = $map['BaseModel'];
+        }
+
         if (isset($map['ContainerEnv'])) {
             $model->containerEnvShrink = $map['ContainerEnv'];
         }
@@ -199,6 +253,18 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends Model
             $model->modelParamsShrink = $map['ModelParams'];
         }
 
+        if (isset($map['PfsInstanceId'])) {
+            $model->pfsInstanceId = $map['PfsInstanceId'];
+        }
+
+        if (isset($map['PfsPath'])) {
+            $model->pfsPath = $map['PfsPath'];
+        }
+
+        if (isset($map['PublicWeightId'])) {
+            $model->publicWeightId = $map['PublicWeightId'];
+        }
+
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
         }
@@ -209,6 +275,10 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends Model
 
         if (isset($map['RegistryUsername'])) {
             $model->registryUsername = $map['RegistryUsername'];
+        }
+
+        if (isset($map['Source'])) {
+            $model->source = $map['Source'];
         }
 
         return $model;

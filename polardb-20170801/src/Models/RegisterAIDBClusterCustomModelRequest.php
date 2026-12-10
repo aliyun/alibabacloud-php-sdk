@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class RegisterAIDBClusterCustomModelRequest extends Model
 {
     /**
+     * @var string
+     */
+    public $baseModel;
+
+    /**
      * @var string[]
      */
     public $containerEnv;
@@ -61,6 +66,21 @@ class RegisterAIDBClusterCustomModelRequest extends Model
     /**
      * @var string
      */
+    public $pfsInstanceId;
+
+    /**
+     * @var string
+     */
+    public $pfsPath;
+
+    /**
+     * @var string
+     */
+    public $publicWeightId;
+
+    /**
+     * @var string
+     */
     public $regionId;
 
     /**
@@ -72,7 +92,13 @@ class RegisterAIDBClusterCustomModelRequest extends Model
      * @var string
      */
     public $registryUsername;
+
+    /**
+     * @var string
+     */
+    public $source;
     protected $_name = [
+        'baseModel' => 'BaseModel',
         'containerEnv' => 'ContainerEnv',
         'customOssBucketName' => 'CustomOssBucketName',
         'customOssBucketPath' => 'CustomOssBucketPath',
@@ -83,9 +109,13 @@ class RegisterAIDBClusterCustomModelRequest extends Model
         'inferenceEngine' => 'InferenceEngine',
         'modelName' => 'ModelName',
         'modelParams' => 'ModelParams',
+        'pfsInstanceId' => 'PfsInstanceId',
+        'pfsPath' => 'PfsPath',
+        'publicWeightId' => 'PublicWeightId',
         'regionId' => 'RegionId',
         'registryPassword' => 'RegistryPassword',
         'registryUsername' => 'RegistryUsername',
+        'source' => 'Source',
     ];
 
     public function validate()
@@ -102,6 +132,10 @@ class RegisterAIDBClusterCustomModelRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->baseModel) {
+            $res['BaseModel'] = $this->baseModel;
+        }
+
         if (null !== $this->containerEnv) {
             if (\is_array($this->containerEnv)) {
                 $res['ContainerEnv'] = [];
@@ -152,6 +186,18 @@ class RegisterAIDBClusterCustomModelRequest extends Model
             }
         }
 
+        if (null !== $this->pfsInstanceId) {
+            $res['PfsInstanceId'] = $this->pfsInstanceId;
+        }
+
+        if (null !== $this->pfsPath) {
+            $res['PfsPath'] = $this->pfsPath;
+        }
+
+        if (null !== $this->publicWeightId) {
+            $res['PublicWeightId'] = $this->publicWeightId;
+        }
+
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
         }
@@ -162,6 +208,10 @@ class RegisterAIDBClusterCustomModelRequest extends Model
 
         if (null !== $this->registryUsername) {
             $res['RegistryUsername'] = $this->registryUsername;
+        }
+
+        if (null !== $this->source) {
+            $res['Source'] = $this->source;
         }
 
         return $res;
@@ -175,6 +225,10 @@ class RegisterAIDBClusterCustomModelRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['BaseModel'])) {
+            $model->baseModel = $map['BaseModel'];
+        }
+
         if (isset($map['ContainerEnv'])) {
             if (!empty($map['ContainerEnv'])) {
                 $model->containerEnv = [];
@@ -225,6 +279,18 @@ class RegisterAIDBClusterCustomModelRequest extends Model
             }
         }
 
+        if (isset($map['PfsInstanceId'])) {
+            $model->pfsInstanceId = $map['PfsInstanceId'];
+        }
+
+        if (isset($map['PfsPath'])) {
+            $model->pfsPath = $map['PfsPath'];
+        }
+
+        if (isset($map['PublicWeightId'])) {
+            $model->publicWeightId = $map['PublicWeightId'];
+        }
+
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
         }
@@ -235,6 +301,10 @@ class RegisterAIDBClusterCustomModelRequest extends Model
 
         if (isset($map['RegistryUsername'])) {
             $model->registryUsername = $map['RegistryUsername'];
+        }
+
+        if (isset($map['Source'])) {
+            $model->source = $map['Source'];
         }
 
         return $model;

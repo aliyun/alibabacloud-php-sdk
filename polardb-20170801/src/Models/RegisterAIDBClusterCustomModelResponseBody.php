@@ -46,7 +46,27 @@ class RegisterAIDBClusterCustomModelResponseBody extends Model
     /**
      * @var string
      */
+    public $pfsInstanceId;
+
+    /**
+     * @var string
+     */
+    public $pfsPath;
+
+    /**
+     * @var string
+     */
+    public $publicWeightId;
+
+    /**
+     * @var string
+     */
     public $requestId;
+
+    /**
+     * @var string
+     */
+    public $source;
     protected $_name = [
         'created' => 'Created',
         'displayModelName' => 'DisplayModelName',
@@ -55,7 +75,11 @@ class RegisterAIDBClusterCustomModelResponseBody extends Model
         'modelName' => 'ModelName',
         'modelType' => 'ModelType',
         'ossPath' => 'OssPath',
+        'pfsInstanceId' => 'PfsInstanceId',
+        'pfsPath' => 'PfsPath',
+        'publicWeightId' => 'PublicWeightId',
         'requestId' => 'RequestId',
+        'source' => 'Source',
     ];
 
     public function validate()
@@ -94,8 +118,24 @@ class RegisterAIDBClusterCustomModelResponseBody extends Model
             $res['OssPath'] = $this->ossPath;
         }
 
+        if (null !== $this->pfsInstanceId) {
+            $res['PfsInstanceId'] = $this->pfsInstanceId;
+        }
+
+        if (null !== $this->pfsPath) {
+            $res['PfsPath'] = $this->pfsPath;
+        }
+
+        if (null !== $this->publicWeightId) {
+            $res['PublicWeightId'] = $this->publicWeightId;
+        }
+
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->source) {
+            $res['Source'] = $this->source;
         }
 
         return $res;
@@ -137,8 +177,24 @@ class RegisterAIDBClusterCustomModelResponseBody extends Model
             $model->ossPath = $map['OssPath'];
         }
 
+        if (isset($map['PfsInstanceId'])) {
+            $model->pfsInstanceId = $map['PfsInstanceId'];
+        }
+
+        if (isset($map['PfsPath'])) {
+            $model->pfsPath = $map['PfsPath'];
+        }
+
+        if (isset($map['PublicWeightId'])) {
+            $model->publicWeightId = $map['PublicWeightId'];
+        }
+
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['Source'])) {
+            $model->source = $map['Source'];
         }
 
         return $model;

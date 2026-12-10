@@ -21,6 +21,11 @@ class DBNodes extends Model
     public $command;
 
     /**
+     * @var string[]
+     */
+    public $containerEnv;
+
+    /**
      * @var string
      */
     public $cpuCores;
@@ -29,6 +34,31 @@ class DBNodes extends Model
      * @var string
      */
     public $creationTime;
+
+    /**
+     * @var int
+     */
+    public $currentCapacity;
+
+    /**
+     * @var string
+     */
+    public $customModelName;
+
+    /**
+     * @var string
+     */
+    public $DBInstanceClass;
+
+    /**
+     * @var string
+     */
+    public $DBInstanceStatus;
+
+    /**
+     * @var string
+     */
+    public $DBInstanceStatusDesc;
 
     /**
      * @var string
@@ -51,9 +81,34 @@ class DBNodes extends Model
     public $DBNodeStatus;
 
     /**
+     * @var bool
+     */
+    public $dedicatedHostModel;
+
+    /**
+     * @var string
+     */
+    public $deployForm;
+
+    /**
+     * @var string
+     */
+    public $directCommand;
+
+    /**
+     * @var string
+     */
+    public $displayModelName;
+
+    /**
      * @var string
      */
     public $GPU;
+
+    /**
+     * @var string
+     */
+    public $imageName;
 
     /**
      * @var string
@@ -71,14 +126,29 @@ class DBNodes extends Model
     public $memorySize;
 
     /**
+     * @var mixed
+     */
+    public $modelId;
+
+    /**
      * @var string
      */
     public $modelName;
 
     /**
+     * @var mixed[]
+     */
+    public $modelParams;
+
+    /**
      * @var string
      */
     public $modelSpaceName;
+
+    /**
+     * @var string
+     */
+    public $modelType;
 
     /**
      * @var string
@@ -112,18 +182,32 @@ class DBNodes extends Model
     protected $_name = [
         'childVolumes' => 'ChildVolumes',
         'command' => 'Command',
+        'containerEnv' => 'ContainerEnv',
         'cpuCores' => 'CpuCores',
         'creationTime' => 'CreationTime',
+        'currentCapacity' => 'CurrentCapacity',
+        'customModelName' => 'CustomModelName',
+        'DBInstanceClass' => 'DBInstanceClass',
+        'DBInstanceStatus' => 'DBInstanceStatus',
+        'DBInstanceStatusDesc' => 'DBInstanceStatusDesc',
         'DBNodeClass' => 'DBNodeClass',
         'DBNodeDescription' => 'DBNodeDescription',
         'DBNodeId' => 'DBNodeId',
         'DBNodeStatus' => 'DBNodeStatus',
+        'dedicatedHostModel' => 'DedicatedHostModel',
+        'deployForm' => 'DeployForm',
+        'directCommand' => 'DirectCommand',
+        'displayModelName' => 'DisplayModelName',
         'GPU' => 'GPU',
+        'imageName' => 'ImageName',
         'linkIP' => 'LinkIP',
         'logIndex' => 'LogIndex',
         'memorySize' => 'MemorySize',
+        'modelId' => 'ModelId',
         'modelName' => 'ModelName',
+        'modelParams' => 'ModelParams',
         'modelSpaceName' => 'ModelSpaceName',
+        'modelType' => 'ModelType',
         'publicIp' => 'PublicIp',
         'supportedApis' => 'SupportedApis',
         'VNodeId' => 'VNodeId',
@@ -136,6 +220,12 @@ class DBNodes extends Model
     {
         if (\is_array($this->childVolumes)) {
             Model::validateArray($this->childVolumes);
+        }
+        if (\is_array($this->containerEnv)) {
+            Model::validateArray($this->containerEnv);
+        }
+        if (\is_array($this->modelParams)) {
+            Model::validateArray($this->modelParams);
         }
         if (\is_array($this->supportedApis)) {
             Model::validateArray($this->supportedApis);
@@ -161,12 +251,41 @@ class DBNodes extends Model
             $res['Command'] = $this->command;
         }
 
+        if (null !== $this->containerEnv) {
+            if (\is_array($this->containerEnv)) {
+                $res['ContainerEnv'] = [];
+                foreach ($this->containerEnv as $key1 => $value1) {
+                    $res['ContainerEnv'][$key1] = $value1;
+                }
+            }
+        }
+
         if (null !== $this->cpuCores) {
             $res['CpuCores'] = $this->cpuCores;
         }
 
         if (null !== $this->creationTime) {
             $res['CreationTime'] = $this->creationTime;
+        }
+
+        if (null !== $this->currentCapacity) {
+            $res['CurrentCapacity'] = $this->currentCapacity;
+        }
+
+        if (null !== $this->customModelName) {
+            $res['CustomModelName'] = $this->customModelName;
+        }
+
+        if (null !== $this->DBInstanceClass) {
+            $res['DBInstanceClass'] = $this->DBInstanceClass;
+        }
+
+        if (null !== $this->DBInstanceStatus) {
+            $res['DBInstanceStatus'] = $this->DBInstanceStatus;
+        }
+
+        if (null !== $this->DBInstanceStatusDesc) {
+            $res['DBInstanceStatusDesc'] = $this->DBInstanceStatusDesc;
         }
 
         if (null !== $this->DBNodeClass) {
@@ -185,8 +304,28 @@ class DBNodes extends Model
             $res['DBNodeStatus'] = $this->DBNodeStatus;
         }
 
+        if (null !== $this->dedicatedHostModel) {
+            $res['DedicatedHostModel'] = $this->dedicatedHostModel;
+        }
+
+        if (null !== $this->deployForm) {
+            $res['DeployForm'] = $this->deployForm;
+        }
+
+        if (null !== $this->directCommand) {
+            $res['DirectCommand'] = $this->directCommand;
+        }
+
+        if (null !== $this->displayModelName) {
+            $res['DisplayModelName'] = $this->displayModelName;
+        }
+
         if (null !== $this->GPU) {
             $res['GPU'] = $this->GPU;
+        }
+
+        if (null !== $this->imageName) {
+            $res['ImageName'] = $this->imageName;
         }
 
         if (null !== $this->linkIP) {
@@ -201,12 +340,29 @@ class DBNodes extends Model
             $res['MemorySize'] = $this->memorySize;
         }
 
+        if (null !== $this->modelId) {
+            $res['ModelId'] = $this->modelId;
+        }
+
         if (null !== $this->modelName) {
             $res['ModelName'] = $this->modelName;
         }
 
+        if (null !== $this->modelParams) {
+            if (\is_array($this->modelParams)) {
+                $res['ModelParams'] = [];
+                foreach ($this->modelParams as $key1 => $value1) {
+                    $res['ModelParams'][$key1] = $value1;
+                }
+            }
+        }
+
         if (null !== $this->modelSpaceName) {
             $res['ModelSpaceName'] = $this->modelSpaceName;
+        }
+
+        if (null !== $this->modelType) {
+            $res['ModelType'] = $this->modelType;
         }
 
         if (null !== $this->publicIp) {
@@ -266,12 +422,41 @@ class DBNodes extends Model
             $model->command = $map['Command'];
         }
 
+        if (isset($map['ContainerEnv'])) {
+            if (!empty($map['ContainerEnv'])) {
+                $model->containerEnv = [];
+                foreach ($map['ContainerEnv'] as $key1 => $value1) {
+                    $model->containerEnv[$key1] = $value1;
+                }
+            }
+        }
+
         if (isset($map['CpuCores'])) {
             $model->cpuCores = $map['CpuCores'];
         }
 
         if (isset($map['CreationTime'])) {
             $model->creationTime = $map['CreationTime'];
+        }
+
+        if (isset($map['CurrentCapacity'])) {
+            $model->currentCapacity = $map['CurrentCapacity'];
+        }
+
+        if (isset($map['CustomModelName'])) {
+            $model->customModelName = $map['CustomModelName'];
+        }
+
+        if (isset($map['DBInstanceClass'])) {
+            $model->DBInstanceClass = $map['DBInstanceClass'];
+        }
+
+        if (isset($map['DBInstanceStatus'])) {
+            $model->DBInstanceStatus = $map['DBInstanceStatus'];
+        }
+
+        if (isset($map['DBInstanceStatusDesc'])) {
+            $model->DBInstanceStatusDesc = $map['DBInstanceStatusDesc'];
         }
 
         if (isset($map['DBNodeClass'])) {
@@ -290,8 +475,28 @@ class DBNodes extends Model
             $model->DBNodeStatus = $map['DBNodeStatus'];
         }
 
+        if (isset($map['DedicatedHostModel'])) {
+            $model->dedicatedHostModel = $map['DedicatedHostModel'];
+        }
+
+        if (isset($map['DeployForm'])) {
+            $model->deployForm = $map['DeployForm'];
+        }
+
+        if (isset($map['DirectCommand'])) {
+            $model->directCommand = $map['DirectCommand'];
+        }
+
+        if (isset($map['DisplayModelName'])) {
+            $model->displayModelName = $map['DisplayModelName'];
+        }
+
         if (isset($map['GPU'])) {
             $model->GPU = $map['GPU'];
+        }
+
+        if (isset($map['ImageName'])) {
+            $model->imageName = $map['ImageName'];
         }
 
         if (isset($map['LinkIP'])) {
@@ -306,12 +511,29 @@ class DBNodes extends Model
             $model->memorySize = $map['MemorySize'];
         }
 
+        if (isset($map['ModelId'])) {
+            $model->modelId = $map['ModelId'];
+        }
+
         if (isset($map['ModelName'])) {
             $model->modelName = $map['ModelName'];
         }
 
+        if (isset($map['ModelParams'])) {
+            if (!empty($map['ModelParams'])) {
+                $model->modelParams = [];
+                foreach ($map['ModelParams'] as $key1 => $value1) {
+                    $model->modelParams[$key1] = $value1;
+                }
+            }
+        }
+
         if (isset($map['ModelSpaceName'])) {
             $model->modelSpaceName = $map['ModelSpaceName'];
+        }
+
+        if (isset($map['ModelType'])) {
+            $model->modelType = $map['ModelType'];
         }
 
         if (isset($map['PublicIp'])) {
