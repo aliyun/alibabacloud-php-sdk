@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateModelConnectionRequest;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateModelConnectionRequest\body\governance;
 
 class body extends Model
 {
@@ -24,6 +25,11 @@ class body extends Model
     public $endpoint;
 
     /**
+     * @var governance
+     */
+    public $governance;
+
+    /**
      * @var string
      */
     public $name;
@@ -41,6 +47,7 @@ class body extends Model
         'apiKeys' => 'apiKeys',
         'description' => 'description',
         'endpoint' => 'endpoint',
+        'governance' => 'governance',
         'name' => 'name',
         'protocol' => 'protocol',
         'providerType' => 'providerType',
@@ -50,6 +57,9 @@ class body extends Model
     {
         if (\is_array($this->apiKeys)) {
             Model::validateArray($this->apiKeys);
+        }
+        if (null !== $this->governance) {
+            $this->governance->validate();
         }
         parent::validate();
     }
@@ -74,6 +84,10 @@ class body extends Model
 
         if (null !== $this->endpoint) {
             $res['endpoint'] = $this->endpoint;
+        }
+
+        if (null !== $this->governance) {
+            $res['governance'] = null !== $this->governance ? $this->governance->toArray($noStream) : $this->governance;
         }
 
         if (null !== $this->name) {
@@ -116,6 +130,10 @@ class body extends Model
 
         if (isset($map['endpoint'])) {
             $model->endpoint = $map['endpoint'];
+        }
+
+        if (isset($map['governance'])) {
+            $model->governance = governance::fromMap($map['governance']);
         }
 
         if (isset($map['name'])) {

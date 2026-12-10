@@ -16,6 +16,11 @@ class data extends Model
     public $agentId;
 
     /**
+     * @var string
+     */
+    public $appliedProtocolType;
+
+    /**
      * @var channelConfig
      */
     public $channelConfig;
@@ -76,6 +81,7 @@ class data extends Model
     public $workspaceId;
     protected $_name = [
         'agentId' => 'agentId',
+        'appliedProtocolType' => 'appliedProtocolType',
         'channelConfig' => 'channelConfig',
         'channelType' => 'channelType',
         'createTime' => 'createTime',
@@ -106,6 +112,10 @@ class data extends Model
         $res = [];
         if (null !== $this->agentId) {
             $res['agentId'] = $this->agentId;
+        }
+
+        if (null !== $this->appliedProtocolType) {
+            $res['appliedProtocolType'] = $this->appliedProtocolType;
         }
 
         if (null !== $this->channelConfig) {
@@ -169,6 +179,10 @@ class data extends Model
         $model = new self();
         if (isset($map['agentId'])) {
             $model->agentId = $map['agentId'];
+        }
+
+        if (isset($map['appliedProtocolType'])) {
+            $model->appliedProtocolType = $map['appliedProtocolType'];
         }
 
         if (isset($map['channelConfig'])) {

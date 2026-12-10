@@ -103,6 +103,11 @@ class body extends Model
      * @var bool
      */
     public $useImageCache;
+
+    /**
+     * @var bool
+     */
+    public $workspaceStorageMountEnabled;
     protected $_name = [
         'accessMode' => 'accessMode',
         'accessScope' => 'accessScope',
@@ -121,6 +126,7 @@ class body extends Model
         'roleArn' => 'roleArn',
         'runtime' => 'runtime',
         'useImageCache' => 'useImageCache',
+        'workspaceStorageMountEnabled' => 'workspaceStorageMountEnabled',
     ];
 
     public function validate()
@@ -253,6 +259,10 @@ class body extends Model
             $res['useImageCache'] = $this->useImageCache;
         }
 
+        if (null !== $this->workspaceStorageMountEnabled) {
+            $res['workspaceStorageMountEnabled'] = $this->workspaceStorageMountEnabled;
+        }
+
         return $res;
     }
 
@@ -351,6 +361,10 @@ class body extends Model
 
         if (isset($map['useImageCache'])) {
             $model->useImageCache = $map['useImageCache'];
+        }
+
+        if (isset($map['workspaceStorageMountEnabled'])) {
+            $model->workspaceStorageMountEnabled = $map['workspaceStorageMountEnabled'];
         }
 
         return $model;

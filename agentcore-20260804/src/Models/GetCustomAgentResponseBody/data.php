@@ -192,6 +192,11 @@ class data extends Model
      * @var string
      */
     public $workspaceId;
+
+    /**
+     * @var bool
+     */
+    public $workspaceStorageMountEnabled;
     protected $_name = [
         'accessMode' => 'accessMode',
         'accessScope' => 'accessScope',
@@ -227,6 +232,7 @@ class data extends Model
         'updatedAt' => 'updatedAt',
         'useImageCache' => 'useImageCache',
         'workspaceId' => 'workspaceId',
+        'workspaceStorageMountEnabled' => 'workspaceStorageMountEnabled',
     ];
 
     public function validate()
@@ -447,6 +453,10 @@ class data extends Model
             $res['workspaceId'] = $this->workspaceId;
         }
 
+        if (null !== $this->workspaceStorageMountEnabled) {
+            $res['workspaceStorageMountEnabled'] = $this->workspaceStorageMountEnabled;
+        }
+
         return $res;
     }
 
@@ -618,6 +628,10 @@ class data extends Model
 
         if (isset($map['workspaceId'])) {
             $model->workspaceId = $map['workspaceId'];
+        }
+
+        if (isset($map['workspaceStorageMountEnabled'])) {
+            $model->workspaceStorageMountEnabled = $map['workspaceStorageMountEnabled'];
         }
 
         return $model;

@@ -32,12 +32,18 @@ class body extends Model
     /**
      * @var string
      */
+    public $protocolType;
+
+    /**
+     * @var string
+     */
     public $serviceEndpointId;
     protected $_name = [
         'channelConfig' => 'channelConfig',
         'channelType' => 'channelType',
         'credential' => 'credential',
         'enabled' => 'enabled',
+        'protocolType' => 'protocolType',
         'serviceEndpointId' => 'serviceEndpointId',
     ];
 
@@ -76,6 +82,10 @@ class body extends Model
             $res['enabled'] = $this->enabled;
         }
 
+        if (null !== $this->protocolType) {
+            $res['protocolType'] = $this->protocolType;
+        }
+
         if (null !== $this->serviceEndpointId) {
             $res['serviceEndpointId'] = $this->serviceEndpointId;
         }
@@ -110,6 +120,10 @@ class body extends Model
 
         if (isset($map['enabled'])) {
             $model->enabled = $map['enabled'];
+        }
+
+        if (isset($map['protocolType'])) {
+            $model->protocolType = $map['protocolType'];
         }
 
         if (isset($map['serviceEndpointId'])) {

@@ -11,6 +11,7 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\d
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\effectiveContextConfiguration;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\environment;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\harness;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\hitl;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\model_;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\network;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\ossMounts;
@@ -87,6 +88,11 @@ class data extends Model
      * @var harness
      */
     public $harness;
+
+    /**
+     * @var hitl
+     */
+    public $hitl;
 
     /**
      * @var string
@@ -191,6 +197,7 @@ class data extends Model
         'effectiveContextConfiguration' => 'effectiveContextConfiguration',
         'environment' => 'environment',
         'harness' => 'harness',
+        'hitl' => 'hitl',
         'instruction' => 'instruction',
         'latestSpecVersion' => 'latestSpecVersion',
         'latestVersionStatus' => 'latestVersionStatus',
@@ -230,6 +237,9 @@ class data extends Model
         }
         if (null !== $this->harness) {
             $this->harness->validate();
+        }
+        if (null !== $this->hitl) {
+            $this->hitl->validate();
         }
         if (null !== $this->model) {
             $this->model->validate();
@@ -331,6 +341,10 @@ class data extends Model
 
         if (null !== $this->harness) {
             $res['harness'] = null !== $this->harness ? $this->harness->toArray($noStream) : $this->harness;
+        }
+
+        if (null !== $this->hitl) {
+            $res['hitl'] = null !== $this->hitl ? $this->hitl->toArray($noStream) : $this->hitl;
         }
 
         if (null !== $this->instruction) {
@@ -520,6 +534,10 @@ class data extends Model
 
         if (isset($map['harness'])) {
             $model->harness = harness::fromMap($map['harness']);
+        }
+
+        if (isset($map['hitl'])) {
+            $model->hitl = hitl::fromMap($map['hitl']);
         }
 
         if (isset($map['instruction'])) {

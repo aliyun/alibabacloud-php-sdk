@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\a
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\contextConfiguration;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\environment;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\harness;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\hitl;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\model_;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\network;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\ossMounts;
@@ -55,6 +56,11 @@ class body extends Model
      * @var harness
      */
     public $harness;
+
+    /**
+     * @var hitl
+     */
+    public $hitl;
 
     /**
      * @var string
@@ -118,6 +124,7 @@ class body extends Model
         'description' => 'description',
         'environment' => 'environment',
         'harness' => 'harness',
+        'hitl' => 'hitl',
         'instruction' => 'instruction',
         'model' => 'model',
         'name' => 'name',
@@ -144,6 +151,9 @@ class body extends Model
         }
         if (null !== $this->harness) {
             $this->harness->validate();
+        }
+        if (null !== $this->hitl) {
+            $this->hitl->validate();
         }
         if (null !== $this->model) {
             $this->model->validate();
@@ -211,6 +221,10 @@ class body extends Model
 
         if (null !== $this->harness) {
             $res['harness'] = null !== $this->harness ? $this->harness->toArray($noStream) : $this->harness;
+        }
+
+        if (null !== $this->hitl) {
+            $res['hitl'] = null !== $this->hitl ? $this->hitl->toArray($noStream) : $this->hitl;
         }
 
         if (null !== $this->instruction) {
@@ -336,6 +350,10 @@ class body extends Model
 
         if (isset($map['harness'])) {
             $model->harness = harness::fromMap($map['harness']);
+        }
+
+        if (isset($map['hitl'])) {
+            $model->hitl = hitl::fromMap($map['hitl']);
         }
 
         if (isset($map['instruction'])) {

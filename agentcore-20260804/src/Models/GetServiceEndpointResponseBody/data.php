@@ -84,6 +84,11 @@ class data extends Model
     public $statusReason;
 
     /**
+     * @var string[]
+     */
+    public $supportedProtocols;
+
+    /**
      * @var target
      */
     public $target;
@@ -112,6 +117,7 @@ class data extends Model
         'serviceEndpointId' => 'serviceEndpointId',
         'status' => 'status',
         'statusReason' => 'statusReason',
+        'supportedProtocols' => 'supportedProtocols',
         'target' => 'target',
         'updatedAt' => 'updatedAt',
         'workspaceId' => 'workspaceId',
@@ -130,6 +136,9 @@ class data extends Model
         }
         if (null !== $this->elasticityPolicy) {
             $this->elasticityPolicy->validate();
+        }
+        if (\is_array($this->supportedProtocols)) {
+            Model::validateArray($this->supportedProtocols);
         }
         if (null !== $this->target) {
             $this->target->validate();
@@ -201,6 +210,17 @@ class data extends Model
 
         if (null !== $this->statusReason) {
             $res['statusReason'] = $this->statusReason;
+        }
+
+        if (null !== $this->supportedProtocols) {
+            if (\is_array($this->supportedProtocols)) {
+                $res['supportedProtocols'] = [];
+                $n1 = 0;
+                foreach ($this->supportedProtocols as $item1) {
+                    $res['supportedProtocols'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->target) {
@@ -287,6 +307,17 @@ class data extends Model
 
         if (isset($map['statusReason'])) {
             $model->statusReason = $map['statusReason'];
+        }
+
+        if (isset($map['supportedProtocols'])) {
+            if (!empty($map['supportedProtocols'])) {
+                $model->supportedProtocols = [];
+                $n1 = 0;
+                foreach ($map['supportedProtocols'] as $item1) {
+                    $model->supportedProtocols[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['target'])) {
