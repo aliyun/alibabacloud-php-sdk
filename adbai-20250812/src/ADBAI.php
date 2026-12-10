@@ -39,6 +39,7 @@ use AlibabaCloud\SDK\ADBAI\V20250812\Models\ResetEmbodiedAIPlatformPasswordReque
 use AlibabaCloud\SDK\ADBAI\V20250812\Models\ResetEmbodiedAIPlatformPasswordResponse;
 use AlibabaCloud\SDK\ADBAI\V20250812\Models\UnlockEmbodiedAIPlatformRequest;
 use AlibabaCloud\SDK\ADBAI\V20250812\Models\UnlockEmbodiedAIPlatformResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -49,6 +50,9 @@ class ADBAI extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'ADBAI';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('adbai', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -157,7 +161,7 @@ class ADBAI extends OpenApiClient
      * Creates an embodied intelligence multimodal data platform.
      *
      * @remarks
-     * Queries the actual resource amount corresponding to the backend of the instance ontology count.
+     * Used to view the actual resource volume corresponding to the backend of the instance device count.
      *
      * @param tmpReq - CreateEmbodiedAIPlatformRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -189,6 +193,14 @@ class ADBAI extends OpenApiClient
 
         if (null !== $request->deviceCount) {
             @$query['DeviceCount'] = $request->deviceCount;
+        }
+
+        if (null !== $request->enableLakeCache) {
+            @$query['EnableLakeCache'] = $request->enableLakeCache;
+        }
+
+        if (null !== $request->lakeCacheCapacityTB) {
+            @$query['LakeCacheCapacityTB'] = $request->lakeCacheCapacityTB;
         }
 
         if (null !== $request->platformName) {
@@ -233,7 +245,7 @@ class ADBAI extends OpenApiClient
      * Creates an embodied intelligence multimodal data platform.
      *
      * @remarks
-     * Queries the actual resource amount corresponding to the backend of the instance ontology count.
+     * Used to view the actual resource volume corresponding to the backend of the instance device count.
      *
      * @param request - CreateEmbodiedAIPlatformRequest
      *
@@ -484,10 +496,10 @@ class ADBAI extends OpenApiClient
     }
 
     /**
-     * Deletes an ADB multimodal knowledge base.
+     * Deletes an AnalyticDB for MySQL multimodal knowledge base.
      *
      * @remarks
-     * Deletes an ADB multimodal knowledge base.
+     * Deletes an AnalyticDB for MySQL multimodal knowledge base.
      *
      * @param request - DeleteMultiModalKnowledgeBaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -534,10 +546,10 @@ class ADBAI extends OpenApiClient
     }
 
     /**
-     * Deletes an ADB multimodal knowledge base.
+     * Deletes an AnalyticDB for MySQL multimodal knowledge base.
      *
      * @remarks
-     * Deletes an ADB multimodal knowledge base.
+     * Deletes an AnalyticDB for MySQL multimodal knowledge base.
      *
      * @param request - DeleteMultiModalKnowledgeBaseRequest
      *
@@ -776,7 +788,7 @@ class ADBAI extends OpenApiClient
     }
 
     /**
-     * Queries embodied intelligence multimodal data platforms.
+     * Queries the embodied AI multimodal data platform.
      *
      * @param request - DescribeEmbodiedAIPlatformsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -851,7 +863,7 @@ class ADBAI extends OpenApiClient
     }
 
     /**
-     * Queries embodied intelligence multimodal data platforms.
+     * Queries the embodied AI multimodal data platform.
      *
      * @param request - DescribeEmbodiedAIPlatformsRequest
      *

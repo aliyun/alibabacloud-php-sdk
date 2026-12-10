@@ -19,6 +19,16 @@ class CreateEmbodiedAIPlatformShrinkRequest extends Model
     public $deviceCount;
 
     /**
+     * @var bool
+     */
+    public $enableLakeCache;
+
+    /**
+     * @var int
+     */
+    public $lakeCacheCapacityTB;
+
+    /**
      * @var string
      */
     public $platformName;
@@ -45,6 +55,8 @@ class CreateEmbodiedAIPlatformShrinkRequest extends Model
     protected $_name = [
         'DBClusterId' => 'DBClusterId',
         'deviceCount' => 'DeviceCount',
+        'enableLakeCache' => 'EnableLakeCache',
+        'lakeCacheCapacityTB' => 'LakeCacheCapacityTB',
         'platformName' => 'PlatformName',
         'rayConfigShrink' => 'RayConfig',
         'rayTrainConfigShrink' => 'RayTrainConfig',
@@ -66,6 +78,14 @@ class CreateEmbodiedAIPlatformShrinkRequest extends Model
 
         if (null !== $this->deviceCount) {
             $res['DeviceCount'] = $this->deviceCount;
+        }
+
+        if (null !== $this->enableLakeCache) {
+            $res['EnableLakeCache'] = $this->enableLakeCache;
+        }
+
+        if (null !== $this->lakeCacheCapacityTB) {
+            $res['LakeCacheCapacityTB'] = $this->lakeCacheCapacityTB;
         }
 
         if (null !== $this->platformName) {
@@ -105,6 +125,14 @@ class CreateEmbodiedAIPlatformShrinkRequest extends Model
 
         if (isset($map['DeviceCount'])) {
             $model->deviceCount = $map['DeviceCount'];
+        }
+
+        if (isset($map['EnableLakeCache'])) {
+            $model->enableLakeCache = $map['EnableLakeCache'];
+        }
+
+        if (isset($map['LakeCacheCapacityTB'])) {
+            $model->lakeCacheCapacityTB = $map['LakeCacheCapacityTB'];
         }
 
         if (isset($map['PlatformName'])) {

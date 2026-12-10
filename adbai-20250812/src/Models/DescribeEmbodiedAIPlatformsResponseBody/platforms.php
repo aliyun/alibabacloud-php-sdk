@@ -24,6 +24,11 @@ class platforms extends Model
     /**
      * @var string
      */
+    public $lakeCacheClusterName;
+
+    /**
+     * @var string
+     */
     public $ossBucketName;
 
     /**
@@ -48,6 +53,7 @@ class platforms extends Model
     protected $_name = [
         'createTime' => 'CreateTime',
         'eapConfig' => 'EapConfig',
+        'lakeCacheClusterName' => 'LakeCacheClusterName',
         'ossBucketName' => 'OssBucketName',
         'platformName' => 'PlatformName',
         'rayConfig' => 'RayConfig',
@@ -78,6 +84,10 @@ class platforms extends Model
 
         if (null !== $this->eapConfig) {
             $res['EapConfig'] = null !== $this->eapConfig ? $this->eapConfig->toArray($noStream) : $this->eapConfig;
+        }
+
+        if (null !== $this->lakeCacheClusterName) {
+            $res['LakeCacheClusterName'] = $this->lakeCacheClusterName;
         }
 
         if (null !== $this->ossBucketName) {
@@ -117,6 +127,10 @@ class platforms extends Model
 
         if (isset($map['EapConfig'])) {
             $model->eapConfig = eapConfig::fromMap($map['EapConfig']);
+        }
+
+        if (isset($map['LakeCacheClusterName'])) {
+            $model->lakeCacheClusterName = $map['LakeCacheClusterName'];
         }
 
         if (isset($map['OssBucketName'])) {
