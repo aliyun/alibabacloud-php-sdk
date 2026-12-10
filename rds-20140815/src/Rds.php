@@ -13,6 +13,9 @@ use AlibabaCloud\SDK\Rds\V20140815\Models\AddRCInstancesToDeploymentSetRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\AddRCInstancesToDeploymentSetResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\AddTagsToResourceRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\AddTagsToResourceResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\AggregateAuditLogsRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\AggregateAuditLogsResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\AggregateAuditLogsShrinkRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\AllocateInstancePublicConnectionRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\AllocateInstancePublicConnectionResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\AllocateReadWriteSplittingConnectionRequest;
@@ -67,6 +70,9 @@ use AlibabaCloud\SDK\Rds\V20140815\Models\CopyDatabaseRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\CopyDatabaseResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\CreateAccountRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\CreateAccountResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\CreateAuditLogExportRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\CreateAuditLogExportResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\CreateAuditLogExportShrinkRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\CreateBackupRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\CreateBackupResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\CreateCloudMigrationPrecheckTaskRequest;
@@ -218,6 +224,14 @@ use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAllWhitelistTemplateRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAllWhitelistTemplateResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAnalyticdbByPrimaryDBInstanceRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAnalyticdbByPrimaryDBInstanceResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAuditDataFreshnessRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAuditDataFreshnessResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAuditLogExportRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAuditLogExportResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAuditLogSchemaRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAuditLogSchemaResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAuditStorageUsageRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAuditStorageUsageResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAvailableClassesRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAvailableClassesResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeAvailableCrossRegionRequest;
@@ -368,6 +382,8 @@ use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeInstanceKeywordsRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeInstanceKeywordsResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeInstanceLinkedWhitelistTemplateRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeInstanceLinkedWhitelistTemplateResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeIntelligentAuditConfigsRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeIntelligentAuditConfigsResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeKmsAssociateResourcesRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeKmsAssociateResourcesResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeLocalAvailableRecoveryTimeRequest;
@@ -493,6 +509,10 @@ use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeSlowLogRecordsRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeSlowLogRecordsResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeSlowLogsRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeSlowLogsResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeSQLCatalogTemplateRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeSQLCatalogTemplateResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeSQLCatalogTemplatesRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeSQLCatalogTemplatesResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeSQLCollectorPolicyRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeSQLCollectorPolicyResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\DescribeSQLCollectorRetentionRequest;
@@ -537,6 +557,9 @@ use AlibabaCloud\SDK\Rds\V20140815\Models\EnableBackupEncryptionRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\EnableBackupEncryptionResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\EvaluateLocalExtendDiskRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\EvaluateLocalExtendDiskResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\GenerateSQLCatalogProfilesRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\GenerateSQLCatalogProfilesResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\GenerateSQLCatalogProfilesShrinkRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\GetDBInstanceTopologyRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\GetDBInstanceTopologyResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\GetDbProxyInstanceSslRequest;
@@ -681,6 +704,8 @@ use AlibabaCloud\SDK\Rds\V20140815\Models\ModifyInstanceAutoRenewalAttributeRequ
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifyInstanceAutoRenewalAttributeResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifyInstanceCrossBackupPolicyRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifyInstanceCrossBackupPolicyResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\ModifyIntelligentAuditRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\ModifyIntelligentAuditResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifyMaskingRulesRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifyMaskingRulesResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifyMaskingRulesShrinkRequest;
@@ -732,6 +757,9 @@ use AlibabaCloud\SDK\Rds\V20140815\Models\ModifySecurityGroupConfigurationReques
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifySecurityGroupConfigurationResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifySecurityIpsRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifySecurityIpsResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\ModifySQLCatalogProfileRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\ModifySQLCatalogProfileResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\ModifySQLCatalogProfileShrinkRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifySQLCollectorPolicyRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifySQLCollectorPolicyResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\ModifySQLCollectorRetentionRequest;
@@ -747,6 +775,9 @@ use AlibabaCloud\SDK\Rds\V20140815\Models\PrecheckDuckDBDependencyRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\PrecheckDuckDBDependencyResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\PurgeDBInstanceLogRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\PurgeDBInstanceLogResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\QueryAuditLogsRequest;
+use AlibabaCloud\SDK\Rds\V20140815\Models\QueryAuditLogsResponse;
+use AlibabaCloud\SDK\Rds\V20140815\Models\QueryAuditLogsShrinkRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\QueryNotifyRequest;
 use AlibabaCloud\SDK\Rds\V20140815\Models\QueryNotifyResponse;
 use AlibabaCloud\SDK\Rds\V20140815\Models\QueryRecommendByCodeRequest;
@@ -1309,6 +1340,183 @@ class Rds extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->addTagsToResourceWithOptions($request, $runtime);
+    }
+
+    /**
+     * Aggregates the details of SQL assets.
+     *
+     * @remarks
+     * The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.
+     * ### Request example
+     * The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "AggregateAuditLogs",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "StartTime": "2026-12-01T00:00:00Z",
+     *   "EndTime": "2026-12-01T01:00:00Z",
+     *   "GroupBy": [
+     *     "account"
+     *   ],
+     *   "Measures": [
+     *     {
+     *       "Function": "COUNT",
+     *       "Alias": "execution_count"
+     *     }
+     *   ]
+     * }
+     * ```
+     *
+     * @param tmpReq - AggregateAuditLogsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AggregateAuditLogsResponse
+     *
+     * @param AggregateAuditLogsRequest $tmpReq
+     * @param RuntimeOptions            $runtime
+     *
+     * @return AggregateAuditLogsResponse
+     */
+    public function aggregateAuditLogsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new AggregateAuditLogsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->filter) {
+            $request->filterShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->filter, 'Filter', 'json');
+        }
+
+        if (null !== $tmpReq->groupBy) {
+            $request->groupByShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->groupBy, 'GroupBy', 'json');
+        }
+
+        if (null !== $tmpReq->measures) {
+            $request->measuresShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->measures, 'Measures', 'json');
+        }
+
+        if (null !== $tmpReq->orderBy) {
+            $request->orderByShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->orderBy, 'OrderBy', 'json');
+        }
+
+        if (null !== $tmpReq->timeBucket) {
+            $request->timeBucketShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->timeBucket, 'TimeBucket', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->filterShrink) {
+            @$query['Filter'] = $request->filterShrink;
+        }
+
+        if (null !== $request->groupByShrink) {
+            @$query['GroupBy'] = $request->groupByShrink;
+        }
+
+        if (null !== $request->limit) {
+            @$query['Limit'] = $request->limit;
+        }
+
+        if (null !== $request->measuresShrink) {
+            @$query['Measures'] = $request->measuresShrink;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->nodeId) {
+            @$query['NodeId'] = $request->nodeId;
+        }
+
+        if (null !== $request->orderByShrink) {
+            @$query['OrderBy'] = $request->orderByShrink;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->requireCommitted) {
+            @$query['RequireCommitted'] = $request->requireCommitted;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->timeBucketShrink) {
+            @$query['TimeBucket'] = $request->timeBucketShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'AggregateAuditLogs',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return AggregateAuditLogsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Aggregates the details of SQL assets.
+     *
+     * @remarks
+     * The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.
+     * ### Request example
+     * The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "AggregateAuditLogs",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "StartTime": "2026-12-01T00:00:00Z",
+     *   "EndTime": "2026-12-01T01:00:00Z",
+     *   "GroupBy": [
+     *     "account"
+     *   ],
+     *   "Measures": [
+     *     {
+     *       "Function": "COUNT",
+     *       "Alias": "execution_count"
+     *     }
+     *   ]
+     * }
+     * ```
+     *
+     * @param request - AggregateAuditLogsRequest
+     *
+     * @returns AggregateAuditLogsResponse
+     *
+     * @param AggregateAuditLogsRequest $request
+     *
+     * @return AggregateAuditLogsResponse
+     */
+    public function aggregateAuditLogs($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->aggregateAuditLogsWithOptions($request, $runtime);
     }
 
     /**
@@ -3752,6 +3960,141 @@ class Rds extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createAccountWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates an export task for SQL asset details.
+     *
+     * @remarks
+     * Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.
+     * ### Request example
+     * The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "CreateAuditLogExport",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "StartTime": "2026-12-01T00:00:00Z",
+     *   "EndTime": "2026-12-01T01:00:00Z",
+     *   "ClientToken": "example-export-request-1",
+     *   "ExportFormat": "CSV"
+     * }
+     * ```
+     *
+     * @param tmpReq - CreateAuditLogExportRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateAuditLogExportResponse
+     *
+     * @param CreateAuditLogExportRequest $tmpReq
+     * @param RuntimeOptions              $runtime
+     *
+     * @return CreateAuditLogExportResponse
+     */
+    public function createAuditLogExportWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateAuditLogExportShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->fields) {
+            $request->fieldsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->fields, 'Fields', 'json');
+        }
+
+        if (null !== $tmpReq->filter) {
+            $request->filterShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->filter, 'Filter', 'json');
+        }
+
+        if (null !== $tmpReq->orderBy) {
+            $request->orderByShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->orderBy, 'OrderBy', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->exportFormat) {
+            @$query['ExportFormat'] = $request->exportFormat;
+        }
+
+        if (null !== $request->fieldsShrink) {
+            @$query['Fields'] = $request->fieldsShrink;
+        }
+
+        if (null !== $request->filterShrink) {
+            @$query['Filter'] = $request->filterShrink;
+        }
+
+        if (null !== $request->orderByShrink) {
+            @$query['OrderBy'] = $request->orderByShrink;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateAuditLogExport',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateAuditLogExportResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an export task for SQL asset details.
+     *
+     * @remarks
+     * Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.
+     * ### Request example
+     * The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "CreateAuditLogExport",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "StartTime": "2026-12-01T00:00:00Z",
+     *   "EndTime": "2026-12-01T01:00:00Z",
+     *   "ClientToken": "example-export-request-1",
+     *   "ExportFormat": "CSV"
+     * }
+     * ```
+     *
+     * @param request - CreateAuditLogExportRequest
+     *
+     * @returns CreateAuditLogExportResponse
+     *
+     * @param CreateAuditLogExportRequest $request
+     *
+     * @return CreateAuditLogExportResponse
+     */
+    public function createAuditLogExport($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createAuditLogExportWithOptions($request, $runtime);
     }
 
     /**
@@ -11342,6 +11685,350 @@ class Rds extends OpenApiClient
     }
 
     /**
+     * Queries the data freshness of SQL assets.
+     *
+     * @remarks
+     * Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.
+     * ### Request example
+     * The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeAuditDataFreshness",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example"
+     * }
+     * ```
+     *
+     * @param request - DescribeAuditDataFreshnessRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeAuditDataFreshnessResponse
+     *
+     * @param DescribeAuditDataFreshnessRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return DescribeAuditDataFreshnessResponse
+     */
+    public function describeAuditDataFreshnessWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeAuditDataFreshness',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeAuditDataFreshnessResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the data freshness of SQL assets.
+     *
+     * @remarks
+     * Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.
+     * ### Request example
+     * The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeAuditDataFreshness",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example"
+     * }
+     * ```
+     *
+     * @param request - DescribeAuditDataFreshnessRequest
+     *
+     * @returns DescribeAuditDataFreshnessResponse
+     *
+     * @param DescribeAuditDataFreshnessRequest $request
+     *
+     * @return DescribeAuditDataFreshnessResponse
+     */
+    public function describeAuditDataFreshness($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeAuditDataFreshnessWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the export tasks for SQL asset details.
+     *
+     * @remarks
+     * Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.
+     * ### Request example
+     * The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeAuditLogExport",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "ExportId": "example"
+     * }
+     * ```
+     *
+     * @param request - DescribeAuditLogExportRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeAuditLogExportResponse
+     *
+     * @param DescribeAuditLogExportRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return DescribeAuditLogExportResponse
+     */
+    public function describeAuditLogExportWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->exportId) {
+            @$query['ExportId'] = $request->exportId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeAuditLogExport',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeAuditLogExportResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the export tasks for SQL asset details.
+     *
+     * @remarks
+     * Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.
+     * ### Request example
+     * The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeAuditLogExport",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "ExportId": "example"
+     * }
+     * ```
+     *
+     * @param request - DescribeAuditLogExportRequest
+     *
+     * @returns DescribeAuditLogExportResponse
+     *
+     * @param DescribeAuditLogExportRequest $request
+     *
+     * @return DescribeAuditLogExportResponse
+     */
+    public function describeAuditLogExport($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeAuditLogExportWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries SQL asset fields and capability limits.
+     *
+     * @remarks
+     * Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.
+     * ### Request example
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeAuditLogSchema",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example"
+     * }
+     * ```
+     *
+     * @param request - DescribeAuditLogSchemaRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeAuditLogSchemaResponse
+     *
+     * @param DescribeAuditLogSchemaRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return DescribeAuditLogSchemaResponse
+     */
+    public function describeAuditLogSchemaWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->schemaVersion) {
+            @$query['SchemaVersion'] = $request->schemaVersion;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeAuditLogSchema',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeAuditLogSchemaResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries SQL asset fields and capability limits.
+     *
+     * @remarks
+     * Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.
+     * ### Request example
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeAuditLogSchema",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example"
+     * }
+     * ```
+     *
+     * @param request - DescribeAuditLogSchemaRequest
+     *
+     * @returns DescribeAuditLogSchemaResponse
+     *
+     * @param DescribeAuditLogSchemaRequest $request
+     *
+     * @return DescribeAuditLogSchemaResponse
+     */
+    public function describeAuditLogSchema($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeAuditLogSchemaWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the storage usage of SQL assets.
+     *
+     * @remarks
+     * The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.
+     * ### Request example
+     * The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeAuditStorageUsage",
+     *   "DBInstanceId": "rm-example"
+     * }
+     * ```
+     *
+     * @param request - DescribeAuditStorageUsageRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeAuditStorageUsageResponse
+     *
+     * @param DescribeAuditStorageUsageRequest $request
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return DescribeAuditStorageUsageResponse
+     */
+    public function describeAuditStorageUsageWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeAuditStorageUsage',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeAuditStorageUsageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the storage usage of SQL assets.
+     *
+     * @remarks
+     * The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.
+     * ### Request example
+     * The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeAuditStorageUsage",
+     *   "DBInstanceId": "rm-example"
+     * }
+     * ```
+     *
+     * @param request - DescribeAuditStorageUsageRequest
+     *
+     * @returns DescribeAuditStorageUsageResponse
+     *
+     * @param DescribeAuditStorageUsageRequest $request
+     *
+     * @return DescribeAuditStorageUsageResponse
+     */
+    public function describeAuditStorageUsage($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeAuditStorageUsageWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the available specifications and storage space of an ApsaraDB RDS instance.
      *
      * @remarks
@@ -18670,6 +19357,99 @@ class Rds extends OpenApiClient
     }
 
     /**
+     * Queries the SQL asset configurations of instances.
+     *
+     * @remarks
+     * If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.
+     * ### Request example
+     * The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeIntelligentAuditConfigs"
+     * }
+     * ```
+     *
+     * @param request - DescribeIntelligentAuditConfigsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeIntelligentAuditConfigsResponse
+     *
+     * @param DescribeIntelligentAuditConfigsRequest $request
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return DescribeIntelligentAuditConfigsResponse
+     */
+    public function describeIntelligentAuditConfigsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->auditStatus) {
+            @$query['AuditStatus'] = $request->auditStatus;
+        }
+
+        if (null !== $request->DBInstanceNames) {
+            @$query['DBInstanceNames'] = $request->DBInstanceNames;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeIntelligentAuditConfigs',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeIntelligentAuditConfigsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the SQL asset configurations of instances.
+     *
+     * @remarks
+     * If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.
+     * ### Request example
+     * The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeIntelligentAuditConfigs"
+     * }
+     * ```
+     *
+     * @param request - DescribeIntelligentAuditConfigsRequest
+     *
+     * @returns DescribeIntelligentAuditConfigsResponse
+     *
+     * @param DescribeIntelligentAuditConfigsRequest $request
+     *
+     * @return DescribeIntelligentAuditConfigsResponse
+     */
+    public function describeIntelligentAuditConfigs($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeIntelligentAuditConfigsWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries whether a specified Key Management Service (KMS) resource is associated with an ApsaraDB RDS instance.
      *
      * @remarks
@@ -23426,6 +24206,242 @@ class Rds extends OpenApiClient
     }
 
     /**
+     * Queries the details of an SQL asset template.
+     *
+     * @remarks
+     * Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.
+     * ### Request example
+     * The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeSQLCatalogTemplate",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "TemplateId": "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     * }
+     * ```
+     *
+     * @param request - DescribeSQLCatalogTemplateRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeSQLCatalogTemplateResponse
+     *
+     * @param DescribeSQLCatalogTemplateRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return DescribeSQLCatalogTemplateResponse
+     */
+    public function describeSQLCatalogTemplateWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->includeAnomalyEvidence) {
+            @$query['IncludeAnomalyEvidence'] = $request->includeAnomalyEvidence;
+        }
+
+        if (null !== $request->includeSQL) {
+            @$query['IncludeSQL'] = $request->includeSQL;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->templateId) {
+            @$query['TemplateId'] = $request->templateId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeSQLCatalogTemplate',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeSQLCatalogTemplateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of an SQL asset template.
+     *
+     * @remarks
+     * Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.
+     * ### Request example
+     * The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeSQLCatalogTemplate",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "TemplateId": "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     * }
+     * ```
+     *
+     * @param request - DescribeSQLCatalogTemplateRequest
+     *
+     * @returns DescribeSQLCatalogTemplateResponse
+     *
+     * @param DescribeSQLCatalogTemplateRequest $request
+     *
+     * @return DescribeSQLCatalogTemplateResponse
+     */
+    public function describeSQLCatalogTemplate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeSQLCatalogTemplateWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries SQL asset templates.
+     *
+     * @remarks
+     * In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.
+     * ### Request example
+     * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeSQLCatalogTemplates",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example"
+     * }
+     * ```
+     *
+     * @param request - DescribeSQLCatalogTemplatesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeSQLCatalogTemplatesResponse
+     *
+     * @param DescribeSQLCatalogTemplatesRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return DescribeSQLCatalogTemplatesResponse
+     */
+    public function describeSQLCatalogTemplatesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->databaseName) {
+            @$query['DatabaseName'] = $request->databaseName;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->includeSQL) {
+            @$query['IncludeSQL'] = $request->includeSQL;
+        }
+
+        if (null !== $request->includeTrend) {
+            @$query['IncludeTrend'] = $request->includeTrend;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->SQLType) {
+            @$query['SQLType'] = $request->SQLType;
+        }
+
+        if (null !== $request->sortBy) {
+            @$query['SortBy'] = $request->sortBy;
+        }
+
+        if (null !== $request->sortOrder) {
+            @$query['SortOrder'] = $request->sortOrder;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->tableKeyword) {
+            @$query['TableKeyword'] = $request->tableKeyword;
+        }
+
+        if (null !== $request->timeBucketInterval) {
+            @$query['TimeBucketInterval'] = $request->timeBucketInterval;
+        }
+
+        if (null !== $request->windowAnalysis) {
+            @$query['WindowAnalysis'] = $request->windowAnalysis;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeSQLCatalogTemplates',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeSQLCatalogTemplatesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries SQL asset templates.
+     *
+     * @remarks
+     * In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.
+     * ### Request example
+     * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "DescribeSQLCatalogTemplates",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example"
+     * }
+     * ```
+     *
+     * @param request - DescribeSQLCatalogTemplatesRequest
+     *
+     * @returns DescribeSQLCatalogTemplatesResponse
+     *
+     * @param DescribeSQLCatalogTemplatesRequest $request
+     *
+     * @return DescribeSQLCatalogTemplatesResponse
+     */
+    public function describeSQLCatalogTemplates($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeSQLCatalogTemplatesWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.
      *
      * @remarks
@@ -25972,6 +26988,111 @@ class Rds extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->evaluateLocalExtendDiskWithOptions($request, $runtime);
+    }
+
+    /**
+     * Generates SQL asset template profiles.
+     *
+     * @remarks
+     * Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.
+     * ### Request example
+     * The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.
+     * ```json
+     * {
+     *   "Action": "GenerateSQLCatalogProfiles",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "TemplateIds": [
+     *     "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     *   ]
+     * }
+     * ```
+     *
+     * @param tmpReq - GenerateSQLCatalogProfilesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GenerateSQLCatalogProfilesResponse
+     *
+     * @param GenerateSQLCatalogProfilesRequest $tmpReq
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return GenerateSQLCatalogProfilesResponse
+     */
+    public function generateSQLCatalogProfilesWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new GenerateSQLCatalogProfilesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->templateIds) {
+            $request->templateIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->templateIds, 'TemplateIds', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->force) {
+            @$query['Force'] = $request->force;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->templateIdsShrink) {
+            @$query['TemplateIds'] = $request->templateIdsShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GenerateSQLCatalogProfiles',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GenerateSQLCatalogProfilesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Generates SQL asset template profiles.
+     *
+     * @remarks
+     * Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.
+     * ### Request example
+     * The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.
+     * ```json
+     * {
+     *   "Action": "GenerateSQLCatalogProfiles",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "TemplateIds": [
+     *     "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     *   ]
+     * }
+     * ```
+     *
+     * @param request - GenerateSQLCatalogProfilesRequest
+     *
+     * @returns GenerateSQLCatalogProfilesResponse
+     *
+     * @param GenerateSQLCatalogProfilesRequest $request
+     *
+     * @return GenerateSQLCatalogProfilesResponse
+     */
+    public function generateSQLCatalogProfiles($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->generateSQLCatalogProfilesWithOptions($request, $runtime);
     }
 
     /**
@@ -33295,6 +34416,103 @@ class Rds extends OpenApiClient
     }
 
     /**
+     * Modifies the SQL asset configuration of an instance.
+     *
+     * @remarks
+     * Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.
+     * ### Request example
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "ModifyIntelligentAudit",
+     *   "DBInstanceName": "rm-example",
+     *   "AuditSwitch": "enable"
+     * }
+     * ```
+     *
+     * @param request - ModifyIntelligentAuditRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyIntelligentAuditResponse
+     *
+     * @param ModifyIntelligentAuditRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return ModifyIntelligentAuditResponse
+     */
+    public function modifyIntelligentAuditWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->auditRetentionDays) {
+            @$query['AuditRetentionDays'] = $request->auditRetentionDays;
+        }
+
+        if (null !== $request->auditSwitch) {
+            @$query['AuditSwitch'] = $request->auditSwitch;
+        }
+
+        if (null !== $request->DBInstanceName) {
+            @$query['DBInstanceName'] = $request->DBInstanceName;
+        }
+
+        if (null !== $request->keepOldAudit) {
+            @$query['KeepOldAudit'] = $request->keepOldAudit;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyIntelligentAudit',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyIntelligentAuditResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the SQL asset configuration of an instance.
+     *
+     * @remarks
+     * Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.
+     * ### Request example
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "ModifyIntelligentAudit",
+     *   "DBInstanceName": "rm-example",
+     *   "AuditSwitch": "enable"
+     * }
+     * ```
+     *
+     * @param request - ModifyIntelligentAuditRequest
+     *
+     * @returns ModifyIntelligentAuditResponse
+     *
+     * @param ModifyIntelligentAuditRequest $request
+     *
+     * @return ModifyIntelligentAuditResponse
+     */
+    public function modifyIntelligentAudit($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyIntelligentAuditWithOptions($request, $runtime);
+    }
+
+    /**
      * Modifies the encryption or masking rules for a specified instance.
      *
      * @remarks
@@ -35355,6 +36573,125 @@ class Rds extends OpenApiClient
     }
 
     /**
+     * Modifies the profile and tags of an SQL asset template.
+     *
+     * @remarks
+     * You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.
+     * ### Request example
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "ModifySQLCatalogProfile",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "TemplateId": "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     *   "ManualProfile": {},
+     *   "Tags": [],
+     *   "ExpectedProfileVersion": 1
+     * }
+     * ```
+     *
+     * @param tmpReq - ModifySQLCatalogProfileRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifySQLCatalogProfileResponse
+     *
+     * @param ModifySQLCatalogProfileRequest $tmpReq
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ModifySQLCatalogProfileResponse
+     */
+    public function modifySQLCatalogProfileWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ModifySQLCatalogProfileShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->manualProfile) {
+            $request->manualProfileShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->manualProfile, 'ManualProfile', 'json');
+        }
+
+        if (null !== $tmpReq->tags) {
+            $request->tagsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->tags, 'Tags', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->expectedProfileVersion) {
+            @$query['ExpectedProfileVersion'] = $request->expectedProfileVersion;
+        }
+
+        if (null !== $request->manualProfileShrink) {
+            @$query['ManualProfile'] = $request->manualProfileShrink;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->tagsShrink) {
+            @$query['Tags'] = $request->tagsShrink;
+        }
+
+        if (null !== $request->templateId) {
+            @$query['TemplateId'] = $request->templateId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ModifySQLCatalogProfile',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifySQLCatalogProfileResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the profile and tags of an SQL asset template.
+     *
+     * @remarks
+     * You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.
+     * ### Request example
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "ModifySQLCatalogProfile",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "TemplateId": "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     *   "ManualProfile": {},
+     *   "Tags": [],
+     *   "ExpectedProfileVersion": 1
+     * }
+     * ```
+     *
+     * @param request - ModifySQLCatalogProfileRequest
+     *
+     * @returns ModifySQLCatalogProfileResponse
+     *
+     * @param ModifySQLCatalogProfileRequest $request
+     *
+     * @return ModifySQLCatalogProfileResponse
+     */
+    public function modifySQLCatalogProfile($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifySQLCatalogProfileWithOptions($request, $runtime);
+    }
+
+    /**
      * Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.
      *
      * @remarks
@@ -36231,6 +37568,145 @@ class Rds extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->purgeDBInstanceLogWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the details of SQL assets.
+     *
+     * @remarks
+     * The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.
+     * ### Request example
+     * The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "QueryAuditLogs",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "StartTime": "2026-12-01T00:00:00Z",
+     *   "EndTime": "2026-12-01T01:00:00Z"
+     * }
+     * ```
+     *
+     * @param tmpReq - QueryAuditLogsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns QueryAuditLogsResponse
+     *
+     * @param QueryAuditLogsRequest $tmpReq
+     * @param RuntimeOptions        $runtime
+     *
+     * @return QueryAuditLogsResponse
+     */
+    public function queryAuditLogsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new QueryAuditLogsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->fields) {
+            $request->fieldsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->fields, 'Fields', 'json');
+        }
+
+        if (null !== $tmpReq->filter) {
+            $request->filterShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->filter, 'Filter', 'json');
+        }
+
+        if (null !== $tmpReq->orderBy) {
+            $request->orderByShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->orderBy, 'OrderBy', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->fieldsShrink) {
+            @$query['Fields'] = $request->fieldsShrink;
+        }
+
+        if (null !== $request->filterShrink) {
+            @$query['Filter'] = $request->filterShrink;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->nodeId) {
+            @$query['NodeId'] = $request->nodeId;
+        }
+
+        if (null !== $request->orderByShrink) {
+            @$query['OrderBy'] = $request->orderByShrink;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'QueryAuditLogs',
+            'version' => '2014-08-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryAuditLogsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of SQL assets.
+     *
+     * @remarks
+     * The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.
+     * ### Request example
+     * The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+     * ```json
+     * {
+     *   "Action": "QueryAuditLogs",
+     *   "RegionId": "cn-beijing",
+     *   "DBInstanceId": "rm-example",
+     *   "StartTime": "2026-12-01T00:00:00Z",
+     *   "EndTime": "2026-12-01T01:00:00Z"
+     * }
+     * ```
+     *
+     * @param request - QueryAuditLogsRequest
+     *
+     * @returns QueryAuditLogsResponse
+     *
+     * @param QueryAuditLogsRequest $request
+     *
+     * @return QueryAuditLogsResponse
+     */
+    public function queryAuditLogs($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->queryAuditLogsWithOptions($request, $runtime);
     }
 
     /**
