@@ -87,6 +87,8 @@ use AlibabaCloud\SDK\Mse\V20190531\Models\CreateNacosMcpServerRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\CreateNacosMcpServerResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\CreateNacosServiceRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\CreateNacosServiceResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\CreateNacosSkillDraftRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\CreateNacosSkillDraftResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\CreateNamespaceRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\CreateNamespaceResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\CreateNamespaceShrinkRequest;
@@ -158,6 +160,8 @@ use AlibabaCloud\SDK\Mse\V20190531\Models\DeleteNacosMcpServerRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\DeleteNacosMcpServerResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\DeleteNacosServiceRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\DeleteNacosServiceResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\DeleteNacosSkillRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\DeleteNacosSkillResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\DeleteNamespaceRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\DeleteNamespaceResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\DeletePluginConfigRequest;
@@ -184,6 +188,8 @@ use AlibabaCloud\SDK\Mse\V20190531\Models\ExportZookeeperDataRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\ExportZookeeperDataResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\FetchLosslessRuleListRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\FetchLosslessRuleListResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\ForcePublishNacosSkillVersionRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\ForcePublishNacosSkillVersionResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\GatewayBlackWhiteListRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\GatewayBlackWhiteListResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\GatewayBlackWhiteListShrinkRequest;
@@ -236,6 +242,8 @@ use AlibabaCloud\SDK\Mse\V20190531\Models\GetNacosHistoryConfigRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\GetNacosHistoryConfigResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\GetNacosMcpServerRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\GetNacosMcpServerResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\GetNacosSkillDetailRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\GetNacosSkillDetailResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\GetOverviewRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\GetOverviewResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\GetPluginConfigRequest;
@@ -349,6 +357,8 @@ use AlibabaCloud\SDK\Mse\V20190531\Models\ListNacosHistoryConfigsRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\ListNacosHistoryConfigsResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\ListNacosMcpServersRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\ListNacosMcpServersResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\ListNacosSkillsRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\ListNacosSkillsResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\ListNamespacesRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\ListNamespacesResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\ListNamespacesShrinkRequest;
@@ -382,10 +392,16 @@ use AlibabaCloud\SDK\Mse\V20190531\Models\ModifyLosslessRuleRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\ModifyLosslessRuleResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\OfflineGatewayRouteRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\OfflineGatewayRouteResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\OfflineNacosSkillRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\OfflineNacosSkillResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\OnlineNacosSkillRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\OnlineNacosSkillResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\OrderClusterHealthCheckRiskNoticeRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\OrderClusterHealthCheckRiskNoticeResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\PreserveHeaderFormatRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\PreserveHeaderFormatResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\PublishNacosSkillVersionRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\PublishNacosSkillVersionResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\PullServicesRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\PullServicesResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\PutClusterHealthCheckTaskRequest;
@@ -426,6 +442,8 @@ use AlibabaCloud\SDK\Mse\V20190531\Models\QuerySwimmingLaneByIdRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\QuerySwimmingLaneByIdResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\QueryZnodeDetailRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\QueryZnodeDetailResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\RedraftNacosSkillVersionRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\RedraftNacosSkillVersionResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\RemoveApplicationRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\RemoveApplicationResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\RemoveAuthPolicyRequest;
@@ -439,6 +457,8 @@ use AlibabaCloud\SDK\Mse\V20190531\Models\RetryClusterRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\RetryClusterResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\SelectGatewaySlbRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\SelectGatewaySlbResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\SubmitNacosSkillVersionRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\SubmitNacosSkillVersionResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\TagResourcesRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\TagResourcesResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\UntagResourcesRequest;
@@ -544,6 +564,14 @@ use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosInstanceRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosInstanceResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosServiceRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosServiceResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosSkillBizTagsRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosSkillBizTagsResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosSkillDraftRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosSkillDraftResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosSkillLabelsRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosSkillLabelsResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosSkillScopeRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateNacosSkillScopeResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\UpdatePluginConfigRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\UpdatePluginConfigResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\UpdatePluginConfigShrinkRequest;
@@ -561,6 +589,8 @@ use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateZooKeeperSaslUserResponse;
 use AlibabaCloud\SDK\Mse\V20190531\Models\UpdateZooKeeperSaslUserShrinkRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\UpgradeClusterRequest;
 use AlibabaCloud\SDK\Mse\V20190531\Models\UpgradeClusterResponse;
+use AlibabaCloud\SDK\Mse\V20190531\Models\UploadNacosSkillViaOssRequest;
+use AlibabaCloud\SDK\Mse\V20190531\Models\UploadNacosSkillViaOssResponse;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -1305,7 +1335,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Adds an associated domain to a gateway.
+     * Adds an associated domain name to a gateway.
      *
      * @param tmpReq - AddGatewayDomainRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1394,7 +1424,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Adds an associated domain to a gateway.
+     * Adds an associated domain name to a gateway.
      *
      * @param request - AddGatewayDomainRequest
      *
@@ -4166,6 +4196,93 @@ class Mse extends OpenApiClient
     }
 
     /**
+     * Creates a draft version of a skill.
+     *
+     * @remarks
+     * Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.
+     *
+     * @param request - CreateNacosSkillDraftRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateNacosSkillDraftResponse
+     *
+     * @param CreateNacosSkillDraftRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return CreateNacosSkillDraftResponse
+     */
+    public function createNacosSkillDraftWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->basedOnVersion) {
+            @$query['BasedOnVersion'] = $request->basedOnVersion;
+        }
+
+        if (null !== $request->commitMsg) {
+            @$query['CommitMsg'] = $request->commitMsg;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->skillCard) {
+            @$query['SkillCard'] = $request->skillCard;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        if (null !== $request->targetVersion) {
+            @$query['TargetVersion'] = $request->targetVersion;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateNacosSkillDraft',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateNacosSkillDraftResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a draft version of a skill.
+     *
+     * @remarks
+     * Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.
+     *
+     * @param request - CreateNacosSkillDraftRequest
+     *
+     * @returns CreateNacosSkillDraftResponse
+     *
+     * @param CreateNacosSkillDraftRequest $request
+     *
+     * @return CreateNacosSkillDraftResponse
+     */
+    public function createNacosSkillDraft($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createNacosSkillDraftWithOptions($request, $runtime);
+    }
+
+    /**
      * Creates a namespace for Microservices Governance.
      *
      * @param tmpReq - CreateNamespaceRequest
@@ -4918,7 +5035,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Deletes a blacklists and whitelists entry.
+     * Deletes blacklists and whitelists.
      *
      * @param request - DeleteBlackWhiteListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4969,7 +5086,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Deletes a blacklists and whitelists entry.
+     * Deletes blacklists and whitelists.
      *
      * @param request - DeleteBlackWhiteListRequest
      *
@@ -6474,6 +6591,11 @@ class Mse extends OpenApiClient
     /**
      * Deletes an MCP Server.
      *
+     * @remarks
+     * 删除 Nacos MCP Server。
+     * ## 前提条件
+     * 所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。
+     *
      * @param request - DeleteNacosMcpServerRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -6524,6 +6646,11 @@ class Mse extends OpenApiClient
 
     /**
      * Deletes an MCP Server.
+     *
+     * @remarks
+     * 删除 Nacos MCP Server。
+     * ## 前提条件
+     * 所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。
      *
      * @param request - DeleteNacosMcpServerRequest
      *
@@ -6620,6 +6747,77 @@ class Mse extends OpenApiClient
     }
 
     /**
+     * Deletes a skill.
+     *
+     * @remarks
+     * Deletes a specified skill in the target Nacos instance and namespace.
+     *
+     * @param request - DeleteNacosSkillRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteNacosSkillResponse
+     *
+     * @param DeleteNacosSkillRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return DeleteNacosSkillResponse
+     */
+    public function deleteNacosSkillWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteNacosSkill',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteNacosSkillResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a skill.
+     *
+     * @remarks
+     * Deletes a specified skill in the target Nacos instance and namespace.
+     *
+     * @param request - DeleteNacosSkillRequest
+     *
+     * @returns DeleteNacosSkillResponse
+     *
+     * @param DeleteNacosSkillRequest $request
+     *
+     * @return DeleteNacosSkillResponse
+     */
+    public function deleteNacosSkill($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteNacosSkillWithOptions($request, $runtime);
+    }
+
+    /**
      * Deletes an MSE namespace.
      *
      * @param request - DeleteNamespaceRequest
@@ -6687,6 +6885,11 @@ class Mse extends OpenApiClient
     /**
      * Deletes a plug-in configuration.
      *
+     * @remarks
+     * 删除网关插件配置。
+     * ## 适用范围
+     * 仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。
+     *
      * @param request - DeletePluginConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -6733,6 +6936,11 @@ class Mse extends OpenApiClient
 
     /**
      * Deletes a plug-in configuration.
+     *
+     * @remarks
+     * 删除网关插件配置。
+     * ## 适用范围
+     * 仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。
      *
      * @param request - DeletePluginConfigRequest
      *
@@ -7020,6 +7228,11 @@ class Mse extends OpenApiClient
     /**
      * Deletes hot spot parameter protection rules for HTTP requests.
      *
+     * @remarks
+     * 删除热点参数防护规则（HTTP 请求）。
+     * ## 前提条件
+     * 调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。
+     *
      * @param request - DeleteWebFlowRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -7071,6 +7284,11 @@ class Mse extends OpenApiClient
     /**
      * Deletes hot spot parameter protection rules for HTTP requests.
      *
+     * @remarks
+     * 删除热点参数防护规则（HTTP 请求）。
+     * ## 前提条件
+     * 调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。
+     *
      * @param request - DeleteWebFlowRulesRequest
      *
      * @returns DeleteWebFlowRulesResponse
@@ -7088,6 +7306,11 @@ class Mse extends OpenApiClient
 
     /**
      * Deletes a ZooKeeper data node.
+     *
+     * @remarks
+     * 释放 ZooKeeper 数据节点。
+     * ## 前提条件
+     * 调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。
      *
      * @param request - DeleteZnodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7140,6 +7363,11 @@ class Mse extends OpenApiClient
     /**
      * Deletes a ZooKeeper data node.
      *
+     * @remarks
+     * 释放 ZooKeeper 数据节点。
+     * ## 前提条件
+     * 调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。
+     *
      * @param request - DeleteZnodeRequest
      *
      * @returns DeleteZnodeResponse
@@ -7157,6 +7385,10 @@ class Mse extends OpenApiClient
 
     /**
      * Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.
+     *
+     * @remarks
+     * 开启或关闭 HTTP/2。
+     * **响应说明**：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：`Success=true` 表示请求成功，`Data=true` 表示已开启 HTTP/2（`Data=false` 表示已关闭）。不要依赖 HTTP 状态码。
      *
      * @param request - EnableHttp2Request
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7204,6 +7436,10 @@ class Mse extends OpenApiClient
 
     /**
      * Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.
+     *
+     * @remarks
+     * 开启或关闭 HTTP/2。
+     * **响应说明**：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：`Success=true` 表示请求成功，`Data=true` 表示已开启 HTTP/2（`Data=false` 表示已关闭）。不要依赖 HTTP 状态码。
      *
      * @param request - EnableHttp2Request
      *
@@ -7540,6 +7776,85 @@ class Mse extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->fetchLosslessRuleListWithOptions($request, $runtime);
+    }
+
+    /**
+     * Forcibly publishes a version.
+     *
+     * @remarks
+     * Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.
+     *
+     * @param request - ForcePublishNacosSkillVersionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ForcePublishNacosSkillVersionResponse
+     *
+     * @param ForcePublishNacosSkillVersionRequest $request
+     * @param RuntimeOptions                       $runtime
+     *
+     * @return ForcePublishNacosSkillVersionResponse
+     */
+    public function forcePublishNacosSkillVersionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        if (null !== $request->skillVersion) {
+            @$query['SkillVersion'] = $request->skillVersion;
+        }
+
+        if (null !== $request->updateLatestLabel) {
+            @$query['UpdateLatestLabel'] = $request->updateLatestLabel;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ForcePublishNacosSkillVersion',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ForcePublishNacosSkillVersionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Forcibly publishes a version.
+     *
+     * @remarks
+     * Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.
+     *
+     * @param request - ForcePublishNacosSkillVersionRequest
+     *
+     * @returns ForcePublishNacosSkillVersionResponse
+     *
+     * @param ForcePublishNacosSkillVersionRequest $request
+     *
+     * @return ForcePublishNacosSkillVersionResponse
+     */
+    public function forcePublishNacosSkillVersion($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->forcePublishNacosSkillVersionWithOptions($request, $runtime);
     }
 
     /**
@@ -8235,6 +8550,10 @@ class Mse extends OpenApiClient
     /**
      * Retrieves the parameter settings of a gateway.
      *
+     * @remarks
+     * 获取网关配置。
+     * **响应说明**：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 `Success` 字段和 `ErrorCode`（成功为 `Success`）判断请求结果，不要仅依赖 HTTP 状态码。
+     *
      * @param request - GetGatewayConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -8277,6 +8596,10 @@ class Mse extends OpenApiClient
 
     /**
      * Retrieves the parameter settings of a gateway.
+     *
+     * @remarks
+     * 获取网关配置。
+     * **响应说明**：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 `Success` 字段和 `ErrorCode`（成功为 `Success`）判断请求结果，不要仅依赖 HTTP 状态码。
      *
      * @param request - GetGatewayConfigRequest
      *
@@ -9345,6 +9668,77 @@ class Mse extends OpenApiClient
     }
 
     /**
+     * Retrieves the details of a skill.
+     *
+     * @remarks
+     * Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.
+     *
+     * @param request - GetNacosSkillDetailRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetNacosSkillDetailResponse
+     *
+     * @param GetNacosSkillDetailRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return GetNacosSkillDetailResponse
+     */
+    public function getNacosSkillDetailWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetNacosSkillDetail',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetNacosSkillDetailResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the details of a skill.
+     *
+     * @remarks
+     * Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.
+     *
+     * @param request - GetNacosSkillDetailRequest
+     *
+     * @returns GetNacosSkillDetailResponse
+     *
+     * @param GetNacosSkillDetailRequest $request
+     *
+     * @return GetNacosSkillDetailResponse
+     */
+    public function getNacosSkillDetail($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getNacosSkillDetailWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the Query Governance overview information.
      *
      * @remarks
@@ -10147,7 +10541,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Subscribes to the services imported to the gateway.
+     * Subscribes to and imports services for a gateway.
      *
      * @param tmpReq - ImportServicesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10224,7 +10618,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Subscribes to the services imported to the gateway.
+     * Subscribes to and imports services for a gateway.
      *
      * @param request - ImportServicesRequest
      *
@@ -10840,7 +11234,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Queries the routing rules of an application.
+     * Retrieves the routing rules of an application.
      *
      * @param request - ListApplicationsWithTagRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10875,7 +11269,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Queries the routing rules of an application.
+     * Retrieves the routing rules of an application.
      *
      * @param request - ListApplicationsWithTagRulesRequest
      *
@@ -11592,6 +11986,11 @@ class Mse extends OpenApiClient
     /**
      * Queries Eureka instances.
      *
+     * @remarks
+     * 查询 Eureka 实例列表。
+     * ## 前提条件
+     * 需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。
+     *
      * @param request - ListEurekaInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -11626,6 +12025,11 @@ class Mse extends OpenApiClient
 
     /**
      * Queries Eureka instances.
+     *
+     * @remarks
+     * 查询 Eureka 实例列表。
+     * ## 前提条件
+     * 需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。
      *
      * @param request - ListEurekaInstancesRequest
      *
@@ -11933,7 +12337,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Queries the list of gateway authentication rules.
+     * Retrieves the list of gateway authentication rules.
      *
      * @param tmpReq - ListGatewayAuthRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11998,7 +12402,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Queries the list of gateway authentication rules.
+     * Retrieves the list of gateway authentication rules.
      *
      * @param request - ListGatewayAuthRequest
      *
@@ -12854,6 +13258,11 @@ class Mse extends OpenApiClient
     /**
      * Query isolation rules.
      *
+     * @remarks
+     * 查询隔离规则列表。
+     * ## 前提条件
+     * 调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。
+     *
      * @param request - ListIsolationRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -12920,6 +13329,11 @@ class Mse extends OpenApiClient
 
     /**
      * Query isolation rules.
+     *
+     * @remarks
+     * 查询隔离规则列表。
+     * ## 前提条件
+     * 调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。
      *
      * @param request - ListIsolationRulesRequest
      *
@@ -13185,7 +13599,7 @@ class Mse extends OpenApiClient
      * Queries the list of Nacos configurations.
      *
      * @remarks
-     * > The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
+     * > The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
      *
      * @param request - ListNacosConfigsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13267,7 +13681,7 @@ class Mse extends OpenApiClient
      * Queries the list of Nacos configurations.
      *
      * @remarks
-     * > The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
+     * > The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
      *
      * @param request - ListNacosConfigsRequest
      *
@@ -13382,6 +13796,11 @@ class Mse extends OpenApiClient
     /**
      * Retrieves a list of MCP servers.
      *
+     * @remarks
+     * 查询 Nacos MCP Server 列表。
+     * ## 前提条件
+     * 该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。
+     *
      * @param request - ListNacosMcpServersRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -13445,6 +13864,11 @@ class Mse extends OpenApiClient
     /**
      * Retrieves a list of MCP servers.
      *
+     * @remarks
+     * 查询 Nacos MCP Server 列表。
+     * ## 前提条件
+     * 该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。
+     *
      * @param request - ListNacosMcpServersRequest
      *
      * @returns ListNacosMcpServersResponse
@@ -13458,6 +13882,109 @@ class Mse extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listNacosMcpServersWithOptions($request, $runtime);
+    }
+
+    /**
+     * Lists skills.
+     *
+     * @remarks
+     * Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.
+     *
+     * @param request - ListNacosSkillsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListNacosSkillsResponse
+     *
+     * @param ListNacosSkillsRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return ListNacosSkillsResponse
+     */
+    public function listNacosSkillsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->orderBy) {
+            @$query['OrderBy'] = $request->orderBy;
+        }
+
+        if (null !== $request->owner) {
+            @$query['Owner'] = $request->owner;
+        }
+
+        if (null !== $request->pageNo) {
+            @$query['PageNo'] = $request->pageNo;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->scope) {
+            @$query['Scope'] = $request->scope;
+        }
+
+        if (null !== $request->search) {
+            @$query['Search'] = $request->search;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListNacosSkills',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListNacosSkillsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists skills.
+     *
+     * @remarks
+     * Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.
+     *
+     * @param request - ListNacosSkillsRequest
+     *
+     * @returns ListNacosSkillsResponse
+     *
+     * @param ListNacosSkillsRequest $request
+     *
+     * @return ListNacosSkillsResponse
+     */
+    public function listNacosSkills($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listNacosSkillsWithOptions($request, $runtime);
     }
 
     /**
@@ -13786,6 +14313,11 @@ class Mse extends OpenApiClient
     /**
      * Obtains the custom behavior of traffic protection.
      *
+     * @remarks
+     * 查询流量防护行为列表。
+     * ## 前提条件
+     * 调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。
+     *
      * @param tmpReq - ListSentinelBlockFallbackDefinitionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -13842,6 +14374,11 @@ class Mse extends OpenApiClient
 
     /**
      * Obtains the custom behavior of traffic protection.
+     *
+     * @remarks
+     * 查询流量防护行为列表。
+     * ## 前提条件
+     * 调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。
      *
      * @param request - ListSentinelBlockFallbackDefinitionsRequest
      *
@@ -14003,6 +14540,11 @@ class Mse extends OpenApiClient
     /**
      * Queries hot parameter protection rules for HTTP requests.
      *
+     * @remarks
+     * 查询热点参数防护规则（HTTP 请求）。
+     * ## 前提条件
+     * 调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。
+     *
      * @param request - ListWebFlowRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -14069,6 +14611,11 @@ class Mse extends OpenApiClient
 
     /**
      * Queries hot parameter protection rules for HTTP requests.
+     *
+     * @remarks
+     * 查询热点参数防护规则（HTTP 请求）。
+     * ## 前提条件
+     * 调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。
      *
      * @param request - ListWebFlowRulesRequest
      *
@@ -14307,6 +14854,11 @@ class Mse extends OpenApiClient
     /**
      * Modifies the information about a cluster for which Microservice Governance is enabled.
      *
+     * @remarks
+     * 修改接入 MSE 治理中心的 Kubernetes 集群。
+     * ## 前提条件
+     * 目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。
+     *
      * @param tmpReq - ModifyGovernanceKubernetesClusterRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -14365,6 +14917,11 @@ class Mse extends OpenApiClient
 
     /**
      * Modifies the information about a cluster for which Microservice Governance is enabled.
+     *
+     * @remarks
+     * 修改接入 MSE 治理中心的 Kubernetes 集群。
+     * ## 前提条件
+     * 目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。
      *
      * @param request - ModifyGovernanceKubernetesClusterRequest
      *
@@ -14552,6 +15109,164 @@ class Mse extends OpenApiClient
     }
 
     /**
+     * Takes a specified version offline.
+     *
+     * @remarks
+     * Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+     *
+     * @param request - OfflineNacosSkillRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns OfflineNacosSkillResponse
+     *
+     * @param OfflineNacosSkillRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return OfflineNacosSkillResponse
+     */
+    public function offlineNacosSkillWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->scope) {
+            @$query['Scope'] = $request->scope;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        if (null !== $request->skillVersion) {
+            @$query['SkillVersion'] = $request->skillVersion;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'OfflineNacosSkill',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return OfflineNacosSkillResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Takes a specified version offline.
+     *
+     * @remarks
+     * Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+     *
+     * @param request - OfflineNacosSkillRequest
+     *
+     * @returns OfflineNacosSkillResponse
+     *
+     * @param OfflineNacosSkillRequest $request
+     *
+     * @return OfflineNacosSkillResponse
+     */
+    public function offlineNacosSkill($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->offlineNacosSkillWithOptions($request, $runtime);
+    }
+
+    /**
+     * Publishes a skill.
+     *
+     * @remarks
+     * Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+     *
+     * @param request - OnlineNacosSkillRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns OnlineNacosSkillResponse
+     *
+     * @param OnlineNacosSkillRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return OnlineNacosSkillResponse
+     */
+    public function onlineNacosSkillWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->scope) {
+            @$query['Scope'] = $request->scope;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        if (null !== $request->skillVersion) {
+            @$query['SkillVersion'] = $request->skillVersion;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'OnlineNacosSkill',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return OnlineNacosSkillResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Publishes a skill.
+     *
+     * @remarks
+     * Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+     *
+     * @param request - OnlineNacosSkillRequest
+     *
+     * @returns OnlineNacosSkillResponse
+     *
+     * @param OnlineNacosSkillRequest $request
+     *
+     * @return OnlineNacosSkillResponse
+     */
+    public function onlineNacosSkill($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->onlineNacosSkillWithOptions($request, $runtime);
+    }
+
+    /**
      * Subscribes to the notification feature if a risk is detected during a health check.
      *
      * @param request - OrderClusterHealthCheckRiskNoticeRequest
@@ -14695,6 +15410,85 @@ class Mse extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->preserveHeaderFormatWithOptions($request, $runtime);
+    }
+
+    /**
+     * Publishes a skill version.
+     *
+     * @remarks
+     * Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.
+     *
+     * @param request - PublishNacosSkillVersionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns PublishNacosSkillVersionResponse
+     *
+     * @param PublishNacosSkillVersionRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return PublishNacosSkillVersionResponse
+     */
+    public function publishNacosSkillVersionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        if (null !== $request->skillVersion) {
+            @$query['SkillVersion'] = $request->skillVersion;
+        }
+
+        if (null !== $request->updateLatestLabel) {
+            @$query['UpdateLatestLabel'] = $request->updateLatestLabel;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'PublishNacosSkillVersion',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return PublishNacosSkillVersionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Publishes a skill version.
+     *
+     * @remarks
+     * Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.
+     *
+     * @param request - PublishNacosSkillVersionRequest
+     *
+     * @returns PublishNacosSkillVersionResponse
+     *
+     * @param PublishNacosSkillVersionRequest $request
+     *
+     * @return PublishNacosSkillVersionResponse
+     */
+    public function publishNacosSkillVersion($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->publishNacosSkillVersionWithOptions($request, $runtime);
     }
 
     /**
@@ -14897,7 +15691,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Queries all lane groups.
+     * Queries all swimlane groups.
      *
      * @param request - QueryAllSwimmingLaneGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14940,7 +15734,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Queries all lane groups.
+     * Queries all swimlane groups.
      *
      * @param request - QueryAllSwimmingLaneGroupRequest
      *
@@ -15287,7 +16081,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Queries the configuration of a cluster.
+     * Queries the cluster configuration information.
      *
      * @param request - QueryConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15346,7 +16140,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Queries the configuration of a cluster.
+     * Queries the cluster configuration information.
      *
      * @param request - QueryConfigRequest
      *
@@ -15709,7 +16503,12 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Queries the grayscale configuration of a Nacos canary release environment.
+     * Queries the Nacos grayscale configuration.
+     *
+     * @remarks
+     * 查询 Nacos 灰度配置。
+     * ## 前提条件
+     * InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。
      *
      * @param request - QueryNacosGrayConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15776,7 +16575,12 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Queries the grayscale configuration of a Nacos canary release environment.
+     * Queries the Nacos grayscale configuration.
+     *
+     * @remarks
+     * 查询 Nacos 灰度配置。
+     * ## 前提条件
+     * InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。
      *
      * @param request - QueryNacosGrayConfigRequest
      *
@@ -16050,6 +16854,81 @@ class Mse extends OpenApiClient
     }
 
     /**
+     * Re-edits a version.
+     *
+     * @remarks
+     * Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.
+     *
+     * @param request - RedraftNacosSkillVersionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RedraftNacosSkillVersionResponse
+     *
+     * @param RedraftNacosSkillVersionRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return RedraftNacosSkillVersionResponse
+     */
+    public function redraftNacosSkillVersionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        if (null !== $request->skillVersion) {
+            @$query['SkillVersion'] = $request->skillVersion;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'RedraftNacosSkillVersion',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return RedraftNacosSkillVersionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Re-edits a version.
+     *
+     * @remarks
+     * Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.
+     *
+     * @param request - RedraftNacosSkillVersionRequest
+     *
+     * @returns RedraftNacosSkillVersionResponse
+     *
+     * @param RedraftNacosSkillVersionRequest $request
+     *
+     * @return RedraftNacosSkillVersionResponse
+     */
+    public function redraftNacosSkillVersion($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->redraftNacosSkillVersionWithOptions($request, $runtime);
+    }
+
+    /**
      * Deletes a single application.
      *
      * @param request - RemoveApplicationRequest
@@ -16261,6 +17140,10 @@ class Mse extends OpenApiClient
     /**
      * Restarts a registry.
      *
+     * @remarks
+     * 重启注册配置中心集群。
+     * **响应说明**：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 `Success` 和 `ErrorCode`（成功为 `Success`）判断请求是否成功，不要依赖 HTTP 状态码。
+     *
      * @param request - RestartClusterRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -16315,6 +17198,10 @@ class Mse extends OpenApiClient
 
     /**
      * Restarts a registry.
+     *
+     * @remarks
+     * 重启注册配置中心集群。
+     * **响应说明**：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 `Success` 和 `ErrorCode`（成功为 `Success`）判断请求是否成功，不要依赖 HTTP 状态码。
      *
      * @param request - RestartClusterRequest
      *
@@ -16463,6 +17350,81 @@ class Mse extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->selectGatewaySlbWithOptions($request, $runtime);
+    }
+
+    /**
+     * Submits a skill draft for review.
+     *
+     * @remarks
+     * Submits a draft version of a skill in a specified Nacos instance and namespace for review.
+     *
+     * @param request - SubmitNacosSkillVersionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SubmitNacosSkillVersionResponse
+     *
+     * @param SubmitNacosSkillVersionRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return SubmitNacosSkillVersionResponse
+     */
+    public function submitNacosSkillVersionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        if (null !== $request->skillVersion) {
+            @$query['SkillVersion'] = $request->skillVersion;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SubmitNacosSkillVersion',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SubmitNacosSkillVersionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits a skill draft for review.
+     *
+     * @remarks
+     * Submits a draft version of a skill in a specified Nacos instance and namespace for review.
+     *
+     * @param request - SubmitNacosSkillVersionRequest
+     *
+     * @returns SubmitNacosSkillVersionResponse
+     *
+     * @param SubmitNacosSkillVersionRequest $request
+     *
+     * @return SubmitNacosSkillVersionResponse
+     */
+    public function submitNacosSkillVersion($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->submitNacosSkillVersionWithOptions($request, $runtime);
     }
 
     /**
@@ -16780,6 +17742,10 @@ class Mse extends OpenApiClient
     /**
      * Updates the blacklists and whitelists of a gateway.
      *
+     * @remarks
+     * 更新网关黑白名单。
+     * **注意：全量替换语义**。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。
+     *
      * @param request - UpdateBlackWhiteListRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -16858,6 +17824,10 @@ class Mse extends OpenApiClient
 
     /**
      * Updates the blacklists and whitelists of a gateway.
+     *
+     * @remarks
+     * 更新网关黑白名单。
+     * **注意：全量替换语义**。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。
      *
      * @param request - UpdateBlackWhiteListRequest
      *
@@ -17154,6 +18124,10 @@ class Mse extends OpenApiClient
     /**
      * Updates the configurations of an instance.
      *
+     * @remarks
+     * 更新 Nacos 配置。
+     * **异步生效说明**：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。
+     *
      * @param request - UpdateConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -17303,6 +18277,10 @@ class Mse extends OpenApiClient
     /**
      * Updates the configurations of an instance.
      *
+     * @remarks
+     * 更新 Nacos 配置。
+     * **异步生效说明**：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。
+     *
      * @param request - UpdateConfigRequest
      *
      * @returns UpdateConfigResponse
@@ -17402,6 +18380,11 @@ class Mse extends OpenApiClient
     /**
      * Updates a throttling rule.
      *
+     * @remarks
+     * 更新流控规则。
+     * ## 前提条件
+     * 需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。
+     *
      * @param request - UpdateFlowRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -17477,6 +18460,11 @@ class Mse extends OpenApiClient
     /**
      * Updates a throttling rule.
      *
+     * @remarks
+     * 更新流控规则。
+     * ## 前提条件
+     * 需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。
+     *
      * @param request - UpdateFlowRuleRequest
      *
      * @returns UpdateFlowRuleResponse
@@ -17493,7 +18481,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Updates gateway authentication.
+     * Updates the gateway authentication.
      *
      * @param tmpReq - UpdateGatewayAuthRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17646,7 +18634,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Updates gateway authentication.
+     * Updates the gateway authentication.
      *
      * @param request - UpdateGatewayAuthRequest
      *
@@ -18562,7 +19550,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Updates the configurations of a gateway.
+     * Updates gateway parameters.
      *
      * @param tmpReq - UpdateGatewayOptionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -18619,7 +19607,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Updates the configurations of a gateway.
+     * Updates gateway parameters.
      *
      * @param request - UpdateGatewayOptionRequest
      *
@@ -19807,6 +20795,11 @@ class Mse extends OpenApiClient
     /**
      * Updates an isolation rule.
      *
+     * @remarks
+     * 更新隔离规则。
+     * ## 前提条件
+     * 调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。
+     *
      * @param request - UpdateIsolationRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -19873,6 +20866,11 @@ class Mse extends OpenApiClient
 
     /**
      * Updates an isolation rule.
+     *
+     * @remarks
+     * 更新隔离规则。
+     * ## 前提条件
+     * 调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。
      *
      * @param request - UpdateIsolationRuleRequest
      *
@@ -20690,6 +21688,310 @@ class Mse extends OpenApiClient
     }
 
     /**
+     * Updates the business tags.
+     *
+     * @remarks
+     * Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.
+     *
+     * @param request - UpdateNacosSkillBizTagsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateNacosSkillBizTagsResponse
+     *
+     * @param UpdateNacosSkillBizTagsRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return UpdateNacosSkillBizTagsResponse
+     */
+    public function updateNacosSkillBizTagsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->bizTags) {
+            @$query['BizTags'] = $request->bizTags;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateNacosSkillBizTags',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateNacosSkillBizTagsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the business tags.
+     *
+     * @remarks
+     * Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.
+     *
+     * @param request - UpdateNacosSkillBizTagsRequest
+     *
+     * @returns UpdateNacosSkillBizTagsResponse
+     *
+     * @param UpdateNacosSkillBizTagsRequest $request
+     *
+     * @return UpdateNacosSkillBizTagsResponse
+     */
+    public function updateNacosSkillBizTags($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateNacosSkillBizTagsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates a draft.
+     *
+     * @remarks
+     * Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.
+     *
+     * @param request - UpdateNacosSkillDraftRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateNacosSkillDraftResponse
+     *
+     * @param UpdateNacosSkillDraftRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return UpdateNacosSkillDraftResponse
+     */
+    public function updateNacosSkillDraftWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->commitMsg) {
+            @$query['CommitMsg'] = $request->commitMsg;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->skillCard) {
+            @$query['SkillCard'] = $request->skillCard;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateNacosSkillDraft',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateNacosSkillDraftResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates a draft.
+     *
+     * @remarks
+     * Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.
+     *
+     * @param request - UpdateNacosSkillDraftRequest
+     *
+     * @returns UpdateNacosSkillDraftResponse
+     *
+     * @param UpdateNacosSkillDraftRequest $request
+     *
+     * @return UpdateNacosSkillDraftResponse
+     */
+    public function updateNacosSkillDraft($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateNacosSkillDraftWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the version labels.
+     *
+     * @remarks
+     * Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.
+     *
+     * @param request - UpdateNacosSkillLabelsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateNacosSkillLabelsResponse
+     *
+     * @param UpdateNacosSkillLabelsRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return UpdateNacosSkillLabelsResponse
+     */
+    public function updateNacosSkillLabelsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->labels) {
+            @$query['Labels'] = $request->labels;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateNacosSkillLabels',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateNacosSkillLabelsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the version labels.
+     *
+     * @remarks
+     * Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.
+     *
+     * @param request - UpdateNacosSkillLabelsRequest
+     *
+     * @returns UpdateNacosSkillLabelsResponse
+     *
+     * @param UpdateNacosSkillLabelsRequest $request
+     *
+     * @return UpdateNacosSkillLabelsResponse
+     */
+    public function updateNacosSkillLabels($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateNacosSkillLabelsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the visibility.
+     *
+     * @remarks
+     * Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.
+     *
+     * @param request - UpdateNacosSkillScopeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateNacosSkillScopeResponse
+     *
+     * @param UpdateNacosSkillScopeRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return UpdateNacosSkillScopeResponse
+     */
+    public function updateNacosSkillScopeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->scope) {
+            @$query['Scope'] = $request->scope;
+        }
+
+        if (null !== $request->skillName) {
+            @$query['SkillName'] = $request->skillName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateNacosSkillScope',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateNacosSkillScopeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the visibility.
+     *
+     * @remarks
+     * Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.
+     *
+     * @param request - UpdateNacosSkillScopeRequest
+     *
+     * @returns UpdateNacosSkillScopeResponse
+     *
+     * @param UpdateNacosSkillScopeRequest $request
+     *
+     * @return UpdateNacosSkillScopeResponse
+     */
+    public function updateNacosSkillScope($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateNacosSkillScopeWithOptions($request, $runtime);
+    }
+
+    /**
      * Updates the configuration of a plug-in.
      *
      * @param tmpReq - UpdatePluginConfigRequest
@@ -20797,6 +22099,11 @@ class Mse extends OpenApiClient
     /**
      * Updates a certificate.
      *
+     * @remarks
+     * 更新域名证书。
+     * ## 前提条件
+     * 目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。
+     *
      * @param request - UpdateSSLCertRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -20848,6 +22155,11 @@ class Mse extends OpenApiClient
     /**
      * Updates a certificate.
      *
+     * @remarks
+     * 更新域名证书。
+     * ## 前提条件
+     * 目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。
+     *
      * @param request - UpdateSSLCertRequest
      *
      * @returns UpdateSSLCertResponse
@@ -20864,7 +22176,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.
+     * Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.
      *
      * @param tmpReq - UpdateServiceSourceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20949,7 +22261,7 @@ class Mse extends OpenApiClient
     }
 
     /**
-     * Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.
+     * Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.
      *
      * @param request - UpdateServiceSourceRequest
      *
@@ -21294,5 +22606,88 @@ class Mse extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->upgradeClusterWithOptions($request, $runtime);
+    }
+
+    /**
+     * Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.
+     *
+     * @remarks
+     * Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.
+     *
+     * @param request - UploadNacosSkillViaOssRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UploadNacosSkillViaOssResponse
+     *
+     * @param UploadNacosSkillViaOssRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return UploadNacosSkillViaOssResponse
+     */
+    public function uploadNacosSkillViaOssWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->commitMsg) {
+            @$query['CommitMsg'] = $request->commitMsg;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->namespaceId) {
+            @$query['NamespaceId'] = $request->namespaceId;
+        }
+
+        if (null !== $request->ossObjectName) {
+            @$query['OssObjectName'] = $request->ossObjectName;
+        }
+
+        if (null !== $request->overwrite) {
+            @$query['Overwrite'] = $request->overwrite;
+        }
+
+        if (null !== $request->targetVersion) {
+            @$query['TargetVersion'] = $request->targetVersion;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UploadNacosSkillViaOss',
+            'version' => '2019-05-31',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UploadNacosSkillViaOssResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.
+     *
+     * @remarks
+     * Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.
+     *
+     * @param request - UploadNacosSkillViaOssRequest
+     *
+     * @returns UploadNacosSkillViaOssResponse
+     *
+     * @param UploadNacosSkillViaOssRequest $request
+     *
+     * @return UploadNacosSkillViaOssResponse
+     */
+    public function uploadNacosSkillViaOss($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->uploadNacosSkillViaOssWithOptions($request, $runtime);
     }
 }
