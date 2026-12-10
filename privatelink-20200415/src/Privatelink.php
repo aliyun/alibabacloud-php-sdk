@@ -609,9 +609,9 @@ class Privatelink extends OpenApiClient
      * Creates an endpoint.
      *
      * @remarks
-     * The **CreateVpcEndpoint** operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
-     * - If the endpoint is in the **Creating** state, the endpoint is being created.
-     * - If the endpoint is in the **Active** state, the endpoint is created.
+     * The **CreateVpcEndpoint** operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
+     * - When the endpoint is in the **Creating** state, the endpoint is being created.
+     * - When the endpoint is in the **Active** state, the endpoint is created.
      *
      * @param request - CreateVpcEndpointRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -655,6 +655,10 @@ class Privatelink extends OpenApiClient
             @$query['EndpointType'] = $request->endpointType;
         }
 
+        if (null !== $request->linkType) {
+            @$query['LinkType'] = $request->linkType;
+        }
+
         if (null !== $request->policyDocument) {
             @$query['PolicyDocument'] = $request->policyDocument;
         }
@@ -669,6 +673,10 @@ class Privatelink extends OpenApiClient
 
         if (null !== $request->regionId) {
             @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceConfigurationId) {
+            @$query['ResourceConfigurationId'] = $request->resourceConfigurationId;
         }
 
         if (null !== $request->resourceGroupId) {
@@ -733,9 +741,9 @@ class Privatelink extends OpenApiClient
      * Creates an endpoint.
      *
      * @remarks
-     * The **CreateVpcEndpoint** operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
-     * - If the endpoint is in the **Creating** state, the endpoint is being created.
-     * - If the endpoint is in the **Active** state, the endpoint is created.
+     * The **CreateVpcEndpoint** operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
+     * - When the endpoint is in the **Creating** state, the endpoint is being created.
+     * - When the endpoint is in the **Active** state, the endpoint is created.
      *
      * @param request - CreateVpcEndpointRequest
      *
@@ -2638,6 +2646,10 @@ class Privatelink extends OpenApiClient
             @$query['RegionId'] = $request->regionId;
         }
 
+        if (null !== $request->resourceConfigurationId) {
+            @$query['ResourceConfigurationId'] = $request->resourceConfigurationId;
+        }
+
         if (null !== $request->resourceGroupId) {
             @$query['ResourceGroupId'] = $request->resourceGroupId;
         }
@@ -3110,10 +3122,10 @@ class Privatelink extends OpenApiClient
     }
 
     /**
-     * Modifies the attributes of an endpoint.
+     * Updates the attributes of an endpoint.
      *
      * @remarks
-     * The **UpdateVpcEndpointAttribute** operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.
+     * The **UpdateVpcEndpointAttribute** operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.
      *
      * @param request - UpdateVpcEndpointAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3157,6 +3169,10 @@ class Privatelink extends OpenApiClient
             @$query['EndpointName'] = $request->endpointName;
         }
 
+        if (null !== $request->linkType) {
+            @$query['LinkType'] = $request->linkType;
+        }
+
         if (null !== $request->policyDocument) {
             @$query['PolicyDocument'] = $request->policyDocument;
         }
@@ -3196,10 +3212,10 @@ class Privatelink extends OpenApiClient
     }
 
     /**
-     * Modifies the attributes of an endpoint.
+     * Updates the attributes of an endpoint.
      *
      * @remarks
-     * The **UpdateVpcEndpointAttribute** operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.
+     * The **UpdateVpcEndpointAttribute** operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.
      *
      * @param request - UpdateVpcEndpointAttributeRequest
      *

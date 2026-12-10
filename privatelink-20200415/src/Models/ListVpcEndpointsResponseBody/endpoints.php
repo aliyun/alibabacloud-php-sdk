@@ -72,6 +72,11 @@ class endpoints extends Model
     /**
      * @var string
      */
+    public $linkType;
+
+    /**
+     * @var string
+     */
     public $policyDocument;
 
     /**
@@ -83,6 +88,11 @@ class endpoints extends Model
      * @var string
      */
     public $regionId;
+
+    /**
+     * @var string
+     */
+    public $resourceConfigurationId;
 
     /**
      * @var string
@@ -136,9 +146,11 @@ class endpoints extends Model
         'endpointName' => 'EndpointName',
         'endpointStatus' => 'EndpointStatus',
         'endpointType' => 'EndpointType',
+        'linkType' => 'LinkType',
         'policyDocument' => 'PolicyDocument',
         'protectedEnabled' => 'ProtectedEnabled',
         'regionId' => 'RegionId',
+        'resourceConfigurationId' => 'ResourceConfigurationId',
         'resourceGroupId' => 'ResourceGroupId',
         'resourceOwner' => 'ResourceOwner',
         'serviceId' => 'ServiceId',
@@ -208,6 +220,10 @@ class endpoints extends Model
             $res['EndpointType'] = $this->endpointType;
         }
 
+        if (null !== $this->linkType) {
+            $res['LinkType'] = $this->linkType;
+        }
+
         if (null !== $this->policyDocument) {
             $res['PolicyDocument'] = $this->policyDocument;
         }
@@ -218,6 +234,10 @@ class endpoints extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceConfigurationId) {
+            $res['ResourceConfigurationId'] = $this->resourceConfigurationId;
         }
 
         if (null !== $this->resourceGroupId) {
@@ -318,6 +338,10 @@ class endpoints extends Model
             $model->endpointType = $map['EndpointType'];
         }
 
+        if (isset($map['LinkType'])) {
+            $model->linkType = $map['LinkType'];
+        }
+
         if (isset($map['PolicyDocument'])) {
             $model->policyDocument = $map['PolicyDocument'];
         }
@@ -328,6 +352,10 @@ class endpoints extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['ResourceConfigurationId'])) {
+            $model->resourceConfigurationId = $map['ResourceConfigurationId'];
         }
 
         if (isset($map['ResourceGroupId'])) {

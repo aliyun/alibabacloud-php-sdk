@@ -71,6 +71,11 @@ class GetVpcEndpointAttributeResponseBody extends Model
     /**
      * @var string
      */
+    public $linkType;
+
+    /**
+     * @var string
+     */
     public $payer;
 
     /**
@@ -92,6 +97,11 @@ class GetVpcEndpointAttributeResponseBody extends Model
      * @var string
      */
     public $requestId;
+
+    /**
+     * @var string
+     */
+    public $resourceConfigurationId;
 
     /**
      * @var string
@@ -145,11 +155,13 @@ class GetVpcEndpointAttributeResponseBody extends Model
         'endpointName' => 'EndpointName',
         'endpointStatus' => 'EndpointStatus',
         'endpointType' => 'EndpointType',
+        'linkType' => 'LinkType',
         'payer' => 'Payer',
         'policyDocument' => 'PolicyDocument',
         'protectedEnabled' => 'ProtectedEnabled',
         'regionId' => 'RegionId',
         'requestId' => 'RequestId',
+        'resourceConfigurationId' => 'ResourceConfigurationId',
         'resourceGroupId' => 'ResourceGroupId',
         'resourceOwner' => 'ResourceOwner',
         'serviceId' => 'ServiceId',
@@ -216,6 +228,10 @@ class GetVpcEndpointAttributeResponseBody extends Model
             $res['EndpointType'] = $this->endpointType;
         }
 
+        if (null !== $this->linkType) {
+            $res['LinkType'] = $this->linkType;
+        }
+
         if (null !== $this->payer) {
             $res['Payer'] = $this->payer;
         }
@@ -234,6 +250,10 @@ class GetVpcEndpointAttributeResponseBody extends Model
 
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->resourceConfigurationId) {
+            $res['ResourceConfigurationId'] = $this->resourceConfigurationId;
         }
 
         if (null !== $this->resourceGroupId) {
@@ -327,6 +347,10 @@ class GetVpcEndpointAttributeResponseBody extends Model
             $model->endpointType = $map['EndpointType'];
         }
 
+        if (isset($map['LinkType'])) {
+            $model->linkType = $map['LinkType'];
+        }
+
         if (isset($map['Payer'])) {
             $model->payer = $map['Payer'];
         }
@@ -345,6 +369,10 @@ class GetVpcEndpointAttributeResponseBody extends Model
 
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['ResourceConfigurationId'])) {
+            $model->resourceConfigurationId = $map['ResourceConfigurationId'];
         }
 
         if (isset($map['ResourceGroupId'])) {

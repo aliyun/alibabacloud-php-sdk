@@ -46,6 +46,11 @@ class UpdateVpcEndpointAttributeRequest extends Model
     /**
      * @var string
      */
+    public $linkType;
+
+    /**
+     * @var string
+     */
     public $policyDocument;
 
     /**
@@ -70,6 +75,7 @@ class UpdateVpcEndpointAttributeRequest extends Model
         'endpointDescription' => 'EndpointDescription',
         'endpointId' => 'EndpointId',
         'endpointName' => 'EndpointName',
+        'linkType' => 'LinkType',
         'policyDocument' => 'PolicyDocument',
         'regionId' => 'RegionId',
         'resetPolicy' => 'ResetPolicy',
@@ -110,6 +116,10 @@ class UpdateVpcEndpointAttributeRequest extends Model
 
         if (null !== $this->endpointName) {
             $res['EndpointName'] = $this->endpointName;
+        }
+
+        if (null !== $this->linkType) {
+            $res['LinkType'] = $this->linkType;
         }
 
         if (null !== $this->policyDocument) {
@@ -165,6 +175,10 @@ class UpdateVpcEndpointAttributeRequest extends Model
 
         if (isset($map['EndpointName'])) {
             $model->endpointName = $map['EndpointName'];
+        }
+
+        if (isset($map['LinkType'])) {
+            $model->linkType = $map['LinkType'];
         }
 
         if (isset($map['PolicyDocument'])) {

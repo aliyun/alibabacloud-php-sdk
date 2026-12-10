@@ -57,6 +57,11 @@ class ListVpcEndpointsRequest extends Model
     /**
      * @var string
      */
+    public $resourceConfigurationId;
+
+    /**
+     * @var string
+     */
     public $resourceGroupId;
 
     /**
@@ -88,6 +93,7 @@ class ListVpcEndpointsRequest extends Model
         'maxResults' => 'MaxResults',
         'nextToken' => 'NextToken',
         'regionId' => 'RegionId',
+        'resourceConfigurationId' => 'ResourceConfigurationId',
         'resourceGroupId' => 'ResourceGroupId',
         'serviceName' => 'ServiceName',
         'serviceRegionId' => 'ServiceRegionId',
@@ -140,6 +146,10 @@ class ListVpcEndpointsRequest extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceConfigurationId) {
+            $res['ResourceConfigurationId'] = $this->resourceConfigurationId;
         }
 
         if (null !== $this->resourceGroupId) {
@@ -214,6 +224,10 @@ class ListVpcEndpointsRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['ResourceConfigurationId'])) {
+            $model->resourceConfigurationId = $map['ResourceConfigurationId'];
         }
 
         if (isset($map['ResourceGroupId'])) {
