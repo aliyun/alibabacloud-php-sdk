@@ -26,6 +26,11 @@ class BackupAndroidInstanceRequest extends Model
     /**
      * @var string
      */
+    public $backupType;
+
+    /**
+     * @var string
+     */
     public $description;
 
     /**
@@ -41,6 +46,7 @@ class BackupAndroidInstanceRequest extends Model
         'androidInstanceIdList' => 'AndroidInstanceIdList',
         'backupFileName' => 'BackupFileName',
         'backupFilePath' => 'BackupFilePath',
+        'backupType' => 'BackupType',
         'description' => 'Description',
         'excludeAppList' => 'ExcludeAppList',
         'uploadEndpoint' => 'UploadEndpoint',
@@ -77,6 +83,10 @@ class BackupAndroidInstanceRequest extends Model
 
         if (null !== $this->backupFilePath) {
             $res['BackupFilePath'] = $this->backupFilePath;
+        }
+
+        if (null !== $this->backupType) {
+            $res['BackupType'] = $this->backupType;
         }
 
         if (null !== $this->description) {
@@ -126,6 +136,10 @@ class BackupAndroidInstanceRequest extends Model
 
         if (isset($map['BackupFilePath'])) {
             $model->backupFilePath = $map['BackupFilePath'];
+        }
+
+        if (isset($map['BackupType'])) {
+            $model->backupType = $map['BackupType'];
         }
 
         if (isset($map['Description'])) {

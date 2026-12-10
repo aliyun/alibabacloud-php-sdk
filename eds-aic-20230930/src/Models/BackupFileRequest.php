@@ -30,6 +30,11 @@ class BackupFileRequest extends Model
     public $backupFilePath;
 
     /**
+     * @var string
+     */
+    public $backupType;
+
+    /**
      * @var customScripts[]
      */
     public $customScripts;
@@ -73,6 +78,7 @@ class BackupFileRequest extends Model
         'backupAll' => 'BackupAll',
         'backupFileName' => 'BackupFileName',
         'backupFilePath' => 'BackupFilePath',
+        'backupType' => 'BackupType',
         'customScripts' => 'CustomScripts',
         'description' => 'Description',
         'excludeAppList' => 'ExcludeAppList',
@@ -130,6 +136,10 @@ class BackupFileRequest extends Model
 
         if (null !== $this->backupFilePath) {
             $res['BackupFilePath'] = $this->backupFilePath;
+        }
+
+        if (null !== $this->backupType) {
+            $res['BackupType'] = $this->backupType;
         }
 
         if (null !== $this->customScripts) {
@@ -231,6 +241,10 @@ class BackupFileRequest extends Model
 
         if (isset($map['BackupFilePath'])) {
             $model->backupFilePath = $map['BackupFilePath'];
+        }
+
+        if (isset($map['BackupType'])) {
+            $model->backupType = $map['BackupType'];
         }
 
         if (isset($map['CustomScripts'])) {

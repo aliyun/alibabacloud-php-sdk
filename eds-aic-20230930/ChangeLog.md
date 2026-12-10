@@ -1,3 +1,8 @@
+2026-12-10 Version: 4.25.10
+- Update API BackupAndroidInstance: add request parameters BackupType.
+- Update API BackupFile: add request parameters BackupType.
+
+
 2026-12-04 Version: 4.25.9
 - Update API CreateScheduledTask: add request parameters RunConfig.AgentId.
 - Update API DescribeAgentTask: add response parameters Body.Tasks.$.AgentId.
