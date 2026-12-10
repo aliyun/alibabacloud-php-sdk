@@ -35,6 +35,11 @@ class data extends Model
     public $regionId;
 
     /**
+     * @var string
+     */
+    public $runtimeStatus;
+
+    /**
      * @var testNetwork
      */
     public $testNetwork;
@@ -49,6 +54,7 @@ class data extends Model
         'description' => 'Description',
         'name' => 'Name',
         'regionId' => 'RegionId',
+        'runtimeStatus' => 'RuntimeStatus',
         'testNetwork' => 'TestNetwork',
         'workspaceId' => 'WorkspaceId',
     ];
@@ -82,6 +88,10 @@ class data extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->runtimeStatus) {
+            $res['RuntimeStatus'] = $this->runtimeStatus;
         }
 
         if (null !== $this->testNetwork) {
@@ -121,6 +131,10 @@ class data extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['RuntimeStatus'])) {
+            $model->runtimeStatus = $map['RuntimeStatus'];
         }
 
         if (isset($map['TestNetwork'])) {

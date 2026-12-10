@@ -9,10 +9,16 @@ use AlibabaCloud\Dara\Model;
 class GetWorkspaceRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $refreshRuntime;
+
+    /**
      * @var string
      */
     public $workspaceId;
     protected $_name = [
+        'refreshRuntime' => 'RefreshRuntime',
         'workspaceId' => 'WorkspaceId',
     ];
 
@@ -24,6 +30,10 @@ class GetWorkspaceRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->refreshRuntime) {
+            $res['RefreshRuntime'] = $this->refreshRuntime;
+        }
+
         if (null !== $this->workspaceId) {
             $res['WorkspaceId'] = $this->workspaceId;
         }
@@ -39,6 +49,10 @@ class GetWorkspaceRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['RefreshRuntime'])) {
+            $model->refreshRuntime = $map['RefreshRuntime'];
+        }
+
         if (isset($map['WorkspaceId'])) {
             $model->workspaceId = $map['WorkspaceId'];
         }

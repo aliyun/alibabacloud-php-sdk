@@ -29,6 +29,11 @@ class data extends Model
     public $lifecycleETag;
 
     /**
+     * @var string
+     */
+    public $modelTier;
+
+    /**
      * @var int
      */
     public $revision;
@@ -37,6 +42,11 @@ class data extends Model
      * @var string
      */
     public $sessionId;
+
+    /**
+     * @var string
+     */
+    public $thinkingOption;
 
     /**
      * @var string
@@ -52,8 +62,10 @@ class data extends Model
         'archivedAt' => 'ArchivedAt',
         'createdAt' => 'CreatedAt',
         'lifecycleETag' => 'LifecycleETag',
+        'modelTier' => 'ModelTier',
         'revision' => 'Revision',
         'sessionId' => 'SessionId',
+        'thinkingOption' => 'ThinkingOption',
         'title' => 'Title',
         'updatedAt' => 'UpdatedAt',
     ];
@@ -82,12 +94,20 @@ class data extends Model
             $res['LifecycleETag'] = $this->lifecycleETag;
         }
 
+        if (null !== $this->modelTier) {
+            $res['ModelTier'] = $this->modelTier;
+        }
+
         if (null !== $this->revision) {
             $res['Revision'] = $this->revision;
         }
 
         if (null !== $this->sessionId) {
             $res['SessionId'] = $this->sessionId;
+        }
+
+        if (null !== $this->thinkingOption) {
+            $res['ThinkingOption'] = $this->thinkingOption;
         }
 
         if (null !== $this->title) {
@@ -125,12 +145,20 @@ class data extends Model
             $model->lifecycleETag = $map['LifecycleETag'];
         }
 
+        if (isset($map['ModelTier'])) {
+            $model->modelTier = $map['ModelTier'];
+        }
+
         if (isset($map['Revision'])) {
             $model->revision = $map['Revision'];
         }
 
         if (isset($map['SessionId'])) {
             $model->sessionId = $map['SessionId'];
+        }
+
+        if (isset($map['ThinkingOption'])) {
+            $model->thinkingOption = $map['ThinkingOption'];
         }
 
         if (isset($map['Title'])) {

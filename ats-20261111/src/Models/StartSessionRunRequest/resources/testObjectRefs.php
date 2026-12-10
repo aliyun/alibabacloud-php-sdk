@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\ATS\V20261111\Models\StartSessionRunRequest\resources;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\ATS\V20261111\Models\StartSessionRunRequest\resources\testObjectRefs\selection;
 
 class testObjectRefs extends Model
 {
@@ -32,16 +33,25 @@ class testObjectRefs extends Model
      * @var int
      */
     public $revision;
+
+    /**
+     * @var selection
+     */
+    public $selection;
     protected $_name = [
         'digest' => 'Digest',
         'id' => 'Id',
         'objectType' => 'ObjectType',
         'refType' => 'RefType',
         'revision' => 'Revision',
+        'selection' => 'Selection',
     ];
 
     public function validate()
     {
+        if (null !== $this->selection) {
+            $this->selection->validate();
+        }
         parent::validate();
     }
 
@@ -66,6 +76,10 @@ class testObjectRefs extends Model
 
         if (null !== $this->revision) {
             $res['Revision'] = $this->revision;
+        }
+
+        if (null !== $this->selection) {
+            $res['Selection'] = null !== $this->selection ? $this->selection->toArray($noStream) : $this->selection;
         }
 
         return $res;
@@ -97,6 +111,10 @@ class testObjectRefs extends Model
 
         if (isset($map['Revision'])) {
             $model->revision = $map['Revision'];
+        }
+
+        if (isset($map['Selection'])) {
+            $model->selection = selection::fromMap($map['Selection']);
         }
 
         return $model;

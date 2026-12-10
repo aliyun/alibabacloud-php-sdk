@@ -16,6 +16,16 @@ class CreateSessionRequest extends Model
     /**
      * @var string
      */
+    public $modelTier;
+
+    /**
+     * @var string
+     */
+    public $thinkingOption;
+
+    /**
+     * @var string
+     */
     public $title;
 
     /**
@@ -24,6 +34,8 @@ class CreateSessionRequest extends Model
     public $workspaceId;
     protected $_name = [
         'clientToken' => 'ClientToken',
+        'modelTier' => 'ModelTier',
+        'thinkingOption' => 'ThinkingOption',
         'title' => 'Title',
         'workspaceId' => 'WorkspaceId',
     ];
@@ -38,6 +50,14 @@ class CreateSessionRequest extends Model
         $res = [];
         if (null !== $this->clientToken) {
             $res['ClientToken'] = $this->clientToken;
+        }
+
+        if (null !== $this->modelTier) {
+            $res['ModelTier'] = $this->modelTier;
+        }
+
+        if (null !== $this->thinkingOption) {
+            $res['ThinkingOption'] = $this->thinkingOption;
         }
 
         if (null !== $this->title) {
@@ -61,6 +81,14 @@ class CreateSessionRequest extends Model
         $model = new self();
         if (isset($map['ClientToken'])) {
             $model->clientToken = $map['ClientToken'];
+        }
+
+        if (isset($map['ModelTier'])) {
+            $model->modelTier = $map['ModelTier'];
+        }
+
+        if (isset($map['ThinkingOption'])) {
+            $model->thinkingOption = $map['ThinkingOption'];
         }
 
         if (isset($map['Title'])) {

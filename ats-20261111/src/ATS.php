@@ -32,11 +32,20 @@ use AlibabaCloud\SDK\ATS\V20261111\Models\GetSessionRunEventStreamRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetSessionRunEventStreamResponse;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestingTaskRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestingTaskResponse;
+use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectCaseRequest;
+use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectCaseResponse;
+use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectCaseShrinkRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectResponse;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectShrinkRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetWorkspaceRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetWorkspaceResponse;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListFeatureDesignCasesRequest;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListFeatureDesignCasesResponse;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListFeatureDesignCasesShrinkRequest;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListFeatureTestingReferencesRequest;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListFeatureTestingReferencesResponse;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListFeatureTestingReferencesShrinkRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\ListKnowledgeBasesRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\ListKnowledgeBasesResponse;
 use AlibabaCloud\SDK\ATS\V20261111\Models\ListKnowledgeFilesRequest;
@@ -45,6 +54,15 @@ use AlibabaCloud\SDK\ATS\V20261111\Models\ListSessionMessagesRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\ListSessionMessagesResponse;
 use AlibabaCloud\SDK\ATS\V20261111\Models\ListSessionsRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\ListSessionsResponse;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListTestObjectCaseSetsRequest;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListTestObjectCaseSetsResponse;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListTestObjectCaseSetsShrinkRequest;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListTestObjectCasesRequest;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListTestObjectCasesResponse;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListTestObjectCasesShrinkRequest;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListTestObjectFeaturesRequest;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListTestObjectFeaturesResponse;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListTestObjectFeaturesShrinkRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\ListTestObjectsRequest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\ListTestObjectsResponse;
 use AlibabaCloud\SDK\ATS\V20261111\Models\ListWorkspacesRequest;
@@ -343,6 +361,14 @@ class ATS extends OpenApiClient
         $query = [];
         if (null !== $request->clientToken) {
             @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->modelTier) {
+            @$query['ModelTier'] = $request->modelTier;
+        }
+
+        if (null !== $request->thinkingOption) {
+            @$query['ThinkingOption'] = $request->thinkingOption;
         }
 
         if (null !== $request->title) {
@@ -1056,6 +1082,10 @@ class ATS extends OpenApiClient
         }
 
         $query = [];
+        if (null !== $request->includeOverviewMetrics) {
+            @$query['IncludeOverviewMetrics'] = $request->includeOverviewMetrics;
+        }
+
         if (null !== $request->testObjectRefShrink) {
             @$query['TestObjectRef'] = $request->testObjectRefShrink;
         }
@@ -1101,6 +1131,91 @@ class ATS extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getTestObjectWithOptions($request, $runtime);
+    }
+
+    /**
+     * 读取测试对象的固定版本用例.
+     *
+     * @remarks
+     * 读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。
+     *
+     * @param tmpReq - GetTestObjectCaseRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetTestObjectCaseResponse
+     *
+     * @param GetTestObjectCaseRequest $tmpReq
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetTestObjectCaseResponse
+     */
+    public function getTestObjectCaseWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new GetTestObjectCaseShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->testObjectRef) {
+            $request->testObjectRefShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->testObjectRef, 'TestObjectRef', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->caseId) {
+            @$query['CaseId'] = $request->caseId;
+        }
+
+        if (null !== $request->caseVersion) {
+            @$query['CaseVersion'] = $request->caseVersion;
+        }
+
+        if (null !== $request->contentDigest) {
+            @$query['ContentDigest'] = $request->contentDigest;
+        }
+
+        if (null !== $request->testObjectRefShrink) {
+            @$query['TestObjectRef'] = $request->testObjectRefShrink;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$query['WorkspaceId'] = $request->workspaceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetTestObjectCase',
+            'version' => '2026-11-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetTestObjectCaseResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 读取测试对象的固定版本用例.
+     *
+     * @remarks
+     * 读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。
+     *
+     * @param request - GetTestObjectCaseRequest
+     *
+     * @returns GetTestObjectCaseResponse
+     *
+     * @param GetTestObjectCaseRequest $request
+     *
+     * @return GetTestObjectCaseResponse
+     */
+    public function getTestObjectCase($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getTestObjectCaseWithOptions($request, $runtime);
     }
 
     /**
@@ -1190,6 +1305,10 @@ class ATS extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->refreshRuntime) {
+            @$query['RefreshRuntime'] = $request->refreshRuntime;
+        }
+
         if (null !== $request->workspaceId) {
             @$query['WorkspaceId'] = $request->workspaceId;
         }
@@ -1231,6 +1350,180 @@ class ATS extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getWorkspaceWithOptions($request, $runtime);
+    }
+
+    /**
+     * 分页查询功能点关联的设计用例.
+     *
+     * @remarks
+     * 按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。
+     *
+     * @param tmpReq - ListFeatureDesignCasesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListFeatureDesignCasesResponse
+     *
+     * @param ListFeatureDesignCasesRequest $tmpReq
+     * @param RuntimeOptions                $runtime
+     *
+     * @return ListFeatureDesignCasesResponse
+     */
+    public function listFeatureDesignCasesWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListFeatureDesignCasesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->testObjectRef) {
+            $request->testObjectRefShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->testObjectRef, 'TestObjectRef', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->featureId) {
+            @$query['FeatureId'] = $request->featureId;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->testObjectRefShrink) {
+            @$query['TestObjectRef'] = $request->testObjectRefShrink;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$query['WorkspaceId'] = $request->workspaceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListFeatureDesignCases',
+            'version' => '2026-11-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListFeatureDesignCasesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 分页查询功能点关联的设计用例.
+     *
+     * @remarks
+     * 按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。
+     *
+     * @param request - ListFeatureDesignCasesRequest
+     *
+     * @returns ListFeatureDesignCasesResponse
+     *
+     * @param ListFeatureDesignCasesRequest $request
+     *
+     * @return ListFeatureDesignCasesResponse
+     */
+    public function listFeatureDesignCases($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listFeatureDesignCasesWithOptions($request, $runtime);
+    }
+
+    /**
+     * 分页查询功能点关联的测试引用.
+     *
+     * @remarks
+     * 按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。
+     *
+     * @param tmpReq - ListFeatureTestingReferencesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListFeatureTestingReferencesResponse
+     *
+     * @param ListFeatureTestingReferencesRequest $tmpReq
+     * @param RuntimeOptions                      $runtime
+     *
+     * @return ListFeatureTestingReferencesResponse
+     */
+    public function listFeatureTestingReferencesWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListFeatureTestingReferencesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->testObjectRef) {
+            $request->testObjectRefShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->testObjectRef, 'TestObjectRef', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->featureId) {
+            @$query['FeatureId'] = $request->featureId;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->referenceType) {
+            @$query['ReferenceType'] = $request->referenceType;
+        }
+
+        if (null !== $request->testObjectRefShrink) {
+            @$query['TestObjectRef'] = $request->testObjectRefShrink;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$query['WorkspaceId'] = $request->workspaceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListFeatureTestingReferences',
+            'version' => '2026-11-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListFeatureTestingReferencesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 分页查询功能点关联的测试引用.
+     *
+     * @remarks
+     * 按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。
+     *
+     * @param request - ListFeatureTestingReferencesRequest
+     *
+     * @returns ListFeatureTestingReferencesResponse
+     *
+     * @param ListFeatureTestingReferencesRequest $request
+     *
+     * @return ListFeatureTestingReferencesResponse
+     */
+    public function listFeatureTestingReferences($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listFeatureTestingReferencesWithOptions($request, $runtime);
     }
 
     /**
@@ -1546,6 +1839,261 @@ class ATS extends OpenApiClient
     }
 
     /**
+     * 分页查询测试对象的用例集.
+     *
+     * @remarks
+     * 分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。
+     *
+     * @param tmpReq - ListTestObjectCaseSetsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListTestObjectCaseSetsResponse
+     *
+     * @param ListTestObjectCaseSetsRequest $tmpReq
+     * @param RuntimeOptions                $runtime
+     *
+     * @return ListTestObjectCaseSetsResponse
+     */
+    public function listTestObjectCaseSetsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListTestObjectCaseSetsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->testObjectRef) {
+            $request->testObjectRefShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->testObjectRef, 'TestObjectRef', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->testObjectRefShrink) {
+            @$query['TestObjectRef'] = $request->testObjectRefShrink;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$query['WorkspaceId'] = $request->workspaceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListTestObjectCaseSets',
+            'version' => '2026-11-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListTestObjectCaseSetsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 分页查询测试对象的用例集.
+     *
+     * @remarks
+     * 分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。
+     *
+     * @param request - ListTestObjectCaseSetsRequest
+     *
+     * @returns ListTestObjectCaseSetsResponse
+     *
+     * @param ListTestObjectCaseSetsRequest $request
+     *
+     * @return ListTestObjectCaseSetsResponse
+     */
+    public function listTestObjectCaseSets($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listTestObjectCaseSetsWithOptions($request, $runtime);
+    }
+
+    /**
+     * 分页查询测试对象的用例.
+     *
+     * @remarks
+     * 分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。
+     *
+     * @param tmpReq - ListTestObjectCasesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListTestObjectCasesResponse
+     *
+     * @param ListTestObjectCasesRequest $tmpReq
+     * @param RuntimeOptions             $runtime
+     *
+     * @return ListTestObjectCasesResponse
+     */
+    public function listTestObjectCasesWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListTestObjectCasesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->testObjectRef) {
+            $request->testObjectRefShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->testObjectRef, 'TestObjectRef', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->caseSetId) {
+            @$query['CaseSetId'] = $request->caseSetId;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->testObjectRefShrink) {
+            @$query['TestObjectRef'] = $request->testObjectRefShrink;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$query['WorkspaceId'] = $request->workspaceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListTestObjectCases',
+            'version' => '2026-11-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListTestObjectCasesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 分页查询测试对象的用例.
+     *
+     * @remarks
+     * 分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。
+     *
+     * @param request - ListTestObjectCasesRequest
+     *
+     * @returns ListTestObjectCasesResponse
+     *
+     * @param ListTestObjectCasesRequest $request
+     *
+     * @return ListTestObjectCasesResponse
+     */
+    public function listTestObjectCases($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listTestObjectCasesWithOptions($request, $runtime);
+    }
+
+    /**
+     * 分页查询测试对象的功能目录.
+     *
+     * @remarks
+     * 按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。
+     *
+     * @param tmpReq - ListTestObjectFeaturesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListTestObjectFeaturesResponse
+     *
+     * @param ListTestObjectFeaturesRequest $tmpReq
+     * @param RuntimeOptions                $runtime
+     *
+     * @return ListTestObjectFeaturesResponse
+     */
+    public function listTestObjectFeaturesWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListTestObjectFeaturesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->testObjectRef) {
+            $request->testObjectRefShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->testObjectRef, 'TestObjectRef', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->moduleId) {
+            @$query['ModuleId'] = $request->moduleId;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->targetId) {
+            @$query['TargetId'] = $request->targetId;
+        }
+
+        if (null !== $request->testObjectRefShrink) {
+            @$query['TestObjectRef'] = $request->testObjectRefShrink;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$query['WorkspaceId'] = $request->workspaceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListTestObjectFeatures',
+            'version' => '2026-11-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListTestObjectFeaturesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 分页查询测试对象的功能目录.
+     *
+     * @remarks
+     * 按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。
+     *
+     * @param request - ListTestObjectFeaturesRequest
+     *
+     * @returns ListTestObjectFeaturesResponse
+     *
+     * @param ListTestObjectFeaturesRequest $request
+     *
+     * @return ListTestObjectFeaturesResponse
+     */
+    public function listTestObjectFeatures($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listTestObjectFeaturesWithOptions($request, $runtime);
+    }
+
+    /**
      * 查询工作空间中的测试对象及智能体快照。
      *
      * @remarks
@@ -1631,6 +2179,9 @@ class ATS extends OpenApiClient
     /**
      * 查询当前阿里云主账号可用的 ATS 工作空间.
      *
+     * @remarks
+     * 分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。
+     *
      * @param request - ListWorkspacesRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -1673,6 +2224,9 @@ class ATS extends OpenApiClient
 
     /**
      * 查询当前阿里云主账号可用的 ATS 工作空间.
+     *
+     * @remarks
+     * 分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。
      *
      * @param request - ListWorkspacesRequest
      *
@@ -1723,10 +2277,6 @@ class ATS extends OpenApiClient
         }
 
         $query = [];
-        if (null !== $request->messageShrink) {
-            @$query['Message'] = $request->messageShrink;
-        }
-
         if (null !== $request->resourcesShrink) {
             @$query['Resources'] = $request->resourcesShrink;
         }
@@ -1747,8 +2297,14 @@ class ATS extends OpenApiClient
             @$query['WorkspaceId'] = $request->workspaceId;
         }
 
+        $body = [];
+        if (null !== $request->messageShrink) {
+            @$body['Message'] = $request->messageShrink;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
             'action' => 'StartSessionRun',
@@ -1812,10 +2368,6 @@ class ATS extends OpenApiClient
         }
 
         $query = [];
-        if (null !== $request->messageShrink) {
-            @$query['Message'] = $request->messageShrink;
-        }
-
         if (null !== $request->resourcesShrink) {
             @$query['Resources'] = $request->resourcesShrink;
         }
@@ -1836,8 +2388,14 @@ class ATS extends OpenApiClient
             @$query['WorkspaceId'] = $request->workspaceId;
         }
 
+        $body = [];
+        if (null !== $request->messageShrink) {
+            @$body['Message'] = $request->messageShrink;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
             'action' => 'StartSessionRun',

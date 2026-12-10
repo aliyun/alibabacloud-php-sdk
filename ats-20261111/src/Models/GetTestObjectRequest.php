@@ -10,6 +10,11 @@ use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectRequest\testObjectRef;
 class GetTestObjectRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $includeOverviewMetrics;
+
+    /**
      * @var testObjectRef
      */
     public $testObjectRef;
@@ -19,6 +24,7 @@ class GetTestObjectRequest extends Model
      */
     public $workspaceId;
     protected $_name = [
+        'includeOverviewMetrics' => 'IncludeOverviewMetrics',
         'testObjectRef' => 'TestObjectRef',
         'workspaceId' => 'WorkspaceId',
     ];
@@ -34,6 +40,10 @@ class GetTestObjectRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->includeOverviewMetrics) {
+            $res['IncludeOverviewMetrics'] = $this->includeOverviewMetrics;
+        }
+
         if (null !== $this->testObjectRef) {
             $res['TestObjectRef'] = null !== $this->testObjectRef ? $this->testObjectRef->toArray($noStream) : $this->testObjectRef;
         }
@@ -53,6 +63,10 @@ class GetTestObjectRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['IncludeOverviewMetrics'])) {
+            $model->includeOverviewMetrics = $map['IncludeOverviewMetrics'];
+        }
+
         if (isset($map['TestObjectRef'])) {
             $model->testObjectRef = testObjectRef::fromMap($map['TestObjectRef']);
         }

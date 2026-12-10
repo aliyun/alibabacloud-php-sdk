@@ -67,6 +67,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $modelTier;
+
+    /**
+     * @var string
+     */
     public $nextToken;
 
     /**
@@ -102,6 +107,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $thinkingOption;
+
+    /**
+     * @var string
+     */
     public $title;
 
     /**
@@ -119,6 +129,7 @@ class data extends Model
         'latestRunId' => 'LatestRunId',
         'lifecycleETag' => 'LifecycleETag',
         'messages' => 'Messages',
+        'modelTier' => 'ModelTier',
         'nextToken' => 'NextToken',
         'pendingInterrupt' => 'PendingInterrupt',
         'requestedRun' => 'RequestedRun',
@@ -126,6 +137,7 @@ class data extends Model
         'revision' => 'Revision',
         'sessionId' => 'SessionId',
         'tasks' => 'Tasks',
+        'thinkingOption' => 'ThinkingOption',
         'title' => 'Title',
         'updatedAt' => 'UpdatedAt',
     ];
@@ -203,6 +215,10 @@ class data extends Model
             }
         }
 
+        if (null !== $this->modelTier) {
+            $res['ModelTier'] = $this->modelTier;
+        }
+
         if (null !== $this->nextToken) {
             $res['NextToken'] = $this->nextToken;
         }
@@ -236,6 +252,10 @@ class data extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->thinkingOption) {
+            $res['ThinkingOption'] = $this->thinkingOption;
         }
 
         if (null !== $this->title) {
@@ -304,6 +324,10 @@ class data extends Model
             }
         }
 
+        if (isset($map['ModelTier'])) {
+            $model->modelTier = $map['ModelTier'];
+        }
+
         if (isset($map['NextToken'])) {
             $model->nextToken = $map['NextToken'];
         }
@@ -337,6 +361,10 @@ class data extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ThinkingOption'])) {
+            $model->thinkingOption = $map['ThinkingOption'];
         }
 
         if (isset($map['Title'])) {

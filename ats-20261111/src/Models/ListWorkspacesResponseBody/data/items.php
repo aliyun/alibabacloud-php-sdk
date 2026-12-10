@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\ATS\V20261111\Models\ListWorkspacesResponseBody\data;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\ATS\V20261111\Models\ListWorkspacesResponseBody\data\items\testNetwork;
 
 class items extends Model
 {
@@ -36,6 +37,16 @@ class items extends Model
     /**
      * @var string
      */
+    public $runtimeStatus;
+
+    /**
+     * @var testNetwork
+     */
+    public $testNetwork;
+
+    /**
+     * @var string
+     */
     public $workspaceId;
     protected $_name = [
         'customerVpcId' => 'CustomerVpcId',
@@ -43,11 +54,16 @@ class items extends Model
         'description' => 'Description',
         'name' => 'Name',
         'regionId' => 'RegionId',
+        'runtimeStatus' => 'RuntimeStatus',
+        'testNetwork' => 'TestNetwork',
         'workspaceId' => 'WorkspaceId',
     ];
 
     public function validate()
     {
+        if (null !== $this->testNetwork) {
+            $this->testNetwork->validate();
+        }
         parent::validate();
     }
 
@@ -72,6 +88,14 @@ class items extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->runtimeStatus) {
+            $res['RuntimeStatus'] = $this->runtimeStatus;
+        }
+
+        if (null !== $this->testNetwork) {
+            $res['TestNetwork'] = null !== $this->testNetwork ? $this->testNetwork->toArray($noStream) : $this->testNetwork;
         }
 
         if (null !== $this->workspaceId) {
@@ -107,6 +131,14 @@ class items extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['RuntimeStatus'])) {
+            $model->runtimeStatus = $map['RuntimeStatus'];
+        }
+
+        if (isset($map['TestNetwork'])) {
+            $model->testNetwork = testNetwork::fromMap($map['TestNetwork']);
         }
 
         if (isset($map['WorkspaceId'])) {

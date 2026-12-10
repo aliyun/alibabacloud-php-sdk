@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\ATS\V20261111\Models\GetSessionResponseBody\data;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetSessionResponseBody\data\requestedRun\businessTaskRefs;
+use AlibabaCloud\SDK\ATS\V20261111\Models\GetSessionResponseBody\data\requestedRun\resolvedScopes;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetSessionResponseBody\data\requestedRun\taskRefs;
 
 class requestedRun extends Model
@@ -26,6 +27,11 @@ class requestedRun extends Model
     public $outcome;
 
     /**
+     * @var resolvedScopes[]
+     */
+    public $resolvedScopes;
+
+    /**
      * @var string
      */
     public $runId;
@@ -43,6 +49,7 @@ class requestedRun extends Model
         'businessTaskRefs' => 'BusinessTaskRefs',
         'lastSequence' => 'LastSequence',
         'outcome' => 'Outcome',
+        'resolvedScopes' => 'ResolvedScopes',
         'runId' => 'RunId',
         'status' => 'Status',
         'taskRefs' => 'TaskRefs',
@@ -52,6 +59,9 @@ class requestedRun extends Model
     {
         if (\is_array($this->businessTaskRefs)) {
             Model::validateArray($this->businessTaskRefs);
+        }
+        if (\is_array($this->resolvedScopes)) {
+            Model::validateArray($this->resolvedScopes);
         }
         if (\is_array($this->taskRefs)) {
             Model::validateArray($this->taskRefs);
@@ -79,6 +89,17 @@ class requestedRun extends Model
 
         if (null !== $this->outcome) {
             $res['Outcome'] = $this->outcome;
+        }
+
+        if (null !== $this->resolvedScopes) {
+            if (\is_array($this->resolvedScopes)) {
+                $res['ResolvedScopes'] = [];
+                $n1 = 0;
+                foreach ($this->resolvedScopes as $item1) {
+                    $res['ResolvedScopes'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->runId) {
@@ -128,6 +149,17 @@ class requestedRun extends Model
 
         if (isset($map['Outcome'])) {
             $model->outcome = $map['Outcome'];
+        }
+
+        if (isset($map['ResolvedScopes'])) {
+            if (!empty($map['ResolvedScopes'])) {
+                $model->resolvedScopes = [];
+                $n1 = 0;
+                foreach ($map['ResolvedScopes'] as $item1) {
+                    $model->resolvedScopes[$n1] = resolvedScopes::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['RunId'])) {

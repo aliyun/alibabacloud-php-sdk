@@ -16,6 +16,11 @@ class accessConfigs extends Model
     /**
      * @var string
      */
+    public $configId;
+
+    /**
+     * @var string
+     */
     public $environment;
 
     /**
@@ -37,13 +42,38 @@ class accessConfigs extends Model
      * @var string
      */
     public $name;
+
+    /**
+     * @var int
+     */
+    public $revision;
+
+    /**
+     * @var string
+     */
+    public $targetId;
+
+    /**
+     * @var string
+     */
+    public $targetName;
+
+    /**
+     * @var string
+     */
+    public $targetType;
     protected $_name = [
         'authType' => 'AuthType',
+        'configId' => 'ConfigId',
         'environment' => 'Environment',
         'hasCredentialRefs' => 'HasCredentialRefs',
         'key' => 'Key',
         'method' => 'Method',
         'name' => 'Name',
+        'revision' => 'Revision',
+        'targetId' => 'TargetId',
+        'targetName' => 'TargetName',
+        'targetType' => 'TargetType',
     ];
 
     public function validate()
@@ -56,6 +86,10 @@ class accessConfigs extends Model
         $res = [];
         if (null !== $this->authType) {
             $res['AuthType'] = $this->authType;
+        }
+
+        if (null !== $this->configId) {
+            $res['ConfigId'] = $this->configId;
         }
 
         if (null !== $this->environment) {
@@ -78,6 +112,22 @@ class accessConfigs extends Model
             $res['Name'] = $this->name;
         }
 
+        if (null !== $this->revision) {
+            $res['Revision'] = $this->revision;
+        }
+
+        if (null !== $this->targetId) {
+            $res['TargetId'] = $this->targetId;
+        }
+
+        if (null !== $this->targetName) {
+            $res['TargetName'] = $this->targetName;
+        }
+
+        if (null !== $this->targetType) {
+            $res['TargetType'] = $this->targetType;
+        }
+
         return $res;
     }
 
@@ -91,6 +141,10 @@ class accessConfigs extends Model
         $model = new self();
         if (isset($map['AuthType'])) {
             $model->authType = $map['AuthType'];
+        }
+
+        if (isset($map['ConfigId'])) {
+            $model->configId = $map['ConfigId'];
         }
 
         if (isset($map['Environment'])) {
@@ -111,6 +165,22 @@ class accessConfigs extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['Revision'])) {
+            $model->revision = $map['Revision'];
+        }
+
+        if (isset($map['TargetId'])) {
+            $model->targetId = $map['TargetId'];
+        }
+
+        if (isset($map['TargetName'])) {
+            $model->targetName = $map['TargetName'];
+        }
+
+        if (isset($map['TargetType'])) {
+            $model->targetType = $map['TargetType'];
         }
 
         return $model;

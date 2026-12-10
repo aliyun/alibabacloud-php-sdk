@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class GetTestObjectShrinkRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $includeOverviewMetrics;
+
+    /**
      * @var string
      */
     public $testObjectRefShrink;
@@ -18,6 +23,7 @@ class GetTestObjectShrinkRequest extends Model
      */
     public $workspaceId;
     protected $_name = [
+        'includeOverviewMetrics' => 'IncludeOverviewMetrics',
         'testObjectRefShrink' => 'TestObjectRef',
         'workspaceId' => 'WorkspaceId',
     ];
@@ -30,6 +36,10 @@ class GetTestObjectShrinkRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->includeOverviewMetrics) {
+            $res['IncludeOverviewMetrics'] = $this->includeOverviewMetrics;
+        }
+
         if (null !== $this->testObjectRefShrink) {
             $res['TestObjectRef'] = $this->testObjectRefShrink;
         }
@@ -49,6 +59,10 @@ class GetTestObjectShrinkRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['IncludeOverviewMetrics'])) {
+            $model->includeOverviewMetrics = $map['IncludeOverviewMetrics'];
+        }
+
         if (isset($map['TestObjectRef'])) {
             $model->testObjectRefShrink = $map['TestObjectRef'];
         }

@@ -7,8 +7,10 @@ namespace AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectResponseBody;
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectResponseBody\data\accessConfigs;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectResponseBody\data\capabilities;
+use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectResponseBody\data\coverage;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectResponseBody\data\executionTargetRef;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectResponseBody\data\knowledgeRefs;
+use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectResponseBody\data\latestTest;
 use AlibabaCloud\SDK\ATS\V20261111\Models\GetTestObjectResponseBody\data\testObjectRef;
 
 class data extends Model
@@ -22,6 +24,11 @@ class data extends Model
      * @var capabilities
      */
     public $capabilities;
+
+    /**
+     * @var coverage
+     */
+    public $coverage;
 
     /**
      * @var string
@@ -39,9 +46,19 @@ class data extends Model
     public $executionTargetRef;
 
     /**
+     * @var int
+     */
+    public $featureCatalogRevision;
+
+    /**
      * @var knowledgeRefs[]
      */
     public $knowledgeRefs;
+
+    /**
+     * @var latestTest
+     */
+    public $latestTest;
 
     /**
      * @var string
@@ -57,22 +74,19 @@ class data extends Model
      * @var testObjectRef
      */
     public $testObjectRef;
-
-    /**
-     * @var mixed[]
-     */
-    public $testScope;
     protected $_name = [
         'accessConfigs' => 'AccessConfigs',
         'capabilities' => 'Capabilities',
+        'coverage' => 'Coverage',
         'description' => 'Description',
         'digest' => 'Digest',
         'executionTargetRef' => 'ExecutionTargetRef',
+        'featureCatalogRevision' => 'FeatureCatalogRevision',
         'knowledgeRefs' => 'KnowledgeRefs',
+        'latestTest' => 'LatestTest',
         'name' => 'Name',
         'revision' => 'Revision',
         'testObjectRef' => 'TestObjectRef',
-        'testScope' => 'TestScope',
     ];
 
     public function validate()
@@ -83,17 +97,20 @@ class data extends Model
         if (null !== $this->capabilities) {
             $this->capabilities->validate();
         }
+        if (null !== $this->coverage) {
+            $this->coverage->validate();
+        }
         if (null !== $this->executionTargetRef) {
             $this->executionTargetRef->validate();
         }
         if (\is_array($this->knowledgeRefs)) {
             Model::validateArray($this->knowledgeRefs);
         }
+        if (null !== $this->latestTest) {
+            $this->latestTest->validate();
+        }
         if (null !== $this->testObjectRef) {
             $this->testObjectRef->validate();
-        }
-        if (\is_array($this->testScope)) {
-            Model::validateArray($this->testScope);
         }
         parent::validate();
     }
@@ -116,6 +133,10 @@ class data extends Model
             $res['Capabilities'] = null !== $this->capabilities ? $this->capabilities->toArray($noStream) : $this->capabilities;
         }
 
+        if (null !== $this->coverage) {
+            $res['Coverage'] = null !== $this->coverage ? $this->coverage->toArray($noStream) : $this->coverage;
+        }
+
         if (null !== $this->description) {
             $res['Description'] = $this->description;
         }
@@ -126,6 +147,10 @@ class data extends Model
 
         if (null !== $this->executionTargetRef) {
             $res['ExecutionTargetRef'] = null !== $this->executionTargetRef ? $this->executionTargetRef->toArray($noStream) : $this->executionTargetRef;
+        }
+
+        if (null !== $this->featureCatalogRevision) {
+            $res['FeatureCatalogRevision'] = $this->featureCatalogRevision;
         }
 
         if (null !== $this->knowledgeRefs) {
@@ -139,6 +164,10 @@ class data extends Model
             }
         }
 
+        if (null !== $this->latestTest) {
+            $res['LatestTest'] = null !== $this->latestTest ? $this->latestTest->toArray($noStream) : $this->latestTest;
+        }
+
         if (null !== $this->name) {
             $res['Name'] = $this->name;
         }
@@ -149,15 +178,6 @@ class data extends Model
 
         if (null !== $this->testObjectRef) {
             $res['TestObjectRef'] = null !== $this->testObjectRef ? $this->testObjectRef->toArray($noStream) : $this->testObjectRef;
-        }
-
-        if (null !== $this->testScope) {
-            if (\is_array($this->testScope)) {
-                $res['TestScope'] = [];
-                foreach ($this->testScope as $key1 => $value1) {
-                    $res['TestScope'][$key1] = $value1;
-                }
-            }
         }
 
         return $res;
@@ -186,6 +206,10 @@ class data extends Model
             $model->capabilities = capabilities::fromMap($map['Capabilities']);
         }
 
+        if (isset($map['Coverage'])) {
+            $model->coverage = coverage::fromMap($map['Coverage']);
+        }
+
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
         }
@@ -196,6 +220,10 @@ class data extends Model
 
         if (isset($map['ExecutionTargetRef'])) {
             $model->executionTargetRef = executionTargetRef::fromMap($map['ExecutionTargetRef']);
+        }
+
+        if (isset($map['FeatureCatalogRevision'])) {
+            $model->featureCatalogRevision = $map['FeatureCatalogRevision'];
         }
 
         if (isset($map['KnowledgeRefs'])) {
@@ -209,6 +237,10 @@ class data extends Model
             }
         }
 
+        if (isset($map['LatestTest'])) {
+            $model->latestTest = latestTest::fromMap($map['LatestTest']);
+        }
+
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
         }
@@ -219,15 +251,6 @@ class data extends Model
 
         if (isset($map['TestObjectRef'])) {
             $model->testObjectRef = testObjectRef::fromMap($map['TestObjectRef']);
-        }
-
-        if (isset($map['TestScope'])) {
-            if (!empty($map['TestScope'])) {
-                $model->testScope = [];
-                foreach ($map['TestScope'] as $key1 => $value1) {
-                    $model->testScope[$key1] = $value1;
-                }
-            }
         }
 
         return $model;
