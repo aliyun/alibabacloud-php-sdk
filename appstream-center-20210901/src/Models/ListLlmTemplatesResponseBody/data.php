@@ -85,6 +85,11 @@ class data extends Model
      * @var int
      */
     public $routePolicyCount;
+
+    /**
+     * @var string
+     */
+    public $status;
     protected $_name = [
         'config' => 'Config',
         'creditMultiplier' => 'CreditMultiplier',
@@ -101,6 +106,7 @@ class data extends Model
         'publishedTime' => 'PublishedTime',
         'refScope' => 'RefScope',
         'routePolicyCount' => 'RoutePolicyCount',
+        'status' => 'Status',
     ];
 
     public function validate()
@@ -205,6 +211,10 @@ class data extends Model
             $res['RoutePolicyCount'] = $this->routePolicyCount;
         }
 
+        if (null !== $this->status) {
+            $res['Status'] = $this->status;
+        }
+
         return $res;
     }
 
@@ -293,6 +303,10 @@ class data extends Model
 
         if (isset($map['RoutePolicyCount'])) {
             $model->routePolicyCount = $map['RoutePolicyCount'];
+        }
+
+        if (isset($map['Status'])) {
+            $model->status = $map['Status'];
         }
 
         return $model;

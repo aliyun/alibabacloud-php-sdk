@@ -47,6 +47,11 @@ class ListModelProviderTemplatesShrinkRequest extends Model
      * @var string
      */
     public $providerTemplateIdsShrink;
+
+    /**
+     * @var string[]
+     */
+    public $providerTypes;
     protected $_name = [
         'agentPlatform' => 'AgentPlatform',
         'agentProvider' => 'AgentProvider',
@@ -56,10 +61,14 @@ class ListModelProviderTemplatesShrinkRequest extends Model
         'pageSize' => 'PageSize',
         'providerName' => 'ProviderName',
         'providerTemplateIdsShrink' => 'ProviderTemplateIds',
+        'providerTypes' => 'ProviderTypes',
     ];
 
     public function validate()
     {
+        if (\is_array($this->providerTypes)) {
+            Model::validateArray($this->providerTypes);
+        }
         parent::validate();
     }
 
@@ -96,6 +105,17 @@ class ListModelProviderTemplatesShrinkRequest extends Model
 
         if (null !== $this->providerTemplateIdsShrink) {
             $res['ProviderTemplateIds'] = $this->providerTemplateIdsShrink;
+        }
+
+        if (null !== $this->providerTypes) {
+            if (\is_array($this->providerTypes)) {
+                $res['ProviderTypes'] = [];
+                $n1 = 0;
+                foreach ($this->providerTypes as $item1) {
+                    $res['ProviderTypes'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         return $res;
@@ -139,6 +159,17 @@ class ListModelProviderTemplatesShrinkRequest extends Model
 
         if (isset($map['ProviderTemplateIds'])) {
             $model->providerTemplateIdsShrink = $map['ProviderTemplateIds'];
+        }
+
+        if (isset($map['ProviderTypes'])) {
+            if (!empty($map['ProviderTypes'])) {
+                $model->providerTypes = [];
+                $n1 = 0;
+                foreach ($map['ProviderTypes'] as $item1) {
+                    $model->providerTypes[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         return $model;

@@ -12,6 +12,11 @@ use AlibabaCloud\SDK\Appstreamcenter\V20210901\Models\ListModelProviderLlmCodesR
 class llmInfoList extends Model
 {
     /**
+     * @var string[]
+     */
+    public $capabilities;
+
+    /**
      * @var creditMultiplier
      */
     public $creditMultiplier;
@@ -76,6 +81,7 @@ class llmInfoList extends Model
      */
     public $riskType;
     protected $_name = [
+        'capabilities' => 'Capabilities',
         'creditMultiplier' => 'CreditMultiplier',
         'description' => 'Description',
         'features' => 'Features',
@@ -93,6 +99,9 @@ class llmInfoList extends Model
 
     public function validate()
     {
+        if (\is_array($this->capabilities)) {
+            Model::validateArray($this->capabilities);
+        }
         if (null !== $this->creditMultiplier) {
             $this->creditMultiplier->validate();
         }
@@ -114,6 +123,17 @@ class llmInfoList extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->capabilities) {
+            if (\is_array($this->capabilities)) {
+                $res['Capabilities'] = [];
+                $n1 = 0;
+                foreach ($this->capabilities as $item1) {
+                    $res['Capabilities'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->creditMultiplier) {
             $res['CreditMultiplier'] = null !== $this->creditMultiplier ? $this->creditMultiplier->toArray($noStream) : $this->creditMultiplier;
         }
@@ -196,6 +216,17 @@ class llmInfoList extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['Capabilities'])) {
+            if (!empty($map['Capabilities'])) {
+                $model->capabilities = [];
+                $n1 = 0;
+                foreach ($map['Capabilities'] as $item1) {
+                    $model->capabilities[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['CreditMultiplier'])) {
             $model->creditMultiplier = creditMultiplier::fromMap($map['CreditMultiplier']);
         }

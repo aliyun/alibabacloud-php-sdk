@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Appstreamcenter\V20210901\Models\ListModelProviderTemplatesResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Appstreamcenter\V20210901\Models\ListModelProviderTemplatesResponseBody\data\modelTemplates;
 
 class data extends Model
 {
@@ -22,6 +23,16 @@ class data extends Model
      * @var bool
      */
     public $enableWuyingProxy;
+
+    /**
+     * @var int
+     */
+    public $modelCount;
+
+    /**
+     * @var modelTemplates[]
+     */
+    public $modelTemplates;
 
     /**
      * @var string
@@ -44,6 +55,11 @@ class data extends Model
     public $providerType;
 
     /**
+     * @var bool
+     */
+    public $supportConnectionTest;
+
+    /**
      * @var string
      */
     public $wuyingProviderKey;
@@ -51,15 +67,21 @@ class data extends Model
         'config' => 'Config',
         'description' => 'Description',
         'enableWuyingProxy' => 'EnableWuyingProxy',
+        'modelCount' => 'ModelCount',
+        'modelTemplates' => 'ModelTemplates',
         'name' => 'Name',
         'providerName' => 'ProviderName',
         'providerTemplateId' => 'ProviderTemplateId',
         'providerType' => 'ProviderType',
+        'supportConnectionTest' => 'SupportConnectionTest',
         'wuyingProviderKey' => 'WuyingProviderKey',
     ];
 
     public function validate()
     {
+        if (\is_array($this->modelTemplates)) {
+            Model::validateArray($this->modelTemplates);
+        }
         parent::validate();
     }
 
@@ -78,6 +100,21 @@ class data extends Model
             $res['EnableWuyingProxy'] = $this->enableWuyingProxy;
         }
 
+        if (null !== $this->modelCount) {
+            $res['ModelCount'] = $this->modelCount;
+        }
+
+        if (null !== $this->modelTemplates) {
+            if (\is_array($this->modelTemplates)) {
+                $res['ModelTemplates'] = [];
+                $n1 = 0;
+                foreach ($this->modelTemplates as $item1) {
+                    $res['ModelTemplates'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->name) {
             $res['Name'] = $this->name;
         }
@@ -92,6 +129,10 @@ class data extends Model
 
         if (null !== $this->providerType) {
             $res['ProviderType'] = $this->providerType;
+        }
+
+        if (null !== $this->supportConnectionTest) {
+            $res['SupportConnectionTest'] = $this->supportConnectionTest;
         }
 
         if (null !== $this->wuyingProviderKey) {
@@ -121,6 +162,21 @@ class data extends Model
             $model->enableWuyingProxy = $map['EnableWuyingProxy'];
         }
 
+        if (isset($map['ModelCount'])) {
+            $model->modelCount = $map['ModelCount'];
+        }
+
+        if (isset($map['ModelTemplates'])) {
+            if (!empty($map['ModelTemplates'])) {
+                $model->modelTemplates = [];
+                $n1 = 0;
+                foreach ($map['ModelTemplates'] as $item1) {
+                    $model->modelTemplates[$n1] = modelTemplates::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
         }
@@ -135,6 +191,10 @@ class data extends Model
 
         if (isset($map['ProviderType'])) {
             $model->providerType = $map['ProviderType'];
+        }
+
+        if (isset($map['SupportConnectionTest'])) {
+            $model->supportConnectionTest = $map['SupportConnectionTest'];
         }
 
         if (isset($map['WuyingProviderKey'])) {

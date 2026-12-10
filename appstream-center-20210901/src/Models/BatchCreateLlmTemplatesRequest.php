@@ -22,10 +22,16 @@ class BatchCreateLlmTemplatesRequest extends Model
     /**
      * @var string
      */
+    public $providerName;
+
+    /**
+     * @var string
+     */
     public $providerTemplateId;
     protected $_name = [
         'llmTemplateItems' => 'LlmTemplateItems',
         'modelTemplateId' => 'ModelTemplateId',
+        'providerName' => 'ProviderName',
         'providerTemplateId' => 'ProviderTemplateId',
     ];
 
@@ -53,6 +59,10 @@ class BatchCreateLlmTemplatesRequest extends Model
 
         if (null !== $this->modelTemplateId) {
             $res['ModelTemplateId'] = $this->modelTemplateId;
+        }
+
+        if (null !== $this->providerName) {
+            $res['ProviderName'] = $this->providerName;
         }
 
         if (null !== $this->providerTemplateId) {
@@ -83,6 +93,10 @@ class BatchCreateLlmTemplatesRequest extends Model
 
         if (isset($map['ModelTemplateId'])) {
             $model->modelTemplateId = $map['ModelTemplateId'];
+        }
+
+        if (isset($map['ProviderName'])) {
+            $model->providerName = $map['ProviderName'];
         }
 
         if (isset($map['ProviderTemplateId'])) {

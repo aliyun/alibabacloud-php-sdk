@@ -39,6 +39,16 @@ class ListModelTemplatesShrinkRequest extends Model
     public $hasModel;
 
     /**
+     * @var bool
+     */
+    public $includeSystemDefaultGroup;
+
+    /**
+     * @var string
+     */
+    public $language;
+
+    /**
      * @var string
      */
     public $modelTemplateIdListShrink;
@@ -74,6 +84,8 @@ class ListModelTemplatesShrinkRequest extends Model
         'agentProviderList' => 'AgentProviderList',
         'bizType' => 'BizType',
         'hasModel' => 'HasModel',
+        'includeSystemDefaultGroup' => 'IncludeSystemDefaultGroup',
+        'language' => 'Language',
         'modelTemplateIdListShrink' => 'ModelTemplateIdList',
         'name' => 'Name',
         'pageNumber' => 'PageNumber',
@@ -132,6 +144,14 @@ class ListModelTemplatesShrinkRequest extends Model
 
         if (null !== $this->hasModel) {
             $res['HasModel'] = $this->hasModel;
+        }
+
+        if (null !== $this->includeSystemDefaultGroup) {
+            $res['IncludeSystemDefaultGroup'] = $this->includeSystemDefaultGroup;
+        }
+
+        if (null !== $this->language) {
+            $res['Language'] = $this->language;
         }
 
         if (null !== $this->modelTemplateIdListShrink) {
@@ -205,6 +225,14 @@ class ListModelTemplatesShrinkRequest extends Model
 
         if (isset($map['HasModel'])) {
             $model->hasModel = $map['HasModel'];
+        }
+
+        if (isset($map['IncludeSystemDefaultGroup'])) {
+            $model->includeSystemDefaultGroup = $map['IncludeSystemDefaultGroup'];
+        }
+
+        if (isset($map['Language'])) {
+            $model->language = $map['Language'];
         }
 
         if (isset($map['ModelTemplateIdList'])) {

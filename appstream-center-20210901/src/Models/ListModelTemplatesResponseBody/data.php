@@ -54,6 +54,11 @@ class data extends Model
     public $refScope;
 
     /**
+     * @var string
+     */
+    public $source;
+
+    /**
      * @var int
      */
     public $userCount;
@@ -72,6 +77,7 @@ class data extends Model
         'modelTemplateId' => 'ModelTemplateId',
         'name' => 'Name',
         'refScope' => 'RefScope',
+        'source' => 'Source',
         'userCount' => 'UserCount',
         'userGroupCount' => 'UserGroupCount',
     ];
@@ -118,6 +124,10 @@ class data extends Model
 
         if (null !== $this->refScope) {
             $res['RefScope'] = $this->refScope;
+        }
+
+        if (null !== $this->source) {
+            $res['Source'] = $this->source;
         }
 
         if (null !== $this->userCount) {
@@ -173,6 +183,10 @@ class data extends Model
 
         if (isset($map['RefScope'])) {
             $model->refScope = $map['RefScope'];
+        }
+
+        if (isset($map['Source'])) {
+            $model->source = $map['Source'];
         }
 
         if (isset($map['UserCount'])) {

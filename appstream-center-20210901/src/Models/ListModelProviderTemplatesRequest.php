@@ -47,6 +47,11 @@ class ListModelProviderTemplatesRequest extends Model
      * @var string[]
      */
     public $providerTemplateIds;
+
+    /**
+     * @var string[]
+     */
+    public $providerTypes;
     protected $_name = [
         'agentPlatform' => 'AgentPlatform',
         'agentProvider' => 'AgentProvider',
@@ -56,12 +61,16 @@ class ListModelProviderTemplatesRequest extends Model
         'pageSize' => 'PageSize',
         'providerName' => 'ProviderName',
         'providerTemplateIds' => 'ProviderTemplateIds',
+        'providerTypes' => 'ProviderTypes',
     ];
 
     public function validate()
     {
         if (\is_array($this->providerTemplateIds)) {
             Model::validateArray($this->providerTemplateIds);
+        }
+        if (\is_array($this->providerTypes)) {
+            Model::validateArray($this->providerTypes);
         }
         parent::validate();
     }
@@ -103,6 +112,17 @@ class ListModelProviderTemplatesRequest extends Model
                 $n1 = 0;
                 foreach ($this->providerTemplateIds as $item1) {
                     $res['ProviderTemplateIds'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->providerTypes) {
+            if (\is_array($this->providerTypes)) {
+                $res['ProviderTypes'] = [];
+                $n1 = 0;
+                foreach ($this->providerTypes as $item1) {
+                    $res['ProviderTypes'][$n1] = $item1;
                     ++$n1;
                 }
             }
@@ -153,6 +173,17 @@ class ListModelProviderTemplatesRequest extends Model
                 $n1 = 0;
                 foreach ($map['ProviderTemplateIds'] as $item1) {
                     $model->providerTemplateIds[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['ProviderTypes'])) {
+            if (!empty($map['ProviderTypes'])) {
+                $model->providerTypes = [];
+                $n1 = 0;
+                foreach ($map['ProviderTypes'] as $item1) {
+                    $model->providerTypes[$n1] = $item1;
                     ++$n1;
                 }
             }

@@ -26,11 +26,17 @@ class ListModelProviderEndpointsRequest extends Model
     /**
      * @var string
      */
+    public $language;
+
+    /**
+     * @var string
+     */
     public $providerName;
     protected $_name = [
         'agentPlatform' => 'AgentPlatform',
         'agentProvider' => 'AgentProvider',
         'bizType' => 'BizType',
+        'language' => 'Language',
         'providerName' => 'ProviderName',
     ];
 
@@ -52,6 +58,10 @@ class ListModelProviderEndpointsRequest extends Model
 
         if (null !== $this->bizType) {
             $res['BizType'] = $this->bizType;
+        }
+
+        if (null !== $this->language) {
+            $res['Language'] = $this->language;
         }
 
         if (null !== $this->providerName) {
@@ -79,6 +89,10 @@ class ListModelProviderEndpointsRequest extends Model
 
         if (isset($map['BizType'])) {
             $model->bizType = $map['BizType'];
+        }
+
+        if (isset($map['Language'])) {
+            $model->language = $map['Language'];
         }
 
         if (isset($map['ProviderName'])) {

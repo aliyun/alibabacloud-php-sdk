@@ -12,8 +12,14 @@ class DeleteLlmTemplateRequest extends Model
      * @var string
      */
     public $llmTemplateId;
+
+    /**
+     * @var string
+     */
+    public $modelTemplateId;
     protected $_name = [
         'llmTemplateId' => 'LlmTemplateId',
+        'modelTemplateId' => 'ModelTemplateId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DeleteLlmTemplateRequest extends Model
         $res = [];
         if (null !== $this->llmTemplateId) {
             $res['LlmTemplateId'] = $this->llmTemplateId;
+        }
+
+        if (null !== $this->modelTemplateId) {
+            $res['ModelTemplateId'] = $this->modelTemplateId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DeleteLlmTemplateRequest extends Model
         $model = new self();
         if (isset($map['LlmTemplateId'])) {
             $model->llmTemplateId = $map['LlmTemplateId'];
+        }
+
+        if (isset($map['ModelTemplateId'])) {
+            $model->modelTemplateId = $map['ModelTemplateId'];
         }
 
         return $model;
