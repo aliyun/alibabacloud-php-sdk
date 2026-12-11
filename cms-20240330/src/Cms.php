@@ -12202,7 +12202,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the list of cached event tag values.
+     * Queries a list of cached event tag values.
      *
      * @param request - ListEventLabelCacheValuesRequest
      * @param headers - map
@@ -12256,7 +12256,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the list of cached event tag values.
+     * Queries a list of cached event tag values.
      *
      * @param request - ListEventLabelCacheValuesRequest
      *
@@ -12275,10 +12275,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the incident list.
+     * Queries the list of incidents.
      *
      * @remarks
-     * Queries the incident list.
+     * Queries the list of incidents.
      *
      * @param request - ListIncidentsRequest
      * @param headers - map
@@ -12408,10 +12408,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the incident list.
+     * Queries the list of incidents.
      *
      * @remarks
-     * Queries the incident list.
+     * Queries the list of incidents.
      *
      * @param request - ListIncidentsRequest
      *
@@ -14527,7 +14527,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries event transformers.
+     * Queries event processing flows.
      *
      * @param request - ListTransformersRequest
      * @param headers - map
@@ -14597,7 +14597,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries event transformers.
+     * Queries event processing flows.
      *
      * @param request - ListTransformersRequest
      *
