@@ -114,6 +114,11 @@ class certificateOrderList extends Model
     public $orgName;
 
     /**
+     * @var int
+     */
+    public $ownerUserId;
+
+    /**
      * @var string
      */
     public $partnerOrderId;
@@ -209,6 +214,7 @@ class certificateOrderList extends Model
         'name' => 'Name',
         'orderId' => 'OrderId',
         'orgName' => 'OrgName',
+        'ownerUserId' => 'OwnerUserId',
         'partnerOrderId' => 'PartnerOrderId',
         'productCode' => 'ProductCode',
         'productName' => 'ProductName',
@@ -316,6 +322,10 @@ class certificateOrderList extends Model
 
         if (null !== $this->orgName) {
             $res['OrgName'] = $this->orgName;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         if (null !== $this->partnerOrderId) {
@@ -471,6 +481,10 @@ class certificateOrderList extends Model
 
         if (isset($map['OrgName'])) {
             $model->orgName = $map['OrgName'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         if (isset($map['PartnerOrderId'])) {

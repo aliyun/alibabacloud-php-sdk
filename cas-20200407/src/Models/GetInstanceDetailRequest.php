@@ -12,8 +12,14 @@ class GetInstanceDetailRequest extends Model
      * @var string
      */
     public $instanceId;
+
+    /**
+     * @var int
+     */
+    public $ownerUserId;
     protected $_name = [
         'instanceId' => 'InstanceId',
+        'ownerUserId' => 'OwnerUserId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class GetInstanceDetailRequest extends Model
         $res = [];
         if (null !== $this->instanceId) {
             $res['InstanceId'] = $this->instanceId;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class GetInstanceDetailRequest extends Model
         $model = new self();
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         return $model;

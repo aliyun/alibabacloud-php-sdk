@@ -131,6 +131,10 @@ use AlibabaCloud\SDK\Cas\V20200407\Models\ListTagResourcesRequest;
 use AlibabaCloud\SDK\Cas\V20200407\Models\ListTagResourcesResponse;
 use AlibabaCloud\SDK\Cas\V20200407\Models\ListTrusteeOrderRequest;
 use AlibabaCloud\SDK\Cas\V20200407\Models\ListTrusteeOrderResponse;
+use AlibabaCloud\SDK\Cas\V20200407\Models\ListUploadInstanceCertificatesRequest;
+use AlibabaCloud\SDK\Cas\V20200407\Models\ListUploadInstanceCertificatesResponse;
+use AlibabaCloud\SDK\Cas\V20200407\Models\ListUploadInstancesRequest;
+use AlibabaCloud\SDK\Cas\V20200407\Models\ListUploadInstancesResponse;
 use AlibabaCloud\SDK\Cas\V20200407\Models\ListUserCertificateOrderRequest;
 use AlibabaCloud\SDK\Cas\V20200407\Models\ListUserCertificateOrderResponse;
 use AlibabaCloud\SDK\Cas\V20200407\Models\ListWarehouseRequest;
@@ -168,6 +172,8 @@ use AlibabaCloud\SDK\Cas\V20200407\Models\UpdateDeploymentJobStatusRequest;
 use AlibabaCloud\SDK\Cas\V20200407\Models\UpdateDeploymentJobStatusResponse;
 use AlibabaCloud\SDK\Cas\V20200407\Models\UpdateInstanceRequest;
 use AlibabaCloud\SDK\Cas\V20200407\Models\UpdateInstanceResponse;
+use AlibabaCloud\SDK\Cas\V20200407\Models\UpdateUploadInstanceTrusteeRequest;
+use AlibabaCloud\SDK\Cas\V20200407\Models\UpdateUploadInstanceTrusteeResponse;
 use AlibabaCloud\SDK\Cas\V20200407\Models\UpdateWorkerResourceStatusRequest;
 use AlibabaCloud\SDK\Cas\V20200407\Models\UpdateWorkerResourceStatusResponse;
 use AlibabaCloud\SDK\Cas\V20200407\Models\UploadCsrRequest;
@@ -278,7 +284,7 @@ class Cas extends OpenApiClient
      * Adds an authorized access key.
      *
      * @remarks
-     * The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+     * The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
      *
      * @param request - AddCloudAccessRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -328,7 +334,7 @@ class Cas extends OpenApiClient
      * Adds an authorized access key.
      *
      * @remarks
-     * The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+     * The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
      *
      * @param request - AddCloudAccessRequest
      *
@@ -2027,10 +2033,10 @@ class Cas extends OpenApiClient
      * Deletes an instance.
      *
      * @remarks
-     * This operation queries the status information of a private certificate authority (CA) instance that you purchased from the SSL Certificate Service console by using the instance ID. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
-     * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-     * ## QPS limit
-     * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable rate.
+     * This operation queries the status information of a private CA instance that you purchased through the SSL Certificates Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+     * Before you call this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limits
+     * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable rate.
      *
      * @param request - DeleteInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2076,10 +2082,10 @@ class Cas extends OpenApiClient
      * Deletes an instance.
      *
      * @remarks
-     * This operation queries the status information of a private certificate authority (CA) instance that you purchased from the SSL Certificate Service console by using the instance ID. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
-     * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-     * ## QPS limit
-     * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable rate.
+     * This operation queries the status information of a private CA instance that you purchased through the SSL Certificates Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+     * Before you call this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limits
+     * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable rate.
      *
      * @param request - DeleteInstanceRequest
      *
@@ -2896,10 +2902,10 @@ class Cas extends OpenApiClient
     }
 
     /**
-     * Queries the details of a certificate. The certificate content and private key content are not returned.
+     * Queries the details of a certificate. The certificate content and private key are not returned.
      *
      * @remarks
-     * The per-user queries per second (QPS) limit for this operation is 100. If this limit is exceeded, the API calls are throttled, which may affect your business. Use this operation as appropriate.
+     * The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
      *
      * @param request - GetCertificateDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2938,10 +2944,10 @@ class Cas extends OpenApiClient
     }
 
     /**
-     * Queries the details of a certificate. The certificate content and private key content are not returned.
+     * Queries the details of a certificate. The certificate content and private key are not returned.
      *
      * @remarks
-     * The per-user queries per second (QPS) limit for this operation is 100. If this limit is exceeded, the API calls are throttled, which may affect your business. Use this operation as appropriate.
+     * The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
      *
      * @param request - GetCertificateDetailRequest
      *
@@ -3203,10 +3209,10 @@ class Cas extends OpenApiClient
      * Queries the details of an instance.
      *
      * @remarks
-     * Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
-     * Before you invoke this operation, you must purchase a private CA through the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-     * ## QPS limit
-     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+     * Queries the status information of a private certificate authority (CA) instance purchased through the SSL Certificate Service console based on the instance ID. The information includes the instance status, the total number of certificates, and the number of issued certificates.
+     * Before you invoke this operation, you must purchase a private CA in the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limits
+     * The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
      *
      * @param request - GetInstanceDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3224,6 +3230,10 @@ class Cas extends OpenApiClient
         $query = [];
         if (null !== $request->instanceId) {
             @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->ownerUserId) {
+            @$query['OwnerUserId'] = $request->ownerUserId;
         }
 
         $req = new OpenApiRequest([
@@ -3248,10 +3258,10 @@ class Cas extends OpenApiClient
      * Queries the details of an instance.
      *
      * @remarks
-     * Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
-     * Before you invoke this operation, you must purchase a private CA through the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-     * ## QPS limit
-     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+     * Queries the status information of a private certificate authority (CA) instance purchased through the SSL Certificate Service console based on the instance ID. The information includes the instance status, the total number of certificates, and the number of issued certificates.
+     * Before you invoke this operation, you must purchase a private CA in the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limits
+     * The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
      *
      * @param request - GetInstanceDetailRequest
      *
@@ -3269,7 +3279,7 @@ class Cas extends OpenApiClient
     }
 
     /**
-     * Queries the summary statistics of Certificate Management Service instances, such as certificate counts by status.
+     * Queries instance statistics.
      *
      * @param request - GetInstanceSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3308,7 +3318,7 @@ class Cas extends OpenApiClient
     }
 
     /**
-     * Queries the summary statistics of Certificate Management Service instances, such as certificate counts by status.
+     * Queries instance statistics.
      *
      * @param request - GetInstanceSummaryRequest
      *
@@ -3531,10 +3541,10 @@ class Cas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a certificate, including basic information and public/private key content. You can use this operation to download the certificate content and private key.
+     * Retrieves the details of a certificate, including basic information and public and private key content. You can use this operation to download the certificate content and the private key.
      *
      * @remarks
-     * The China single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.
+     * The queries per second (QPS) limit per user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
      *
      * @param request - GetUserCertificateDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3577,10 +3587,10 @@ class Cas extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a certificate, including basic information and public/private key content. You can use this operation to download the certificate content and private key.
+     * Retrieves the details of a certificate, including basic information and public and private key content. You can use this operation to download the certificate content and the private key.
      *
      * @remarks
-     * The China single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.
+     * The queries per second (QPS) limit per user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
      *
      * @param request - GetUserCertificateDetailRequest
      *
@@ -3854,8 +3864,8 @@ class Cas extends OpenApiClient
      * Retrieves a list of certificates.
      *
      * @remarks
-     * Queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. For example, you can query the creation logs and status change logs of CA certificates.
-     * The per-user queries per second (QPS) limit for this operation is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
+     * This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. Examples include creation logs and status modification logs.
+     * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
      *
      * @param request - ListCertificatesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3921,8 +3931,8 @@ class Cas extends OpenApiClient
      * Retrieves a list of certificates.
      *
      * @remarks
-     * Queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. For example, you can query the creation logs and status change logs of CA certificates.
-     * The per-user queries per second (QPS) limit for this operation is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
+     * This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. Examples include creation logs and status modification logs.
+     * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
      *
      * @param request - ListCertificatesRequest
      *
@@ -4382,7 +4392,7 @@ class Cas extends OpenApiClient
     }
 
     /**
-     * Queries the certificates associated with a deployment task, such as the certificate instance ID, type, and name.
+     * Retrieves the basic information of certificates deployed to cloud services after a deployment task is created, such as the certificate instance ID, certificate type, and certificate name.
      *
      * @param request - ListDeploymentJobCertRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4421,7 +4431,7 @@ class Cas extends OpenApiClient
     }
 
     /**
-     * Queries the certificates associated with a deployment task, such as the certificate instance ID, type, and name.
+     * Retrieves the basic information of certificates deployed to cloud services after a deployment task is created, such as the certificate instance ID, certificate type, and certificate name.
      *
      * @param request - ListDeploymentJobCertRequest
      *
@@ -4496,13 +4506,13 @@ class Cas extends OpenApiClient
     }
 
     /**
-     * Queries the list of instances.
+     * Retrieves a list of instances.
      *
      * @remarks
-     * Queries the status information of private CA instances that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
-     * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-     * ## QPS limit
-     * The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
+     * Queries the status information of a private certificate authority (CA) instance that you purchased from the Certificate Management Service console by using the instance ID. The status information includes the instance status, the total number of certificates, and the number of issued certificates.
+     * Before you call this operation, you must purchase a private CA from the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limits
+     * You can call this operation up to 10 times per second per user. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Make API calls at a reasonable rate.
      *
      * @param request - ListInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4585,13 +4595,13 @@ class Cas extends OpenApiClient
     }
 
     /**
-     * Queries the list of instances.
+     * Retrieves a list of instances.
      *
      * @remarks
-     * Queries the status information of private CA instances that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
-     * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-     * ## QPS limit
-     * The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
+     * Queries the status information of a private certificate authority (CA) instance that you purchased from the Certificate Management Service console by using the instance ID. The status information includes the instance status, the total number of certificates, and the number of issued certificates.
+     * Before you call this operation, you must purchase a private CA from the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limits
+     * You can call this operation up to 10 times per second per user. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Make API calls at a reasonable rate.
      *
      * @param request - ListInstancesRequest
      *
@@ -4870,12 +4880,186 @@ class Cas extends OpenApiClient
     }
 
     /**
+     * Queries the list of certificates for an upload instance.
+     *
+     * @remarks
+     * This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+     * Before you invoke this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limits
+     * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API at a reasonable rate.
+     *
+     * @param request - ListUploadInstanceCertificatesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListUploadInstanceCertificatesResponse
+     *
+     * @param ListUploadInstanceCertificatesRequest $request
+     * @param RuntimeOptions                        $runtime
+     *
+     * @return ListUploadInstanceCertificatesResponse
+     */
+    public function listUploadInstanceCertificatesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->certificateStatus) {
+            @$query['CertificateStatus'] = $request->certificateStatus;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->resourceGroupId) {
+            @$query['ResourceGroupId'] = $request->resourceGroupId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListUploadInstanceCertificates',
+            'version' => '2020-04-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListUploadInstanceCertificatesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the list of certificates for an upload instance.
+     *
+     * @remarks
+     * This operation queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+     * Before you invoke this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limits
+     * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API at a reasonable rate.
+     *
+     * @param request - ListUploadInstanceCertificatesRequest
+     *
+     * @returns ListUploadInstanceCertificatesResponse
+     *
+     * @param ListUploadInstanceCertificatesRequest $request
+     *
+     * @return ListUploadInstanceCertificatesResponse
+     */
+    public function listUploadInstanceCertificates($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listUploadInstanceCertificatesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the list of uploaded certificate instances.
+     *
+     * @remarks
+     * This operation queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+     * Before invoking this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limit
+     * The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke API operations at a reasonable frequency.
+     *
+     * @param request - ListUploadInstancesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListUploadInstancesResponse
+     *
+     * @param ListUploadInstancesRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return ListUploadInstancesResponse
+     */
+    public function listUploadInstancesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->certificateStatus) {
+            @$query['CertificateStatus'] = $request->certificateStatus;
+        }
+
+        if (null !== $request->keyword) {
+            @$query['Keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->resourceGroupId) {
+            @$query['ResourceGroupId'] = $request->resourceGroupId;
+        }
+
+        if (null !== $request->trusteeFlag) {
+            @$query['TrusteeFlag'] = $request->trusteeFlag;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListUploadInstances',
+            'version' => '2020-04-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListUploadInstancesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the list of uploaded certificate instances.
+     *
+     * @remarks
+     * This operation queries the status information of a private CA instance that you purchased in the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+     * Before invoking this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limit
+     * The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke API operations at a reasonable frequency.
+     *
+     * @param request - ListUploadInstancesRequest
+     *
+     * @returns ListUploadInstancesResponse
+     *
+     * @param ListUploadInstancesRequest $request
+     *
+     * @return ListUploadInstancesResponse
+     */
+    public function listUploadInstances($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listUploadInstancesWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the list of user certificates or orders.
      *
      * @remarks
-     * This operation is typically used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
+     * This operation is generally used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
      * ## QPS limits
-     * The QPS limit for a single user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
+     * The QPS limit per user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
      *
      * @param request - ListUserCertificateOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4937,9 +5121,9 @@ class Cas extends OpenApiClient
      * Queries the list of user certificates or orders.
      *
      * @remarks
-     * This operation is typically used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
+     * This operation is generally used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
      * ## QPS limits
-     * The QPS limit for a single user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
+     * The QPS limit per user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
      *
      * @param request - ListUserCertificateOrderRequest
      *
@@ -6271,6 +6455,87 @@ class Cas extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateInstanceWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the configuration of an uploaded certificate instance.
+     *
+     * @remarks
+     * Queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the instance ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+     * Before you call this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limit
+     * The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.
+     *
+     * @param request - UpdateUploadInstanceTrusteeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateUploadInstanceTrusteeResponse
+     *
+     * @param UpdateUploadInstanceTrusteeRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return UpdateUploadInstanceTrusteeResponse
+     */
+    public function updateUploadInstanceTrusteeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->certificateId) {
+            @$query['CertificateId'] = $request->certificateId;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->trusteeFlag) {
+            @$query['TrusteeFlag'] = $request->trusteeFlag;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateUploadInstanceTrustee',
+            'version' => '2020-04-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateUploadInstanceTrusteeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the configuration of an uploaded certificate instance.
+     *
+     * @remarks
+     * Queries the status information of a private CA instance purchased through the SSL Certificate Service console by using the instance ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+     * Before you call this operation, you must purchase a private CA in the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+     * ## QPS limit
+     * The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate.
+     *
+     * @param request - UpdateUploadInstanceTrusteeRequest
+     *
+     * @returns UpdateUploadInstanceTrusteeResponse
+     *
+     * @param UpdateUploadInstanceTrusteeRequest $request
+     *
+     * @return UpdateUploadInstanceTrusteeResponse
+     */
+    public function updateUploadInstanceTrustee($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateUploadInstanceTrusteeWithOptions($request, $runtime);
     }
 
     /**

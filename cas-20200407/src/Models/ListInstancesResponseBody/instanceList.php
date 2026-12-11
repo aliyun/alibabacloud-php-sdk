@@ -114,6 +114,11 @@ class instanceList extends Model
     public $orderStartTime;
 
     /**
+     * @var int
+     */
+    public $ownerUserId;
+
+    /**
      * @var string
      */
     public $pendingResult;
@@ -169,6 +174,7 @@ class instanceList extends Model
         'keyAlgorithm' => 'KeyAlgorithm',
         'orderEndTime' => 'OrderEndTime',
         'orderStartTime' => 'OrderStartTime',
+        'ownerUserId' => 'OwnerUserId',
         'pendingResult' => 'PendingResult',
         'resourceGroupId' => 'ResourceGroupId',
         'spec' => 'Spec',
@@ -271,6 +277,10 @@ class instanceList extends Model
 
         if (null !== $this->orderStartTime) {
             $res['OrderStartTime'] = $this->orderStartTime;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         if (null !== $this->pendingResult) {
@@ -401,6 +411,10 @@ class instanceList extends Model
 
         if (isset($map['OrderStartTime'])) {
             $model->orderStartTime = $map['OrderStartTime'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         if (isset($map['PendingResult'])) {

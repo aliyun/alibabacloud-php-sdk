@@ -187,6 +187,11 @@ class GetInstanceDetailResponseBody extends Model
     public $orderStartTime;
 
     /**
+     * @var int
+     */
+    public $ownerUserId;
+
+    /**
      * @var string
      */
     public $pendingResult;
@@ -286,6 +291,7 @@ class GetInstanceDetailResponseBody extends Model
         'orderEndTime' => 'OrderEndTime',
         'orderProgress' => 'OrderProgress',
         'orderStartTime' => 'OrderStartTime',
+        'ownerUserId' => 'OwnerUserId',
         'pendingResult' => 'PendingResult',
         'province' => 'Province',
         'requestId' => 'RequestId',
@@ -480,6 +486,10 @@ class GetInstanceDetailResponseBody extends Model
 
         if (null !== $this->orderStartTime) {
             $res['OrderStartTime'] = $this->orderStartTime;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         if (null !== $this->pendingResult) {
@@ -711,6 +721,10 @@ class GetInstanceDetailResponseBody extends Model
 
         if (isset($map['OrderStartTime'])) {
             $model->orderStartTime = $map['OrderStartTime'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         if (isset($map['PendingResult'])) {

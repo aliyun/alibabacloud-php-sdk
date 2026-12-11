@@ -69,6 +69,11 @@ class data extends Model
     public $orderId;
 
     /**
+     * @var int
+     */
+    public $ownerUserId;
+
+    /**
      * @var string[]
      */
     public $sans;
@@ -90,6 +95,7 @@ class data extends Model
         'notAfterTime' => 'NotAfterTime',
         'notBeforeTime' => 'NotBeforeTime',
         'orderId' => 'OrderId',
+        'ownerUserId' => 'OwnerUserId',
         'sans' => 'Sans',
         'statusCode' => 'StatusCode',
     ];
@@ -151,6 +157,10 @@ class data extends Model
 
         if (null !== $this->orderId) {
             $res['OrderId'] = $this->orderId;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         if (null !== $this->sans) {
@@ -225,6 +235,10 @@ class data extends Model
 
         if (isset($map['OrderId'])) {
             $model->orderId = $map['OrderId'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         if (isset($map['Sans'])) {

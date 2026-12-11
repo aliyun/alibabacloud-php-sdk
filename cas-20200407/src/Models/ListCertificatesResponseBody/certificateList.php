@@ -89,6 +89,11 @@ class certificateList extends Model
     public $notBefore;
 
     /**
+     * @var int
+     */
+    public $ownerUserId;
+
+    /**
      * @var string
      */
     public $serial;
@@ -119,6 +124,7 @@ class certificateList extends Model
         'keySize' => 'KeySize',
         'notAfter' => 'NotAfter',
         'notBefore' => 'NotBefore',
+        'ownerUserId' => 'OwnerUserId',
         'serial' => 'Serial',
         'subjectAlternativeNames' => 'SubjectAlternativeNames',
         'usingProductList' => 'UsingProductList',
@@ -200,6 +206,10 @@ class certificateList extends Model
 
         if (null !== $this->notBefore) {
             $res['NotBefore'] = $this->notBefore;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         if (null !== $this->serial) {
@@ -301,6 +311,10 @@ class certificateList extends Model
 
         if (isset($map['NotBefore'])) {
             $model->notBefore = $map['NotBefore'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         if (isset($map['Serial'])) {

@@ -126,6 +126,11 @@ class GetUserCertificateDetailResponseBody extends Model
     public $orgName;
 
     /**
+     * @var int
+     */
+    public $ownerUserId;
+
+    /**
      * @var string
      */
     public $province;
@@ -198,6 +203,7 @@ class GetUserCertificateDetailResponseBody extends Model
         'notBefore' => 'NotBefore',
         'orderId' => 'OrderId',
         'orgName' => 'OrgName',
+        'ownerUserId' => 'OwnerUserId',
         'province' => 'Province',
         'requestId' => 'RequestId',
         'resourceGroupId' => 'ResourceGroupId',
@@ -321,6 +327,10 @@ class GetUserCertificateDetailResponseBody extends Model
 
         if (null !== $this->orgName) {
             $res['OrgName'] = $this->orgName;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         if (null !== $this->province) {
@@ -478,6 +488,10 @@ class GetUserCertificateDetailResponseBody extends Model
 
         if (isset($map['OrgName'])) {
             $model->orgName = $map['OrgName'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         if (isset($map['Province'])) {

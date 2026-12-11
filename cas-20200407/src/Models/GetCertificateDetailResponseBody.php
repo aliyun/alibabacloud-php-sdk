@@ -111,6 +111,11 @@ class GetCertificateDetailResponseBody extends Model
     public $notBefore;
 
     /**
+     * @var int
+     */
+    public $ownerUserId;
+
+    /**
      * @var string
      */
     public $requestId;
@@ -155,6 +160,7 @@ class GetCertificateDetailResponseBody extends Model
         'keySize' => 'KeySize',
         'notAfter' => 'NotAfter',
         'notBefore' => 'NotBefore',
+        'ownerUserId' => 'OwnerUserId',
         'requestId' => 'RequestId',
         'serial' => 'Serial',
         'subjectAlternativeNames' => 'SubjectAlternativeNames',
@@ -267,6 +273,10 @@ class GetCertificateDetailResponseBody extends Model
 
         if (null !== $this->notBefore) {
             $res['NotBefore'] = $this->notBefore;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         if (null !== $this->requestId) {
@@ -406,6 +416,10 @@ class GetCertificateDetailResponseBody extends Model
 
         if (isset($map['NotBefore'])) {
             $model->notBefore = $map['NotBefore'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         if (isset($map['RequestId'])) {

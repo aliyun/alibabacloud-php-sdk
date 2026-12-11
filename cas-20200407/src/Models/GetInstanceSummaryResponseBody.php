@@ -34,6 +34,11 @@ class GetInstanceSummaryResponseBody extends Model
     public $totalCount;
 
     /**
+     * @var string
+     */
+    public $trusteeCount;
+
+    /**
      * @var int
      */
     public $willExpireCount;
@@ -43,6 +48,7 @@ class GetInstanceSummaryResponseBody extends Model
         'inactiveCount' => 'InactiveCount',
         'requestId' => 'RequestId',
         'totalCount' => 'TotalCount',
+        'trusteeCount' => 'TrusteeCount',
         'willExpireCount' => 'WillExpireCount',
     ];
 
@@ -72,6 +78,10 @@ class GetInstanceSummaryResponseBody extends Model
 
         if (null !== $this->totalCount) {
             $res['TotalCount'] = $this->totalCount;
+        }
+
+        if (null !== $this->trusteeCount) {
+            $res['TrusteeCount'] = $this->trusteeCount;
         }
 
         if (null !== $this->willExpireCount) {
@@ -107,6 +117,10 @@ class GetInstanceSummaryResponseBody extends Model
 
         if (isset($map['TotalCount'])) {
             $model->totalCount = $map['TotalCount'];
+        }
+
+        if (isset($map['TrusteeCount'])) {
+            $model->trusteeCount = $map['TrusteeCount'];
         }
 
         if (isset($map['WillExpireCount'])) {
