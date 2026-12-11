@@ -1,3 +1,7 @@
+2026-12-11 Version: 14.4.0
+- Support API DescribeAuditStoragePrice.
+
+
 2026-12-10 Version: 14.3.0
 - Support API AggregateAuditLogs.
 - Support API CreateAuditLogExport.
