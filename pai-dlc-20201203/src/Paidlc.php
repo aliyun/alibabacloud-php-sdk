@@ -1292,7 +1292,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries the system events of a job by page.
+     * Retrieves the system events of a task with pagination.
      *
      * @param request - GetJobPagedEventsRequest
      * @param headers - map
@@ -1363,7 +1363,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries the system events of a job by page.
+     * Retrieves the system events of a task with pagination.
      *
      * @param request - GetJobPagedEventsRequest
      *
@@ -1383,11 +1383,11 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves a paginated list of task-level aggregated logs.
+     * Retrieves paginated task-level aggregated logs.
      *
      * @remarks
      * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-     * >Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+     * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
      *
      * @param request - GetJobPagedLogsRequest
      * @param headers - map
@@ -1470,11 +1470,11 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves a paginated list of task-level aggregated logs.
+     * Retrieves paginated task-level aggregated logs.
      *
      * @remarks
      * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-     * >Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+     * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
      *
      * @param request - GetJobPagedLogsRequest
      *
@@ -1743,7 +1743,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the context of an event.
+     * Retrieves the context of a specific event.
      *
      * @param request - GetPodContextEventsRequest
      * @param headers - map
@@ -1799,7 +1799,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the context of an event.
+     * Retrieves the context of a specific event.
      *
      * @param request - GetPodContextEventsRequest
      *
@@ -3376,7 +3376,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries a list of jobs with pagination, sorting, and conditional filtering.
+     * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
      *
      * @param tmpReq - ListJobsRequest
      * @param headers - map
@@ -3568,7 +3568,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries a list of jobs with pagination, sorting, and conditional filtering.
+     * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
      *
      * @param request - ListJobsRequest
      *

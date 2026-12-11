@@ -242,6 +242,11 @@ class JobItem extends Model
     public $subStatus;
 
     /**
+     * @var string
+     */
+    public $successPolicy;
+
+    /**
      * @var string[]
      */
     public $systemEnvs;
@@ -367,6 +372,7 @@ class JobItem extends Model
         'status' => 'Status',
         'statusHistory' => 'StatusHistory',
         'subStatus' => 'SubStatus',
+        'successPolicy' => 'SuccessPolicy',
         'systemEnvs' => 'SystemEnvs',
         'templateId' => 'TemplateId',
         'templateName' => 'TemplateName',
@@ -664,6 +670,10 @@ class JobItem extends Model
 
         if (null !== $this->subStatus) {
             $res['SubStatus'] = $this->subStatus;
+        }
+
+        if (null !== $this->successPolicy) {
+            $res['SuccessPolicy'] = $this->successPolicy;
         }
 
         if (null !== $this->systemEnvs) {
@@ -982,6 +992,10 @@ class JobItem extends Model
 
         if (isset($map['SubStatus'])) {
             $model->subStatus = $map['SubStatus'];
+        }
+
+        if (isset($map['SuccessPolicy'])) {
+            $model->successPolicy = $map['SuccessPolicy'];
         }
 
         if (isset($map['SystemEnvs'])) {

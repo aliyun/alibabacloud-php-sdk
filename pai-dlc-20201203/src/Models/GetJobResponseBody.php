@@ -227,6 +227,11 @@ class GetJobResponseBody extends Model
     /**
      * @var string
      */
+    public $successPolicy;
+
+    /**
+     * @var string
+     */
     public $tenantId;
 
     /**
@@ -316,6 +321,7 @@ class GetJobResponseBody extends Model
         'status' => 'Status',
         'statusHistory' => 'StatusHistory',
         'subStatus' => 'SubStatus',
+        'successPolicy' => 'SuccessPolicy',
         'tenantId' => 'TenantId',
         'thirdpartyLibDir' => 'ThirdpartyLibDir',
         'thirdpartyLibs' => 'ThirdpartyLibs',
@@ -611,6 +617,10 @@ class GetJobResponseBody extends Model
             $res['SubStatus'] = $this->subStatus;
         }
 
+        if (null !== $this->successPolicy) {
+            $res['SuccessPolicy'] = $this->successPolicy;
+        }
+
         if (null !== $this->tenantId) {
             $res['TenantId'] = $this->tenantId;
         }
@@ -894,6 +904,10 @@ class GetJobResponseBody extends Model
 
         if (isset($map['SubStatus'])) {
             $model->subStatus = $map['SubStatus'];
+        }
+
+        if (isset($map['SuccessPolicy'])) {
+            $model->successPolicy = $map['SuccessPolicy'];
         }
 
         if (isset($map['TenantId'])) {
