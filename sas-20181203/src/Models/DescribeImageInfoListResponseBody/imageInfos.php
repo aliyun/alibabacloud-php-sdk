@@ -56,6 +56,11 @@ class imageInfos extends Model
     /**
      * @var string
      */
+    public $instanceName;
+
+    /**
+     * @var string
+     */
     public $regionId;
 
     /**
@@ -132,6 +137,7 @@ class imageInfos extends Model
         'imageSize' => 'ImageSize',
         'imageUpdate' => 'ImageUpdate',
         'instanceId' => 'InstanceId',
+        'instanceName' => 'InstanceName',
         'regionId' => 'RegionId',
         'registryType' => 'RegistryType',
         'repoId' => 'RepoId',
@@ -190,6 +196,10 @@ class imageInfos extends Model
 
         if (null !== $this->instanceId) {
             $res['InstanceId'] = $this->instanceId;
+        }
+
+        if (null !== $this->instanceName) {
+            $res['InstanceName'] = $this->instanceName;
         }
 
         if (null !== $this->regionId) {
@@ -293,6 +303,10 @@ class imageInfos extends Model
 
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
+        }
+
+        if (isset($map['InstanceName'])) {
+            $model->instanceName = $map['InstanceName'];
         }
 
         if (isset($map['RegionId'])) {
