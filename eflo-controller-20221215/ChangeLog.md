@@ -1,3 +1,8 @@
+2026-12-11 Version: 3.2.3
+- Update API DescribeFaultReport: add response parameters Body.DiagnosisResult.
+- Update API ListFaultReports: add response parameters Body.Reports.$.DiagnosisResult.
+
+
 2026-11-26 Version: 3.2.2
 - Update API ReimageNodes: add request parameters Nodes.$.SystemDisk.
 - Update API UpdateNodeGroup: add request parameters SystemDisk.Category.

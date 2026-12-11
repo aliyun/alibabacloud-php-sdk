@@ -21,6 +21,11 @@ class reports extends Model
     /**
      * @var string
      */
+    public $diagnosisResult;
+
+    /**
+     * @var string
+     */
     public $diagnosisType;
 
     /**
@@ -45,6 +50,7 @@ class reports extends Model
     protected $_name = [
         'createTime' => 'CreateTime',
         'description' => 'Description',
+        'diagnosisResult' => 'DiagnosisResult',
         'diagnosisType' => 'DiagnosisType',
         'finishTime' => 'FinishTime',
         'nodeId' => 'NodeId',
@@ -66,6 +72,10 @@ class reports extends Model
 
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->diagnosisResult) {
+            $res['DiagnosisResult'] = $this->diagnosisResult;
         }
 
         if (null !== $this->diagnosisType) {
@@ -105,6 +115,10 @@ class reports extends Model
 
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['DiagnosisResult'])) {
+            $model->diagnosisResult = $map['DiagnosisResult'];
         }
 
         if (isset($map['DiagnosisType'])) {

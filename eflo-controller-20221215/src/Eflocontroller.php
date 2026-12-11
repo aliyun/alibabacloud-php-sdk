@@ -263,7 +263,7 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Modifies the node group of a node.
+     * Modifies the node group of nodes.
      *
      * @remarks
      * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
@@ -321,7 +321,7 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Modifies the node group of a node.
+     * Modifies the node group of nodes.
      *
      * @remarks
      * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
@@ -1496,10 +1496,10 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Queries the details of a fault report after a user submits one.
+     * Queries the details of a fault report.
      *
      * @remarks
-     * Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
+     * Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
      *
      * @param request - DescribeFaultReportRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1538,10 +1538,10 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Queries the details of a fault report after a user submits one.
+     * Queries the details of a fault report.
      *
      * @remarks
-     * Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
+     * Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
      *
      * @param request - DescribeFaultReportRequest
      *
@@ -2706,7 +2706,7 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Queries the list of historical fault reports.
+     * Queries historical fault reports.
      *
      * @remarks
      * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
@@ -2766,7 +2766,7 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Queries the list of historical fault reports.
+     * Queries historical fault reports.
      *
      * @remarks
      * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
@@ -4003,7 +4003,7 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Reinstalls the operating system on a machine.
+     * Reinstalls machines.
      *
      * @param tmpReq - ReimageNodesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4060,7 +4060,7 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Reinstalls the operating system on a machine.
+     * Reinstalls machines.
      *
      * @param request - ReimageNodesRequest
      *
@@ -4078,10 +4078,11 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Reports a fault for an abnormal node.
+     * Reports faults for abnormal nodes.
      *
      * @remarks
-     * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+     * 1. Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+     * 2. When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.
      *
      * @param request - ReportNodeStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4128,10 +4129,11 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Reports a fault for an abnormal node.
+     * Reports faults for abnormal nodes.
      *
      * @remarks
-     * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+     * 1. Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+     * 2. When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.
      *
      * @param request - ReportNodeStatusRequest
      *
