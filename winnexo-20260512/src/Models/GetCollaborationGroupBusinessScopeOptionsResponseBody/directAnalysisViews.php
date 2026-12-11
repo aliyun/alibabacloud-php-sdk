@@ -1,0 +1,93 @@
+<?php
+
+// This file is auto-generated, don't edit it. Thanks.
+
+namespace AlibabaCloud\SDK\WinNexo\V20260512\Models\GetCollaborationGroupBusinessScopeOptionsResponseBody;
+
+use AlibabaCloud\Dara\Model;
+
+class directAnalysisViews extends Model
+{
+    /**
+     * @var string
+     */
+    public $analysisName;
+
+    /**
+     * @var string
+     */
+    public $displayName;
+
+    /**
+     * @var string[]
+     */
+    public $relationPath;
+    protected $_name = [
+        'analysisName' => 'analysisName',
+        'displayName' => 'displayName',
+        'relationPath' => 'relationPath',
+    ];
+
+    public function validate()
+    {
+        if (\is_array($this->relationPath)) {
+            Model::validateArray($this->relationPath);
+        }
+        parent::validate();
+    }
+
+    public function toArray($noStream = false)
+    {
+        $res = [];
+        if (null !== $this->analysisName) {
+            $res['analysisName'] = $this->analysisName;
+        }
+
+        if (null !== $this->displayName) {
+            $res['displayName'] = $this->displayName;
+        }
+
+        if (null !== $this->relationPath) {
+            if (\is_array($this->relationPath)) {
+                $res['relationPath'] = [];
+                $n1 = 0;
+                foreach ($this->relationPath as $item1) {
+                    $res['relationPath'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        return $res;
+    }
+
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
+    public static function fromMap($map = [])
+    {
+        $model = new self();
+        if (isset($map['analysisName'])) {
+            $model->analysisName = $map['analysisName'];
+        }
+
+        if (isset($map['displayName'])) {
+            $model->displayName = $map['displayName'];
+        }
+
+        if (isset($map['relationPath'])) {
+            if (!empty($map['relationPath'])) {
+                $model->relationPath = [];
+                $n1 = 0;
+                foreach ($map['relationPath'] as $item1) {
+                    $model->relationPath[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        return $model;
+    }
+}
