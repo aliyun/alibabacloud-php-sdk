@@ -1,3 +1,7 @@
+2026-12-11 Version: 5.0.1
+- Update API GetDasSQLLogHotData: add request parameters Filters.
+
+
 2026-12-10 Version: 5.0.1
 - Update API GetDasSQLLogHotData: add request parameters Filters.
 
