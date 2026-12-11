@@ -1,3 +1,6 @@
+2026-12-11 Version: 2.0.4
+- Generated php 2024-04-02 for acc.
+
 2026-11-27 Version: 2.0.3
 - Update API CreateImageCache: add request parameters EnableBaseImageCacheMatch.
 - Update API CreateImageCache: add request parameters Type.
