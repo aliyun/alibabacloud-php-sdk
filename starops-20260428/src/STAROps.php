@@ -17,6 +17,8 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateDigitalEmployeeSkillRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateDigitalEmployeeSkillResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateMcpServiceRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateMcpServiceResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateMissionRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateMissionResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateSatelliteExtensionRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateSatelliteExtensionResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\CreateSatelliteRequest;
@@ -33,6 +35,8 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteDigitalEmployeeUmodelCommonS
 use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteDigitalEmployeeUmodelCommonSchemaRefResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteMcpServiceRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteMcpServiceResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteMissionRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteMissionResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteSatelliteExtensionRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteSatelliteExtensionResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\DeleteSatelliteRequest;
@@ -57,6 +61,8 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\GetDigitalEmployeeUmodelRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetDigitalEmployeeUmodelResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetMcpServiceRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetMcpServiceResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\GetMissionRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\GetMissionResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetSatelliteExtensionRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetSatelliteExtensionResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\GetSatelliteRequest;
@@ -76,6 +82,8 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\ListDigitalEmployeesResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListDigitalEmployeesShrinkRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListMcpServicesRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListMcpServicesResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\ListMissionsRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\ListMissionsResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatelliteExtensionsRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatelliteExtensionsResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatelliteMachinesRequest;
@@ -87,6 +95,8 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\ListThreadsResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListThreadsShrinkRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\RecheckSatelliteExtensionRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\RecheckSatelliteExtensionResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\RunMissionTaskRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\RunMissionTaskResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UnbindSatelliteMachineRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UnbindSatelliteMachineResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateDigitalEmployeeRequest;
@@ -97,6 +107,8 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateDigitalEmployeeUmodelRequest
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateDigitalEmployeeUmodelResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateMcpServiceRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateMcpServiceResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateMissionRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateMissionResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateSatelliteExtensionRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateSatelliteExtensionResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\UpdateSatelliteRequest;
@@ -668,10 +680,113 @@ class STAROps extends OpenApiClient
     }
 
     /**
+     * Creates a mission and its scheduling and notification configurations.
+     *
+     * @remarks
+     * Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.
+     *
+     * @param request - CreateMissionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateMissionResponse
+     *
+     * @param CreateMissionRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return CreateMissionResponse
+     */
+    public function createMissionWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->blueprint) {
+            @$body['blueprint'] = $request->blueprint;
+        }
+
+        if (null !== $request->configuration) {
+            @$body['configuration'] = $request->configuration;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->digitalEmployeeName) {
+            @$body['digitalEmployeeName'] = $request->digitalEmployeeName;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->enabled) {
+            @$body['enabled'] = $request->enabled;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        if (null !== $request->notification) {
+            @$body['notification'] = $request->notification;
+        }
+
+        if (null !== $request->notificationPolicy) {
+            @$body['notificationPolicy'] = $request->notificationPolicy;
+        }
+
+        if (null !== $request->variables) {
+            @$body['variables'] = $request->variables;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateMission',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/mission',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateMissionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a mission and its scheduling and notification configurations.
+     *
+     * @remarks
+     * Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.
+     *
+     * @param request - CreateMissionRequest
+     *
+     * @returns CreateMissionResponse
+     *
+     * @param CreateMissionRequest $request
+     *
+     * @return CreateMissionResponse
+     */
+    public function createMission($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createMissionWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Creates an environment agent.
      *
      * @remarks
-     * Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+     * Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.
      *
      * @param request - CreateSatelliteRequest
      * @param headers - map
@@ -721,7 +836,7 @@ class STAROps extends OpenApiClient
      * Creates an environment agent.
      *
      * @remarks
-     * Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+     * Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.
      *
      * @param request - CreateSatelliteRequest
      *
@@ -1228,10 +1343,73 @@ class STAROps extends OpenApiClient
     }
 
     /**
+     * Deletes a mission.
+     *
+     * @remarks
+     * Deletes a specified mission and its associated scheduling configurations.
+     *
+     * @param request - DeleteMissionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteMissionResponse
+     *
+     * @param string               $name
+     * @param DeleteMissionRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return DeleteMissionResponse
+     */
+    public function deleteMissionWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteMission',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/mission/' . Url::percentEncode($name) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteMissionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a mission.
+     *
+     * @remarks
+     * Deletes a specified mission and its associated scheduling configurations.
+     *
+     * @param request - DeleteMissionRequest
+     *
+     * @returns DeleteMissionResponse
+     *
+     * @param string               $name
+     * @param DeleteMissionRequest $request
+     *
+     * @return DeleteMissionResponse
+     */
+    public function deleteMission($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteMissionWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes an environment agent.
      *
      * @remarks
-     * Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+     * Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.
      *
      * @param request - DeleteSatelliteRequest
      * @param headers - map
@@ -1272,7 +1450,7 @@ class STAROps extends OpenApiClient
      * Deletes an environment agent.
      *
      * @remarks
-     * Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+     * Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.
      *
      * @param request - DeleteSatelliteRequest
      *
@@ -1496,10 +1674,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+     * Retrieves the tool catalog of the environment agent extension by using the connection configuration.
      *
      * @remarks
-     * Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+     * Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.
      *
      * @param request - FetchSatelliteExtensionToolsRequest
      * @param headers - map
@@ -1547,10 +1725,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+     * Retrieves the tool catalog of the environment agent extension by using the connection configuration.
      *
      * @remarks
-     * Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+     * Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.
      *
      * @param request - FetchSatelliteExtensionToolsRequest
      *
@@ -2058,6 +2236,69 @@ class STAROps extends OpenApiClient
     }
 
     /**
+     * Queries the complete configuration information of a specified mission.
+     *
+     * @remarks
+     * Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+     *
+     * @param request - GetMissionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetMissionResponse
+     *
+     * @param string            $name
+     * @param GetMissionRequest $request
+     * @param string[]          $headers
+     * @param RuntimeOptions    $runtime
+     *
+     * @return GetMissionResponse
+     */
+    public function getMissionWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetMission',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/mission/' . Url::percentEncode($name) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetMissionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the complete configuration information of a specified mission.
+     *
+     * @remarks
+     * Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+     *
+     * @param request - GetMissionRequest
+     *
+     * @returns GetMissionResponse
+     *
+     * @param string            $name
+     * @param GetMissionRequest $request
+     *
+     * @return GetMissionResponse
+     */
+    public function getMission($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getMissionWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
      * Queries the details of a specified environment agent.
      *
      * @remarks
@@ -2123,10 +2364,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a Satellite extension.
+     * Retrieves the details of an environment agent extension.
      *
      * @remarks
-     * Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+     * Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.
      *
      * @param request - GetSatelliteExtensionRequest
      * @param headers - map
@@ -2165,10 +2406,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a Satellite extension.
+     * Retrieves the details of an environment agent extension.
      *
      * @remarks
-     * Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+     * Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.
      *
      * @param request - GetSatelliteExtensionRequest
      *
@@ -2255,10 +2496,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Get session data.
+     * Retrieves session data.
      *
      * @remarks
-     * Gets session data.
+     * Retrieves session data.
      *
      * @param request - GetThreadDataRequest
      * @param headers - map
@@ -2306,10 +2547,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Get session data.
+     * Retrieves session data.
      *
      * @remarks
-     * Gets session data.
+     * Retrieves session data.
      *
      * @param request - GetThreadDataRequest
      *
@@ -2723,6 +2964,81 @@ class STAROps extends OpenApiClient
     }
 
     /**
+     * Lists missions.
+     *
+     * @remarks
+     * Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+     *
+     * @param request - ListMissionsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListMissionsResponse
+     *
+     * @param ListMissionsRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return ListMissionsResponse
+     */
+    public function listMissionsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->digitalEmployeeName) {
+            @$query['digitalEmployeeName'] = $request->digitalEmployeeName;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListMissions',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/missions',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListMissionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists missions.
+     *
+     * @remarks
+     * Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+     *
+     * @param request - ListMissionsRequest
+     *
+     * @returns ListMissionsResponse
+     *
+     * @param ListMissionsRequest $request
+     *
+     * @return ListMissionsResponse
+     */
+    public function listMissions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listMissionsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Lists all extensions under the environment agent.
      *
      * @remarks
@@ -2791,7 +3107,7 @@ class STAROps extends OpenApiClient
      * Lists the machines bound to an environment agent.
      *
      * @remarks
-     * Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+     * Queries the information, capabilities, and online status of the machines bound to a specified environment agent.
      *
      * @param request - ListSatelliteMachinesRequest
      * @param headers - map
@@ -2842,7 +3158,7 @@ class STAROps extends OpenApiClient
      * Lists the machines bound to an environment agent.
      *
      * @remarks
-     * Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+     * Queries the information, capabilities, and online status of the machines bound to a specified environment agent.
      *
      * @param request - ListSatelliteMachinesRequest
      *
@@ -2863,10 +3179,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Lists the environment agents of a digital worker.
+     * Lists the satellites of a digital employee.
      *
      * @remarks
-     * Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+     * Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.
      *
      * @param request - ListSatellitesRequest
      * @param headers - map
@@ -2913,10 +3229,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Lists the environment agents of a digital worker.
+     * Lists the satellites of a digital employee.
      *
      * @remarks
-     * Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+     * Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.
      *
      * @param request - ListSatellitesRequest
      *
@@ -3098,10 +3414,75 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Dissociates a machine from an environment proxy.
+     * Runs a Mission blueprint.
      *
      * @remarks
-     * Dissociates the specified machine from the environment proxy.
+     * Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+     *
+     * @param request - RunMissionTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RunMissionTaskResponse
+     *
+     * @param string                $name
+     * @param string                $blueprintId
+     * @param RunMissionTaskRequest $request
+     * @param string[]              $headers
+     * @param RuntimeOptions        $runtime
+     *
+     * @return RunMissionTaskResponse
+     */
+    public function runMissionTaskWithOptions($name, $blueprintId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'RunMissionTask',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/mission/' . Url::percentEncode($name) . '/blueprint/' . Url::percentEncode($blueprintId) . '/run',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return RunMissionTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Runs a Mission blueprint.
+     *
+     * @remarks
+     * Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+     *
+     * @param request - RunMissionTaskRequest
+     *
+     * @returns RunMissionTaskResponse
+     *
+     * @param string                $name
+     * @param string                $blueprintId
+     * @param RunMissionTaskRequest $request
+     *
+     * @return RunMissionTaskResponse
+     */
+    public function runMissionTask($name, $blueprintId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->runMissionTaskWithOptions($name, $blueprintId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Dissociates a machine from an environment agent.
+     *
+     * @remarks
+     * Dissociates a specified machine from an environment agent.
      *
      * @param request - UnbindSatelliteMachineRequest
      * @param headers - map
@@ -3140,10 +3521,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Dissociates a machine from an environment proxy.
+     * Dissociates a machine from an environment agent.
      *
      * @remarks
-     * Dissociates the specified machine from the environment proxy.
+     * Dissociates a specified machine from an environment agent.
      *
      * @param request - UnbindSatelliteMachineRequest
      *
@@ -3503,10 +3884,111 @@ class STAROps extends OpenApiClient
     }
 
     /**
+     * Updates the configuration of a specified mission.
+     *
+     * @remarks
+     * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+     *
+     * @param request - UpdateMissionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateMissionResponse
+     *
+     * @param string               $name
+     * @param UpdateMissionRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return UpdateMissionResponse
+     */
+    public function updateMissionWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->blueprint) {
+            @$body['blueprint'] = $request->blueprint;
+        }
+
+        if (null !== $request->configuration) {
+            @$body['configuration'] = $request->configuration;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->digitalEmployeeName) {
+            @$body['digitalEmployeeName'] = $request->digitalEmployeeName;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->enabled) {
+            @$body['enabled'] = $request->enabled;
+        }
+
+        if (null !== $request->notification) {
+            @$body['notification'] = $request->notification;
+        }
+
+        if (null !== $request->notificationPolicy) {
+            @$body['notificationPolicy'] = $request->notificationPolicy;
+        }
+
+        if (null !== $request->variables) {
+            @$body['variables'] = $request->variables;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateMission',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/mission/' . Url::percentEncode($name) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateMissionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the configuration of a specified mission.
+     *
+     * @remarks
+     * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+     *
+     * @param request - UpdateMissionRequest
+     *
+     * @returns UpdateMissionResponse
+     *
+     * @param string               $name
+     * @param UpdateMissionRequest $request
+     *
+     * @return UpdateMissionResponse
+     */
+    public function updateMission($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateMissionWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
      * Updates the name and description of an environment agent.
      *
      * @remarks
-     * Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+     * Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.
      *
      * @param request - UpdateSatelliteRequest
      * @param headers - map
@@ -3557,7 +4039,7 @@ class STAROps extends OpenApiClient
      * Updates the name and description of an environment agent.
      *
      * @remarks
-     * Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+     * Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.
      *
      * @param request - UpdateSatelliteRequest
      *
@@ -3578,10 +4060,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Fully updates the configuration of an environment agent extension.
+     * Updates the entire configuration of a satellite extension.
      *
      * @remarks
-     * Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+     * Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.
      *
      * @param request - UpdateSatelliteExtensionRequest
      * @param headers - map
@@ -3654,10 +4136,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Fully updates the configuration of an environment agent extension.
+     * Updates the entire configuration of a satellite extension.
      *
      * @remarks
-     * Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+     * Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.
      *
      * @param request - UpdateSatelliteExtensionRequest
      *

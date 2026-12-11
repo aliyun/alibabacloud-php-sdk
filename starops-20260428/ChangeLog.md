@@ -1,3 +1,26 @@
+2026-12-11 Version: 1.3.0
+- Support API CreateMission.
+- Support API CreateSatellite.
+- Support API CreateSatelliteExtension.
+- Support API DeleteMission.
+- Support API DeleteSatellite.
+- Support API DeleteSatelliteExtension.
+- Support API FetchSatelliteExtensionTools.
+- Support API GetMission.
+- Support API GetSatellite.
+- Support API GetSatelliteExtension.
+- Support API ListMissions.
+- Support API ListSatelliteExtensions.
+- Support API ListSatelliteMachines.
+- Support API ListSatellites.
+- Support API RecheckSatelliteExtension.
+- Support API RunMissionTask.
+- Support API UnbindSatelliteMachine.
+- Support API UpdateMission.
+- Support API UpdateSatellite.
+- Support API UpdateSatelliteExtension.
+
+
 2026-12-04 Version: 1.3.0
 - Support API CreateSatellite.
 - Support API CreateSatelliteExtension.
