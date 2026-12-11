@@ -1,3 +1,10 @@
+2026-12-11 Version: 2.6.0
+- Support API DeletePipelineDraft.
+- Support API GetPipelineDraft.
+- Support API ListPipelineDrafts.
+- Support API PutPipelineDraft.
+
+
 2026-12-08 Version: 2.5.0
 - Support API CreateGym.
 - Support API DeleteGym.

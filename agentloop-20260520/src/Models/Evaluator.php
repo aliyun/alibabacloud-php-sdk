@@ -52,6 +52,11 @@ class Evaluator extends Model
      * @var string[]
      */
     public $variableMapping;
+
+    /**
+     * @var string[]
+     */
+    public $variableValueMapping;
     protected $_name = [
         'config' => 'config',
         'evaluatorRef' => 'evaluatorRef',
@@ -62,6 +67,7 @@ class Evaluator extends Model
         'type' => 'type',
         'variableExtractorMapping' => 'variableExtractorMapping',
         'variableMapping' => 'variableMapping',
+        'variableValueMapping' => 'variableValueMapping',
     ];
 
     public function validate()
@@ -77,6 +83,9 @@ class Evaluator extends Model
         }
         if (\is_array($this->variableMapping)) {
             Model::validateArray($this->variableMapping);
+        }
+        if (\is_array($this->variableValueMapping)) {
+            Model::validateArray($this->variableValueMapping);
         }
         parent::validate();
     }
@@ -136,6 +145,15 @@ class Evaluator extends Model
                 $res['variableMapping'] = [];
                 foreach ($this->variableMapping as $key1 => $value1) {
                     $res['variableMapping'][$key1] = $value1;
+                }
+            }
+        }
+
+        if (null !== $this->variableValueMapping) {
+            if (\is_array($this->variableValueMapping)) {
+                $res['variableValueMapping'] = [];
+                foreach ($this->variableValueMapping as $key1 => $value1) {
+                    $res['variableValueMapping'][$key1] = $value1;
                 }
             }
         }
@@ -203,6 +221,15 @@ class Evaluator extends Model
                 $model->variableMapping = [];
                 foreach ($map['variableMapping'] as $key1 => $value1) {
                     $model->variableMapping[$key1] = $value1;
+                }
+            }
+        }
+
+        if (isset($map['variableValueMapping'])) {
+            if (!empty($map['variableValueMapping'])) {
+                $model->variableValueMapping = [];
+                foreach ($map['variableValueMapping'] as $key1 => $value1) {
+                    $model->variableValueMapping[$key1] = $value1;
                 }
             }
         }

@@ -68,6 +68,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteGymRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteGymResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteOptimizeTaskRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteOptimizeTaskResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeletePipelineDraftRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeletePipelineDraftResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeletePipelineRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeletePipelineResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DescribeRegionsRequest;
@@ -102,6 +104,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizeRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizeRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizeTaskRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizeTaskResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineDraftRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineDraftResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineRunRequest;
@@ -140,6 +144,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeRunsRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeRunsResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeTasksRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeTasksResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListPipelineDraftsRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListPipelineDraftsResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListPipelineRunsRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListPipelineRunsResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListPipelinesRequest;
@@ -151,6 +157,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\PausePipelineRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\PausePipelineResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\PreviewPipelineRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\PreviewPipelineResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\PutPipelineDraftRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\PutPipelineDraftResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\RemoveAuditConversionSourceRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\RemoveAuditConversionSourceResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ResumePipelineRequest;
@@ -242,13 +250,13 @@ class AgentLoop extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID}. This operation requires only three mandatory path parameters. It does not require a JSON request body or query parameters.
-     * - Resources are isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+     * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
+     * - Isolation is based on the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
      * - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration are retained.
-     * - You can select up to 100 different objects for each list. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. The limits are verified by the backend.
+     * - Each list can contain up to 100 different objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. These limits are verified by the backend.
      * - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return 204 without duplicate writes.
-     * - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running healthily.
-     * - The error response is ErrorResponse, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+     * - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running normally.
+     * - The error response is an ErrorResponse object containing requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
      *
      * @param request - AddAuditConversionSourceRequest
      * @param headers - map
@@ -291,13 +299,13 @@ class AgentLoop extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID}. This operation requires only three mandatory path parameters. It does not require a JSON request body or query parameters.
-     * - Resources are isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+     * - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
+     * - Isolation is based on the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
      * - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration are retained.
-     * - You can select up to 100 different objects for each list. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. The limits are verified by the backend.
+     * - Each list can contain up to 100 different objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. These limits are verified by the backend.
      * - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return 204 without duplicate writes.
-     * - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running healthily.
-     * - The error response is ErrorResponse, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+     * - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running normally.
+     * - The error response is an ErrorResponse object containing requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
      *
      * @param request - AddAuditConversionSourceRequest
      *
@@ -2724,6 +2732,71 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Deletes a historical user pipeline draft.
+     *
+     * @remarks
+     * Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.
+     *
+     * @param request - DeletePipelineDraftRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeletePipelineDraftResponse
+     *
+     * @param string                     $agentSpace
+     * @param string                     $draftId
+     * @param DeletePipelineDraftRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return DeletePipelineDraftResponse
+     */
+    public function deletePipelineDraftWithOptions($agentSpace, $draftId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeletePipelineDraft',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/pipeline-drafts/' . Url::percentEncode($draftId) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeletePipelineDraftResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a historical user pipeline draft.
+     *
+     * @remarks
+     * Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.
+     *
+     * @param request - DeletePipelineDraftRequest
+     *
+     * @returns DeletePipelineDraftResponse
+     *
+     * @param string                     $agentSpace
+     * @param string                     $draftId
+     * @param DeletePipelineDraftRequest $request
+     *
+     * @return DeletePipelineDraftResponse
+     */
+    public function deletePipelineDraft($agentSpace, $draftId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deletePipelineDraftWithOptions($agentSpace, $draftId, $request, $headers, $runtime);
+    }
+
+    /**
      * Queries regions.
      *
      * @param request - DescribeRegionsRequest
@@ -2955,14 +3028,14 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries whether an audit transformation object is selected.
+     * Queries whether an audit conversion object is selected.
      *
      * @remarks
      * ## Request description
      * - GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
      * - Isolates data by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
-     * - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
-     * - An HTTP 200 response returns id and selected, but does not include requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
+     * - Reads only the conversion list of the corresponding type. It does not create audit configurations or check whether the conversion object is online or the conversion task is healthy.
+     * - An HTTP 200 response returns the id and selected fields, excluding requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
      * - An error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
      *
      * @param request - GetAuditConversionSourceRequest
@@ -3002,14 +3075,14 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries whether an audit transformation object is selected.
+     * Queries whether an audit conversion object is selected.
      *
      * @remarks
      * ## Request description
      * - GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
      * - Isolates data by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
-     * - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
-     * - An HTTP 200 response returns id and selected, but does not include requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
+     * - Reads only the conversion list of the corresponding type. It does not create audit configurations or check whether the conversion object is online or the conversion task is healthy.
+     * - An HTTP 200 response returns the id and selected fields, excluding requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
      * - An error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
      *
      * @param request - GetAuditConversionSourceRequest
@@ -3484,7 +3557,7 @@ class AgentLoop extends OpenApiClient
      * Queries an experiment plan.
      *
      * @remarks
-     * Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
+     * Retrieves the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
      *
      * @param request - GetExperimentPlanRequest
      * @param headers - map
@@ -3525,7 +3598,7 @@ class AgentLoop extends OpenApiClient
      * Queries an experiment plan.
      *
      * @remarks
-     * Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
+     * Retrieves the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
      *
      * @param request - GetExperimentPlanRequest
      *
@@ -3852,6 +3925,71 @@ class AgentLoop extends OpenApiClient
         $headers = [];
 
         return $this->getPipelineWithOptions($agentSpace, $pipelineName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the details of a single pipeline draft, including the full payload.
+     *
+     * @remarks
+     * Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
+     *
+     * @param request - GetPipelineDraftRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetPipelineDraftResponse
+     *
+     * @param string                  $agentSpace
+     * @param string                  $draftId
+     * @param GetPipelineDraftRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return GetPipelineDraftResponse
+     */
+    public function getPipelineDraftWithOptions($agentSpace, $draftId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetPipelineDraft',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/pipeline-drafts/' . Url::percentEncode($draftId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetPipelineDraftResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the details of a single pipeline draft, including the full payload.
+     *
+     * @remarks
+     * Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
+     *
+     * @param request - GetPipelineDraftRequest
+     *
+     * @returns GetPipelineDraftResponse
+     *
+     * @param string                  $agentSpace
+     * @param string                  $draftId
+     * @param GetPipelineDraftRequest $request
+     *
+     * @return GetPipelineDraftResponse
+     */
+    public function getPipelineDraft($agentSpace, $draftId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getPipelineDraftWithOptions($agentSpace, $draftId, $request, $headers, $runtime);
     }
 
     /**
@@ -4882,10 +5020,10 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries a list of experiment runs.
+     * Queries the list of experiment runs.
      *
      * @remarks
-     * Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using `page` and `pageSize`.
+     * Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and use `page` and `pageSize` for pagination.
      *
      * @param request - ListExperimentRunsRequest
      * @param headers - map
@@ -4956,10 +5094,10 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries a list of experiment runs.
+     * Queries the list of experiment runs.
      *
      * @remarks
-     * Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using `page` and `pageSize`.
+     * Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and use `page` and `pageSize` for pagination.
      *
      * @param request - ListExperimentRunsRequest
      *
@@ -4979,7 +5117,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries a list of training gyms.
+     * Queries a list of gyms.
      *
      * @param request - ListGymsRequest
      * @param headers - map
@@ -5042,7 +5180,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries a list of training gyms.
+     * Queries a list of gyms.
      *
      * @param request - ListGymsRequest
      *
@@ -5215,6 +5353,87 @@ class AgentLoop extends OpenApiClient
         $headers = [];
 
         return $this->listOptimizeTasksWithOptions($agentSpace, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.
+     *
+     * @remarks
+     * Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.
+     *
+     * @param request - ListPipelineDraftsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListPipelineDraftsResponse
+     *
+     * @param string                    $agentSpace
+     * @param ListPipelineDraftsRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return ListPipelineDraftsResponse
+     */
+    public function listPipelineDraftsWithOptions($agentSpace, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->draftType) {
+            @$query['draftType'] = $request->draftType;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->pipelineName) {
+            @$query['pipelineName'] = $request->pipelineName;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListPipelineDrafts',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/pipeline-drafts',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListPipelineDraftsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.
+     *
+     * @remarks
+     * Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.
+     *
+     * @param request - ListPipelineDraftsRequest
+     *
+     * @returns ListPipelineDraftsResponse
+     *
+     * @param string                    $agentSpace
+     * @param ListPipelineDraftsRequest $request
+     *
+     * @return ListPipelineDraftsResponse
+     */
+    public function listPipelineDrafts($agentSpace, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listPipelineDraftsWithOptions($agentSpace, $request, $headers, $runtime);
     }
 
     /**
@@ -5641,16 +5860,99 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Saves or updates a single pipeline draft or published snapshot.
+     *
+     * @remarks
+     * Creates or updates a draft by draft ID in the specified AgentSpace. To save a published snapshot, provide the pipeline name and use published:<pipelineName> as the draft ID.
+     *
+     * @param request - PutPipelineDraftRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns PutPipelineDraftResponse
+     *
+     * @param string                  $agentSpace
+     * @param string                  $draftId
+     * @param PutPipelineDraftRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return PutPipelineDraftResponse
+     */
+    public function putPipelineDraftWithOptions($agentSpace, $draftId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->draftType) {
+            @$body['draftType'] = $request->draftType;
+        }
+
+        if (null !== $request->payload) {
+            @$body['payload'] = $request->payload;
+        }
+
+        if (null !== $request->pipelineName) {
+            @$body['pipelineName'] = $request->pipelineName;
+        }
+
+        if (null !== $request->summary) {
+            @$body['summary'] = $request->summary;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'PutPipelineDraft',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/pipeline-drafts/' . Url::percentEncode($draftId) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return PutPipelineDraftResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Saves or updates a single pipeline draft or published snapshot.
+     *
+     * @remarks
+     * Creates or updates a draft by draft ID in the specified AgentSpace. To save a published snapshot, provide the pipeline name and use published:<pipelineName> as the draft ID.
+     *
+     * @param request - PutPipelineDraftRequest
+     *
+     * @returns PutPipelineDraftResponse
+     *
+     * @param string                  $agentSpace
+     * @param string                  $draftId
+     * @param PutPipelineDraftRequest $request
+     *
+     * @return PutPipelineDraftResponse
+     */
+    public function putPipelineDraft($agentSpace, $draftId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->putPipelineDraftWithOptions($agentSpace, $draftId, $request, $headers, $runtime);
+    }
+
+    /**
      * Removes an audit transformation object from the list.
      *
      * @remarks
      * ## Request description
-     * - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
+     * - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} includes only three required path parameters and does not include a JSON request body or query parameters.
      * - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
      * - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed. Other configuration fields are retained.
-     * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
-     * - The removal operation only modifies the membership of the list and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
-     * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+     * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, a new configuration is not created for the delete operation.
+     * - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the change takes effect, the coordinator asynchronously processes the task changes.
+     * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through from the backend as-is.
      *
      * @param request - RemoveAuditConversionSourceRequest
      * @param headers - map
@@ -5693,12 +5995,12 @@ class AgentLoop extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
+     * - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} includes only three required path parameters and does not include a JSON request body or query parameters.
      * - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
      * - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed. Other configuration fields are retained.
-     * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
-     * - The removal operation only modifies the membership of the list and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
-     * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+     * - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, a new configuration is not created for the delete operation.
+     * - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the change takes effect, the coordinator asynchronously processes the task changes.
+     * - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through from the backend as-is.
      *
      * @param request - RemoveAuditConversionSourceRequest
      *
