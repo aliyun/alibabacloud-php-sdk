@@ -29,6 +29,10 @@ use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerOrderListRequest;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerOrderListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerOrderListShrinkRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\VisitDetailRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\VisitDetailResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\VisitListRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\VisitListResponse;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -403,7 +407,14 @@ class Agency extends OpenApiClient
     }
 
     /**
-     * Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.
+     * Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.
+     *
+     * @remarks
+     * 1. You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).
+     * 2. The caller must be a valid ecosystem distribution partner.
+     * 3. If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.
+     * 4. If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.
+     * 5. Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.
      *
      * @param request - GetBillDetailFileListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -466,7 +477,14 @@ class Agency extends OpenApiClient
     }
 
     /**
-     * Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.
+     * Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.
+     *
+     * @remarks
+     * 1. You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).
+     * 2. The caller must be a valid ecosystem distribution partner.
+     * 3. If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.
+     * 4. If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.
+     * 5. Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.
      *
      * @param request - GetBillDetailFileListRequest
      *
@@ -1039,5 +1057,153 @@ class Agency extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getSubPartnerOrderListWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the details of a visit.
+     *
+     * @param request - VisitDetailRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns VisitDetailResponse
+     *
+     * @param VisitDetailRequest $request
+     * @param RuntimeOptions     $runtime
+     *
+     * @return VisitDetailResponse
+     */
+    public function visitDetailWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->visitId) {
+            @$body['VisitId'] = $request->visitId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'VisitDetail',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return VisitDetailResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a visit.
+     *
+     * @param request - VisitDetailRequest
+     *
+     * @returns VisitDetailResponse
+     *
+     * @param VisitDetailRequest $request
+     *
+     * @return VisitDetailResponse
+     */
+    public function visitDetail($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->visitDetailWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs a paged query on the visit list with paging support.
+     *
+     * @param request - VisitListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns VisitListResponse
+     *
+     * @param VisitListRequest $request
+     * @param RuntimeOptions   $runtime
+     *
+     * @return VisitListResponse
+     */
+    public function visitListWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->creatorName) {
+            @$query['CreatorName'] = $request->creatorName;
+        }
+
+        $body = [];
+        if (null !== $request->customerName) {
+            @$body['CustomerName'] = $request->customerName;
+        }
+
+        if (null !== $request->customerUid) {
+            @$body['CustomerUid'] = $request->customerUid;
+        }
+
+        if (null !== $request->pageNum) {
+            @$body['PageNum'] = $request->pageNum;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->status) {
+            @$body['Status'] = $request->status;
+        }
+
+        if (null !== $request->visitBeginDate) {
+            @$body['VisitBeginDate'] = $request->visitBeginDate;
+        }
+
+        if (null !== $request->visitEndDate) {
+            @$body['VisitEndDate'] = $request->visitEndDate;
+        }
+
+        if (null !== $request->visitId) {
+            @$body['VisitId'] = $request->visitId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'VisitList',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return VisitListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paged query on the visit list with paging support.
+     *
+     * @param request - VisitListRequest
+     *
+     * @returns VisitListResponse
+     *
+     * @param VisitListRequest $request
+     *
+     * @return VisitListResponse
+     */
+    public function visitList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->visitListWithOptions($request, $runtime);
     }
 }
