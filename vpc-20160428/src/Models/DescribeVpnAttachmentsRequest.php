@@ -51,6 +51,11 @@ class DescribeVpnAttachmentsRequest extends Model
     /**
      * @var string
      */
+    public $tunnelInsideIpVersion;
+
+    /**
+     * @var string
+     */
     public $vpnConnectionId;
     protected $_name = [
         'attachType' => 'AttachType',
@@ -61,6 +66,7 @@ class DescribeVpnAttachmentsRequest extends Model
         'regionId' => 'RegionId',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
+        'tunnelInsideIpVersion' => 'TunnelInsideIpVersion',
         'vpnConnectionId' => 'VpnConnectionId',
     ];
 
@@ -102,6 +108,10 @@ class DescribeVpnAttachmentsRequest extends Model
 
         if (null !== $this->resourceOwnerId) {
             $res['ResourceOwnerId'] = $this->resourceOwnerId;
+        }
+
+        if (null !== $this->tunnelInsideIpVersion) {
+            $res['TunnelInsideIpVersion'] = $this->tunnelInsideIpVersion;
         }
 
         if (null !== $this->vpnConnectionId) {
@@ -149,6 +159,10 @@ class DescribeVpnAttachmentsRequest extends Model
 
         if (isset($map['ResourceOwnerId'])) {
             $model->resourceOwnerId = $map['ResourceOwnerId'];
+        }
+
+        if (isset($map['TunnelInsideIpVersion'])) {
+            $model->tunnelInsideIpVersion = $map['TunnelInsideIpVersion'];
         }
 
         if (isset($map['VpnConnectionId'])) {

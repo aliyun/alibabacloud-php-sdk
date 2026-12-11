@@ -19,6 +19,11 @@ class tunnelBgpConfig extends Model
     public $localBgpIp;
 
     /**
+     * @var string
+     */
+    public $localBgpIpv6;
+
+    /**
      * @var int
      */
     public $peerAsn;
@@ -31,13 +36,26 @@ class tunnelBgpConfig extends Model
     /**
      * @var string
      */
+    public $peerBgpIpv6;
+
+    /**
+     * @var string
+     */
     public $tunnelCidr;
+
+    /**
+     * @var string
+     */
+    public $tunnelIpv6Cidr;
     protected $_name = [
         'localAsn' => 'LocalAsn',
         'localBgpIp' => 'LocalBgpIp',
+        'localBgpIpv6' => 'LocalBgpIpv6',
         'peerAsn' => 'PeerAsn',
         'peerBgpIp' => 'PeerBgpIp',
+        'peerBgpIpv6' => 'PeerBgpIpv6',
         'tunnelCidr' => 'TunnelCidr',
+        'tunnelIpv6Cidr' => 'TunnelIpv6Cidr',
     ];
 
     public function validate()
@@ -56,6 +74,10 @@ class tunnelBgpConfig extends Model
             $res['LocalBgpIp'] = $this->localBgpIp;
         }
 
+        if (null !== $this->localBgpIpv6) {
+            $res['LocalBgpIpv6'] = $this->localBgpIpv6;
+        }
+
         if (null !== $this->peerAsn) {
             $res['PeerAsn'] = $this->peerAsn;
         }
@@ -64,8 +86,16 @@ class tunnelBgpConfig extends Model
             $res['PeerBgpIp'] = $this->peerBgpIp;
         }
 
+        if (null !== $this->peerBgpIpv6) {
+            $res['PeerBgpIpv6'] = $this->peerBgpIpv6;
+        }
+
         if (null !== $this->tunnelCidr) {
             $res['TunnelCidr'] = $this->tunnelCidr;
+        }
+
+        if (null !== $this->tunnelIpv6Cidr) {
+            $res['TunnelIpv6Cidr'] = $this->tunnelIpv6Cidr;
         }
 
         return $res;
@@ -87,6 +117,10 @@ class tunnelBgpConfig extends Model
             $model->localBgpIp = $map['LocalBgpIp'];
         }
 
+        if (isset($map['LocalBgpIpv6'])) {
+            $model->localBgpIpv6 = $map['LocalBgpIpv6'];
+        }
+
         if (isset($map['PeerAsn'])) {
             $model->peerAsn = $map['PeerAsn'];
         }
@@ -95,8 +129,16 @@ class tunnelBgpConfig extends Model
             $model->peerBgpIp = $map['PeerBgpIp'];
         }
 
+        if (isset($map['PeerBgpIpv6'])) {
+            $model->peerBgpIpv6 = $map['PeerBgpIpv6'];
+        }
+
         if (isset($map['TunnelCidr'])) {
             $model->tunnelCidr = $map['TunnelCidr'];
+        }
+
+        if (isset($map['TunnelIpv6Cidr'])) {
+            $model->tunnelIpv6Cidr = $map['TunnelIpv6Cidr'];
         }
 
         return $model;

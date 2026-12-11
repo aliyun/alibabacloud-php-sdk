@@ -58,6 +58,11 @@ class vpnAttachments extends Model
      * @var string
      */
     public $tunnelBandwidth;
+
+    /**
+     * @var string
+     */
+    public $tunnelInsideIpVersion;
     protected $_name = [
         'attachType' => 'AttachType',
         'crossAccountAuthorized' => 'CrossAccountAuthorized',
@@ -69,6 +74,7 @@ class vpnAttachments extends Model
         'transitRouterId' => 'TransitRouterId',
         'transitRouterName' => 'TransitRouterName',
         'tunnelBandwidth' => 'TunnelBandwidth',
+        'tunnelInsideIpVersion' => 'TunnelInsideIpVersion',
     ];
 
     public function validate()
@@ -129,6 +135,10 @@ class vpnAttachments extends Model
             $res['TunnelBandwidth'] = $this->tunnelBandwidth;
         }
 
+        if (null !== $this->tunnelInsideIpVersion) {
+            $res['TunnelInsideIpVersion'] = $this->tunnelInsideIpVersion;
+        }
+
         return $res;
     }
 
@@ -185,6 +195,10 @@ class vpnAttachments extends Model
 
         if (isset($map['TunnelBandwidth'])) {
             $model->tunnelBandwidth = $map['TunnelBandwidth'];
+        }
+
+        if (isset($map['TunnelInsideIpVersion'])) {
+            $model->tunnelInsideIpVersion = $map['TunnelInsideIpVersion'];
         }
 
         return $model;

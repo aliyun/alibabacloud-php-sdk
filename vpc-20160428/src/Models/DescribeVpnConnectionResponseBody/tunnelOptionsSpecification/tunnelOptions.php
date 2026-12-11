@@ -14,6 +14,16 @@ class tunnelOptions extends Model
     /**
      * @var string
      */
+    public $adminStatus;
+
+    /**
+     * @var int
+     */
+    public $autoRecoverAfter;
+
+    /**
+     * @var string
+     */
     public $customerGatewayId;
 
     /**
@@ -81,6 +91,8 @@ class tunnelOptions extends Model
      */
     public $zoneNo;
     protected $_name = [
+        'adminStatus' => 'AdminStatus',
+        'autoRecoverAfter' => 'AutoRecoverAfter',
         'customerGatewayId' => 'CustomerGatewayId',
         'enableDpd' => 'EnableDpd',
         'enableNatTraversal' => 'EnableNatTraversal',
@@ -114,6 +126,14 @@ class tunnelOptions extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->adminStatus) {
+            $res['AdminStatus'] = $this->adminStatus;
+        }
+
+        if (null !== $this->autoRecoverAfter) {
+            $res['AutoRecoverAfter'] = $this->autoRecoverAfter;
+        }
+
         if (null !== $this->customerGatewayId) {
             $res['CustomerGatewayId'] = $this->customerGatewayId;
         }
@@ -181,6 +201,14 @@ class tunnelOptions extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AdminStatus'])) {
+            $model->adminStatus = $map['AdminStatus'];
+        }
+
+        if (isset($map['AutoRecoverAfter'])) {
+            $model->autoRecoverAfter = $map['AutoRecoverAfter'];
+        }
+
         if (isset($map['CustomerGatewayId'])) {
             $model->customerGatewayId = $map['CustomerGatewayId'];
         }

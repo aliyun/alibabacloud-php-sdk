@@ -71,6 +71,11 @@ class ModifyVpnAttachmentAttributeResponseBody extends Model
     /**
      * @var string
      */
+    public $localIpv6Subnet;
+
+    /**
+     * @var string
+     */
     public $localSubnet;
 
     /**
@@ -82,6 +87,11 @@ class ModifyVpnAttachmentAttributeResponseBody extends Model
      * @var string
      */
     public $networkType;
+
+    /**
+     * @var string
+     */
+    public $remoteIpv6Subnet;
 
     /**
      * @var string
@@ -107,6 +117,11 @@ class ModifyVpnAttachmentAttributeResponseBody extends Model
      * @var string
      */
     public $status;
+
+    /**
+     * @var string
+     */
+    public $tunnelInsideIpVersion;
 
     /**
      * @var tunnelOptionsSpecification[]
@@ -144,14 +159,17 @@ class ModifyVpnAttachmentAttributeResponseBody extends Model
         'enableTunnelsBgp' => 'EnableTunnelsBgp',
         'ikeConfig' => 'IkeConfig',
         'ipsecConfig' => 'IpsecConfig',
+        'localIpv6Subnet' => 'LocalIpv6Subnet',
         'localSubnet' => 'LocalSubnet',
         'name' => 'Name',
         'networkType' => 'NetworkType',
+        'remoteIpv6Subnet' => 'RemoteIpv6Subnet',
         'remoteSubnet' => 'RemoteSubnet',
         'requestId' => 'RequestId',
         'resourceGroupId' => 'ResourceGroupId',
         'spec' => 'Spec',
         'status' => 'Status',
+        'tunnelInsideIpVersion' => 'TunnelInsideIpVersion',
         'tunnelOptionsSpecification' => 'TunnelOptionsSpecification',
         'vcoHealthCheck' => 'VcoHealthCheck',
         'vpnBgpConfig' => 'VpnBgpConfig',
@@ -226,6 +244,10 @@ class ModifyVpnAttachmentAttributeResponseBody extends Model
             $res['IpsecConfig'] = null !== $this->ipsecConfig ? $this->ipsecConfig->toArray($noStream) : $this->ipsecConfig;
         }
 
+        if (null !== $this->localIpv6Subnet) {
+            $res['LocalIpv6Subnet'] = $this->localIpv6Subnet;
+        }
+
         if (null !== $this->localSubnet) {
             $res['LocalSubnet'] = $this->localSubnet;
         }
@@ -236,6 +258,10 @@ class ModifyVpnAttachmentAttributeResponseBody extends Model
 
         if (null !== $this->networkType) {
             $res['NetworkType'] = $this->networkType;
+        }
+
+        if (null !== $this->remoteIpv6Subnet) {
+            $res['RemoteIpv6Subnet'] = $this->remoteIpv6Subnet;
         }
 
         if (null !== $this->remoteSubnet) {
@@ -256,6 +282,10 @@ class ModifyVpnAttachmentAttributeResponseBody extends Model
 
         if (null !== $this->status) {
             $res['Status'] = $this->status;
+        }
+
+        if (null !== $this->tunnelInsideIpVersion) {
+            $res['TunnelInsideIpVersion'] = $this->tunnelInsideIpVersion;
         }
 
         if (null !== $this->tunnelOptionsSpecification) {
@@ -340,6 +370,10 @@ class ModifyVpnAttachmentAttributeResponseBody extends Model
             $model->ipsecConfig = ipsecConfig::fromMap($map['IpsecConfig']);
         }
 
+        if (isset($map['LocalIpv6Subnet'])) {
+            $model->localIpv6Subnet = $map['LocalIpv6Subnet'];
+        }
+
         if (isset($map['LocalSubnet'])) {
             $model->localSubnet = $map['LocalSubnet'];
         }
@@ -350,6 +384,10 @@ class ModifyVpnAttachmentAttributeResponseBody extends Model
 
         if (isset($map['NetworkType'])) {
             $model->networkType = $map['NetworkType'];
+        }
+
+        if (isset($map['RemoteIpv6Subnet'])) {
+            $model->remoteIpv6Subnet = $map['RemoteIpv6Subnet'];
         }
 
         if (isset($map['RemoteSubnet'])) {
@@ -370,6 +408,10 @@ class ModifyVpnAttachmentAttributeResponseBody extends Model
 
         if (isset($map['Status'])) {
             $model->status = $map['Status'];
+        }
+
+        if (isset($map['TunnelInsideIpVersion'])) {
+            $model->tunnelInsideIpVersion = $map['TunnelInsideIpVersion'];
         }
 
         if (isset($map['TunnelOptionsSpecification'])) {

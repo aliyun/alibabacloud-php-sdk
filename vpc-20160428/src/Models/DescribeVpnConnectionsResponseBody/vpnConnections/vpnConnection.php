@@ -17,12 +17,22 @@ class vpnConnection extends Model
     /**
      * @var string
      */
+    public $adminStatus;
+
+    /**
+     * @var string
+     */
     public $attachInstanceId;
 
     /**
      * @var string
      */
     public $attachType;
+
+    /**
+     * @var int
+     */
+    public $autoRecoverAfter;
 
     /**
      * @var int
@@ -60,6 +70,11 @@ class vpnConnection extends Model
     public $enableTunnelsBgp;
 
     /**
+     * @var string
+     */
+    public $featureTag;
+
+    /**
      * @var ikeConfig
      */
     public $ikeConfig;
@@ -73,6 +88,11 @@ class vpnConnection extends Model
      * @var ipsecConfig
      */
     public $ipsecConfig;
+
+    /**
+     * @var string
+     */
+    public $localIpv6Subnet;
 
     /**
      * @var string
@@ -93,6 +113,11 @@ class vpnConnection extends Model
      * @var string
      */
     public $remoteCaCertificate;
+
+    /**
+     * @var string
+     */
+    public $remoteIpv6Subnet;
 
     /**
      * @var string
@@ -140,6 +165,11 @@ class vpnConnection extends Model
     public $tunnelBandwidth;
 
     /**
+     * @var string
+     */
+    public $tunnelInsideIpVersion;
+
+    /**
      * @var tunnelOptionsSpecification
      */
     public $tunnelOptionsSpecification;
@@ -164,8 +194,10 @@ class vpnConnection extends Model
      */
     public $vpnGatewayId;
     protected $_name = [
+        'adminStatus' => 'AdminStatus',
         'attachInstanceId' => 'AttachInstanceId',
         'attachType' => 'AttachType',
+        'autoRecoverAfter' => 'AutoRecoverAfter',
         'createTime' => 'CreateTime',
         'crossAccountAuthorized' => 'CrossAccountAuthorized',
         'customerGatewayId' => 'CustomerGatewayId',
@@ -173,13 +205,16 @@ class vpnConnection extends Model
         'enableDpd' => 'EnableDpd',
         'enableNatTraversal' => 'EnableNatTraversal',
         'enableTunnelsBgp' => 'EnableTunnelsBgp',
+        'featureTag' => 'FeatureTag',
         'ikeConfig' => 'IkeConfig',
         'internetIp' => 'InternetIp',
         'ipsecConfig' => 'IpsecConfig',
+        'localIpv6Subnet' => 'LocalIpv6Subnet',
         'localSubnet' => 'LocalSubnet',
         'name' => 'Name',
         'networkType' => 'NetworkType',
         'remoteCaCertificate' => 'RemoteCaCertificate',
+        'remoteIpv6Subnet' => 'RemoteIpv6Subnet',
         'remoteSubnet' => 'RemoteSubnet',
         'resourceGroupId' => 'ResourceGroupId',
         'spec' => 'Spec',
@@ -189,6 +224,7 @@ class vpnConnection extends Model
         'transitRouterId' => 'TransitRouterId',
         'transitRouterName' => 'TransitRouterName',
         'tunnelBandwidth' => 'TunnelBandwidth',
+        'tunnelInsideIpVersion' => 'TunnelInsideIpVersion',
         'tunnelOptionsSpecification' => 'TunnelOptionsSpecification',
         'vcoHealthCheck' => 'VcoHealthCheck',
         'vpnBgpConfig' => 'VpnBgpConfig',
@@ -222,12 +258,20 @@ class vpnConnection extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->adminStatus) {
+            $res['AdminStatus'] = $this->adminStatus;
+        }
+
         if (null !== $this->attachInstanceId) {
             $res['AttachInstanceId'] = $this->attachInstanceId;
         }
 
         if (null !== $this->attachType) {
             $res['AttachType'] = $this->attachType;
+        }
+
+        if (null !== $this->autoRecoverAfter) {
+            $res['AutoRecoverAfter'] = $this->autoRecoverAfter;
         }
 
         if (null !== $this->createTime) {
@@ -258,6 +302,10 @@ class vpnConnection extends Model
             $res['EnableTunnelsBgp'] = $this->enableTunnelsBgp;
         }
 
+        if (null !== $this->featureTag) {
+            $res['FeatureTag'] = $this->featureTag;
+        }
+
         if (null !== $this->ikeConfig) {
             $res['IkeConfig'] = null !== $this->ikeConfig ? $this->ikeConfig->toArray($noStream) : $this->ikeConfig;
         }
@@ -268,6 +316,10 @@ class vpnConnection extends Model
 
         if (null !== $this->ipsecConfig) {
             $res['IpsecConfig'] = null !== $this->ipsecConfig ? $this->ipsecConfig->toArray($noStream) : $this->ipsecConfig;
+        }
+
+        if (null !== $this->localIpv6Subnet) {
+            $res['LocalIpv6Subnet'] = $this->localIpv6Subnet;
         }
 
         if (null !== $this->localSubnet) {
@@ -284,6 +336,10 @@ class vpnConnection extends Model
 
         if (null !== $this->remoteCaCertificate) {
             $res['RemoteCaCertificate'] = $this->remoteCaCertificate;
+        }
+
+        if (null !== $this->remoteIpv6Subnet) {
+            $res['RemoteIpv6Subnet'] = $this->remoteIpv6Subnet;
         }
 
         if (null !== $this->remoteSubnet) {
@@ -322,6 +378,10 @@ class vpnConnection extends Model
             $res['TunnelBandwidth'] = $this->tunnelBandwidth;
         }
 
+        if (null !== $this->tunnelInsideIpVersion) {
+            $res['TunnelInsideIpVersion'] = $this->tunnelInsideIpVersion;
+        }
+
         if (null !== $this->tunnelOptionsSpecification) {
             $res['TunnelOptionsSpecification'] = null !== $this->tunnelOptionsSpecification ? $this->tunnelOptionsSpecification->toArray($noStream) : $this->tunnelOptionsSpecification;
         }
@@ -353,12 +413,20 @@ class vpnConnection extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AdminStatus'])) {
+            $model->adminStatus = $map['AdminStatus'];
+        }
+
         if (isset($map['AttachInstanceId'])) {
             $model->attachInstanceId = $map['AttachInstanceId'];
         }
 
         if (isset($map['AttachType'])) {
             $model->attachType = $map['AttachType'];
+        }
+
+        if (isset($map['AutoRecoverAfter'])) {
+            $model->autoRecoverAfter = $map['AutoRecoverAfter'];
         }
 
         if (isset($map['CreateTime'])) {
@@ -389,6 +457,10 @@ class vpnConnection extends Model
             $model->enableTunnelsBgp = $map['EnableTunnelsBgp'];
         }
 
+        if (isset($map['FeatureTag'])) {
+            $model->featureTag = $map['FeatureTag'];
+        }
+
         if (isset($map['IkeConfig'])) {
             $model->ikeConfig = ikeConfig::fromMap($map['IkeConfig']);
         }
@@ -399,6 +471,10 @@ class vpnConnection extends Model
 
         if (isset($map['IpsecConfig'])) {
             $model->ipsecConfig = ipsecConfig::fromMap($map['IpsecConfig']);
+        }
+
+        if (isset($map['LocalIpv6Subnet'])) {
+            $model->localIpv6Subnet = $map['LocalIpv6Subnet'];
         }
 
         if (isset($map['LocalSubnet'])) {
@@ -415,6 +491,10 @@ class vpnConnection extends Model
 
         if (isset($map['RemoteCaCertificate'])) {
             $model->remoteCaCertificate = $map['RemoteCaCertificate'];
+        }
+
+        if (isset($map['RemoteIpv6Subnet'])) {
+            $model->remoteIpv6Subnet = $map['RemoteIpv6Subnet'];
         }
 
         if (isset($map['RemoteSubnet'])) {
@@ -451,6 +531,10 @@ class vpnConnection extends Model
 
         if (isset($map['TunnelBandwidth'])) {
             $model->tunnelBandwidth = $map['TunnelBandwidth'];
+        }
+
+        if (isset($map['TunnelInsideIpVersion'])) {
+            $model->tunnelInsideIpVersion = $map['TunnelInsideIpVersion'];
         }
 
         if (isset($map['TunnelOptionsSpecification'])) {

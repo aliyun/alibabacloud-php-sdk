@@ -67,6 +67,11 @@ class ModifyVpnAttachmentAttributeRequest extends Model
     /**
      * @var string
      */
+    public $localIpv6Subnet;
+
+    /**
+     * @var string
+     */
     public $localSubnet;
 
     /**
@@ -93,6 +98,11 @@ class ModifyVpnAttachmentAttributeRequest extends Model
      * @var string
      */
     public $remoteCaCert;
+
+    /**
+     * @var string
+     */
+    public $remoteIpv6Subnet;
 
     /**
      * @var string
@@ -130,12 +140,14 @@ class ModifyVpnAttachmentAttributeRequest extends Model
         'healthCheckConfig' => 'HealthCheckConfig',
         'ikeConfig' => 'IkeConfig',
         'ipsecConfig' => 'IpsecConfig',
+        'localIpv6Subnet' => 'LocalIpv6Subnet',
         'localSubnet' => 'LocalSubnet',
         'name' => 'Name',
         'networkType' => 'NetworkType',
         'ownerAccount' => 'OwnerAccount',
         'regionId' => 'RegionId',
         'remoteCaCert' => 'RemoteCaCert',
+        'remoteIpv6Subnet' => 'RemoteIpv6Subnet',
         'remoteSubnet' => 'RemoteSubnet',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
@@ -198,6 +210,10 @@ class ModifyVpnAttachmentAttributeRequest extends Model
             $res['IpsecConfig'] = $this->ipsecConfig;
         }
 
+        if (null !== $this->localIpv6Subnet) {
+            $res['LocalIpv6Subnet'] = $this->localIpv6Subnet;
+        }
+
         if (null !== $this->localSubnet) {
             $res['LocalSubnet'] = $this->localSubnet;
         }
@@ -220,6 +236,10 @@ class ModifyVpnAttachmentAttributeRequest extends Model
 
         if (null !== $this->remoteCaCert) {
             $res['RemoteCaCert'] = $this->remoteCaCert;
+        }
+
+        if (null !== $this->remoteIpv6Subnet) {
+            $res['RemoteIpv6Subnet'] = $this->remoteIpv6Subnet;
         }
 
         if (null !== $this->remoteSubnet) {
@@ -304,6 +324,10 @@ class ModifyVpnAttachmentAttributeRequest extends Model
             $model->ipsecConfig = $map['IpsecConfig'];
         }
 
+        if (isset($map['LocalIpv6Subnet'])) {
+            $model->localIpv6Subnet = $map['LocalIpv6Subnet'];
+        }
+
         if (isset($map['LocalSubnet'])) {
             $model->localSubnet = $map['LocalSubnet'];
         }
@@ -326,6 +350,10 @@ class ModifyVpnAttachmentAttributeRequest extends Model
 
         if (isset($map['RemoteCaCert'])) {
             $model->remoteCaCert = $map['RemoteCaCert'];
+        }
+
+        if (isset($map['RemoteIpv6Subnet'])) {
+            $model->remoteIpv6Subnet = $map['RemoteIpv6Subnet'];
         }
 
         if (isset($map['RemoteSubnet'])) {

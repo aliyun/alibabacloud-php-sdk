@@ -73,6 +73,11 @@ class CreateVpnAttachmentRequest extends Model
     /**
      * @var string
      */
+    public $localIpv6Subnet;
+
+    /**
+     * @var string
+     */
     public $localSubnet;
 
     /**
@@ -99,6 +104,11 @@ class CreateVpnAttachmentRequest extends Model
      * @var string
      */
     public $remoteCaCert;
+
+    /**
+     * @var string
+     */
+    public $remoteIpv6Subnet;
 
     /**
      * @var string
@@ -131,6 +141,11 @@ class CreateVpnAttachmentRequest extends Model
     public $tunnelBandwidth;
 
     /**
+     * @var string
+     */
+    public $tunnelInsideIpVersion;
+
+    /**
      * @var tunnelOptionsSpecification[]
      */
     public $tunnelOptionsSpecification;
@@ -147,18 +162,21 @@ class CreateVpnAttachmentRequest extends Model
         'healthCheckConfig' => 'HealthCheckConfig',
         'ikeConfig' => 'IkeConfig',
         'ipsecConfig' => 'IpsecConfig',
+        'localIpv6Subnet' => 'LocalIpv6Subnet',
         'localSubnet' => 'LocalSubnet',
         'name' => 'Name',
         'networkType' => 'NetworkType',
         'ownerAccount' => 'OwnerAccount',
         'regionId' => 'RegionId',
         'remoteCaCert' => 'RemoteCaCert',
+        'remoteIpv6Subnet' => 'RemoteIpv6Subnet',
         'remoteSubnet' => 'RemoteSubnet',
         'resourceGroupId' => 'ResourceGroupId',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
         'tags' => 'Tags',
         'tunnelBandwidth' => 'TunnelBandwidth',
+        'tunnelInsideIpVersion' => 'TunnelInsideIpVersion',
         'tunnelOptionsSpecification' => 'TunnelOptionsSpecification',
     ];
 
@@ -224,6 +242,10 @@ class CreateVpnAttachmentRequest extends Model
             $res['IpsecConfig'] = $this->ipsecConfig;
         }
 
+        if (null !== $this->localIpv6Subnet) {
+            $res['LocalIpv6Subnet'] = $this->localIpv6Subnet;
+        }
+
         if (null !== $this->localSubnet) {
             $res['LocalSubnet'] = $this->localSubnet;
         }
@@ -246,6 +268,10 @@ class CreateVpnAttachmentRequest extends Model
 
         if (null !== $this->remoteCaCert) {
             $res['RemoteCaCert'] = $this->remoteCaCert;
+        }
+
+        if (null !== $this->remoteIpv6Subnet) {
+            $res['RemoteIpv6Subnet'] = $this->remoteIpv6Subnet;
         }
 
         if (null !== $this->remoteSubnet) {
@@ -277,6 +303,10 @@ class CreateVpnAttachmentRequest extends Model
 
         if (null !== $this->tunnelBandwidth) {
             $res['TunnelBandwidth'] = $this->tunnelBandwidth;
+        }
+
+        if (null !== $this->tunnelInsideIpVersion) {
+            $res['TunnelInsideIpVersion'] = $this->tunnelInsideIpVersion;
         }
 
         if (null !== $this->tunnelOptionsSpecification) {
@@ -349,6 +379,10 @@ class CreateVpnAttachmentRequest extends Model
             $model->ipsecConfig = $map['IpsecConfig'];
         }
 
+        if (isset($map['LocalIpv6Subnet'])) {
+            $model->localIpv6Subnet = $map['LocalIpv6Subnet'];
+        }
+
         if (isset($map['LocalSubnet'])) {
             $model->localSubnet = $map['LocalSubnet'];
         }
@@ -371,6 +405,10 @@ class CreateVpnAttachmentRequest extends Model
 
         if (isset($map['RemoteCaCert'])) {
             $model->remoteCaCert = $map['RemoteCaCert'];
+        }
+
+        if (isset($map['RemoteIpv6Subnet'])) {
+            $model->remoteIpv6Subnet = $map['RemoteIpv6Subnet'];
         }
 
         if (isset($map['RemoteSubnet'])) {
@@ -402,6 +440,10 @@ class CreateVpnAttachmentRequest extends Model
 
         if (isset($map['TunnelBandwidth'])) {
             $model->tunnelBandwidth = $map['TunnelBandwidth'];
+        }
+
+        if (isset($map['TunnelInsideIpVersion'])) {
+            $model->tunnelInsideIpVersion = $map['TunnelInsideIpVersion'];
         }
 
         if (isset($map['TunnelOptionsSpecification'])) {
