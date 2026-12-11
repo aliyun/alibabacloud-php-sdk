@@ -1,3 +1,7 @@
+2026-12-11 Version: 2.8.0
+- Support API GetQuotaWorkloadDiagnosis.
+
+
 2026-12-03 Version: 2.7.0
 - Support API ListStorageAccessPoints.
 
