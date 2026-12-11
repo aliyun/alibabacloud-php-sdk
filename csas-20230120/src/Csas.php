@@ -6815,7 +6815,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.
+     * Queries the minute-level online time distribution for a specified endpoint device on a specified date.
      *
      * @param request - GetDeviceOnlineHeatmapRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6862,7 +6862,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.
+     * Queries the minute-level online time distribution for a specified endpoint device on a specified date.
      *
      * @param request - GetDeviceOnlineHeatmapRequest
      *

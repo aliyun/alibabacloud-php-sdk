@@ -1,3 +1,7 @@
+2026-12-11 Version: 1.30.4
+- Update API GetDeviceOnlineHeatmap: add response parameters Body.DeviceOnlineDetails.
+
+
 2026-12-09 Version: 1.30.3
 - Update API CreatePrivateAccessApplication: add request parameters PortalDisplay.
 - Update API GetPrivateAccessApplication: add response parameters Body.Application.PortalDisplay.

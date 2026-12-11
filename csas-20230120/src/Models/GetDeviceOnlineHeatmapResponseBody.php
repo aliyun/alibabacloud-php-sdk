@@ -5,9 +5,15 @@
 namespace AlibabaCloud\SDK\Csas\V20230120\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Csas\V20230120\Models\GetDeviceOnlineHeatmapResponseBody\deviceOnlineDetails;
 
 class GetDeviceOnlineHeatmapResponseBody extends Model
 {
+    /**
+     * @var deviceOnlineDetails[]
+     */
+    public $deviceOnlineDetails;
+
     /**
      * @var int[][]
      */
@@ -18,12 +24,16 @@ class GetDeviceOnlineHeatmapResponseBody extends Model
      */
     public $requestId;
     protected $_name = [
+        'deviceOnlineDetails' => 'DeviceOnlineDetails',
         'deviceOnlineHeatmap' => 'DeviceOnlineHeatmap',
         'requestId' => 'RequestId',
     ];
 
     public function validate()
     {
+        if (\is_array($this->deviceOnlineDetails)) {
+            Model::validateArray($this->deviceOnlineDetails);
+        }
         if (\is_array($this->deviceOnlineHeatmap)) {
             Model::validateArray($this->deviceOnlineHeatmap);
         }
@@ -33,6 +43,17 @@ class GetDeviceOnlineHeatmapResponseBody extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->deviceOnlineDetails) {
+            if (\is_array($this->deviceOnlineDetails)) {
+                $res['DeviceOnlineDetails'] = [];
+                $n1 = 0;
+                foreach ($this->deviceOnlineDetails as $item1) {
+                    $res['DeviceOnlineDetails'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->deviceOnlineHeatmap) {
             if (\is_array($this->deviceOnlineHeatmap)) {
                 $res['DeviceOnlineHeatmap'] = [];
@@ -66,6 +87,17 @@ class GetDeviceOnlineHeatmapResponseBody extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DeviceOnlineDetails'])) {
+            if (!empty($map['DeviceOnlineDetails'])) {
+                $model->deviceOnlineDetails = [];
+                $n1 = 0;
+                foreach ($map['DeviceOnlineDetails'] as $item1) {
+                    $model->deviceOnlineDetails[$n1] = deviceOnlineDetails::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['DeviceOnlineHeatmap'])) {
             if (!empty($map['DeviceOnlineHeatmap'])) {
                 $model->deviceOnlineHeatmap = [];
