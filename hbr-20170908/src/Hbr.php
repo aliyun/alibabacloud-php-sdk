@@ -160,6 +160,8 @@ use AlibabaCloud\SDK\Hbr\V20170908\Models\GenerateRamPolicyRequest;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\GenerateRamPolicyResponse;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\GetBasicStatisticsRequest;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\GetBasicStatisticsResponse;
+use AlibabaCloud\SDK\Hbr\V20170908\Models\GetSnapshotErrorFileDownloadLinkRequest;
+use AlibabaCloud\SDK\Hbr\V20170908\Models\GetSnapshotErrorFileDownloadLinkResponse;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\GetTempFileDownloadLinkRequest;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\GetTempFileDownloadLinkResponse;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\GetTrialInfoRequest;
@@ -5309,7 +5311,7 @@ class Hbr extends OpenApiClient
     }
 
     /**
-     * Queries the snapshots of full backups.
+     * Queries instance backup snapshots.
      *
      * @param tmpReq - DescribeUdmSnapshotsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5384,7 +5386,7 @@ class Hbr extends OpenApiClient
     }
 
     /**
-     * Queries the snapshots of full backups.
+     * Queries instance backup snapshots.
      *
      * @param request - DescribeUdmSnapshotsRequest
      *
@@ -6222,6 +6224,75 @@ class Hbr extends OpenApiClient
     }
 
     /**
+     * Retrieves the download URL of the error file for a backup point, which records backup failure information.
+     *
+     * @param request - GetSnapshotErrorFileDownloadLinkRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSnapshotErrorFileDownloadLinkResponse
+     *
+     * @param GetSnapshotErrorFileDownloadLinkRequest $request
+     * @param RuntimeOptions                          $runtime
+     *
+     * @return GetSnapshotErrorFileDownloadLinkResponse
+     */
+    public function getSnapshotErrorFileDownloadLinkWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientId) {
+            @$query['ClientId'] = $request->clientId;
+        }
+
+        if (null !== $request->errorFile) {
+            @$query['ErrorFile'] = $request->errorFile;
+        }
+
+        if (null !== $request->token) {
+            @$query['Token'] = $request->token;
+        }
+
+        if (null !== $request->vaultId) {
+            @$query['VaultId'] = $request->vaultId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetSnapshotErrorFileDownloadLink',
+            'version' => '2017-09-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSnapshotErrorFileDownloadLinkResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the download URL of the error file for a backup point, which records backup failure information.
+     *
+     * @param request - GetSnapshotErrorFileDownloadLinkRequest
+     *
+     * @returns GetSnapshotErrorFileDownloadLinkResponse
+     *
+     * @param GetSnapshotErrorFileDownloadLinkRequest $request
+     *
+     * @return GetSnapshotErrorFileDownloadLinkResponse
+     */
+    public function getSnapshotErrorFileDownloadLink($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getSnapshotErrorFileDownloadLinkWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves the download links for files such as task reports.
      *
      * @param request - GetTempFileDownloadLinkRequest
@@ -6351,8 +6422,8 @@ class Hbr extends OpenApiClient
      * Installs the backup client on one or more ECS instances.
      *
      * @remarks
-     * - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
-     * - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
+     * - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.
+     * - You can obtain the task result by calling [DescribeTask](https://help.aliyun.com/document_detail/431265.html).
      * - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
      *
      * @param tmpReq - InstallBackupClientsRequest
@@ -6413,8 +6484,8 @@ class Hbr extends OpenApiClient
      * Installs the backup client on one or more ECS instances.
      *
      * @remarks
-     * - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
-     * - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
+     * - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.
+     * - You can obtain the task result by calling [DescribeTask](https://help.aliyun.com/document_detail/431265.html).
      * - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
      *
      * @param request - InstallBackupClientsRequest
@@ -6942,8 +7013,8 @@ class Hbr extends OpenApiClient
      *
      * @remarks
      * - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
-     * - You can call the DescribeTask operation to obtain the task result.
-     * - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
+     * - You can call the DescribeTask operation to query the task result.
+     * - The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.
      *
      * @param tmpReq - UninstallBackupClientsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7012,8 +7083,8 @@ class Hbr extends OpenApiClient
      *
      * @remarks
      * - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
-     * - You can call the DescribeTask operation to obtain the task result.
-     * - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
+     * - You can call the DescribeTask operation to query the task result.
+     * - The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.
      *
      * @param request - UninstallBackupClientsRequest
      *
@@ -8165,7 +8236,7 @@ class Hbr extends OpenApiClient
      *
      * @remarks
      * - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
-     * - You can call DescribeTask to obtain the task result.
+     * - You can call the DescribeTask operation to obtain the task result.
      * - The task timeout period is 15 minutes.
      *
      * @param tmpReq - UpgradeBackupClientsRequest
@@ -8235,7 +8306,7 @@ class Hbr extends OpenApiClient
      *
      * @remarks
      * - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
-     * - You can call DescribeTask to obtain the task result.
+     * - You can call the DescribeTask operation to obtain the task result.
      * - The task timeout period is 15 minutes.
      *
      * @param request - UpgradeBackupClientsRequest
