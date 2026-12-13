@@ -126,12 +126,22 @@ class RestoreDBInstanceRequest extends Model
     /**
      * @var string
      */
+    public $serverlessConfiguration;
+
+    /**
+     * @var string
+     */
     public $sourceInstanceRegion;
 
     /**
      * @var string
      */
     public $storageType;
+
+    /**
+     * @var string
+     */
+    public $targetMode;
 
     /**
      * @var string
@@ -186,8 +196,10 @@ class RestoreDBInstanceRequest extends Model
         'restoreTime' => 'RestoreTime',
         'secondaryZone' => 'SecondaryZone',
         'series' => 'Series',
+        'serverlessConfiguration' => 'ServerlessConfiguration',
         'sourceInstanceRegion' => 'SourceInstanceRegion',
         'storageType' => 'StorageType',
+        'targetMode' => 'TargetMode',
         'tertiaryZone' => 'TertiaryZone',
         'topologyType' => 'TopologyType',
         'usedTime' => 'UsedTime',
@@ -296,12 +308,20 @@ class RestoreDBInstanceRequest extends Model
             $res['Series'] = $this->series;
         }
 
+        if (null !== $this->serverlessConfiguration) {
+            $res['ServerlessConfiguration'] = $this->serverlessConfiguration;
+        }
+
         if (null !== $this->sourceInstanceRegion) {
             $res['SourceInstanceRegion'] = $this->sourceInstanceRegion;
         }
 
         if (null !== $this->storageType) {
             $res['StorageType'] = $this->storageType;
+        }
+
+        if (null !== $this->targetMode) {
+            $res['TargetMode'] = $this->targetMode;
         }
 
         if (null !== $this->tertiaryZone) {
@@ -431,12 +451,20 @@ class RestoreDBInstanceRequest extends Model
             $model->series = $map['Series'];
         }
 
+        if (isset($map['ServerlessConfiguration'])) {
+            $model->serverlessConfiguration = $map['ServerlessConfiguration'];
+        }
+
         if (isset($map['SourceInstanceRegion'])) {
             $model->sourceInstanceRegion = $map['SourceInstanceRegion'];
         }
 
         if (isset($map['StorageType'])) {
             $model->storageType = $map['StorageType'];
+        }
+
+        if (isset($map['TargetMode'])) {
+            $model->targetMode = $map['TargetMode'];
         }
 
         if (isset($map['TertiaryZone'])) {

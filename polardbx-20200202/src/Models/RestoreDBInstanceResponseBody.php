@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class RestoreDBInstanceResponseBody extends Model
 {
     /**
+     * @var int
+     */
+    public $configVersion;
+
+    /**
      * @var string
      */
     public $DBInstanceName;
@@ -22,10 +27,17 @@ class RestoreDBInstanceResponseBody extends Model
      * @var string
      */
     public $requestId;
+
+    /**
+     * @var string
+     */
+    public $status;
     protected $_name = [
+        'configVersion' => 'ConfigVersion',
         'DBInstanceName' => 'DBInstanceName',
         'orderId' => 'OrderId',
         'requestId' => 'RequestId',
+        'status' => 'Status',
     ];
 
     public function validate()
@@ -36,6 +48,10 @@ class RestoreDBInstanceResponseBody extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->configVersion) {
+            $res['ConfigVersion'] = $this->configVersion;
+        }
+
         if (null !== $this->DBInstanceName) {
             $res['DBInstanceName'] = $this->DBInstanceName;
         }
@@ -46,6 +62,10 @@ class RestoreDBInstanceResponseBody extends Model
 
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->status) {
+            $res['Status'] = $this->status;
         }
 
         return $res;
@@ -59,6 +79,10 @@ class RestoreDBInstanceResponseBody extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ConfigVersion'])) {
+            $model->configVersion = $map['ConfigVersion'];
+        }
+
         if (isset($map['DBInstanceName'])) {
             $model->DBInstanceName = $map['DBInstanceName'];
         }
@@ -69,6 +93,10 @@ class RestoreDBInstanceResponseBody extends Model
 
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['Status'])) {
+            $model->status = $map['Status'];
         }
 
         return $model;

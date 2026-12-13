@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeDBInstancesResponse
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeDBInstancesResponseBody\DBInstances\nodes;
+use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeDBInstancesResponseBody\DBInstances\serverlessSummary;
 use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeDBInstancesResponseBody\DBInstances\tagSet;
 
 class DBInstances extends Model
@@ -186,6 +187,11 @@ class DBInstances extends Model
     public $series;
 
     /**
+     * @var serverlessSummary
+     */
+    public $serverlessSummary;
+
+    /**
      * @var string
      */
     public $status;
@@ -280,6 +286,7 @@ class DBInstances extends Model
         'resourceGroupId' => 'ResourceGroupId',
         'secondaryZone' => 'SecondaryZone',
         'series' => 'Series',
+        'serverlessSummary' => 'ServerlessSummary',
         'status' => 'Status',
         'storageType' => 'StorageType',
         'storageUsed' => 'StorageUsed',
@@ -304,6 +311,9 @@ class DBInstances extends Model
         }
         if (\is_array($this->readDBInstances)) {
             Model::validateArray($this->readDBInstances);
+        }
+        if (null !== $this->serverlessSummary) {
+            $this->serverlessSummary->validate();
         }
         if (\is_array($this->tagSet)) {
             Model::validateArray($this->tagSet);
@@ -473,6 +483,10 @@ class DBInstances extends Model
 
         if (null !== $this->series) {
             $res['Series'] = $this->series;
+        }
+
+        if (null !== $this->serverlessSummary) {
+            $res['ServerlessSummary'] = null !== $this->serverlessSummary ? $this->serverlessSummary->toArray($noStream) : $this->serverlessSummary;
         }
 
         if (null !== $this->status) {
@@ -700,6 +714,10 @@ class DBInstances extends Model
 
         if (isset($map['Series'])) {
             $model->series = $map['Series'];
+        }
+
+        if (isset($map['ServerlessSummary'])) {
+            $model->serverlessSummary = serverlessSummary::fromMap($map['ServerlessSummary']);
         }
 
         if (isset($map['Status'])) {

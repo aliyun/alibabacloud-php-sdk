@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Polardbx\V20200202\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Polardbx\V20200202\Models\CreateDBInstanceRequest\serverlessConfiguration;
 
 class CreateDBInstanceRequest extends Model
 {
@@ -27,6 +28,11 @@ class CreateDBInstanceRequest extends Model
      * @var string
      */
     public $cnClass;
+
+    /**
+     * @var string
+     */
+    public $cpuType;
 
     /**
      * @var string
@@ -129,6 +135,21 @@ class CreateDBInstanceRequest extends Model
     public $series;
 
     /**
+     * @var serverlessConfiguration
+     */
+    public $serverlessConfiguration;
+
+    /**
+     * @var string
+     */
+    public $specCategory;
+
+    /**
+     * @var bool
+     */
+    public $specificationComplete;
+
+    /**
      * @var string
      */
     public $storageType;
@@ -167,6 +188,7 @@ class CreateDBInstanceRequest extends Model
         'CNNodeCount' => 'CNNodeCount',
         'clientToken' => 'ClientToken',
         'cnClass' => 'CnClass',
+        'cpuType' => 'CpuType',
         'DBNodeClass' => 'DBNodeClass',
         'DBNodeCount' => 'DBNodeCount',
         'DNNodeCount' => 'DNNodeCount',
@@ -187,6 +209,9 @@ class CreateDBInstanceRequest extends Model
         'resourceGroupId' => 'ResourceGroupId',
         'secondaryZone' => 'SecondaryZone',
         'series' => 'Series',
+        'serverlessConfiguration' => 'ServerlessConfiguration',
+        'specCategory' => 'SpecCategory',
+        'specificationComplete' => 'SpecificationComplete',
         'storageType' => 'StorageType',
         'tertiaryZone' => 'TertiaryZone',
         'topologyType' => 'TopologyType',
@@ -200,6 +225,9 @@ class CreateDBInstanceRequest extends Model
     {
         if (\is_array($this->extraParams)) {
             Model::validateArray($this->extraParams);
+        }
+        if (null !== $this->serverlessConfiguration) {
+            $this->serverlessConfiguration->validate();
         }
         parent::validate();
     }
@@ -221,6 +249,10 @@ class CreateDBInstanceRequest extends Model
 
         if (null !== $this->cnClass) {
             $res['CnClass'] = $this->cnClass;
+        }
+
+        if (null !== $this->cpuType) {
+            $res['CpuType'] = $this->cpuType;
         }
 
         if (null !== $this->DBNodeClass) {
@@ -308,6 +340,18 @@ class CreateDBInstanceRequest extends Model
             $res['Series'] = $this->series;
         }
 
+        if (null !== $this->serverlessConfiguration) {
+            $res['ServerlessConfiguration'] = null !== $this->serverlessConfiguration ? $this->serverlessConfiguration->toArray($noStream) : $this->serverlessConfiguration;
+        }
+
+        if (null !== $this->specCategory) {
+            $res['SpecCategory'] = $this->specCategory;
+        }
+
+        if (null !== $this->specificationComplete) {
+            $res['SpecificationComplete'] = $this->specificationComplete;
+        }
+
         if (null !== $this->storageType) {
             $res['StorageType'] = $this->storageType;
         }
@@ -361,6 +405,10 @@ class CreateDBInstanceRequest extends Model
 
         if (isset($map['CnClass'])) {
             $model->cnClass = $map['CnClass'];
+        }
+
+        if (isset($map['CpuType'])) {
+            $model->cpuType = $map['CpuType'];
         }
 
         if (isset($map['DBNodeClass'])) {
@@ -446,6 +494,18 @@ class CreateDBInstanceRequest extends Model
 
         if (isset($map['Series'])) {
             $model->series = $map['Series'];
+        }
+
+        if (isset($map['ServerlessConfiguration'])) {
+            $model->serverlessConfiguration = serverlessConfiguration::fromMap($map['ServerlessConfiguration']);
+        }
+
+        if (isset($map['SpecCategory'])) {
+            $model->specCategory = $map['SpecCategory'];
+        }
+
+        if (isset($map['SpecificationComplete'])) {
+            $model->specificationComplete = $map['SpecificationComplete'];
         }
 
         if (isset($map['StorageType'])) {

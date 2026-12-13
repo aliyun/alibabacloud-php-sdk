@@ -62,6 +62,11 @@ class items extends Model
      * @var string
      */
     public $taskId;
+
+    /**
+     * @var string
+     */
+    public $workflowId;
     protected $_name = [
         'beginTime' => 'BeginTime',
         'DBName' => 'DBName',
@@ -74,6 +79,7 @@ class items extends Model
         'taskErrorCode' => 'TaskErrorCode',
         'taskErrorMessage' => 'TaskErrorMessage',
         'taskId' => 'TaskId',
+        'workflowId' => 'WorkflowId',
     ];
 
     public function validate()
@@ -126,6 +132,10 @@ class items extends Model
 
         if (null !== $this->taskId) {
             $res['TaskId'] = $this->taskId;
+        }
+
+        if (null !== $this->workflowId) {
+            $res['WorkflowId'] = $this->workflowId;
         }
 
         return $res;
@@ -181,6 +191,10 @@ class items extends Model
 
         if (isset($map['TaskId'])) {
             $model->taskId = $map['TaskId'];
+        }
+
+        if (isset($map['WorkflowId'])) {
+            $model->workflowId = $map['WorkflowId'];
         }
 
         return $model;

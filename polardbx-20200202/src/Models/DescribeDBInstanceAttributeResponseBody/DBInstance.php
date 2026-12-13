@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeDBInstanceAttributeRespon
 use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeDBInstanceAttributeResponseBody\DBInstance\DBNodes;
 use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeDBInstanceAttributeResponseBody\DBInstance\gdnMemberList;
 use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeDBInstanceAttributeResponseBody\DBInstance\searchInstance;
+use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeDBInstanceAttributeResponseBody\DBInstance\serverlessSummary;
 use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeDBInstanceAttributeResponseBody\DBInstance\tagSet;
 
 class DBInstance extends Model
@@ -269,6 +270,11 @@ class DBInstance extends Model
     public $series;
 
     /**
+     * @var serverlessSummary
+     */
+    public $serverlessSummary;
+
+    /**
      * @var string
      */
     public $specCategory;
@@ -374,6 +380,7 @@ class DBInstance extends Model
         'searchInstance' => 'SearchInstance',
         'secondaryZone' => 'SecondaryZone',
         'series' => 'Series',
+        'serverlessSummary' => 'ServerlessSummary',
         'specCategory' => 'SpecCategory',
         'status' => 'Status',
         'storageType' => 'StorageType',
@@ -409,6 +416,9 @@ class DBInstance extends Model
         }
         if (null !== $this->searchInstance) {
             $this->searchInstance->validate();
+        }
+        if (null !== $this->serverlessSummary) {
+            $this->serverlessSummary->validate();
         }
         if (\is_array($this->tagSet)) {
             Model::validateArray($this->tagSet);
@@ -663,6 +673,10 @@ class DBInstance extends Model
 
         if (null !== $this->series) {
             $res['Series'] = $this->series;
+        }
+
+        if (null !== $this->serverlessSummary) {
+            $res['ServerlessSummary'] = null !== $this->serverlessSummary ? $this->serverlessSummary->toArray($noStream) : $this->serverlessSummary;
         }
 
         if (null !== $this->specCategory) {
@@ -971,6 +985,10 @@ class DBInstance extends Model
 
         if (isset($map['Series'])) {
             $model->series = $map['Series'];
+        }
+
+        if (isset($map['ServerlessSummary'])) {
+            $model->serverlessSummary = serverlessSummary::fromMap($map['ServerlessSummary']);
         }
 
         if (isset($map['SpecCategory'])) {

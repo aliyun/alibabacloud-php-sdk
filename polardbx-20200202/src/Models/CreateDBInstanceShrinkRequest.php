@@ -31,6 +31,11 @@ class CreateDBInstanceShrinkRequest extends Model
     /**
      * @var string
      */
+    public $cpuType;
+
+    /**
+     * @var string
+     */
     public $DBNodeClass;
 
     /**
@@ -131,6 +136,21 @@ class CreateDBInstanceShrinkRequest extends Model
     /**
      * @var string
      */
+    public $serverlessConfigurationShrink;
+
+    /**
+     * @var string
+     */
+    public $specCategory;
+
+    /**
+     * @var bool
+     */
+    public $specificationComplete;
+
+    /**
+     * @var string
+     */
     public $storageType;
 
     /**
@@ -167,6 +187,7 @@ class CreateDBInstanceShrinkRequest extends Model
         'CNNodeCount' => 'CNNodeCount',
         'clientToken' => 'ClientToken',
         'cnClass' => 'CnClass',
+        'cpuType' => 'CpuType',
         'DBNodeClass' => 'DBNodeClass',
         'DBNodeCount' => 'DBNodeCount',
         'DNNodeCount' => 'DNNodeCount',
@@ -187,6 +208,9 @@ class CreateDBInstanceShrinkRequest extends Model
         'resourceGroupId' => 'ResourceGroupId',
         'secondaryZone' => 'SecondaryZone',
         'series' => 'Series',
+        'serverlessConfigurationShrink' => 'ServerlessConfiguration',
+        'specCategory' => 'SpecCategory',
+        'specificationComplete' => 'SpecificationComplete',
         'storageType' => 'StorageType',
         'tertiaryZone' => 'TertiaryZone',
         'topologyType' => 'TopologyType',
@@ -218,6 +242,10 @@ class CreateDBInstanceShrinkRequest extends Model
 
         if (null !== $this->cnClass) {
             $res['CnClass'] = $this->cnClass;
+        }
+
+        if (null !== $this->cpuType) {
+            $res['CpuType'] = $this->cpuType;
         }
 
         if (null !== $this->DBNodeClass) {
@@ -300,6 +328,18 @@ class CreateDBInstanceShrinkRequest extends Model
             $res['Series'] = $this->series;
         }
 
+        if (null !== $this->serverlessConfigurationShrink) {
+            $res['ServerlessConfiguration'] = $this->serverlessConfigurationShrink;
+        }
+
+        if (null !== $this->specCategory) {
+            $res['SpecCategory'] = $this->specCategory;
+        }
+
+        if (null !== $this->specificationComplete) {
+            $res['SpecificationComplete'] = $this->specificationComplete;
+        }
+
         if (null !== $this->storageType) {
             $res['StorageType'] = $this->storageType;
         }
@@ -353,6 +393,10 @@ class CreateDBInstanceShrinkRequest extends Model
 
         if (isset($map['CnClass'])) {
             $model->cnClass = $map['CnClass'];
+        }
+
+        if (isset($map['CpuType'])) {
+            $model->cpuType = $map['CpuType'];
         }
 
         if (isset($map['DBNodeClass'])) {
@@ -433,6 +477,18 @@ class CreateDBInstanceShrinkRequest extends Model
 
         if (isset($map['Series'])) {
             $model->series = $map['Series'];
+        }
+
+        if (isset($map['ServerlessConfiguration'])) {
+            $model->serverlessConfigurationShrink = $map['ServerlessConfiguration'];
+        }
+
+        if (isset($map['SpecCategory'])) {
+            $model->specCategory = $map['SpecCategory'];
+        }
+
+        if (isset($map['SpecificationComplete'])) {
+            $model->specificationComplete = $map['SpecificationComplete'];
         }
 
         if (isset($map['StorageType'])) {
