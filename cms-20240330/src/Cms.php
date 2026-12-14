@@ -399,6 +399,9 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListTransformersRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListTransformersResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListUserNotifyHistoriesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListUserNotifyHistoriesResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListWorkspaceAddonReleasesRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListWorkspaceAddonReleasesResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListWorkspaceAddonReleasesShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListWorkspacesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListWorkspacesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListWorkspacesShrinkRequest;
@@ -527,6 +530,7 @@ class Cms extends OpenApiClient
             'ap-northeast-2' => 'metrics.ap-northeast-2.aliyuncs.com',
             'ap-northeast-1' => 'metrics.ap-northeast-1.aliyuncs.com',
             'ap-southeast-1' => 'metrics.ap-southeast-1.aliyuncs.com',
+            'ap-southeast-2' => 'metrics.ap-southeast-2.aliyuncs.com',
             'ap-southeast-3' => 'metrics.ap-southeast-3.aliyuncs.com',
             'ap-southeast-5' => 'metrics.ap-southeast-5.aliyuncs.com',
             'ap-southeast-6' => 'metrics.ap-southeast-6.aliyuncs.com',
@@ -539,6 +543,8 @@ class Cms extends OpenApiClient
             'cn-shanghai' => 'metrics.cn-shanghai.aliyuncs.com',
             'cn-hongkong' => 'metrics.cn-hongkong.aliyuncs.com',
             'cn-shenzhen' => 'metrics.cn-shenzhen.aliyuncs.com',
+            'cn-nanjing' => 'metrics.cn-nanjing.aliyuncs.com',
+            'cn-fuzhou' => 'metrics.cn-fuzhou.aliyuncs.com',
             'cn-chengdu' => 'metrics.cn-chengdu.aliyuncs.com',
             'cn-guangzhou' => 'metrics.cn-guangzhou.aliyuncs.com',
             'cn-huhehaote' => 'metrics.cn-huhehaote.aliyuncs.com',
@@ -546,8 +552,10 @@ class Cms extends OpenApiClient
             'us-southeast-1' => 'metrics.us-southeast-1.aliyuncs.com',
             'eu-west-1' => 'metrics.eu-west-1.aliyuncs.com',
             'eu-west-2' => 'metrics.eu-west-2.aliyuncs.com',
+            'eu-west-3' => 'metrics.eu-west-3.aliyuncs.com',
             'eu-central-1' => 'metrics.eu-central-1.aliyuncs.com',
             'us-east-1' => 'metrics.us-east-1.aliyuncs.com',
+            'sa-east-1' => 'metrics.sa-east-1.aliyuncs.com',
             'us-west-1' => 'metrics.us-west-1.aliyuncs.com',
             'na-south-1' => 'metrics.na-south-1.aliyuncs.com',
             'me-east-1' => 'metrics.me-east-1.aliyuncs.com',
@@ -14769,6 +14777,93 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+     *
+     * @remarks
+     * Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
+     *
+     * @param tmpReq - ListWorkspaceAddonReleasesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListWorkspaceAddonReleasesResponse
+     *
+     * @param string                            $workspace
+     * @param ListWorkspaceAddonReleasesRequest $tmpReq
+     * @param string[]                          $headers
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return ListWorkspaceAddonReleasesResponse
+     */
+    public function listWorkspaceAddonReleasesWithOptions($workspace, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListWorkspaceAddonReleasesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->addonName) {
+            $request->addonNameShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->addonName, 'addonName', 'simple');
+        }
+
+        $query = [];
+        if (null !== $request->addonNameShrink) {
+            @$query['addonName'] = $request->addonNameShrink;
+        }
+
+        if (null !== $request->envType) {
+            @$query['envType'] = $request->envType;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListWorkspaceAddonReleases',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspaces/' . Url::percentEncode($workspace) . '/addon-releases',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListWorkspaceAddonReleasesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+     *
+     * @remarks
+     * Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
+     *
+     * @param request - ListWorkspaceAddonReleasesRequest
+     *
+     * @returns ListWorkspaceAddonReleasesResponse
+     *
+     * @param string                            $workspace
+     * @param ListWorkspaceAddonReleasesRequest $request
+     *
+     * @return ListWorkspaceAddonReleasesResponse
+     */
+    public function listWorkspaceAddonReleases($workspace, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listWorkspaceAddonReleasesWithOptions($workspace, $request, $headers, $runtime);
+    }
+
+    /**
      * Retrieves a list of workspaces.
      *
      * @param tmpReq - ListWorkspacesRequest
@@ -17406,10 +17501,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 修改托管 Collector 实例.
+     * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
      *
      * @remarks
-     * 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+     * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
      *
      * @param request - UpdateManagedCollectorRequest
      * @param headers - map
@@ -17485,10 +17580,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 修改托管 Collector 实例.
+     * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
      *
      * @remarks
-     * 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+     * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
      *
      * @param request - UpdateManagedCollectorRequest
      *
