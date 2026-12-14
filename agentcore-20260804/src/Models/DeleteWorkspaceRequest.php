@@ -8,7 +8,12 @@ use AlibabaCloud\Dara\Model;
 
 class DeleteWorkspaceRequest extends Model
 {
+    /**
+     * @var string
+     */
+    public $regionId;
     protected $_name = [
+        'regionId' => 'RegionId',
     ];
 
     public function validate()
@@ -18,7 +23,12 @@ class DeleteWorkspaceRequest extends Model
 
     public function toArray($noStream = false)
     {
-        return [];
+        $res = [];
+        if (null !== $this->regionId) {
+            $res['RegionId'] = $this->regionId;
+        }
+
+        return $res;
     }
 
     public function toMap($noStream = false)
@@ -28,6 +38,11 @@ class DeleteWorkspaceRequest extends Model
 
     public static function fromMap($map = [])
     {
-        return new self();
+        $model = new self();
+        if (isset($map['RegionId'])) {
+            $model->regionId = $map['RegionId'];
+        }
+
+        return $model;
     }
 }

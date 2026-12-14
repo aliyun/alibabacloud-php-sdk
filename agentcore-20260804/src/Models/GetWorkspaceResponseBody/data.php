@@ -42,6 +42,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $resourceGroupId;
+
+    /**
+     * @var string
+     */
     public $status;
 
     /**
@@ -70,6 +75,7 @@ class data extends Model
         'name' => 'name',
         'networkConfiguration' => 'networkConfiguration',
         'regionId' => 'regionId',
+        'resourceGroupId' => 'resourceGroupId',
         'status' => 'status',
         'statusReason' => 'statusReason',
         'storageType' => 'storageType',
@@ -110,6 +116,10 @@ class data extends Model
 
         if (null !== $this->regionId) {
             $res['regionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
         }
 
         if (null !== $this->status) {
@@ -165,6 +175,10 @@ class data extends Model
 
         if (isset($map['regionId'])) {
             $model->regionId = $map['regionId'];
+        }
+
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
         }
 
         if (isset($map['status'])) {

@@ -10,6 +10,11 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateWorkspaceRequest\body;
 class UpdateWorkspaceRequest extends Model
 {
     /**
+     * @var string
+     */
+    public $regionId;
+
+    /**
      * @var body
      */
     public $body;
@@ -19,6 +24,7 @@ class UpdateWorkspaceRequest extends Model
      */
     public $clientToken;
     protected $_name = [
+        'regionId' => 'RegionId',
         'body' => 'body',
         'clientToken' => 'clientToken',
     ];
@@ -34,6 +40,10 @@ class UpdateWorkspaceRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->regionId) {
+            $res['RegionId'] = $this->regionId;
+        }
+
         if (null !== $this->body) {
             $res['body'] = null !== $this->body ? $this->body->toArray($noStream) : $this->body;
         }
@@ -53,6 +63,10 @@ class UpdateWorkspaceRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['RegionId'])) {
+            $model->regionId = $map['RegionId'];
+        }
+
         if (isset($map['body'])) {
             $model->body = body::fromMap($map['body']);
         }

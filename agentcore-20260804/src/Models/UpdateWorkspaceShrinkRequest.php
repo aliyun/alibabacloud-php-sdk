@@ -11,6 +11,11 @@ class UpdateWorkspaceShrinkRequest extends Model
     /**
      * @var string
      */
+    public $regionId;
+
+    /**
+     * @var string
+     */
     public $bodyShrink;
 
     /**
@@ -18,6 +23,7 @@ class UpdateWorkspaceShrinkRequest extends Model
      */
     public $clientToken;
     protected $_name = [
+        'regionId' => 'RegionId',
         'bodyShrink' => 'body',
         'clientToken' => 'clientToken',
     ];
@@ -30,6 +36,10 @@ class UpdateWorkspaceShrinkRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->regionId) {
+            $res['RegionId'] = $this->regionId;
+        }
+
         if (null !== $this->bodyShrink) {
             $res['body'] = $this->bodyShrink;
         }
@@ -49,6 +59,10 @@ class UpdateWorkspaceShrinkRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['RegionId'])) {
+            $model->regionId = $map['RegionId'];
+        }
+
         if (isset($map['body'])) {
             $model->bodyShrink = $map['body'];
         }

@@ -32,6 +32,11 @@ class items extends Model
     /**
      * @var string
      */
+    public $resourceGroupId;
+
+    /**
+     * @var string
+     */
     public $status;
 
     /**
@@ -48,6 +53,7 @@ class items extends Model
         'name' => 'name',
         'networkConfiguration' => 'networkConfiguration',
         'regionId' => 'regionId',
+        'resourceGroupId' => 'resourceGroupId',
         'status' => 'status',
         'tenantId' => 'tenantId',
         'workspaceId' => 'workspaceId',
@@ -78,6 +84,10 @@ class items extends Model
 
         if (null !== $this->regionId) {
             $res['regionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
         }
 
         if (null !== $this->status) {
@@ -117,6 +127,10 @@ class items extends Model
 
         if (isset($map['regionId'])) {
             $model->regionId = $map['regionId'];
+        }
+
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
         }
 
         if (isset($map['status'])) {

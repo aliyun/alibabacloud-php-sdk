@@ -19,12 +19,18 @@ class ListWorkspacesRequest extends Model
     public $nextToken;
 
     /**
+     * @var string
+     */
+    public $resourceGroupId;
+
+    /**
      * @var int
      */
     public $skip;
     protected $_name = [
         'maxResults' => 'maxResults',
         'nextToken' => 'nextToken',
+        'resourceGroupId' => 'resourceGroupId',
         'skip' => 'skip',
     ];
 
@@ -42,6 +48,10 @@ class ListWorkspacesRequest extends Model
 
         if (null !== $this->nextToken) {
             $res['nextToken'] = $this->nextToken;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
         }
 
         if (null !== $this->skip) {
@@ -65,6 +75,10 @@ class ListWorkspacesRequest extends Model
 
         if (isset($map['nextToken'])) {
             $model->nextToken = $map['nextToken'];
+        }
+
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
         }
 
         if (isset($map['skip'])) {

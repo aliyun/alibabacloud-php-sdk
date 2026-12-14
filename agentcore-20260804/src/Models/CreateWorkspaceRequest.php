@@ -18,9 +18,21 @@ class CreateWorkspaceRequest extends Model
      * @var string
      */
     public $clientToken;
+
+    /**
+     * @var string
+     */
+    public $regionId;
+
+    /**
+     * @var string
+     */
+    public $resourceGroupId;
     protected $_name = [
         'body' => 'body',
         'clientToken' => 'clientToken',
+        'regionId' => 'regionId',
+        'resourceGroupId' => 'resourceGroupId',
     ];
 
     public function validate()
@@ -42,6 +54,14 @@ class CreateWorkspaceRequest extends Model
             $res['clientToken'] = $this->clientToken;
         }
 
+        if (null !== $this->regionId) {
+            $res['regionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
+        }
+
         return $res;
     }
 
@@ -59,6 +79,14 @@ class CreateWorkspaceRequest extends Model
 
         if (isset($map['clientToken'])) {
             $model->clientToken = $map['clientToken'];
+        }
+
+        if (isset($map['regionId'])) {
+            $model->regionId = $map['regionId'];
+        }
+
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
         }
 
         return $model;

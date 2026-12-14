@@ -17,9 +17,21 @@ class CreateWorkspaceShrinkRequest extends Model
      * @var string
      */
     public $clientToken;
+
+    /**
+     * @var string
+     */
+    public $regionId;
+
+    /**
+     * @var string
+     */
+    public $resourceGroupId;
     protected $_name = [
         'bodyShrink' => 'body',
         'clientToken' => 'clientToken',
+        'regionId' => 'regionId',
+        'resourceGroupId' => 'resourceGroupId',
     ];
 
     public function validate()
@@ -36,6 +48,14 @@ class CreateWorkspaceShrinkRequest extends Model
 
         if (null !== $this->clientToken) {
             $res['clientToken'] = $this->clientToken;
+        }
+
+        if (null !== $this->regionId) {
+            $res['regionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
         }
 
         return $res;
@@ -55,6 +75,14 @@ class CreateWorkspaceShrinkRequest extends Model
 
         if (isset($map['clientToken'])) {
             $model->clientToken = $map['clientToken'];
+        }
+
+        if (isset($map['regionId'])) {
+            $model->regionId = $map['regionId'];
+        }
+
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
         }
 
         return $model;
