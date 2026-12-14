@@ -211,6 +211,8 @@ use AlibabaCloud\SDK\Hbr\V20170908\Models\UpdatePolicyBindingShrinkRequest;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\UpdatePolicyV2Request;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\UpdatePolicyV2Response;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\UpdatePolicyV2ShrinkRequest;
+use AlibabaCloud\SDK\Hbr\V20170908\Models\UpdateSnapshotExpireTimeRequest;
+use AlibabaCloud\SDK\Hbr\V20170908\Models\UpdateSnapshotExpireTimeResponse;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\UpdateVaultRequest;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\UpdateVaultResponse;
 use AlibabaCloud\SDK\Hbr\V20170908\Models\UpgradeBackupClientsRequest;
@@ -6224,7 +6226,7 @@ class Hbr extends OpenApiClient
     }
 
     /**
-     * Retrieves the download URL of the error file for a backup point, which records backup failure information.
+     * Retrieves the download link for a backup point error file that records backup failure information.
      *
      * @param request - GetSnapshotErrorFileDownloadLinkRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6275,7 +6277,7 @@ class Hbr extends OpenApiClient
     }
 
     /**
-     * Retrieves the download URL of the error file for a backup point, which records backup failure information.
+     * Retrieves the download link for a backup point error file that records backup failure information.
      *
      * @param request - GetSnapshotErrorFileDownloadLinkRequest
      *
@@ -8156,6 +8158,75 @@ class Hbr extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updatePolicyV2WithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the expiration time of a backup point.
+     *
+     * @param request - UpdateSnapshotExpireTimeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateSnapshotExpireTimeResponse
+     *
+     * @param UpdateSnapshotExpireTimeRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return UpdateSnapshotExpireTimeResponse
+     */
+    public function updateSnapshotExpireTimeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->expireTime) {
+            @$query['ExpireTime'] = $request->expireTime;
+        }
+
+        if (null !== $request->snapshotId) {
+            @$query['SnapshotId'] = $request->snapshotId;
+        }
+
+        if (null !== $request->sourceType) {
+            @$query['SourceType'] = $request->sourceType;
+        }
+
+        if (null !== $request->vaultId) {
+            @$query['VaultId'] = $request->vaultId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateSnapshotExpireTime',
+            'version' => '2017-09-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateSnapshotExpireTimeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the expiration time of a backup point.
+     *
+     * @param request - UpdateSnapshotExpireTimeRequest
+     *
+     * @returns UpdateSnapshotExpireTimeResponse
+     *
+     * @param UpdateSnapshotExpireTimeRequest $request
+     *
+     * @return UpdateSnapshotExpireTimeResponse
+     */
+    public function updateSnapshotExpireTime($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateSnapshotExpireTimeWithOptions($request, $runtime);
     }
 
     /**
