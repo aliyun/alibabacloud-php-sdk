@@ -90,6 +90,8 @@ use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatelliteMachinesRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatelliteMachinesResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatellitesRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListSatellitesResponse;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\ListTasksRequest;
+use AlibabaCloud\SDK\STAROps\V20260428\Models\ListTasksResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListThreadsRequest;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListThreadsResponse;
 use AlibabaCloud\SDK\STAROps\V20260428\Models\ListThreadsShrinkRequest;
@@ -1346,7 +1348,7 @@ class STAROps extends OpenApiClient
      * Deletes a mission.
      *
      * @remarks
-     * Deletes a specified mission and its associated scheduling configurations.
+     * Deletes the specified mission and its associated scheduling configurations.
      *
      * @param request - DeleteMissionRequest
      * @param headers - map
@@ -1386,7 +1388,7 @@ class STAROps extends OpenApiClient
      * Deletes a mission.
      *
      * @remarks
-     * Deletes a specified mission and its associated scheduling configurations.
+     * Deletes the specified mission and its associated scheduling configurations.
      *
      * @param request - DeleteMissionRequest
      *
@@ -2236,10 +2238,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Queries the complete configuration information of a specified mission.
+     * Queries the full configuration of a specified mission.
      *
      * @remarks
-     * Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+     * Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
      *
      * @param request - GetMissionRequest
      * @param headers - map
@@ -2276,10 +2278,10 @@ class STAROps extends OpenApiClient
     }
 
     /**
-     * Queries the complete configuration information of a specified mission.
+     * Queries the full configuration of a specified mission.
      *
      * @remarks
-     * Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+     * Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
      *
      * @param request - GetMissionRequest
      *
@@ -2967,7 +2969,7 @@ class STAROps extends OpenApiClient
      * Lists missions.
      *
      * @remarks
-     * Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+     * Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.
      *
      * @param request - ListMissionsRequest
      * @param headers - map
@@ -3020,7 +3022,7 @@ class STAROps extends OpenApiClient
      * Lists missions.
      *
      * @remarks
-     * Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+     * Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.
      *
      * @param request - ListMissionsRequest
      *
@@ -3252,6 +3254,95 @@ class STAROps extends OpenApiClient
     }
 
     /**
+     * Lists the tasks of a mission.
+     *
+     * @remarks
+     * Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.
+     *
+     * @param request - ListTasksRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListTasksResponse
+     *
+     * @param string           $name
+     * @param ListTasksRequest $request
+     * @param string[]         $headers
+     * @param RuntimeOptions   $runtime
+     *
+     * @return ListTasksResponse
+     */
+    public function listTasksWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->blueprintId) {
+            @$query['blueprintId'] = $request->blueprintId;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['endTime'] = $request->endTime;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['startTime'] = $request->startTime;
+        }
+
+        if (null !== $request->status) {
+            @$query['status'] = $request->status;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListTasks',
+            'version' => '2026-04-28',
+            'protocol' => 'HTTPS',
+            'pathname' => '/mission/' . Url::percentEncode($name) . '/tasks',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListTasksResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the tasks of a mission.
+     *
+     * @remarks
+     * Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.
+     *
+     * @param request - ListTasksRequest
+     *
+     * @returns ListTasksResponse
+     *
+     * @param string           $name
+     * @param ListTasksRequest $request
+     *
+     * @return ListTasksResponse
+     */
+    public function listTasks($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listTasksWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
      * Lists sessions.
      *
      * @remarks
@@ -3417,7 +3508,7 @@ class STAROps extends OpenApiClient
      * Runs a Mission blueprint.
      *
      * @remarks
-     * Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+     * Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.
      *
      * @param request - RunMissionTaskRequest
      * @param headers - map
@@ -3458,7 +3549,7 @@ class STAROps extends OpenApiClient
      * Runs a Mission blueprint.
      *
      * @remarks
-     * Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+     * Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.
      *
      * @param request - RunMissionTaskRequest
      *
@@ -3887,7 +3978,7 @@ class STAROps extends OpenApiClient
      * Updates the configuration of a specified mission.
      *
      * @remarks
-     * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+     * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.
      *
      * @param request - UpdateMissionRequest
      * @param headers - map
@@ -3965,7 +4056,7 @@ class STAROps extends OpenApiClient
      * Updates the configuration of a specified mission.
      *
      * @remarks
-     * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+     * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.
      *
      * @param request - UpdateMissionRequest
      *
