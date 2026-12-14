@@ -72,6 +72,11 @@ class DescribeDBInstancesRequest extends Model
     /**
      * @var string
      */
+    public $keyId;
+
+    /**
+     * @var string
+     */
     public $networkType;
 
     /**
@@ -151,6 +156,7 @@ class DescribeDBInstancesRequest extends Model
         'engineVersion' => 'EngineVersion',
         'expireTime' => 'ExpireTime',
         'expired' => 'Expired',
+        'keyId' => 'KeyId',
         'networkType' => 'NetworkType',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
@@ -224,6 +230,10 @@ class DescribeDBInstancesRequest extends Model
 
         if (null !== $this->expired) {
             $res['Expired'] = $this->expired;
+        }
+
+        if (null !== $this->keyId) {
+            $res['KeyId'] = $this->keyId;
         }
 
         if (null !== $this->networkType) {
@@ -346,6 +356,10 @@ class DescribeDBInstancesRequest extends Model
 
         if (isset($map['Expired'])) {
             $model->expired = $map['Expired'];
+        }
+
+        if (isset($map['KeyId'])) {
+            $model->keyId = $map['KeyId'];
         }
 
         if (isset($map['NetworkType'])) {

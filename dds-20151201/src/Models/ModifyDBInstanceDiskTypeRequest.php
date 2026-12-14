@@ -26,6 +26,11 @@ class ModifyDBInstanceDiskTypeRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $couponNo;
 
     /**
@@ -37,6 +42,11 @@ class ModifyDBInstanceDiskTypeRequest extends Model
      * @var string
      */
     public $dbInstanceStorageType;
+
+    /**
+     * @var bool
+     */
+    public $dryRun;
 
     /**
      * @var string
@@ -61,9 +71,11 @@ class ModifyDBInstanceDiskTypeRequest extends Model
         'autoPay' => 'AutoPay',
         'autoRenew' => 'AutoRenew',
         'businessInfo' => 'BusinessInfo',
+        'clientToken' => 'ClientToken',
         'couponNo' => 'CouponNo',
         'DBInstanceId' => 'DBInstanceId',
         'dbInstanceStorageType' => 'DbInstanceStorageType',
+        'dryRun' => 'DryRun',
         'extraParam' => 'ExtraParam',
         'orderType' => 'OrderType',
         'provisionedIops' => 'ProvisionedIops',
@@ -90,6 +102,10 @@ class ModifyDBInstanceDiskTypeRequest extends Model
             $res['BusinessInfo'] = $this->businessInfo;
         }
 
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->couponNo) {
             $res['CouponNo'] = $this->couponNo;
         }
@@ -100,6 +116,10 @@ class ModifyDBInstanceDiskTypeRequest extends Model
 
         if (null !== $this->dbInstanceStorageType) {
             $res['DbInstanceStorageType'] = $this->dbInstanceStorageType;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->extraParam) {
@@ -141,6 +161,10 @@ class ModifyDBInstanceDiskTypeRequest extends Model
             $model->businessInfo = $map['BusinessInfo'];
         }
 
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['CouponNo'])) {
             $model->couponNo = $map['CouponNo'];
         }
@@ -151,6 +175,10 @@ class ModifyDBInstanceDiskTypeRequest extends Model
 
         if (isset($map['DbInstanceStorageType'])) {
             $model->dbInstanceStorageType = $map['DbInstanceStorageType'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['ExtraParam'])) {

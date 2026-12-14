@@ -270,6 +270,8 @@ use AlibabaCloud\SDK\Dds\V20151201\Models\TagResourcesRequest;
 use AlibabaCloud\SDK\Dds\V20151201\Models\TagResourcesResponse;
 use AlibabaCloud\SDK\Dds\V20151201\Models\TransferClusterBackupRequest;
 use AlibabaCloud\SDK\Dds\V20151201\Models\TransferClusterBackupResponse;
+use AlibabaCloud\SDK\Dds\V20151201\Models\TransformDBInstanceToEcsRequest;
+use AlibabaCloud\SDK\Dds\V20151201\Models\TransformDBInstanceToEcsResponse;
 use AlibabaCloud\SDK\Dds\V20151201\Models\TransformInstanceChargeTypeRequest;
 use AlibabaCloud\SDK\Dds\V20151201\Models\TransformInstanceChargeTypeResponse;
 use AlibabaCloud\SDK\Dds\V20151201\Models\TransformToPrePaidRequest;
@@ -1131,7 +1133,7 @@ class Dds extends OpenApiClient
      * Creates a backup for an ApsaraDB for MongoDB instance.
      *
      * @remarks
-     * The instance status must be running when you invoke the CreateBackup operation.
+     * The instance status must be Running when you invoke the CreateBackup operation.
      *
      * @param request - CreateBackupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1153,6 +1155,10 @@ class Dds extends OpenApiClient
 
         if (null !== $request->backupRetentionPeriod) {
             @$query['BackupRetentionPeriod'] = $request->backupRetentionPeriod;
+        }
+
+        if (null !== $request->comment) {
+            @$query['Comment'] = $request->comment;
         }
 
         if (null !== $request->DBInstanceId) {
@@ -1197,7 +1203,7 @@ class Dds extends OpenApiClient
      * Creates a backup for an ApsaraDB for MongoDB instance.
      *
      * @remarks
-     * The instance status must be running when you invoke the CreateBackup operation.
+     * The instance status must be Running when you invoke the CreateBackup operation.
      *
      * @param request - CreateBackupRequest
      *
@@ -1219,7 +1225,7 @@ class Dds extends OpenApiClient
      *
      * @remarks
      * Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
-     * For more information about ApsaraDB for MongoDB instance specifications, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
+     * For the specifications of ApsaraDB for MongoDB instances, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
      * To create a sharded cluster instance, call the [CreateShardingDBInstance](https://help.aliyun.com/document_detail/61884.html) operation.
      *
      * @param request - CreateDBInstanceRequest
@@ -1324,6 +1330,10 @@ class Dds extends OpenApiClient
             @$query['NetworkType'] = $request->networkType;
         }
 
+        if (null !== $request->openSearch) {
+            @$query['OpenSearch'] = $request->openSearch;
+        }
+
         if (null !== $request->ownerAccount) {
             @$query['OwnerAccount'] = $request->ownerAccount;
         }
@@ -1370,6 +1380,18 @@ class Dds extends OpenApiClient
 
         if (null !== $request->restoreType) {
             @$query['RestoreType'] = $request->restoreType;
+        }
+
+        if (null !== $request->searchClass) {
+            @$query['SearchClass'] = $request->searchClass;
+        }
+
+        if (null !== $request->searchCount) {
+            @$query['SearchCount'] = $request->searchCount;
+        }
+
+        if (null !== $request->searchStorage) {
+            @$query['SearchStorage'] = $request->searchStorage;
         }
 
         if (null !== $request->secondaryZoneId) {
@@ -1439,7 +1461,7 @@ class Dds extends OpenApiClient
      *
      * @remarks
      * Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
-     * For more information about ApsaraDB for MongoDB instance specifications, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
+     * For the specifications of ApsaraDB for MongoDB instances, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
      * To create a sharded cluster instance, call the [CreateShardingDBInstance](https://help.aliyun.com/document_detail/61884.html) operation.
      *
      * @param request - CreateDBInstanceRequest
@@ -1821,8 +1843,16 @@ class Dds extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->ownerAccount) {
@@ -1979,6 +2009,10 @@ class Dds extends OpenApiClient
             @$query['NetworkType'] = $request->networkType;
         }
 
+        if (null !== $request->openSearch) {
+            @$query['OpenSearch'] = $request->openSearch;
+        }
+
         if (null !== $request->ownerAccount) {
             @$query['OwnerAccount'] = $request->ownerAccount;
         }
@@ -2025,6 +2059,18 @@ class Dds extends OpenApiClient
 
         if (null !== $request->restoreType) {
             @$query['RestoreType'] = $request->restoreType;
+        }
+
+        if (null !== $request->searchClass) {
+            @$query['SearchClass'] = $request->searchClass;
+        }
+
+        if (null !== $request->searchCount) {
+            @$query['SearchCount'] = $request->searchCount;
+        }
+
+        if (null !== $request->searchStorage) {
+            @$query['SearchStorage'] = $request->searchStorage;
         }
 
         if (null !== $request->secondaryZoneId) {
@@ -2378,14 +2424,14 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Deletes a shard or mongos node from an ApsaraDB for MongoDB sharded cluster instance.
+     * Deletes a shard or Mongos node from a MongoDB sharded cluster instance.
      *
      * @remarks
-     * When you invoke this operation, the instance must meet the following requirements:
+     * When you invoke this operation, the instance must meet the following conditions:
      * - The instance status is Running.
      * - The instance is a sharded cluster instance.
      * - The billing method of the instance is pay-as-you-go.
-     * - The number of shard or mongos nodes in the instance is greater than 2.
+     * - The number of shard or Mongos nodes in the instance must be greater than 2.
      *
      * @param request - DeleteNodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2407,6 +2453,10 @@ class Dds extends OpenApiClient
 
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->nodeId) {
@@ -2448,14 +2498,14 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Deletes a shard or mongos node from an ApsaraDB for MongoDB sharded cluster instance.
+     * Deletes a shard or Mongos node from a MongoDB sharded cluster instance.
      *
      * @remarks
-     * When you invoke this operation, the instance must meet the following requirements:
+     * When you invoke this operation, the instance must meet the following conditions:
      * - The instance status is Running.
      * - The instance is a sharded cluster instance.
      * - The billing method of the instance is pay-as-you-go.
-     * - The number of shard or mongos nodes in the instance is greater than 2.
+     * - The number of shard or Mongos nodes in the instance must be greater than 2.
      *
      * @param request - DeleteNodeRequest
      *
@@ -3770,7 +3820,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the available resources in the specified zone.
+     * Queries the list of instance types available for sale in a specified zone, which reflects product sales constraints rather than real-time inventory.
+     *
+     * @remarks
+     * This operation returns product sales constraint information, which includes the allowed values for engines, instance types, and storage types in a specified region or zone. This information does not reflect real-time inventory availability and should not be used to determine whether resources are available. To evaluate whether a specific instance type has available inventory in a zone and whether an instance can be created, call the [EvaluateResource](https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-evaluateresource) operation.
      *
      * @param request - DescribeAvailableResourceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3857,7 +3910,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the available resources in the specified zone.
+     * Queries the list of instance types available for sale in a specified zone, which reflects product sales constraints rather than real-time inventory.
+     *
+     * @remarks
+     * This operation returns product sales constraint information, which includes the allowed values for engines, instance types, and storage types in a specified region or zone. This information does not reflect real-time inventory availability and should not be used to determine whether resources are available. To evaluate whether a specific instance type has available inventory in a zone and whether an instance can be created, call the [EvaluateResource](https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-evaluateresource) operation.
      *
      * @param request - DescribeAvailableResourceRequest
      *
@@ -4356,7 +4412,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Query log backup files for an ApsaraDB for MongoDB instance.
+     * Queries the log backup files of an ApsaraDB for MongoDB instance.
      *
      * @param request - DescribeBinlogFilesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4451,7 +4507,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Query log backup files for an ApsaraDB for MongoDB instance.
+     * Queries the log backup files of an ApsaraDB for MongoDB instance.
      *
      * @param request - DescribeBinlogFilesRequest
      *
@@ -4469,11 +4525,11 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance with cloud disks.
+     * Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance that uses cloud disks.
      *
      * @remarks
      * For sharded cluster instances with cloud disks created before October 19, 2023, you must call the [TransferClusterBackup](https://help.aliyun.com/document_detail/2587931.html) operation to convert shard backups to cluster backups before calling this operation.
-     * Sharded cluster instances with cloud disks created on or after October 19, 2023 use cluster backups by default.
+     * For sharded cluster instances with cloud disks created on or after October 19, 2023, cluster backups are used by default.
      *
      * @param request - DescribeClusterBackupsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4568,11 +4624,11 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance with cloud disks.
+     * Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance that uses cloud disks.
      *
      * @remarks
      * For sharded cluster instances with cloud disks created before October 19, 2023, you must call the [TransferClusterBackup](https://help.aliyun.com/document_detail/2587931.html) operation to convert shard backups to cluster backups before calling this operation.
-     * Sharded cluster instances with cloud disks created on or after October 19, 2023 use cluster backups by default.
+     * For sharded cluster instances with cloud disks created on or after October 19, 2023, cluster backups are used by default.
      *
      * @param request - DescribeClusterBackupsRequest
      *
@@ -4687,7 +4743,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the details of an ApsaraDB for MongoDB instance.
+     * Queries the information of ApsaraDB for MongoDB instances.
      *
      * @param request - DescribeDBInstanceAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4758,7 +4814,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the details of an ApsaraDB for MongoDB instance.
+     * Queries the information of ApsaraDB for MongoDB instances.
      *
      * @param request - DescribeDBInstanceAttributeRequest
      *
@@ -5379,11 +5435,11 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries a list of MongoDB instances.
+     * Queries a list of ApsaraDB for MongoDB instances.
      *
      * @remarks
-     * <props="china">By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter **DBInstanceType** is not specified, the default value of this parameter is **replicate**. To query the list of sharded cluster instances, set **DBInstanceType** to **sharding**. To query the list of Serverless instances, set **DBInstanceType** to **serverless**.
-     * <props="intl">By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter **DBInstanceType** is not specified, the default value of this parameter is **replicate**. To query the list of sharded cluster instances, set **DBInstanceType** to **sharding**.
+     * <props="china">By default, this operation queries a list of replica set instances (including standalone instances). If the **DBInstanceType** request parameter is not specified, the default value is **replicate**. To query a list of sharded cluster instances, set **DBInstanceType** to **sharding**. To query a list of serverless instances, set **DBInstanceType** to **serverless**.
+     * <props="intl">By default, this operation queries a list of replica set instances (including standalone instances). If the **DBInstanceType** request parameter is not specified, the default value is **replicate**. To query a list of sharded cluster instances, set **DBInstanceType** to **sharding**.
      *
      * @param request - DescribeDBInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5445,6 +5501,10 @@ class Dds extends OpenApiClient
 
         if (null !== $request->expired) {
             @$query['Expired'] = $request->expired;
+        }
+
+        if (null !== $request->keyId) {
+            @$query['KeyId'] = $request->keyId;
         }
 
         if (null !== $request->networkType) {
@@ -5522,11 +5582,11 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries a list of MongoDB instances.
+     * Queries a list of ApsaraDB for MongoDB instances.
      *
      * @remarks
-     * <props="china">By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter **DBInstanceType** is not specified, the default value of this parameter is **replicate**. To query the list of sharded cluster instances, set **DBInstanceType** to **sharding**. To query the list of Serverless instances, set **DBInstanceType** to **serverless**.
-     * <props="intl">By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter **DBInstanceType** is not specified, the default value of this parameter is **replicate**. To query the list of sharded cluster instances, set **DBInstanceType** to **sharding**.
+     * <props="china">By default, this operation queries a list of replica set instances (including standalone instances). If the **DBInstanceType** request parameter is not specified, the default value is **replicate**. To query a list of sharded cluster instances, set **DBInstanceType** to **sharding**. To query a list of serverless instances, set **DBInstanceType** to **serverless**.
+     * <props="intl">By default, this operation queries a list of replica set instances (including standalone instances). If the **DBInstanceType** request parameter is not specified, the default value is **replicate**. To query a list of sharded cluster instances, set **DBInstanceType** to **sharding**.
      *
      * @param request - DescribeDBInstancesRequest
      *
@@ -6395,7 +6455,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the release notes of minor engine versions for a MongoDB instance.
+     * Queries the release notes of minor versions for a MongoDB instance.
      *
      * @param request - DescribeKernelReleaseNotesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6411,6 +6471,10 @@ class Dds extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->characterType) {
+            @$query['CharacterType'] = $request->characterType;
+        }
+
         if (null !== $request->kernelVersion) {
             @$query['KernelVersion'] = $request->kernelVersion;
         }
@@ -6450,7 +6514,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the release notes of minor engine versions for a MongoDB instance.
+     * Queries the release notes of minor versions for a MongoDB instance.
      *
      * @param request - DescribeKernelReleaseNotesRequest
      *
@@ -6919,6 +6983,10 @@ class Dds extends OpenApiClient
             @$query['DBInstances'] = $request->DBInstances;
         }
 
+        if (null !== $request->ignoreExistingNodes) {
+            @$query['IgnoreExistingNodes'] = $request->ignoreExistingNodes;
+        }
+
         if (null !== $request->orderParamOut) {
             @$query['OrderParamOut'] = $request->orderParamOut;
         }
@@ -7245,7 +7313,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Get the price to renew a specific MongoDB instance for one month.
+     * Queries the price of renewing a specified MongoDB instance for one month.
      *
      * @remarks
      * This operation applies to subscription MongoDB instances.
@@ -7311,7 +7379,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Get the price to renew a specific MongoDB instance for one month.
+     * Queries the price of renewing a specified MongoDB instance for one month.
      *
      * @remarks
      * This operation applies to subscription MongoDB instances.
@@ -8137,7 +8205,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries all tags in a specified region.
+     * Queries all tags in a specified region for ApsaraDB for MongoDB.
      *
      * @param request - DescribeTagsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8204,7 +8272,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries all tags in a specified region.
+     * Queries all tags in a specified region for ApsaraDB for MongoDB.
      *
      * @param request - DescribeTagsRequest
      *
@@ -8503,11 +8571,12 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Evaluates whether sufficient resources are available before you create an instance or change the specifications of an instance.
+     * Evaluates whether sufficient resources are available before purchasing a new instance or changing the specifications of an instance.
      *
      * @remarks
-     * This operation evaluates resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for creating replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded cluster instances.
-     * > You can call this operation up to 200 times per minute. Exceeding this limit triggers throttling.
+     * This operation is applicable to evaluating resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for purchasing new replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded clusters.
+     * > You can call this operation up to 200 times per minute. If the limit is exceeded, traffic is throttled.
+     * To query the list of available instance types in a specified zone (based on sales constraints rather than real-time inventory), use the [DescribeAvailableResource](https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-describeavailableresource) operation.
      *
      * @param request - EvaluateResourceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8598,11 +8667,12 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Evaluates whether sufficient resources are available before you create an instance or change the specifications of an instance.
+     * Evaluates whether sufficient resources are available before purchasing a new instance or changing the specifications of an instance.
      *
      * @remarks
-     * This operation evaluates resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for creating replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded cluster instances.
-     * > You can call this operation up to 200 times per minute. Exceeding this limit triggers throttling.
+     * This operation is applicable to evaluating resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for purchasing new replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded clusters.
+     * > You can call this operation up to 200 times per minute. If the limit is exceeded, traffic is throttled.
+     * To query the list of available instance types in a specified zone (based on sales constraints rather than real-time inventory), use the [DescribeAvailableResource](https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-describeavailableresource) operation.
      *
      * @param request - EvaluateResourceRequest
      *
@@ -9776,10 +9846,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies instance release protection configuration.
+     * Configures release protection for an instance.
      *
      * @remarks
-     * This operation is applicable only to pay-as-you-go instances.
+     * Applies only to pay-as-you-go instances.
      *
      * @param request - ModifyDBInstanceAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9795,12 +9865,20 @@ class Dds extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
         }
 
         if (null !== $request->DBInstanceReleaseProtection) {
             @$query['DBInstanceReleaseProtection'] = $request->DBInstanceReleaseProtection;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->ownerAccount) {
@@ -9838,10 +9916,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies instance release protection configuration.
+     * Configures release protection for an instance.
      *
      * @remarks
-     * This operation is applicable only to pay-as-you-go instances.
+     * Applies only to pay-as-you-go instances.
      *
      * @param request - ModifyDBInstanceAttributeRequest
      *
@@ -9859,7 +9937,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies instance configuration.
+     * Modifies the configuration of an instance.
      *
      * @param request - ModifyDBInstanceConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9875,6 +9953,10 @@ class Dds extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->configName) {
             @$query['ConfigName'] = $request->configName;
         }
@@ -9885,6 +9967,10 @@ class Dds extends OpenApiClient
 
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->ownerAccount) {
@@ -9922,7 +10008,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies instance configuration.
+     * Modifies the configuration of an instance.
      *
      * @param request - ModifyDBInstanceConfigRequest
      *
@@ -10137,7 +10223,7 @@ class Dds extends OpenApiClient
      * @remarks
      * - This feature is not supported if the disk space is less than 40 GB.
      * - Only Upgrade/Downgrade to the cloud_auto cloud disk type is supported.
-     * - The interval between two modifications of the IOPS provisioned performance for a single instance must exceed one hour. For more information, see [Modify the performance configurations of an ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/413275.html).
+     * - The interval between two modifications of the IOPS provisioned performance for a single instance must be more than one hour. For more information, see [Modify the performance configuration of an ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/413275.html).
      *
      * @param request - ModifyDBInstanceDiskTypeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10165,6 +10251,10 @@ class Dds extends OpenApiClient
             @$query['BusinessInfo'] = $request->businessInfo;
         }
 
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->couponNo) {
             @$query['CouponNo'] = $request->couponNo;
         }
@@ -10175,6 +10265,10 @@ class Dds extends OpenApiClient
 
         if (null !== $request->dbInstanceStorageType) {
             @$query['DbInstanceStorageType'] = $request->dbInstanceStorageType;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->extraParam) {
@@ -10217,7 +10311,7 @@ class Dds extends OpenApiClient
      * @remarks
      * - This feature is not supported if the disk space is less than 40 GB.
      * - Only Upgrade/Downgrade to the cloud_auto cloud disk type is supported.
-     * - The interval between two modifications of the IOPS provisioned performance for a single instance must exceed one hour. For more information, see [Modify the performance configurations of an ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/413275.html).
+     * - The interval between two modifications of the IOPS provisioned performance for a single instance must be more than one hour. For more information, see [Modify the performance configuration of an ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/413275.html).
      *
      * @param request - ModifyDBInstanceDiskTypeRequest
      *
@@ -10235,7 +10329,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies the maintenance window of an ApsaraDB for MongoDB instance.
+     * Modifies the maintenance window of a MongoDB instance.
      *
      * @param request - ModifyDBInstanceMaintainTimeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10251,8 +10345,16 @@ class Dds extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->maintainEndTime) {
@@ -10298,7 +10400,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies the maintenance window of an ApsaraDB for MongoDB instance.
+     * Modifies the maintenance window of a MongoDB instance.
      *
      * @param request - ModifyDBInstanceMaintainTimeRequest
      *
@@ -10316,13 +10418,13 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Set the monitoring collection granularity for a MongoDB instance.
+     * Sets the monitoring collection granularity for a MongoDB instance.
      *
      * @remarks
-     * > Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the previous version of the MongoDB console.
-     * To use this operation, the instance must meet the following requirements:
-     * - A replica set or sharded cluster instance is used.
-     * - MongoDB 3.4 (the latest minor version) or MongoDB 4.0 is selected.
+     * >Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the legacy MongoDB console.
+     * When you call this operation, the instance must meet the following requirements:
+     * - The instance is a replica set instance or a sharded cluster instance.
+     * - The instance runs MongoDB 3.4 (latest minor version) or 4.0.
      *
      * @param request - ModifyDBInstanceMonitorRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10338,8 +10440,16 @@ class Dds extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->granularity) {
@@ -10381,13 +10491,13 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Set the monitoring collection granularity for a MongoDB instance.
+     * Sets the monitoring collection granularity for a MongoDB instance.
      *
      * @remarks
-     * > Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the previous version of the MongoDB console.
-     * To use this operation, the instance must meet the following requirements:
-     * - A replica set or sharded cluster instance is used.
-     * - MongoDB 3.4 (the latest minor version) or MongoDB 4.0 is selected.
+     * >Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the legacy MongoDB console.
+     * When you call this operation, the instance must meet the following requirements:
+     * - The instance is a replica set instance or a sharded cluster instance.
+     * - The instance runs MongoDB 3.4 (latest minor version) or 4.0.
      *
      * @param request - ModifyDBInstanceMonitorRequest
      *
@@ -10704,11 +10814,11 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies the specifications or storage space of ApsaraDB for MongoDB standalone instances, replica set instances, and serverless instances. Serverless instances are supported only on the China site.
+     * Modifies the specifications or storage capacity of an ApsaraDB for MongoDB standalone instance, replica set instance, or serverless instance. Serverless instances are supported only on the China site.
      *
      * @remarks
      * Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
-     * This operation is applicable only to ApsaraDB for MongoDB <props="china"><ph>standalone instances, replica set instances, and serverless instances</ph><props="intl"><ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, you can call the [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html), [CreateNode](https://help.aliyun.com/document_detail/61911.html), [DeleteNode](https://help.aliyun.com/document_detail/61922.html), or [ModifyNodeSpecBatch](https://help.aliyun.com/document_detail/61816.html) operation based on your business requirements.
+     * This operation is applicable only to ApsaraDB for MongoDB <props="china"><ph>standalone instances, replica set instances, and serverless instances</ph><props="intl"><ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, call the [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html), [CreateNode](https://help.aliyun.com/document_detail/61911.html), [DeleteNode](https://help.aliyun.com/document_detail/61922.html), or [ModifyNodeSpecBatch](https://help.aliyun.com/document_detail/61816.html) operation based on your business requirements.
      *
      * @param request - ModifyDBInstanceSpecRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10754,6 +10864,10 @@ class Dds extends OpenApiClient
 
         if (null !== $request->DBInstanceStorage) {
             @$query['DBInstanceStorage'] = $request->DBInstanceStorage;
+        }
+
+        if (null !== $request->deleteRoleIds) {
+            @$query['DeleteRoleIds'] = $request->deleteRoleIds;
         }
 
         if (null !== $request->dryRun) {
@@ -10843,11 +10957,11 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies the specifications or storage space of ApsaraDB for MongoDB standalone instances, replica set instances, and serverless instances. Serverless instances are supported only on the China site.
+     * Modifies the specifications or storage capacity of an ApsaraDB for MongoDB standalone instance, replica set instance, or serverless instance. Serverless instances are supported only on the China site.
      *
      * @remarks
      * Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
-     * This operation is applicable only to ApsaraDB for MongoDB <props="china"><ph>standalone instances, replica set instances, and serverless instances</ph><props="intl"><ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, you can call the [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html), [CreateNode](https://help.aliyun.com/document_detail/61911.html), [DeleteNode](https://help.aliyun.com/document_detail/61922.html), or [ModifyNodeSpecBatch](https://help.aliyun.com/document_detail/61816.html) operation based on your business requirements.
+     * This operation is applicable only to ApsaraDB for MongoDB <props="china"><ph>standalone instances, replica set instances, and serverless instances</ph><props="intl"><ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, call the [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html), [CreateNode](https://help.aliyun.com/document_detail/61911.html), [DeleteNode](https://help.aliyun.com/document_detail/61922.html), or [ModifyNodeSpecBatch](https://help.aliyun.com/document_detail/61816.html) operation based on your business requirements.
      *
      * @param request - ModifyDBInstanceSpecRequest
      *
@@ -11223,12 +11337,12 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Enables or disables auto-renewal for an ApsaraDB for MongoDB instance.
+     * Configures auto-renewal for an ApsaraDB for MongoDB instance.
      *
      * @remarks
-     * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing).
-     * This operation is applicable to subscription instances.
-     * >  When auto-renewal is enabled, your payment will be collected nine days before the expiration date of ApsaraDB for MongoDB. Ensure that your account has sufficient balance.
+     * Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+     * This operation applies only to subscription instances.
+     * > Auto-renewal payments are deducted 9 days before the service expires. Make sure that your account balance is sufficient.
      *
      * @param request - ModifyInstanceAutoRenewalAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11248,8 +11362,16 @@ class Dds extends OpenApiClient
             @$query['AutoRenew'] = $request->autoRenew;
         }
 
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->duration) {
@@ -11295,12 +11417,12 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Enables or disables auto-renewal for an ApsaraDB for MongoDB instance.
+     * Configures auto-renewal for an ApsaraDB for MongoDB instance.
      *
      * @remarks
-     * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing).
-     * This operation is applicable to subscription instances.
-     * >  When auto-renewal is enabled, your payment will be collected nine days before the expiration date of ApsaraDB for MongoDB. Ensure that your account has sufficient balance.
+     * Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+     * This operation applies only to subscription instances.
+     * > Auto-renewal payments are deducted 9 days before the service expires. Make sure that your account balance is sufficient.
      *
      * @param request - ModifyInstanceAutoRenewalAttributeRequest
      *
@@ -11413,10 +11535,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies the specifications and storage space of nodes in a MongoDB sharded cluster instance.
+     * Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.
      *
      * @remarks
-     * Make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
+     * Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
      * > This operation is applicable only to sharded cluster instances.
      *
      * @param request - ModifyNodeSpecRequest
@@ -11455,6 +11577,10 @@ class Dds extends OpenApiClient
 
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->effectiveTime) {
@@ -11540,10 +11666,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies the specifications and storage space of nodes in a MongoDB sharded cluster instance.
+     * Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.
      *
      * @remarks
-     * Make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
+     * Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
      * > This operation is applicable only to sharded cluster instances.
      *
      * @param request - ModifyNodeSpecRequest
@@ -11565,10 +11691,9 @@ class Dds extends OpenApiClient
      * Modifies the configurations of one or more Mongos or shard nodes in an ApsaraDB for MongoDB sharded cluster instance.
      *
      * @remarks
-     * Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
-     *  This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
-     * When you perform batch upgrade or decrease the quota on multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, for storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraints, which may cause the upgrade or decrease the quota to fail.
-     * If the batch upgrade or decrease the quota process is not Normal, we recommend that you use the ModifyNodeSpec operation to perform an Upgrade/Downgrade on a single sharded cluster instance.
+     * Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+     * This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
+     * When you perform batch operations to upgrade or decrease the quota for multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, during storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraint conditions, which may result in the failure to upgrade or decrease the quota. If the batch upgrade or decrease the quota cannot be performed normally, we recommend that you use the ModifyNodeSpec operation to Upgrade/Downgrade a single sharded cluster instance.
      *
      * @param request - ModifyNodeSpecBatchRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11606,6 +11731,10 @@ class Dds extends OpenApiClient
 
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->effectiveTime) {
@@ -11678,10 +11807,9 @@ class Dds extends OpenApiClient
      * Modifies the configurations of one or more Mongos or shard nodes in an ApsaraDB for MongoDB sharded cluster instance.
      *
      * @remarks
-     * Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
-     *  This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
-     * When you perform batch upgrade or decrease the quota on multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, for storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraints, which may cause the upgrade or decrease the quota to fail.
-     * If the batch upgrade or decrease the quota process is not Normal, we recommend that you use the ModifyNodeSpec operation to perform an Upgrade/Downgrade on a single sharded cluster instance.
+     * Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+     * This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
+     * When you perform batch operations to upgrade or decrease the quota for multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, during storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraint conditions, which may result in the failure to upgrade or decrease the quota. If the batch upgrade or decrease the quota cannot be performed normally, we recommend that you use the ModifyNodeSpec operation to Upgrade/Downgrade a single sharded cluster instance.
      *
      * @param request - ModifyNodeSpecBatchRequest
      *
@@ -12632,7 +12760,7 @@ class Dds extends OpenApiClient
      * Restarts a MongoDB instance.
      *
      * @remarks
-     * You can call this operation to restart an instance, or to restart a specific shard or mongos node in a sharded cluster instance.
+     * You can call this operation to restart an instance or a specific shard or mongos node in a sharded cluster instance.
      *
      * @param request - RestartDBInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12648,8 +12776,16 @@ class Dds extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->nodeId) {
@@ -12706,7 +12842,7 @@ class Dds extends OpenApiClient
      * Restarts a MongoDB instance.
      *
      * @remarks
-     * You can call this operation to restart an instance, or to restart a specific shard or mongos node in a sharded cluster instance.
+     * You can call this operation to restart an instance or a specific shard or mongos node in a sharded cluster instance.
      *
      * @param request - RestartDBInstanceRequest
      *
@@ -12728,8 +12864,8 @@ class Dds extends OpenApiClient
      *
      * @remarks
      * Limits:
-     * *   The instance is in the running state.
-     * *   The instance is a standard replica set or sharded cluster instance.
+     * * The instance is in the running state.
+     * * The instance is a standard replica set or sharded cluster instance.
      *
      * @param request - RestartNodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12745,8 +12881,16 @@ class Dds extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->nodeId) {
@@ -12800,8 +12944,8 @@ class Dds extends OpenApiClient
      *
      * @remarks
      * Limits:
-     * *   The instance is in the running state.
-     * *   The instance is a standard replica set or sharded cluster instance.
+     * * The instance is in the running state.
+     * * The instance is a standard replica set or sharded cluster instance.
      *
      * @param request - RestartNodeRequest
      *
@@ -12819,13 +12963,12 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Switches the primary and secondary nodes for an ApsaraDB for MongoDB instance.
+     * Switches the primary and secondary nodes of a MongoDB instance.
      *
      * @remarks
-     * The instance must be running when you call this operation.
-     * >
-     * - This operation is applicable to replica set instances and sharded cluster instances, but cannot be performed on standalone instances.
-     * - On replica set instances, the switch is performed between instances. On sharded cluster instances, the switch is performed between shards.
+     * When you invoke this operation, the required instance status is Running.
+     * > - This operation is applicable to replica set instances and sharded cluster instances. Standalone instances are not supported.
+     * > - For a replica set instance, the switchover is performed at the instance level. For a sharded cluster instance, the switchover is performed at the shard level.
      *
      * @param request - SwitchDBInstanceHARequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12841,8 +12984,16 @@ class Dds extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->nodeId) {
@@ -12892,13 +13043,12 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Switches the primary and secondary nodes for an ApsaraDB for MongoDB instance.
+     * Switches the primary and secondary nodes of a MongoDB instance.
      *
      * @remarks
-     * The instance must be running when you call this operation.
-     * >
-     * - This operation is applicable to replica set instances and sharded cluster instances, but cannot be performed on standalone instances.
-     * - On replica set instances, the switch is performed between instances. On sharded cluster instances, the switch is performed between shards.
+     * When you invoke this operation, the required instance status is Running.
+     * > - This operation is applicable to replica set instances and sharded cluster instances. Standalone instances are not supported.
+     * > - For a replica set instance, the switchover is performed at the instance level. For a sharded cluster instance, the switchover is performed at the shard level.
      *
      * @param request - SwitchDBInstanceHARequest
      *
@@ -13102,14 +13252,107 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Transforms the billing method of an ApsaraDB for MongoDB database instance by converting a pay-as-you-go instance to an upfront subscription instance or a subscription instance to a pay-as-you-go instance.
+     * Migrates an instance from the local disk architecture to the cloud disk architecture.
      *
      * @remarks
-     * Ensure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
+     * Invokes the TransformDBInstanceToEcs operation to perform the instance migration of an ApsaraDB for MongoDB database instance from the local disk architecture to the cloud disk (ECS) architecture. Returns the order ID upon successful migration.
+     * > - Only pay-as-you-go instances are supported.
+     *
+     * @param request - TransformDBInstanceToEcsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TransformDBInstanceToEcsResponse
+     *
+     * @param TransformDBInstanceToEcsRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return TransformDBInstanceToEcsResponse
+     */
+    public function transformDBInstanceToEcsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->autoPay) {
+            @$query['AutoPay'] = $request->autoPay;
+        }
+
+        if (null !== $request->couponNo) {
+            @$query['CouponNo'] = $request->couponNo;
+        }
+
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->DBInstanceStorageType) {
+            @$query['DBInstanceStorageType'] = $request->DBInstanceStorageType;
+        }
+
+        if (null !== $request->effectiveTime) {
+            @$query['EffectiveTime'] = $request->effectiveTime;
+        }
+
+        if (null !== $request->orderType) {
+            @$query['OrderType'] = $request->orderType;
+        }
+
+        if (null !== $request->storage) {
+            @$query['Storage'] = $request->storage;
+        }
+
+        if (null !== $request->targetClass) {
+            @$query['TargetClass'] = $request->targetClass;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'TransformDBInstanceToEcs',
+            'version' => '2015-12-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TransformDBInstanceToEcsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Migrates an instance from the local disk architecture to the cloud disk architecture.
+     *
+     * @remarks
+     * Invokes the TransformDBInstanceToEcs operation to perform the instance migration of an ApsaraDB for MongoDB database instance from the local disk architecture to the cloud disk (ECS) architecture. Returns the order ID upon successful migration.
+     * > - Only pay-as-you-go instances are supported.
+     *
+     * @param request - TransformDBInstanceToEcsRequest
+     *
+     * @returns TransformDBInstanceToEcsResponse
+     *
+     * @param TransformDBInstanceToEcsRequest $request
+     *
+     * @return TransformDBInstanceToEcsResponse
+     */
+    public function transformDBInstanceToEcs($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->transformDBInstanceToEcsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Converts the billing method of an ApsaraDB for MongoDB instance from pay-as-you-go to subscription, or from subscription to pay-as-you-go.
+     *
+     * @remarks
+     * Make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
      * When you call this operation, the instance must meet the following requirements:
-     * - The instance status is Running.
-     * - The instance does not have unpaid orders for billing method transform.
-     * - The instance type is not a legacy instance type (an instance type that is no longer available). For more information about legacy instance types, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
+     * - The instance is in the Running state.
+     * - The instance does not have unpaid orders for changing the billing method.
+     * - The instance type is not a legacy instance type (no longer available for sale). For more information about legacy instance types, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
      * > To change the billing method of an instance of a legacy instance type, call the [ModifyDBInstanceSpec](https://help.aliyun.com/document_detail/61816.html) or [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html) operation to change the instance type first.
      *
      * @param request - TransformInstanceChargeTypeRequest
@@ -13142,8 +13385,16 @@ class Dds extends OpenApiClient
             @$query['ChargeType'] = $request->chargeType;
         }
 
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->couponNo) {
             @$query['CouponNo'] = $request->couponNo;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->instanceId) {
@@ -13193,14 +13444,14 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Transforms the billing method of an ApsaraDB for MongoDB database instance by converting a pay-as-you-go instance to an upfront subscription instance or a subscription instance to a pay-as-you-go instance.
+     * Converts the billing method of an ApsaraDB for MongoDB instance from pay-as-you-go to subscription, or from subscription to pay-as-you-go.
      *
      * @remarks
-     * Ensure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
+     * Make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB before you call this operation.
      * When you call this operation, the instance must meet the following requirements:
-     * - The instance status is Running.
-     * - The instance does not have unpaid orders for billing method transform.
-     * - The instance type is not a legacy instance type (an instance type that is no longer available). For more information about legacy instance types, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
+     * - The instance is in the Running state.
+     * - The instance does not have unpaid orders for changing the billing method.
+     * - The instance type is not a legacy instance type (no longer available for sale). For more information about legacy instance types, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
      * > To change the billing method of an instance of a legacy instance type, call the [ModifyDBInstanceSpec](https://help.aliyun.com/document_detail/61816.html) or [ModifyNodeSpec](https://help.aliyun.com/document_detail/61923.html) operation to change the instance type first.
      *
      * @param request - TransformInstanceChargeTypeRequest
@@ -13443,15 +13694,13 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Upgrades the database version of an ApsaraDB for MongoDB instance.
+     * Upgrades the database version of a MongoDB instance.
      *
      * @remarks
-     * The instance must be in the running state when you call this operation.
-     * > - The available database versions depend on the storage engine used by the instance. For more information, see [Upgrades of MongoDB major versions](https://help.aliyun.com/document_detail/398673.html). You can also call the [DescribeAvailableEngineVersion](https://help.aliyun.com/document_detail/141355.html) operation to query the available database versions.
-     * >
-     * > - You cannot downgrade the MongoDB version of an instance after you upgrade it.
-     * >
-     * > - The instance is automatically restarted for two to three times during the upgrade process. Make sure that you upgrade the instance during off-peak hours.
+     * When you invoke this operation, the instance status must be Running.
+     * > - The storage DPI engine of the instance imposes constraints on the selection of database versions. For details, see [MongoDB database version upgrade instructions](https://help.aliyun.com/document_detail/398673.html). You can also invoke the [DescribeAvailableEngineVersion](https://help.aliyun.com/document_detail/141355.html) operation to query the versions to which the instance can be upgraded.
+     * > - After you upgrade the database version, you cannot downgrade it.
+     * > - During the upgrade procedure, the instance is automatically restarted two or three times. Make sure that you execute the upgrade during off-peak hours.
      *
      * @param request - UpgradeDBInstanceEngineVersionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13467,8 +13716,16 @@ class Dds extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->engineVersion) {
@@ -13514,15 +13771,13 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Upgrades the database version of an ApsaraDB for MongoDB instance.
+     * Upgrades the database version of a MongoDB instance.
      *
      * @remarks
-     * The instance must be in the running state when you call this operation.
-     * > - The available database versions depend on the storage engine used by the instance. For more information, see [Upgrades of MongoDB major versions](https://help.aliyun.com/document_detail/398673.html). You can also call the [DescribeAvailableEngineVersion](https://help.aliyun.com/document_detail/141355.html) operation to query the available database versions.
-     * >
-     * > - You cannot downgrade the MongoDB version of an instance after you upgrade it.
-     * >
-     * > - The instance is automatically restarted for two to three times during the upgrade process. Make sure that you upgrade the instance during off-peak hours.
+     * When you invoke this operation, the instance status must be Running.
+     * > - The storage DPI engine of the instance imposes constraints on the selection of database versions. For details, see [MongoDB database version upgrade instructions](https://help.aliyun.com/document_detail/398673.html). You can also invoke the [DescribeAvailableEngineVersion](https://help.aliyun.com/document_detail/141355.html) operation to query the versions to which the instance can be upgraded.
+     * > - After you upgrade the database version, you cannot downgrade it.
+     * > - During the upgrade procedure, the instance is automatically restarted two or three times. Make sure that you execute the upgrade during off-peak hours.
      *
      * @param request - UpgradeDBInstanceEngineVersionRequest
      *
@@ -13540,12 +13795,12 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Upgrades the minor version of an ApsaraDB for MongoDB instance.
+     * Upgrades the minor database version of a MongoDB instance.
      *
      * @remarks
-     * When you call the UpgradeDBInstanceKernelVersion operation, the instance must be in the Running state.
-     * > * The UpgradeDBInstanceKernelVersion operation is applicable to replica set and sharded cluster instances, but not to standalone instances.
-     * > * The instance will be restarted once during the upgrade. Call this operation during off-peak hours.
+     * When you invoke the UpgradeDBInstanceKernelVersion operation, the instance status must be Running.
+     * > - The UpgradeDBInstanceKernelVersion operation applies to replica set instances and sharded cluster instances. Standalone instances are not supported.
+     * > - During the upgrade procedure, the instance is restarted once. Execute this operation during off-peak hours.
      *
      * @param request - UpgradeDBInstanceKernelVersionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13561,8 +13816,20 @@ class Dds extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->characterType) {
+            @$query['CharacterType'] = $request->characterType;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->DBInstanceId) {
             @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->ownerAccount) {
@@ -13604,12 +13871,12 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Upgrades the minor version of an ApsaraDB for MongoDB instance.
+     * Upgrades the minor database version of a MongoDB instance.
      *
      * @remarks
-     * When you call the UpgradeDBInstanceKernelVersion operation, the instance must be in the Running state.
-     * > * The UpgradeDBInstanceKernelVersion operation is applicable to replica set and sharded cluster instances, but not to standalone instances.
-     * > * The instance will be restarted once during the upgrade. Call this operation during off-peak hours.
+     * When you invoke the UpgradeDBInstanceKernelVersion operation, the instance status must be Running.
+     * > - The UpgradeDBInstanceKernelVersion operation applies to replica set instances and sharded cluster instances. Standalone instances are not supported.
+     * > - During the upgrade procedure, the instance is restarted once. Execute this operation during off-peak hours.
      *
      * @param request - UpgradeDBInstanceKernelVersionRequest
      *

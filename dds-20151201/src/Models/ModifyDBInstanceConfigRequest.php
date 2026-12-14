@@ -11,6 +11,11 @@ class ModifyDBInstanceConfigRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $configName;
 
     /**
@@ -22,6 +27,11 @@ class ModifyDBInstanceConfigRequest extends Model
      * @var string
      */
     public $DBInstanceId;
+
+    /**
+     * @var bool
+     */
+    public $dryRun;
 
     /**
      * @var string
@@ -43,9 +53,11 @@ class ModifyDBInstanceConfigRequest extends Model
      */
     public $resourceOwnerId;
     protected $_name = [
+        'clientToken' => 'ClientToken',
         'configName' => 'ConfigName',
         'configValue' => 'ConfigValue',
         'DBInstanceId' => 'DBInstanceId',
+        'dryRun' => 'DryRun',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
@@ -60,6 +72,10 @@ class ModifyDBInstanceConfigRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->configName) {
             $res['ConfigName'] = $this->configName;
         }
@@ -70,6 +86,10 @@ class ModifyDBInstanceConfigRequest extends Model
 
         if (null !== $this->DBInstanceId) {
             $res['DBInstanceId'] = $this->DBInstanceId;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->ownerAccount) {
@@ -99,6 +119,10 @@ class ModifyDBInstanceConfigRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['ConfigName'])) {
             $model->configName = $map['ConfigName'];
         }
@@ -109,6 +133,10 @@ class ModifyDBInstanceConfigRequest extends Model
 
         if (isset($map['DBInstanceId'])) {
             $model->DBInstanceId = $map['DBInstanceId'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['OwnerAccount'])) {

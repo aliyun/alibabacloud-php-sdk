@@ -11,6 +11,11 @@ class DescribeKernelReleaseNotesRequest extends Model
     /**
      * @var string
      */
+    public $characterType;
+
+    /**
+     * @var string
+     */
     public $kernelVersion;
 
     /**
@@ -33,6 +38,7 @@ class DescribeKernelReleaseNotesRequest extends Model
      */
     public $resourceOwnerId;
     protected $_name = [
+        'characterType' => 'CharacterType',
         'kernelVersion' => 'KernelVersion',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
@@ -48,6 +54,10 @@ class DescribeKernelReleaseNotesRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->characterType) {
+            $res['CharacterType'] = $this->characterType;
+        }
+
         if (null !== $this->kernelVersion) {
             $res['KernelVersion'] = $this->kernelVersion;
         }
@@ -79,6 +89,10 @@ class DescribeKernelReleaseNotesRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['CharacterType'])) {
+            $model->characterType = $map['CharacterType'];
+        }
+
         if (isset($map['KernelVersion'])) {
             $model->kernelVersion = $map['KernelVersion'];
         }

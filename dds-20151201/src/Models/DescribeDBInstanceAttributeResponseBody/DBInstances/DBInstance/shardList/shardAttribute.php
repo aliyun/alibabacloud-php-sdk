@@ -19,6 +19,11 @@ class shardAttribute extends Model
     public $currentKernelVersion;
 
     /**
+     * @var string
+     */
+    public $drainStatus;
+
+    /**
      * @var int
      */
     public $ebsBandwidth;
@@ -100,6 +105,7 @@ class shardAttribute extends Model
     protected $_name = [
         'connectString' => 'ConnectString',
         'currentKernelVersion' => 'CurrentKernelVersion',
+        'drainStatus' => 'DrainStatus',
         'ebsBandwidth' => 'EbsBandwidth',
         'ebsIOPS' => 'EbsIOPS',
         'ecsBandwidth' => 'EcsBandwidth',
@@ -132,6 +138,10 @@ class shardAttribute extends Model
 
         if (null !== $this->currentKernelVersion) {
             $res['CurrentKernelVersion'] = $this->currentKernelVersion;
+        }
+
+        if (null !== $this->drainStatus) {
+            $res['DrainStatus'] = $this->drainStatus;
         }
 
         if (null !== $this->ebsBandwidth) {
@@ -215,6 +225,10 @@ class shardAttribute extends Model
 
         if (isset($map['CurrentKernelVersion'])) {
             $model->currentKernelVersion = $map['CurrentKernelVersion'];
+        }
+
+        if (isset($map['DrainStatus'])) {
+            $model->drainStatus = $map['DrainStatus'];
         }
 
         if (isset($map['EbsBandwidth'])) {

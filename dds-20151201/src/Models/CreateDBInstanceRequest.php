@@ -120,6 +120,11 @@ class CreateDBInstanceRequest extends Model
     public $networkType;
 
     /**
+     * @var bool
+     */
+    public $openSearch;
+
+    /**
      * @var string
      */
     public $ownerAccount;
@@ -178,6 +183,21 @@ class CreateDBInstanceRequest extends Model
      * @var string
      */
     public $restoreType;
+
+    /**
+     * @var string
+     */
+    public $searchClass;
+
+    /**
+     * @var int
+     */
+    public $searchCount;
+
+    /**
+     * @var int
+     */
+    public $searchStorage;
 
     /**
      * @var string
@@ -256,6 +276,7 @@ class CreateDBInstanceRequest extends Model
         'maintainEndTime' => 'MaintainEndTime',
         'maintainStartTime' => 'MaintainStartTime',
         'networkType' => 'NetworkType',
+        'openSearch' => 'OpenSearch',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
         'period' => 'Period',
@@ -268,6 +289,9 @@ class CreateDBInstanceRequest extends Model
         'resourceOwnerId' => 'ResourceOwnerId',
         'restoreTime' => 'RestoreTime',
         'restoreType' => 'RestoreType',
+        'searchClass' => 'SearchClass',
+        'searchCount' => 'SearchCount',
+        'searchStorage' => 'SearchStorage',
         'secondaryZoneId' => 'SecondaryZoneId',
         'securityIPList' => 'SecurityIPList',
         'srcDBInstanceId' => 'SrcDBInstanceId',
@@ -380,6 +404,10 @@ class CreateDBInstanceRequest extends Model
             $res['NetworkType'] = $this->networkType;
         }
 
+        if (null !== $this->openSearch) {
+            $res['OpenSearch'] = $this->openSearch;
+        }
+
         if (null !== $this->ownerAccount) {
             $res['OwnerAccount'] = $this->ownerAccount;
         }
@@ -426,6 +454,18 @@ class CreateDBInstanceRequest extends Model
 
         if (null !== $this->restoreType) {
             $res['RestoreType'] = $this->restoreType;
+        }
+
+        if (null !== $this->searchClass) {
+            $res['SearchClass'] = $this->searchClass;
+        }
+
+        if (null !== $this->searchCount) {
+            $res['SearchCount'] = $this->searchCount;
+        }
+
+        if (null !== $this->searchStorage) {
+            $res['SearchStorage'] = $this->searchStorage;
         }
 
         if (null !== $this->secondaryZoneId) {
@@ -578,6 +618,10 @@ class CreateDBInstanceRequest extends Model
             $model->networkType = $map['NetworkType'];
         }
 
+        if (isset($map['OpenSearch'])) {
+            $model->openSearch = $map['OpenSearch'];
+        }
+
         if (isset($map['OwnerAccount'])) {
             $model->ownerAccount = $map['OwnerAccount'];
         }
@@ -624,6 +668,18 @@ class CreateDBInstanceRequest extends Model
 
         if (isset($map['RestoreType'])) {
             $model->restoreType = $map['RestoreType'];
+        }
+
+        if (isset($map['SearchClass'])) {
+            $model->searchClass = $map['SearchClass'];
+        }
+
+        if (isset($map['SearchCount'])) {
+            $model->searchCount = $map['SearchCount'];
+        }
+
+        if (isset($map['SearchStorage'])) {
+            $model->searchStorage = $map['SearchStorage'];
         }
 
         if (isset($map['SecondaryZoneId'])) {

@@ -86,7 +86,17 @@ class backup extends Model
     /**
      * @var string
      */
+    public $comment;
+
+    /**
+     * @var string
+     */
     public $engineVersion;
+
+    /**
+     * @var bool
+     */
+    public $hasSearchBackup;
 
     /**
      * @var bool
@@ -108,7 +118,9 @@ class backup extends Model
         'backupStartTime' => 'BackupStartTime',
         'backupStatus' => 'BackupStatus',
         'backupType' => 'BackupType',
+        'comment' => 'Comment',
         'engineVersion' => 'EngineVersion',
+        'hasSearchBackup' => 'HasSearchBackup',
         'isAvail' => 'IsAvail',
     ];
 
@@ -180,8 +192,16 @@ class backup extends Model
             $res['BackupType'] = $this->backupType;
         }
 
+        if (null !== $this->comment) {
+            $res['Comment'] = $this->comment;
+        }
+
         if (null !== $this->engineVersion) {
             $res['EngineVersion'] = $this->engineVersion;
+        }
+
+        if (null !== $this->hasSearchBackup) {
+            $res['HasSearchBackup'] = $this->hasSearchBackup;
         }
 
         if (null !== $this->isAvail) {
@@ -259,8 +279,16 @@ class backup extends Model
             $model->backupType = $map['BackupType'];
         }
 
+        if (isset($map['Comment'])) {
+            $model->comment = $map['Comment'];
+        }
+
         if (isset($map['EngineVersion'])) {
             $model->engineVersion = $map['EngineVersion'];
+        }
+
+        if (isset($map['HasSearchBackup'])) {
+            $model->hasSearchBackup = $map['HasSearchBackup'];
         }
 
         if (isset($map['IsAvail'])) {

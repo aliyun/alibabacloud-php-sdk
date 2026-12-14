@@ -39,6 +39,11 @@ class ModifyNodeSpecBatchRequest extends Model
     public $DBInstanceId;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $effectiveTime;
@@ -104,6 +109,7 @@ class ModifyNodeSpecBatchRequest extends Model
         'clientToken' => 'ClientToken',
         'couponNo' => 'CouponNo',
         'DBInstanceId' => 'DBInstanceId',
+        'dryRun' => 'DryRun',
         'effectiveTime' => 'EffectiveTime',
         'nodesInfo' => 'NodesInfo',
         'orderType' => 'OrderType',
@@ -148,6 +154,10 @@ class ModifyNodeSpecBatchRequest extends Model
 
         if (null !== $this->DBInstanceId) {
             $res['DBInstanceId'] = $this->DBInstanceId;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->effectiveTime) {
@@ -231,6 +241,10 @@ class ModifyNodeSpecBatchRequest extends Model
 
         if (isset($map['DBInstanceId'])) {
             $model->DBInstanceId = $map['DBInstanceId'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['EffectiveTime'])) {

@@ -29,6 +29,11 @@ class DescribePriceRequest extends Model
     public $DBInstances;
 
     /**
+     * @var bool
+     */
+    public $ignoreExistingNodes;
+
+    /**
      * @var string
      */
     public $orderParamOut;
@@ -77,6 +82,7 @@ class DescribePriceRequest extends Model
         'commodityCode' => 'CommodityCode',
         'couponNo' => 'CouponNo',
         'DBInstances' => 'DBInstances',
+        'ignoreExistingNodes' => 'IgnoreExistingNodes',
         'orderParamOut' => 'OrderParamOut',
         'orderType' => 'OrderType',
         'ownerAccount' => 'OwnerAccount',
@@ -110,6 +116,10 @@ class DescribePriceRequest extends Model
 
         if (null !== $this->DBInstances) {
             $res['DBInstances'] = $this->DBInstances;
+        }
+
+        if (null !== $this->ignoreExistingNodes) {
+            $res['IgnoreExistingNodes'] = $this->ignoreExistingNodes;
         }
 
         if (null !== $this->orderParamOut) {
@@ -173,6 +183,10 @@ class DescribePriceRequest extends Model
 
         if (isset($map['DBInstances'])) {
             $model->DBInstances = $map['DBInstances'];
+        }
+
+        if (isset($map['IgnoreExistingNodes'])) {
+            $model->ignoreExistingNodes = $map['IgnoreExistingNodes'];
         }
 
         if (isset($map['OrderParamOut'])) {

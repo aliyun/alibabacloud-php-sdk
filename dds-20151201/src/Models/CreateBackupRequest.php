@@ -21,6 +21,11 @@ class CreateBackupRequest extends Model
     /**
      * @var string
      */
+    public $comment;
+
+    /**
+     * @var string
+     */
     public $DBInstanceId;
 
     /**
@@ -45,6 +50,7 @@ class CreateBackupRequest extends Model
     protected $_name = [
         'backupMethod' => 'BackupMethod',
         'backupRetentionPeriod' => 'BackupRetentionPeriod',
+        'comment' => 'Comment',
         'DBInstanceId' => 'DBInstanceId',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
@@ -66,6 +72,10 @@ class CreateBackupRequest extends Model
 
         if (null !== $this->backupRetentionPeriod) {
             $res['BackupRetentionPeriod'] = $this->backupRetentionPeriod;
+        }
+
+        if (null !== $this->comment) {
+            $res['Comment'] = $this->comment;
         }
 
         if (null !== $this->DBInstanceId) {
@@ -105,6 +115,10 @@ class CreateBackupRequest extends Model
 
         if (isset($map['BackupRetentionPeriod'])) {
             $model->backupRetentionPeriod = $map['BackupRetentionPeriod'];
+        }
+
+        if (isset($map['Comment'])) {
+            $model->comment = $map['Comment'];
         }
 
         if (isset($map['DBInstanceId'])) {

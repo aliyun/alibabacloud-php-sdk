@@ -55,6 +55,11 @@ class backups extends Model
     public $extraInfo;
 
     /**
+     * @var bool
+     */
+    public $hasSearchBackup;
+
+    /**
      * @var string
      */
     public $instanceName;
@@ -73,6 +78,7 @@ class backups extends Model
         'backupStartTime' => 'BackupStartTime',
         'backupStatus' => 'BackupStatus',
         'extraInfo' => 'ExtraInfo',
+        'hasSearchBackup' => 'HasSearchBackup',
         'instanceName' => 'InstanceName',
         'isAvail' => 'IsAvail',
     ];
@@ -122,6 +128,10 @@ class backups extends Model
 
         if (null !== $this->extraInfo) {
             $res['ExtraInfo'] = null !== $this->extraInfo ? $this->extraInfo->toArray($noStream) : $this->extraInfo;
+        }
+
+        if (null !== $this->hasSearchBackup) {
+            $res['HasSearchBackup'] = $this->hasSearchBackup;
         }
 
         if (null !== $this->instanceName) {
@@ -177,6 +187,10 @@ class backups extends Model
 
         if (isset($map['ExtraInfo'])) {
             $model->extraInfo = extraInfo::fromMap($map['ExtraInfo']);
+        }
+
+        if (isset($map['HasSearchBackup'])) {
+            $model->hasSearchBackup = $map['HasSearchBackup'];
         }
 
         if (isset($map['InstanceName'])) {

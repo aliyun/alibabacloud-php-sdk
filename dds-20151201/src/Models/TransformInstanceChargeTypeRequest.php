@@ -31,7 +31,17 @@ class TransformInstanceChargeTypeRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $couponNo;
+
+    /**
+     * @var bool
+     */
+    public $dryRun;
 
     /**
      * @var string
@@ -72,7 +82,9 @@ class TransformInstanceChargeTypeRequest extends Model
         'autoRenew' => 'AutoRenew',
         'businessInfo' => 'BusinessInfo',
         'chargeType' => 'ChargeType',
+        'clientToken' => 'ClientToken',
         'couponNo' => 'CouponNo',
+        'dryRun' => 'DryRun',
         'instanceId' => 'InstanceId',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
@@ -106,8 +118,16 @@ class TransformInstanceChargeTypeRequest extends Model
             $res['ChargeType'] = $this->chargeType;
         }
 
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->couponNo) {
             $res['CouponNo'] = $this->couponNo;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->instanceId) {
@@ -165,8 +185,16 @@ class TransformInstanceChargeTypeRequest extends Model
             $model->chargeType = $map['ChargeType'];
         }
 
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['CouponNo'])) {
             $model->couponNo = $map['CouponNo'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['InstanceId'])) {

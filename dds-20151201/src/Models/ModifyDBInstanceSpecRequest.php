@@ -49,6 +49,11 @@ class ModifyDBInstanceSpecRequest extends Model
     public $DBInstanceStorage;
 
     /**
+     * @var string
+     */
+    public $deleteRoleIds;
+
+    /**
      * @var bool
      */
     public $dryRun;
@@ -141,6 +146,7 @@ class ModifyDBInstanceSpecRequest extends Model
         'DBInstanceClass' => 'DBInstanceClass',
         'DBInstanceId' => 'DBInstanceId',
         'DBInstanceStorage' => 'DBInstanceStorage',
+        'deleteRoleIds' => 'DeleteRoleIds',
         'dryRun' => 'DryRun',
         'effectiveTime' => 'EffectiveTime',
         'extraParam' => 'ExtraParam',
@@ -198,6 +204,10 @@ class ModifyDBInstanceSpecRequest extends Model
 
         if (null !== $this->DBInstanceStorage) {
             $res['DBInstanceStorage'] = $this->DBInstanceStorage;
+        }
+
+        if (null !== $this->deleteRoleIds) {
+            $res['DeleteRoleIds'] = $this->deleteRoleIds;
         }
 
         if (null !== $this->dryRun) {
@@ -309,6 +319,10 @@ class ModifyDBInstanceSpecRequest extends Model
 
         if (isset($map['DBInstanceStorage'])) {
             $model->DBInstanceStorage = $map['DBInstanceStorage'];
+        }
+
+        if (isset($map['DeleteRoleIds'])) {
+            $model->deleteRoleIds = $map['DeleteRoleIds'];
         }
 
         if (isset($map['DryRun'])) {

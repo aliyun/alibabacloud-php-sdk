@@ -11,7 +11,22 @@ class UpgradeDBInstanceKernelVersionRequest extends Model
     /**
      * @var string
      */
+    public $characterType;
+
+    /**
+     * @var string
+     */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $DBInstanceId;
+
+    /**
+     * @var bool
+     */
+    public $dryRun;
 
     /**
      * @var string
@@ -38,7 +53,10 @@ class UpgradeDBInstanceKernelVersionRequest extends Model
      */
     public $switchMode;
     protected $_name = [
+        'characterType' => 'CharacterType',
+        'clientToken' => 'ClientToken',
         'DBInstanceId' => 'DBInstanceId',
+        'dryRun' => 'DryRun',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
@@ -54,8 +72,20 @@ class UpgradeDBInstanceKernelVersionRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->characterType) {
+            $res['CharacterType'] = $this->characterType;
+        }
+
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->DBInstanceId) {
             $res['DBInstanceId'] = $this->DBInstanceId;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->ownerAccount) {
@@ -89,8 +119,20 @@ class UpgradeDBInstanceKernelVersionRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['CharacterType'])) {
+            $model->characterType = $map['CharacterType'];
+        }
+
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['DBInstanceId'])) {
             $model->DBInstanceId = $map['DBInstanceId'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['OwnerAccount'])) {

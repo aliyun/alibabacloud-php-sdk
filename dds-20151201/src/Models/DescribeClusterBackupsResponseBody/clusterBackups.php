@@ -58,6 +58,11 @@ class clusterBackups extends Model
     /**
      * @var string
      */
+    public $comment;
+
+    /**
+     * @var string
+     */
     public $engineVersion;
 
     /**
@@ -84,6 +89,7 @@ class clusterBackups extends Model
         'clusterBackupSize' => 'ClusterBackupSize',
         'clusterBackupStartTime' => 'ClusterBackupStartTime',
         'clusterBackupStatus' => 'ClusterBackupStatus',
+        'comment' => 'Comment',
         'engineVersion' => 'EngineVersion',
         'extraInfo' => 'ExtraInfo',
         'isAvail' => 'IsAvail',
@@ -145,6 +151,10 @@ class clusterBackups extends Model
 
         if (null !== $this->clusterBackupStatus) {
             $res['ClusterBackupStatus'] = $this->clusterBackupStatus;
+        }
+
+        if (null !== $this->comment) {
+            $res['Comment'] = $this->comment;
         }
 
         if (null !== $this->engineVersion) {
@@ -215,6 +225,10 @@ class clusterBackups extends Model
 
         if (isset($map['ClusterBackupStatus'])) {
             $model->clusterBackupStatus = $map['ClusterBackupStatus'];
+        }
+
+        if (isset($map['Comment'])) {
+            $model->comment = $map['Comment'];
         }
 
         if (isset($map['EngineVersion'])) {
