@@ -13,6 +13,11 @@ class QueryDomainByInstanceIdResponseBody extends Model
     /**
      * @var string
      */
+    public $autoRenewEnabled;
+
+    /**
+     * @var string
+     */
     public $cnnicPrivacyServiceStatus;
 
     /**
@@ -138,6 +143,11 @@ class QueryDomainByInstanceIdResponseBody extends Model
     /**
      * @var string
      */
+    public $registrar;
+
+    /**
+     * @var string
+     */
     public $registrationDate;
 
     /**
@@ -195,6 +205,7 @@ class QueryDomainByInstanceIdResponseBody extends Model
      */
     public $zhRegistrantOrganization;
     protected $_name = [
+        'autoRenewEnabled' => 'AutoRenewEnabled',
         'cnnicPrivacyServiceStatus' => 'CnnicPrivacyServiceStatus',
         'dnsList' => 'DnsList',
         'domainGroupId' => 'DomainGroupId',
@@ -220,6 +231,7 @@ class QueryDomainByInstanceIdResponseBody extends Model
         'registrantOrganization' => 'RegistrantOrganization',
         'registrantType' => 'RegistrantType',
         'registrantUpdatingStatus' => 'RegistrantUpdatingStatus',
+        'registrar' => 'Registrar',
         'registrationDate' => 'RegistrationDate',
         'registrationDateLong' => 'RegistrationDateLong',
         'remark' => 'Remark',
@@ -248,6 +260,10 @@ class QueryDomainByInstanceIdResponseBody extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->autoRenewEnabled) {
+            $res['AutoRenewEnabled'] = $this->autoRenewEnabled;
+        }
+
         if (null !== $this->cnnicPrivacyServiceStatus) {
             $res['CnnicPrivacyServiceStatus'] = $this->cnnicPrivacyServiceStatus;
         }
@@ -348,6 +364,10 @@ class QueryDomainByInstanceIdResponseBody extends Model
             $res['RegistrantUpdatingStatus'] = $this->registrantUpdatingStatus;
         }
 
+        if (null !== $this->registrar) {
+            $res['Registrar'] = $this->registrar;
+        }
+
         if (null !== $this->registrationDate) {
             $res['RegistrationDate'] = $this->registrationDate;
         }
@@ -407,6 +427,10 @@ class QueryDomainByInstanceIdResponseBody extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AutoRenewEnabled'])) {
+            $model->autoRenewEnabled = $map['AutoRenewEnabled'];
+        }
+
         if (isset($map['CnnicPrivacyServiceStatus'])) {
             $model->cnnicPrivacyServiceStatus = $map['CnnicPrivacyServiceStatus'];
         }
@@ -505,6 +529,10 @@ class QueryDomainByInstanceIdResponseBody extends Model
 
         if (isset($map['RegistrantUpdatingStatus'])) {
             $model->registrantUpdatingStatus = $map['RegistrantUpdatingStatus'];
+        }
+
+        if (isset($map['Registrar'])) {
+            $model->registrar = $map['Registrar'];
         }
 
         if (isset($map['RegistrationDate'])) {

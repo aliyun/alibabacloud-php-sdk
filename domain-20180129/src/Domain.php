@@ -273,6 +273,7 @@ use AlibabaCloud\SDK\Domain\V20180129\Models\VerifyContactFieldRequest;
 use AlibabaCloud\SDK\Domain\V20180129\Models\VerifyContactFieldResponse;
 use AlibabaCloud\SDK\Domain\V20180129\Models\VerifyEmailRequest;
 use AlibabaCloud\SDK\Domain\V20180129\Models\VerifyEmailResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -283,6 +284,9 @@ class Domain extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'Domain';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'central';
         $this->_endpointMap = [
             'ap-southeast-1' => 'domain-intl.aliyuncs.com',
@@ -316,7 +320,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke AcknowledgeTaskResult to confirm the task detail result.
+     * Confirms the result of a task detail.
      *
      * @remarks
      * After the task detail result is confirmed, it can no longer be queried from the [PollTaskResult](https://help.aliyun.com/document_detail/69361.html) API.
@@ -366,7 +370,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke AcknowledgeTaskResult to confirm the task detail result.
+     * Confirms the result of a task detail.
      *
      * @remarks
      * After the task detail result is confirmed, it can no longer be queried from the [PollTaskResult](https://help.aliyun.com/document_detail/69361.html) API.
@@ -387,7 +391,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.
+     * Checks whether domain names contain sensitive words in batches.
      *
      * @param request - BatchFuzzyMatchDomainSensitiveWordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -434,7 +438,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.
+     * Checks whether domain names contain sensitive words in batches.
      *
      * @param request - BatchFuzzyMatchDomainSensitiveWordRequest
      *
@@ -452,7 +456,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Cancels real-name verification for a domain name.
+     * Cancels the real-name verification audit for a domain name.
      *
      * @param request - CancelDomainVerificationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -503,7 +507,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Cancels real-name verification for a domain name.
+     * Cancels the real-name verification audit for a domain name.
      *
      * @param request - CancelDomainVerificationRequest
      *
@@ -521,7 +525,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the CancelOperationAudit API to cancel a self-service operation audit.
+     * Cancels a self-service business audit.
      *
      * @param request - CancelOperationAuditRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -564,7 +568,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the CancelOperationAudit API to cancel a self-service operation audit.
+     * Cancels a self-service business audit.
      *
      * @param request - CancelOperationAuditRequest
      *
@@ -651,7 +655,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke CancelTask to cancel an ongoing job.
+     * Cancels an ongoing task.
      *
      * @param request - CancelTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -698,7 +702,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke CancelTask to cancel an ongoing job.
+     * Cancels an ongoing task.
      *
      * @param request - CancelTaskRequest
      *
@@ -716,7 +720,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Modify the resource group to which a domain name belongs.
+     * Modifies the resource group to which a domain name belongs.
      *
      * @param request - ChangeResourceGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -771,7 +775,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Modify the resource group to which a domain name belongs.
+     * Modifies the resource group to which a domain name belongs.
      *
      * @param request - ChangeResourceGroupRequest
      *
@@ -789,11 +793,11 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the CheckDomain API to check whether a domain name can be registered.
+     * Checks whether a domain name can be registered.
      *
      * @remarks
-     * For the legitimacy requirements of domain names, see [Domain Name Legitimacy](https://help.aliyun.com/document_detail/67788.html).
-     * > The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.
+     * For domain name validity requirements, see [Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+     * > When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.
      *
      * @param request - CheckDomainRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -848,11 +852,11 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the CheckDomain API to check whether a domain name can be registered.
+     * Checks whether a domain name can be registered.
      *
      * @remarks
-     * For the legitimacy requirements of domain names, see [Domain Name Legitimacy](https://help.aliyun.com/document_detail/67788.html).
-     * > The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.
+     * For domain name validity requirements, see [Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+     * > When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.
      *
      * @param request - CheckDomainRequest
      *
@@ -935,7 +939,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.
+     * Checks the status and price of international fixed-price domain names on sale.
      *
      * @param request - CheckIntlFixPriceDomainStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -974,7 +978,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.
+     * Checks the status and price of international fixed-price domain names on sale.
      *
      * @param request - CheckIntlFixPriceDomainStatusRequest
      *
@@ -992,7 +996,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Detects the maximum number of years for which a domain name can be purchased or renewed.
+     * Checks the maximum number of years for which a domain name can be purchased or renewed.
      *
      * @param request - CheckMaxYearOfServerLockRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1043,7 +1047,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Detects the maximum number of years for which a domain name can be purchased or renewed.
+     * Checks the maximum number of years for which a domain name can be purchased or renewed.
      *
      * @param request - CheckMaxYearOfServerLockRequest
      *
@@ -1061,7 +1065,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Checks whether the domain name has a registry lock service request with the **Processing** status at the domain name registry.
+     * Checks whether a registry lock application for the domain name is in the processing state.
      *
      * @param request - CheckProcessingServerLockApplyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1112,7 +1116,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Checks whether the domain name has a registry lock service request with the **Processing** status at the domain name registry.
+     * Checks whether a registry lock application for the domain name is in the processing state.
      *
      * @param request - CheckProcessingServerLockApplyRequest
      *
@@ -1130,7 +1134,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.
+     * Checks whether a domain name can be transferred in.
      *
      * @param request - CheckTransferInFeasibilityRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1181,7 +1185,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.
+     * Checks whether a domain name can be transferred in.
      *
      * @param request - CheckTransferInFeasibilityRequest
      *
@@ -1199,10 +1203,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.
+     * Confirms the transfer-in email address.
      *
      * @remarks
-     * Directly confirm the transfer-in mailbox.
+     * Directly confirms the transfer-in email address.
      *
      * @param request - ConfirmTransferInEmailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1253,10 +1257,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.
+     * Confirms the transfer-in email address.
      *
      * @remarks
-     * Directly confirm the transfer-in mailbox.
+     * Directly confirms the transfer-in email address.
      *
      * @param request - ConfirmTransferInEmailRequest
      *
@@ -1274,7 +1278,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.
+     * Creates an international fixed-price domain name order.
      *
      * @param request - CreateIntlFixedPriceDomainOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1329,7 +1333,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.
+     * Creates an international fixed-price domain name order.
      *
      * @param request - CreateIntlFixedPriceDomainOrderRequest
      *
@@ -1347,7 +1351,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Batch delete domain contact templates.
+     * Deletes multiple domain name registrant profiles.
      *
      * @param request - DeleteContactTemplatesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1390,7 +1394,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Batch delete domain contact templates.
+     * Deletes multiple domain name registrant profiles.
      *
      * @param request - DeleteContactTemplatesRequest
      *
@@ -1473,10 +1477,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the DeleteEmailVerification API to delete an email address that has passed verification.
+     * Deletes email addresses that have passed email verification.
      *
      * @remarks
-     * > If you want to use the email address again after deletion, you must complete email verification again.
+     * > To continue using an email address after it is deleted, you must complete email verification again.
      *
      * @param request - DeleteEmailVerificationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1523,10 +1527,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the DeleteEmailVerification API to delete an email address that has passed verification.
+     * Deletes email addresses that have passed email verification.
      *
      * @remarks
-     * > If you want to use the email address again after deletion, you must complete email verification again.
+     * > To continue using an email address after it is deleted, you must complete email verification again.
      *
      * @param request - DeleteEmailVerificationRequest
      *
@@ -1544,7 +1548,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.
+     * Deletes a specified domain name registrant profile.
      *
      * @remarks
      * > If the API call succeeds, the System immediately deletes the corresponding domain name registrant profile.
@@ -1594,7 +1598,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.
+     * Deletes a specified domain name registrant profile.
      *
      * @remarks
      * > If the API call succeeds, the System immediately deletes the corresponding domain name registrant profile.
@@ -1615,7 +1619,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Retrieves information from the domain name knowledge base.
+     * Queries the domain name knowledge base.
      *
      * @param request - DomainKnowledgeRetrieveRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1662,7 +1666,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Retrieves information from the domain name knowledge base.
+     * Queries the domain name knowledge base.
      *
      * @param request - DomainKnowledgeRetrieveRequest
      *
@@ -1680,7 +1684,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Cancel the special business process for a domain name.
+     * Cancels the special business process for a domain name.
      *
      * @param request - DomainSpecialBizCancelRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1725,7 +1729,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Cancel the special business process for a domain name.
+     * Cancels the special business process for a domain name.
      *
      * @param request - DomainSpecialBizCancelRequest
      *
@@ -1808,7 +1812,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.
+     * Checks whether a domain name contains sensitive words.
      *
      * @param request - FuzzyMatchDomainSensitiveWordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1855,7 +1859,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.
+     * Checks whether a domain name contains sensitive words.
      *
      * @param request - FuzzyMatchDomainSensitiveWordRequest
      *
@@ -1873,7 +1877,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).
+     * Retrieves the URL for the list of international fixed-price domain names for sale.
      *
      * @param request - GetIntlFixPriceDomainListUrlRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1912,7 +1916,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).
+     * Retrieves the URL for the list of international fixed-price domain names for sale.
      *
      * @param request - GetIntlFixPriceDomainListUrlRequest
      *
@@ -1930,7 +1934,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.
+     * Retrieves the storage information for audit materials.
      *
      * @param request - GetOperationOssUploadPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1973,7 +1977,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.
+     * Retrieves the storage information for audit materials.
      *
      * @param request - GetOperationOssUploadPolicyRequest
      *
@@ -1991,7 +1995,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Obtain the authorization policy corresponding to the ".restaurant" and ".trademark" domain names.
+     * Retrieves the authorization policies for ".restaurant" and ".trademark" domain names.
      *
      * @param request - GetQualificationUploadPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2034,7 +2038,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Obtain the authorization policy corresponding to the ".restaurant" and ".trademark" domain names.
+     * Retrieves the authorization policies for ".restaurant" and ".trademark" domain names.
      *
      * @param request - GetQualificationUploadPolicyRequest
      *
@@ -2052,7 +2056,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the ListEmailVerification API to query the email verification list.
+     * Queries the email verification list.
      *
      * @param request - ListEmailVerificationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2119,7 +2123,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the ListEmailVerification API to query the email verification list.
+     * Queries the email verification list.
      *
      * @param request - ListEmailVerificationRequest
      *
@@ -2137,7 +2141,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries information about domain names for which registry locks are enabled.
+     * Queries the registry lock list for domain names.
      *
      * @param request - ListServerLockRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2224,7 +2228,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries information about domain names for which registry locks are enabled.
+     * Queries the registry lock list for domain names.
      *
      * @param request - ListServerLockRequest
      *
@@ -2242,7 +2246,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call `LookupTmchNotice` to look up a trademark term from the TMCH by passing it as the `key`.
+     * Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.
      *
      * @param request - LookupTmchNoticeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2289,7 +2293,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call `LookupTmchNotice` to look up a trademark term from the TMCH by passing it as the `key`.
+     * Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.
      *
      * @param request - LookupTmchNoticeRequest
      *
@@ -2307,10 +2311,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).
+     * Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.
      *
      * @remarks
-     * This API must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.
+     * This operation must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.
      *
      * @param request - PollTaskResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2377,10 +2381,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).
+     * Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.
      *
      * @remarks
-     * This API must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.
+     * This operation must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.
      *
      * @param request - PollTaskResultRequest
      *
@@ -2398,7 +2402,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.
+     * Performs an advanced search of the domain name list.
      *
      * @remarks
      * Search for domain names under your current Alibaba Cloud account that meet specific conditions. A maximum of **5000** entries are displayed. If the result reaches **5000** entries, narrow your search scope.
@@ -2552,7 +2556,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.
+     * Performs an advanced search of the domain name list.
      *
      * @remarks
      * Search for domain names under your current Alibaba Cloud account that meet specific conditions. A maximum of **5000** entries are displayed. If the result reaches **5000** entries, narrow your search scope.
@@ -2573,7 +2577,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryArtExtension API to query Art extension information.
+     * Queries the information about an Art extension.
      *
      * @param request - QueryArtExtensionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2620,7 +2624,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryArtExtension API to query Art extension information.
+     * Queries the information about an Art extension.
      *
      * @param request - QueryArtExtensionRequest
      *
@@ -2638,7 +2642,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call QueryChangeLogList to get a paginated list of the operation logs.
+     * Queries the operation logs under your current Alibaba Cloud account by page.
      *
      * @param request - QueryChangeLogListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2701,7 +2705,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call QueryChangeLogList to get a paginated list of the operation logs.
+     * Queries the operation logs under your current Alibaba Cloud account by page.
      *
      * @param request - QueryChangeLogListRequest
      *
@@ -2719,7 +2723,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryContactInfo to query domain contact information.
+     * Queries the contact information of a domain name.
      *
      * @param request - QueryContactInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2770,7 +2774,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryContactInfo to query domain contact information.
+     * Queries the contact information of a domain name.
      *
      * @param request - QueryContactInfoRequest
      *
@@ -2788,7 +2792,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryDSRecord to query the DS records of a domain name.
+     * Queries the DS records of a domain name.
      *
      * @param request - QueryDSRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2835,7 +2839,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryDSRecord to query the DS records of a domain name.
+     * Queries the DS records of a domain name.
      *
      * @param request - QueryDSRecordRequest
      *
@@ -2853,7 +2857,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries the DNS host for a domain name.
+     * Queries the DNS host of a domain name.
      *
      * @param request - QueryDnsHostRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2900,7 +2904,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries the DNS host for a domain name.
+     * Queries the DNS host of a domain name.
      *
      * @param request - QueryDnsHostRequest
      *
@@ -2918,7 +2922,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.
+     * Queries Chinese administrative regions.
      *
      * @param request - QueryDomainAdminDivisionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2961,7 +2965,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.
+     * Queries Chinese administrative regions.
      *
      * @param request - QueryDomainAdminDivisionRequest
      *
@@ -2979,7 +2983,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call `QueryDomainByDomainName` to retrieve information about a domain name.
+     * Queries the information about a domain name by domain name.
      *
      * @param request - QueryDomainByDomainNameRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3026,7 +3030,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call `QueryDomainByDomainName` to retrieve information about a domain name.
+     * Queries the information about a domain name by domain name.
      *
      * @param request - QueryDomainByDomainNameRequest
      *
@@ -3044,7 +3048,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call `QueryDomainByInstanceId` to retrieve the basic information of a domain name by instance ID.
+     * Queries the basic information of a domain name based on the domain name instance ID.
      *
      * @param request - QueryDomainByInstanceIdRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3091,7 +3095,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call `QueryDomainByInstanceId` to retrieve the basic information of a domain name by instance ID.
+     * Queries the basic information of a domain name based on the domain name instance ID.
      *
      * @param request - QueryDomainByInstanceIdRequest
      *
@@ -3109,7 +3113,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries a list of domain groups.
+     * Queries the list of domain name groups.
      *
      * @param request - QueryDomainGroupListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3168,7 +3172,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries a list of domain groups.
+     * Queries the list of domain name groups.
      *
      * @param request - QueryDomainGroupListRequest
      *
@@ -3186,7 +3190,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Returns a paginated list of domain names in your account.
+     * Performs a paging query for the list of domain names under your account.
      *
      * @param request - QueryDomainListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3301,7 +3305,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Returns a paginated list of domain names in your account.
+     * Performs a paging query for the list of domain names under your account.
      *
      * @param request - QueryDomainListRequest
      *
@@ -3319,7 +3323,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.
+     * Queries the real-name verification information of a domain name.
      *
      * @param request - QueryDomainRealNameVerificationInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3370,7 +3374,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.
+     * Queries the real-name verification information of a domain name.
      *
      * @param request - QueryDomainRealNameVerificationInfoRequest
      *
@@ -3455,7 +3459,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Query domain name special business details.
+     * Queries the details of special domain name services.
      *
      * @param request - QueryDomainSpecialBizDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3500,7 +3504,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Query domain name special business details.
+     * Queries the details of special domain name services.
      *
      * @param request - QueryDomainSpecialBizDetailRequest
      *
@@ -3518,7 +3522,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Query domain special business details by domain name.
+     * Queries the details of special domain name services for a domain name.
      *
      * @param request - QueryDomainSpecialBizInfoByDomainRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3567,7 +3571,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Query domain special business details by domain name.
+     * Queries the details of special domain name services for a domain name.
      *
      * @param request - QueryDomainSpecialBizInfoByDomainRequest
      *
@@ -3585,7 +3589,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries the available domain name suffixes.
+     * Queries the list of domain name suffixes for advanced search.
      *
      * @param request - QueryDomainSuffixRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3628,7 +3632,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries the available domain name suffixes.
+     * Queries the list of domain name suffixes for advanced search.
      *
      * @param request - QueryDomainSuffixRequest
      *
@@ -3646,7 +3650,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryEmailVerification API to query the email verification result.
+     * Queries the email verification result.
      *
      * @param request - QueryEmailVerificationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3693,7 +3697,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryEmailVerification API to query the email verification result.
+     * Queries the email verification result.
      *
      * @param request - QueryEmailVerificationRequest
      *
@@ -3711,7 +3715,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.
+     * Queries the wallet address attached in the ENS system.
      *
      * @param request - QueryEnsAssociationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3758,7 +3762,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.
+     * Queries the wallet address attached in the ENS system.
      *
      * @param request - QueryEnsAssociationRequest
      *
@@ -3776,7 +3780,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Query the reasons for real-name verification (including naming review) failure for a domain name.
+     * Queries the reasons for domain name real-name verification failures, including naming review failures.
      *
      * @param request - QueryFailReasonForDomainRealNameVerificationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3827,7 +3831,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Query the reasons for real-name verification (including naming review) failure for a domain name.
+     * Queries the reasons for domain name real-name verification failures, including naming review failures.
      *
      * @param request - QueryFailReasonForDomainRealNameVerificationRequest
      *
@@ -3845,7 +3849,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.
+     * Queries the reason for the real-name verification failure of a registrant profile.
      *
      * @param request - QueryFailReasonForRegistrantProfileRealNameVerificationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3892,7 +3896,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.
+     * Queries the reason for the real-name verification failure of a registrant profile.
      *
      * @param request - QueryFailReasonForRegistrantProfileRealNameVerificationRequest
      *
@@ -3910,7 +3914,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Query the reasons for qualification verification failure for ".restaurant" and ".trademark" domain names.
+     * Queries the reasons for qualification verification failures of ".restaurant" and ".trademark" domain names.
      *
      * @param request - QueryFailingReasonListForQualificationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3965,7 +3969,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Query the reasons for qualification verification failure for ".restaurant" and ".trademark" domain names.
+     * Queries the reasons for qualification verification failures of ".restaurant" and ".trademark" domain names.
      *
      * @param request - QueryFailingReasonListForQualificationRequest
      *
@@ -3983,7 +3987,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.
+     * Queries the list of international fixed-price orders.
      *
      * @param request - QueryIntlFixedPriceOrderListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4034,7 +4038,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.
+     * Queries the list of international fixed-price orders.
      *
      * @param request - QueryIntlFixedPriceOrderListRequest
      *
@@ -4052,7 +4056,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.
+     * Queries the ENS binding address recorded in the Alibaba Cloud system.
      *
      * @param request - QueryLocalEnsAssociationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4099,7 +4103,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.
+     * Queries the ENS binding address recorded in the Alibaba Cloud system.
      *
      * @param request - QueryLocalEnsAssociationRequest
      *
@@ -4117,7 +4121,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.
+     * Queries the details of audit records for self-service operations.
      *
      * @param request - QueryOperationAuditInfoDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4160,7 +4164,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.
+     * Queries the details of audit records for self-service operations.
      *
      * @param request - QueryOperationAuditInfoDetailRequest
      *
@@ -4178,7 +4182,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.
+     * Queries the audit records for self-service operations.
      *
      * @param request - QueryOperationAuditInfoListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4237,7 +4241,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.
+     * Queries the audit records for self-service operations.
      *
      * @param request - QueryOperationAuditInfoListRequest
      *
@@ -4324,7 +4328,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.
+     * Queries the real-name verification materials of a registrant profile.
      *
      * @param request - QueryRegistrantProfileRealNameVerificationInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4375,7 +4379,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.
+     * Queries the real-name verification materials of a registrant profile.
      *
      * @param request - QueryRegistrantProfileRealNameVerificationInfoRequest
      *
@@ -4396,9 +4400,9 @@ class Domain extends OpenApiClient
      * Queries the domain name registrant profiles under the current account.
      *
      * @remarks
-     * You can pass in optional parameters to help you find registrant profiles more precisely. For example:
-     * - If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.
-     * - If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.
+     * You can specify optional parameters to search for registrant profiles more accurately. Examples:
+     * - If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.
+     * - If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.
      *
      * @param request - QueryRegistrantProfilesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4488,9 +4492,9 @@ class Domain extends OpenApiClient
      * Queries the domain name registrant profiles under the current account.
      *
      * @remarks
-     * You can pass in optional parameters to help you find registrant profiles more precisely. For example:
-     * - If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.
-     * - If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.
+     * You can specify optional parameters to search for registrant profiles more accurately. Examples:
+     * - If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.
+     * - If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.
      *
      * @param request - QueryRegistrantProfilesRequest
      *
@@ -4508,7 +4512,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Query the registry lock details of a domain name.
+     * Queries the details of the registry lock for a domain name.
      *
      * @param request - QueryServerLockRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4555,7 +4559,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Query the registry lock details of a domain name.
+     * Queries the details of the registry lock for a domain name.
      *
      * @param request - QueryServerLockRequest
      *
@@ -4573,7 +4577,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.
+     * Queries the history list of details for a specified domain name node by paging.
      *
      * @param request - QueryTaskDetailHistoryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4640,7 +4644,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.
+     * Queries the history list of details for a specified domain name node by paging.
      *
      * @param request - QueryTaskDetailHistoryRequest
      *
@@ -4658,7 +4662,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries the details list of a specified domain name task by paging.
+     * Queries a paginated list of task details for a specified domain name.
      *
      * @param request - QueryTaskDetailListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4725,7 +4729,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Queries the details list of a specified domain name task by paging.
+     * Queries a paginated list of task details for a specified domain name.
      *
      * @param request - QueryTaskDetailListRequest
      *
@@ -4743,7 +4747,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.
+     * Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.
      *
      * @param request - QueryTaskInfoHistoryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4806,7 +4810,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.
+     * Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.
      *
      * @param request - QueryTaskInfoHistoryRequest
      *
@@ -4824,7 +4828,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryTaskList to perform a paged query of the domain name job list under your account.
+     * Queries a paginated list of domain name tasks under your account.
      *
      * @param request - QueryTaskListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4883,7 +4887,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryTaskList to perform a paged query of the domain name job list under your account.
+     * Queries a paginated list of domain name tasks under your account.
      *
      * @param request - QueryTaskListRequest
      *
@@ -4901,7 +4905,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.
+     * Queries the domain name transfer-in information based on the instance ID.
      *
      * @param request - QueryTransferInByInstanceIdRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4948,7 +4952,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.
+     * Queries the domain name transfer-in information based on the instance ID.
      *
      * @param request - QueryTransferInByInstanceIdRequest
      *
@@ -4966,7 +4970,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryTransferInList to query the domain name transfer-in list.
+     * Queries the domain name transfer-in list.
      *
      * @param request - QueryTransferInListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5033,7 +5037,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryTransferInList to query the domain name transfer-in list.
+     * Queries the domain name transfer-in list.
      *
      * @param request - QueryTransferInListRequest
      *
@@ -5051,7 +5055,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryTransferOutInfo to query domain name transfer-out information.
+     * Queries domain name transfer-out information.
      *
      * @param request - QueryTransferOutInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5098,7 +5102,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke QueryTransferOutInfo to query domain name transfer-out information.
+     * Queries domain name transfer-out information.
      *
      * @param request - QueryTransferOutInfoRequest
      *
@@ -5116,7 +5120,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.
+     * Submits real-name verification for a registrant profile.
      *
      * @remarks
      * - Identity verification document review takes 3 to 5 business days. After the authority completes the review, you can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the identity verification result.
@@ -5182,7 +5186,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.
+     * Submits real-name verification for a registrant profile.
      *
      * @remarks
      * - Identity verification document review takes 3 to 5 business days. After the authority completes the review, you can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the identity verification result.
@@ -5205,7 +5209,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the ResendEmailVerification API to resend the verification email.
+     * Resends the verification email.
      *
      * @param request - ResendEmailVerificationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5252,7 +5256,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the ResendEmailVerification API to resend the verification email.
+     * Resends the verification email.
      *
      * @param request - ResendEmailVerificationRequest
      *
@@ -5335,7 +5339,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke SaveBatchDomainRemark to batch save domain name remarks.
+     * Saves the remarks of multiple domain names at a time.
      *
      * @param request - SaveBatchDomainRemarkRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5386,7 +5390,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke SaveBatchDomainRemark to batch save domain name remarks.
+     * Saves the remarks of multiple domain names at a time.
      *
      * @param request - SaveBatchDomainRemarkRequest
      *
@@ -5478,11 +5482,11 @@ class Domain extends OpenApiClient
      * Submits a batch domain name registration task.
      *
      * @remarks
-     * Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
-     * To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+     * Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+     * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
      * > - The total number of domain names registered per week cannot exceed 100,000.
-     * > - Registration payments can only be made by using the account cash balance. Credit limits are not supported.
-     * - The request parameter format for the **SaveBatchTaskForCreatingOrderActivate** operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+     * > - Registration fees can be paid only by using the account cash balance. Credit limits are not supported.
+     * - In the **SaveBatchTaskForCreatingOrderActivate** operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
      * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
      *
      * @param request - SaveBatchTaskForCreatingOrderActivateRequest
@@ -5549,11 +5553,11 @@ class Domain extends OpenApiClient
      * Submits a batch domain name registration task.
      *
      * @remarks
-     * Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
-     * To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+     * Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+     * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
      * > - The total number of domain names registered per week cannot exceed 100,000.
-     * > - Registration payments can only be made by using the account cash balance. Credit limits are not supported.
-     * - The request parameter format for the **SaveBatchTaskForCreatingOrderActivate** operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+     * > - Registration fees can be paid only by using the account cash balance. Credit limits are not supported.
+     * - In the **SaveBatchTaskForCreatingOrderActivate** operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
      * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
      *
      * @param request - SaveBatchTaskForCreatingOrderActivateRequest
@@ -5572,10 +5576,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.
+     * Submits a batch domain name redeem task.
      *
      * @remarks
-     * You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+     * To query the task execution results, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
      *
      * @param request - SaveBatchTaskForCreatingOrderRedeemRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5638,10 +5642,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.
+     * Submits a batch domain name redeem task.
      *
      * @remarks
-     * You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+     * To query the task execution results, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
      *
      * @param request - SaveBatchTaskForCreatingOrderRedeemRequest
      *
@@ -5662,7 +5666,7 @@ class Domain extends OpenApiClient
      * Submits a batch domain name renewal task.
      *
      * @remarks
-     * To query the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+     * Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
      *
      * @param request - SaveBatchTaskForCreatingOrderRenewRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5728,7 +5732,7 @@ class Domain extends OpenApiClient
      * Submits a batch domain name renewal task.
      *
      * @remarks
-     * To query the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+     * Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
      *
      * @param request - SaveBatchTaskForCreatingOrderRenewRequest
      *
@@ -5746,7 +5750,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.
+     * Submits a batch domain name transfer-in task.
      *
      * @remarks
      * You can query the job execution result by invoking the QueryTaskDetailList API. For more information, see [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.5096389cgV6sng).
@@ -5812,7 +5816,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.
+     * Submits a batch domain name transfer-in task.
      *
      * @remarks
      * You can query the job execution result by invoking the QueryTaskDetailList API. For more information, see [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.5096389cgV6sng).
@@ -5833,10 +5837,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.
+     * Submits a batch task for the domain name privacy protection service.
      *
      * @remarks
-     * You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+     * Query the task execution results by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
      *
      * @param request - SaveBatchTaskForDomainNameProxyServiceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5891,10 +5895,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.
+     * Submits a batch task for the domain name privacy protection service.
      *
      * @remarks
-     * You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+     * Query the task execution results by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
      *
      * @param request - SaveBatchTaskForDomainNameProxyServiceRequest
      *
@@ -5983,10 +5987,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a batch task to modify the DNS servers for the specified domain names.
+     * Submits a batch task to modify the DNS servers of domain names.
      *
      * @remarks
-     * To query the task result, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+     * To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
      *
      * @param request - SaveBatchTaskForModifyingDomainDnsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6041,10 +6045,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a batch task to modify the DNS servers for the specified domain names.
+     * Submits a batch task to modify the DNS servers of domain names.
      *
      * @remarks
-     * To query the task result, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+     * To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
      *
      * @param request - SaveBatchTaskForModifyingDomainDnsRequest
      *
@@ -6062,10 +6066,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.
+     * Submits a batch task to reserve dropped Wanwang domain names.
      *
      * @remarks
-     * To query task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+     * To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
      *
      * @param request - SaveBatchTaskForReserveDropListDomainRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6108,10 +6112,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.
+     * Submits a batch task to reserve dropped Wanwang domain names.
      *
      * @remarks
-     * To query task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+     * To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
      *
      * @param request - SaveBatchTaskForReserveDropListDomainRequest
      *
@@ -6129,10 +6133,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a batch transfer-out task for multiple domain names using their authorization codes.
+     * Submits a batch transfer-out task based on an authorization code.
      *
      * @remarks
-     * This is an asynchronous operation. After submitting the task, call `QueryTaskDetailList` to check its status.
+     * Query the task execution results by calling the QueryTaskDetailList operation.
      *
      * @param request - SaveBatchTaskForTransferOutByAuthorizationCodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6171,10 +6175,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a batch transfer-out task for multiple domain names using their authorization codes.
+     * Submits a batch transfer-out task based on an authorization code.
      *
      * @remarks
-     * This is an asynchronous operation. After submitting the task, call `QueryTaskDetailList` to check its status.
+     * Query the task execution results by calling the QueryTaskDetailList operation.
      *
      * @param request - SaveBatchTaskForTransferOutByAuthorizationCodeRequest
      *
@@ -6192,10 +6196,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.
+     * Submits a batch task to enable the transfer prohibition lock.
      *
      * @remarks
-     * To check the result of the task, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+     * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution results.
      *
      * @param request - SaveBatchTaskForTransferProhibitionLockRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6246,10 +6250,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.
+     * Submits a batch task to enable the transfer prohibition lock.
      *
      * @remarks
-     * To check the result of the task, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+     * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution results.
      *
      * @param request - SaveBatchTaskForTransferProhibitionLockRequest
      *
@@ -6267,10 +6271,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a batch task to enable or disable the update prohibition lock for one or more domain names.
+     * Submits a batch task for the update prohibition lock.
      *
      * @remarks
-     * To check the status of the task, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
+     * Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
      *
      * @param request - SaveBatchTaskForUpdateProhibitionLockRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6321,10 +6325,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a batch task to enable or disable the update prohibition lock for one or more domain names.
+     * Submits a batch task for the update prohibition lock.
      *
      * @remarks
-     * To check the status of the task, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
+     * Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
      *
      * @param request - SaveBatchTaskForUpdateProhibitionLockRequest
      *
@@ -6342,10 +6346,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submit a domain information modification job with new contact information.
+     * Submits a domain name information modification task with new contact information.
      *
      * @remarks
-     * You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+     * To query the task execution result, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
      *
      * @param request - SaveBatchTaskForUpdatingContactInfoByNewContactRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6468,10 +6472,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submit a domain information modification job with new contact information.
+     * Submits a domain name information modification task with new contact information.
      *
      * @remarks
-     * You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+     * To query the task execution result, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
      *
      * @param request - SaveBatchTaskForUpdatingContactInfoByNewContactRequest
      *
@@ -6489,10 +6493,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.
+     * Submits a batch task to update domain name information by registrant profile ID.
      *
      * @remarks
-     * To check the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+     * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
      *
      * @param request - SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6551,10 +6555,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.
+     * Submits a batch task to update domain name information by registrant profile ID.
      *
      * @remarks
-     * To check the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+     * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
      *
      * @param request - SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest
      *
@@ -6572,7 +6576,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveDomainGroup API to create or update a domain name group.
+     * Creates or updates a domain name group.
      *
      * @param request - SaveDomainGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6623,7 +6627,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveDomainGroup API to create or update a domain name group.
+     * Creates or updates a domain name group.
      *
      * @param request - SaveDomainGroupRequest
      *
@@ -6641,7 +6645,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.
+     * Creates or updates a domain name registrant profile.
      *
      * @remarks
      * The domain name registrant profile contains registrant information. When you create or update a registrant profile, we recommend that you fill in all registrant information according to your actual situation and ensure consistency between the Chinese and English versions. To avoid faults during domain name registry review, we recommend entering all English registrant information in lowercase letters. For specific requirements, see the parameter descriptions below.
@@ -6767,7 +6771,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.
+     * Creates or updates a domain name registrant profile.
      *
      * @remarks
      * The domain name registrant profile contains registrant information. When you create or update a registrant profile, we recommend that you fill in all registrant information according to your actual situation and ensure consistency between the Chinese and English versions. To avoid faults during domain name registry review, we recommend entering all English registrant information in lowercase letters. For specific requirements, see the parameter descriptions below.
@@ -6788,7 +6792,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.
+     * Saves the contact and certificate information for a domain name.
      *
      * @param request - SaveRegistrantProfileRealNameVerificationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6919,7 +6923,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.
+     * Saves the contact and certificate information for a domain name.
      *
      * @param request - SaveRegistrantProfileRealNameVerificationRequest
      *
@@ -6937,7 +6941,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.
+     * Submits a task to create a DS record.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
@@ -7003,7 +7007,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.
+     * Submits a task to create a DS record.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
@@ -7024,10 +7028,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a task for a quick transfer-out of a domain name.
+     * Submits a fast domain name transfer-out task.
      *
      * @remarks
-     * This is an asynchronous operation. To check the task\\"s status, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+     * Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
      *
      * @param request - SaveSingleTaskForApplyQuickTransferOutOpenlyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7074,10 +7078,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a task for a quick transfer-out of a domain name.
+     * Submits a fast domain name transfer-out task.
      *
      * @remarks
-     * This is an asynchronous operation. To check the task\\"s status, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+     * Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
      *
      * @param request - SaveSingleTaskForApplyQuickTransferOutOpenlyRequest
      *
@@ -7235,7 +7239,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.
+     * Submits a task to cancel a domain name transfer-in.
      *
      * @remarks
      * You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
@@ -7285,7 +7289,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.
+     * Submits a task to cancel a domain name transfer-in.
      *
      * @remarks
      * You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
@@ -7306,7 +7310,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.
+     * Submits a task to cancel a domain name transfer-out.
      *
      * @remarks
      * You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
@@ -7356,7 +7360,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.
+     * Submits a task to cancel a domain name transfer-out.
      *
      * @remarks
      * You can query the job execution result by invoking the QueryTaskDetailList API (~~67710~~).
@@ -7377,10 +7381,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.
+     * Submits a single task to create a DNS host.
      *
      * @remarks
-     * You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+     * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
      *
      * @param request - SaveSingleTaskForCreatingDnsHostRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7435,10 +7439,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.
+     * Submits a single task to create a DNS host.
      *
      * @remarks
-     * You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+     * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
      *
      * @param request - SaveSingleTaskForCreatingDnsHostRequest
      *
@@ -7460,8 +7464,8 @@ class Domain extends OpenApiClient
      *
      * @remarks
      * Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
-     * To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
-     * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
+     * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+     * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
      *
      * @param request - SaveSingleTaskForCreatingOrderActivateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7636,8 +7640,8 @@ class Domain extends OpenApiClient
      *
      * @remarks
      * Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
-     * To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
-     * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
+     * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+     * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
      *
      * @param request - SaveSingleTaskForCreatingOrderActivateRequest
      *
@@ -7655,7 +7659,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.
+     * Submits a domain name redemption task.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -7725,7 +7729,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.
+     * Submits a domain name redemption task.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -7746,10 +7750,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.
+     * Submits a domain name renewal task.
      *
      * @remarks
-     * To check the execution results of the task, call [QueryTaskDetailList](~~QueryTaskDetailList~~).
+     * You can query the task execution result by calling the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
      *
      * @param request - SaveSingleTaskForCreatingOrderRenewRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7824,10 +7828,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.
+     * Submits a domain name renewal task.
      *
      * @remarks
-     * To check the execution results of the task, call [QueryTaskDetailList](~~QueryTaskDetailList~~).
+     * You can query the task execution result by calling the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
      *
      * @param request - SaveSingleTaskForCreatingOrderRenewRequest
      *
@@ -7845,7 +7849,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.
+     * Submits a domain name transfer-in task.
      *
      * @remarks
      * You can query the task execution result by calling the QueryTaskDetailList API (~~67710~~).
@@ -7923,7 +7927,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.
+     * Submits a domain name transfer-in task.
      *
      * @remarks
      * You can query the task execution result by calling the QueryTaskDetailList API (~~67710~~).
@@ -7944,7 +7948,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.
+     * Submits a task to delete a DS record.
      *
      * @remarks
      * You can query the task execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
@@ -7998,7 +8002,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.
+     * Submits a task to delete a DS record.
      *
      * @remarks
      * You can query the task execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
@@ -8019,7 +8023,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.
+     * Submits a task to delete a DNS host.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
@@ -8073,7 +8077,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.
+     * Submits a task to delete a DNS host.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
@@ -8094,7 +8098,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.
+     * Submits a task to disassociate an ENS address.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8144,7 +8148,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.
+     * Submits a task to disassociate an ENS address.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8165,10 +8169,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+     * Submits a domain name privacy protection service task.
      *
      * @remarks
-     * Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+     * Submits a domain name privacy protection service task.
      *
      * @param request - SaveSingleTaskForDomainNameProxyServiceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8219,10 +8223,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+     * Submits a domain name privacy protection service task.
      *
      * @remarks
-     * Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+     * Submits a domain name privacy protection service task.
      *
      * @param request - SaveSingleTaskForDomainNameProxyServiceRequest
      *
@@ -8305,7 +8309,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.
+     * Submits a task to modify a DS record.
      *
      * @remarks
      * You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8371,7 +8375,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.
+     * Submits a task to modify a DS record.
      *
      * @remarks
      * You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8392,7 +8396,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.
+     * Submits a task to modify a DNS host.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8450,7 +8454,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.
+     * Submits a task to modify a DNS host.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8471,7 +8475,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.
+     * Submits a task to obtain the transfer password of a domain name.
      *
      * @remarks
      * You can query the job execution result by calling the QueryTaskDetailList API (~~67710~~). The transfer password is returned in the TaskResult field of the corresponding job.
@@ -8521,7 +8525,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.
+     * Submits a task to obtain the transfer password of a domain name.
      *
      * @remarks
      * You can query the job execution result by calling the QueryTaskDetailList API (~~67710~~). The transfer password is returned in the TaskResult field of the corresponding job.
@@ -8611,7 +8615,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.
+     * Submits a task to create Art extension information.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8697,7 +8701,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.
+     * Submits a task to create Art extension information.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8718,7 +8722,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.
+     * Submits a task to synchronize a DS record.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8768,7 +8772,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.
+     * Submits a task to synchronize a DS record.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8789,7 +8793,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.
+     * Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.
      *
      * @remarks
      * You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8839,7 +8843,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.
+     * Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.
      *
      * @remarks
      * You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8860,10 +8864,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a single transfer-out task based on the transfer key of a domain name.
+     * Submits a single transfer-out task based on an authorization code.
      *
      * @remarks
-     * The task ID.
+     * To query the task execution result, call the QueryTaskDetailList operation.
      *
      * @param request - SaveSingleTaskForTransferOutByAuthorizationCodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8906,10 +8910,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a single transfer-out task based on the transfer key of a domain name.
+     * Submits a single transfer-out task based on an authorization code.
      *
      * @remarks
-     * The task ID.
+     * To query the task execution result, call the QueryTaskDetailList operation.
      *
      * @param request - SaveSingleTaskForTransferOutByAuthorizationCodeRequest
      *
@@ -8927,7 +8931,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.
+     * Submits a transfer prohibition lock task.
      *
      * @remarks
      * You can query the task execution result by using the [List Task Details](https://help.aliyun.com/document_detail/67710.html) API.
@@ -8981,7 +8985,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.
+     * Submits a transfer prohibition lock task.
      *
      * @remarks
      * You can query the task execution result by using the [List Task Details](https://help.aliyun.com/document_detail/67710.html) API.
@@ -9002,7 +9006,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.
+     * Submits an update prohibition lock task.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
@@ -9056,7 +9060,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.
+     * Submits an update prohibition lock task.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
@@ -9077,7 +9081,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.
+     * Submits a task to update domain name contact information.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -9143,7 +9147,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.
+     * Submits a task to update domain name contact information.
      *
      * @remarks
      * You can query the job execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
@@ -9235,7 +9239,11 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits real-name verification information for one or more domain names in bulk.
+     * Submits a domain name real-name verification task.
+     *
+     * @remarks
+     * You can query the task execution result by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.
+     * > You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.
      *
      * @param request - SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9296,7 +9304,11 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits real-name verification information for one or more domain names in bulk.
+     * Submits a domain name real-name verification task.
+     *
+     * @remarks
+     * You can query the task execution result by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.
+     * > You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.
      *
      * @param request - SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
      *
@@ -9314,7 +9326,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.
+     * Saves the real-name verification information for a domain name based on a registrant profile.
      *
      * @param request - SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9369,7 +9381,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.
+     * Saves the real-name verification information for a domain name based on a registrant profile.
      *
      * @param request - SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest
      *
@@ -9387,10 +9399,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.
+     * Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.
      *
      * @remarks
-     * Query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+     * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
      *
      * @param request - SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9523,10 +9535,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.
+     * Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.
      *
      * @remarks
-     * Query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+     * You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
      *
      * @param request - SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest
      *
@@ -9544,10 +9556,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a task to update registrant information using a registrant profile ID.
+     * Submits a task to modify registrant contact information by using a domain name registrant profile ID.
      *
      * @remarks
-     * Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.
+     * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.
      *
      * @param request - SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9602,10 +9614,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submits a task to update registrant information using a registrant profile ID.
+     * Submits a task to modify registrant contact information by using a domain name registrant profile ID.
      *
      * @remarks
-     * Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.
+     * To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.
      *
      * @param request - SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest
      *
@@ -9623,10 +9635,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Traverses domain names.
+     * Scrolls through a list of domain names.
      *
      * @remarks
-     * If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.
+     * For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.
      *
      * @param request - ScrollDomainListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9753,10 +9765,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Traverses domain names.
+     * Scrolls through a list of domain names.
      *
      * @remarks
-     * If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.
+     * For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.
      *
      * @param request - ScrollDomainListRequest
      *
@@ -9774,7 +9786,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.
+     * Sets the default domain name registrant profile.
      *
      * @param request - SetDefaultRegistrantProfileRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9817,7 +9829,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.
+     * Sets the default domain name registrant profile.
      *
      * @param request - SetDefaultRegistrantProfileRequest
      *
@@ -9904,7 +9916,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submit documentation for special domain name services.
+     * Submits materials for special domain name services.
      *
      * @param request - SubmitDomainSpecialBizCredentialsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9957,7 +9969,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Submit documentation for special domain name services.
+     * Submits materials for special domain name services.
      *
      * @param request - SubmitDomainSpecialBizCredentialsRequest
      *
@@ -9975,10 +9987,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SubmitEmailVerification API to send an email verification message.
+     * Sends an email to authenticate the mailbox.
      *
      * @remarks
-     * After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) API to resend the verification email.
+     * After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) operation to resend the verification email.
      *
      * @param request - SubmitEmailVerificationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10029,10 +10041,10 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SubmitEmailVerification API to send an email verification message.
+     * Sends an email to authenticate the mailbox.
      *
      * @remarks
-     * After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) API to resend the verification email.
+     * After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) operation to resend the verification email.
      *
      * @param request - SubmitEmailVerificationRequest
      *
@@ -10050,7 +10062,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SubmitOperationAuditInfo API to submit self-service business review information.
+     * Submits self-service business audit information.
      *
      * @param request - SubmitOperationAuditInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10105,7 +10117,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SubmitOperationAuditInfo API to submit self-service business review information.
+     * Submits self-service business audit information.
      *
      * @param request - SubmitOperationAuditInfoRequest
      *
@@ -10123,7 +10135,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.
+     * Submits the certificate materials pending review for self-service operations.
      *
      * @param request - SubmitOperationCredentialsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10178,7 +10190,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.
+     * Submits the certificate materials pending review for self-service operations.
      *
      * @param request - SubmitOperationCredentialsRequest
      *
@@ -10196,7 +10208,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.
+     * Calls TransferInCheckMailToken to validate the email token of the domain name registrant.
      *
      * @param request - TransferInCheckMailTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10243,7 +10255,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.
+     * Calls TransferInCheckMailToken to validate the email token of the domain name registrant.
      *
      * @param request - TransferInCheckMailTokenRequest
      *
@@ -10261,7 +10273,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.
+     * Re-enters the transfer password for a domain name transfer-in.
      *
      * @param request - TransferInReenterTransferAuthorizationCodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10312,7 +10324,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.
+     * Re-enters the transfer password for a domain name transfer-in.
      *
      * @param request - TransferInReenterTransferAuthorizationCodeRequest
      *
@@ -10330,7 +10342,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.
+     * Performs email verification for a domain name transfer-in.
      *
      * @remarks
      * The system automatically retrieves the registrant\\"s email address from WHOIS. If the email address is incorrect or cannot be retrieved, the system will re-scrape the WHOIS email address.
@@ -10380,7 +10392,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.
+     * Performs email verification for a domain name transfer-in.
      *
      * @remarks
      * The system automatically retrieves the registrant\\"s email address from WHOIS. If the email address is incorrect or cannot be retrieved, the system will re-scrape the WHOIS email address.
@@ -10401,7 +10413,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.
+     * Resends the verification email for a domain name transfer-in.
      *
      * @param request - TransferInResendMailTokenRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10448,7 +10460,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.
+     * Resends the verification email for a domain name transfer-in.
      *
      * @param request - TransferInResendMailTokenRequest
      *
@@ -10466,7 +10478,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.
+     * Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.
      *
      * @param request - UpdateDomainToDomainGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10531,7 +10543,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.
+     * Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.
      *
      * @param request - UpdateDomainToDomainGroupRequest
      *
@@ -10682,7 +10694,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the VerifyEmail API to submit email verification.
+     * Submits an email verification.
      *
      * @param request - VerifyEmailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10729,7 +10741,7 @@ class Domain extends OpenApiClient
     }
 
     /**
-     * Invoke the VerifyEmail API to submit email verification.
+     * Submits an email verification.
      *
      * @param request - VerifyEmailRequest
      *
