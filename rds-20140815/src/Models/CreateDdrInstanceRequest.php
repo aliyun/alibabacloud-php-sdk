@@ -21,6 +21,11 @@ class CreateDdrInstanceRequest extends Model
     /**
      * @var string
      */
+    public $category;
+
+    /**
+     * @var string
+     */
     public $clientToken;
 
     /**
@@ -175,6 +180,7 @@ class CreateDdrInstanceRequest extends Model
     protected $_name = [
         'backupSetId' => 'BackupSetId',
         'backupSetRegion' => 'BackupSetRegion',
+        'category' => 'Category',
         'clientToken' => 'ClientToken',
         'connectionMode' => 'ConnectionMode',
         'DBInstanceClass' => 'DBInstanceClass',
@@ -222,6 +228,10 @@ class CreateDdrInstanceRequest extends Model
 
         if (null !== $this->backupSetRegion) {
             $res['BackupSetRegion'] = $this->backupSetRegion;
+        }
+
+        if (null !== $this->category) {
+            $res['Category'] = $this->category;
         }
 
         if (null !== $this->clientToken) {
@@ -365,6 +375,10 @@ class CreateDdrInstanceRequest extends Model
 
         if (isset($map['BackupSetRegion'])) {
             $model->backupSetRegion = $map['BackupSetRegion'];
+        }
+
+        if (isset($map['Category'])) {
+            $model->category = $map['Category'];
         }
 
         if (isset($map['ClientToken'])) {
