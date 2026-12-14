@@ -67,6 +67,8 @@ use AlibabaCloud\SDK\Wyota\V20210420\Models\ListTerminalRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListTerminalResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListUserBindInfosRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListUserBindInfosResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ListUserInvitationCodesRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ListUserInvitationCodesResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListVersionDistributionRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListVersionDistributionResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ModifySdnNameRequest;
@@ -335,7 +337,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Adds the specified resource groups to a virtual Express Connect circuit in batches.
+     * Adds the specified resource groups to a virtual circuit in batches.
      *
      * @param request - BatchAddRgToSdnRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -386,7 +388,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Adds the specified resource groups to a virtual Express Connect circuit in batches.
+     * Adds the specified resource groups to a virtual circuit in batches.
      *
      * @param request - BatchAddRgToSdnRequest
      *
@@ -2198,6 +2200,97 @@ class Wyota extends OpenApiClient
     }
 
     /**
+     * Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.
+     *
+     * @remarks
+     * To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.
+     *
+     * @param request - ListUserInvitationCodesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListUserInvitationCodesResponse
+     *
+     * @param ListUserInvitationCodesRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ListUserInvitationCodesResponse
+     */
+    public function listUserInvitationCodesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->endUserId) {
+            @$body['EndUserId'] = $request->endUserId;
+        }
+
+        if (null !== $request->invitationCode) {
+            @$body['InvitationCode'] = $request->invitationCode;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$body['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->searchKeyword) {
+            @$body['SearchKeyword'] = $request->searchKeyword;
+        }
+
+        if (null !== $request->status) {
+            @$body['Status'] = $request->status;
+        }
+
+        if (null !== $request->terminalGroupId) {
+            @$body['TerminalGroupId'] = $request->terminalGroupId;
+        }
+
+        if (null !== $request->userName) {
+            @$body['UserName'] = $request->userName;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListUserInvitationCodes',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListUserInvitationCodesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.
+     *
+     * @remarks
+     * To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.
+     *
+     * @param request - ListUserInvitationCodesRequest
+     *
+     * @returns ListUserInvitationCodesResponse
+     *
+     * @param ListUserInvitationCodesRequest $request
+     *
+     * @return ListUserInvitationCodesResponse
+     */
+    public function listUserInvitationCodes($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listUserInvitationCodesWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the distribution of endpoint versions.
      *
      * @param request - ListVersionDistributionRequest
@@ -2271,7 +2364,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Modifies the name of a virtual leased line in a specified workspace.
+     * Modifies the name of a virtual private line in a specified workspace.
      *
      * @param request - ModifySdnNameRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2322,7 +2415,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Modifies the name of a virtual leased line in a specified workspace.
+     * Modifies the name of a virtual private line in a specified workspace.
      *
      * @param request - ModifySdnNameRequest
      *
@@ -2735,7 +2828,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Disassociates the specified on-premises device.
+     * Disassociates a specified on-premises device.
      *
      * @param request - UnbindSdnDeviceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2774,7 +2867,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Disassociates the specified on-premises device.
+     * Disassociates a specified on-premises device.
      *
      * @param request - UnbindSdnDeviceRequest
      *
