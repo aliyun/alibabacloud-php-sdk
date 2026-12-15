@@ -69,6 +69,11 @@ class Table extends Model
     public $storageAction;
 
     /**
+     * @var string[]
+     */
+    public $storageActionParams;
+
+    /**
      * @var int
      */
     public $storageActionTimestamp;
@@ -77,6 +82,11 @@ class Table extends Model
      * @var string
      */
     public $storageClass;
+
+    /**
+     * @var string
+     */
+    public $storageRefreshStatus;
 
     /**
      * @var string
@@ -105,8 +115,10 @@ class Table extends Model
         'schemaId' => 'schemaId',
         'status' => 'status',
         'storageAction' => 'storageAction',
+        'storageActionParams' => 'storageActionParams',
         'storageActionTimestamp' => 'storageActionTimestamp',
         'storageClass' => 'storageClass',
+        'storageRefreshStatus' => 'storageRefreshStatus',
         'type' => 'type',
         'updatedAt' => 'updatedAt',
         'updatedBy' => 'updatedBy',
@@ -119,6 +131,9 @@ class Table extends Model
         }
         if (null !== $this->schema) {
             $this->schema->validate();
+        }
+        if (\is_array($this->storageActionParams)) {
+            Model::validateArray($this->storageActionParams);
         }
         parent::validate();
     }
@@ -174,12 +189,25 @@ class Table extends Model
             $res['storageAction'] = $this->storageAction;
         }
 
+        if (null !== $this->storageActionParams) {
+            if (\is_array($this->storageActionParams)) {
+                $res['storageActionParams'] = [];
+                foreach ($this->storageActionParams as $key1 => $value1) {
+                    $res['storageActionParams'][$key1] = $value1;
+                }
+            }
+        }
+
         if (null !== $this->storageActionTimestamp) {
             $res['storageActionTimestamp'] = $this->storageActionTimestamp;
         }
 
         if (null !== $this->storageClass) {
             $res['storageClass'] = $this->storageClass;
+        }
+
+        if (null !== $this->storageRefreshStatus) {
+            $res['storageRefreshStatus'] = $this->storageRefreshStatus;
         }
 
         if (null !== $this->type) {
@@ -253,12 +281,25 @@ class Table extends Model
             $model->storageAction = $map['storageAction'];
         }
 
+        if (isset($map['storageActionParams'])) {
+            if (!empty($map['storageActionParams'])) {
+                $model->storageActionParams = [];
+                foreach ($map['storageActionParams'] as $key1 => $value1) {
+                    $model->storageActionParams[$key1] = $value1;
+                }
+            }
+        }
+
         if (isset($map['storageActionTimestamp'])) {
             $model->storageActionTimestamp = $map['storageActionTimestamp'];
         }
 
         if (isset($map['storageClass'])) {
             $model->storageClass = $map['storageClass'];
+        }
+
+        if (isset($map['storageRefreshStatus'])) {
+            $model->storageRefreshStatus = $map['storageRefreshStatus'];
         }
 
         if (isset($map['type'])) {

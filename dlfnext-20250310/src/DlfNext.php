@@ -46,6 +46,8 @@ use AlibabaCloud\SDK\DlfNext\V20250310\Models\DropDatabaseResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\DropReceiverResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\DropShareResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\DropTableResponse;
+use AlibabaCloud\SDK\DlfNext\V20250310\Models\GetAccessControlSettingsRequest;
+use AlibabaCloud\SDK\DlfNext\V20250310\Models\GetAccessControlSettingsResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\GetCatalogByIdResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\GetCatalogKmsGrantsRequest;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\GetCatalogKmsGrantsResponse;
@@ -140,6 +142,8 @@ use AlibabaCloud\SDK\DlfNext\V20250310\Models\SubscribeResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\UntagResourcesRequest;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\UntagResourcesResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\UntagResourcesShrinkRequest;
+use AlibabaCloud\SDK\DlfNext\V20250310\Models\UpdateAccessControlSettingsRequest;
+use AlibabaCloud\SDK\DlfNext\V20250310\Models\UpdateAccessControlSettingsResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\UpdateRoleRequest;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\UpdateRoleResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\UpdateRoleUsersRequest;
@@ -148,6 +152,7 @@ use AlibabaCloud\SDK\DlfNext\V20250310\Models\UpdateVpcConfigRequest;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\UpdateVpcConfigResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\VerifyCatalogKmsRequest;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\VerifyCatalogKmsResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -158,6 +163,9 @@ class DlfNext extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'DlfNext';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('dlfnext', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -188,7 +196,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates a catalog.
+     * Updates the data catalog.
      *
      * @param request - AlterCatalogRequest
      * @param headers - map
@@ -235,7 +243,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates a catalog.
+     * Updates the data catalog.
      *
      * @param request - AlterCatalogRequest
      *
@@ -324,7 +332,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates a sink.
+     * Updates a receiver.
      *
      * @param request - AlterReceiverRequest
      * @param headers - map
@@ -371,7 +379,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates a sink.
+     * Updates a receiver.
      *
      * @param request - AlterReceiverRequest
      *
@@ -462,7 +470,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates the receivers of a share.
+     * Updates the receivers in a share.
      *
      * @param request - AlterShareReceiversRequest
      * @param headers - map
@@ -509,7 +517,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates the receivers of a share.
+     * Updates the receivers in a share.
      *
      * @param request - AlterShareReceiversRequest
      *
@@ -596,7 +604,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates a table.
+     * Updates table information in the data lake by name.
      *
      * @param request - AlterTableRequest
      * @param headers - map
@@ -641,7 +649,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates a table.
+     * Updates table information in the data lake by name.
      *
      * @param request - AlterTableRequest
      *
@@ -793,7 +801,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Revokes permissions in batches.
+     * Revokes authorizations in batches.
      *
      * @param request - BatchRevokePermissionsRequest
      * @param headers - map
@@ -836,7 +844,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Revokes permissions in batches.
+     * Revokes authorizations in batches.
      *
      * @param request - BatchRevokePermissionsRequest
      *
@@ -1000,7 +1008,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Creates a receiver.
+     * Creates a recipient.
      *
      * @param request - CreateReceiverRequest
      * @param headers - map
@@ -1050,7 +1058,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Creates a receiver.
+     * Creates a recipient.
      *
      * @param request - CreateReceiverRequest
      *
@@ -1069,7 +1077,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Creates a DLF role.
+     * Creates a role.
      *
      * @param request - CreateRoleRequest
      * @param headers - map
@@ -1119,7 +1127,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Creates a DLF role.
+     * Creates a role.
      *
      * @param request - CreateRoleRequest
      *
@@ -1207,7 +1215,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Creates a table.
+     * Creates a data table in a data lake.
      *
      * @param request - CreateTableRequest
      * @param headers - map
@@ -1255,7 +1263,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Creates a table.
+     * Creates a data table in a data lake.
      *
      * @param request - CreateTableRequest
      *
@@ -1276,7 +1284,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Deletes a DLF role.
+     * Deletes a role.
      *
      * @param request - DeleteRoleRequest
      * @param headers - map
@@ -1318,7 +1326,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Deletes a DLF role.
+     * Deletes a role.
      *
      * @param request - DeleteRoleRequest
      *
@@ -1337,7 +1345,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the regions where DLF is activated.
+     * Queries the regions where DLF is activated.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1370,7 +1378,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the regions where DLF is activated.
+     * Queries the regions where DLF is activated.
      *
      * @returns DescribeRegionsResponse
      *
@@ -1385,7 +1393,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.
+     * Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1419,7 +1427,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.
+     * Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.
      *
      * @returns DropCatalogResponse
      *
@@ -1436,7 +1444,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Drops a database.
+     * Deletes a database in a data lake.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1471,7 +1479,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Drops a database.
+     * Deletes a database in a data lake.
      *
      * @returns DropDatabaseResponse
      *
@@ -1489,7 +1497,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Removes a receiver.
+     * Deletes a recipient.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1523,7 +1531,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Removes a receiver.
+     * Deletes a recipient.
      *
      * @returns DropReceiverResponse
      *
@@ -1591,7 +1599,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Drops a table.
+     * Deletes a table in a data lake.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1627,7 +1635,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Drops a table.
+     * Deletes a table in a data lake.
      *
      * @returns DropTableResponse
      *
@@ -1646,7 +1654,62 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a catalog.
+     * Retrieves the tenant access control settings.
+     *
+     * @param request - GetAccessControlSettingsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAccessControlSettingsResponse
+     *
+     * @param GetAccessControlSettingsRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return GetAccessControlSettingsResponse
+     */
+    public function getAccessControlSettingsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetAccessControlSettings',
+            'version' => '2025-03-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dlf/v1/auth/access-control-settings',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAccessControlSettingsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the tenant access control settings.
+     *
+     * @param request - GetAccessControlSettingsRequest
+     *
+     * @returns GetAccessControlSettingsResponse
+     *
+     * @param GetAccessControlSettingsRequest $request
+     *
+     * @return GetAccessControlSettingsResponse
+     */
+    public function getAccessControlSettings($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getAccessControlSettingsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the details of the data catalog.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1680,7 +1743,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a catalog.
+     * Retrieves the details of the data catalog.
      *
      * @returns GetCatalogResponse
      *
@@ -1697,7 +1760,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a catalog.
+     * Retrieves the details of a data catalog.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1731,7 +1794,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a catalog.
+     * Retrieves the details of a data catalog.
      *
      * @returns GetCatalogByIdResponse
      *
@@ -1874,7 +1937,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the storage overview trends of the data catalog.
+     * Retrieves the storage overview trends of a data catalog.
      *
      * @param request - GetCatalogSummaryTrendRequest
      * @param headers - map
@@ -1921,7 +1984,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the storage overview trends of the data catalog.
+     * Retrieves the storage overview trends of a data catalog.
      *
      * @param request - GetCatalogSummaryTrendRequest
      *
@@ -1941,7 +2004,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Obtains a temporary access credential (token) for a catalog.
+     * Obtains temporary access credentials for a data lake catalog.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1975,7 +2038,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Obtains a temporary access credential (token) for a catalog.
+     * Obtains temporary access credentials for a data lake catalog.
      *
      * @returns GetCatalogTokenResponse
      *
@@ -2110,7 +2173,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries an Iceberg database.
+     * Queries the Iceberg database.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2145,7 +2208,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries an Iceberg database.
+     * Queries the Iceberg database.
      *
      * @returns GetIcebergNamespaceResponse
      *
@@ -2435,7 +2498,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a share.
+     * Retrieves a share.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2469,7 +2532,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a share.
+     * Retrieves a share.
      *
      * @returns GetShareResponse
      *
@@ -2486,7 +2549,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a table in a data lake.
+     * Retrieves the details of a data table in a data lake.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2522,7 +2585,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a table in a data lake.
+     * Retrieves the details of a data table in a data lake.
      *
      * @returns GetTableResponse
      *
@@ -2541,7 +2604,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the compaction details of a table.
+     * Queries the compaction details of a table.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2577,7 +2640,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the compaction details of a table.
+     * Queries the compaction details of a table.
      *
      * @returns GetTableCompactionResponse
      *
@@ -2596,7 +2659,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries a table snapshot.
+     * Retrieves a table snapshot.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2632,7 +2695,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries a table snapshot.
+     * Retrieves a table snapshot.
      *
      * @returns GetTableSnapshotResponse
      *
@@ -2718,7 +2781,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Obtains a temporary access credential for a data lake table.
+     * Obtains temporary access credentials for a data lake table.
      *
      * @param request - GetTableTokenRequest
      * @param headers - map
@@ -2763,7 +2826,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Obtains a temporary access credential for a data lake table.
+     * Obtains temporary access credentials for a data lake table.
      *
      * @param request - GetTableTokenRequest
      *
@@ -2846,7 +2909,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Obtain the VPC configuration.
+     * Retrieves the VPC configuration.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2879,7 +2942,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Obtain the VPC configuration.
+     * Retrieves the VPC configuration.
      *
      * @returns GetVpcConfigResponse
      *
@@ -2894,7 +2957,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Grants a role to one or more users.
+     * Grants role permissions to users in batches.
      *
      * @param request - GrantRoleToUsersRequest
      * @param headers - map
@@ -2940,7 +3003,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Grants a role to one or more users.
+     * Grants role permissions to users in batches.
      *
      * @param request - GrantRoleToUsersRequest
      *
@@ -2959,7 +3022,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries the list of catalogs.
+     * Lists data catalogs.
      *
      * @param request - ListCatalogsRequest
      * @param headers - map
@@ -3009,7 +3072,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries the list of catalogs.
+     * Lists data catalogs.
      *
      * @param request - ListCatalogsRequest
      *
@@ -3028,10 +3091,10 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries the list of databases in the data lake by using a paged query with paging.
+     * Performs a paged query to retrieve the list of databases in the data lake by using paging.
      *
      * @remarks
-     * This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
+     * This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
      *
      * @param request - ListDatabaseDetailsRequest
      * @param headers - map
@@ -3086,10 +3149,10 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries the list of databases in the data lake by using a paged query with paging.
+     * Performs a paged query to retrieve the list of databases in the data lake by using paging.
      *
      * @remarks
-     * This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
+     * This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
      *
      * @param request - ListDatabaseDetailsRequest
      *
@@ -3109,7 +3172,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves databases.
+     * Lists databases.
      *
      * @param request - ListDatabasesRequest
      * @param headers - map
@@ -3160,7 +3223,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves databases.
+     * Lists databases.
      *
      * @param request - ListDatabasesRequest
      *
@@ -3253,7 +3316,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Lists Iceberg namespaces.
+     * Queries the list of Iceberg databases.
      *
      * @param request - ListIcebergNamespaceDetailsRequest
      * @param headers - map
@@ -3304,7 +3367,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Lists Iceberg namespaces.
+     * Queries the list of Iceberg databases.
      *
      * @param request - ListIcebergNamespaceDetailsRequest
      *
@@ -3395,7 +3458,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Lists the details of Iceberg tables.
+     * Queries the details of Iceberg tables.
      *
      * @param request - ListIcebergTableDetailsRequest
      * @param headers - map
@@ -3447,7 +3510,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Lists the details of Iceberg tables.
+     * Queries the details of Iceberg tables.
      *
      * @param request - ListIcebergTableDetailsRequest
      *
@@ -3543,7 +3606,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Lists the partitions of a data table.
+     * Retrieves the list of partitions for a data table.
      *
      * @param request - ListPartitionsRequest
      * @param headers - map
@@ -3596,7 +3659,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Lists the partitions of a data table.
+     * Retrieves the list of partitions for a data table.
      *
      * @param request - ListPartitionsRequest
      *
@@ -3618,7 +3681,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of partitions by their names.
+     * Retrieves a list of partitions by name.
      *
      * @param request - ListPartitionsByNamesRequest
      * @param headers - map
@@ -3663,7 +3726,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of partitions by their names.
+     * Retrieves a list of partitions by name.
      *
      * @param request - ListPartitionsByNamesRequest
      *
@@ -3685,7 +3748,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the permission information of a specified resource or a specified principal.
+     * Retrieves the permissions for a specified resource or principal.
      *
      * @param request - ListPermissionsRequest
      * @param headers - map
@@ -3756,7 +3819,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the permission information of a specified resource or a specified principal.
+     * Retrieves the permissions for a specified resource or principal.
      *
      * @param request - ListPermissionsRequest
      *
@@ -3776,7 +3839,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves shares.
+     * Retrieves a list of provided shares.
      *
      * @param request - ListProvidedSharesRequest
      * @param headers - map
@@ -3822,7 +3885,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves shares.
+     * Retrieves a list of provided shares.
      *
      * @param request - ListProvidedSharesRequest
      *
@@ -3841,7 +3904,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves received shares.
+     * Retrieves the list of accepted shares.
      *
      * @param request - ListReceivedSharesRequest
      * @param headers - map
@@ -3887,7 +3950,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves received shares.
+     * Retrieves the list of accepted shares.
      *
      * @param request - ListReceivedSharesRequest
      *
@@ -3906,7 +3969,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries a list of receivers.
+     * Retrieves a list of recipients.
      *
      * @param request - ListReceiversRequest
      * @param headers - map
@@ -3956,7 +4019,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries a list of receivers.
+     * Retrieves a list of recipients.
      *
      * @param request - ListReceiversRequest
      *
@@ -3975,7 +4038,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the users for a role.
+     * Retrieves the list of users for a role.
      *
      * @param request - ListRoleUsersRequest
      * @param headers - map
@@ -4025,7 +4088,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the users for a role.
+     * Retrieves the list of users for a role.
      *
      * @param request - ListRoleUsersRequest
      *
@@ -4044,7 +4107,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves roles.
+     * Retrieves a list of roles.
      *
      * @param request - ListRolesRequest
      * @param headers - map
@@ -4094,7 +4157,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves roles.
+     * Retrieves a list of roles.
      *
      * @param request - ListRolesRequest
      *
@@ -4113,7 +4176,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Gets the receivers of a share.
+     * Retrieves the list of receivers in a share.
      *
      * @param request - ListShareReceiversRequest
      * @param headers - map
@@ -4160,7 +4223,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Gets the receivers of a share.
+     * Retrieves the list of receivers in a share.
      *
      * @param request - ListShareReceiversRequest
      *
@@ -4180,7 +4243,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves shared resources.
+     * Retrieves a list of shared resources.
      *
      * @param request - ListShareResourcesRequest
      * @param headers - map
@@ -4227,7 +4290,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves shared resources.
+     * Retrieves a list of shared resources.
      *
      * @param request - ListShareResourcesRequest
      *
@@ -4247,7 +4310,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Returns a list of table snapshots.
+     * Lists the snapshots of a table.
      *
      * @param request - ListSnapshotsRequest
      * @param headers - map
@@ -4296,7 +4359,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Returns a list of table snapshots.
+     * Lists the snapshots of a table.
      *
      * @param request - ListSnapshotsRequest
      *
@@ -4318,7 +4381,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries the details of tables.
+     * Retrieves a list of table details.
      *
      * @param request - ListTableDetailsRequest
      * @param headers - map
@@ -4378,7 +4441,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Queries the details of tables.
+     * Retrieves a list of table details.
      *
      * @param request - ListTableDetailsRequest
      *
@@ -4399,7 +4462,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of tables.
+     * Retrieves a list of tables in the data lake.
      *
      * @param request - ListTablesRequest
      * @param headers - map
@@ -4451,7 +4514,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of tables.
+     * Retrieves a list of tables in the data lake.
      *
      * @param request - ListTablesRequest
      *
@@ -4472,7 +4535,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the roles assigned to a user.
+     * Retrieves a list of user roles.
      *
      * @param request - ListUserRolesRequest
      * @param headers - map
@@ -4522,7 +4585,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Retrieves the roles assigned to a user.
+     * Retrieves a list of user roles.
      *
      * @param request - ListUserRolesRequest
      *
@@ -4614,7 +4677,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Lists the details of one or more views.
+     * Retrieves a list of view details.
      *
      * @param request - ListViewDetailsRequest
      * @param headers - map
@@ -4666,7 +4729,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Lists the details of one or more views.
+     * Retrieves a list of view details.
      *
      * @param request - ListViewDetailsRequest
      *
@@ -4687,7 +4750,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Returns the names of views.
+     * Retrieves the list of view names.
      *
      * @param request - ListViewsRequest
      * @param headers - map
@@ -4739,7 +4802,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Returns the names of views.
+     * Retrieves the list of view names.
      *
      * @param request - ListViewsRequest
      *
@@ -4808,7 +4871,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Revokes a role from one or more users.
+     * Removes multiple users from a role.
      *
      * @param request - RevokeRoleFromUsersRequest
      * @param headers - map
@@ -4854,7 +4917,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Revokes a role from one or more users.
+     * Removes multiple users from a role.
      *
      * @param request - RevokeRoleFromUsersRequest
      *
@@ -5148,7 +5211,68 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates a DLF role.
+     * Updates the tenant access control settings.
+     *
+     * @param request - UpdateAccessControlSettingsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateAccessControlSettingsResponse
+     *
+     * @param UpdateAccessControlSettingsRequest $request
+     * @param string[]                           $headers
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return UpdateAccessControlSettingsResponse
+     */
+    public function updateAccessControlSettingsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->catalogVisibilityEnabled) {
+            @$body['catalogVisibilityEnabled'] = $request->catalogVisibilityEnabled;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateAccessControlSettings',
+            'version' => '2025-03-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dlf/v1/auth/access-control-settings',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return UpdateAccessControlSettingsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the tenant access control settings.
+     *
+     * @param request - UpdateAccessControlSettingsRequest
+     *
+     * @returns UpdateAccessControlSettingsResponse
+     *
+     * @param UpdateAccessControlSettingsRequest $request
+     *
+     * @return UpdateAccessControlSettingsResponse
+     */
+    public function updateAccessControlSettings($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateAccessControlSettingsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Updates a role.
      *
      * @param request - UpdateRoleRequest
      * @param headers - map
@@ -5198,7 +5322,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates a DLF role.
+     * Updates a role.
      *
      * @param request - UpdateRoleRequest
      *
@@ -5217,7 +5341,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates the users for a role.
+     * Updates role users.
      *
      * @param request - UpdateRoleUsersRequest
      * @param headers - map
@@ -5263,7 +5387,7 @@ class DlfNext extends OpenApiClient
     }
 
     /**
-     * Updates the users for a role.
+     * Updates role users.
      *
      * @param request - UpdateRoleUsersRequest
      *
