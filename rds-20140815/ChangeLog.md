@@ -1,3 +1,6 @@
+2026-12-15 Version: 14.4.2
+- Generated php 2014-08-15 for Rds.
+
 2026-12-14 Version: 14.4.1
 - Update API CreateDdrInstance: add request parameters Category.
 
