@@ -491,6 +491,8 @@ use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeDBClusterAuditLogCollector
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeDBClusterAuditLogCollectorResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeDBClusterAvailableResourcesRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeDBClusterAvailableResourcesResponse;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeDBClusterBranchesRequest;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeDBClusterBranchesResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeDBClusterConnectivityRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeDBClusterConnectivityResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\DescribeDBClusterEncryptionKeyRequest;
@@ -15924,7 +15926,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the list of PolarDB edge clusters.
+     * Queries the list of PolarDB on ENS clusters.
      *
      * @param request - DescribeAccountsZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16003,7 +16005,7 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the list of PolarDB edge clusters.
+     * Queries the list of PolarDB on ENS clusters.
      *
      * @param request - DescribeAccountsZonalRequest
      *
@@ -19008,10 +19010,10 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the download links for physical log backups.
+     * Queries the download URLs for redo log backups.
      *
      * @remarks
-     * Before you begin: Log backup is enabled for the target cluster, and the required physical logs are archived. Invoke DescribeBackupLogs to query valid physical log backup IDs, and then invoke this operation with the cluster ID and log backup ID.
+     * Before you begin: Log backup must be enabled for the target cluster, and the required physical logs must be archived. First, call DescribeBackupLogs to query valid redo log backup IDs. Then, call this operation by using the cluster ID and the redo log backup IDs.
      *
      * @param request - DescribeBackupLogDownloadLinksRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19058,10 +19060,10 @@ class Polardb extends OpenApiClient
     }
 
     /**
-     * Queries the download links for physical log backups.
+     * Queries the download URLs for redo log backups.
      *
      * @remarks
-     * Before you begin: Log backup is enabled for the target cluster, and the required physical logs are archived. Invoke DescribeBackupLogs to query valid physical log backup IDs, and then invoke this operation with the cluster ID and log backup ID.
+     * Before you begin: Log backup must be enabled for the target cluster, and the required physical logs must be archived. First, call DescribeBackupLogs to query valid redo log backup IDs. Then, call this operation by using the cluster ID and the redo log backup IDs.
      *
      * @param request - DescribeBackupLogDownloadLinksRequest
      *
@@ -20937,6 +20939,75 @@ class Polardb extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeDBClusterAvailableResourcesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the branch status and branch list of a PolarDB for MySQL cluster.
+     *
+     * @param request - DescribeDBClusterBranchesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeDBClusterBranchesResponse
+     *
+     * @param DescribeDBClusterBranchesRequest $request
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return DescribeDBClusterBranchesResponse
+     */
+    public function describeDBClusterBranchesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBClusterId) {
+            @$query['DBClusterId'] = $request->DBClusterId;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->statusOnly) {
+            @$query['StatusOnly'] = $request->statusOnly;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeDBClusterBranches',
+            'version' => '2017-08-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeDBClusterBranchesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the branch status and branch list of a PolarDB for MySQL cluster.
+     *
+     * @param request - DescribeDBClusterBranchesRequest
+     *
+     * @returns DescribeDBClusterBranchesResponse
+     *
+     * @param DescribeDBClusterBranchesRequest $request
+     *
+     * @return DescribeDBClusterBranchesResponse
+     */
+    public function describeDBClusterBranches($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeDBClusterBranchesWithOptions($request, $runtime);
     }
 
     /**
