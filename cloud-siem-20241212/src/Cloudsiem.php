@@ -16,6 +16,8 @@ use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateCopilotChatResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateCopilotChatShrinkRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateCopilotConversationRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateCopilotConversationResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataConnectorRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataConnectorResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataIngestionRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataIngestionResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateDataSetRecordRequest;
@@ -42,6 +44,8 @@ use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateResponseRuleRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateResponseRuleResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateVendorRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\CreateVendorResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\DeleteDataConnectorRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\DeleteDataConnectorResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\DeleteDataIngestionRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\DeleteDataIngestionResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\DeleteDataSetRecordRequest;
@@ -88,6 +92,10 @@ use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetCopilotTurnRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetCopilotTurnResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetDataBatchIngestionRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetDataBatchIngestionResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetDataConnectorRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetDataConnectorResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetDataIngestionRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetDataIngestionResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetDataStorageRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetDataStorageResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetDetectionStatisticRequest;
@@ -857,6 +865,123 @@ class Cloudsiem extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createCopilotConversationWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a data connector.
+     *
+     * @remarks
+     * Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+     *
+     * @param request - CreateDataConnectorRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateDataConnectorResponse
+     *
+     * @param CreateDataConnectorRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return CreateDataConnectorResponse
+     */
+    public function createDataConnectorWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->authConfigId) {
+            @$body['AuthConfigId'] = $request->authConfigId;
+        }
+
+        if (null !== $request->authConfigProduct) {
+            @$body['AuthConfigProduct'] = $request->authConfigProduct;
+        }
+
+        if (null !== $request->authConfigVendor) {
+            @$body['AuthConfigVendor'] = $request->authConfigVendor;
+        }
+
+        if (null !== $request->dataConnectorConfig) {
+            @$body['DataConnectorConfig'] = $request->dataConnectorConfig;
+        }
+
+        if (null !== $request->dataConnectorStatus) {
+            @$body['DataConnectorStatus'] = $request->dataConnectorStatus;
+        }
+
+        if (null !== $request->dataConnectorType) {
+            @$body['DataConnectorType'] = $request->dataConnectorType;
+        }
+
+        if (null !== $request->destDataSourceId) {
+            @$body['DestDataSourceId'] = $request->destDataSourceId;
+        }
+
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->logProjectName) {
+            @$body['LogProjectName'] = $request->logProjectName;
+        }
+
+        if (null !== $request->logRegionId) {
+            @$body['LogRegionId'] = $request->logRegionId;
+        }
+
+        if (null !== $request->logStoreName) {
+            @$body['LogStoreName'] = $request->logStoreName;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->roleFor) {
+            @$body['RoleFor'] = $request->roleFor;
+        }
+
+        if (null !== $request->srcDataType) {
+            @$body['SrcDataType'] = $request->srcDataType;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateDataConnector',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateDataConnectorResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a data connector.
+     *
+     * @remarks
+     * Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+     *
+     * @param request - CreateDataConnectorRequest
+     *
+     * @returns CreateDataConnectorResponse
+     *
+     * @param CreateDataConnectorRequest $request
+     *
+     * @return CreateDataConnectorResponse
+     */
+    public function createDataConnector($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createDataConnectorWithOptions($request, $runtime);
     }
 
     /**
@@ -2183,6 +2308,75 @@ class Cloudsiem extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createVendorWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates a collector.
+     *
+     * @param request - DeleteDataConnectorRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteDataConnectorResponse
+     *
+     * @param DeleteDataConnectorRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return DeleteDataConnectorResponse
+     */
+    public function deleteDataConnectorWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dataConnectorId) {
+            @$body['DataConnectorId'] = $request->dataConnectorId;
+        }
+
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->roleFor) {
+            @$body['RoleFor'] = $request->roleFor;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteDataConnector',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteDataConnectorResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates a collector.
+     *
+     * @param request - DeleteDataConnectorRequest
+     *
+     * @returns DeleteDataConnectorResponse
+     *
+     * @param DeleteDataConnectorRequest $request
+     *
+     * @return DeleteDataConnectorResponse
+     */
+    public function deleteDataConnector($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteDataConnectorWithOptions($request, $runtime);
     }
 
     /**
@@ -3978,6 +4172,160 @@ class Cloudsiem extends OpenApiClient
     }
 
     /**
+     * Retrieves the details of a data connector.
+     *
+     * @remarks
+     * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+     *
+     * @param request - GetDataConnectorRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDataConnectorResponse
+     *
+     * @param GetDataConnectorRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return GetDataConnectorResponse
+     */
+    public function getDataConnectorWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dataConnectorId) {
+            @$body['DataConnectorId'] = $request->dataConnectorId;
+        }
+
+        if (null !== $request->dataConnectorName) {
+            @$body['DataConnectorName'] = $request->dataConnectorName;
+        }
+
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->roleFor) {
+            @$body['RoleFor'] = $request->roleFor;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetDataConnector',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDataConnectorResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the details of a data connector.
+     *
+     * @remarks
+     * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+     *
+     * @param request - GetDataConnectorRequest
+     *
+     * @returns GetDataConnectorResponse
+     *
+     * @param GetDataConnectorRequest $request
+     *
+     * @return GetDataConnectorResponse
+     */
+    public function getDataConnector($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getDataConnectorWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries data ingestion details.
+     *
+     * @remarks
+     * Queries data ingestion details based on the data ingestion ID.
+     *
+     * @param request - GetDataIngestionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDataIngestionResponse
+     *
+     * @param GetDataIngestionRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return GetDataIngestionResponse
+     */
+    public function getDataIngestionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dataIngestionId) {
+            @$body['DataIngestionId'] = $request->dataIngestionId;
+        }
+
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->roleFor) {
+            @$body['RoleFor'] = $request->roleFor;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetDataIngestion',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDataIngestionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries data ingestion details.
+     *
+     * @remarks
+     * Queries data ingestion details based on the data ingestion ID.
+     *
+     * @param request - GetDataIngestionRequest
+     *
+     * @returns GetDataIngestionResponse
+     *
+     * @param GetDataIngestionRequest $request
+     *
+     * @return GetDataIngestionResponse
+     */
+    public function getDataIngestion($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getDataIngestionWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the details of user logs in Log Management.
      *
      * @remarks
@@ -5453,11 +5801,11 @@ class Cloudsiem extends OpenApiClient
     }
 
     /**
-     * Queries the list of data ingestion policies.
+     * Retrieves a list of data ingestion policies.
      *
      * @remarks
-     * Notifications are subject to frequency and time limits.
-     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+     * Notification delivery is subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
      *
      * @param tmpReq - ListDataIngestionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5538,11 +5886,11 @@ class Cloudsiem extends OpenApiClient
     }
 
     /**
-     * Queries the list of data ingestion policies.
+     * Retrieves a list of data ingestion policies.
      *
      * @remarks
-     * Notifications are subject to frequency and time limits.
-     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+     * Notification delivery is subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
      *
      * @param request - ListDataIngestionsRequest
      *
@@ -6021,7 +6369,8 @@ class Cloudsiem extends OpenApiClient
      * Retrieves a list of detection rules.
      *
      * @remarks
-     * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+     * Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
      *
      * @param tmpReq - ListDetectionRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6161,7 +6510,8 @@ class Cloudsiem extends OpenApiClient
      * Retrieves a list of detection rules.
      *
      * @remarks
-     * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+     * Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
      *
      * @param request - ListDetectionRulesRequest
      *
@@ -9700,7 +10050,7 @@ class Cloudsiem extends OpenApiClient
      * Updates a detection rule.
      *
      * @remarks
-     * The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+     * The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
      *
      * @param request - UpdateDetectionRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9890,7 +10240,7 @@ class Cloudsiem extends OpenApiClient
      * Updates a detection rule.
      *
      * @remarks
-     * The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+     * The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
      *
      * @param request - UpdateDetectionRuleRequest
      *

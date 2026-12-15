@@ -86,6 +86,11 @@ class dataIngestions extends Model
     /**
      * @var string
      */
+    public $productId;
+
+    /**
+     * @var string
+     */
     public $realtimeDataSourceId;
 
     /**
@@ -118,6 +123,7 @@ class dataIngestions extends Model
         'dataSourceId' => 'DataSourceId',
         'normalizationRuleEditable' => 'NormalizationRuleEditable',
         'normalizationRuleId' => 'NormalizationRuleId',
+        'productId' => 'ProductId',
         'realtimeDataSourceId' => 'RealtimeDataSourceId',
         'scanDataSourceId' => 'ScanDataSourceId',
         'streamJobId' => 'StreamJobId',
@@ -190,6 +196,10 @@ class dataIngestions extends Model
 
         if (null !== $this->normalizationRuleId) {
             $res['NormalizationRuleId'] = $this->normalizationRuleId;
+        }
+
+        if (null !== $this->productId) {
+            $res['ProductId'] = $this->productId;
         }
 
         if (null !== $this->realtimeDataSourceId) {
@@ -277,6 +287,10 @@ class dataIngestions extends Model
 
         if (isset($map['NormalizationRuleId'])) {
             $model->normalizationRuleId = $map['NormalizationRuleId'];
+        }
+
+        if (isset($map['ProductId'])) {
+            $model->productId = $map['ProductId'];
         }
 
         if (isset($map['RealtimeDataSourceId'])) {
