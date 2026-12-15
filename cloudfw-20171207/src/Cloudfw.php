@@ -54,6 +54,8 @@ use AlibabaCloud\SDK\Cloudfw\V20171207\Models\CreateSecurityProxyRequest;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\CreateSecurityProxyResponse;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\CreateSlsLogDispatchRequest;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\CreateSlsLogDispatchResponse;
+use AlibabaCloud\SDK\Cloudfw\V20171207\Models\CreateTlsInspectRuleRequest;
+use AlibabaCloud\SDK\Cloudfw\V20171207\Models\CreateTlsInspectRuleResponse;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\CreateTrFirewallV2Request;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\CreateTrFirewallV2Response;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\CreateTrFirewallV2RoutePolicyRequest;
@@ -113,6 +115,8 @@ use AlibabaCloud\SDK\Cloudfw\V20171207\Models\DeletePrivateDnsEndpointRequest;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\DeletePrivateDnsEndpointResponse;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\DeleteSecurityProxyRequest;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\DeleteSecurityProxyResponse;
+use AlibabaCloud\SDK\Cloudfw\V20171207\Models\DeleteTlsInspectRuleRequest;
+use AlibabaCloud\SDK\Cloudfw\V20171207\Models\DeleteTlsInspectRuleResponse;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\DeleteTrFirewallV2Request;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\DeleteTrFirewallV2Response;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\DeleteVpcFirewallCenConfigureRequest;
@@ -495,6 +499,8 @@ use AlibabaCloud\SDK\Cloudfw\V20171207\Models\ListApplicationUpdateDynamicsReque
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\ListApplicationUpdateDynamicsResponse;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\ListTlsInspectCACertificatesRequest;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\ListTlsInspectCACertificatesResponse;
+use AlibabaCloud\SDK\Cloudfw\V20171207\Models\ListTlsInspectRulesRequest;
+use AlibabaCloud\SDK\Cloudfw\V20171207\Models\ListTlsInspectRulesResponse;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\ListWebFilterRulesRequest;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\ListWebFilterRulesResponse;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\ListWebFilterTemplatesRequest;
@@ -616,6 +622,8 @@ use AlibabaCloud\SDK\Cloudfw\V20171207\Models\UpdatePostpayUserVpcStatusRequest;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\UpdatePostpayUserVpcStatusResponse;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\UpdateSecurityProxyRequest;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\UpdateSecurityProxyResponse;
+use AlibabaCloud\SDK\Cloudfw\V20171207\Models\UpdateTlsInspectRuleRequest;
+use AlibabaCloud\SDK\Cloudfw\V20171207\Models\UpdateTlsInspectRuleResponse;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\UpdateWebFilterRulesRequest;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\UpdateWebFilterRulesResponse;
 use AlibabaCloud\SDK\Cloudfw\V20171207\Models\UpdateWebFilterRulesShrinkRequest;
@@ -2725,6 +2733,123 @@ class Cloudfw extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createSlsLogDispatchWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a TLS inspection policy.
+     *
+     * @remarks
+     * For a TLS inspection policy to take effect, all the following conditions must be met:
+     * 1. A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.
+     * 2. Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.
+     * 3. The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.
+     * 4. The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+     * Requirements for the PCA certificate used for TLS inspection:
+     * - Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.
+     * - Supports the ECC encryption algorithm with a key length of 256 bits.
+     * - Does not support the SM2 encryption algorithm.
+     * - Does not support expired certificates.
+     *
+     * @param request - CreateTlsInspectRuleRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateTlsInspectRuleResponse
+     *
+     * @param CreateTlsInspectRuleRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return CreateTlsInspectRuleResponse
+     */
+    public function createTlsInspectRuleWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->caCertId) {
+            @$query['CaCertId'] = $request->caCertId;
+        }
+
+        if (null !== $request->certVerifyMode) {
+            @$query['CertVerifyMode'] = $request->certVerifyMode;
+        }
+
+        if (null !== $request->domainMatchMode) {
+            @$query['DomainMatchMode'] = $request->domainMatchMode;
+        }
+
+        if (null !== $request->domains) {
+            @$query['Domains'] = $request->domains;
+        }
+
+        if (null !== $request->excludeBuiltInDomains) {
+            @$query['ExcludeBuiltInDomains'] = $request->excludeBuiltInDomains;
+        }
+
+        if (null !== $request->handshakeFailBypassTtl) {
+            @$query['HandshakeFailBypassTtl'] = $request->handshakeFailBypassTtl;
+        }
+
+        if (null !== $request->handshakeFailPolicy) {
+            @$query['HandshakeFailPolicy'] = $request->handshakeFailPolicy;
+        }
+
+        if (null !== $request->sniVerifyMode) {
+            @$query['SniVerifyMode'] = $request->sniVerifyMode;
+        }
+
+        if (null !== $request->tlsInspectRuleDescription) {
+            @$query['TlsInspectRuleDescription'] = $request->tlsInspectRuleDescription;
+        }
+
+        if (null !== $request->tlsInspectRuleName) {
+            @$query['TlsInspectRuleName'] = $request->tlsInspectRuleName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateTlsInspectRule',
+            'version' => '2017-12-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateTlsInspectRuleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a TLS inspection policy.
+     *
+     * @remarks
+     * For a TLS inspection policy to take effect, all the following conditions must be met:
+     * 1. A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.
+     * 2. Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.
+     * 3. The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.
+     * 4. The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+     * Requirements for the PCA certificate used for TLS inspection:
+     * - Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.
+     * - Supports the ECC encryption algorithm with a key length of 256 bits.
+     * - Does not support the SM2 encryption algorithm.
+     * - Does not support expired certificates.
+     *
+     * @param request - CreateTlsInspectRuleRequest
+     *
+     * @returns CreateTlsInspectRuleResponse
+     *
+     * @param CreateTlsInspectRuleRequest $request
+     *
+     * @return CreateTlsInspectRuleResponse
+     */
+    public function createTlsInspectRule($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createTlsInspectRuleWithOptions($request, $runtime);
     }
 
     /**
@@ -4974,6 +5099,71 @@ class Cloudfw extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteSecurityProxyWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes a TLS inspection policy.
+     *
+     * @remarks
+     * - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+     * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+     *
+     * @param request - DeleteTlsInspectRuleRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteTlsInspectRuleResponse
+     *
+     * @param DeleteTlsInspectRuleRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return DeleteTlsInspectRuleResponse
+     */
+    public function deleteTlsInspectRuleWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->tlsInspectRuleId) {
+            @$query['TlsInspectRuleId'] = $request->tlsInspectRuleId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteTlsInspectRule',
+            'version' => '2017-12-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteTlsInspectRuleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a TLS inspection policy.
+     *
+     * @remarks
+     * - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+     * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+     *
+     * @param request - DeleteTlsInspectRuleRequest
+     *
+     * @returns DeleteTlsInspectRuleResponse
+     *
+     * @param DeleteTlsInspectRuleRequest $request
+     *
+     * @return DeleteTlsInspectRuleResponse
+     */
+    public function deleteTlsInspectRule($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteTlsInspectRuleWithOptions($request, $runtime);
     }
 
     /**
@@ -20277,6 +20467,95 @@ class Cloudfw extends OpenApiClient
     }
 
     /**
+     * Queries TLS inspection policies.
+     *
+     * @param request - ListTlsInspectRulesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListTlsInspectRulesResponse
+     *
+     * @param ListTlsInspectRulesRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return ListTlsInspectRulesResponse
+     */
+    public function listTlsInspectRulesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->associationStatus) {
+            @$query['AssociationStatus'] = $request->associationStatus;
+        }
+
+        if (null !== $request->currentPage) {
+            @$query['CurrentPage'] = $request->currentPage;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->source) {
+            @$query['Source'] = $request->source;
+        }
+
+        if (null !== $request->tlsInspectRuleDescription) {
+            @$query['TlsInspectRuleDescription'] = $request->tlsInspectRuleDescription;
+        }
+
+        if (null !== $request->tlsInspectRuleId) {
+            @$query['TlsInspectRuleId'] = $request->tlsInspectRuleId;
+        }
+
+        if (null !== $request->tlsInspectRuleName) {
+            @$query['TlsInspectRuleName'] = $request->tlsInspectRuleName;
+        }
+
+        if (null !== $request->tlsInspectRuleStatus) {
+            @$query['TlsInspectRuleStatus'] = $request->tlsInspectRuleStatus;
+        }
+
+        if (null !== $request->tlsInspectScopeId) {
+            @$query['TlsInspectScopeId'] = $request->tlsInspectScopeId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListTlsInspectRules',
+            'version' => '2017-12-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListTlsInspectRulesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries TLS inspection policies.
+     *
+     * @param request - ListTlsInspectRulesRequest
+     *
+     * @returns ListTlsInspectRulesResponse
+     *
+     * @param ListTlsInspectRulesRequest $request
+     *
+     * @return ListTlsInspectRulesResponse
+     */
+    public function listTlsInspectRules($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listTlsInspectRulesWithOptions($request, $runtime);
+    }
+
+    /**
      * Performs a paged query on the web filtering rules. Supports paging and exact filtering by web filtering template ID, rule ID, and rule action.
      *
      * @param request - ListWebFilterRulesRequest
@@ -22700,11 +22979,11 @@ class Cloudfw extends OpenApiClient
     }
 
     /**
-     * Modifies the ACL engine mode for a VPC firewall.
+     * Modifies the access control engine mode of a virtual private cloud (VPC) firewall.
      *
      * @remarks
-     * ## QPS limit
-     * This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.
+     * ## Rate limit
+     * The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
      *
      * @param request - ModifyVpcFirewallAclEngineModeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22751,11 +23030,11 @@ class Cloudfw extends OpenApiClient
     }
 
     /**
-     * Modifies the ACL engine mode for a VPC firewall.
+     * Modifies the access control engine mode of a virtual private cloud (VPC) firewall.
      *
      * @remarks
-     * ## QPS limit
-     * This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.
+     * ## Rate limit
+     * The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
      *
      * @param request - ModifyVpcFirewallAclEngineModeRequest
      *
@@ -25023,6 +25302,111 @@ class Cloudfw extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateSecurityProxyWithOptions($request, $runtime);
+    }
+
+    /**
+     * Modifies a TLS inspection policy.
+     *
+     * @param request - UpdateTlsInspectRuleRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateTlsInspectRuleResponse
+     *
+     * @param UpdateTlsInspectRuleRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return UpdateTlsInspectRuleResponse
+     */
+    public function updateTlsInspectRuleWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->caCertId) {
+            @$query['CaCertId'] = $request->caCertId;
+        }
+
+        if (null !== $request->certVerifyMode) {
+            @$query['CertVerifyMode'] = $request->certVerifyMode;
+        }
+
+        if (null !== $request->clearDomains) {
+            @$query['ClearDomains'] = $request->clearDomains;
+        }
+
+        if (null !== $request->domainMatchMode) {
+            @$query['DomainMatchMode'] = $request->domainMatchMode;
+        }
+
+        if (null !== $request->domains) {
+            @$query['Domains'] = $request->domains;
+        }
+
+        if (null !== $request->excludeBuiltInDomains) {
+            @$query['ExcludeBuiltInDomains'] = $request->excludeBuiltInDomains;
+        }
+
+        if (null !== $request->handshakeFailBypassTtl) {
+            @$query['HandshakeFailBypassTtl'] = $request->handshakeFailBypassTtl;
+        }
+
+        if (null !== $request->handshakeFailPolicy) {
+            @$query['HandshakeFailPolicy'] = $request->handshakeFailPolicy;
+        }
+
+        if (null !== $request->sniVerifyMode) {
+            @$query['SniVerifyMode'] = $request->sniVerifyMode;
+        }
+
+        if (null !== $request->tlsInspectRuleDescription) {
+            @$query['TlsInspectRuleDescription'] = $request->tlsInspectRuleDescription;
+        }
+
+        if (null !== $request->tlsInspectRuleId) {
+            @$query['TlsInspectRuleId'] = $request->tlsInspectRuleId;
+        }
+
+        if (null !== $request->tlsInspectRuleName) {
+            @$query['TlsInspectRuleName'] = $request->tlsInspectRuleName;
+        }
+
+        if (null !== $request->tlsInspectRuleStatus) {
+            @$query['TlsInspectRuleStatus'] = $request->tlsInspectRuleStatus;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateTlsInspectRule',
+            'version' => '2017-12-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateTlsInspectRuleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies a TLS inspection policy.
+     *
+     * @param request - UpdateTlsInspectRuleRequest
+     *
+     * @returns UpdateTlsInspectRuleResponse
+     *
+     * @param UpdateTlsInspectRuleRequest $request
+     *
+     * @return UpdateTlsInspectRuleResponse
+     */
+    public function updateTlsInspectRule($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateTlsInspectRuleWithOptions($request, $runtime);
     }
 
     /**
