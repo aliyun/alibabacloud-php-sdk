@@ -22,14 +22,23 @@ class regions extends Model
      * @var string
      */
     public $regionId;
+
+    /**
+     * @var string[]
+     */
+    public $resourceTypes;
     protected $_name = [
         'localName' => 'LocalName',
         'regionEndpoint' => 'RegionEndpoint',
         'regionId' => 'RegionId',
+        'resourceTypes' => 'ResourceTypes',
     ];
 
     public function validate()
     {
+        if (\is_array($this->resourceTypes)) {
+            Model::validateArray($this->resourceTypes);
+        }
         parent::validate();
     }
 
@@ -46,6 +55,17 @@ class regions extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceTypes) {
+            if (\is_array($this->resourceTypes)) {
+                $res['ResourceTypes'] = [];
+                $n1 = 0;
+                foreach ($this->resourceTypes as $item1) {
+                    $res['ResourceTypes'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         return $res;
@@ -69,6 +89,17 @@ class regions extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['ResourceTypes'])) {
+            if (!empty($map['ResourceTypes'])) {
+                $model->resourceTypes = [];
+                $n1 = 0;
+                foreach ($map['ResourceTypes'] as $item1) {
+                    $model->resourceTypes[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         return $model;

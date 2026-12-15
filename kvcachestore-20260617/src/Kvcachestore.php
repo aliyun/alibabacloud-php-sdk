@@ -330,7 +330,7 @@ class Kvcachestore extends OpenApiClient
     }
 
     /**
-     * Queries the regions where KVCacheStore is available.
+     * Queries the regions where KVCacheStore is enabled.
      *
      * @param request - DescribeRegionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -348,6 +348,10 @@ class Kvcachestore extends OpenApiClient
         $query = [];
         if (null !== $request->regionId) {
             @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceType) {
+            @$query['ResourceType'] = $request->resourceType;
         }
 
         $req = new OpenApiRequest([
@@ -369,7 +373,7 @@ class Kvcachestore extends OpenApiClient
     }
 
     /**
-     * Queries the regions where KVCacheStore is available.
+     * Queries the regions where KVCacheStore is enabled.
      *
      * @param request - DescribeRegionsRequest
      *
@@ -405,6 +409,10 @@ class Kvcachestore extends OpenApiClient
         $query = [];
         if (null !== $request->regionId) {
             @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceType) {
+            @$query['ResourceType'] = $request->resourceType;
         }
 
         $req = new OpenApiRequest([

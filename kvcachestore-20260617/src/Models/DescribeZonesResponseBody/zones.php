@@ -14,16 +14,25 @@ class zones extends Model
     public $localName;
 
     /**
+     * @var string[]
+     */
+    public $resourceTypes;
+
+    /**
      * @var string
      */
     public $zoneId;
     protected $_name = [
         'localName' => 'LocalName',
+        'resourceTypes' => 'ResourceTypes',
         'zoneId' => 'ZoneId',
     ];
 
     public function validate()
     {
+        if (\is_array($this->resourceTypes)) {
+            Model::validateArray($this->resourceTypes);
+        }
         parent::validate();
     }
 
@@ -32,6 +41,17 @@ class zones extends Model
         $res = [];
         if (null !== $this->localName) {
             $res['LocalName'] = $this->localName;
+        }
+
+        if (null !== $this->resourceTypes) {
+            if (\is_array($this->resourceTypes)) {
+                $res['ResourceTypes'] = [];
+                $n1 = 0;
+                foreach ($this->resourceTypes as $item1) {
+                    $res['ResourceTypes'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->zoneId) {
@@ -51,6 +71,17 @@ class zones extends Model
         $model = new self();
         if (isset($map['LocalName'])) {
             $model->localName = $map['LocalName'];
+        }
+
+        if (isset($map['ResourceTypes'])) {
+            if (!empty($map['ResourceTypes'])) {
+                $model->resourceTypes = [];
+                $n1 = 0;
+                foreach ($map['ResourceTypes'] as $item1) {
+                    $model->resourceTypes[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['ZoneId'])) {

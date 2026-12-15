@@ -12,8 +12,14 @@ class DescribeZonesRequest extends Model
      * @var string
      */
     public $regionId;
+
+    /**
+     * @var string
+     */
+    public $resourceType;
     protected $_name = [
         'regionId' => 'RegionId',
+        'resourceType' => 'ResourceType',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DescribeZonesRequest extends Model
         $res = [];
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceType) {
+            $res['ResourceType'] = $this->resourceType;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DescribeZonesRequest extends Model
         $model = new self();
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['ResourceType'])) {
+            $model->resourceType = $map['ResourceType'];
         }
 
         return $model;
