@@ -31,6 +31,11 @@ class GetSkillResponseBody extends Model
     /**
      * @var string
      */
+    public $displayName;
+
+    /**
+     * @var string
+     */
     public $downloadUrl;
 
     /**
@@ -87,6 +92,7 @@ class GetSkillResponseBody extends Model
         'canModify' => 'CanModify',
         'createdAt' => 'CreatedAt',
         'description' => 'Description',
+        'displayName' => 'DisplayName',
         'downloadUrl' => 'DownloadUrl',
         'downloadUrlNetwork' => 'DownloadUrlNetwork',
         'iconUrl' => 'IconUrl',
@@ -122,6 +128,10 @@ class GetSkillResponseBody extends Model
 
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->displayName) {
+            $res['DisplayName'] = $this->displayName;
         }
 
         if (null !== $this->downloadUrl) {
@@ -193,6 +203,10 @@ class GetSkillResponseBody extends Model
 
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['DisplayName'])) {
+            $model->displayName = $map['DisplayName'];
         }
 
         if (isset($map['DownloadUrl'])) {

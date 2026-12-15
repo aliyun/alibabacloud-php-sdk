@@ -14,6 +14,11 @@ class CreateSkillRequest extends Model
     public $description;
 
     /**
+     * @var string
+     */
+    public $displayName;
+
+    /**
      * @var mixed
      */
     public $metadata;
@@ -29,6 +34,7 @@ class CreateSkillRequest extends Model
     public $visibility;
     protected $_name = [
         'description' => 'Description',
+        'displayName' => 'DisplayName',
         'metadata' => 'Metadata',
         'name' => 'Name',
         'visibility' => 'Visibility',
@@ -44,6 +50,10 @@ class CreateSkillRequest extends Model
         $res = [];
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->displayName) {
+            $res['DisplayName'] = $this->displayName;
         }
 
         if (null !== $this->metadata) {
@@ -71,6 +81,10 @@ class CreateSkillRequest extends Model
         $model = new self();
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['DisplayName'])) {
+            $model->displayName = $map['DisplayName'];
         }
 
         if (isset($map['Metadata'])) {

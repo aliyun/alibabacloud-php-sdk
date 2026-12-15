@@ -14,6 +14,11 @@ class UpdateSkillRequest extends Model
     public $description;
 
     /**
+     * @var string
+     */
+    public $displayName;
+
+    /**
      * @var int
      */
     public $expectedVersion;
@@ -34,6 +39,7 @@ class UpdateSkillRequest extends Model
     public $visibility;
     protected $_name = [
         'description' => 'Description',
+        'displayName' => 'DisplayName',
         'expectedVersion' => 'ExpectedVersion',
         'metadata' => 'Metadata',
         'name' => 'Name',
@@ -50,6 +56,10 @@ class UpdateSkillRequest extends Model
         $res = [];
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->displayName) {
+            $res['DisplayName'] = $this->displayName;
         }
 
         if (null !== $this->expectedVersion) {
@@ -81,6 +91,10 @@ class UpdateSkillRequest extends Model
         $model = new self();
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['DisplayName'])) {
+            $model->displayName = $map['DisplayName'];
         }
 
         if (isset($map['ExpectedVersion'])) {
