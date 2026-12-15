@@ -11,8 +11,14 @@ class DescribeImageCriteriaRequest extends Model
     /**
      * @var string
      */
+    public $criteriaScene;
+
+    /**
+     * @var string
+     */
     public $value;
     protected $_name = [
+        'criteriaScene' => 'CriteriaScene',
         'value' => 'Value',
     ];
 
@@ -24,6 +30,10 @@ class DescribeImageCriteriaRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->criteriaScene) {
+            $res['CriteriaScene'] = $this->criteriaScene;
+        }
+
         if (null !== $this->value) {
             $res['Value'] = $this->value;
         }
@@ -39,6 +49,10 @@ class DescribeImageCriteriaRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['CriteriaScene'])) {
+            $model->criteriaScene = $map['CriteriaScene'];
+        }
+
         if (isset($map['Value'])) {
             $model->value = $map['Value'];
         }

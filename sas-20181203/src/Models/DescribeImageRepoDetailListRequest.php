@@ -27,11 +27,23 @@ class DescribeImageRepoDetailListRequest extends Model
      * @var int
      */
     public $pageSize;
+
+    /**
+     * @var string
+     */
+    public $sortField;
+
+    /**
+     * @var string
+     */
+    public $sortOrder;
     protected $_name = [
         'criteria' => 'Criteria',
         'currentPage' => 'CurrentPage',
         'logicalExp' => 'LogicalExp',
         'pageSize' => 'PageSize',
+        'sortField' => 'SortField',
+        'sortOrder' => 'SortOrder',
     ];
 
     public function validate()
@@ -56,6 +68,14 @@ class DescribeImageRepoDetailListRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->sortField) {
+            $res['SortField'] = $this->sortField;
+        }
+
+        if (null !== $this->sortOrder) {
+            $res['SortOrder'] = $this->sortOrder;
         }
 
         return $res;
@@ -83,6 +103,14 @@ class DescribeImageRepoDetailListRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['SortField'])) {
+            $model->sortField = $map['SortField'];
+        }
+
+        if (isset($map['SortOrder'])) {
+            $model->sortOrder = $map['SortOrder'];
         }
 
         return $model;

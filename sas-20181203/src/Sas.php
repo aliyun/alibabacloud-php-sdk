@@ -24026,7 +24026,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the image search criteria.
+     * Retrieves image search criteria.
      *
      * @param request - DescribeImageCriteriaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24042,6 +24042,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->criteriaScene) {
+            @$query['CriteriaScene'] = $request->criteriaScene;
+        }
+
         if (null !== $request->value) {
             @$query['Value'] = $request->value;
         }
@@ -24065,7 +24069,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the image search criteria.
+     * Retrieves image search criteria.
      *
      * @param request - DescribeImageCriteriaRequest
      *
@@ -24569,7 +24573,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of images.
+     * Queries the list of images.
      *
      * @param request - DescribeImageInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24605,6 +24609,14 @@ class Sas extends OpenApiClient
             @$query['Scanned'] = $request->scanned;
         }
 
+        if (null !== $request->sortField) {
+            @$query['SortField'] = $request->sortField;
+        }
+
+        if (null !== $request->sortOrder) {
+            @$query['SortOrder'] = $request->sortOrder;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -24624,7 +24636,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of images.
+     * Queries the list of images.
      *
      * @param request - DescribeImageInstancesRequest
      *
@@ -25095,6 +25107,14 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->sortField) {
+            @$query['SortField'] = $request->sortField;
+        }
+
+        if (null !== $request->sortOrder) {
+            @$query['SortOrder'] = $request->sortOrder;
         }
 
         $req = new OpenApiRequest([
@@ -41277,7 +41297,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the grayscale status of console feature modules.
+     * Retrieves the canary release status of console feature modules.
      *
      * @param request - GetConsoleFuncGrayStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -41301,6 +41321,10 @@ class Sas extends OpenApiClient
             @$query['Lang'] = $request->lang;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -41320,7 +41344,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the grayscale status of console feature modules.
+     * Retrieves the canary release status of console feature modules.
      *
      * @param request - GetConsoleFuncGrayStatusRequest
      *
@@ -54246,7 +54270,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Query plugin information of an asset.
+     * Queries the plug-in information of an asset.
      *
      * @param tmpReq - ListPluginForUuidRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -54295,7 +54319,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Query plugin information of an asset.
+     * Queries the plug-in information of an asset.
      *
      * @param request - ListPluginForUuidRequest
      *

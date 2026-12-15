@@ -32,12 +32,24 @@ class DescribeImageInstancesRequest extends Model
      * @var bool
      */
     public $scanned;
+
+    /**
+     * @var string
+     */
+    public $sortField;
+
+    /**
+     * @var string
+     */
+    public $sortOrder;
     protected $_name = [
         'criteria' => 'Criteria',
         'currentPage' => 'CurrentPage',
         'logicalExp' => 'LogicalExp',
         'pageSize' => 'PageSize',
         'scanned' => 'Scanned',
+        'sortField' => 'SortField',
+        'sortOrder' => 'SortOrder',
     ];
 
     public function validate()
@@ -66,6 +78,14 @@ class DescribeImageInstancesRequest extends Model
 
         if (null !== $this->scanned) {
             $res['Scanned'] = $this->scanned;
+        }
+
+        if (null !== $this->sortField) {
+            $res['SortField'] = $this->sortField;
+        }
+
+        if (null !== $this->sortOrder) {
+            $res['SortOrder'] = $this->sortOrder;
         }
 
         return $res;
@@ -97,6 +117,14 @@ class DescribeImageInstancesRequest extends Model
 
         if (isset($map['Scanned'])) {
             $model->scanned = $map['Scanned'];
+        }
+
+        if (isset($map['SortField'])) {
+            $model->sortField = $map['SortField'];
+        }
+
+        if (isset($map['SortOrder'])) {
+            $model->sortOrder = $map['SortOrder'];
         }
 
         return $model;

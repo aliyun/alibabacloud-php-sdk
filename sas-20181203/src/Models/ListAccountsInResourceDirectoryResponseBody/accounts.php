@@ -76,6 +76,11 @@ class accounts extends Model
     /**
      * @var string
      */
+    public $postPaidInstanceId;
+
+    /**
+     * @var string
+     */
     public $postPayModuleSwitch;
 
     /**
@@ -101,6 +106,7 @@ class accounts extends Model
         'isSiemControlAccount' => 'IsSiemControlAccount',
         'isSiemDaAccount' => 'IsSiemDaAccount',
         'postBasicService' => 'PostBasicService',
+        'postPaidInstanceId' => 'PostPaidInstanceId',
         'postPayModuleSwitch' => 'PostPayModuleSwitch',
         'saleInstance' => 'SaleInstance',
         'sasVersion' => 'SasVersion',
@@ -164,6 +170,10 @@ class accounts extends Model
 
         if (null !== $this->postBasicService) {
             $res['PostBasicService'] = $this->postBasicService;
+        }
+
+        if (null !== $this->postPaidInstanceId) {
+            $res['PostPaidInstanceId'] = $this->postPaidInstanceId;
         }
 
         if (null !== $this->postPayModuleSwitch) {
@@ -239,6 +249,10 @@ class accounts extends Model
 
         if (isset($map['PostBasicService'])) {
             $model->postBasicService = $map['PostBasicService'];
+        }
+
+        if (isset($map['PostPaidInstanceId'])) {
+            $model->postPaidInstanceId = $map['PostPaidInstanceId'];
         }
 
         if (isset($map['PostPayModuleSwitch'])) {

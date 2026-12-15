@@ -74,6 +74,11 @@ class imageInstanceList extends Model
     public $lastScanTime;
 
     /**
+     * @var int
+     */
+    public $lastSuccessfulScanTime;
+
+    /**
      * @var string
      */
     public $regionId;
@@ -166,6 +171,7 @@ class imageInstanceList extends Model
         'imageUpdate' => 'ImageUpdate',
         'instanceId' => 'InstanceId',
         'lastScanTime' => 'LastScanTime',
+        'lastSuccessfulScanTime' => 'LastSuccessfulScanTime',
         'regionId' => 'RegionId',
         'registryType' => 'RegistryType',
         'repoId' => 'RepoId',
@@ -242,6 +248,10 @@ class imageInstanceList extends Model
 
         if (null !== $this->lastScanTime) {
             $res['LastScanTime'] = $this->lastScanTime;
+        }
+
+        if (null !== $this->lastSuccessfulScanTime) {
+            $res['LastSuccessfulScanTime'] = $this->lastSuccessfulScanTime;
         }
 
         if (null !== $this->regionId) {
@@ -369,6 +379,10 @@ class imageInstanceList extends Model
 
         if (isset($map['LastScanTime'])) {
             $model->lastScanTime = $map['LastScanTime'];
+        }
+
+        if (isset($map['LastSuccessfulScanTime'])) {
+            $model->lastSuccessfulScanTime = $map['LastSuccessfulScanTime'];
         }
 
         if (isset($map['RegionId'])) {

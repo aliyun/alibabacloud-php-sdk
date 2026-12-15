@@ -15,6 +15,11 @@ class aegisUuidTargetPluginConfigList extends Model
     public $aegisSuspiciousConfigList;
 
     /**
+     * @var int
+     */
+    public $isEbpf;
+
+    /**
      * @var string
      */
     public $pluginInstallCode;
@@ -40,6 +45,7 @@ class aegisUuidTargetPluginConfigList extends Model
     public $pluginVersion;
     protected $_name = [
         'aegisSuspiciousConfigList' => 'AegisSuspiciousConfigList',
+        'isEbpf' => 'IsEbpf',
         'pluginInstallCode' => 'PluginInstallCode',
         'pluginName' => 'PluginName',
         'pluginOnlineInstalled' => 'PluginOnlineInstalled',
@@ -67,6 +73,10 @@ class aegisUuidTargetPluginConfigList extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->isEbpf) {
+            $res['IsEbpf'] = $this->isEbpf;
         }
 
         if (null !== $this->pluginInstallCode) {
@@ -109,6 +119,10 @@ class aegisUuidTargetPluginConfigList extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['IsEbpf'])) {
+            $model->isEbpf = $map['IsEbpf'];
         }
 
         if (isset($map['PluginInstallCode'])) {
