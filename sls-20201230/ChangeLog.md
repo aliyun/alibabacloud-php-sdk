@@ -1,3 +1,6 @@
+2026-12-15 Version: 4.11.1
+- Generated php 2020-12-30 for Sls.
+
 2026-12-15 Version: 4.11.0
 - Support API CreateApiKey.
 - Support API CreateChat.
