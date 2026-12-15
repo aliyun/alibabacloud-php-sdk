@@ -9,16 +9,34 @@ use AlibabaCloud\Dara\Model;
 class data extends Model
 {
     /**
+     * @var string
+     */
+    public $cgroup;
+
+    /**
      * @var string[]
      */
     public $columns;
+
+    /**
+     * @var string
+     */
+    public $podScope;
+
+    /**
+     * @var string
+     */
+    public $table;
 
     /**
      * @var string[][]
      */
     public $values;
     protected $_name = [
+        'cgroup' => 'cgroup',
         'columns' => 'columns',
+        'podScope' => 'podScope',
+        'table' => 'table',
         'values' => 'values',
     ];
 
@@ -36,6 +54,10 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->cgroup) {
+            $res['cgroup'] = $this->cgroup;
+        }
+
         if (null !== $this->columns) {
             if (\is_array($this->columns)) {
                 $res['columns'] = [];
@@ -45,6 +67,14 @@ class data extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->podScope) {
+            $res['podScope'] = $this->podScope;
+        }
+
+        if (null !== $this->table) {
+            $res['table'] = $this->table;
         }
 
         if (null !== $this->values) {
@@ -76,6 +106,10 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['cgroup'])) {
+            $model->cgroup = $map['cgroup'];
+        }
+
         if (isset($map['columns'])) {
             if (!empty($map['columns'])) {
                 $model->columns = [];
@@ -85,6 +119,14 @@ class data extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['podScope'])) {
+            $model->podScope = $map['podScope'];
+        }
+
+        if (isset($map['table'])) {
+            $model->table = $map['table'];
         }
 
         if (isset($map['values'])) {
