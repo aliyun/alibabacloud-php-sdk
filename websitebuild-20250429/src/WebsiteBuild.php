@@ -51,6 +51,8 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppPluginRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppPluginResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppTokenServiceRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppTokenServiceResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateDesignLoginTicketForPartnerRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateDesignLoginTicketForPartnerResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateDistributionRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateDistributionResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateDistributionShrinkRequest;
@@ -146,6 +148,8 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppSeoStatusRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppSeoStatusResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppSeoTrendsRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppSeoTrendsResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppServiceForPartnerRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppServiceForPartnerResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppSitemapRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppSitemapResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppSupabaseAuthConfigRequest;
@@ -157,6 +161,8 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppSupabaseSecretsResponse
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppTemplateRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppTemplateResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppTokenServiceResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppWebsiteRequirementAnalysisForPartnerRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppWebsiteRequirementAnalysisForPartnerResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppWorkspaceDirectoryRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppWorkspaceDirectoryResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetCreateLogoTaskRequest;
@@ -2318,6 +2324,75 @@ class WebsiteBuild extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createAppTokenServiceWithOptions($request, $runtime);
+    }
+
+    /**
+     * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+     *
+     * @param request - CreateDesignLoginTicketForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateDesignLoginTicketForPartnerResponse
+     *
+     * @param CreateDesignLoginTicketForPartnerRequest $request
+     * @param RuntimeOptions                           $runtime
+     *
+     * @return CreateDesignLoginTicketForPartnerResponse
+     */
+    public function createDesignLoginTicketForPartnerWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->deliveryFlowId) {
+            @$query['DeliveryFlowId'] = $request->deliveryFlowId;
+        }
+
+        if (null !== $request->designerId) {
+            @$query['DesignerId'] = $request->designerId;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->serviceBizId) {
+            @$query['ServiceBizId'] = $request->serviceBizId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateDesignLoginTicketForPartner',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateDesignLoginTicketForPartnerResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+     *
+     * @param request - CreateDesignLoginTicketForPartnerRequest
+     *
+     * @returns CreateDesignLoginTicketForPartnerResponse
+     *
+     * @param CreateDesignLoginTicketForPartnerRequest $request
+     *
+     * @return CreateDesignLoginTicketForPartnerResponse
+     */
+    public function createDesignLoginTicketForPartner($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createDesignLoginTicketForPartnerWithOptions($request, $runtime);
     }
 
     /**
@@ -4591,10 +4666,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries the application instance information.
+     * Queries application instance information.
      *
      * @remarks
-     * Queries the application instance information.
+     * Queries application instance information.
      *
      * @param request - GetAppInstanceForAdminRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4637,10 +4712,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries the application instance information.
+     * Queries application instance information.
      *
      * @remarks
-     * Queries the application instance information.
+     * Queries application instance information.
      *
      * @param request - GetAppInstanceForAdminRequest
      *
@@ -4661,7 +4736,7 @@ class WebsiteBuild extends OpenApiClient
      * Queries the details of an instance.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plug-in.
+     * Retrieves the configuration information of the code generation plugin.
      *
      * @param request - GetAppInstanceForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4703,7 +4778,7 @@ class WebsiteBuild extends OpenApiClient
      * Queries the details of an instance.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plug-in.
+     * Retrieves the configuration information of the code generation plugin.
      *
      * @param request - GetAppInstanceForPartnerRequest
      *
@@ -5417,6 +5492,67 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
+     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+     *
+     * @param request - GetAppServiceForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAppServiceForPartnerResponse
+     *
+     * @param GetAppServiceForPartnerRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return GetAppServiceForPartnerResponse
+     */
+    public function getAppServiceForPartnerWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAppServiceForPartner',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAppServiceForPartnerResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+     *
+     * @param request - GetAppServiceForPartnerRequest
+     *
+     * @returns GetAppServiceForPartnerResponse
+     *
+     * @param GetAppServiceForPartnerRequest $request
+     *
+     * @return GetAppServiceForPartnerResponse
+     */
+    public function getAppServiceForPartner($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getAppServiceForPartnerWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves the sitemap.
      *
      * @remarks
@@ -5794,6 +5930,63 @@ class WebsiteBuild extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getAppTokenServiceWithOptions($runtime);
+    }
+
+    /**
+     * Queries the website requirement analysis details.
+     *
+     * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAppWebsiteRequirementAnalysisForPartnerResponse
+     *
+     * @param GetAppWebsiteRequirementAnalysisForPartnerRequest $request
+     * @param RuntimeOptions                                    $runtime
+     *
+     * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+     */
+    public function getAppWebsiteRequirementAnalysisForPartnerWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAppWebsiteRequirementAnalysisForPartner',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAppWebsiteRequirementAnalysisForPartnerResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the website requirement analysis details.
+     *
+     * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
+     *
+     * @returns GetAppWebsiteRequirementAnalysisForPartnerResponse
+     *
+     * @param GetAppWebsiteRequirementAnalysisForPartnerRequest $request
+     *
+     * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+     */
+    public function getAppWebsiteRequirementAnalysisForPartner($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getAppWebsiteRequirementAnalysisForPartnerWithOptions($request, $runtime);
     }
 
     /**
@@ -7619,7 +7812,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries application instances.
+     * Queries a list of application instances.
      *
      * @param tmpReq - ListAppInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7728,7 +7921,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries application instances.
+     * Queries a list of application instances.
      *
      * @param request - ListAppInstancesRequest
      *

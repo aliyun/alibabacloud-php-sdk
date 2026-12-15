@@ -16,6 +16,11 @@ class AppServiceProfile extends Model
     /**
      * @var string
      */
+    public $designDeliveryVersion;
+
+    /**
+     * @var string
+     */
     public $designType;
 
     /**
@@ -44,6 +49,7 @@ class AppServiceProfile extends Model
     public $serviceSpecText;
     protected $_name = [
         'bizId' => 'BizId',
+        'designDeliveryVersion' => 'DesignDeliveryVersion',
         'designType' => 'DesignType',
         'designTypeText' => 'DesignTypeText',
         'instanceId' => 'InstanceId',
@@ -62,6 +68,10 @@ class AppServiceProfile extends Model
         $res = [];
         if (null !== $this->bizId) {
             $res['BizId'] = $this->bizId;
+        }
+
+        if (null !== $this->designDeliveryVersion) {
+            $res['DesignDeliveryVersion'] = $this->designDeliveryVersion;
         }
 
         if (null !== $this->designType) {
@@ -101,6 +111,10 @@ class AppServiceProfile extends Model
         $model = new self();
         if (isset($map['BizId'])) {
             $model->bizId = $map['BizId'];
+        }
+
+        if (isset($map['DesignDeliveryVersion'])) {
+            $model->designDeliveryVersion = $map['DesignDeliveryVersion'];
         }
 
         if (isset($map['DesignType'])) {

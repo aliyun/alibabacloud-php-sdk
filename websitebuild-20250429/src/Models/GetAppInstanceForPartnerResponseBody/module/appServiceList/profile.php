@@ -16,6 +16,11 @@ class profile extends Model
     /**
      * @var string
      */
+    public $designDeliveryVersion;
+
+    /**
+     * @var string
+     */
     public $designType;
 
     /**
@@ -64,6 +69,7 @@ class profile extends Model
     public $upgradeStatus;
     protected $_name = [
         'bizId' => 'BizId',
+        'designDeliveryVersion' => 'DesignDeliveryVersion',
         'designType' => 'DesignType',
         'designTypeText' => 'DesignTypeText',
         'gmtCreate' => 'GmtCreate',
@@ -86,6 +92,10 @@ class profile extends Model
         $res = [];
         if (null !== $this->bizId) {
             $res['BizId'] = $this->bizId;
+        }
+
+        if (null !== $this->designDeliveryVersion) {
+            $res['DesignDeliveryVersion'] = $this->designDeliveryVersion;
         }
 
         if (null !== $this->designType) {
@@ -141,6 +151,10 @@ class profile extends Model
         $model = new self();
         if (isset($map['BizId'])) {
             $model->bizId = $map['BizId'];
+        }
+
+        if (isset($map['DesignDeliveryVersion'])) {
+            $model->designDeliveryVersion = $map['DesignDeliveryVersion'];
         }
 
         if (isset($map['DesignType'])) {
