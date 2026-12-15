@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Sls\V20201230\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateMetricStoreRequest\encryptConf;
 
 class UpdateMetricStoreRequest extends Model
 {
@@ -17,6 +18,11 @@ class UpdateMetricStoreRequest extends Model
      * @var bool
      */
     public $autoSplit;
+
+    /**
+     * @var encryptConf
+     */
+    public $encryptConf;
 
     /**
      * @var int
@@ -50,6 +56,7 @@ class UpdateMetricStoreRequest extends Model
     protected $_name = [
         'appendMeta' => 'appendMeta',
         'autoSplit' => 'autoSplit',
+        'encryptConf' => 'encryptConf',
         'hotTtl' => 'hot_ttl',
         'infrequentAccessTTL' => 'infrequentAccessTTL',
         'maxSplitShard' => 'maxSplitShard',
@@ -60,6 +67,9 @@ class UpdateMetricStoreRequest extends Model
 
     public function validate()
     {
+        if (null !== $this->encryptConf) {
+            $this->encryptConf->validate();
+        }
         if (null !== $this->shardingPolicy) {
             $this->shardingPolicy->validate();
         }
@@ -75,6 +85,10 @@ class UpdateMetricStoreRequest extends Model
 
         if (null !== $this->autoSplit) {
             $res['autoSplit'] = $this->autoSplit;
+        }
+
+        if (null !== $this->encryptConf) {
+            $res['encryptConf'] = null !== $this->encryptConf ? $this->encryptConf->toArray($noStream) : $this->encryptConf;
         }
 
         if (null !== $this->hotTtl) {
@@ -118,6 +132,10 @@ class UpdateMetricStoreRequest extends Model
 
         if (isset($map['autoSplit'])) {
             $model->autoSplit = $map['autoSplit'];
+        }
+
+        if (isset($map['encryptConf'])) {
+            $model->encryptConf = encryptConf::fromMap($map['encryptConf']);
         }
 
         if (isset($map['hot_ttl'])) {

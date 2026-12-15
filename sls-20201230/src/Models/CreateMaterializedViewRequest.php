@@ -31,6 +31,11 @@ class CreateMaterializedViewRequest extends Model
     /**
      * @var int
      */
+    public $shardCount;
+
+    /**
+     * @var int
+     */
     public $startTime;
 
     /**
@@ -42,6 +47,7 @@ class CreateMaterializedViewRequest extends Model
         'logstore' => 'logstore',
         'name' => 'name',
         'originalSql' => 'originalSql',
+        'shardCount' => 'shardCount',
         'startTime' => 'startTime',
         'ttl' => 'ttl',
     ];
@@ -68,6 +74,10 @@ class CreateMaterializedViewRequest extends Model
 
         if (null !== $this->originalSql) {
             $res['originalSql'] = $this->originalSql;
+        }
+
+        if (null !== $this->shardCount) {
+            $res['shardCount'] = $this->shardCount;
         }
 
         if (null !== $this->startTime) {
@@ -103,6 +113,10 @@ class CreateMaterializedViewRequest extends Model
 
         if (isset($map['originalSql'])) {
             $model->originalSql = $map['originalSql'];
+        }
+
+        if (isset($map['shardCount'])) {
+            $model->shardCount = $map['shardCount'];
         }
 
         if (isset($map['startTime'])) {

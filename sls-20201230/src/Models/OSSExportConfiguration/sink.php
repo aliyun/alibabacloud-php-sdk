@@ -49,9 +49,19 @@ class sink extends Model
     public $delaySeconds;
 
     /**
+     * @var bool
+     */
+    public $enableDynamicPartition;
+
+    /**
      * @var string
      */
     public $endpoint;
+
+    /**
+     * @var string
+     */
+    public $errorOutputPrefix;
 
     /**
      * @var string
@@ -91,7 +101,9 @@ class sink extends Model
         'contentType' => 'contentType',
         'delaySec' => 'delaySec',
         'delaySeconds' => 'delaySeconds',
+        'enableDynamicPartition' => 'enableDynamicPartition',
         'endpoint' => 'endpoint',
+        'errorOutputPrefix' => 'errorOutputPrefix',
         'pathFormat' => 'pathFormat',
         'pathFormatType' => 'pathFormatType',
         'prefix' => 'prefix',
@@ -148,8 +160,16 @@ class sink extends Model
             $res['delaySeconds'] = $this->delaySeconds;
         }
 
+        if (null !== $this->enableDynamicPartition) {
+            $res['enableDynamicPartition'] = $this->enableDynamicPartition;
+        }
+
         if (null !== $this->endpoint) {
             $res['endpoint'] = $this->endpoint;
+        }
+
+        if (null !== $this->errorOutputPrefix) {
+            $res['errorOutputPrefix'] = $this->errorOutputPrefix;
         }
 
         if (null !== $this->pathFormat) {
@@ -224,8 +244,16 @@ class sink extends Model
             $model->delaySeconds = $map['delaySeconds'];
         }
 
+        if (isset($map['enableDynamicPartition'])) {
+            $model->enableDynamicPartition = $map['enableDynamicPartition'];
+        }
+
         if (isset($map['endpoint'])) {
             $model->endpoint = $map['endpoint'];
+        }
+
+        if (isset($map['errorOutputPrefix'])) {
+            $model->errorOutputPrefix = $map['errorOutputPrefix'];
         }
 
         if (isset($map['pathFormat'])) {

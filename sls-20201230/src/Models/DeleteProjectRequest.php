@@ -12,8 +12,14 @@ class DeleteProjectRequest extends Model
      * @var bool
      */
     public $forceDelete;
+
+    /**
+     * @var bool
+     */
+    public $moveToRecycleBin;
     protected $_name = [
         'forceDelete' => 'forceDelete',
+        'moveToRecycleBin' => 'moveToRecycleBin',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DeleteProjectRequest extends Model
         $res = [];
         if (null !== $this->forceDelete) {
             $res['forceDelete'] = $this->forceDelete;
+        }
+
+        if (null !== $this->moveToRecycleBin) {
+            $res['moveToRecycleBin'] = $this->moveToRecycleBin;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DeleteProjectRequest extends Model
         $model = new self();
         if (isset($map['forceDelete'])) {
             $model->forceDelete = $map['forceDelete'];
+        }
+
+        if (isset($map['moveToRecycleBin'])) {
+            $model->moveToRecycleBin = $map['moveToRecycleBin'];
         }
 
         return $model;

@@ -19,7 +19,7 @@ class GetLogsResponse extends Model
     public $statusCode;
 
     /**
-     * @var mixed[][]
+     * @var GetLogsResponseBody
      */
     public $body;
     protected $_name = [
@@ -33,8 +33,8 @@ class GetLogsResponse extends Model
         if (\is_array($this->headers)) {
             Model::validateArray($this->headers);
         }
-        if (\is_array($this->body)) {
-            Model::validateArray($this->body);
+        if (null !== $this->body) {
+            $this->body->validate();
         }
         parent::validate();
     }
@@ -56,19 +56,7 @@ class GetLogsResponse extends Model
         }
 
         if (null !== $this->body) {
-            if (\is_array($this->body)) {
-                $res['body'] = [];
-                $n1 = 0;
-                foreach ($this->body as $item1) {
-                    if (\is_array($item1)) {
-                        $res['body'][$n1] = [];
-                        foreach ($item1 as $key2 => $value2) {
-                            $res['body'][$n1][$key2] = $value2;
-                        }
-                    }
-                    ++$n1;
-                }
-            }
+            $res['body'] = null !== $this->body ? $this->body->toArray($noStream) : $this->body;
         }
 
         return $res;
@@ -96,19 +84,7 @@ class GetLogsResponse extends Model
         }
 
         if (isset($map['body'])) {
-            if (!empty($map['body'])) {
-                $model->body = [];
-                $n1 = 0;
-                foreach ($map['body'] as $item1) {
-                    if (!empty($item1)) {
-                        $model->body[$n1] = [];
-                        foreach ($item1 as $key2 => $value2) {
-                            $model->body[$n1][$key2] = $value2;
-                        }
-                    }
-                    ++$n1;
-                }
-            }
+            $model->body = GetLogsResponseBody::fromMap($map['body']);
         }
 
         return $model;

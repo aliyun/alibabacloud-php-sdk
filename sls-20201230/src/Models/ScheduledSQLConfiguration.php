@@ -102,6 +102,11 @@ class ScheduledSQLConfiguration extends Model
      * @var string
      */
     public $toTimeExpr;
+
+    /**
+     * @var bool
+     */
+    public $usingExactlyOnce;
     protected $_name = [
         'dataFormat' => 'dataFormat',
         'destEndpoint' => 'destEndpoint',
@@ -122,6 +127,7 @@ class ScheduledSQLConfiguration extends Model
         'sqlType' => 'sqlType',
         'toTime' => 'toTime',
         'toTimeExpr' => 'toTimeExpr',
+        'usingExactlyOnce' => 'usingExactlyOnce',
     ];
 
     public function validate()
@@ -216,6 +222,10 @@ class ScheduledSQLConfiguration extends Model
             $res['toTimeExpr'] = $this->toTimeExpr;
         }
 
+        if (null !== $this->usingExactlyOnce) {
+            $res['usingExactlyOnce'] = $this->usingExactlyOnce;
+        }
+
         return $res;
     }
 
@@ -306,6 +316,10 @@ class ScheduledSQLConfiguration extends Model
 
         if (isset($map['toTimeExpr'])) {
             $model->toTimeExpr = $map['toTimeExpr'];
+        }
+
+        if (isset($map['usingExactlyOnce'])) {
+            $model->usingExactlyOnce = $map['usingExactlyOnce'];
         }
 
         return $model;

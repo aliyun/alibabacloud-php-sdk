@@ -22,14 +22,24 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\CreateAnnotationDataSetRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateAnnotationDataSetResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateAnnotationLabelRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateAnnotationLabelResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateApiKeyRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateApiKeyResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateAzureBlobIngestionRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateAzureBlobIngestionResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateChatRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateChatResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateCnameTokenRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateCnameTokenResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateConfigRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateConfigResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateConsumerGroupRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateConsumerGroupResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateContextModelRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateContextModelResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateDashboardRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateDashboardResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateDataAgentRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateDataAgentResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateDomainRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateDomainResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateDownloadJobRequest;
@@ -42,6 +52,8 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\CreateGCSIngestionRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateGCSIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateIndexRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateIndexResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateKafkaIngestionRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateKafkaIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateLoggingRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateLoggingResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateLogStoreRequest;
@@ -64,16 +76,22 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\CreateOSSIngestionRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateOSSIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateProjectRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateProjectResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateResourceRecordRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateResourceRecordResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateS3IngestionRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateS3IngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateSavedSearchRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateSavedSearchResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateScheduledSQLRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateScheduledSQLResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateSourceModelRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateSourceModelResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateSqlInstanceRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateSqlInstanceResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateStoreViewRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateStoreViewResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateThreadRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\CreateThreadResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateTicketRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\CreateTicketResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteAgentInstanceConfigRequest;
@@ -83,20 +101,34 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteAlertResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteAnnotationDataResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteAnnotationDataSetResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteAnnotationLabelResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteApiKeyRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteApiKeyResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteAzureBlobIngestionResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteCnameRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteCnameResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteCollectionPolicyRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteCollectionPolicyResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteConfigResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteConsumeProcessorResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteConsumerGroupResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteContextModelElementRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteContextModelElementResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteContextModelRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteContextModelResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteDashboardResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteDataAgentRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteDataAgentResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteDomainResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteDownloadJobResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteElasticsearchIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteETLResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteIndexResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteIngestProcessorResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteKafkaIngestionRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteKafkaIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteLoggingResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteLogsRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteLogsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteLogStoreResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteLogtailPipelineConfigResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteMachineGroupResponse;
@@ -109,15 +141,27 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteOSSIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteProjectPolicyResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteProjectRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteProjectResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteResourceRecordRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteResourceRecordResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteS3IngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteSavedSearchResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteScheduledSQLResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteSourceModelElementRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteSourceModelElementResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteSourceModelRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteSourceModelResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteStoreViewResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteThreadRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DeleteThreadResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DescribeRegionsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DescribeRegionsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DisableAlertResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DisableApiKeyRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\DisableApiKeyResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\DisableScheduledSQLResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\EnableAlertResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\EnableApiKeyRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\EnableApiKeyResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\EnableScheduledSQLResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetAgentInstanceConfigRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetAgentInstanceConfigResponse;
@@ -126,6 +170,8 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\GetAlertResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetAnnotationDataResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetAnnotationDataSetResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetAnnotationLabelResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetApiKeyRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetApiKeyResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetAppliedConfigsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetAppliedMachineGroupsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetAsyncSqlRequest;
@@ -133,17 +179,23 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\GetAsyncSqlResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetAzureBlobIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetCheckPointRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetCheckPointResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetCnameTokenRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetCnameTokenResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetCollectionPolicyRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetCollectionPolicyResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetConfigResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetConsumeProcessorResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetContextLogsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetContextLogsResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetContextModelRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetContextModelResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetCursorRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetCursorResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetCursorTimeRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetCursorTimeResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetDashboardResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetDataAgentRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetDataAgentResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetDownloadJobResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetElasticsearchIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetETLResponse;
@@ -152,7 +204,10 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\GetHistogramsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetHistogramsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetIndexResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetIngestProcessorResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetJobInstanceRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetJobInstanceResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetLoggingResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetLogsHeaders;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetLogsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetLogsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetLogStoreConfigResponse;
@@ -177,14 +232,23 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\GetOSSIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetProjectLogsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetProjectLogsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetProjectPolicyResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetProjectRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetProjectResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetResourceRecordRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetResourceRecordResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetS3IngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetSavedSearchResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetScheduledSQLResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetSlsServiceResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetSourceModelStatusRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetSourceModelStatusResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetSqlInstanceResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetStoreViewIndexResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\GetStoreViewResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetThreadDataRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetThreadDataResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetThreadRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetThreadResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListAgentInstanceConfigsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListAgentInstanceConfigsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListAiToolsResponse;
@@ -196,8 +260,12 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\ListAnnotationDataSetsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListAnnotationDataSetsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListAnnotationLabelsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListAnnotationLabelsResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListApiKeysRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListApiKeysResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListAzureBlobIngestionRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListAzureBlobIngestionResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListCnameRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListCnameResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListCollectionPoliciesRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListCollectionPoliciesResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListConfigRequest;
@@ -205,9 +273,13 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\ListConfigResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListConsumeProcessorsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListConsumeProcessorsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListConsumerGroupResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListContextModelsRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListContextModelsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListDashboardRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListDashboardResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListDashboardShrinkRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListDataAgentsRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListDataAgentsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListDomainsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListDomainsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListDownloadJobsRequest;
@@ -220,6 +292,8 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\ListGCSIngestionsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListGCSIngestionsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListIngestProcessorsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListIngestProcessorsResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListJobInstancesRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListJobInstancesResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListLogStoresRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListLogStoresResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListLogtailPipelineConfigRequest;
@@ -228,14 +302,14 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\ListMachineGroupRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListMachineGroupResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListMachinesRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListMachinesResponse;
-use AlibabaCloud\SDK\Sls\V20201230\Models\ListMaterializedViewRequest;
-use AlibabaCloud\SDK\Sls\V20201230\Models\ListMaterializedViewResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListMaterializedViewsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListMaterializedViewsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListMaxComputeExportsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListMaxComputeExportsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListMetricStoresRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListMetricStoresResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListNextResourceRecordRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListNextResourceRecordResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListOSSExportsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListOSSExportsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListOSSHDFSExportsRequest;
@@ -244,6 +318,8 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\ListOSSIngestionsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListOSSIngestionsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListProjectRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListProjectResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListResourceRecordRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListResourceRecordResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListS3IngestionsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListS3IngestionsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListSavedSearchRequest;
@@ -251,11 +327,17 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\ListSavedSearchResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListScheduledSQLsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListScheduledSQLsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListShardsResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListSourceModelsRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListSourceModelsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListStoreViewsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListStoreViewsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListTagResourcesRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListTagResourcesResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\ListTagResourcesShrinkRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListThreadsRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListThreadsResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\ListThreadsShrinkRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\MergeShardRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\MergeShardResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\OpenSlsServiceResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\PullLogsHeaders;
@@ -263,6 +345,8 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\PullLogsRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\PullLogsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\PutAnnotationDataRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\PutAnnotationDataResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\PutCnameRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\PutCnameResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\PutConsumeProcessorRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\PutConsumeProcessorResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\PutIngestProcessorRequest;
@@ -278,8 +362,14 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\PutProjectTransferAccelerationRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\PutProjectTransferAccelerationResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\PutWebtrackingRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\PutWebtrackingResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\QueryContextModelRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\QueryContextModelResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\QuerySourceModelRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\QuerySourceModelResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\RefreshTokenRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\RefreshTokenResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\RegenerateSourceModelRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\RegenerateSourceModelResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\RemoveConfigFromMachineGroupResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\SplitShardRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\SplitShardResponse;
@@ -315,14 +405,20 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateAnnotationDataSetRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateAnnotationDataSetResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateAnnotationLabelRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateAnnotationLabelResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateApiKeyRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateApiKeyResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateAzureBlobIngestionRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateAzureBlobIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateConfigRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateConfigResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateConsumerGroupRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateConsumerGroupResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateContextModelRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateContextModelResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateDashboardRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateDashboardResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateDataAgentRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateDataAgentResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateElasticsearchIngestionRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateElasticsearchIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateETLRequest;
@@ -333,6 +429,8 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateIndexRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateIndexResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateLoggingRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateLoggingResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateLogsRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateLogsResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateLogStoreEncryptionRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateLogStoreEncryptionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateLogStoreMeteringModeRequest;
@@ -365,6 +463,8 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateOSSIngestionRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateOSSIngestionResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateProjectRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateProjectResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateResourceRecordRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateResourceRecordResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateSavedSearchRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateSavedSearchResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateScheduledSQLRequest;
@@ -373,8 +473,16 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateSqlInstanceRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateSqlInstanceResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateStoreViewRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateStoreViewResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateThreadRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpdateThreadResponse;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpsertCollectionPolicyRequest;
 use AlibabaCloud\SDK\Sls\V20201230\Models\UpsertCollectionPolicyResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpsertContextModelRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpsertContextModelResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpsertResourceRecordRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpsertResourceRecordResponse;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpsertSourceModelRequest;
+use AlibabaCloud\SDK\Sls\V20201230\Models\UpsertSourceModelResponse;
 use Darabonba\GatewaySls\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -390,6 +498,41 @@ class Sls extends OpenApiClient
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = 'central';
+        $this->_endpointMap = [
+            'cn-qingdao' => 'cn-qingdao.log.aliyuncs.com',
+            'cn-beijing' => 'cn-beijing.log.aliyuncs.com',
+            'cn-zhangjiakou' => 'cn-zhangjiakou.log.aliyuncs.com',
+            'cn-huhehaote' => 'cn-huhehaote.log.aliyuncs.com',
+            'cn-wulanchabu' => 'cn-wulanchabu.log.aliyuncs.com',
+            'cn-hangzhou' => 'cn-hangzhou.log.aliyuncs.com',
+            'cn-shanghai' => 'cn-shanghai.log.aliyuncs.com',
+            'cn-shenzhen' => 'cn-shenzhen.log.aliyuncs.com',
+            'cn-heyuan' => 'cn-heyuan.log.aliyuncs.com',
+            'cn-guangzhou' => 'cn-guangzhou.log.aliyuncs.com',
+            'cn-chengdu' => 'cn-chengdu.log.aliyuncs.com',
+            'cn-hongkong' => 'cn-hongkong.log.aliyuncs.com',
+            'ap-northeast-1' => 'ap-northeast-1.log.aliyuncs.com',
+            'ap-northeast-2' => 'ap-northeast-2.log.aliyuncs.com',
+            'ap-southeast-1' => 'ap-southeast-1.log.aliyuncs.com',
+            'ap-southeast-3' => 'ap-southeast-3.log.aliyuncs.com',
+            'ap-southeast-5' => 'ap-southeast-5.log.aliyuncs.com',
+            'ap-southeast-6' => 'ap-southeast-6.log.aliyuncs.com',
+            'ap-southeast-7' => 'ap-southeast-7.log.aliyuncs.com',
+            'ap-southeast-8' => 'ap-southeast-8.log.aliyuncs.com',
+            'sa-east-1' => 'sa-east-1.log.aliyuncs.com',
+            'us-east-1' => 'us-east-1.log.aliyuncs.com',
+            'us-west-1' => 'us-west-1.log.aliyuncs.com',
+            'eu-west-1' => 'eu-west-1.log.aliyuncs.com',
+            'eu-central-1' => 'eu-central-1.log.aliyuncs.com',
+            'us-southeast-1' => 'us-southeast-1.log.aliyuncs.com',
+            'me-east-1' => 'me-east-1.log.aliyuncs.com',
+            'me-central-1' => 'me-central-1.log.aliyuncs.com',
+            'cn-hangzhou-finance' => 'cn-hangzhou-finance.log.aliyuncs.com',
+            'cn-shanghai-finance-1' => 'cn-shanghai-finance-1.log.aliyuncs.com',
+            'cn-shenzhen-finance-1' => 'cn-shenzhen-finance-1.log.aliyuncs.com',
+            'cn-beijing-finance-1' => 'cn-beijing-finance-1.log.aliyuncs.com',
+            'cn-heyuan-acdr-1' => 'cn-heyuan-acdr-1-intranet.log.aliyuncs.com',
+        ];
     }
 
     /**
@@ -467,7 +610,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Calls observable AI tools. The capabilities of these tools are continuously updated. You can call the tool list API to retrieve the currently supported capabilities.
+     * Invokes an observability AI tool. Tool capabilities are continuously updated. You can retrieve the currently supported capabilities by calling the tool list API.
+     *
+     * @remarks
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
      *
      * @param request - CallAiToolsRequest
      * @param headers - map
@@ -517,7 +663,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Calls observable AI tools. The capabilities of these tools are continuously updated. You can call the tool list API to retrieve the currently supported capabilities.
+     * Invokes an observability AI tool. Tool capabilities are continuously updated. You can retrieve the currently supported capabilities by calling the tool list API.
+     *
+     * @remarks
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
      *
      * @param request - CallAiToolsRequest
      *
@@ -536,7 +685,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Changes the resource group to which a resource belongs.
+     * Modifies the resource group to which a project belongs.
      *
      * @param request - ChangeResourceGroupRequest
      * @param headers - map
@@ -590,7 +739,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Changes the resource group to which a resource belongs.
+     * Modifies the resource group to which a project belongs.
      *
      * @param request - ChangeResourceGroupRequest
      *
@@ -610,20 +759,20 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * A consumer sends a heartbeat to the server to maintain its active status.
+     * Sends a consumer heartbeat to the server.
      *
      * @remarks
-     * ### API description
-     * - The Host consists of a project name and a Simple Log Service Endpoint. You must specify the project in the Host.
-     * - A consumer sends heartbeats to the server at fixed intervals to maintain its connection. If the server does not receive a heartbeat from the consumer within a specified period, the consumer is deleted.
-     * - Obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair of an Alibaba Cloud account has permissions for all API operations. This poses a high security threat. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the project name, region, and Logstore name. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
-     * - Obtain the consumer group name. For more information, see [ListConsumerGroup](https://help.aliyun.com/document_detail/74964.html).
-     * ### Authorization information
-     * The following table describes the authorization information for this operation. Add this information to the Action element of a RAM policy to grant a RAM user or RAM role the permissions to call this API operation.
-     * | Action                       | Resource in an authorization policy                                                                                   |
-     * | :--------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+     * ### Operation description
+     * - The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - Consumers and the server-side establish a connection by sending heartbeats at fixed intervals. If no heartbeat is received within a specified period, the consumer is deleted.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions for Operation logs and EPS resources of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+     * - You have obtained the consumer group name. For more information, see [ListConsumerGroup](https://help.aliyun.com/document_detail/74964.html).
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
+     * | Action | Resource |
+     * | :------------ | :------------ |
      * | `log:ConsumerGroupHeartBeat` | `acs:log:${regionId}:${accountId}:project/{#ProjectName}/logstore/{#LogstoreName}/consumergroup/{#ConsumerGroupName}` |
      *
      * @param request - ConsumerGroupHeartBeatRequest
@@ -673,20 +822,20 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * A consumer sends a heartbeat to the server to maintain its active status.
+     * Sends a consumer heartbeat to the server.
      *
      * @remarks
-     * ### API description
-     * - The Host consists of a project name and a Simple Log Service Endpoint. You must specify the project in the Host.
-     * - A consumer sends heartbeats to the server at fixed intervals to maintain its connection. If the server does not receive a heartbeat from the consumer within a specified period, the consumer is deleted.
-     * - Obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair of an Alibaba Cloud account has permissions for all API operations. This poses a high security threat. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the project name, region, and Logstore name. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
-     * - Obtain the consumer group name. For more information, see [ListConsumerGroup](https://help.aliyun.com/document_detail/74964.html).
-     * ### Authorization information
-     * The following table describes the authorization information for this operation. Add this information to the Action element of a RAM policy to grant a RAM user or RAM role the permissions to call this API operation.
-     * | Action                       | Resource in an authorization policy                                                                                   |
-     * | :--------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+     * ### Operation description
+     * - The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - Consumers and the server-side establish a connection by sending heartbeats at fixed intervals. If no heartbeat is received within a specified period, the consumer is deleted.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions for Operation logs and EPS resources of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+     * - You have obtained the consumer group name. For more information, see [ListConsumerGroup](https://help.aliyun.com/document_detail/74964.html).
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
+     * | Action | Resource |
+     * | :------------ | :------------ |
      * | `log:ConsumerGroupHeartBeat` | `acs:log:${regionId}:${accountId}:project/{#ProjectName}/logstore/{#LogstoreName}/consumergroup/{#ConsumerGroupName}` |
      *
      * @param request - ConsumerGroupHeartBeatRequest
@@ -880,7 +1029,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates an alert rule in a project.
+     * Creates an alert rule in a specified project.
      *
      * @param request - CreateAlertRequest
      * @param headers - map
@@ -942,7 +1091,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates an alert rule in a project.
+     * Creates an alert rule in a specified project.
      *
      * @param request - CreateAlertRequest
      *
@@ -963,6 +1112,9 @@ class Sls extends OpenApiClient
 
     /**
      * Creates a dataset.
+     *
+     * @remarks
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
      *
      * @param request - CreateAnnotationDataSetRequest
      * @param headers - map
@@ -1007,6 +1159,9 @@ class Sls extends OpenApiClient
     /**
      * Creates a dataset.
      *
+     * @remarks
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
+     *
      * @param request - CreateAnnotationDataSetRequest
      *
      * @returns CreateAnnotationDataSetResponse
@@ -1024,10 +1179,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates an annotation label table.
+     * Creates a tag table.
      *
      * @remarks
-     * This operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - CreateAnnotationLabelRequest
      * @param headers - map
@@ -1064,10 +1219,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates an annotation label table.
+     * Creates a tag table.
      *
      * @remarks
-     * This operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - CreateAnnotationLabelRequest
      *
@@ -1086,7 +1241,95 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates an Azure BLOB ingestion task.
+     * Creates an API key resource in a specified project.
+     *
+     * @remarks
+     * ## Request description
+     * - You can create up to 10 API keys in each project.
+     * - The `apiKeyName` must be unique within the project and cannot be modified after creation.
+     * - The `allowedStores` field cannot be empty and supports wildcard matching.
+     * - The system automatically generates the plaintext of the API key upon creation. You cannot customize it.
+     *
+     * @param request - CreateApiKeyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateApiKeyResponse
+     *
+     * @param string              $project
+     * @param CreateApiKeyRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return CreateApiKeyResponse
+     */
+    public function createApiKeyWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $body = [];
+        if (null !== $request->allowedStores) {
+            @$body['allowedStores'] = $request->allowedStores;
+        }
+
+        if (null !== $request->apiKeyName) {
+            @$body['apiKeyName'] = $request->apiKeyName;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateApiKey',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/apikeys',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return CreateApiKeyResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an API key resource in a specified project.
+     *
+     * @remarks
+     * ## Request description
+     * - You can create up to 10 API keys in each project.
+     * - The `apiKeyName` must be unique within the project and cannot be modified after creation.
+     * - The `allowedStores` field cannot be empty and supports wildcard matching.
+     * - The system automatically generates the plaintext of the API key upon creation. You cannot customize it.
+     *
+     * @param request - CreateApiKeyRequest
+     *
+     * @returns CreateApiKeyResponse
+     *
+     * @param string              $project
+     * @param CreateApiKeyRequest $request
+     *
+     * @return CreateApiKeyResponse
+     */
+    public function createApiKey($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createApiKeyWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
+     * Creates an Azure Blob import task.
      *
      * @param request - CreateAzureBlobIngestionRequest
      * @param headers - map
@@ -1148,7 +1391,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates an Azure BLOB ingestion task.
+     * Creates an Azure Blob import task.
      *
      * @param request - CreateAzureBlobIngestionRequest
      *
@@ -1165,6 +1408,282 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->createAzureBlobIngestionWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
+     * Initiates a session with a specified DataAgent and receives the replies, execution processes, and artifacts of the agent in real time through an event stream. Multiple rounds of Q&A within the same session thread share the context, which can be used to append questions in an existing conversation, reconnect to an unfinished streaming output, or terminate an ongoing reply generation.
+     *
+     * @remarks
+     * ## Prerequisites
+     * - You must first create a DataAgent and obtain the session thread ID by calling CreateThread.
+     * ## Streaming response
+     * - This operation is a streaming operation. The Content-Type of the response is text/event-stream. After the HTTP status code 200 is returned, events are continuously pushed until an event with the type stream_done is received.
+     * - The data field of each event is an independent JSON document rather than a replacement for the entire reply. Process the events in the order of arrival: text replies are provided as incremental fragments, and the execution processes of tools and sub-agents are provided as separate message events.
+     * ## Two forms of faults
+     * - If a fault occurs before the first event arrives, a standard JSON fault response is returned with the corresponding HTTP status code.
+     * - If a fault occurs during the streaming output procedure, an event named error is received. The data field of the event contains an error field, and the HTTP status code remains 200. The client must perform simultaneous processing for both cases.
+     * ## Three usages of action
+     * - create (default): Initiates a new round of conversation with messages.
+     * - reconnect: Reconnects to an unfinished conversation in the current thread without messages to continue receiving the output.
+     * - stop: Terminates the ongoing reply generation.
+     * ## Scenarios requiring additional input
+     * - When the agent requires you to confirm or supplement information, an event with the type interactive is pushed. After completing the interaction on the client side, continue the session by sending a request with the action set to create and including the interaction results.
+     *
+     * @param request - CreateChatRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateChatResponse
+     *
+     * @param CreateChatRequest $request
+     * @param string[]          $headers
+     * @param RuntimeOptions    $runtime
+     *
+     * @return CreateChatResponse
+     */
+    public function createChatWithSSE($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->action) {
+            @$body['action'] = $request->action;
+        }
+
+        if (null !== $request->messages) {
+            @$body['messages'] = $request->messages;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        if (null !== $request->threadId) {
+            @$body['threadId'] = $request->threadId;
+        }
+
+        if (null !== $request->variables) {
+            @$body['variables'] = $request->variables;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateChat',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/chat',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+        $sseResp = $this->callSSEApi($params, $req, $runtime);
+
+        foreach ($sseResp as $resp) {
+            if (null !== $resp->event && null !== $resp->event->data) {
+                $data = json_decode($resp->event->data, true);
+
+                yield CreateChatResponse::fromMap([
+                    'statusCode' => $resp->statusCode,
+                    'headers' => $resp->headers,
+                    'id' => $resp->event->id,
+                    'event' => $resp->event->event,
+                    'body' => $data,
+                ]);
+            }
+        }
+    }
+
+    /**
+     * Initiates a session with a specified DataAgent and receives the replies, execution processes, and artifacts of the agent in real time through an event stream. Multiple rounds of Q&A within the same session thread share the context, which can be used to append questions in an existing conversation, reconnect to an unfinished streaming output, or terminate an ongoing reply generation.
+     *
+     * @remarks
+     * ## Prerequisites
+     * - You must first create a DataAgent and obtain the session thread ID by calling CreateThread.
+     * ## Streaming response
+     * - This operation is a streaming operation. The Content-Type of the response is text/event-stream. After the HTTP status code 200 is returned, events are continuously pushed until an event with the type stream_done is received.
+     * - The data field of each event is an independent JSON document rather than a replacement for the entire reply. Process the events in the order of arrival: text replies are provided as incremental fragments, and the execution processes of tools and sub-agents are provided as separate message events.
+     * ## Two forms of faults
+     * - If a fault occurs before the first event arrives, a standard JSON fault response is returned with the corresponding HTTP status code.
+     * - If a fault occurs during the streaming output procedure, an event named error is received. The data field of the event contains an error field, and the HTTP status code remains 200. The client must perform simultaneous processing for both cases.
+     * ## Three usages of action
+     * - create (default): Initiates a new round of conversation with messages.
+     * - reconnect: Reconnects to an unfinished conversation in the current thread without messages to continue receiving the output.
+     * - stop: Terminates the ongoing reply generation.
+     * ## Scenarios requiring additional input
+     * - When the agent requires you to confirm or supplement information, an event with the type interactive is pushed. After completing the interaction on the client side, continue the session by sending a request with the action set to create and including the interaction results.
+     *
+     * @param request - CreateChatRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateChatResponse
+     *
+     * @param CreateChatRequest $request
+     * @param string[]          $headers
+     * @param RuntimeOptions    $runtime
+     *
+     * @return CreateChatResponse
+     */
+    public function createChatWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->action) {
+            @$body['action'] = $request->action;
+        }
+
+        if (null !== $request->messages) {
+            @$body['messages'] = $request->messages;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        if (null !== $request->threadId) {
+            @$body['threadId'] = $request->threadId;
+        }
+
+        if (null !== $request->variables) {
+            @$body['variables'] = $request->variables;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateChat',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/chat',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateChatResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Initiates a session with a specified DataAgent and receives the replies, execution processes, and artifacts of the agent in real time through an event stream. Multiple rounds of Q&A within the same session thread share the context, which can be used to append questions in an existing conversation, reconnect to an unfinished streaming output, or terminate an ongoing reply generation.
+     *
+     * @remarks
+     * ## Prerequisites
+     * - You must first create a DataAgent and obtain the session thread ID by calling CreateThread.
+     * ## Streaming response
+     * - This operation is a streaming operation. The Content-Type of the response is text/event-stream. After the HTTP status code 200 is returned, events are continuously pushed until an event with the type stream_done is received.
+     * - The data field of each event is an independent JSON document rather than a replacement for the entire reply. Process the events in the order of arrival: text replies are provided as incremental fragments, and the execution processes of tools and sub-agents are provided as separate message events.
+     * ## Two forms of faults
+     * - If a fault occurs before the first event arrives, a standard JSON fault response is returned with the corresponding HTTP status code.
+     * - If a fault occurs during the streaming output procedure, an event named error is received. The data field of the event contains an error field, and the HTTP status code remains 200. The client must perform simultaneous processing for both cases.
+     * ## Three usages of action
+     * - create (default): Initiates a new round of conversation with messages.
+     * - reconnect: Reconnects to an unfinished conversation in the current thread without messages to continue receiving the output.
+     * - stop: Terminates the ongoing reply generation.
+     * ## Scenarios requiring additional input
+     * - When the agent requires you to confirm or supplement information, an event with the type interactive is pushed. After completing the interaction on the client side, continue the session by sending a request with the action set to create and including the interaction results.
+     *
+     * @param request - CreateChatRequest
+     *
+     * @returns CreateChatResponse
+     *
+     * @param CreateChatRequest $request
+     *
+     * @return CreateChatResponse
+     */
+    public function createChat($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createChatWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Creates or retrieves an ownership verification token for a custom domain name of a project.
+     *
+     * @remarks
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. The actual availability is subject to the console display.
+     * - When you bind a custom domain name to a project for the first time, you must call this operation to obtain a verification token, add a corresponding TXT record at the DNS provider of the domain name to prove domain ownership, and then call the PutCname operation to complete the binding.
+     * - The token is valid for 72 hours and is stored per project and custom domain name. If you repeatedly call this operation for the same project and custom domain name within the 72-hour validity period, the system idempotently returns the same token and expiration time. If you call this operation again after the token expires, a new token is generated.
+     * - If the target custom domain name is already bound to the current project, calling this operation returns a `CnameAlreadyBound` error.
+     *
+     * @param request - CreateCnameTokenRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateCnameTokenResponse
+     *
+     * @param string                  $project
+     * @param CreateCnameTokenRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return CreateCnameTokenResponse
+     */
+    public function createCnameTokenWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $body = [];
+        if (null !== $request->cname) {
+            @$body['cname'] = $request->cname;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateCnameToken',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/cname-tokens',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateCnameTokenResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Creates or retrieves an ownership verification token for a custom domain name of a project.
+     *
+     * @remarks
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. The actual availability is subject to the console display.
+     * - When you bind a custom domain name to a project for the first time, you must call this operation to obtain a verification token, add a corresponding TXT record at the DNS provider of the domain name to prove domain ownership, and then call the PutCname operation to complete the binding.
+     * - The token is valid for 72 hours and is stored per project and custom domain name. If you repeatedly call this operation for the same project and custom domain name within the 72-hour validity period, the system idempotently returns the same token and expiration time. If you call this operation again after the token expires, a new token is generated.
+     * - If the target custom domain name is already bound to the current project, calling this operation returns a `CnameAlreadyBound` error.
+     *
+     * @param request - CreateCnameTokenRequest
+     *
+     * @returns CreateCnameTokenResponse
+     *
+     * @param string                  $project
+     * @param CreateCnameTokenRequest $request
+     *
+     * @return CreateCnameTokenResponse
+     */
+    public function createCnameToken($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createCnameTokenWithOptions($project, $request, $headers, $runtime);
     }
 
     /**
@@ -1351,6 +1870,79 @@ class Sls extends OpenApiClient
     }
 
     /**
+     * Creates a semantic model.
+     *
+     * @param request - CreateContextModelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateContextModelResponse
+     *
+     * @param CreateContextModelRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return CreateContextModelResponse
+     */
+    public function createContextModelWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        if (null !== $request->sources) {
+            @$body['sources'] = $request->sources;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateContextModel',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/context-models',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateContextModelResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a semantic model.
+     *
+     * @param request - CreateContextModelRequest
+     *
+     * @returns CreateContextModelResponse
+     *
+     * @param CreateContextModelRequest $request
+     *
+     * @return CreateContextModelResponse
+     */
+    public function createContextModel($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createContextModelWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Creates a dashboard.
      *
      * @remarks
@@ -1423,6 +2015,101 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->createDashboardWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a DataAgent and binds a RAM role for accessing resources in your account and the context models to be associated.
+     *
+     * @remarks
+     * A DataAgent is an agent resource in Simple Log Service. It accesses data in your account by assuming the specified RAM role (roleArn) and uses the associated context models to understand your business metrics. It is used to answer natural language questions, perform analysis, and generate outputs.
+     * Before you call this operation, make sure that:
+     * - The RAM role specified by roleArn is authorized to be assumed by Simple Log Service. If you call this operation as a RAM user or by assuming a role, the caller must also have the ram:PassRole permission for the role.
+     * - The context models to be associated have been created in the same account.
+     * When you create a DataAgent in an account for the first time, Simple Log Service automatically creates the service-linked role AliyunServiceRoleForSLSSemantic for the account and activates the DataAgent service. No additional operations are required. If the caller lacks the permission to create the service-linked role, the operation returns a 401 error. In this case, the Alibaba Cloud account must grant the ram:CreateServiceLinkedRole permission before you retry.
+     *
+     * @param request - CreateDataAgentRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateDataAgentResponse
+     *
+     * @param CreateDataAgentRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return CreateDataAgentResponse
+     */
+    public function createDataAgentWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->contextModels) {
+            @$body['contextModels'] = $request->contextModels;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        if (null !== $request->roleArn) {
+            @$body['roleArn'] = $request->roleArn;
+        }
+
+        if (null !== $request->systemPrompt) {
+            @$body['systemPrompt'] = $request->systemPrompt;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateDataAgent',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dataagents',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateDataAgentResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a DataAgent and binds a RAM role for accessing resources in your account and the context models to be associated.
+     *
+     * @remarks
+     * A DataAgent is an agent resource in Simple Log Service. It accesses data in your account by assuming the specified RAM role (roleArn) and uses the associated context models to understand your business metrics. It is used to answer natural language questions, perform analysis, and generate outputs.
+     * Before you call this operation, make sure that:
+     * - The RAM role specified by roleArn is authorized to be assumed by Simple Log Service. If you call this operation as a RAM user or by assuming a role, the caller must also have the ram:PassRole permission for the role.
+     * - The context models to be associated have been created in the same account.
+     * When you create a DataAgent in an account for the first time, Simple Log Service automatically creates the service-linked role AliyunServiceRoleForSLSSemantic for the account and activates the DataAgent service. No additional operations are required. If the caller lacks the permission to create the service-linked role, the operation returns a 401 error. In this case, the Alibaba Cloud account must grant the ram:CreateServiceLinkedRole permission before you retry.
+     *
+     * @param request - CreateDataAgentRequest
+     *
+     * @returns CreateDataAgentResponse
+     *
+     * @param CreateDataAgentRequest $request
+     *
+     * @return CreateDataAgentResponse
+     */
+    public function createDataAgent($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createDataAgentWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -1736,7 +2423,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates a GCS file import task.
+     * Creates a GCP Cloud Storage file import job.
      *
      * @param request - CreateGCSIngestionRequest
      * @param headers - map
@@ -1794,7 +2481,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates a GCS file import task.
+     * Creates a GCP Cloud Storage file import job.
      *
      * @param request - CreateGCSIngestionRequest
      *
@@ -1814,10 +2501,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates indexes for a Logstore.
+     * Creates an index for a specified Logstore.
      *
      * @remarks
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * The Host consists of a Project name and a Simple Log Service endpoint. You must specify the Project in the Host.
      *
      * @param request - CreateIndexRequest
      * @param headers - map
@@ -1859,10 +2546,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates indexes for a Logstore.
+     * Creates an index for a specified Logstore.
      *
      * @remarks
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * The Host consists of a Project name and a Simple Log Service endpoint. You must specify the Project in the Host.
      *
      * @param request - CreateIndexRequest
      *
@@ -1883,21 +2570,103 @@ class Sls extends OpenApiClient
     }
 
     /**
+     * Creates a Kafka import task.
+     *
+     * @param request - CreateKafkaIngestionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateKafkaIngestionResponse
+     *
+     * @param string                      $project
+     * @param CreateKafkaIngestionRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return CreateKafkaIngestionResponse
+     */
+    public function createKafkaIngestionWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $body = [];
+        if (null !== $request->configuration) {
+            @$body['configuration'] = $request->configuration;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        if (null !== $request->schedule) {
+            @$body['schedule'] = $request->schedule;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateKafkaIngestion',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/kafkaingestions',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'any',
+        ]);
+
+        return CreateKafkaIngestionResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a Kafka import task.
+     *
+     * @param request - CreateKafkaIngestionRequest
+     *
+     * @returns CreateKafkaIngestionResponse
+     *
+     * @param string                      $project
+     * @param CreateKafkaIngestionRequest $request
+     *
+     * @return CreateKafkaIngestionResponse
+     */
+    public function createKafkaIngestion($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createKafkaIngestionWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
      * Creates a Logstore.
      *
      * @remarks
-     * ### Usage notes
-     * - The Host header of the request consists of a project name and a Log Service endpoint. You must specify the project in this header.
-     * - You must create and obtain an AccessKey. For more information, see [AccessKey](https://help.aliyun.com/document_detail/29009.html).
-     * An Alibaba Cloud account\\"s AccessKey pair has full permissions for all API operations, which poses a security risk. For enhanced security, we strongly recommend using a RAM user to call API operations or perform routine O\\&M. You must grant the RAM user permissions to manage Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Ensure you have the name and region of the project where you want to create the Logstore. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
-     * - You can create a maximum of 200 Logstores in a project.
-     * - Log Service automatically deletes logs after the specified data retention period expires.
-     * ### Authorization
-     * The following table lists the permission required to call this API. To grant this permission to a RAM user or RAM role, add the corresponding Action to a RAM policy statement.
-     * | Action               | Resource                                                                       |
-     * | :------------------- | :----------------------------------------------------------------------------- |
-     * | `log:CreateLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#project}/logstore/{#logstoreName}` |
+     * ### Operation description
+     * - The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [API request host description](https://help.aliyun.com/document_detail/3181037.html).
+     * - Create and obtain an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using this AccessKey pair is highly risky. We recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - Identify the name and region of the project to which the logs you query belong. For more information about how to query, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * - You can create up to 200 Logstores in a project.
+     * - Logs are deleted when the log retention period reaches the data retention period that you specify.
+     * ### Authorization resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.
+     * |Action |Resource |
+     * | :------------ | :------------ |
+     * | `log:CreateLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
      *
      * @param request - CreateLogStoreRequest
      * @param headers - map
@@ -2006,18 +2775,18 @@ class Sls extends OpenApiClient
      * Creates a Logstore.
      *
      * @remarks
-     * ### Usage notes
-     * - The Host header of the request consists of a project name and a Log Service endpoint. You must specify the project in this header.
-     * - You must create and obtain an AccessKey. For more information, see [AccessKey](https://help.aliyun.com/document_detail/29009.html).
-     * An Alibaba Cloud account\\"s AccessKey pair has full permissions for all API operations, which poses a security risk. For enhanced security, we strongly recommend using a RAM user to call API operations or perform routine O\\&M. You must grant the RAM user permissions to manage Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Ensure you have the name and region of the project where you want to create the Logstore. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
-     * - You can create a maximum of 200 Logstores in a project.
-     * - Log Service automatically deletes logs after the specified data retention period expires.
-     * ### Authorization
-     * The following table lists the permission required to call this API. To grant this permission to a RAM user or RAM role, add the corresponding Action to a RAM policy statement.
-     * | Action               | Resource                                                                       |
-     * | :------------------- | :----------------------------------------------------------------------------- |
-     * | `log:CreateLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#project}/logstore/{#logstoreName}` |
+     * ### Operation description
+     * - The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [API request host description](https://help.aliyun.com/document_detail/3181037.html).
+     * - Create and obtain an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using this AccessKey pair is highly risky. We recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - Identify the name and region of the project to which the logs you query belong. For more information about how to query, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * - You can create up to 200 Logstores in a project.
+     * - Logs are deleted when the log retention period reaches the data retention period that you specify.
+     * ### Authorization resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.
+     * |Action |Resource |
+     * | :------------ | :------------ |
+     * | `log:CreateLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
      *
      * @param request - CreateLogStoreRequest
      *
@@ -2037,10 +2806,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Enables the service log feature for a project.
+     * Creates service logs for a project.
      *
      * @remarks
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param request - CreateLoggingRequest
      * @param headers - map
@@ -2090,10 +2859,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Enables the service log feature for a project.
+     * Creates service logs for a project.
      *
      * @remarks
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param request - CreateLoggingRequest
      *
@@ -2210,8 +2979,8 @@ class Sls extends OpenApiClient
      * Creates a machine group.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param request - CreateMachineGroupRequest
      * @param headers - map
@@ -2276,8 +3045,8 @@ class Sls extends OpenApiClient
      * Creates a machine group.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param request - CreateMachineGroupRequest
      *
@@ -2334,6 +3103,10 @@ class Sls extends OpenApiClient
             @$body['originalSql'] = $request->originalSql;
         }
 
+        if (null !== $request->shardCount) {
+            @$body['shardCount'] = $request->shardCount;
+        }
+
         if (null !== $request->startTime) {
             @$body['startTime'] = $request->startTime;
         }
@@ -2386,10 +3159,10 @@ class Sls extends OpenApiClient
      * Creates a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [Obtain an AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage the Operation logs service EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs you want to query belong are identified. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param request - CreateMaxComputeExportRequest
      * @param headers - map
@@ -2450,10 +3223,10 @@ class Sls extends OpenApiClient
      * Creates a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [Obtain an AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage the Operation logs service EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs you want to query belong are identified. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param request - CreateMaxComputeExportRequest
      *
@@ -2473,16 +3246,16 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates a Metricstore to store metrics.
+     * Creates a Metricstore to store time series data.
      *
      * @remarks
-     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [metrics](https://help.aliyun.com/document_detail/174965.html).
-     * - The Host in the request syntax consists of a project name and a Simple Log Service Endpoint. The project name must be specified in the Host.
-     * - An AccessKey pair is required. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has full permissions on all API operations. This poses a high security risk. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform operations and maintenance (O\\&M). If you use a RAM user, you must grant the RAM user the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - The name and region of the project are required. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
-     * - A project can contain a maximum of 200 Logstores or Metricstores.
-     * - Metrics are deleted after the specified data retention period ends.
+     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
+     * - The Host parameter in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host parameter.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has permissions to call all API operations, which poses high risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * - You can create up to 200 Logstores or Metricstores in a project.
+     * - Time series data is deleted when its storage duration reaches the configured data retention period.
      * - A Logstore and a Metricstore in the same project cannot have the same name.
      *
      * @param request - CreateMetricStoreRequest
@@ -2510,6 +3283,10 @@ class Sls extends OpenApiClient
 
         if (null !== $request->autoSplit) {
             @$body['autoSplit'] = $request->autoSplit;
+        }
+
+        if (null !== $request->encryptConf) {
+            @$body['encryptConf'] = $request->encryptConf;
         }
 
         if (null !== $request->hotTtl) {
@@ -2569,16 +3346,16 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates a Metricstore to store metrics.
+     * Creates a Metricstore to store time series data.
      *
      * @remarks
-     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [metrics](https://help.aliyun.com/document_detail/174965.html).
-     * - The Host in the request syntax consists of a project name and a Simple Log Service Endpoint. The project name must be specified in the Host.
-     * - An AccessKey pair is required. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has full permissions on all API operations. This poses a high security risk. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform operations and maintenance (O\\&M). If you use a RAM user, you must grant the RAM user the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - The name and region of the project are required. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
-     * - A project can contain a maximum of 200 Logstores or Metricstores.
-     * - Metrics are deleted after the specified data retention period ends.
+     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
+     * - The Host parameter in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host parameter.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has permissions to call all API operations, which poses high risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * - You can create up to 200 Logstores or Metricstores in a project.
+     * - Time series data is deleted when its storage duration reaches the configured data retention period.
      * - A Logstore and a Metricstore in the same project cannot have the same name.
      *
      * @param request - CreateMetricStoreRequest
@@ -2599,7 +3376,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Exports logs from a Logstore to an OSS bucket.
+     * Uses LogShipper to ship logs from a Logstore to an OSS bucket.
      *
      * @param request - CreateOSSExportRequest
      * @param headers - map
@@ -2657,7 +3434,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Exports logs from a Logstore to an OSS bucket.
+     * Uses LogShipper to ship logs from a Logstore to an OSS bucket.
      *
      * @param request - CreateOSSExportRequest
      *
@@ -2677,7 +3454,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates an export job from OSS to HDFS in a specified project.
+     * Creates an OSS-HDFS data shipping job in a specified project.
      *
      * @param request - CreateOSSHDFSExportRequest
      * @param headers - map
@@ -2735,7 +3512,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates an export job from OSS to HDFS in a specified project.
+     * Creates an OSS-HDFS data shipping job in a specified project.
      *
      * @param request - CreateOSSHDFSExportRequest
      *
@@ -2755,7 +3532,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates an OSS import task in a specified project.
+     * Creates an OSS import job in a specified project.
      *
      * @param request - CreateOSSIngestionRequest
      * @param headers - map
@@ -2817,7 +3594,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates an OSS import task in a specified project.
+     * Creates an OSS import job in a specified project.
      *
      * @param request - CreateOSSIngestionRequest
      *
@@ -2840,16 +3617,8 @@ class Sls extends OpenApiClient
      * Creates a project.
      *
      * @remarks
-     * ### Usage notes
-     * - An AccessKey pair is required. For more information, see[AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see[Create a RAM user and authorize the RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - A project name must be globally unique in an Alibaba Cloud region and cannot be changed after the project is created.
-     * - For limits on the number of projects per Alibaba Cloud account, see[Basic resources](https://help.aliyun.com/document_detail/86660.html).
-     * ### Authorization information
-     * The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles permissions to call this operation.
-     * | Action              | Resource in policy                                        |
-     * | :------------------ | :-------------------------------------------------------- |
-     * | `log:CreateProject` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+     * - The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation.
+     * - For the maximum number of projects that can be added to each Alibaba Cloud account, refer to [Basic resources](https://help.aliyun.com/document_detail/86660.html).
      *
      * @param request - CreateProjectRequest
      * @param headers - map
@@ -2910,16 +3679,8 @@ class Sls extends OpenApiClient
      * Creates a project.
      *
      * @remarks
-     * ### Usage notes
-     * - An AccessKey pair is required. For more information, see[AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see[Create a RAM user and authorize the RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - A project name must be globally unique in an Alibaba Cloud region and cannot be changed after the project is created.
-     * - For limits on the number of projects per Alibaba Cloud account, see[Basic resources](https://help.aliyun.com/document_detail/86660.html).
-     * ### Authorization information
-     * The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles permissions to call this operation.
-     * | Action              | Resource in policy                                        |
-     * | :------------------ | :-------------------------------------------------------- |
-     * | `log:CreateProject` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+     * - The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation.
+     * - For the maximum number of projects that can be added to each Alibaba Cloud account, refer to [Basic resources](https://help.aliyun.com/document_detail/86660.html).
      *
      * @param request - CreateProjectRequest
      *
@@ -2935,6 +3696,64 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->createProjectWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a resource record.
+     *
+     * @param request - CreateResourceRecordRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateResourceRecordResponse
+     *
+     * @param string                      $resourceName
+     * @param CreateResourceRecordRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return CreateResourceRecordResponse
+     */
+    public function createResourceRecordWithOptions($resourceName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($request->body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateResourceRecord',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/resources/' . $resourceName . '/records',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateResourceRecordResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a resource record.
+     *
+     * @param request - CreateResourceRecordRequest
+     *
+     * @returns CreateResourceRecordResponse
+     *
+     * @param string                      $resourceName
+     * @param CreateResourceRecordRequest $request
+     *
+     * @return CreateResourceRecordResponse
+     */
+    public function createResourceRecord($resourceName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createResourceRecordWithOptions($resourceName, $request, $headers, $runtime);
     }
 
     /**
@@ -3210,6 +4029,76 @@ class Sls extends OpenApiClient
     }
 
     /**
+     * Creates a source UModel.
+     *
+     * @param request - CreateSourceModelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateSourceModelResponse
+     *
+     * @param string                   $project
+     * @param CreateSourceModelRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return CreateSourceModelResponse
+     */
+    public function createSourceModelWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $body = [];
+        if (null !== $request->language) {
+            @$body['language'] = $request->language;
+        }
+
+        if (null !== $request->logstores) {
+            @$body['logstores'] = $request->logstores;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateSourceModel',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/source-models',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateSourceModelResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a source UModel.
+     *
+     * @param request - CreateSourceModelRequest
+     *
+     * @returns CreateSourceModelResponse
+     *
+     * @param string                   $project
+     * @param CreateSourceModelRequest $request
+     *
+     * @return CreateSourceModelResponse
+     */
+    public function createSourceModel($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createSourceModelWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
      * If you use Standard SQL to analyze a large volume of data, a single query may not be able to scan all logs within a specified time range, which can result in incomplete data. Adding shards improves read and write performance, but this change applies only to new data. To analyze a larger volume of data in a single query, you can enable Dedicated SQL and increase its compute resources.
      *
      * @remarks
@@ -3286,7 +4175,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates a dataset.
+     * Creates a storeview.
      *
      * @param request - CreateStoreViewRequest
      * @param headers - map
@@ -3340,7 +4229,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates a dataset.
+     * Creates a storeview.
      *
      * @param request - CreateStoreViewRequest
      *
@@ -3360,7 +4249,84 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Obtains a ticket. Simple Log Service allows you to share the query and analysis pages and dashboard pages with other users and embed the console pages into third-party systems. This way, other users can view your logs in password-free mode. The URLs of the shared pages are referred to as password-free URLs. You can call the CreateTicket operation to obtain a ticket and generate a password-free URL based on the ticket and the URL of the console page that you want to share.
+     * Creates a new thread under the specified DataAgent and returns the ID of the new thread.
+     *
+     * @remarks
+     * A thread is a continuous conversation context for a DataAgent. After creating a thread, you obtain a thread ID. You can include this ID in CreateChat to ask follow-up questions within the same context. You can create multiple threads under a single DataAgent, and the contexts of different threads are independent of each other. During creation, you can use variables to specify the Simple Log Service project and workspace that the thread focuses on, and use attributes to attach custom tags to the thread.
+     *
+     * @param request - CreateThreadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateThreadResponse
+     *
+     * @param string              $name
+     * @param CreateThreadRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return CreateThreadResponse
+     */
+    public function createThreadWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->attributes) {
+            @$body['attributes'] = $request->attributes;
+        }
+
+        if (null !== $request->title) {
+            @$body['title'] = $request->title;
+        }
+
+        if (null !== $request->variables) {
+            @$body['variables'] = $request->variables;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateThread',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dataagents/' . $name . '/threads',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateThreadResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a new thread under the specified DataAgent and returns the ID of the new thread.
+     *
+     * @remarks
+     * A thread is a continuous conversation context for a DataAgent. After creating a thread, you obtain a thread ID. You can include this ID in CreateChat to ask follow-up questions within the same context. You can create multiple threads under a single DataAgent, and the contexts of different threads are independent of each other. During creation, you can use variables to specify the Simple Log Service project and workspace that the thread focuses on, and use attributes to attach custom tags to the thread.
+     *
+     * @param request - CreateThreadRequest
+     *
+     * @returns CreateThreadResponse
+     *
+     * @param string              $name
+     * @param CreateThreadRequest $request
+     *
+     * @return CreateThreadResponse
+     */
+    public function createThread($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createThreadWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a ticket to generate a passwordless link for sharing the query and analysis page or dashboard of Simple Log Service with other users or embedding it into a third-party system.
      *
      * @param request - CreateTicketRequest
      * @param headers - map
@@ -3406,7 +4372,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Obtains a ticket. Simple Log Service allows you to share the query and analysis pages and dashboard pages with other users and embed the console pages into third-party systems. This way, other users can view your logs in password-free mode. The URLs of the shared pages are referred to as password-free URLs. You can call the CreateTicket operation to obtain a ticket and generate a password-free URL based on the ticket and the URL of the console page that you want to share.
+     * Creates a ticket to generate a passwordless link for sharing the query and analysis page or dashboard of Simple Log Service with other users or embedding it into a third-party system.
      *
      * @param request - CreateTicketRequest
      *
@@ -3425,7 +4391,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a process configuration.
+     * Deletes a process-level configuration.
      *
      * @param tmpReq - DeleteAgentInstanceConfigRequest
      * @param headers - map
@@ -3474,7 +4440,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a process configuration.
+     * Deletes a process-level configuration.
      *
      * @param request - DeleteAgentInstanceConfigRequest
      *
@@ -3550,10 +4516,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes data from a dataset.
+     * Deletes data in centralized data storage.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3588,10 +4554,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes data from a dataset.
+     * Deletes data in centralized data storage.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
      *
      * @returns DeleteAnnotationDataResponse
      *
@@ -3612,7 +4578,7 @@ class Sls extends OpenApiClient
      * Deletes a dataset. You can delete a dataset only if it contains no data structures.
      *
      * @remarks
-     * The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3649,7 +4615,7 @@ class Sls extends OpenApiClient
      * Deletes a dataset. You can delete a dataset only if it contains no data structures.
      *
      * @remarks
-     * The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @returns DeleteAnnotationDataSetResponse
      *
@@ -3666,10 +4632,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a custom annotation label.
+     * Deletes a tag. Only non-built-in tags can be deleted.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3703,10 +4669,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a custom annotation label.
+     * Deletes a tag. Only non-built-in tags can be deleted.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @returns DeleteAnnotationLabelResponse
      *
@@ -3723,7 +4689,81 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Create a file import task from Azure Blob.
+     * Deletes a specified API key resource.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation deletes an API key with a specified name from a project.
+     * - After deletion, the API key immediately becomes invalid and can no longer be used to write data.
+     * - Make the operation idempotent: return `204 No Content` even if the API key does not exist.
+     *
+     * @param request - DeleteApiKeyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteApiKeyResponse
+     *
+     * @param string              $project
+     * @param string              $apiKeyName
+     * @param DeleteApiKeyRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return DeleteApiKeyResponse
+     */
+    public function deleteApiKeyWithOptions($project, $apiKeyName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteApiKey',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/apikeys/' . $apiKeyName . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return DeleteApiKeyResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a specified API key resource.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation deletes an API key with a specified name from a project.
+     * - After deletion, the API key immediately becomes invalid and can no longer be used to write data.
+     * - Make the operation idempotent: return `204 No Content` even if the API key does not exist.
+     *
+     * @param request - DeleteApiKeyRequest
+     *
+     * @returns DeleteApiKeyResponse
+     *
+     * @param string              $project
+     * @param string              $apiKeyName
+     * @param DeleteApiKeyRequest $request
+     *
+     * @return DeleteApiKeyResponse
+     */
+    public function deleteApiKey($project, $apiKeyName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteApiKeyWithOptions($project, $apiKeyName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes an Azure Blob import task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3761,7 +4801,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Create a file import task from Azure Blob.
+     * Deletes an Azure Blob import task.
      *
      * @returns DeleteAzureBlobIngestionResponse
      *
@@ -3779,10 +4819,86 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a log collection rule for an Alibaba Cloud product.
+     * Deletes the custom domain name associated with a project.
      *
      * @remarks
-     * This API can be called only from endpoints in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. Check the console for the actual availability.
+     * - After the deletion succeeds, the system will purge the attach relationship between the custom domain name and the target project, along with the hosted HTTPS certificate. The global ownership undergoes automatic release, allowing other projects to re-authenticate and attach the domain name.
+     * - The deletion operation will only purge the attach relationship and certificate configurations on the Simple Log Service side. It does not automatically delete the CNAME or TXT parse records that you added at your DNS parse provider. To clean up these records, manually delete them in the corresponding DNS console.
+     * - To disable HTTPS certificate hosting for a custom domain name while retaining the domain name attach relationship, invoke the PutCname operation and change the Settings of `certificateConfiguration.deleteCertificate` to `true`. You do not need to invoke this operation.
+     *
+     * @param request - DeleteCnameRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteCnameResponse
+     *
+     * @param string             $project
+     * @param string             $domain
+     * @param DeleteCnameRequest $request
+     * @param string[]           $headers
+     * @param RuntimeOptions     $runtime
+     *
+     * @return DeleteCnameResponse
+     */
+    public function deleteCnameWithOptions($project, $domain, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteCname',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/cname/' . $domain . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return DeleteCnameResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes the custom domain name associated with a project.
+     *
+     * @remarks
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. Check the console for the actual availability.
+     * - After the deletion succeeds, the system will purge the attach relationship between the custom domain name and the target project, along with the hosted HTTPS certificate. The global ownership undergoes automatic release, allowing other projects to re-authenticate and attach the domain name.
+     * - The deletion operation will only purge the attach relationship and certificate configurations on the Simple Log Service side. It does not automatically delete the CNAME or TXT parse records that you added at your DNS parse provider. To clean up these records, manually delete them in the corresponding DNS console.
+     * - To disable HTTPS certificate hosting for a custom domain name while retaining the domain name attach relationship, invoke the PutCname operation and change the Settings of `certificateConfiguration.deleteCertificate` to `true`. You do not need to invoke this operation.
+     *
+     * @param request - DeleteCnameRequest
+     *
+     * @returns DeleteCnameResponse
+     *
+     * @param string             $project
+     * @param string             $domain
+     * @param DeleteCnameRequest $request
+     *
+     * @return DeleteCnameResponse
+     */
+    public function deleteCname($project, $domain, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteCnameWithOptions($project, $domain, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes a collection rule for cloud service log collection.
+     *
+     * @remarks
+     * This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
      *
      * @param request - DeleteCollectionPolicyRequest
      * @param headers - map
@@ -3829,10 +4945,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a log collection rule for an Alibaba Cloud product.
+     * Deletes a collection rule for cloud service log collection.
      *
      * @remarks
-     * This API can be called only from endpoints in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.
+     * This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
      *
      * @param request - DeleteCollectionPolicyRequest
      *
@@ -4066,6 +5182,126 @@ class Sls extends OpenApiClient
     }
 
     /**
+     * Deletes a semantic model.
+     *
+     * @param request - DeleteContextModelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteContextModelResponse
+     *
+     * @param string                    $name
+     * @param DeleteContextModelRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return DeleteContextModelResponse
+     */
+    public function deleteContextModelWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteContextModel',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/context-models/' . $name . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteContextModelResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a semantic model.
+     *
+     * @param request - DeleteContextModelRequest
+     *
+     * @returns DeleteContextModelResponse
+     *
+     * @param string                    $name
+     * @param DeleteContextModelRequest $request
+     *
+     * @return DeleteContextModelResponse
+     */
+    public function deleteContextModel($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteContextModelWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes a single element.
+     *
+     * @param request - DeleteContextModelElementRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteContextModelElementResponse
+     *
+     * @param string                           $name
+     * @param string                           $domain
+     * @param string                           $kind
+     * @param string                           $elementName
+     * @param DeleteContextModelElementRequest $request
+     * @param string[]                         $headers
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return DeleteContextModelElementResponse
+     */
+    public function deleteContextModelElementWithOptions($name, $domain, $kind, $elementName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteContextModelElement',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/context-models/' . $name . '/elements/' . $domain . '/' . $kind . '/' . $elementName . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteContextModelElementResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a single element.
+     *
+     * @param request - DeleteContextModelElementRequest
+     *
+     * @returns DeleteContextModelElementResponse
+     *
+     * @param string                           $name
+     * @param string                           $domain
+     * @param string                           $kind
+     * @param string                           $elementName
+     * @param DeleteContextModelElementRequest $request
+     *
+     * @return DeleteContextModelElementResponse
+     */
+    public function deleteContextModelElement($name, $domain, $kind, $elementName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteContextModelElementWithOptions($name, $domain, $kind, $elementName, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes a dashboard.
      *
      * @remarks
@@ -4136,6 +5372,75 @@ class Sls extends OpenApiClient
     }
 
     /**
+     * Deletes a specified DataAgent. After the DataAgent is deleted, its name is released and can be reused to create a new DataAgent.
+     *
+     * @remarks
+     * ## Deletion is irreversible
+     * - After deletion, the configurations of the DataAgent, such as the display name, description, system prompt, assumed RAM role, and associated context model, cannot be recovered. If you need the same configurations later, call GetDataAgent to record the current configurations before deletion.
+     * ## When the DataAgent does not exist
+     * - If the name in the path does not exist under the current account, the request fails and returns a resource not found error.
+     *
+     * @param request - DeleteDataAgentRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteDataAgentResponse
+     *
+     * @param string                 $name
+     * @param DeleteDataAgentRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return DeleteDataAgentResponse
+     */
+    public function deleteDataAgentWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteDataAgent',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dataagents/' . $name . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteDataAgentResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a specified DataAgent. After the DataAgent is deleted, its name is released and can be reused to create a new DataAgent.
+     *
+     * @remarks
+     * ## Deletion is irreversible
+     * - After deletion, the configurations of the DataAgent, such as the display name, description, system prompt, assumed RAM role, and associated context model, cannot be recovered. If you need the same configurations later, call GetDataAgent to record the current configurations before deletion.
+     * ## When the DataAgent does not exist
+     * - If the name in the path does not exist under the current account, the request fails and returns a resource not found error.
+     *
+     * @param request - DeleteDataAgentRequest
+     *
+     * @returns DeleteDataAgentResponse
+     *
+     * @param string                 $name
+     * @param DeleteDataAgentRequest $request
+     *
+     * @return DeleteDataAgentResponse
+     */
+    public function deleteDataAgent($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteDataAgentWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes a custom domain name that is bound to a project.
      *
      * @remarks
@@ -4198,7 +5503,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a download job.
+     * Deletes a download task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4236,7 +5541,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a download job.
+     * Deletes a download task.
      *
      * @returns DeleteDownloadJobResponse
      *
@@ -4310,7 +5615,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes an ES/OpenSearch ingestion task.
+     * Deletes an Elasticsearch or OpenSearch import task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4348,7 +5653,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes an ES/OpenSearch ingestion task.
+     * Deletes an Elasticsearch or OpenSearch import task.
      *
      * @returns DeleteElasticsearchIngestionResponse
      *
@@ -4486,11 +5791,72 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a Logstore, including all shards and indexes in the Logstore.
+     * Deletes a Kafka import task.
+     *
+     * @param request - DeleteKafkaIngestionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteKafkaIngestionResponse
+     *
+     * @param string                      $project
+     * @param string                      $kafkaIngestionName
+     * @param DeleteKafkaIngestionRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return DeleteKafkaIngestionResponse
+     */
+    public function deleteKafkaIngestionWithOptions($project, $kafkaIngestionName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteKafkaIngestion',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/kafkaingestions/' . $kafkaIngestionName . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'any',
+        ]);
+
+        return DeleteKafkaIngestionResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a Kafka import task.
+     *
+     * @param request - DeleteKafkaIngestionRequest
+     *
+     * @returns DeleteKafkaIngestionResponse
+     *
+     * @param string                      $project
+     * @param string                      $kafkaIngestionName
+     * @param DeleteKafkaIngestionRequest $request
+     *
+     * @return DeleteKafkaIngestionResponse
+     */
+    public function deleteKafkaIngestion($project, $kafkaIngestionName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteKafkaIngestionWithOptions($project, $kafkaIngestionName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes a specified Logstore, including all shard data and indexes.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4528,11 +5894,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a Logstore, including all shards and indexes in the Logstore.
+     * Deletes a specified Logstore, including all shard data and indexes.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @returns DeleteLogStoreResponse
      *
@@ -4610,6 +5975,92 @@ class Sls extends OpenApiClient
     }
 
     /**
+     * Deletes log data from a Logstore under a specified project.
+     *
+     * @remarks
+     * The Host is composed of the project name and the Log Service endpoint. You need to specify the project in the Host.
+     *
+     * @param request - DeleteLogsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteLogsResponse
+     *
+     * @param string            $project
+     * @param string            $logstore
+     * @param DeleteLogsRequest $request
+     * @param string[]          $headers
+     * @param RuntimeOptions    $runtime
+     *
+     * @return DeleteLogsResponse
+     */
+    public function deleteLogsWithOptions($project, $logstore, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $body = [];
+        if (null !== $request->from) {
+            @$body['from'] = $request->from;
+        }
+
+        if (null !== $request->query) {
+            @$body['query'] = $request->query;
+        }
+
+        if (null !== $request->rowId) {
+            @$body['rowId'] = $request->rowId;
+        }
+
+        if (null !== $request->to) {
+            @$body['to'] = $request->to;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteLogs',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/logstores/' . $logstore . '/deletelogs',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteLogsResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes log data from a Logstore under a specified project.
+     *
+     * @remarks
+     * The Host is composed of the project name and the Log Service endpoint. You need to specify the project in the Host.
+     *
+     * @param request - DeleteLogsRequest
+     *
+     * @returns DeleteLogsResponse
+     *
+     * @param string            $project
+     * @param string            $logstore
+     * @param DeleteLogsRequest $request
+     *
+     * @return DeleteLogsResponse
+     */
+    public function deleteLogs($project, $logstore, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteLogsWithOptions($project, $logstore, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes a Logtail pipeline configuration.
      *
      * @remarks
@@ -4672,11 +6123,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a machine group. If the Logtail configurations for log collection are applied to a machine group, the configurations are disassociated from the machine group after the machine group is deleted.
+     * Deletes a machine group. If a Logtail collection configuration is applied to the machine group, the corresponding Logtail configuration is disassociated after the machine group is deleted.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4714,11 +6164,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a machine group. If the Logtail configurations for log collection are applied to a machine group, the configurations are disassociated from the machine group after the machine group is deleted.
+     * Deletes a machine group. If a Logtail collection configuration is applied to the machine group, the corresponding Logtail configuration is disassociated after the machine group is deleted.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @returns DeleteMachineGroupResponse
      *
@@ -4795,10 +6244,10 @@ class Sls extends OpenApiClient
      * Deletes a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have authorization to manage Operation logs and EPS resources of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4839,10 +6288,10 @@ class Sls extends OpenApiClient
      * Deletes a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have authorization to manage Operation logs and EPS resources of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @returns DeleteMaxComputeExportResponse
      *
@@ -4992,7 +6441,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes an OSS-HDFS data shipping job.
+     * Deletes a specified OSS-HDFS data shipping job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5030,7 +6479,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes an OSS-HDFS data shipping job.
+     * Deletes a specified OSS-HDFS data shipping job.
      *
      * @returns DeleteOSSHDFSExportResponse
      *
@@ -5048,7 +6497,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes an OSS import task.
+     * Deletes an OSS import job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5086,7 +6535,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes an OSS import task.
+     * Deletes an OSS import job.
      *
      * @returns DeleteOSSIngestionResponse
      *
@@ -5107,16 +6556,10 @@ class Sls extends OpenApiClient
      * Deletes a specified project.
      *
      * @remarks
-     * ### Description
-     * - The Host parameter consists of a project name and a Simple Log Service Endpoint. You must specify the project name in the Host parameter.
-     * - You must create and obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has permissions on all API operations, which poses a high security threat. We recommend that you use a RAM user to call API operations or perform O\\&M. The RAM user must have the permissions to operate on Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - When you delete a project, all its log data and configurations are released and cannot be recovered. To prevent data loss, confirm the action before you delete the project.
-     * ### Authorization
-     * The following table lists the authorization information for this API operation. To grant a RAM user or RAM role the permissions to call this API operation, add this information to the Action element of a RAM access policy statement.
-     * | Action              | Resource description in an authorization policy           |
-     * | :------------------ | :-------------------------------------------------------- |
-     * | `log:DeleteProject` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     * - After a project is deleted, all log data and configuration information managed by the project are released and cannot be recovered. Proceed with caution before deleting a project to avoid data loss.
      *
      * @param request - DeleteProjectRequest
      * @param headers - map
@@ -5139,6 +6582,10 @@ class Sls extends OpenApiClient
         $query = [];
         if (null !== $request->forceDelete) {
             @$query['forceDelete'] = $request->forceDelete;
+        }
+
+        if (null !== $request->moveToRecycleBin) {
+            @$query['moveToRecycleBin'] = $request->moveToRecycleBin;
         }
 
         $req = new OpenApiRequest([
@@ -5165,16 +6612,10 @@ class Sls extends OpenApiClient
      * Deletes a specified project.
      *
      * @remarks
-     * ### Description
-     * - The Host parameter consists of a project name and a Simple Log Service Endpoint. You must specify the project name in the Host parameter.
-     * - You must create and obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has permissions on all API operations, which poses a high security threat. We recommend that you use a RAM user to call API operations or perform O\\&M. The RAM user must have the permissions to operate on Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - When you delete a project, all its log data and configurations are released and cannot be recovered. To prevent data loss, confirm the action before you delete the project.
-     * ### Authorization
-     * The following table lists the authorization information for this API operation. To grant a RAM user or RAM role the permissions to call this API operation, add this information to the Action element of a RAM access policy statement.
-     * | Action              | Resource description in an authorization policy           |
-     * | :------------------ | :-------------------------------------------------------- |
-     * | `log:DeleteProject` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     * - After a project is deleted, all log data and configuration information managed by the project are released and cannot be recovered. Proceed with caution before deleting a project to avoid data loss.
      *
      * @param request - DeleteProjectRequest
      *
@@ -5194,14 +6635,14 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a project policy.
+     * Deletes the authorization policy of a project.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see [API request Host description](https://help.aliyun.com/document_detail/3181037.html).
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions for the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs you want to query belong are identified. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5238,14 +6679,14 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a project policy.
+     * Deletes the authorization policy of a project.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see [API request Host description](https://help.aliyun.com/document_detail/3181037.html).
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions for the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs you want to query belong are identified. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @returns DeleteProjectPolicyResponse
      *
@@ -5262,7 +6703,70 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes an S3 ingestion task.
+     * Deletes resource records in batches.
+     *
+     * @param request - DeleteResourceRecordRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteResourceRecordResponse
+     *
+     * @param string                      $resourceName
+     * @param DeleteResourceRecordRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return DeleteResourceRecordResponse
+     */
+    public function deleteResourceRecordWithOptions($resourceName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->ids) {
+            @$query['ids'] = $request->ids;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteResourceRecord',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/resources/' . $resourceName . '/records',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return DeleteResourceRecordResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes resource records in batches.
+     *
+     * @param request - DeleteResourceRecordRequest
+     *
+     * @returns DeleteResourceRecordResponse
+     *
+     * @param string                      $resourceName
+     * @param DeleteResourceRecordRequest $request
+     *
+     * @return DeleteResourceRecordResponse
+     */
+    public function deleteResourceRecord($resourceName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteResourceRecordWithOptions($resourceName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes an S3 import task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5300,7 +6804,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes an S3 ingestion task.
+     * Deletes an S3 import task.
      *
      * @returns DeleteS3IngestionResponse
      *
@@ -5400,7 +6904,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a Scheduled SQL job.
+     * Deletes a specified scheduled query.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5438,7 +6942,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a Scheduled SQL job.
+     * Deletes a specified scheduled query.
      *
      * @returns DeleteScheduledSQLResponse
      *
@@ -5456,7 +6960,133 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a dataset by using the name of the dataset.
+     * Deletes a Source UModel.
+     *
+     * @param request - DeleteSourceModelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteSourceModelResponse
+     *
+     * @param string                   $project
+     * @param DeleteSourceModelRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return DeleteSourceModelResponse
+     */
+    public function deleteSourceModelWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteSourceModel',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/source-models',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteSourceModelResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a Source UModel.
+     *
+     * @param request - DeleteSourceModelRequest
+     *
+     * @returns DeleteSourceModelResponse
+     *
+     * @param string                   $project
+     * @param DeleteSourceModelRequest $request
+     *
+     * @return DeleteSourceModelResponse
+     */
+    public function deleteSourceModel($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteSourceModelWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes a single Source UModel element.
+     *
+     * @param request - DeleteSourceModelElementRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteSourceModelElementResponse
+     *
+     * @param string                          $project
+     * @param string                          $domain
+     * @param string                          $kind
+     * @param string                          $name
+     * @param DeleteSourceModelElementRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return DeleteSourceModelElementResponse
+     */
+    public function deleteSourceModelElementWithOptions($project, $domain, $kind, $name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteSourceModelElement',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/source-models/elements/' . $domain . '/' . $kind . '/' . $name . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteSourceModelElementResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a single Source UModel element.
+     *
+     * @param request - DeleteSourceModelElementRequest
+     *
+     * @returns DeleteSourceModelElementResponse
+     *
+     * @param string                          $project
+     * @param string                          $domain
+     * @param string                          $kind
+     * @param string                          $name
+     * @param DeleteSourceModelElementRequest $request
+     *
+     * @return DeleteSourceModelElementResponse
+     */
+    public function deleteSourceModelElement($project, $domain, $kind, $name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteSourceModelElementWithOptions($project, $domain, $kind, $name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes a specified storeview by name.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5494,7 +7124,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Deletes a dataset by using the name of the dataset.
+     * Deletes a specified storeview by name.
      *
      * @returns DeleteStoreViewResponse
      *
@@ -5509,6 +7139,71 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->deleteStoreViewWithOptions($project, $name, $headers, $runtime);
+    }
+
+    /**
+     * Deletes a session under the specified DataAgent.
+     *
+     * @remarks
+     * After a session is deleted, it can no longer be queried by using GetThread or GetThreadData, and it cannot be recovered. Proceed with caution. Repeatedly calling this operation on the same session does not result in an error.
+     *
+     * @param request - DeleteThreadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteThreadResponse
+     *
+     * @param string              $name
+     * @param string              $threadId
+     * @param DeleteThreadRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return DeleteThreadResponse
+     */
+    public function deleteThreadWithOptions($name, $threadId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteThread',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dataagents/' . $name . '/threads/' . $threadId . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteThreadResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a session under the specified DataAgent.
+     *
+     * @remarks
+     * After a session is deleted, it can no longer be queried by using GetThread or GetThreadData, and it cannot be recovered. Proceed with caution. Repeatedly calling this operation on the same session does not result in an error.
+     *
+     * @param request - DeleteThreadRequest
+     *
+     * @returns DeleteThreadResponse
+     *
+     * @param string              $name
+     * @param string              $threadId
+     * @param DeleteThreadRequest $request
+     *
+     * @return DeleteThreadResponse
+     */
+    public function deleteThread($name, $threadId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteThreadWithOptions($name, $threadId, $request, $headers, $runtime);
     }
 
     /**
@@ -5629,7 +7324,69 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Disables the Scheduled SQL feature.
+     * Disables a specified API key to prevent it from being used to write data.
+     *
+     * @param request - DisableApiKeyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DisableApiKeyResponse
+     *
+     * @param string               $project
+     * @param string               $apiKeyName
+     * @param DisableApiKeyRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return DisableApiKeyResponse
+     */
+    public function disableApiKeyWithOptions($project, $apiKeyName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DisableApiKey',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/apikeys/' . $apiKeyName . '/disable',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return DisableApiKeyResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Disables a specified API key to prevent it from being used to write data.
+     *
+     * @param request - DisableApiKeyRequest
+     *
+     * @returns DisableApiKeyResponse
+     *
+     * @param string               $project
+     * @param string               $apiKeyName
+     * @param DisableApiKeyRequest $request
+     *
+     * @return DisableApiKeyResponse
+     */
+    public function disableApiKey($project, $apiKeyName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->disableApiKeyWithOptions($project, $apiKeyName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Disables a specified scheduled query.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5667,7 +7424,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Disables the Scheduled SQL feature.
+     * Disables a specified scheduled query.
      *
      * @returns DisableScheduledSQLResponse
      *
@@ -5741,7 +7498,79 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Enables the Scheduled SQL feature.
+     * Enables a specified API key so that it can continue to be used to write data.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation restores a specified API key from the disabled state to the enabled state.
+     * - After the API key is enabled, it can continue to be used to write data.
+     *
+     * @param request - EnableApiKeyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns EnableApiKeyResponse
+     *
+     * @param string              $project
+     * @param string              $apiKeyName
+     * @param EnableApiKeyRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return EnableApiKeyResponse
+     */
+    public function enableApiKeyWithOptions($project, $apiKeyName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'EnableApiKey',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/apikeys/' . $apiKeyName . '/enable',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return EnableApiKeyResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Enables a specified API key so that it can continue to be used to write data.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation restores a specified API key from the disabled state to the enabled state.
+     * - After the API key is enabled, it can continue to be used to write data.
+     *
+     * @param request - EnableApiKeyRequest
+     *
+     * @returns EnableApiKeyResponse
+     *
+     * @param string              $project
+     * @param string              $apiKeyName
+     * @param EnableApiKeyRequest $request
+     *
+     * @return EnableApiKeyResponse
+     */
+    public function enableApiKey($project, $apiKeyName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->enableApiKeyWithOptions($project, $apiKeyName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Starts the specified scheduled query.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5779,7 +7608,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Enables the Scheduled SQL feature.
+     * Starts the specified scheduled query.
      *
      * @returns EnableScheduledSQLResponse
      *
@@ -5797,7 +7626,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves a process-level configuration.
+     * Retrieves process-level configurations.
      *
      * @param tmpReq - GetAgentInstanceConfigRequest
      * @param headers - map
@@ -5846,7 +7675,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves a process-level configuration.
+     * Retrieves process-level configurations.
      *
      * @param request - GetAgentInstanceConfigRequest
      *
@@ -5866,7 +7695,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the information about an alert rule.
+     * Retrieves a specified alert rule.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5904,7 +7733,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the information about an alert rule.
+     * Retrieves a specified alert rule.
      *
      * @returns GetAlertResponse
      *
@@ -5922,10 +7751,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves a data struct from a dataset by its unique identity.
+     * Retrieves the data structure in the centralized data storage by using the unique identity of the data.
      *
      * @remarks
-     * This operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5960,10 +7789,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves a data struct from a dataset by its unique identity.
+     * Retrieves the data structure in the centralized data storage by using the unique identity of the data.
      *
      * @remarks
-     * This operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @returns GetAnnotationDataResponse
      *
@@ -5981,10 +7810,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves information about a dataset.
+     * Retrieves dataset information.
      *
      * @remarks
-     * The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6018,10 +7847,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves information about a dataset.
+     * Retrieves dataset information.
      *
      * @remarks
-     * The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
      *
      * @returns GetAnnotationDataSetResponse
      *
@@ -6038,10 +7867,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves a label table by its ID.
+     * Retrieves a label table by label ID.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation must be China East 2 (Shanghai) or Singapore.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6075,10 +7904,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves a label table by its ID.
+     * Retrieves a label table by label ID.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation must be China East 2 (Shanghai) or Singapore.
      *
      * @returns GetAnnotationLabelResponse
      *
@@ -6092,6 +7921,80 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->getAnnotationLabelWithOptions($labelId, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the details of a specified API key by its name.
+     *
+     * @remarks
+     * ## Request description
+     * - This API retrieves the details of a specified API key by using `apiKeyName`.
+     * - The returned information includes the name, key, status, description, list of allowed logstores, creation time, and update time of the API key.
+     * - `log:GetApiKey` is considered a sensitive permission. Exercise caution when calling this API.
+     *
+     * @param request - GetApiKeyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetApiKeyResponse
+     *
+     * @param string           $project
+     * @param string           $apiKeyName
+     * @param GetApiKeyRequest $request
+     * @param string[]         $headers
+     * @param RuntimeOptions   $runtime
+     *
+     * @return GetApiKeyResponse
+     */
+    public function getApiKeyWithOptions($project, $apiKeyName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetApiKey',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/apikeys/' . $apiKeyName . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetApiKeyResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the details of a specified API key by its name.
+     *
+     * @remarks
+     * ## Request description
+     * - This API retrieves the details of a specified API key by using `apiKeyName`.
+     * - The returned information includes the name, key, status, description, list of allowed logstores, creation time, and update time of the API key.
+     * - `log:GetApiKey` is considered a sensitive permission. Exercise caution when calling this API.
+     *
+     * @param request - GetApiKeyRequest
+     *
+     * @returns GetApiKeyResponse
+     *
+     * @param string           $project
+     * @param string           $apiKeyName
+     * @param GetApiKeyRequest $request
+     *
+     * @return GetApiKeyResponse
+     */
+    public function getApiKey($project, $apiKeyName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getApiKeyWithOptions($project, $apiKeyName, $request, $headers, $runtime);
     }
 
     /**
@@ -6297,7 +8200,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Gets the details of an Azure Blob ingestion.
+     * Retrieves an Azure Blob import task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6335,7 +8238,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Gets the details of an Azure Blob ingestion.
+     * Retrieves an Azure Blob import task.
      *
      * @returns GetAzureBlobIngestionResponse
      *
@@ -6429,10 +8332,88 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * You can call the GetCollectionPolicy operation to retrieve the details of a specific rule.
+     * Queries the ownership verification token for a custom domain name in a project.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.
+     * - This operation only queries authentication tokens that were generated by calling CreateCnameToken and are still valid. It does not automatically create new tokens.
+     * - If no token has been created for the domain name, the token has exceeded the 72-hour validity period, or the token was consumed after being successfully bound, calling this operation returns a `404 CnameTokenNotFound` error.
+     *
+     * @param request - GetCnameTokenRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetCnameTokenResponse
+     *
+     * @param string               $project
+     * @param GetCnameTokenRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return GetCnameTokenResponse
+     */
+    public function getCnameTokenWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $query = [];
+        if (null !== $request->cname) {
+            @$query['cname'] = $request->cname;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetCnameToken',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/cname-tokens',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetCnameTokenResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the ownership verification token for a custom domain name in a project.
+     *
+     * @remarks
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.
+     * - This operation only queries authentication tokens that were generated by calling CreateCnameToken and are still valid. It does not automatically create new tokens.
+     * - If no token has been created for the domain name, the token has exceeded the 72-hour validity period, or the token was consumed after being successfully bound, calling this operation returns a `404 CnameTokenNotFound` error.
+     *
+     * @param request - GetCnameTokenRequest
+     *
+     * @returns GetCnameTokenResponse
+     *
+     * @param string               $project
+     * @param GetCnameTokenRequest $request
+     *
+     * @return GetCnameTokenResponse
+     */
+    public function getCnameToken($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getCnameTokenWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the specified collection policy.
+     *
+     * @remarks
+     * This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
      *
      * @param request - GetCollectionPolicyRequest
      * @param headers - map
@@ -6479,10 +8460,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * You can call the GetCollectionPolicy operation to retrieve the details of a specific rule.
+     * Retrieves the specified collection policy.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.
+     * This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
      *
      * @param request - GetCollectionPolicyRequest
      *
@@ -6502,15 +8483,15 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Gets the details of a Logtail configuration.
+     * Retrieves the details of a Logtail configuration.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a RAM user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
-     * - The name of the required Logtail configuration is obtained. For more information, see [ListConfig](https://help.aliyun.com/document_detail/29043.html).
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * - You have obtained the name of the Logtail configuration. For more information, see [ListConfig](https://help.aliyun.com/document_detail/29043.html).
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6548,15 +8529,15 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Gets the details of a Logtail configuration.
+     * Retrieves the details of a Logtail configuration.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a RAM user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
-     * - The name of the required Logtail configuration is obtained. For more information, see [ListConfig](https://help.aliyun.com/document_detail/29043.html).
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * - You have obtained the name of the Logtail configuration. For more information, see [ListConfig](https://help.aliyun.com/document_detail/29043.html).
      *
      * @returns GetConfigResponse
      *
@@ -6740,15 +8721,72 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves a cursor based on a specified time.
+     * Retrieves the details of a semantic model.
+     *
+     * @param request - GetContextModelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetContextModelResponse
+     *
+     * @param string                 $name
+     * @param GetContextModelRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetContextModelResponse
+     */
+    public function getContextModelWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetContextModel',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/context-models/' . $name . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetContextModelResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the details of a semantic model.
+     *
+     * @param request - GetContextModelRequest
+     *
+     * @returns GetContextModelResponse
+     *
+     * @param string                 $name
+     * @param GetContextModelRequest $request
+     *
+     * @return GetContextModelResponse
+     */
+    public function getContextModel($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getContextModelWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the cursor corresponding to a specified time.
      *
      * @remarks
-     * ### Description
-     * - The host consists of a project name and a Simple Log Service endpoint. You must specify the project name in the host.
-     * - The relationship among a cursor, a project, a Logstore, and a shard is as follows:
-     *   - A project contains multiple Logstores.
-     *   - Each Logstore contains multiple shards.
-     *   - A cursor indicates the position of a specific log.
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - You can use a cursor to obtain the position of a specific log. The relationships among the cursor, project, Logstore, and shard are as follows:
+     *     - A project contains multiple Logstores.
+     *     - Each Logstore contains multiple shards.
+     *     - You can use a cursor to obtain the position of a specific log.
      *
      * @param request - GetCursorRequest
      * @param headers - map
@@ -6796,15 +8834,15 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves a cursor based on a specified time.
+     * Retrieves the cursor corresponding to a specified time.
      *
      * @remarks
-     * ### Description
-     * - The host consists of a project name and a Simple Log Service endpoint. You must specify the project name in the host.
-     * - The relationship among a cursor, a project, a Logstore, and a shard is as follows:
-     *   - A project contains multiple Logstores.
-     *   - Each Logstore contains multiple shards.
-     *   - A cursor indicates the position of a specific log.
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - You can use a cursor to obtain the position of a specific log. The relationships among the cursor, project, Logstore, and shard are as follows:
+     *     - A project contains multiple Logstores.
+     *     - Each Logstore contains multiple shards.
+     *     - You can use a cursor to obtain the position of a specific log.
      *
      * @param request - GetCursorRequest
      *
@@ -6990,7 +9028,70 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves information about a download task.
+     * Retrieves a DataAgent.
+     *
+     * @remarks
+     * Returns the complete configuration of a single DataAgent by name, including the assumed RAM role, associated context models, and system prompt. Returns a 404 error if the DataAgent does not exist.
+     *
+     * @param request - GetDataAgentRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDataAgentResponse
+     *
+     * @param string              $name
+     * @param GetDataAgentRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return GetDataAgentResponse
+     */
+    public function getDataAgentWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetDataAgent',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dataagents/' . $name . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDataAgentResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves a DataAgent.
+     *
+     * @remarks
+     * Returns the complete configuration of a single DataAgent by name, including the assumed RAM role, associated context models, and system prompt. Returns a 404 error if the DataAgent does not exist.
+     *
+     * @param request - GetDataAgentRequest
+     *
+     * @returns GetDataAgentResponse
+     *
+     * @param string              $name
+     * @param GetDataAgentRequest $request
+     *
+     * @return GetDataAgentResponse
+     */
+    public function getDataAgent($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getDataAgentWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the information about a download job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7028,7 +9129,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves information about a download task.
+     * Retrieves the information about a download job.
      *
      * @returns GetDownloadJobResponse
      *
@@ -7046,7 +9147,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves the configuration of a specified extract, transform, and load (ETL) job.
+     * Retrieves the configuration of a specified data transformation job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7084,7 +9185,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves the configuration of a specified extract, transform, and load (ETL) job.
+     * Retrieves the configuration of a specified data transformation job.
      *
      * @returns GetETLResponse
      *
@@ -7102,7 +9203,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves information about an ES/OpenSearch import job.
+     * Retrieves an ES/OpenSearch import task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7140,7 +9241,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves information about an ES/OpenSearch import job.
+     * Retrieves an ES/OpenSearch import task.
      *
      * @returns GetElasticsearchIngestionResponse
      *
@@ -7158,7 +9259,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves a Google Cloud Storage (GCS) file import task.
+     * Retrieves a GCP Cloud Storage file import task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7196,7 +9297,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves a Google Cloud Storage (GCS) file import task.
+     * Retrieves a GCP Cloud Storage file import task.
      *
      * @returns GetGCSIngestionResponse
      *
@@ -7214,18 +9315,24 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * You can call the GetHistograms operation to query the distribution of logs that meet the search criteria in a specified Logstore.
+     * Queries the distribution of logs that meet the query syntax conditions in a specified Logstore.
      *
      * @remarks
-     * ### Interface description
-     * - The Host in the request syntax consists of the project name and the Simple Log Service Endpoint. You must specify the project in the Host.
-     * - The subintervals in the response are divided consistently. If the requested time range is the same, the subinterval division in the response is also the same.
-     * - If the number of logs in a query varies greatly, the Simple Log Service application programming interface (API) cannot predict how many calls are needed to retrieve the full result. You must check the status of the progress member in each response. This status indicates whether to call the operation again to retrieve the final result. Each repeated call consumes the same number of query CUs.
-     * - The delay between when a log is written to a Logstore and when it can be queried using the GetHistograms and GetLogs operations varies by log type. Simple Log Service classifies logs into two types based on their timestamps:
-     *   - Real-time data: The log timestamp is within the range of (-180 seconds, +900 seconds] relative to the server\\"s current time. For example, if a log\\"s timestamp is UTC 2014-09-25 12:03:00 and the server receives it at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The maximum latency for real-time data to become searchable is 3 seconds. In 99.9% of cases, the data is searchable within 1 second.
-     *   - Historical data: The log timestamp is within the range of [-7 × 86400 seconds, -180 seconds) relative to the server\\"s current time. For example, if a log\\"s timestamp is UTC 2014-09-25 12:00:00 and the server receives it at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically happens during data backfill.
-     * > Simple Log Service calculates the difference between the log time (the __time__ field) and the time the server received the log (the __tag__:__receive_time__ field). If the difference is in the range of (-180 seconds, 900 seconds], the data is real-time data. If the difference is in the range of [-7 × 86400 seconds, -180 seconds), the data is historical data.
-     * - Simple Log Service provides a Java software development kit (SDK) example for using the GetHistograms query. For more information, see [Use GetHistograms to query log distribution](https://help.aliyun.com/document_detail/462234.html).
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources (EPS resource), such as Operation logs. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name of the project, the region, and the name of the Logstore to which the logs belong are identified. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
+     * - The query parameter supports only query statements and does not support analytic statements. For more information about the detailed syntax and limits of query statements, see [Query overview](https://help.aliyun.com/document_detail/113274.html).
+     * - The subinterval division method in the response of this operation is always stable. If the time range of the query request remains unchanged, the subinterval division result in the response also remains unchanged.
+     * - When the number of logs involved in the query is extremely large, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, check the progress status value in the returned result of each request to determine whether to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.
+     * - The latency from when a log is written to a Logstore to when the log is queried by using the GetHistograms or GetLogs operation varies based on the written log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:
+     *     - Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current server time. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The latency from when real-time data is written to when it can be queried in the LogSearch interface is 3 seconds.
+     *     - Historical data: The time point in the log is within the range of [-7 × 86400 seconds, -180 seconds) relative to the current server time. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically occurs in data backfill scenarios.
+     *    The maximum latency from when real-time data is written to when it can be queried is 3 seconds. In 99.9% of cases, the query is completed within 1 second.
+     * > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receipt time (field name: __tag__:__receive_time__). If the difference is within the range of (-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the log is historical data.
+     * - Simple Log Service provides an example of using GetHistograms in the Java SDK. For more information, see [Use GetHistograms to query log distribution](https://help.aliyun.com/document_detail/462234.html).
      *
      * @param request - GetHistogramsRequest
      * @param headers - map
@@ -7284,18 +9391,24 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * You can call the GetHistograms operation to query the distribution of logs that meet the search criteria in a specified Logstore.
+     * Queries the distribution of logs that meet the query syntax conditions in a specified Logstore.
      *
      * @remarks
-     * ### Interface description
-     * - The Host in the request syntax consists of the project name and the Simple Log Service Endpoint. You must specify the project in the Host.
-     * - The subintervals in the response are divided consistently. If the requested time range is the same, the subinterval division in the response is also the same.
-     * - If the number of logs in a query varies greatly, the Simple Log Service application programming interface (API) cannot predict how many calls are needed to retrieve the full result. You must check the status of the progress member in each response. This status indicates whether to call the operation again to retrieve the final result. Each repeated call consumes the same number of query CUs.
-     * - The delay between when a log is written to a Logstore and when it can be queried using the GetHistograms and GetLogs operations varies by log type. Simple Log Service classifies logs into two types based on their timestamps:
-     *   - Real-time data: The log timestamp is within the range of (-180 seconds, +900 seconds] relative to the server\\"s current time. For example, if a log\\"s timestamp is UTC 2014-09-25 12:03:00 and the server receives it at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The maximum latency for real-time data to become searchable is 3 seconds. In 99.9% of cases, the data is searchable within 1 second.
-     *   - Historical data: The log timestamp is within the range of [-7 × 86400 seconds, -180 seconds) relative to the server\\"s current time. For example, if a log\\"s timestamp is UTC 2014-09-25 12:00:00 and the server receives it at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically happens during data backfill.
-     * > Simple Log Service calculates the difference between the log time (the __time__ field) and the time the server received the log (the __tag__:__receive_time__ field). If the difference is in the range of (-180 seconds, 900 seconds], the data is real-time data. If the difference is in the range of [-7 × 86400 seconds, -180 seconds), the data is historical data.
-     * - Simple Log Service provides a Java software development kit (SDK) example for using the GetHistograms query. For more information, see [Use GetHistograms to query log distribution](https://help.aliyun.com/document_detail/462234.html).
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources (EPS resource), such as Operation logs. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name of the project, the region, and the name of the Logstore to which the logs belong are identified. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
+     * - The query parameter supports only query statements and does not support analytic statements. For more information about the detailed syntax and limits of query statements, see [Query overview](https://help.aliyun.com/document_detail/113274.html).
+     * - The subinterval division method in the response of this operation is always stable. If the time range of the query request remains unchanged, the subinterval division result in the response also remains unchanged.
+     * - When the number of logs involved in the query is extremely large, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, check the progress status value in the returned result of each request to determine whether to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.
+     * - The latency from when a log is written to a Logstore to when the log is queried by using the GetHistograms or GetLogs operation varies based on the written log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:
+     *     - Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current server time. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The latency from when real-time data is written to when it can be queried in the LogSearch interface is 3 seconds.
+     *     - Historical data: The time point in the log is within the range of [-7 × 86400 seconds, -180 seconds) relative to the current server time. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically occurs in data backfill scenarios.
+     *    The maximum latency from when real-time data is written to when it can be queried is 3 seconds. In 99.9% of cases, the query is completed within 1 second.
+     * > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receipt time (field name: __tag__:__receive_time__). If the difference is within the range of (-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the log is historical data.
+     * - Simple Log Service provides an example of using GetHistograms in the Java SDK. For more information, see [Use GetHistograms to query log distribution](https://help.aliyun.com/document_detail/462234.html).
      *
      * @param request - GetHistogramsRequest
      *
@@ -7316,11 +9429,19 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the index of a Logstore.
+     * Queries the index configurations of a specified Logstore.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have the permissions to manage Operation logs and the EPS resource in Simple Log Service. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+     * ### Authentication resources
+     * The following table lists the authentication resources and authorization information of this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.
+     * |Action |Resource description in the authorization policy |
+     * | :------------ | :------------ |
+     * | `log:GetIndex` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7358,11 +9479,19 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the index of a Logstore.
+     * Queries the index configurations of a specified Logstore.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have the permissions to manage Operation logs and the EPS resource in Simple Log Service. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+     * ### Authentication resources
+     * The following table lists the authentication resources and authorization information of this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.
+     * |Action |Resource description in the authorization policy |
+     * | :------------ | :------------ |
+     * | `log:GetIndex` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
      *
      * @returns GetIndexResponse
      *
@@ -7436,11 +9565,103 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a Logstore.
+     * Retrieves a job instance.
      *
      * @remarks
-     * ### Description
-     * The host consists of the project name and the Log Service endpoint.
+     * ## Description
+     * - This API operation is used to query the details of a specific node instance in a project.
+     * - The `callerOwner` parameter is an optional options parameter that identifies the owner information of the invoker.
+     * - Ensure that the `projectName`, `jobName`, and `instanceId` parameters are correct to obtain the expected response.
+     * - This operation supports HTTP and HTTPS protocols and requires a valid AccessKey pair to authenticate.
+     *
+     * @param request - GetJobInstanceRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetJobInstanceResponse
+     *
+     * @param string                $project
+     * @param string                $jobName
+     * @param string                $instanceId
+     * @param GetJobInstanceRequest $request
+     * @param string[]              $headers
+     * @param RuntimeOptions        $runtime
+     *
+     * @return GetJobInstanceResponse
+     */
+    public function getJobInstanceWithOptions($project, $jobName, $instanceId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $query = [];
+        if (null !== $request->callerOwner) {
+            @$query['callerOwner'] = $request->callerOwner;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetJobInstance',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/jobs/' . $jobName . '/jobinstances/' . $instanceId . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetJobInstanceResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves a job instance.
+     *
+     * @remarks
+     * ## Description
+     * - This API operation is used to query the details of a specific node instance in a project.
+     * - The `callerOwner` parameter is an optional options parameter that identifies the owner information of the invoker.
+     * - Ensure that the `projectName`, `jobName`, and `instanceId` parameters are correct to obtain the expected response.
+     * - This operation supports HTTP and HTTPS protocols and requires a valid AccessKey pair to authenticate.
+     *
+     * @param request - GetJobInstanceRequest
+     *
+     * @returns GetJobInstanceResponse
+     *
+     * @param string                $project
+     * @param string                $jobName
+     * @param string                $instanceId
+     * @param GetJobInstanceRequest $request
+     *
+     * @return GetJobInstanceResponse
+     */
+    public function getJobInstance($project, $jobName, $instanceId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getJobInstanceWithOptions($project, $jobName, $instanceId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the details of a Logstore.
+     *
+     * @remarks
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has the access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
+     * |Action | Resource |
+     * | :------------ | :------------ |
+     * | `log:GetLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7478,11 +9699,19 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a Logstore.
+     * Queries the details of a Logstore.
      *
      * @remarks
-     * ### Description
-     * The host consists of the project name and the Log Service endpoint.
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has the access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
+     * |Action | Resource |
+     * | :------------ | :------------ |
+     * | `log:GetLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
      *
      * @returns GetLogStoreResponse
      *
@@ -7694,31 +9923,32 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries log data from a Logstore in the specified project.
+     * Queries log data in a specified Logstore of a specified project. This operation is deprecated. Use the GetLogsV2 operation instead.
      *
      * @remarks
-     * ###
-     * > Simple Log Service supports scheduled SQL jobs. For details, see [Create a scheduled SQL job](https://help.aliyun.com/document_detail/286457.html).
-     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project name in the Host.
-     * - Create and obtain an AccessKey pair. For details, see [AccessKey pair](https://help.aliyun.com/document_detail/2766629.html).
-     * Create and use a RAM user to make API calls or perform routine O\\&M. Using an Alibaba Cloud account AccessKey pair grants access to all APIs and poses a high security risk. Ensure the RAM user has the required permissions for Simple Log Service resources. For details, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the project name, region, and Logstore name for the logs to query. See [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
-     * - Simple Log Service imposes limits on log queries. Design appropriate query and analytic statements and set a reasonable time range. See [Log query limits](https://help.aliyun.com/document_detail/43772.html) and [Log analysis limits](https://help.aliyun.com/document_detail/53608.html).
-     * - Configure indexes before querying logs. See [Create indexes](https://help.aliyun.com/document_detail/90732.html).
-     * - When the number of matching logs varies significantly, the API cannot predict how many calls are needed to retrieve the complete result. Check the `x-log-progress` header in each response to determine whether to repeat the call. Each repeated call consumes the same number of query capacity units (CUs).
-     * - After a log is written to a Logstore, the latency before it becomes queryable through the GetHistograms and GetLogs operations depends on the log type. Simple Log Service classifies logs into two types based on their timestamps:
-     *   - Real-time data: The log timestamp falls within (-180 seconds, 900 seconds] relative to the current server time. For example, if a log is generated at UTC 2014-09-25 12:03:00 and is received by the server at UTC 2014-09-25 12:05:00, the log is classified as real-time data. This is typical in normal scenarios. Real-time data becomes queryable in about 3 seconds.
-     *   - Historical data: The log timestamp falls within [-7 x 86,400 seconds, -180 seconds) relative to the current server time. For example, if a log is generated at UTC 2014-09-25 12:00:00 and is received by the server at UTC 2014-09-25 12:05:00, the log is classified as historical data. This is typical in data backfill scenarios.
-     * > Simple Log Service calculates the difference between the log time (the __time__ field) and the server receipt time (the __tag__: **receive_time** field). If the difference falls within (-180 seconds, 900 seconds], the log is real-time data. If the difference falls within [-7 x 86,400 seconds, -180 seconds), the log is historical data.
-     * - Simple Log Service provides Java and Python SDK examples for the GetLogs operation. See [GetLogs examples for Java](https://help.aliyun.com/document_detail/407683.html) and [GetLogs examples for Python](https://help.aliyun.com/document_detail/407684.html).
-     * ### Authorization
-     * The following table describes the authorization information required for this operation. Add this information to the Action element of a RAM access policy statement to grant RAM users or RAM roles the permission to call this operation.
-     * | Action                | Resource                                                                           |
-     * | :-------------------- | :--------------------------------------------------------------------------------- |
-     * | `log:GetLogStoreLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
+     * ### Operation description
+     * > Simple Log Service allows you to create scheduled SQL tasks. For more information, see [Create a scheduled SQL task](https://help.aliyun.com/document_detail/286457.html).
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/2766629.html).
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources, including Operation logs. For more information, see [Create a RAM user and configure authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name, region, and Logstore name of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * - Simple Log Service has limits on log queries. Design appropriate query and analytic statements, and configure appropriate query time ranges. For more information, see [Limits on log queries](https://help.aliyun.com/document_detail/43772.html) and [Limits on log analysis](https://help.aliyun.com/document_detail/53608.html).
+     * - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
+     * - When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, you must check the x-log-progress status value in the response of each request to determine whether you need to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.
+     * - After logs are written to a Logstore, the latency for the Simple Log Service query operations (GetHistograms and GetLogs) to retrieve the logs varies based on the log type. Simple Log Service classifies logs into the following two types based on the log UNIX timestamp:
+     *      - Real-time data: The time point in the log is within the range of (current server time - 180 seconds, current server time + 900 seconds]. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. This usually occurs in normal scenarios.
+     *      - Historical data: The time point in the log is within the range of [current server time - 7 × 86400 seconds, current server time - 180 seconds). For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This usually occurs in data backfill scenarios.
+     *    The latency from when real-time data is written to when it can be queried is about 3 seconds.
+     * > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receipt time (field name: __tag__:__receive_time__). If the difference is within the range of (-180 seconds, 900 seconds], the data is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the data is historical data.
+     * - Simple Log Service provides GetLogs query examples for Java and Python SDKs. For more information, see [Java GetLogs example](https://help.aliyun.com/document_detail/407683.html) and [Python GetLogs example](https://help.aliyun.com/document_detail/407684.html).
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles the permissions to invoke this API operation.
+     * |Action  | Resource in authorization policy  |
+     * | :------------ | :------------ |
+     * | `log:GetLogStoreLogs`  | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}`  |
      *
      * @param request - GetLogsRequest
-     * @param headers - map
+     * @param headers - GetLogsHeaders
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetLogsResponse
@@ -7726,7 +9956,7 @@ class Sls extends OpenApiClient
      * @param string         $project
      * @param string         $logstore
      * @param GetLogsRequest $request
-     * @param string[]       $headers
+     * @param GetLogsHeaders $headers
      * @param RuntimeOptions $runtime
      *
      * @return GetLogsResponse
@@ -7736,82 +9966,108 @@ class Sls extends OpenApiClient
         $request->validate();
         $hostMap = [];
         @$hostMap['project'] = $project;
-        $query = [];
+        $body = [];
+        if (null !== $request->forward) {
+            @$body['forward'] = $request->forward;
+        }
+
         if (null !== $request->from) {
-            @$query['from'] = $request->from;
+            @$body['from'] = $request->from;
+        }
+
+        if (null !== $request->highlight) {
+            @$body['highlight'] = $request->highlight;
+        }
+
+        if (null !== $request->isAccurate) {
+            @$body['isAccurate'] = $request->isAccurate;
         }
 
         if (null !== $request->line) {
-            @$query['line'] = $request->line;
+            @$body['line'] = $request->line;
         }
 
         if (null !== $request->offset) {
-            @$query['offset'] = $request->offset;
+            @$body['offset'] = $request->offset;
         }
 
         if (null !== $request->powerSql) {
-            @$query['powerSql'] = $request->powerSql;
+            @$body['powerSql'] = $request->powerSql;
         }
 
         if (null !== $request->query) {
-            @$query['query'] = $request->query;
+            @$body['query'] = $request->query;
         }
 
         if (null !== $request->reverse) {
-            @$query['reverse'] = $request->reverse;
+            @$body['reverse'] = $request->reverse;
+        }
+
+        if (null !== $request->session) {
+            @$body['session'] = $request->session;
         }
 
         if (null !== $request->to) {
-            @$query['to'] = $request->to;
+            @$body['to'] = $request->to;
         }
 
         if (null !== $request->topic) {
-            @$query['topic'] = $request->topic;
+            @$body['topic'] = $request->topic;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->acceptEncoding) {
+            @$realHeaders['Accept-Encoding'] = '' . $headers->acceptEncoding;
         }
 
         $req = new OpenApiRequest([
             'hostMap' => $hostMap,
-            'headers' => $headers,
-            'query' => Utils::query($query),
+            'headers' => $realHeaders,
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
             'action' => 'GetLogs',
             'version' => '2020-12-30',
             'protocol' => 'HTTPS',
-            'pathname' => '/logstores/' . $logstore . '?type=log',
-            'method' => 'GET',
+            'pathname' => '/logstores/' . $logstore . '/logs',
+            'method' => 'POST',
             'authType' => 'AK',
             'style' => 'ROA',
             'reqBodyType' => 'json',
-            'bodyType' => 'array',
+            'bodyType' => 'json',
         ]);
 
         return GetLogsResponse::fromMap($this->execute($params, $req, $runtime));
     }
 
     /**
-     * Queries log data from a Logstore in the specified project.
+     * Queries log data in a specified Logstore of a specified project. This operation is deprecated. Use the GetLogsV2 operation instead.
      *
      * @remarks
-     * ###
-     * > Simple Log Service supports scheduled SQL jobs. For details, see [Create a scheduled SQL job](https://help.aliyun.com/document_detail/286457.html).
-     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project name in the Host.
-     * - Create and obtain an AccessKey pair. For details, see [AccessKey pair](https://help.aliyun.com/document_detail/2766629.html).
-     * Create and use a RAM user to make API calls or perform routine O\\&M. Using an Alibaba Cloud account AccessKey pair grants access to all APIs and poses a high security risk. Ensure the RAM user has the required permissions for Simple Log Service resources. For details, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the project name, region, and Logstore name for the logs to query. See [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
-     * - Simple Log Service imposes limits on log queries. Design appropriate query and analytic statements and set a reasonable time range. See [Log query limits](https://help.aliyun.com/document_detail/43772.html) and [Log analysis limits](https://help.aliyun.com/document_detail/53608.html).
-     * - Configure indexes before querying logs. See [Create indexes](https://help.aliyun.com/document_detail/90732.html).
-     * - When the number of matching logs varies significantly, the API cannot predict how many calls are needed to retrieve the complete result. Check the `x-log-progress` header in each response to determine whether to repeat the call. Each repeated call consumes the same number of query capacity units (CUs).
-     * - After a log is written to a Logstore, the latency before it becomes queryable through the GetHistograms and GetLogs operations depends on the log type. Simple Log Service classifies logs into two types based on their timestamps:
-     *   - Real-time data: The log timestamp falls within (-180 seconds, 900 seconds] relative to the current server time. For example, if a log is generated at UTC 2014-09-25 12:03:00 and is received by the server at UTC 2014-09-25 12:05:00, the log is classified as real-time data. This is typical in normal scenarios. Real-time data becomes queryable in about 3 seconds.
-     *   - Historical data: The log timestamp falls within [-7 x 86,400 seconds, -180 seconds) relative to the current server time. For example, if a log is generated at UTC 2014-09-25 12:00:00 and is received by the server at UTC 2014-09-25 12:05:00, the log is classified as historical data. This is typical in data backfill scenarios.
-     * > Simple Log Service calculates the difference between the log time (the __time__ field) and the server receipt time (the __tag__: **receive_time** field). If the difference falls within (-180 seconds, 900 seconds], the log is real-time data. If the difference falls within [-7 x 86,400 seconds, -180 seconds), the log is historical data.
-     * - Simple Log Service provides Java and Python SDK examples for the GetLogs operation. See [GetLogs examples for Java](https://help.aliyun.com/document_detail/407683.html) and [GetLogs examples for Python](https://help.aliyun.com/document_detail/407684.html).
-     * ### Authorization
-     * The following table describes the authorization information required for this operation. Add this information to the Action element of a RAM access policy statement to grant RAM users or RAM roles the permission to call this operation.
-     * | Action                | Resource                                                                           |
-     * | :-------------------- | :--------------------------------------------------------------------------------- |
-     * | `log:GetLogStoreLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
+     * ### Operation description
+     * > Simple Log Service allows you to create scheduled SQL tasks. For more information, see [Create a scheduled SQL task](https://help.aliyun.com/document_detail/286457.html).
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/2766629.html).
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources, including Operation logs. For more information, see [Create a RAM user and configure authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name, region, and Logstore name of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * - Simple Log Service has limits on log queries. Design appropriate query and analytic statements, and configure appropriate query time ranges. For more information, see [Limits on log queries](https://help.aliyun.com/document_detail/43772.html) and [Limits on log analysis](https://help.aliyun.com/document_detail/53608.html).
+     * - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
+     * - When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, you must check the x-log-progress status value in the response of each request to determine whether you need to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.
+     * - After logs are written to a Logstore, the latency for the Simple Log Service query operations (GetHistograms and GetLogs) to retrieve the logs varies based on the log type. Simple Log Service classifies logs into the following two types based on the log UNIX timestamp:
+     *      - Real-time data: The time point in the log is within the range of (current server time - 180 seconds, current server time + 900 seconds]. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. This usually occurs in normal scenarios.
+     *      - Historical data: The time point in the log is within the range of [current server time - 7 × 86400 seconds, current server time - 180 seconds). For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This usually occurs in data backfill scenarios.
+     *    The latency from when real-time data is written to when it can be queried is about 3 seconds.
+     * > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receipt time (field name: __tag__:__receive_time__). If the difference is within the range of (-180 seconds, 900 seconds], the data is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the data is historical data.
+     * - Simple Log Service provides GetLogs query examples for Java and Python SDKs. For more information, see [Java GetLogs example](https://help.aliyun.com/document_detail/407683.html) and [Python GetLogs example](https://help.aliyun.com/document_detail/407684.html).
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles the permissions to invoke this API operation.
+     * |Action  | Resource in authorization policy  |
+     * | :------------ | :------------ |
+     * | `log:GetLogStoreLogs`  | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}`  |
      *
      * @param request - GetLogsRequest
      *
@@ -7826,23 +10082,22 @@ class Sls extends OpenApiClient
     public function getLogs($project, $logstore, $request)
     {
         $runtime = new RuntimeOptions([]);
-        $headers = [];
+        $headers = new GetLogsHeaders([]);
 
         return $this->getLogsWithOptions($project, $logstore, $request, $headers, $runtime);
     }
 
     /**
-     * Queries raw logs from a specified Logstore in a project. The response contains raw logs within a specified time range and is compressed for transmission.
+     * Queries the raw log data in a specified Logstore of a project and returns the raw logs within a specified time range. The response is compressed during transmission.
      *
      * @remarks
-     * - The Simple Log Service software development kit (SDK) is available for Go, Java, and Python. You can also call all OpenAPI operations directly.
-     * - Specify a compression method when you call this operation. Available compression algorithms depend on your programming language. For more information, see the Accept-Encoding request parameter.
+     * - During the procedure, specify the compression method. Compression algorithms vary across different programming languages. For details, see the Accept-Encoding request parameter.
      * - For more information, see [GetLogs](https://help.aliyun.com/document_detail/2771313.html).
-     * ### Permissions
-     * The following table lists the permissions required to call this API operation. Add the action to a RAM policy statement to grant a RAM user or RAM role permission to call this operation.
-     * | Action                | Resource in an authorization policy                       |
-     * | :-------------------- | :-------------------------------------------------------- |
-     * | `log:GetLogStoreLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+     * ### Authentication resources
+     * The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.
+     * |Action |Resource |
+     * | :------------ | :------------ |
+     * | `log:GetLogStoreLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
      *
      * @param request - GetLogsV2Request
      * @param headers - GetLogsV2Headers
@@ -7942,17 +10197,16 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries raw logs from a specified Logstore in a project. The response contains raw logs within a specified time range and is compressed for transmission.
+     * Queries the raw log data in a specified Logstore of a project and returns the raw logs within a specified time range. The response is compressed during transmission.
      *
      * @remarks
-     * - The Simple Log Service software development kit (SDK) is available for Go, Java, and Python. You can also call all OpenAPI operations directly.
-     * - Specify a compression method when you call this operation. Available compression algorithms depend on your programming language. For more information, see the Accept-Encoding request parameter.
+     * - During the procedure, specify the compression method. Compression algorithms vary across different programming languages. For details, see the Accept-Encoding request parameter.
      * - For more information, see [GetLogs](https://help.aliyun.com/document_detail/2771313.html).
-     * ### Permissions
-     * The following table lists the permissions required to call this API operation. Add the action to a RAM policy statement to grant a RAM user or RAM role permission to call this operation.
-     * | Action                | Resource in an authorization policy                       |
-     * | :-------------------- | :-------------------------------------------------------- |
-     * | `log:GetLogStoreLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+     * ### Authentication resources
+     * The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.
+     * |Action |Resource |
+     * | :------------ | :------------ |
+     * | `log:GetLogStoreLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
      *
      * @param request - GetLogsV2Request
      *
@@ -7973,10 +10227,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the information about a Logtail pipeline configuration.
-     *
-     * @remarks
-     * The UK (London) region is supported. Supported regions are constantly updated.
+     * Retrieves a Logtail pipeline configuration.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8014,10 +10265,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the information about a Logtail pipeline configuration.
-     *
-     * @remarks
-     * The UK (London) region is supported. Supported regions are constantly updated.
+     * Retrieves a Logtail pipeline configuration.
      *
      * @returns GetLogtailPipelineConfigResponse
      *
@@ -8035,10 +10283,11 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Alibaba Cloud Simple Log Service (SLS) provides intelligent analysis for data such as logs, metrics, and traces. You can call models to obtain analysis results directly. Its main features include Named Entity Recognition (NER) for log data, anomaly detection for time series data, and root cause analysis for high-latency trace spans.
+     * Provides intelligent analysis capabilities for basic data such as logs, metrics, and traces on the Simple Log Service platform. You can invoke relevant models to directly obtain analysis results. Supported nodes include named entity recognition (NER) for log data, outlier detection for time series data, and root cause analysis of spans for high-latency trace data.
      *
      * @remarks
-     * This API endpoint is available only in the China (Shanghai) and Singapore regions. The following basic permissions are required:
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
+     * The following basic permissions are required:
      * ```
      * {
      *     "Version": "1",
@@ -8102,10 +10351,11 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Alibaba Cloud Simple Log Service (SLS) provides intelligent analysis for data such as logs, metrics, and traces. You can call models to obtain analysis results directly. Its main features include Named Entity Recognition (NER) for log data, anomaly detection for time series data, and root cause analysis for high-latency trace spans.
+     * Provides intelligent analysis capabilities for basic data such as logs, metrics, and traces on the Simple Log Service platform. You can invoke relevant models to directly obtain analysis results. Supported nodes include named entity recognition (NER) for log data, outlier detection for time series data, and root cause analysis of spans for high-latency trace data.
      *
      * @remarks
-     * This API endpoint is available only in the China (Shanghai) and Singapore regions. The following basic permissions are required:
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
+     * The following basic permissions are required:
      * ```
      * {
      *     "Version": "1",
@@ -8203,7 +10453,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieve a materialized view.
+     * Retrieves a materialized view.
      *
      * @param request - GetMaterializedViewRequest
      * @param headers - GetMaterializedViewHeaders
@@ -8259,7 +10509,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieve a materialized view.
+     * Retrieves a materialized view.
      *
      * @param request - GetMaterializedViewRequest
      *
@@ -8280,13 +10530,13 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries a MaxCompute data shipping job.
+     * Retrieves the information about a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage the EPS resource for Operation logs. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8324,13 +10574,13 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries a MaxCompute data shipping job.
+     * Retrieves the information about a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage the EPS resource for Operation logs. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @returns GetMaxComputeExportResponse
      *
@@ -8351,14 +10601,15 @@ class Sls extends OpenApiClient
      * Queries a Metricstore.
      *
      * @remarks
-     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [metrics](https://help.aliyun.com/document_detail/174965.html). This operation queries only the configuration of a Metricstore. To query the metric data, see [Query and analyze data](https://help.aliyun.com/document_detail/174968.html) and [GetLogsV2](https://help.aliyun.com/document_detail/2771318.html).
-     * - You must specify an existing Metricstore.
-     * - The Host in the request syntax consists of a project name and a Simple Log Service endpoint. You must specify the project in the Host.
-     * - You must have an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has full access permissions to all API operations. This poses a high security threat. For security, we recommend that you use a RAM user for API access or routine O\\&M. Grant the RAM user the required permissions to operate Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the name and region of the project that contains the Metricstore. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
-     * - You can create a maximum of 200 Logstores or Metricstores in a project.
-     * - Metrics are deleted after their retention period expires.
+     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
+     * This operation only queries the configurations of a Metricstore. To query time series data in a Metricstore, see [Query and analysis](https://help.aliyun.com/document_detail/174968.html) and [GetLogsV2](https://help.aliyun.com/document_detail/2771318.html).
+     * - You must specify an existing Metricstore for this operation.
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources, such as Operation logs and EPS resource. For more information, see [Create a RAM user and configure authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - Identify the name and region of the project to which the logs you query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * - You can create up to 200 Logstores or Metricstores in a project.
+     * - Time series data is deleted when the data retention period expires.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8399,14 +10650,15 @@ class Sls extends OpenApiClient
      * Queries a Metricstore.
      *
      * @remarks
-     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [metrics](https://help.aliyun.com/document_detail/174965.html). This operation queries only the configuration of a Metricstore. To query the metric data, see [Query and analyze data](https://help.aliyun.com/document_detail/174968.html) and [GetLogsV2](https://help.aliyun.com/document_detail/2771318.html).
-     * - You must specify an existing Metricstore.
-     * - The Host in the request syntax consists of a project name and a Simple Log Service endpoint. You must specify the project in the Host.
-     * - You must have an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has full access permissions to all API operations. This poses a high security threat. For security, we recommend that you use a RAM user for API access or routine O\\&M. Grant the RAM user the required permissions to operate Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the name and region of the project that contains the Metricstore. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
-     * - You can create a maximum of 200 Logstores or Metricstores in a project.
-     * - Metrics are deleted after their retention period expires.
+     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
+     * This operation only queries the configurations of a Metricstore. To query time series data in a Metricstore, see [Query and analysis](https://help.aliyun.com/document_detail/174968.html) and [GetLogsV2](https://help.aliyun.com/document_detail/2771318.html).
+     * - You must specify an existing Metricstore for this operation.
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources, such as Operation logs and EPS resource. For more information, see [Create a RAM user and configure authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - Identify the name and region of the project to which the logs you query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * - You can create up to 200 Logstores or Metricstores in a project.
+     * - Time series data is deleted when the data retention period expires.
      *
      * @returns GetMetricStoreResponse
      *
@@ -8424,17 +10676,17 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the billing mode of a Metricstore.
+     * Queries the current billing method of a specified Metricstore.
      *
      * @remarks
-     * MetricStore supports two billing modes: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-write-traffic](https://help.aliyun.com/document_detail/2365756.html).
-     * - You must specify an existing MetricStore when you call this operation.
-     * - In the request syntax, Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is required. For more information, see[AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see[Create a RAM user and authorize the RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Before you call this operation, make sure that you have obtained the project name and region of the logs. For more information, see[Manage a project](https://help.aliyun.com/document_detail/48984.html).
-     * - You can create up to 200 Logstores or MetricStores in a project.
-     * - When metric data reaches the retention period that you configured, the data is deleted.
+     * A Metricstore supports two billing methods: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
+     * - This operation requires an existing Metricstore.
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     * The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the project name and region of the logs you query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * - Up to 200 Logstores or Metricstores can be created in a single project.
+     * - Time series data is deleted after the configured data retention period expires.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8472,17 +10724,17 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the billing mode of a Metricstore.
+     * Queries the current billing method of a specified Metricstore.
      *
      * @remarks
-     * MetricStore supports two billing modes: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-write-traffic](https://help.aliyun.com/document_detail/2365756.html).
-     * - You must specify an existing MetricStore when you call this operation.
-     * - In the request syntax, Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is required. For more information, see[AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see[Create a RAM user and authorize the RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Before you call this operation, make sure that you have obtained the project name and region of the logs. For more information, see[Manage a project](https://help.aliyun.com/document_detail/48984.html).
-     * - You can create up to 200 Logstores or MetricStores in a project.
-     * - When metric data reaches the retention period that you configured, the data is deleted.
+     * A Metricstore supports two billing methods: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
+     * - This operation requires an existing Metricstore.
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     * The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the project name and region of the logs you query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * - Up to 200 Logstores or Metricstores can be created in a single project.
+     * - Time series data is deleted after the configured data retention period expires.
      *
      * @returns GetMetricStoreMeteringModeResponse
      *
@@ -8500,7 +10752,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves the specified OSS data shipping job.
+     * Retrieves a specified OSS data shipping job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8538,7 +10790,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves the specified OSS data shipping job.
+     * Retrieves a specified OSS data shipping job.
      *
      * @returns GetOSSExportResponse
      *
@@ -8556,7 +10808,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a specified OSS-HDFS delivery job.
+     * Retrieves the specified OSS-HDFS data shipping job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8594,7 +10846,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a specified OSS-HDFS delivery job.
+     * Retrieves the specified OSS-HDFS data shipping job.
      *
      * @returns GetOSSHDFSExportResponse
      *
@@ -8668,30 +10920,39 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Gets the details of a project.
+     * Queries the details of the specified project.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
+     * @param request - GetProjectRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetProjectResponse
      *
-     * @param string         $project
-     * @param string[]       $headers
-     * @param RuntimeOptions $runtime
+     * @param string            $project
+     * @param GetProjectRequest $request
+     * @param string[]          $headers
+     * @param RuntimeOptions    $runtime
      *
      * @return GetProjectResponse
      */
-    public function getProjectWithOptions($project, $headers, $runtime)
+    public function getProjectWithOptions($project, $request, $headers, $runtime)
     {
+        $request->validate();
         $hostMap = [];
         @$hostMap['project'] = $project;
+        $query = [];
+        if (null !== $request->crossRegion) {
+            @$query['crossRegion'] = $request->crossRegion;
+        }
+
         $req = new OpenApiRequest([
             'hostMap' => $hostMap,
             'headers' => $headers,
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
             'action' => 'GetProject',
@@ -8709,45 +10970,48 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Gets the details of a project.
+     * Queries the details of the specified project.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     *
+     * @param request - GetProjectRequest
      *
      * @returns GetProjectResponse
      *
-     * @param string $project
+     * @param string            $project
+     * @param GetProjectRequest $request
      *
      * @return GetProjectResponse
      */
-    public function getProject($project)
+    public function getProject($project, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->getProjectWithOptions($project, $headers, $runtime);
+        return $this->getProjectWithOptions($project, $request, $headers, $runtime);
     }
 
     /**
-     * Queries logs in a project. You can use this operation to query logs at the project level.
+     * Queries logs in a specified project. This operation is a project-level SQL query operation.
      *
      * @remarks
-     * ### Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     * An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage Simple Log Service Operation logs and the EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs belong are identified. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
      * - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
-     * - Limits are imposed when you use Simple Log Service to query logs. We recommend that you specify query statements and query time ranges based on the limits. For more information, see [Log search overview](https://help.aliyun.com/document_detail/43772.html) and [Log analysis overview](https://help.aliyun.com/document_detail/53608.html).
-     * - You must set query to a standard SQL statement.
-     * - You must specify a Logstore in the FROM clause of an SQL statement. A Logstore can be used as an SQL table.
-     * - You must specify a time range in an SQL statement by using the __date__ or __time__ parameter. The value of the __date__ parameter is a timestamp. The value of the __time__ parameter is an integer, and the unit of the value is seconds.
+     * - Simple Log Service has limits on log queries. Design appropriate query and analytic statements and use appropriate query time range Settings. For more information, see [Limits on log queries](https://help.aliyun.com/document_detail/43772.html) and [Limits on log analysis](https://help.aliyun.com/document_detail/53608.html).
+     * - The query parameter is a standard SQL query statement.
+     * - The Logstore to be queried is specified in the FROM clause of the query statement. You can consider a Logstore as a table in SQL.
+     * - You must specify the time range to query in the SQL condition. The time range is specified by __date__ (Timestamp type) or __time__ (Integer type, in seconds).
      * ### Authentication resources
-     * The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
-     * | Action               | Resource                                                  |
-     * | :------------------- | :-------------------------------------------------------- |
-     * | `log:GetProjectLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
+     * |Action | Resource |
+     * | :------------ | :------------ |
+     * | `log:GetProjectLogs`  | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`  |
      *
      * @param request - GetProjectLogsRequest
      * @param headers - map
@@ -8797,24 +11061,24 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries logs in a project. You can use this operation to query logs at the project level.
+     * Queries logs in a specified project. This operation is a project-level SQL query operation.
      *
      * @remarks
-     * ### Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     * An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage Simple Log Service Operation logs and the EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs belong are identified. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
      * - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
-     * - Limits are imposed when you use Simple Log Service to query logs. We recommend that you specify query statements and query time ranges based on the limits. For more information, see [Log search overview](https://help.aliyun.com/document_detail/43772.html) and [Log analysis overview](https://help.aliyun.com/document_detail/53608.html).
-     * - You must set query to a standard SQL statement.
-     * - You must specify a Logstore in the FROM clause of an SQL statement. A Logstore can be used as an SQL table.
-     * - You must specify a time range in an SQL statement by using the __date__ or __time__ parameter. The value of the __date__ parameter is a timestamp. The value of the __time__ parameter is an integer, and the unit of the value is seconds.
+     * - Simple Log Service has limits on log queries. Design appropriate query and analytic statements and use appropriate query time range Settings. For more information, see [Limits on log queries](https://help.aliyun.com/document_detail/43772.html) and [Limits on log analysis](https://help.aliyun.com/document_detail/53608.html).
+     * - The query parameter is a standard SQL query statement.
+     * - The Logstore to be queried is specified in the FROM clause of the query statement. You can consider a Logstore as a table in SQL.
+     * - You must specify the time range to query in the SQL condition. The time range is specified by __date__ (Timestamp type) or __time__ (Integer type, in seconds).
      * ### Authentication resources
-     * The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
-     * | Action               | Resource                                                  |
-     * | :------------------- | :-------------------------------------------------------- |
-     * | `log:GetProjectLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
+     * |Action | Resource |
+     * | :------------ | :------------ |
+     * | `log:GetProjectLogs`  | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`  |
      *
      * @param request - GetProjectLogsRequest
      *
@@ -8834,14 +11098,14 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries a project policy.
+     * Performs a query for the access policy of a project.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * ### Operation description
+     * - The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [Host format in API requests](https://help.aliyun.com/document_detail/3181037.html).
+     * - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the required authorization to manage Simple Log Service resources, such as Operation logs and EPS resource settings. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project whose logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8878,14 +11142,14 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries a project policy.
+     * Performs a query for the access policy of a project.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * ### Operation description
+     * - The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [Host format in API requests](https://help.aliyun.com/document_detail/3181037.html).
+     * - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the required authorization to manage Simple Log Service resources, such as Operation logs and EPS resource settings. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project whose logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @returns GetProjectPolicyResponse
      *
@@ -8902,7 +11166,72 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves information about an S3 import task.
+     * Retrieves a specified resource record.
+     *
+     * @param request - GetResourceRecordRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetResourceRecordResponse
+     *
+     * @param string                   $resourceName
+     * @param string                   $recordId
+     * @param GetResourceRecordRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetResourceRecordResponse
+     */
+    public function getResourceRecordWithOptions($resourceName, $recordId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->includeSystemRecords) {
+            @$query['includeSystemRecords'] = $request->includeSystemRecords;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetResourceRecord',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/resources/' . $resourceName . '/records/' . $recordId . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetResourceRecordResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves a specified resource record.
+     *
+     * @param request - GetResourceRecordRequest
+     *
+     * @returns GetResourceRecordResponse
+     *
+     * @param string                   $resourceName
+     * @param string                   $recordId
+     * @param GetResourceRecordRequest $request
+     *
+     * @return GetResourceRecordResponse
+     */
+    public function getResourceRecord($resourceName, $recordId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getResourceRecordWithOptions($resourceName, $recordId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the S3 import task information.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8940,7 +11269,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves information about an S3 import task.
+     * Retrieves the S3 import task information.
      *
      * @returns GetS3IngestionResponse
      *
@@ -9040,7 +11369,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves the specified Scheduled SQL job.
+     * Retrieves the specified scheduled query.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9078,7 +11407,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Retrieves the specified Scheduled SQL job.
+     * Retrieves the specified scheduled query.
      *
      * @returns GetScheduledSQLResponse
      *
@@ -9152,6 +11481,66 @@ class Sls extends OpenApiClient
     }
 
     /**
+     * Queries the internal generation status.
+     *
+     * @param request - GetSourceModelStatusRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSourceModelStatusResponse
+     *
+     * @param string                      $project
+     * @param GetSourceModelStatusRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return GetSourceModelStatusResponse
+     */
+    public function getSourceModelStatusWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetSourceModelStatus',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/source-models/status',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSourceModelStatusResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the internal generation status.
+     *
+     * @param request - GetSourceModelStatusRequest
+     *
+     * @returns GetSourceModelStatusResponse
+     *
+     * @param string                      $project
+     * @param GetSourceModelStatusRequest $request
+     *
+     * @return GetSourceModelStatusResponse
+     */
+    public function getSourceModelStatus($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getSourceModelStatusWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
      * Gets information about the Dedicated SQL instance of a project, such as the number of compute units (CUs) and whether the Dedicated SQL instance is enabled by default. Before you call this operation, you must create a Dedicated SQL instance by calling the CreateSqlInstance or UpdateSqlInstance operation.
      *
      * @param headers - map
@@ -9206,7 +11595,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of a dataset by using the name of the dataset.
+     * Queries the configuration of a specified storeview by name.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9244,7 +11633,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of a dataset by using the name of the dataset.
+     * Queries the configuration of a specified storeview by name.
      *
      * @returns GetStoreViewResponse
      *
@@ -9262,7 +11651,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the indexes of a dataset by using the name of the dataset. Only datasets of the logstore type are supported.
+     * Queries the indexes of a storeview by name. Only storeviews of the Logstore type are supported.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9300,7 +11689,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the indexes of a dataset by using the name of the dataset. Only datasets of the logstore type are supported.
+     * Queries the indexes of a storeview by name. Only storeviews of the Logstore type are supported.
      *
      * @returns GetStoreViewIndexResponse
      *
@@ -9318,10 +11707,147 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * This operation lists process-level configurations.
+     * Queries the basic information of a specific thread under a specified DataAgent, including the title, status, associated Simple Log Service resource, version number, and time.
      *
      * @remarks
-     * Retrieves a list of process-level configurations.
+     * A thread is a continuous conversation context of a DataAgent. This operation returns only the basic information of the thread, including the title, status, custom attributes, associated Simple Log Service resources, and creation and update times. To obtain the conversation content of the thread, call GetThreadData. If the thread does not exist or has been deleted, a 404 error is returned.
+     *
+     * @param request - GetThreadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetThreadResponse
+     *
+     * @param string           $name
+     * @param string           $threadId
+     * @param GetThreadRequest $request
+     * @param string[]         $headers
+     * @param RuntimeOptions   $runtime
+     *
+     * @return GetThreadResponse
+     */
+    public function getThreadWithOptions($name, $threadId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetThread',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dataagents/' . $name . '/threads/' . $threadId . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetThreadResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the basic information of a specific thread under a specified DataAgent, including the title, status, associated Simple Log Service resource, version number, and time.
+     *
+     * @remarks
+     * A thread is a continuous conversation context of a DataAgent. This operation returns only the basic information of the thread, including the title, status, custom attributes, associated Simple Log Service resources, and creation and update times. To obtain the conversation content of the thread, call GetThreadData. If the thread does not exist or has been deleted, a 404 error is returned.
+     *
+     * @param request - GetThreadRequest
+     *
+     * @returns GetThreadResponse
+     *
+     * @param string           $name
+     * @param string           $threadId
+     * @param GetThreadRequest $request
+     *
+     * @return GetThreadResponse
+     */
+    public function getThread($name, $threadId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getThreadWithOptions($name, $threadId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the conversation data of a specified thread and returns the messages generated in each turn in chronological order with pagination.
+     *
+     * @remarks
+     * The session data is organized in the data array by conversation turn. Each element corresponds to a turn and contains the messages generated in that turn, along with the request ID and Tracing Analysis ID of the request that initiated the turn. The message structure is consistent with the messages returned in the stream of CreateChat. You can use callId and parentCallId to revert the execute hierarchy of the agent, use contents to obtain text content, use events to track node status changes, and use tools and agents to understand the execute procedure. For long sessions, use nextToken to read the data page by page.
+     *
+     * @param request - GetThreadDataRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetThreadDataResponse
+     *
+     * @param string               $name
+     * @param string               $threadId
+     * @param GetThreadDataRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return GetThreadDataResponse
+     */
+    public function getThreadDataWithOptions($name, $threadId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetThreadData',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dataagents/' . $name . '/threads/' . $threadId . '/data',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetThreadDataResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the conversation data of a specified thread and returns the messages generated in each turn in chronological order with pagination.
+     *
+     * @remarks
+     * The session data is organized in the data array by conversation turn. Each element corresponds to a turn and contains the messages generated in that turn, along with the request ID and Tracing Analysis ID of the request that initiated the turn. The message structure is consistent with the messages returned in the stream of CreateChat. You can use callId and parentCallId to revert the execute hierarchy of the agent, use contents to obtain text content, use events to track node status changes, and use tools and agents to understand the execute procedure. For long sessions, use nextToken to read the data page by page.
+     *
+     * @param request - GetThreadDataRequest
+     *
+     * @returns GetThreadDataResponse
+     *
+     * @param string               $name
+     * @param string               $threadId
+     * @param GetThreadDataRequest $request
+     *
+     * @return GetThreadDataResponse
+     */
+    public function getThreadData($name, $threadId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getThreadDataWithOptions($name, $threadId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Lists process-level configurations.
      *
      * @param request - ListAgentInstanceConfigsRequest
      * @param headers - map
@@ -9371,10 +11897,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * This operation lists process-level configurations.
-     *
-     * @remarks
-     * Retrieves a list of process-level configurations.
+     * Lists process-level configurations.
      *
      * @param request - ListAgentInstanceConfigsRequest
      *
@@ -9393,10 +11916,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the AI tools provided by the observability service, including Copilot capabilities for various services.
+     * Retrieves the list of intelligent tools provided by the cloud-native observability platform, including Copilot-related capabilities for various observability services.
      *
      * @remarks
-     * The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9429,10 +11952,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the AI tools provided by the observability service, including Copilot capabilities for various services.
+     * Retrieves the list of intelligent tools provided by the cloud-native observability platform, including Copilot-related capabilities for various observability services.
      *
      * @remarks
-     * The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
      *
      * @returns ListAiToolsResponse
      *
@@ -9521,10 +12044,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the data records in a specified dataset.
+     * Lists all data in centralized data storage.
      *
      * @remarks
-     * This operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - ListAnnotationDataRequest
      * @param headers - map
@@ -9571,10 +12094,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the data records in a specified dataset.
+     * Lists all data in centralized data storage.
      *
      * @remarks
-     * This operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - ListAnnotationDataRequest
      *
@@ -9594,10 +12117,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Returns a list of dataset structs.
+     * Retrieves a list of dataset structs.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - ListAnnotationDataSetsRequest
      * @param headers - map
@@ -9643,10 +12166,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Returns a list of dataset structs.
+     * Retrieves a list of dataset structs.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - ListAnnotationDataSetsRequest
      *
@@ -9665,10 +12188,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists annotation label tables.
+     * Retrieves a list of tag tables.
      *
      * @remarks
-     * This API operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - ListAnnotationLabelsRequest
      * @param headers - map
@@ -9714,10 +12237,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists annotation label tables.
+     * Retrieves a list of tag tables.
      *
      * @remarks
-     * This API operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - ListAnnotationLabelsRequest
      *
@@ -9736,7 +12259,93 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists Azure Blob ingestion tasks.
+     * Queries all API keys and their details in a specified project.
+     *
+     * @remarks
+     * ## Request description
+     * - You can use the `allowedStore` parameter to filter the returned API keys and return only the API keys that are allowed to write to a specified Logstore or Metricstore.
+     * - If you do not specify the `allowedStore` parameter, all API keys in the project are returned.
+     * - The `log:ListApiKeys` permission is considered a sensitive permission and must be granted with caution.
+     *
+     * @param request - ListApiKeysRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListApiKeysResponse
+     *
+     * @param string             $project
+     * @param ListApiKeysRequest $request
+     * @param string[]           $headers
+     * @param RuntimeOptions     $runtime
+     *
+     * @return ListApiKeysResponse
+     */
+    public function listApiKeysWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $query = [];
+        if (null !== $request->allowedStore) {
+            @$query['allowedStore'] = $request->allowedStore;
+        }
+
+        if (null !== $request->offset) {
+            @$query['offset'] = $request->offset;
+        }
+
+        if (null !== $request->size) {
+            @$query['size'] = $request->size;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListApiKeys',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/apikeys',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListApiKeysResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Queries all API keys and their details in a specified project.
+     *
+     * @remarks
+     * ## Request description
+     * - You can use the `allowedStore` parameter to filter the returned API keys and return only the API keys that are allowed to write to a specified Logstore or Metricstore.
+     * - If you do not specify the `allowedStore` parameter, all API keys in the project are returned.
+     * - The `log:ListApiKeys` permission is considered a sensitive permission and must be granted with caution.
+     *
+     * @param request - ListApiKeysRequest
+     *
+     * @returns ListApiKeysResponse
+     *
+     * @param string             $project
+     * @param ListApiKeysRequest $request
+     *
+     * @return ListApiKeysResponse
+     */
+    public function listApiKeys($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listApiKeysWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
+     * Lists Azure Blob import jobs.
      *
      * @param request - ListAzureBlobIngestionRequest
      * @param headers - map
@@ -9790,7 +12399,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists Azure Blob ingestion tasks.
+     * Lists Azure Blob import jobs.
      *
      * @param request - ListAzureBlobIngestionRequest
      *
@@ -9810,10 +12419,82 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the collection rules for logs from Alibaba Cloud services.
+     * Queries the custom domain names bound to a project.
      *
      * @remarks
-     * This API operation is available only at the endpoints in the following regions: China (Shanghai), Singapore, and Heyuan Automotive Compliance Cloud (cn-heyuan-acdr-1).
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.
+     * - This operation returns all custom domain names bound to the current project and the metadata of their hosted HTTPS certificates. The default upper limit is 10 per project. The response body is a JSON array. If no custom domain names are bound, an empty array `[]` is returned.
+     * - If a custom domain name does not host an HTTPS certificate, the corresponding record does not contain the `certificate` field. This operation returns only certificate metadata and does not return the plaintext or ciphertext of the private key.
+     *
+     * @param request - ListCnameRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListCnameResponse
+     *
+     * @param string           $project
+     * @param ListCnameRequest $request
+     * @param string[]         $headers
+     * @param RuntimeOptions   $runtime
+     *
+     * @return ListCnameResponse
+     */
+    public function listCnameWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'ListCname',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/cname',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'array',
+        ]);
+
+        return ListCnameResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the custom domain names bound to a project.
+     *
+     * @remarks
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.
+     * - This operation returns all custom domain names bound to the current project and the metadata of their hosted HTTPS certificates. The default upper limit is 10 per project. The response body is a JSON array. If no custom domain names are bound, an empty array `[]` is returned.
+     * - If a custom domain name does not host an HTTPS certificate, the corresponding record does not contain the `certificate` field. This operation returns only certificate metadata and does not return the plaintext or ciphertext of the private key.
+     *
+     * @param request - ListCnameRequest
+     *
+     * @returns ListCnameResponse
+     *
+     * @param string           $project
+     * @param ListCnameRequest $request
+     *
+     * @return ListCnameResponse
+     */
+    public function listCname($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listCnameWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
+     * Lists the collection rules for cloud service log collection.
+     *
+     * @remarks
+     * This operation is available only at the following service endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
      *
      * @param request - ListCollectionPoliciesRequest
      * @param headers - map
@@ -9879,10 +12560,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the collection rules for logs from Alibaba Cloud services.
+     * Lists the collection rules for cloud service log collection.
      *
      * @remarks
-     * This API operation is available only at the endpoints in the following regions: China (Shanghai), Singapore, and Heyuan Automotive Compliance Cloud (cn-heyuan-acdr-1).
+     * This operation is available only at the following service endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
      *
      * @param request - ListCollectionPoliciesRequest
      *
@@ -10071,18 +12752,18 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries all consumer groups of a Logstore.
+     * Queries all consumer groups of a specified Logstore.
      *
      * @remarks
-     * ### Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name of the project to which the logs you want to query belong, the region, and the name of the Logstore are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
      * ### Authentication resources
-     * The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
-     * | Action                  | Resource                                                                                           |
-     * | :---------------------- | :------------------------------------------------------------------------------------------------- |
+     * The following table lists the authorization information of the API operation. You can add the information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.
+     * |Action | Resource |
+     * | :------------ | :------------ |
      * | `log:ListConsumerGroup` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}/consumergroup/*` |
      *
      * @param headers - map
@@ -10121,18 +12802,18 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries all consumer groups of a Logstore.
+     * Queries all consumer groups of a specified Logstore.
      *
      * @remarks
-     * ### Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name of the project to which the logs you want to query belong, the region, and the name of the Logstore are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
      * ### Authentication resources
-     * The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
-     * | Action                  | Resource                                                                                           |
-     * | :---------------------- | :------------------------------------------------------------------------------------------------- |
+     * The following table lists the authorization information of the API operation. You can add the information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.
+     * |Action | Resource |
+     * | :------------ | :------------ |
      * | `log:ListConsumerGroup` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}/consumergroup/*` |
      *
      * @returns ListConsumerGroupResponse
@@ -10151,14 +12832,103 @@ class Sls extends OpenApiClient
     }
 
     /**
+     * Lists semantic models.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation queries ContextModel resources under the current account and returns them in descending order of update time.
+     * - Three types of filters are supported and can be combined (AND relationship): fuzzy filter by name (`name`), fuzzy filter by name, display name, or description (`keyword`), and exact reverse lookup by referenced project (`projectName`).
+     * - The pagination parameter `page` starts from 1. If `page` or `size` exceeds the valid range, the server truncates it to the boundary value without returning an error.
+     *
+     * @param request - ListContextModelsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListContextModelsResponse
+     *
+     * @param ListContextModelsRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return ListContextModelsResponse
+     */
+    public function listContextModelsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->keyword) {
+            @$query['keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->name) {
+            @$query['name'] = $request->name;
+        }
+
+        if (null !== $request->page) {
+            @$query['page'] = $request->page;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->size) {
+            @$query['size'] = $request->size;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListContextModels',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/context-models',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListContextModelsResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Lists semantic models.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation queries ContextModel resources under the current account and returns them in descending order of update time.
+     * - Three types of filters are supported and can be combined (AND relationship): fuzzy filter by name (`name`), fuzzy filter by name, display name, or description (`keyword`), and exact reverse lookup by referenced project (`projectName`).
+     * - The pagination parameter `page` starts from 1. If `page` or `size` exceeds the valid range, the server truncates it to the boundary value without returning an error.
+     *
+     * @param request - ListContextModelsRequest
+     *
+     * @returns ListContextModelsResponse
+     *
+     * @param ListContextModelsRequest $request
+     *
+     * @return ListContextModelsResponse
+     */
+    public function listContextModels($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listContextModelsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Queries dashboards.
      *
      * @remarks
-     * ### Description
-     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project name in the Host.
-     * - Create an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has the permissions to call all API operations. This is a high-risk practice. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Identify the name and region of the project that contains the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * ### Operation description
+     * - The Host in the request syntax consists of the Project name and the Simple Log Service endpoint. You must specify the Project in the Host.
+     * - An AccessKey pair has been created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user for API access or routine O&M. The RAM user must have permissions to operate Simple Log Service EPS resources. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have determined the name and region of the Project to which the logs you want to query belong. For information about how to query this information, see [Manage a Project](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param tmpReq - ListDashboardRequest
      * @param headers - map
@@ -10229,11 +12999,11 @@ class Sls extends OpenApiClient
      * Queries dashboards.
      *
      * @remarks
-     * ### Description
-     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project name in the Host.
-     * - Create an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has the permissions to call all API operations. This is a high-risk practice. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Identify the name and region of the project that contains the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * ### Operation description
+     * - The Host in the request syntax consists of the Project name and the Simple Log Service endpoint. You must specify the Project in the Host.
+     * - An AccessKey pair has been created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user for API access or routine O&M. The RAM user must have permissions to operate Simple Log Service EPS resources. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have determined the name and region of the Project to which the logs you want to query belong. For information about how to query this information, see [Manage a Project](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param request - ListDashboardRequest
      *
@@ -10250,6 +13020,91 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->listDashboardWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the DataAgents under the current account, supports fuzzy filtering by keyword, and returns paginated results sorted by creation time in descending order.
+     *
+     * @remarks
+     * ## Filtering
+     * - The keyword parameter performs case-insensitive substring matching against the name, display name, or description. The % and _ characters in the search term are treated as literals, not wildcards.
+     * ## Sorting and pagination
+     * - Results are sorted by creation time in descending order.
+     * - Pagination uses the nextToken cursor. Pass the nextToken returned in the previous response to retrieve the next page. If the response does not contain a nextToken, there are no more pages. This value is an opaque string. Do not parse or construct it.
+     * - If maxResults exceeds the valid range, the server silently truncates it to the boundary value without returning an error.
+     *
+     * @param request - ListDataAgentsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDataAgentsResponse
+     *
+     * @param ListDataAgentsRequest $request
+     * @param string[]              $headers
+     * @param RuntimeOptions        $runtime
+     *
+     * @return ListDataAgentsResponse
+     */
+    public function listDataAgentsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->keyword) {
+            @$query['keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListDataAgents',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dataagents',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDataAgentsResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the DataAgents under the current account, supports fuzzy filtering by keyword, and returns paginated results sorted by creation time in descending order.
+     *
+     * @remarks
+     * ## Filtering
+     * - The keyword parameter performs case-insensitive substring matching against the name, display name, or description. The % and _ characters in the search term are treated as literals, not wildcards.
+     * ## Sorting and pagination
+     * - Results are sorted by creation time in descending order.
+     * - Pagination uses the nextToken cursor. Pass the nextToken returned in the previous response to retrieve the next page. If the response does not contain a nextToken, there are no more pages. This value is an opaque string. Do not parse or construct it.
+     * - If maxResults exceeds the valid range, the server silently truncates it to the boundary value without returning an error.
+     *
+     * @param request - ListDataAgentsRequest
+     *
+     * @returns ListDataAgentsResponse
+     *
+     * @param ListDataAgentsRequest $request
+     *
+     * @return ListDataAgentsResponse
+     */
+    public function listDataAgents($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listDataAgentsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -10335,7 +13190,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the log download jobs in a specified project.
+     * Lists the log download tasks in a specified project.
      *
      * @param request - ListDownloadJobsRequest
      * @param headers - map
@@ -10389,7 +13244,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the log download jobs in a specified project.
+     * Lists the log download tasks in a specified project.
      *
      * @param request - ListDownloadJobsRequest
      *
@@ -10483,7 +13338,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the Elasticsearch and OpenSearch ingestion jobs.
+     * Lists ES/OpenSearch import tasks.
      *
      * @param request - ListElasticsearchIngestionsRequest
      * @param headers - map
@@ -10537,7 +13392,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the Elasticsearch and OpenSearch ingestion jobs.
+     * Lists ES/OpenSearch import tasks.
      *
      * @param request - ListElasticsearchIngestionsRequest
      *
@@ -10557,7 +13412,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists Google Cloud Storage (GCS) file import jobs.
+     * Lists GCP Cloud Storage file import tasks.
      *
      * @param request - ListGCSIngestionsRequest
      * @param headers - map
@@ -10611,7 +13466,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists Google Cloud Storage (GCS) file import jobs.
+     * Lists GCP Cloud Storage file import tasks.
      *
      * @param request - ListGCSIngestionsRequest
      *
@@ -10706,6 +13561,110 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->listIngestProcessorsWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves a list of job instances.
+     *
+     * @remarks
+     * ## 请求说明
+     * - 该接口支持通过`projectName`和`jobName`路径参数来定位具体的项目与作业。
+     * - 可选查询参数包括：`callerOwner`, `state`, `offset`, `size`, `start`, `end`，用于进一步过滤或分页结果集。
+     * - `offset` 和 `size` 参数用于控制返回结果的数量及起始位置，实现分页功能。
+     * - `start` 和 `end` 参数允许用户按时间范围筛选实例记录。
+     * - 调用者可以通过设置`state`参数来过滤特定状态下的作业实例。
+     *
+     * @param request - ListJobInstancesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListJobInstancesResponse
+     *
+     * @param string                  $project
+     * @param string                  $jobName
+     * @param ListJobInstancesRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return ListJobInstancesResponse
+     */
+    public function listJobInstancesWithOptions($project, $jobName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $query = [];
+        if (null !== $request->callerOwner) {
+            @$query['callerOwner'] = $request->callerOwner;
+        }
+
+        if (null !== $request->end) {
+            @$query['end'] = $request->end;
+        }
+
+        if (null !== $request->offset) {
+            @$query['offset'] = $request->offset;
+        }
+
+        if (null !== $request->size) {
+            @$query['size'] = $request->size;
+        }
+
+        if (null !== $request->start) {
+            @$query['start'] = $request->start;
+        }
+
+        if (null !== $request->state) {
+            @$query['state'] = $request->state;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListJobInstances',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/jobs/' . $jobName . '/jobinstances',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListJobInstancesResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves a list of job instances.
+     *
+     * @remarks
+     * ## 请求说明
+     * - 该接口支持通过`projectName`和`jobName`路径参数来定位具体的项目与作业。
+     * - 可选查询参数包括：`callerOwner`, `state`, `offset`, `size`, `start`, `end`，用于进一步过滤或分页结果集。
+     * - `offset` 和 `size` 参数用于控制返回结果的数量及起始位置，实现分页功能。
+     * - `start` 和 `end` 参数允许用户按时间范围筛选实例记录。
+     * - 调用者可以通过设置`state`参数来过滤特定状态下的作业实例。
+     *
+     * @param request - ListJobInstancesRequest
+     *
+     * @returns ListJobInstancesResponse
+     *
+     * @param string                  $project
+     * @param string                  $jobName
+     * @param ListJobInstancesRequest $request
+     *
+     * @return ListJobInstancesResponse
+     */
+    public function listJobInstances($project, $jobName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listJobInstancesWithOptions($project, $jobName, $request, $headers, $runtime);
     }
 
     /**
@@ -10815,7 +13774,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the names of Logtail pipeline configurations that meet specified criteria.
+     * Lists the names of Logtail pipeline configurations that meet specified conditions.
      *
      * @param request - ListLogtailPipelineConfigRequest
      * @param headers - map
@@ -10877,7 +13836,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the names of Logtail pipeline configurations that meet specified criteria.
+     * Lists the names of Logtail pipeline configurations that meet specified conditions.
      *
      * @param request - ListLogtailPipelineConfigRequest
      *
@@ -10977,10 +13936,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries a list of machines that are connected to Simple Log Service in a specified machine group.
+     * Lists the machines that are connected to Simple Log Service in a specified machine group.
      *
      * @remarks
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * The Host consists of a project name and a Simple Log Service endpoint. You must specify the project in the Host.
      *
      * @param request - ListMachinesRequest
      * @param headers - map
@@ -11031,10 +13990,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries a list of machines that are connected to Simple Log Service in a specified machine group.
+     * Lists the machines that are connected to Simple Log Service in a specified machine group.
      *
      * @remarks
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * The Host consists of a project name and a Simple Log Service endpoint. You must specify the project in the Host.
      *
      * @param request - ListMachinesRequest
      *
@@ -11052,80 +14011,6 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->listMachinesWithOptions($project, $machineGroup, $request, $headers, $runtime);
-    }
-
-    /**
-     * Lists the materialized views in a project.
-     *
-     * @param request - ListMaterializedViewRequest
-     * @param headers - map
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns ListMaterializedViewResponse
-     *
-     * @param string                      $project
-     * @param ListMaterializedViewRequest $request
-     * @param string[]                    $headers
-     * @param RuntimeOptions              $runtime
-     *
-     * @return ListMaterializedViewResponse
-     */
-    public function listMaterializedViewWithOptions($project, $request, $headers, $runtime)
-    {
-        $request->validate();
-        $hostMap = [];
-        @$hostMap['project'] = $project;
-        $query = [];
-        if (null !== $request->name) {
-            @$query['name'] = $request->name;
-        }
-
-        if (null !== $request->offset) {
-            @$query['offset'] = $request->offset;
-        }
-
-        if (null !== $request->size) {
-            @$query['size'] = $request->size;
-        }
-
-        $req = new OpenApiRequest([
-            'hostMap' => $hostMap,
-            'headers' => $headers,
-            'query' => Utils::query($query),
-        ]);
-        $params = new Params([
-            'action' => 'ListMaterializedView',
-            'version' => '2020-12-30',
-            'protocol' => 'HTTPS',
-            'pathname' => '/materializedviews',
-            'method' => 'GET',
-            'authType' => 'AK',
-            'style' => 'ROA',
-            'reqBodyType' => 'json',
-            'bodyType' => 'json',
-        ]);
-
-        return ListMaterializedViewResponse::fromMap($this->execute($params, $req, $runtime));
-    }
-
-    /**
-     * Lists the materialized views in a project.
-     *
-     * @param request - ListMaterializedViewRequest
-     *
-     * @returns ListMaterializedViewResponse
-     *
-     * @param string                      $project
-     * @param ListMaterializedViewRequest $request
-     *
-     * @return ListMaterializedViewResponse
-     */
-    public function listMaterializedView($project, $request)
-    {
-        $runtime = new RuntimeOptions([]);
-        $headers = [];
-
-        return $this->listMaterializedViewWithOptions($project, $request, $headers, $runtime);
     }
 
     /**
@@ -11203,13 +14088,13 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists MaxCompute delivery tasks.
+     * Lists MaxCompute data shipping jobs.
      *
      * @remarks
-     * - The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
-     * - Create and obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has permissions to access all APIs. This poses a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\\&M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Identify the name and region of the project that contains the logs to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param request - ListMaxComputeExportsRequest
      * @param headers - map
@@ -11263,13 +14148,13 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists MaxCompute delivery tasks.
+     * Lists MaxCompute data shipping jobs.
      *
      * @remarks
-     * - The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
-     * - Create and obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has permissions to access all APIs. This poses a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\\&M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Identify the name and region of the project that contains the logs to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param request - ListMaxComputeExportsRequest
      *
@@ -11379,7 +14264,110 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the OSS shipping jobs in a specified project.
+     * Lists resource records using nextToken.
+     *
+     * @param request - ListNextResourceRecordRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListNextResourceRecordResponse
+     *
+     * @param string                        $resourceName
+     * @param ListNextResourceRecordRequest $request
+     * @param string[]                      $headers
+     * @param RuntimeOptions                $runtime
+     *
+     * @return ListNextResourceRecordResponse
+     */
+    public function listNextResourceRecordWithOptions($resourceName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->ids) {
+            @$query['ids'] = $request->ids;
+        }
+
+        if (null !== $request->includeSystemRecords) {
+            @$query['includeSystemRecords'] = $request->includeSystemRecords;
+        }
+
+        if (null !== $request->jsonFilterAcc) {
+            @$query['jsonFilterAcc'] = $request->jsonFilterAcc;
+        }
+
+        if (null !== $request->jsonPath) {
+            @$query['jsonPath'] = $request->jsonPath;
+        }
+
+        if (null !== $request->jsonPathValue) {
+            @$query['jsonPathValue'] = $request->jsonPathValue;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->reverse) {
+            @$query['reverse'] = $request->reverse;
+        }
+
+        if (null !== $request->search) {
+            @$query['search'] = $request->search;
+        }
+
+        if (null !== $request->sjson) {
+            @$query['sjson'] = $request->sjson;
+        }
+
+        if (null !== $request->tag) {
+            @$query['tag'] = $request->tag;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListNextResourceRecord',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/resources/' . $resourceName . '/next_records',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListNextResourceRecordResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Lists resource records using nextToken.
+     *
+     * @param request - ListNextResourceRecordRequest
+     *
+     * @returns ListNextResourceRecordResponse
+     *
+     * @param string                        $resourceName
+     * @param ListNextResourceRecordRequest $request
+     *
+     * @return ListNextResourceRecordResponse
+     */
+    public function listNextResourceRecord($resourceName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listNextResourceRecordWithOptions($resourceName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Lists the OSS data shipping jobs under a specified project.
      *
      * @param request - ListOSSExportsRequest
      * @param headers - map
@@ -11433,7 +14421,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries the OSS shipping jobs in a specified project.
+     * Lists the OSS data shipping jobs under a specified project.
      *
      * @param request - ListOSSExportsRequest
      *
@@ -11453,7 +14441,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the OSS-HDFS export tasks in a specified project.
+     * Lists the OSS-HDFS data shipping jobs in a specified project.
      *
      * @param request - ListOSSHDFSExportsRequest
      * @param headers - map
@@ -11507,7 +14495,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the OSS-HDFS export tasks in a specified project.
+     * Lists the OSS-HDFS data shipping jobs in a specified project.
      *
      * @param request - ListOSSHDFSExportsRequest
      *
@@ -11527,7 +14515,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists OSS import tasks in a specified Project.
+     * Lists the OSS import jobs in a specified project.
      *
      * @param request - ListOSSIngestionsRequest
      * @param headers - map
@@ -11581,7 +14569,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists OSS import tasks in a specified Project.
+     * Lists the OSS import jobs in a specified project.
      *
      * @param request - ListOSSIngestionsRequest
      *
@@ -11601,11 +14589,11 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists projects that meet the specified criteria.
+     * Lists the projects that meet the specified conditions.
      *
      * @remarks
-     * ### API description
-     * The host consists of a project name and a Simple Log Service endpoint. Specify the project in the host.
+     * ### Operation description
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param request - ListProjectRequest
      * @param headers - map
@@ -11667,11 +14655,11 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists projects that meet the specified criteria.
+     * Lists the projects that meet the specified conditions.
      *
      * @remarks
-     * ### API description
-     * The host consists of a project name and a Simple Log Service endpoint. Specify the project in the host.
+     * ### Operation description
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param request - ListProjectRequest
      *
@@ -11687,6 +14675,105 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->listProjectWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Lists resource records by offset and size.
+     *
+     * @param request - ListResourceRecordRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListResourceRecordResponse
+     *
+     * @param string                    $resourceName
+     * @param ListResourceRecordRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return ListResourceRecordResponse
+     */
+    public function listResourceRecordWithOptions($resourceName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->ids) {
+            @$query['ids'] = $request->ids;
+        }
+
+        if (null !== $request->includeSystemRecords) {
+            @$query['includeSystemRecords'] = $request->includeSystemRecords;
+        }
+
+        if (null !== $request->jsonFilterAcc) {
+            @$query['jsonFilterAcc'] = $request->jsonFilterAcc;
+        }
+
+        if (null !== $request->jsonPath) {
+            @$query['jsonPath'] = $request->jsonPath;
+        }
+
+        if (null !== $request->jsonPathValue) {
+            @$query['jsonPathValue'] = $request->jsonPathValue;
+        }
+
+        if (null !== $request->offset) {
+            @$query['offset'] = $request->offset;
+        }
+
+        if (null !== $request->search) {
+            @$query['search'] = $request->search;
+        }
+
+        if (null !== $request->size) {
+            @$query['size'] = $request->size;
+        }
+
+        if (null !== $request->sjson) {
+            @$query['sjson'] = $request->sjson;
+        }
+
+        if (null !== $request->tag) {
+            @$query['tag'] = $request->tag;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListResourceRecord',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/resources/' . $resourceName . '/records',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListResourceRecordResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Lists resource records by offset and size.
+     *
+     * @param request - ListResourceRecordRequest
+     *
+     * @returns ListResourceRecordResponse
+     *
+     * @param string                    $resourceName
+     * @param ListResourceRecordRequest $request
+     *
+     * @return ListResourceRecordResponse
+     */
+    public function listResourceRecord($resourceName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listResourceRecordWithOptions($resourceName, $request, $headers, $runtime);
     }
 
     /**
@@ -11842,7 +14929,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the Scheduled SQLs in a specified project.
+     * Lists the scheduled SQL jobs in a specified project.
      *
      * @param request - ListScheduledSQLsRequest
      * @param headers - map
@@ -11896,7 +14983,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Lists the Scheduled SQLs in a specified project.
+     * Lists the scheduled SQL jobs in a specified project.
      *
      * @param request - ListScheduledSQLsRequest
      *
@@ -11972,7 +15059,90 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries datasets in a project.
+     * Queries the SourceModels in the current account.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation queries cross-region SourceModel resources in the current account.
+     * - It supports exact filtering by region and project name, and supports paging.
+     *
+     * @param request - ListSourceModelsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSourceModelsResponse
+     *
+     * @param ListSourceModelsRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return ListSourceModelsResponse
+     */
+    public function listSourceModelsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->offset) {
+            @$query['offset'] = $request->offset;
+        }
+
+        if (null !== $request->projectName) {
+            @$query['projectName'] = $request->projectName;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['regionId'] = $request->regionId;
+        }
+
+        if (null !== $request->size) {
+            @$query['size'] = $request->size;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSourceModels',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/source-models',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSourceModelsResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the SourceModels in the current account.
+     *
+     * @remarks
+     * ## Request description
+     * - This operation queries cross-region SourceModel resources in the current account.
+     * - It supports exact filtering by region and project name, and supports paging.
+     *
+     * @param request - ListSourceModelsRequest
+     *
+     * @returns ListSourceModelsResponse
+     *
+     * @param ListSourceModelsRequest $request
+     *
+     * @return ListSourceModelsResponse
+     */
+    public function listSourceModels($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listSourceModelsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the list of storeviews in a project.
      *
      * @param request - ListStoreViewsRequest
      * @param headers - map
@@ -12030,7 +15200,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Queries datasets in a project.
+     * Queries the list of storeviews in a project.
      *
      * @param request - ListStoreViewsRequest
      *
@@ -12155,36 +15325,140 @@ class Sls extends OpenApiClient
     }
 
     /**
+     * Lists the threads under a specified DataAgent. Supports filtering by status and thread ID, and supports pagination.
+     *
+     * @remarks
+     * A thread is a continuous conversation context for a DataAgent. A DataAgent can have multiple threads. This operation queries the list of threads under a specified DataAgent. You can use this operation to resume historical threads, continue unfinished conversations, or clean up unnecessary threads. Each returned thread includes information such as the creation time, update time, status, and version number. To retrieve the thread content, call GetThreadData.
+     *
+     * @param tmpReq - ListThreadsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListThreadsResponse
+     *
+     * @param string             $name
+     * @param ListThreadsRequest $tmpReq
+     * @param string[]           $headers
+     * @param RuntimeOptions     $runtime
+     *
+     * @return ListThreadsResponse
+     */
+    public function listThreadsWithOptions($name, $tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListThreadsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->filter) {
+            $request->filterShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->filter, 'filter', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->filterShrink) {
+            @$query['filter'] = $request->filterShrink;
+        }
+
+        if (null !== $request->includeMission) {
+            @$query['includeMission'] = $request->includeMission;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->status) {
+            @$query['status'] = $request->status;
+        }
+
+        if (null !== $request->threadId) {
+            @$query['threadId'] = $request->threadId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListThreads',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dataagents/' . $name . '/threads',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListThreadsResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the threads under a specified DataAgent. Supports filtering by status and thread ID, and supports pagination.
+     *
+     * @remarks
+     * A thread is a continuous conversation context for a DataAgent. A DataAgent can have multiple threads. This operation queries the list of threads under a specified DataAgent. You can use this operation to resume historical threads, continue unfinished conversations, or clean up unnecessary threads. Each returned thread includes information such as the creation time, update time, status, and version number. To retrieve the thread content, call GetThreadData.
+     *
+     * @param request - ListThreadsRequest
+     *
+     * @returns ListThreadsResponse
+     *
+     * @param string             $name
+     * @param ListThreadsRequest $request
+     *
+     * @return ListThreadsResponse
+     */
+    public function listThreads($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listThreadsWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
      * Merges adjacent read/write shards.
      *
      * @remarks
-     * ### API description
-     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
-     * - Each shard has a range, which is a left-closed, right-open MD5 interval of `[BeginKey,EndKey)`. The status of a shard can be readwrite or readonly. You can split and merge shards. For more information, see [Shards](https://help.aliyun.com/document_detail/28976.html).
-     * - You must have an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has access permissions for all APIs. This poses a high security threat. We recommend that you create and use a RAM user for API calls or routine O\\&M. The RAM user must have the required permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
-     * - You must have the project name, region, and Logstore name for the logs that you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [API request host description](https://help.aliyun.com/document_detail/3181037.html).
+     * - Each shard has a range, which is an MD5 left-closed and right-open interval `[BeginKey,EndKey)`. Shard statuses include readwrite (read/write) and readonly (read-only). You can split and merge shards. For more information, see [Partition (shard)](https://help.aliyun.com/document_detail/28976.html).
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
      *
+     * @param request - MergeShardRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns MergeShardResponse
      *
-     * @param string         $project
-     * @param string         $logstore
-     * @param string         $shard
-     * @param string[]       $headers
-     * @param RuntimeOptions $runtime
+     * @param string            $project
+     * @param string            $logstore
+     * @param string            $shard
+     * @param MergeShardRequest $request
+     * @param string[]          $headers
+     * @param RuntimeOptions    $runtime
      *
      * @return MergeShardResponse
      */
-    public function mergeShardWithOptions($project, $logstore, $shard, $headers, $runtime)
+    public function mergeShardWithOptions($project, $logstore, $shard, $request, $headers, $runtime)
     {
+        $request->validate();
         $hostMap = [];
         @$hostMap['project'] = $project;
+        $query = [];
+        if (null !== $request->shardCount) {
+            @$query['shardCount'] = $request->shardCount;
+        }
+
         $req = new OpenApiRequest([
             'hostMap' => $hostMap,
             'headers' => $headers,
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
             'action' => 'MergeShard',
@@ -12205,27 +15479,30 @@ class Sls extends OpenApiClient
      * Merges adjacent read/write shards.
      *
      * @remarks
-     * ### API description
-     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
-     * - Each shard has a range, which is a left-closed, right-open MD5 interval of `[BeginKey,EndKey)`. The status of a shard can be readwrite or readonly. You can split and merge shards. For more information, see [Shards](https://help.aliyun.com/document_detail/28976.html).
-     * - You must have an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has access permissions for all APIs. This poses a high security threat. We recommend that you create and use a RAM user for API calls or routine O\\&M. The RAM user must have the required permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
-     * - You must have the project name, region, and Logstore name for the logs that you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [API request host description](https://help.aliyun.com/document_detail/3181037.html).
+     * - Each shard has a range, which is an MD5 left-closed and right-open interval `[BeginKey,EndKey)`. Shard statuses include readwrite (read/write) and readonly (read-only). You can split and merge shards. For more information, see [Partition (shard)](https://help.aliyun.com/document_detail/28976.html).
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+     *
+     * @param request - MergeShardRequest
      *
      * @returns MergeShardResponse
      *
-     * @param string $project
-     * @param string $logstore
-     * @param string $shard
+     * @param string            $project
+     * @param string            $logstore
+     * @param string            $shard
+     * @param MergeShardRequest $request
      *
      * @return MergeShardResponse
      */
-    public function mergeShard($project, $logstore, $shard)
+    public function mergeShard($project, $logstore, $shard, $request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->mergeShardWithOptions($project, $logstore, $shard, $headers, $runtime);
+        return $this->mergeShardWithOptions($project, $logstore, $shard, $request, $headers, $runtime);
     }
 
     /**
@@ -12285,14 +15562,13 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Call the PullLogs operation to retrieve log data from a specified cursor position. This operation retrieves raw logs. To query or analyze logs, call the GetLogsV2 operation.
+     * Retrieves log data at a specified cursor position by calling the PullLogs operation. This operation retrieves raw logs. To query or analyze logs, use the GetLogsV2 operation.
      *
      * @remarks
-     * >Warning:
-     * This operation is not supported by the OpenAPI SDK. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html).
-     * - Specify a shard to retrieve logs.
-     * - This operation supports reading data in only the [Protocol Buffer](https://help.aliyun.com/document_detail/29055.html) format.
-     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+     * >Warning: The OpenAPI SDK does not support this operation. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html) instead.
+     * * You must specify a shard when retrieving logs.
+     * * Only data in [Protocol Buffer](https://help.aliyun.com/document_detail/29055.html) format is supported.
+     * * The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
      *
      * @param request - PullLogsRequest
      * @param headers - PullLogsHeaders
@@ -12361,14 +15637,13 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Call the PullLogs operation to retrieve log data from a specified cursor position. This operation retrieves raw logs. To query or analyze logs, call the GetLogsV2 operation.
+     * Retrieves log data at a specified cursor position by calling the PullLogs operation. This operation retrieves raw logs. To query or analyze logs, use the GetLogsV2 operation.
      *
      * @remarks
-     * >Warning:
-     * This operation is not supported by the OpenAPI SDK. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html).
-     * - Specify a shard to retrieve logs.
-     * - This operation supports reading data in only the [Protocol Buffer](https://help.aliyun.com/document_detail/29055.html) format.
-     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+     * >Warning: The OpenAPI SDK does not support this operation. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html) instead.
+     * * You must specify a shard when retrieving logs.
+     * * Only data in [Protocol Buffer](https://help.aliyun.com/document_detail/29055.html) format is supported.
+     * * The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
      *
      * @param request - PullLogsRequest
      *
@@ -12390,10 +15665,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stores annotation data in a dataset.
+     * Stores data in centralized data storage.
      *
      * @remarks
-     * This operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - PutAnnotationDataRequest
      * @param headers - map
@@ -12446,10 +15721,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stores annotation data in a dataset.
+     * Stores data in centralized data storage.
      *
      * @remarks
-     * This operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - PutAnnotationDataRequest
      *
@@ -12466,6 +15741,100 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->putAnnotationDataWithOptions($datasetId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Binds a custom domain name to a project, or updates the HTTPS certificate configuration for a bound custom domain name.
+     *
+     * @remarks
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. For specific availability, refer to the console.
+     * - **Attach a domain name for the first time**: A single project supports up to 10 custom domain names by default. A custom domain name can be attached to only one project globally. Cross-project or cross-region duplicate attachments are not supported. To migrate a domain name, invoke DeleteCname to remove the attachment from the original project first. Before the first attachment, you must invoke CreateCnameToken to obtain an authenticate token and add a TXT record for `_dnsauth.<domain>` at your DNS parse service provider. The authenticate token is automatically consumed and invalidated after the attachment succeeds.
+     * - **Update the certificate for an existing domain name**: When you invoke this operation again for a custom domain name already attached to the current project, you do not need to re-authenticate DNS ownership. You can directly update or purge the HTTPS certificate configuration.
+     * - **`certificateConfiguration` supports four mutually exclusive operation patterns**:
+     *   - Retain existing configurations: Do not pass `certificateConfiguration`, or pass it without any operation fields and with `deleteCertificate` not set to `true`. For first-time attachments, no certificate is managed (HTTP only). For existing domain names, the existing managed certificate is retained.
+     *   - Associate an Alibaba Cloud Certificate Management Service certificate: Pass only `certIdentifier`. The certificate must belong to the Alibaba Cloud account where the target project resides.
+     *   - Manually upload a local certificate and private key: Pass both the `publicKey` and `privateKey` in PEM encoding. Manual upload is supported only through OpenAPI.
+     *   - Purge the managed certificate (shutdown HTTPS): Pass only `"deleteCertificate": true` to purge the managed certificate and shutdown HTTPS, while retaining the attachment between the domain name and the project.
+     * - **Certificate authenticate rules**: Only PEM encoding, password-free private keys and RSA or ECDSA (P-256, P-384, P-521 curves) algorithms are supported. The size of the certificate and private key must not exceed 20 KB each. The certificate must be within its validity period, and the domain name attached to the certificate (DNS SAN is authenticated first. If unavailable, Common Name is authenticated) must be an exact match for `domain` or satisfy single-level wildcard matching.
+     *
+     * @param request - PutCnameRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns PutCnameResponse
+     *
+     * @param string          $project
+     * @param PutCnameRequest $request
+     * @param string[]        $headers
+     * @param RuntimeOptions  $runtime
+     *
+     * @return PutCnameResponse
+     */
+    public function putCnameWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $body = [];
+        if (null !== $request->certificateConfiguration) {
+            @$body['certificateConfiguration'] = $request->certificateConfiguration;
+        }
+
+        if (null !== $request->domain) {
+            @$body['domain'] = $request->domain;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'PutCname',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/cname',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return PutCnameResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Binds a custom domain name to a project, or updates the HTTPS certificate configuration for a bound custom domain name.
+     *
+     * @remarks
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. For specific availability, refer to the console.
+     * - **Attach a domain name for the first time**: A single project supports up to 10 custom domain names by default. A custom domain name can be attached to only one project globally. Cross-project or cross-region duplicate attachments are not supported. To migrate a domain name, invoke DeleteCname to remove the attachment from the original project first. Before the first attachment, you must invoke CreateCnameToken to obtain an authenticate token and add a TXT record for `_dnsauth.<domain>` at your DNS parse service provider. The authenticate token is automatically consumed and invalidated after the attachment succeeds.
+     * - **Update the certificate for an existing domain name**: When you invoke this operation again for a custom domain name already attached to the current project, you do not need to re-authenticate DNS ownership. You can directly update or purge the HTTPS certificate configuration.
+     * - **`certificateConfiguration` supports four mutually exclusive operation patterns**:
+     *   - Retain existing configurations: Do not pass `certificateConfiguration`, or pass it without any operation fields and with `deleteCertificate` not set to `true`. For first-time attachments, no certificate is managed (HTTP only). For existing domain names, the existing managed certificate is retained.
+     *   - Associate an Alibaba Cloud Certificate Management Service certificate: Pass only `certIdentifier`. The certificate must belong to the Alibaba Cloud account where the target project resides.
+     *   - Manually upload a local certificate and private key: Pass both the `publicKey` and `privateKey` in PEM encoding. Manual upload is supported only through OpenAPI.
+     *   - Purge the managed certificate (shutdown HTTPS): Pass only `"deleteCertificate": true` to purge the managed certificate and shutdown HTTPS, while retaining the attachment between the domain name and the project.
+     * - **Certificate authenticate rules**: Only PEM encoding, password-free private keys and RSA or ECDSA (P-256, P-384, P-521 curves) algorithms are supported. The size of the certificate and private key must not exceed 20 KB each. The certificate must be within its validity period, and the domain name attached to the certificate (DNS SAN is authenticated first. If unavailable, Common Name is authenticated) must be an exact match for `domain` or satisfy single-level wildcard matching.
+     *
+     * @param request - PutCnameRequest
+     *
+     * @returns PutCnameResponse
+     *
+     * @param string          $project
+     * @param PutCnameRequest $request
+     *
+     * @return PutCnameResponse
+     */
+    public function putCname($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->putCnameWithOptions($project, $request, $headers, $runtime);
     }
 
     /**
@@ -12545,7 +15914,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates or modifies an ingest processor.
+     * Creates or modifies a write processor.
      *
      * @param request - PutIngestProcessorRequest
      * @param headers - map
@@ -12600,7 +15969,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates or modifies an ingest processor.
+     * Creates or modifies a write processor.
      *
      * @param request - PutIngestProcessorRequest
      *
@@ -12621,17 +15990,18 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the configuration of a Logstore.
+     * Modifies the configurations of a Logstore.
      *
      * @remarks
-     * - The `Host` in the request header must contain both the `Project` name and the Simple Log Service (SLS) endpoint.
-     * - This operation requires an AccessKey. For more information, see [Access Key](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey for an Alibaba Cloud account grants full access to all APIs and poses a high security risk. We strongly recommend that you create and use a RAM user for API access and daily operations. The RAM user must have the necessary permissions to operate SLS resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
-     * - Identify the names of the target `Project`, `Region`, and `Logstore`. For more information, see [Manage Project](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstore](https://help.aliyun.com/document_detail/48990.html).
-     * ### Permissions
-     * To grant a RAM user or RAM role permission to call this operation, add the Action and Resource in the following table to a permission policy in Resource Access Management (RAM).
-     * | Actions                 | Resource                                                                           |
-     * | :---------------------- | :--------------------------------------------------------------------------------- |
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have the permissions to manage Simple Log Service resources, including Operation logs and EPS resource. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name of the project to which the logs you query belong, the region, and the name of the Logstore. For information about how to query, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this API operation.
+     * |Action | Resource |
+     * | :------------ | :------------ |
      * | `log:PutLogStoreConfig` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
      *
      * @param request - PutLogStoreConfigRequest
@@ -12679,17 +16049,18 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the configuration of a Logstore.
+     * Modifies the configurations of a Logstore.
      *
      * @remarks
-     * - The `Host` in the request header must contain both the `Project` name and the Simple Log Service (SLS) endpoint.
-     * - This operation requires an AccessKey. For more information, see [Access Key](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey for an Alibaba Cloud account grants full access to all APIs and poses a high security risk. We strongly recommend that you create and use a RAM user for API access and daily operations. The RAM user must have the necessary permissions to operate SLS resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
-     * - Identify the names of the target `Project`, `Region`, and `Logstore`. For more information, see [Manage Project](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstore](https://help.aliyun.com/document_detail/48990.html).
-     * ### Permissions
-     * To grant a RAM user or RAM role permission to call this operation, add the Action and Resource in the following table to a permission policy in Resource Access Management (RAM).
-     * | Actions                 | Resource                                                                           |
-     * | :---------------------- | :--------------------------------------------------------------------------------- |
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have the permissions to manage Simple Log Service resources, including Operation logs and EPS resource. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name of the project to which the logs you query belong, the region, and the name of the Logstore. For information about how to query, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this API operation.
+     * |Action | Resource |
+     * | :------------ | :------------ |
      * | `log:PutLogStoreConfig` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
      *
      * @param request - PutLogStoreConfigRequest
@@ -12711,14 +16082,14 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Writes log data to a specified logstore.
+     * Writes log data to a specified Logstore.
      *
      * @remarks
-     * > - The OpenAPI SDK does not support this operation. Use the [Simple Log Service (SLS) SDK](https://help.aliyun.com/document_detail/29063.html) instead.
-     * - The service checks the format of log data for each PutLogs request. If any log entry is invalid, the entire request fails and no logs are written.
-     * - This operation supports only log data in [protobuf format](https://help.aliyun.com/document_detail/29055.html). The log data is structured as a LogGroup.
-     * - Logs can be written in two modes:
-     *   - LoadBalance mode: Data is automatically written to all writable shards in a logstore. This method provides high availability and is suitable for data consumption scenarios that do not require a specific order. Request syntax:
+     * > - OpenAPI SDKs do not support this operation. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html) instead.
+     * * The server checks the format of the log data written by each PutLogs request. If any log entry in the log data is not in compliance, the entire request fails and no log data is written.
+     * * Only log data in [Protocol Buffers (PB) format](https://help.aliyun.com/document_detail/29055.html) is supported. The log data is presented in the form of a log group.
+     * * Two modes are available for writing log data:
+     *   * **Load balancing mode (LoadBalance)**: Automatically distributes the write load across all writable shards in the Logstore. This mode provides high write availability and is suitable for data consumption scenarios where strict ordering is not required. Request syntax:
      *     ```plaintext
      *     POST /logstores/logstoreName/shards/lb HTTP/1.1
      *     Authorization: LOG yourAccessKeyId:yourSignature
@@ -12731,9 +16102,9 @@ class Sls extends OpenApiClient
      *     x-log-bodyrawsize: BodyRawSize
      *     x-log-compresstype: lz4
      *     x-log-signaturemethod: hmac-sha1
-     *     <Compressed log data in protobuf format>
+     *     <Compressed log data in PB format>
      *     ```
-     *   - KeyHash mode: Add a key parameter to the URL to determine which shard receives the data. This parameter is optional. If you do not set this parameter, the system automatically switches to the load balancing mode. For example, pin a producer, such as an instance, to a specific shard based on its name hash. This ensures that data written to and consumed from the shard is strictly ordered. During merge and split operations, a key is associated with only one shard at any given time. Request syntax:
+     *   * **Key-based shard routing mode (KeyHash)**: Adds a key field to the URL parameters to determine which shard the data is written to. This parameter is optional. If no Settings are specified, the system automatically switches to the load balancing write mode. For example, you can hash the name of a producer (such as an instance) to a specific shard to ensure that the data written to and consumed from the shard is strictly ordered. During the shard merging and splitting process, a key is strictly guaranteed to exist in only one shard at any given time. Request syntax:
      *     ```plaintext
      *     POST /logstores/logstoreName/shards/route?key=14d2f850ad6ea48e46e4547edbbb27e0
      *     Authorization: LOG yourAccessKeyId:yourSignature
@@ -12746,34 +16117,35 @@ class Sls extends OpenApiClient
      *     x-log-bodyrawsize: BodyRawSize
      *     x-log-compresstype: lz4
      *     x-log-signaturemethod: hmac-sha1
-     *     <Compressed log data in protobuf format>
+     *     <Compressed log data in PB format>
      *     ```
-     * - The maximum size of raw logs for each PutLogs request is 10 MB. The Value of each log in a log group must not exceed 1 MB. Older SDK versions may have different limits. Upgrade to the latest SDK version.
-     * - SLS provides examples of how to use PutLogs with the Java and Python SDKs.
-     * ## Protobuf data
-     * This section describes the fields for compressed log data in protobuf format. For more information, see [Data model](https://help.aliyun.com/document_detail/29054.html) and [Data encoding](https://help.aliyun.com/document_detail/29055.html).
-     * - Log
-     * | **Parameter** | **Data type** | **Required** | **Description**                                                                                                                         |
-     * | ------------- | ------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-     * | Time          | Integer       | Yes          | The time of the log. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 1970-1-1 00:00:00 UTC. |
-     * | Contents      | List          | Yes          | A list of log fields. The list must contain at least one element. For the element type, see the Content table below.                    |
-     * - Content
-     * | **Parameter** | **Data type** | **Required** | **Description**                               |
-     * | ------------- | ------------- | ------------ | --------------------------------------------- |
-     * | Key           | String        | Yes          | The custom key name.                          |
-     * | Value         | String        | Yes          | The value that corresponds to the custom key. |
-     * - LogTag
-     * | **Parameter** | **Data type** | **Required** | **Description**                               |
-     * | ------------- | ------------- | ------------ | --------------------------------------------- |
-     * | Key           | String        | Yes          | The custom key name.                          |
-     * | Value         | String        | Yes          | The value that corresponds to the custom key. |
-     * - LogGroup
-     * | **Parameter** | **Data type** | **Required** | **Description**                                                                               |
-     * | ------------- | ------------- | ------------ | --------------------------------------------------------------------------------------------- |
-     * | Logs          | List          | Yes          | A list of logs. For each element, see the Log table.                                          |
-     * | Topic         | String        | No           | The topic of the logs. Use this custom field to distinguish log data with different features. |
-     * | Source        | String        | No           | The source of the logs, such as the IP address of the machine that generated the logs.        |
-     * | LogTags       | List          | Yes          | A list of log tags. For each element, see the LogTag table.                                   |
+     * * The maximum size of raw log data that can be written in a single PutLogs request is 10 MB. We recommend that the value part of each log entry in a log group does not exceed 1 MB. Earlier SDK versions may have different limits. Upgrade to the latest version to resolve such issues.
+     * * The SDK reference provides examples of using PutLogs with SDKs such as the Java and Python SDKs.
+     * PB data
+     * -------------------------
+     * The data fields of compressed log data in PB format are described as follows. For details, see [Data model](https://help.aliyun.com/document_detail/29054.html) and [Data encoding methods](https://help.aliyun.com/document_detail/29055.html).
+     * + Log.
+     * | **Parameter** | **Type** | **Required** | **Description** |
+     * | --- | --- | --- | --- |
+     * | Time | Integer | Yes | The log time. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970. |
+     * | Contents | List | Yes | The list of log fields. The list must contain at least one element. For more information about the element type, see the Content table below. |
+     * + Content.
+     * | **Parameter** | **Type** | **Required** | **Description** |
+     * | --- | --- | --- | --- |
+     * | Key | String | Yes | The custom key name. |
+     * | Value | String | Yes | The value corresponding to the custom key. |
+     * + LogTag.
+     * | **Parameter** | **Type** | **Required** | **Description** |
+     * | --- | --- | --- | --- |
+     * | Key | String | Yes | The custom key name. |
+     * | Value | String | Yes | The value corresponding to the custom key. |
+     * + LogGroup.
+     * | **Parameter** | **Type** | **Required** | **Description** |
+     * | --- | --- | --- | --- |
+     * | Logs | List | Yes | The list of logs. For more information about each element, see the Log table. |
+     * | Topic | String | No | The log topic. This is a custom field used to distinguish log data with different characteristics. |
+     * | Source | String | No | The source of the log. For example, the IP address of the machine that generated the log. |
+     * | LogTags | List | Yes | The list of log tags. For more information about each element, see LogTag. |
      *
      * @param request - PutLogsRequest
      * @param headers - PutLogsHeaders
@@ -12824,14 +16196,14 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Writes log data to a specified logstore.
+     * Writes log data to a specified Logstore.
      *
      * @remarks
-     * > - The OpenAPI SDK does not support this operation. Use the [Simple Log Service (SLS) SDK](https://help.aliyun.com/document_detail/29063.html) instead.
-     * - The service checks the format of log data for each PutLogs request. If any log entry is invalid, the entire request fails and no logs are written.
-     * - This operation supports only log data in [protobuf format](https://help.aliyun.com/document_detail/29055.html). The log data is structured as a LogGroup.
-     * - Logs can be written in two modes:
-     *   - LoadBalance mode: Data is automatically written to all writable shards in a logstore. This method provides high availability and is suitable for data consumption scenarios that do not require a specific order. Request syntax:
+     * > - OpenAPI SDKs do not support this operation. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html) instead.
+     * * The server checks the format of the log data written by each PutLogs request. If any log entry in the log data is not in compliance, the entire request fails and no log data is written.
+     * * Only log data in [Protocol Buffers (PB) format](https://help.aliyun.com/document_detail/29055.html) is supported. The log data is presented in the form of a log group.
+     * * Two modes are available for writing log data:
+     *   * **Load balancing mode (LoadBalance)**: Automatically distributes the write load across all writable shards in the Logstore. This mode provides high write availability and is suitable for data consumption scenarios where strict ordering is not required. Request syntax:
      *     ```plaintext
      *     POST /logstores/logstoreName/shards/lb HTTP/1.1
      *     Authorization: LOG yourAccessKeyId:yourSignature
@@ -12844,9 +16216,9 @@ class Sls extends OpenApiClient
      *     x-log-bodyrawsize: BodyRawSize
      *     x-log-compresstype: lz4
      *     x-log-signaturemethod: hmac-sha1
-     *     <Compressed log data in protobuf format>
+     *     <Compressed log data in PB format>
      *     ```
-     *   - KeyHash mode: Add a key parameter to the URL to determine which shard receives the data. This parameter is optional. If you do not set this parameter, the system automatically switches to the load balancing mode. For example, pin a producer, such as an instance, to a specific shard based on its name hash. This ensures that data written to and consumed from the shard is strictly ordered. During merge and split operations, a key is associated with only one shard at any given time. Request syntax:
+     *   * **Key-based shard routing mode (KeyHash)**: Adds a key field to the URL parameters to determine which shard the data is written to. This parameter is optional. If no Settings are specified, the system automatically switches to the load balancing write mode. For example, you can hash the name of a producer (such as an instance) to a specific shard to ensure that the data written to and consumed from the shard is strictly ordered. During the shard merging and splitting process, a key is strictly guaranteed to exist in only one shard at any given time. Request syntax:
      *     ```plaintext
      *     POST /logstores/logstoreName/shards/route?key=14d2f850ad6ea48e46e4547edbbb27e0
      *     Authorization: LOG yourAccessKeyId:yourSignature
@@ -12859,34 +16231,35 @@ class Sls extends OpenApiClient
      *     x-log-bodyrawsize: BodyRawSize
      *     x-log-compresstype: lz4
      *     x-log-signaturemethod: hmac-sha1
-     *     <Compressed log data in protobuf format>
+     *     <Compressed log data in PB format>
      *     ```
-     * - The maximum size of raw logs for each PutLogs request is 10 MB. The Value of each log in a log group must not exceed 1 MB. Older SDK versions may have different limits. Upgrade to the latest SDK version.
-     * - SLS provides examples of how to use PutLogs with the Java and Python SDKs.
-     * ## Protobuf data
-     * This section describes the fields for compressed log data in protobuf format. For more information, see [Data model](https://help.aliyun.com/document_detail/29054.html) and [Data encoding](https://help.aliyun.com/document_detail/29055.html).
-     * - Log
-     * | **Parameter** | **Data type** | **Required** | **Description**                                                                                                                         |
-     * | ------------- | ------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-     * | Time          | Integer       | Yes          | The time of the log. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 1970-1-1 00:00:00 UTC. |
-     * | Contents      | List          | Yes          | A list of log fields. The list must contain at least one element. For the element type, see the Content table below.                    |
-     * - Content
-     * | **Parameter** | **Data type** | **Required** | **Description**                               |
-     * | ------------- | ------------- | ------------ | --------------------------------------------- |
-     * | Key           | String        | Yes          | The custom key name.                          |
-     * | Value         | String        | Yes          | The value that corresponds to the custom key. |
-     * - LogTag
-     * | **Parameter** | **Data type** | **Required** | **Description**                               |
-     * | ------------- | ------------- | ------------ | --------------------------------------------- |
-     * | Key           | String        | Yes          | The custom key name.                          |
-     * | Value         | String        | Yes          | The value that corresponds to the custom key. |
-     * - LogGroup
-     * | **Parameter** | **Data type** | **Required** | **Description**                                                                               |
-     * | ------------- | ------------- | ------------ | --------------------------------------------------------------------------------------------- |
-     * | Logs          | List          | Yes          | A list of logs. For each element, see the Log table.                                          |
-     * | Topic         | String        | No           | The topic of the logs. Use this custom field to distinguish log data with different features. |
-     * | Source        | String        | No           | The source of the logs, such as the IP address of the machine that generated the logs.        |
-     * | LogTags       | List          | Yes          | A list of log tags. For each element, see the LogTag table.                                   |
+     * * The maximum size of raw log data that can be written in a single PutLogs request is 10 MB. We recommend that the value part of each log entry in a log group does not exceed 1 MB. Earlier SDK versions may have different limits. Upgrade to the latest version to resolve such issues.
+     * * The SDK reference provides examples of using PutLogs with SDKs such as the Java and Python SDKs.
+     * PB data
+     * -------------------------
+     * The data fields of compressed log data in PB format are described as follows. For details, see [Data model](https://help.aliyun.com/document_detail/29054.html) and [Data encoding methods](https://help.aliyun.com/document_detail/29055.html).
+     * + Log.
+     * | **Parameter** | **Type** | **Required** | **Description** |
+     * | --- | --- | --- | --- |
+     * | Time | Integer | Yes | The log time. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970. |
+     * | Contents | List | Yes | The list of log fields. The list must contain at least one element. For more information about the element type, see the Content table below. |
+     * + Content.
+     * | **Parameter** | **Type** | **Required** | **Description** |
+     * | --- | --- | --- | --- |
+     * | Key | String | Yes | The custom key name. |
+     * | Value | String | Yes | The value corresponding to the custom key. |
+     * + LogTag.
+     * | **Parameter** | **Type** | **Required** | **Description** |
+     * | --- | --- | --- | --- |
+     * | Key | String | Yes | The custom key name. |
+     * | Value | String | Yes | The value corresponding to the custom key. |
+     * + LogGroup.
+     * | **Parameter** | **Type** | **Required** | **Description** |
+     * | --- | --- | --- | --- |
+     * | Logs | List | Yes | The list of logs. For more information about each element, see the Log table. |
+     * | Topic | String | No | The log topic. This is a custom field used to distinguish log data with different characteristics. |
+     * | Source | String | No | The source of the log. For example, the IP address of the machine that generated the log. |
+     * | LogTags | List | Yes | The list of log tags. For more information about each element, see LogTag. |
      *
      * @param request - PutLogsRequest
      *
@@ -12910,15 +16283,15 @@ class Sls extends OpenApiClient
      * Creates a project access policy.
      *
      * @remarks
-     * ###
-     * - The Host in the request syntax consists of the project name and the Simple Log Service (SLS) endpoint. You must specify the project in the Host.
-     * - You have created an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account provides full access to all API operations. This is a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\\&M. The RAM user must have permissions to manage SLS resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the project name, region, and Logstore name. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
-     * - A project policy is an authorization policy for projects in SLS. You can use a project policy to grant other users access to your specified SLS resources.
-     *   - Before you configure a project policy using policy syntax, you must understand the classification of SLS actions, resources, and conditions. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/128139.html).
-     *   - When you configure a project policy, if you grant permissions to an anonymous account (\\*) and do not specify a condition, the policy applies to all users except the project owner. If you grant permissions to an anonymous account (\\*) and specify a condition, the policy applies to all users, including the project owner.
-     *   - You can add multiple project policies, but their total size cannot exceed 16 KB.
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see [API request Host description](https://help.aliyun.com/document_detail/3181037.html).
+     * - Create and obtain an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage Simple Log Service EPS resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
+     * - Identify the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+     * - A project policy is an authorization policy provided by Simple Log Service. You can use a project policy to authorize other users to access specified Simple Log Service resources.
+     *     - Before configuring a project policy by using policy syntax, understand the categorization of Simple Log Service actions, resources, and conditions. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/128139.html).
+     *     - When configuring a project policy, if you select an anonymous account (*) for the authorized user and do not specify a condition, the project policy takes effect for all users except the project owner. If you select an anonymous account (*) for the authorized user and specify a condition, the project policy takes effect for all users, including the project owner.
+     *     - You can add multiple project policies, but the total size of all project policies cannot exceed 16 KB.
      *
      * @param request - PutProjectPolicyRequest
      * @param headers - map
@@ -12962,15 +16335,15 @@ class Sls extends OpenApiClient
      * Creates a project access policy.
      *
      * @remarks
-     * ###
-     * - The Host in the request syntax consists of the project name and the Simple Log Service (SLS) endpoint. You must specify the project in the Host.
-     * - You have created an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account provides full access to all API operations. This is a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\\&M. The RAM user must have permissions to manage SLS resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the project name, region, and Logstore name. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
-     * - A project policy is an authorization policy for projects in SLS. You can use a project policy to grant other users access to your specified SLS resources.
-     *   - Before you configure a project policy using policy syntax, you must understand the classification of SLS actions, resources, and conditions. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/128139.html).
-     *   - When you configure a project policy, if you grant permissions to an anonymous account (\\*) and do not specify a condition, the policy applies to all users except the project owner. If you grant permissions to an anonymous account (\\*) and specify a condition, the policy applies to all users, including the project owner.
-     *   - You can add multiple project policies, but their total size cannot exceed 16 KB.
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see [API request Host description](https://help.aliyun.com/document_detail/3181037.html).
+     * - Create and obtain an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage Simple Log Service EPS resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
+     * - Identify the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+     * - A project policy is an authorization policy provided by Simple Log Service. You can use a project policy to authorize other users to access specified Simple Log Service resources.
+     *     - Before configuring a project policy by using policy syntax, understand the categorization of Simple Log Service actions, resources, and conditions. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/128139.html).
+     *     - When configuring a project policy, if you select an anonymous account (*) for the authorized user and do not specify a condition, the project policy takes effect for all users except the project owner. If you select an anonymous account (*) for the authorized user and specify a condition, the project policy takes effect for all users, including the project owner.
+     *     - You can add multiple project policies, but the total size of all project policies cannot exceed 16 KB.
      *
      * @param request - PutProjectPolicyRequest
      *
@@ -13056,17 +16429,17 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Sends multiple logs to Simple Log Service in one request.
+     * Writes multiple log entries in a single request by using Web Tracking.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
-     * - Use this operation to collect logs from web pages or clients.
-     * - If you use web tracking to collect logs and you do not call this operation, you can send only one log to Simple Log Service in a request. For more information, see [Use web tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
-     * - If you want to collect a large amount of log data, you can call this operation to send multiple logs to Simple Log Service in one request.
-     * - Before you can call this operation to send logs to a Logstore, you must enable web tracking for the Logstore. For more information, see [Use web tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
-     * - You cannot call this operation to send the logs of multiple topics to Simple Log Service at a time.
-     * - If you call this operation, anonymous users from the Internet are granted the write permissions on the Logstore. This may generate dirty data because AccessKey pair-based authentication is not performed.
+     * ### Operation description
+     * - Make sure that you have obtained the project name, region, and Logstore name for the logs. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * - This operation is applicable to scenarios where logs are collected from web pages or clients.
+     * - When you use Web Tracking to collect logs, a single request can write only one log entry. For more information, see [Use Web Tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
+     * - For scenarios with a large volume of logs, you can call the PutWebTracking operation to combine multiple log entries into a single request.
+     * - Before using the PutWebTracking operation to write logs, you must enable Web Tracking for the Logstore. For more information, see [Use Web Tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
+     * - This operation does not support writing log data for multiple topics at the same time.
+     * - Calling this operation enables anonymous write access to the Logstore over the Internet. Requests are not authenticated and do not require an AccessKey pair, which may result in dirty data.
      *
      * @param request - PutWebtrackingRequest
      * @param headers - map
@@ -13125,17 +16498,17 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Sends multiple logs to Simple Log Service in one request.
+     * Writes multiple log entries in a single request by using Web Tracking.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
-     * - Use this operation to collect logs from web pages or clients.
-     * - If you use web tracking to collect logs and you do not call this operation, you can send only one log to Simple Log Service in a request. For more information, see [Use web tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
-     * - If you want to collect a large amount of log data, you can call this operation to send multiple logs to Simple Log Service in one request.
-     * - Before you can call this operation to send logs to a Logstore, you must enable web tracking for the Logstore. For more information, see [Use web tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
-     * - You cannot call this operation to send the logs of multiple topics to Simple Log Service at a time.
-     * - If you call this operation, anonymous users from the Internet are granted the write permissions on the Logstore. This may generate dirty data because AccessKey pair-based authentication is not performed.
+     * ### Operation description
+     * - Make sure that you have obtained the project name, region, and Logstore name for the logs. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * - This operation is applicable to scenarios where logs are collected from web pages or clients.
+     * - When you use Web Tracking to collect logs, a single request can write only one log entry. For more information, see [Use Web Tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
+     * - For scenarios with a large volume of logs, you can call the PutWebTracking operation to combine multiple log entries into a single request.
+     * - Before using the PutWebTracking operation to write logs, you must enable Web Tracking for the Logstore. For more information, see [Use Web Tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
+     * - This operation does not support writing log data for multiple topics at the same time.
+     * - Calling this operation enables anonymous write access to the Logstore over the Internet. Requests are not authenticated and do not require an AccessKey pair, which may result in dirty data.
      *
      * @param request - PutWebtrackingRequest
      *
@@ -13153,6 +16526,135 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->putWebtrackingWithOptions($project, $logstoreName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the content of a semantic model by using SPL.
+     *
+     * @param request - QueryContextModelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns QueryContextModelResponse
+     *
+     * @param string                   $name
+     * @param QueryContextModelRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return QueryContextModelResponse
+     */
+    public function queryContextModelWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->query) {
+            @$body['query'] = $request->query;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'QueryContextModel',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/context-models/' . $name . '/query',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryContextModelResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the content of a semantic model by using SPL.
+     *
+     * @param request - QueryContextModelRequest
+     *
+     * @returns QueryContextModelResponse
+     *
+     * @param string                   $name
+     * @param QueryContextModelRequest $request
+     *
+     * @return QueryContextModelResponse
+     */
+    public function queryContextModel($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->queryContextModelWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the content of a UModel by using SPL.
+     *
+     * @param request - QuerySourceModelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns QuerySourceModelResponse
+     *
+     * @param string                  $project
+     * @param QuerySourceModelRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return QuerySourceModelResponse
+     */
+    public function querySourceModelWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $body = [];
+        if (null !== $request->query) {
+            @$body['query'] = $request->query;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'QuerySourceModel',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/source-models/query',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return QuerySourceModelResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the content of a UModel by using SPL.
+     *
+     * @param request - QuerySourceModelRequest
+     *
+     * @returns QuerySourceModelResponse
+     *
+     * @param string                  $project
+     * @param QuerySourceModelRequest $request
+     *
+     * @return QuerySourceModelResponse
+     */
+    public function querySourceModel($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->querySourceModelWithOptions($project, $request, $headers, $runtime);
     }
 
     /**
@@ -13218,6 +16720,76 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->refreshTokenWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Regenerates an objective model on an ad hoc basis.
+     *
+     * @param request - RegenerateSourceModelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RegenerateSourceModelResponse
+     *
+     * @param string                       $project
+     * @param RegenerateSourceModelRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return RegenerateSourceModelResponse
+     */
+    public function regenerateSourceModelWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $body = [];
+        if (null !== $request->language) {
+            @$body['language'] = $request->language;
+        }
+
+        if (null !== $request->logstores) {
+            @$body['logstores'] = $request->logstores;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'RegenerateSourceModel',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/source-models/regenerate',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return RegenerateSourceModelResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Regenerates an objective model on an ad hoc basis.
+     *
+     * @param request - RegenerateSourceModelRequest
+     *
+     * @returns RegenerateSourceModelResponse
+     *
+     * @param string                       $project
+     * @param RegenerateSourceModelRequest $request
+     *
+     * @return RegenerateSourceModelResponse
+     */
+    public function regenerateSourceModel($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->regenerateSourceModelWithOptions($project, $request, $headers, $runtime);
     }
 
     /**
@@ -13425,7 +16997,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Starts a data transformation task.
+     * Starts the specified data transformation job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13463,7 +17035,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Starts a data transformation task.
+     * Starts the specified data transformation job.
      *
      * @returns StartETLResponse
      *
@@ -13537,7 +17109,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Starts a GCS file import task.
+     * Starts a GCP Cloud Storage file import job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13575,7 +17147,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Starts a GCS file import task.
+     * Starts a GCP Cloud Storage file import job.
      *
      * @returns StartGCSIngestionResponse
      *
@@ -13596,10 +17168,10 @@ class Sls extends OpenApiClient
      * Starts a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage Operation logs and the EPS resource of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project that contains the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13640,10 +17212,10 @@ class Sls extends OpenApiClient
      * Starts a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage Operation logs and the EPS resource of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project that contains the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
      *
      * @returns StartMaxComputeExportResponse
      *
@@ -13661,7 +17233,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Starts an Object Storage Service (OSS) data shipping job.
+     * Starts the specified OSS data shipping job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13699,7 +17271,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Starts an Object Storage Service (OSS) data shipping job.
+     * Starts the specified OSS data shipping job.
      *
      * @returns StartOSSExportResponse
      *
@@ -13717,7 +17289,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Starts an OSS-HDFS data shipping job.
+     * Starts the specified OSS-HDFS data shipping job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13755,7 +17327,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Starts an OSS-HDFS data shipping job.
+     * Starts the specified OSS-HDFS data shipping job.
      *
      * @returns StartOSSHDFSExportResponse
      *
@@ -13773,7 +17345,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Starts a specified OSS import task.
+     * Starts the specified OSS import task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13811,7 +17383,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Starts a specified OSS import task.
+     * Starts the specified OSS import task.
      *
      * @returns StartOSSIngestionResponse
      *
@@ -13829,7 +17401,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stops an Azure Blob ingestion task.
+     * Stops an AzureBlob import task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13867,7 +17439,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stops an Azure Blob ingestion task.
+     * Stops an AzureBlob import task.
      *
      * @returns StopAzureBlobIngestionResponse
      *
@@ -13885,7 +17457,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stops a specified data transformation task.
+     * Stops a specified data transformation job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13923,7 +17495,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stops a specified data transformation task.
+     * Stops a specified data transformation job.
      *
      * @returns StopETLResponse
      *
@@ -14107,10 +17679,10 @@ class Sls extends OpenApiClient
      * Stops a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must be granted authorization to operate Simple Log Service resources. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs belong are identified. For more information about how to query, see [Manage Project](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14151,10 +17723,10 @@ class Sls extends OpenApiClient
      * Stops a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must be granted authorization to operate Simple Log Service resources. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs belong are identified. For more information about how to query, see [Manage Project](https://help.aliyun.com/document_detail/48984.html).
      *
      * @returns StopMaxComputeExportResponse
      *
@@ -14172,7 +17744,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stops an Object Storage Service (OSS) data shipping job.
+     * Stops the specified OSS data shipping job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14210,7 +17782,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stops an Object Storage Service (OSS) data shipping job.
+     * Stops the specified OSS data shipping job.
      *
      * @returns StopOSSExportResponse
      *
@@ -14228,7 +17800,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stops an OSS-HDFS data shipping job.
+     * Stops the specified OSS-HDFS data shipping job.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14266,7 +17838,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stops an OSS-HDFS data shipping job.
+     * Stops the specified OSS-HDFS data shipping job.
      *
      * @returns StopOSSHDFSExportResponse
      *
@@ -14284,7 +17856,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stops the specified OSS import task.
+     * Stops a specified OSS import task.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14322,7 +17894,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Stops the specified OSS import task.
+     * Stops a specified OSS import task.
      *
      * @returns StopOSSIngestionResponse
      *
@@ -14509,19 +18081,26 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Detaches one or more tags from a resource. You can detach tags only from Simple Log Service projects. You can detach multiple or all tags from a Simple Log Service project at a time.
+     * Removes tags from the specified resources. Currently, only tags for Simple Log Service projects are supported. You can remove multiple or all tags from a single project at a time.
      *
      * @remarks
-     * ### Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) For more information, see [Authorization rules](https://help.aliyun.com/document_detail/29049.html). The following types of resources are supported: project, Logstore, dashboard, machine group, and Logtail configuration.
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * - For authentication rules, see [Authentication overview](https://help.aliyun.com/document_detail/29049.html). Supported resources include project, logstore, dashboard, machineGroup, and logtailConfig.
      * ### Authentication resources
-     * The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
-     * | Action               | Resource                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-     * | :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-     * | `log:UntagResources` | The resource format varies based on the resource type.-`acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}` |
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a RAM user or RAM role the permissions to invoke this API operation.
+     * |Action | Resource format in authorization policies |
+     * | :------------ | :------------ |
+     * | `log:UntagResources`  |
+     *  Different resource types correspond to different formats.
+     *  -`acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`
+     *  -`acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName} `
+     *  -`acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}`
+     *  -`acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}`
+     *  -`acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}` |
      *
      * @param request - UntagResourcesRequest
      * @param headers - map
@@ -14575,19 +18154,26 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Detaches one or more tags from a resource. You can detach tags only from Simple Log Service projects. You can detach multiple or all tags from a Simple Log Service project at a time.
+     * Removes tags from the specified resources. Currently, only tags for Simple Log Service projects are supported. You can remove multiple or all tags from a single project at a time.
      *
      * @remarks
-     * ### Usage notes
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) For more information, see [Authorization rules](https://help.aliyun.com/document_detail/29049.html). The following types of resources are supported: project, Logstore, dashboard, machine group, and Logtail configuration.
+     * ### Operation description
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * - For authentication rules, see [Authentication overview](https://help.aliyun.com/document_detail/29049.html). Supported resources include project, logstore, dashboard, machineGroup, and logtailConfig.
      * ### Authentication resources
-     * The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
-     * | Action               | Resource                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-     * | :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-     * | `log:UntagResources` | The resource format varies based on the resource type.-`acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}` |
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a RAM user or RAM role the permissions to invoke this API operation.
+     * |Action | Resource format in authorization policies |
+     * | :------------ | :------------ |
+     * | `log:UntagResources`  |
+     *  Different resource types correspond to different formats.
+     *  -`acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`
+     *  -`acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName} `
+     *  -`acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}`
+     *  -`acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}`
+     *  -`acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}` |
      *
      * @param request - UntagResourcesRequest
      *
@@ -14768,7 +18354,7 @@ class Sls extends OpenApiClient
      * Updates a dataset.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
      *
      * @param request - UpdateAnnotationDataSetRequest
      * @param headers - map
@@ -14809,7 +18395,7 @@ class Sls extends OpenApiClient
      * Updates a dataset.
      *
      * @remarks
-     * The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China (Shanghai) or Singapore.
      *
      * @param request - UpdateAnnotationDataSetRequest
      *
@@ -14829,10 +18415,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates a label table. You can update only the names of labels in a label set.
+     * Updates a tag table. When updating a tag set, only the names of the tags in the set can be updated. Other attributes cannot be updated.
      *
      * @remarks
-     * This operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - UpdateAnnotationLabelRequest
      * @param headers - map
@@ -14869,10 +18455,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates a label table. You can update only the names of labels in a label set.
+     * Updates a tag table. When updating a tag set, only the names of the tags in the set can be updated. Other attributes cannot be updated.
      *
      * @remarks
-     * This operation is available only in the China (Shanghai) and Singapore regions.
+     * The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
      *
      * @param request - UpdateAnnotationLabelRequest
      *
@@ -14891,7 +18477,95 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates an Azure Blob ingestion.
+     * Updates the resource whitelist and description of a specified API key.
+     *
+     * @remarks
+     * ## Request notes
+     * - `apiKeyName` cannot be modified.
+     * - `allowedStores` cannot be empty.
+     * - The update takes effect immediately.
+     * - You can update the resources even if the API key is in the Disabled state.
+     * - This API operation is not used to rotate the plaintext of an API key.
+     *
+     * @param request - UpdateApiKeyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateApiKeyResponse
+     *
+     * @param string              $project
+     * @param string              $apiKeyName
+     * @param UpdateApiKeyRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return UpdateApiKeyResponse
+     */
+    public function updateApiKeyWithOptions($project, $apiKeyName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $body = [];
+        if (null !== $request->allowedStores) {
+            @$body['allowedStores'] = $request->allowedStores;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateApiKey',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/apikeys/' . $apiKeyName . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return UpdateApiKeyResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the resource whitelist and description of a specified API key.
+     *
+     * @remarks
+     * ## Request notes
+     * - `apiKeyName` cannot be modified.
+     * - `allowedStores` cannot be empty.
+     * - The update takes effect immediately.
+     * - You can update the resources even if the API key is in the Disabled state.
+     * - This API operation is not used to rotate the plaintext of an API key.
+     *
+     * @param request - UpdateApiKeyRequest
+     *
+     * @returns UpdateApiKeyResponse
+     *
+     * @param string              $project
+     * @param string              $apiKeyName
+     * @param UpdateApiKeyRequest $request
+     *
+     * @return UpdateApiKeyResponse
+     */
+    public function updateApiKey($project, $apiKeyName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateApiKeyWithOptions($project, $apiKeyName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates an Azure Blob ingestion task.
      *
      * @param request - UpdateAzureBlobIngestionRequest
      * @param headers - map
@@ -14950,7 +18624,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates an Azure Blob ingestion.
+     * Updates an Azure Blob ingestion task.
      *
      * @param request - UpdateAzureBlobIngestionRequest
      *
@@ -15150,11 +18824,82 @@ class Sls extends OpenApiClient
     }
 
     /**
+     * Updates the display name, description, and referenced sources of a context model.
+     *
+     * @param request - UpdateContextModelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateContextModelResponse
+     *
+     * @param string                    $name
+     * @param UpdateContextModelRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return UpdateContextModelResponse
+     */
+    public function updateContextModelWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->sources) {
+            @$body['sources'] = $request->sources;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateContextModel',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/context-models/' . $name . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateContextModelResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the display name, description, and referenced sources of a context model.
+     *
+     * @param request - UpdateContextModelRequest
+     *
+     * @returns UpdateContextModelResponse
+     *
+     * @param string                    $name
+     * @param UpdateContextModelRequest $request
+     *
+     * @return UpdateContextModelResponse
+     */
+    public function updateContextModel($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateContextModelWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
      * Updates a dashboard.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param request - UpdateDashboardRequest
      * @param headers - map
@@ -15220,8 +18965,8 @@ class Sls extends OpenApiClient
      * Updates a dashboard.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param request - UpdateDashboardRequest
      *
@@ -15242,7 +18987,108 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the configuration of a specified data transformation task and restarts it.
+     * Updates the configuration of a specified DataAgent, including the display name, description, system prompt, assumed RAM role, and associated context models.
+     *
+     * @remarks
+     * ## Full replacement, not partial update
+     * - Optional fields omitted in the request body are reset to empty values instead of retaining their original values. For example, if you only want to modify the description, you must still submit the original values of displayName and systemPrompt. Otherwise, they will be cleared.
+     * - Call GetDataAgent to retrieve the current configuration, modify it, and then submit the full replacement.
+     * ## Required fields
+     * - contextModels and roleArn are required. If they are missing, a 400 error is returned. contextModels must be associated with at least one context model.
+     * ## Unmodifiable name
+     * - The name in the path is only used to locate the resource and cannot be modified. To change the name, delete the DataAgent and create a new one.
+     * ## PassRole permission
+     * - When you call this operation as a RAM user or by assuming a role, the caller must have the ram:PassRole permission on the role specified by roleArn. Otherwise, a 401 error is returned.
+     *
+     * @param request - UpdateDataAgentRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateDataAgentResponse
+     *
+     * @param string                 $name
+     * @param UpdateDataAgentRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return UpdateDataAgentResponse
+     */
+    public function updateDataAgentWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->contextModels) {
+            @$body['contextModels'] = $request->contextModels;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->roleArn) {
+            @$body['roleArn'] = $request->roleArn;
+        }
+
+        if (null !== $request->systemPrompt) {
+            @$body['systemPrompt'] = $request->systemPrompt;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateDataAgent',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dataagents/' . $name . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateDataAgentResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the configuration of a specified DataAgent, including the display name, description, system prompt, assumed RAM role, and associated context models.
+     *
+     * @remarks
+     * ## Full replacement, not partial update
+     * - Optional fields omitted in the request body are reset to empty values instead of retaining their original values. For example, if you only want to modify the description, you must still submit the original values of displayName and systemPrompt. Otherwise, they will be cleared.
+     * - Call GetDataAgent to retrieve the current configuration, modify it, and then submit the full replacement.
+     * ## Required fields
+     * - contextModels and roleArn are required. If they are missing, a 400 error is returned. contextModels must be associated with at least one context model.
+     * ## Unmodifiable name
+     * - The name in the path is only used to locate the resource and cannot be modified. To change the name, delete the DataAgent and create a new one.
+     * ## PassRole permission
+     * - When you call this operation as a RAM user or by assuming a role, the caller must have the ram:PassRole permission on the role specified by roleArn. Otherwise, a 401 error is returned.
+     *
+     * @param request - UpdateDataAgentRequest
+     *
+     * @returns UpdateDataAgentResponse
+     *
+     * @param string                 $name
+     * @param UpdateDataAgentRequest $request
+     *
+     * @return UpdateDataAgentResponse
+     */
+    public function updateDataAgent($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateDataAgentWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates the configuration of a specified data transformation job and restarts it.
      *
      * @param request - UpdateETLRequest
      * @param headers - map
@@ -15297,7 +19143,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the configuration of a specified data transformation task and restarts it.
+     * Updates the configuration of a specified data transformation job and restarts it.
      *
      * @param request - UpdateETLRequest
      *
@@ -15398,7 +19244,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates a GCP Cloud Storage file ingestion task.
+     * Updates a GCP Cloud Storage file ingestion job.
      *
      * @param request - UpdateGCSIngestionRequest
      * @param headers - map
@@ -15453,7 +19299,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates a GCP Cloud Storage file ingestion task.
+     * Updates a GCP Cloud Storage file ingestion job.
      *
      * @param request - UpdateGCSIngestionRequest
      *
@@ -15474,11 +19320,11 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the indexes of a Logstore.
+     * Updates the index information of a Logstore.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
      *
      * @param request - UpdateIndexRequest
      * @param headers - map
@@ -15520,11 +19366,11 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the indexes of a Logstore.
+     * Updates the index information of a Logstore.
      *
      * @remarks
-     * ### Usage notes
-     * Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
      *
      * @param request - UpdateIndexRequest
      *
@@ -15545,20 +19391,21 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the properties of a Logstore.
+     * Updates the attributes of a Logstore.
      *
      * @remarks
-     * ### Usage notes
-     * - Before you update a Logstore, call the GetLogStore operation to retrieve the configuration of the Logstore. Then, modify the configuration and pass it to the UpdateLogStore operation.
-     * - The Host in the request syntax consists of a project name and a Simple Log Service (SLS) endpoint. You must specify the project in the Host.
-     * - Obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has permissions on all API operations. This poses a high security risk. We recommend that you create and use a Resource Access Management (RAM) user to make API calls or perform routine O\\&M. The RAM user must be granted the required permissions to operate SLS resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the project name, the Logstore name, and the region where the project resides. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
-     * ### Authorization
-     * The following table describes the authorization required for this operation. To grant a RAM user or RAM role permission to call this operation, add the required action to the Action element of a RAM policy.
-     * | Action               | Resource description in an authorization policy                                    |
-     * | :------------------- | :--------------------------------------------------------------------------------- |
-     * | `log:UpdateLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
+     * ### Operation description
+     * - Before updating a Logstore, call the GetLogStore operation to obtain the current Logstore configuration. Modify the configuration as needed and pass it as parameters to the UpdateLogStore operation.
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+     * - An AccessKey pair has been created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations. This poses a high security risk. We recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have the required permissions on Simple Log Service EPS resources. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have determined the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * Operation logs are generated when you call this operation.
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add the information to the Action element in a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
+     * | Action | Resource |
+     * | :------------ | :------------ |
+     * | `log:UpdateLogStore`  | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}`  |
      *
      * @param request - UpdateLogStoreRequest
      * @param headers - map
@@ -15653,20 +19500,21 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the properties of a Logstore.
+     * Updates the attributes of a Logstore.
      *
      * @remarks
-     * ### Usage notes
-     * - Before you update a Logstore, call the GetLogStore operation to retrieve the configuration of the Logstore. Then, modify the configuration and pass it to the UpdateLogStore operation.
-     * - The Host in the request syntax consists of a project name and a Simple Log Service (SLS) endpoint. You must specify the project in the Host.
-     * - Obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has permissions on all API operations. This poses a high security risk. We recommend that you create and use a Resource Access Management (RAM) user to make API calls or perform routine O\\&M. The RAM user must be granted the required permissions to operate SLS resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the project name, the Logstore name, and the region where the project resides. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
-     * ### Authorization
-     * The following table describes the authorization required for this operation. To grant a RAM user or RAM role permission to call this operation, add the required action to the Action element of a RAM policy.
-     * | Action               | Resource description in an authorization policy                                    |
-     * | :------------------- | :--------------------------------------------------------------------------------- |
-     * | `log:UpdateLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
+     * ### Operation description
+     * - Before updating a Logstore, call the GetLogStore operation to obtain the current Logstore configuration. Modify the configuration as needed and pass it as parameters to the UpdateLogStore operation.
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+     * - An AccessKey pair has been created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations. This poses a high security risk. We recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have the required permissions on Simple Log Service EPS resources. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - You have determined the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+     * Operation logs are generated when you call this operation.
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add the information to the Action element in a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
+     * | Action | Resource |
+     * | :------------ | :------------ |
+     * | `log:UpdateLogStore`  | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}`  |
      *
      * @param request - UpdateLogStoreRequest
      *
@@ -15687,18 +19535,21 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the encryption configuration of a Logstore. You can create encryption configurations for the Logstore and enable or disable the encryption feature.
+     * Updates the encryption configuration of a Logstore. You can create an encryption configuration for a Logstore, or enable or disable log encryption.
      *
      * @remarks
-     * ## [](#)Limits
-     * If you specify a data encryption method when you configure data encryption settings, you cannot switch to the other method after the configuration. In addition, you cannot change the encryption algorithm or the encryption type. You can only enable or disable the encryption feature by using the enable parameter. If you specify the encryption method by using the service key of Simple Log Service when you configure data encryption settings, you cannot switch to the encryption method by using Bring Your Own Key (BYOK) keys after the configuration.
-     * ## [](#)Create encryption configurations
-     * ### [](#)Encryption by using service keys
-     * Simple Log Service is fully responsible for data encryption and key management. No additional operations are required. When you create encryption configurations for the Logstore, you must specify the enable and encryptType parameters.
-     * ### [](#byok)Encryption by using BYOK keys
-     * You must create a customer master key (CMK) in Key Management Service (KMS). Then, Simple Log Service encrypts logs by using the CMK. When you create encryption configurations for the Logstore, you must specify the enable, encryptType, and userCmkInfo parameters.
-     * ## [](#)Enable or disable the encryption feature
-     * After you create encryption configurations for the Logstore, you cannot modify the encryptType or userCmkInfo parameters. However, you can enable and disable the encryption feature by using the enable parameter.
+     * ## Limits
+     * After you select an encryption mechanism for data encryption for the first time, you cannot secret key encryption mechanism. You also cannot secret key encryption algorithm or encryption type. You can only enable or disable the encryption feature by using the enable parameter.
+     * For example, if you select the service key provided by Simple Log Service as the encryption mechanism for the first time, you cannot change it to Bring Your Own Key (BYOK) later.
+     * ## Create an encryption configuration.
+     * ### Encrypt data by using the service key provided by Simple Log Service
+     * No additional operations are required. Simple Log Service manages encryption and keys.
+     * When you create an encryption configuration, you must specify the enable and encryptType parameters.
+     * ### Encrypt data by using Bring Your Own Key (BYOK)
+     * You must create a KMS master key first. Simple Log Service uses the key provided by the user to encrypt logs.
+     * When you create an encryption configuration, you must specify the enable, encryptType, and userCmkInfo parameters.
+     * ## Enable or disable log encryption
+     * After you create an encryption configuration for the first time, you cannot change the encryption mechanism. However, you can enable or disable log encryption by using the enable parameter.
      *
      * @param request - UpdateLogStoreEncryptionRequest
      * @param headers - map
@@ -15753,18 +19604,21 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the encryption configuration of a Logstore. You can create encryption configurations for the Logstore and enable or disable the encryption feature.
+     * Updates the encryption configuration of a Logstore. You can create an encryption configuration for a Logstore, or enable or disable log encryption.
      *
      * @remarks
-     * ## [](#)Limits
-     * If you specify a data encryption method when you configure data encryption settings, you cannot switch to the other method after the configuration. In addition, you cannot change the encryption algorithm or the encryption type. You can only enable or disable the encryption feature by using the enable parameter. If you specify the encryption method by using the service key of Simple Log Service when you configure data encryption settings, you cannot switch to the encryption method by using Bring Your Own Key (BYOK) keys after the configuration.
-     * ## [](#)Create encryption configurations
-     * ### [](#)Encryption by using service keys
-     * Simple Log Service is fully responsible for data encryption and key management. No additional operations are required. When you create encryption configurations for the Logstore, you must specify the enable and encryptType parameters.
-     * ### [](#byok)Encryption by using BYOK keys
-     * You must create a customer master key (CMK) in Key Management Service (KMS). Then, Simple Log Service encrypts logs by using the CMK. When you create encryption configurations for the Logstore, you must specify the enable, encryptType, and userCmkInfo parameters.
-     * ## [](#)Enable or disable the encryption feature
-     * After you create encryption configurations for the Logstore, you cannot modify the encryptType or userCmkInfo parameters. However, you can enable and disable the encryption feature by using the enable parameter.
+     * ## Limits
+     * After you select an encryption mechanism for data encryption for the first time, you cannot secret key encryption mechanism. You also cannot secret key encryption algorithm or encryption type. You can only enable or disable the encryption feature by using the enable parameter.
+     * For example, if you select the service key provided by Simple Log Service as the encryption mechanism for the first time, you cannot change it to Bring Your Own Key (BYOK) later.
+     * ## Create an encryption configuration.
+     * ### Encrypt data by using the service key provided by Simple Log Service
+     * No additional operations are required. Simple Log Service manages encryption and keys.
+     * When you create an encryption configuration, you must specify the enable and encryptType parameters.
+     * ### Encrypt data by using Bring Your Own Key (BYOK)
+     * You must create a KMS master key first. Simple Log Service uses the key provided by the user to encrypt logs.
+     * When you create an encryption configuration, you must specify the enable, encryptType, and userCmkInfo parameters.
+     * ## Enable or disable log encryption
+     * After you create an encryption configuration for the first time, you cannot change the encryption mechanism. However, you can enable or disable log encryption by using the enable parameter.
      *
      * @param request - UpdateLogStoreEncryptionRequest
      *
@@ -15785,7 +19639,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Changes the billing mode of a Logstore.
+     * Updates the metering mode of a Logstore.
      *
      * @param request - UpdateLogStoreMeteringModeRequest
      * @param headers - map
@@ -15832,7 +19686,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Changes the billing mode of a Logstore.
+     * Updates the metering mode of a Logstore.
      *
      * @param request - UpdateLogStoreMeteringModeRequest
      *
@@ -15853,7 +19707,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the ingest processor for a Logstore.
+     * Updates the write processor associated with a Logstore.
      *
      * @param request - UpdateLogStoreProcessorRequest
      * @param headers - map
@@ -15900,7 +19754,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the ingest processor for a Logstore.
+     * Updates the write processor associated with a Logstore.
      *
      * @param request - UpdateLogStoreProcessorRequest
      *
@@ -15924,7 +19778,7 @@ class Sls extends OpenApiClient
      * Updates the service log configurations of a project.
      *
      * @remarks
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param request - UpdateLoggingRequest
      * @param headers - map
@@ -15977,7 +19831,7 @@ class Sls extends OpenApiClient
      * Updates the service log configurations of a project.
      *
      * @remarks
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
      *
      * @param request - UpdateLoggingRequest
      *
@@ -15997,7 +19851,101 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates a Logtail pipeline configuration.
+     * Updates log data in a specified Logstore under the specified Project.
+     *
+     * @remarks
+     * The Host consists of the Project name and the Log Service endpoint. You need to specify the Project in the Host.
+     *
+     * @param request - UpdateLogsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateLogsResponse
+     *
+     * @param string            $project
+     * @param string            $logstore
+     * @param UpdateLogsRequest $request
+     * @param string[]          $headers
+     * @param RuntimeOptions    $runtime
+     *
+     * @return UpdateLogsResponse
+     */
+    public function updateLogsWithOptions($project, $logstore, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $body = [];
+        if (null !== $request->data) {
+            @$body['data'] = $request->data;
+        }
+
+        if (null !== $request->from) {
+            @$body['from'] = $request->from;
+        }
+
+        if (null !== $request->query) {
+            @$body['query'] = $request->query;
+        }
+
+        if (null !== $request->rowId) {
+            @$body['rowId'] = $request->rowId;
+        }
+
+        if (null !== $request->to) {
+            @$body['to'] = $request->to;
+        }
+
+        if (null !== $request->updateMode) {
+            @$body['updateMode'] = $request->updateMode;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateLogs',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/logstores/' . $logstore . '/updatelogs',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateLogsResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Updates log data in a specified Logstore under the specified Project.
+     *
+     * @remarks
+     * The Host consists of the Project name and the Log Service endpoint. You need to specify the Project in the Host.
+     *
+     * @param request - UpdateLogsRequest
+     *
+     * @returns UpdateLogsResponse
+     *
+     * @param string            $project
+     * @param string            $logstore
+     * @param UpdateLogsRequest $request
+     *
+     * @return UpdateLogsResponse
+     */
+    public function updateLogs($project, $logstore, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateLogsWithOptions($project, $logstore, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates the Logtail pipeline configuration.
      *
      * @param request - UpdateLogtailPipelineConfigRequest
      * @param headers - map
@@ -16072,7 +20020,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates a Logtail pipeline configuration.
+     * Updates the Logtail pipeline configuration.
      *
      * @param request - UpdateLogtailPipelineConfigRequest
      *
@@ -16093,10 +20041,19 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Modifies the configuration of a machine group.
+     * Modifies the configurations of a machine group.
      *
      * @remarks
-     * Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a RAM user for API access or routine O&M. The RAM user must have permissions to manage Simple Log Service EPS resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - Identify the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant RAM users or RAM roles the permissions to call this API operation.
+     * |Action |Resource |
+     * | :------------ | :------------ |
+     * | `log:UpdateMachineGroup` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/machinegroup/{#MachineGroupName}` |
      *
      * @param request - UpdateMachineGroupRequest
      * @param headers - map
@@ -16159,10 +20116,19 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Modifies the configuration of a machine group.
+     * Modifies the configurations of a machine group.
      *
      * @remarks
-     * Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+     * ### Operation description
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a RAM user for API access or routine O&M. The RAM user must have permissions to manage Simple Log Service EPS resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - Identify the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * ### Authentication resources
+     * The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant RAM users or RAM roles the permissions to call this API operation.
+     * |Action |Resource |
+     * | :------------ | :------------ |
+     * | `log:UpdateMachineGroup` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/machinegroup/{#MachineGroupName}` |
      *
      * @param request - UpdateMachineGroupRequest
      *
@@ -16183,10 +20149,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Modifies the machines in a machine group. You can add machine to or remove machines from the machine group.
+     * Modifies the machine list in a machine group by adding or removing machines.
      *
      * @remarks
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * In the request syntax, the Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
      *
      * @param request - UpdateMachineGroupMachineRequest
      * @param headers - map
@@ -16234,10 +20200,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Modifies the machines in a machine group. You can add machine to or remove machines from the machine group.
+     * Modifies the machine list in a machine group by adding or removing machines.
      *
      * @remarks
-     * Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+     * In the request syntax, the Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
      *
      * @param request - UpdateMachineGroupMachineRequest
      *
@@ -16341,10 +20307,10 @@ class Sls extends OpenApiClient
      * Updates a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using the AccessKey pair to perform operations is highly risky. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions for Operation logs and EPS resources. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param request - UpdateMaxComputeExportRequest
      * @param headers - map
@@ -16402,10 +20368,10 @@ class Sls extends OpenApiClient
      * Updates a MaxCompute data shipping job.
      *
      * @remarks
-     * - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
-     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
-     * - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+     * - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     *   The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using the AccessKey pair to perform operations is highly risky. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions for Operation logs and EPS resources. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param request - UpdateMaxComputeExportRequest
      *
@@ -16426,17 +20392,17 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the configuration of an existing Metricstore. A Metricstore is used to store metrics.
+     * Updates the configurations of an existing Metricstore. A Metricstore is used to store time series data.
      *
      * @remarks
-     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [metrics](https://help.aliyun.com/document_detail/174965.html).
-     * - The Metricstore that you want to update must already exist.
-     * - The Host in the request syntax consists of a project name and a Simple Log Service endpoint. You must specify a project in the Host.
-     * - You must have an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has full permissions for all API operations, which poses a security risk. We recommend that you use a RAM user to call API operations or perform routine operations and maintenance (O\\&M). The RAM user must be granted only the permissions required to access Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - You must know the name and region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
-     * - You can create a maximum of 200 Logstores or Metricstores in a project.
-     * - Metrics are deleted after their retention period expires.
+     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
+     * - You must specify an existing Metricstore for this operation.
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must be granted authorization and access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs belong are identified. For more information about how to query the information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * - You can create up to 200 Logstores or Metricstores in a project.
+     * - Time series data is deleted after the specified data retention period expires.
      *
      * @param request - UpdateMetricStoreRequest
      * @param headers - map
@@ -16464,6 +20430,10 @@ class Sls extends OpenApiClient
 
         if (null !== $request->autoSplit) {
             @$body['autoSplit'] = $request->autoSplit;
+        }
+
+        if (null !== $request->encryptConf) {
+            @$body['encryptConf'] = $request->encryptConf;
         }
 
         if (null !== $request->hotTtl) {
@@ -16511,17 +20481,17 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the configuration of an existing Metricstore. A Metricstore is used to store metrics.
+     * Updates the configurations of an existing Metricstore. A Metricstore is used to store time series data.
      *
      * @remarks
-     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [metrics](https://help.aliyun.com/document_detail/174965.html).
-     * - The Metricstore that you want to update must already exist.
-     * - The Host in the request syntax consists of a project name and a Simple Log Service endpoint. You must specify a project in the Host.
-     * - You must have an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair for an Alibaba Cloud account has full permissions for all API operations, which poses a security risk. We recommend that you use a RAM user to call API operations or perform routine operations and maintenance (O\\&M). The RAM user must be granted only the permissions required to access Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-     * - You must know the name and region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
-     * - You can create a maximum of 200 Logstores or Metricstores in a project.
-     * - Metrics are deleted after their retention period expires.
+     * A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
+     * - You must specify an existing Metricstore for this operation.
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must be granted authorization and access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+     * - The name and region of the project to which the logs belong are identified. For more information about how to query the information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+     * - You can create up to 200 Logstores or Metricstores in a project.
+     * - Time series data is deleted after the specified data retention period expires.
      *
      * @param request - UpdateMetricStoreRequest
      *
@@ -16542,15 +20512,15 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the billing mode of a specified Metricstore.
+     * Updates the billing method of a specified Metricstore.
      *
      * @remarks
-     * A Metricstore supports two billing modes: [Pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [Pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
-     * - Specify an existing Metricstore.
-     * - The Host in the request syntax consists of a project name and a Simple Log Service endpoint. You must specify the project in the Host.
-     * - Obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair that belongs to an Alibaba Cloud account has permissions for all API operations, which poses a high security threat. We recommend that you use a RAM user to call API operations or perform routine operations and maintenance (O\\&M). The RAM user must be granted the required permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the name and region of the project. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * A Metricstore supports two billing methods: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html) (billing based on data volume).
+     * - This operation requires you to specify an existing Metricstore.
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     * The AccessKey pair of an Alibaba Cloud account has access to all API operations, which poses high security risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&M. The RAM user must be granted the permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param request - UpdateMetricStoreMeteringModeRequest
      * @param headers - map
@@ -16597,15 +20567,15 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the billing mode of a specified Metricstore.
+     * Updates the billing method of a specified Metricstore.
      *
      * @remarks
-     * A Metricstore supports two billing modes: [Pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [Pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
-     * - Specify an existing Metricstore.
-     * - The Host in the request syntax consists of a project name and a Simple Log Service endpoint. You must specify the project in the Host.
-     * - Obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-     * An AccessKey pair that belongs to an Alibaba Cloud account has permissions for all API operations, which poses a high security threat. We recommend that you use a RAM user to call API operations or perform routine operations and maintenance (O\\&M). The RAM user must be granted the required permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
-     * - Obtain the name and region of the project. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+     * A Metricstore supports two billing methods: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html) (billing based on data volume).
+     * - This operation requires you to specify an existing Metricstore.
+     * - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+     * - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
+     * The AccessKey pair of an Alibaba Cloud account has access to all API operations, which poses high security risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&M. The RAM user must be granted the permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+     * - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
      *
      * @param request - UpdateMetricStoreMeteringModeRequest
      *
@@ -16626,7 +20596,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the ingest processor that is associated with a Metricstore.
+     * Updates the write processor associated with a MetricStore.
      *
      * @param request - UpdateMetricStoreProcessorRequest
      * @param headers - map
@@ -16673,7 +20643,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the ingest processor that is associated with a Metricstore.
+     * Updates the write processor associated with a MetricStore.
      *
      * @param request - UpdateMetricStoreProcessorRequest
      *
@@ -16694,7 +20664,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates an Object Storage Service (OSS) data shipping job.
+     * Updates a specified OSS data shipping job.
      *
      * @param request - UpdateOSSExportRequest
      * @param headers - map
@@ -16749,7 +20719,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates an Object Storage Service (OSS) data shipping job.
+     * Updates a specified OSS data shipping job.
      *
      * @param request - UpdateOSSExportRequest
      *
@@ -16770,7 +20740,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates an OSS-HDFS data shipping job.
+     * Updates a specified OSS-HDFS data shipping job.
      *
      * @param request - UpdateOSSHDFSExportRequest
      * @param headers - map
@@ -16825,7 +20795,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates an OSS-HDFS data shipping job.
+     * Updates a specified OSS-HDFS data shipping job.
      *
      * @param request - UpdateOSSHDFSExportRequest
      *
@@ -16846,7 +20816,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the specified OSS import task.
+     * Updates a specified OSS import job.
      *
      * @param request - UpdateOSSIngestionRequest
      * @param headers - map
@@ -16905,7 +20875,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the specified OSS import task.
+     * Updates a specified OSS import job.
      *
      * @param request - UpdateOSSIngestionRequest
      *
@@ -17015,6 +20985,66 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->updateProjectWithOptions($project, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates a specified resource record.
+     *
+     * @param request - UpdateResourceRecordRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateResourceRecordResponse
+     *
+     * @param string                      $resourceName
+     * @param string                      $recordId
+     * @param UpdateResourceRecordRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return UpdateResourceRecordResponse
+     */
+    public function updateResourceRecordWithOptions($resourceName, $recordId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($request->body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateResourceRecord',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/resources/' . $resourceName . '/records/' . $recordId . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return UpdateResourceRecordResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Updates a specified resource record.
+     *
+     * @param request - UpdateResourceRecordRequest
+     *
+     * @returns UpdateResourceRecordResponse
+     *
+     * @param string                      $resourceName
+     * @param string                      $recordId
+     * @param UpdateResourceRecordRequest $request
+     *
+     * @return UpdateResourceRecordResponse
+     */
+    public function updateResourceRecord($resourceName, $recordId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateResourceRecordWithOptions($resourceName, $recordId, $request, $headers, $runtime);
     }
 
     /**
@@ -17128,7 +21158,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the specified scheduled SQL task.
+     * Updates a specified scheduled query job.
      *
      * @param request - UpdateScheduledSQLRequest
      * @param headers - map
@@ -17187,7 +21217,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the specified scheduled SQL task.
+     * Updates a specified scheduled query job.
      *
      * @param request - UpdateScheduledSQLRequest
      *
@@ -17284,7 +21314,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the configurations of a dataset.
+     * Updates the configuration of a specified storeview.
      *
      * @param request - UpdateStoreViewRequest
      * @param headers - map
@@ -17335,7 +21365,7 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Updates the configurations of a dataset.
+     * Updates the configuration of a specified storeview.
      *
      * @param request - UpdateStoreViewRequest
      *
@@ -17356,10 +21386,89 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates a log collection policy for a cloud service. This way, logs can be automatically collected from the service.
+     * Modifies the title, status, and custom attributes of a specified thread under a DataAgent.
      *
      * @remarks
-     * You must use the Simple Log Service endpoint for the China (Shanghai) or Singapore region to call the operation.
+     * You can use this operation to modify the title, status, and custom attributes of a thread. The Simple Log Service project and workspace (variables) associated with the thread during creation cannot be modified by using this operation. The message content in the thread cannot be modified here. To query historical messages, call GetThreadData. To delete a thread, call DeleteThread.
+     *
+     * @param request - UpdateThreadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateThreadResponse
+     *
+     * @param string              $name
+     * @param string              $threadId
+     * @param UpdateThreadRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return UpdateThreadResponse
+     */
+    public function updateThreadWithOptions($name, $threadId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->attributes) {
+            @$body['attributes'] = $request->attributes;
+        }
+
+        if (null !== $request->status) {
+            @$body['status'] = $request->status;
+        }
+
+        if (null !== $request->title) {
+            @$body['title'] = $request->title;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateThread',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dataagents/' . $name . '/threads/' . $threadId . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateThreadResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the title, status, and custom attributes of a specified thread under a DataAgent.
+     *
+     * @remarks
+     * You can use this operation to modify the title, status, and custom attributes of a thread. The Simple Log Service project and workspace (variables) associated with the thread during creation cannot be modified by using this operation. The message content in the thread cannot be modified here. To query historical messages, call GetThreadData. To delete a thread, call DeleteThread.
+     *
+     * @param request - UpdateThreadRequest
+     *
+     * @returns UpdateThreadResponse
+     *
+     * @param string              $name
+     * @param string              $threadId
+     * @param UpdateThreadRequest $request
+     *
+     * @return UpdateThreadResponse
+     */
+    public function updateThread($name, $threadId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateThreadWithOptions($name, $threadId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a collection rule for cloud service log collection to enable automated collection of cloud service logs.
+     *
+     * @remarks
+     * The endpoint for this API operation can only be China East 2 (Shanghai), Singapore, or Heyuan Dedicated Cloud for Automotive Compliance (cn-heyuan-acdr-1).
      *
      * @param request - UpsertCollectionPolicyRequest
      * @param headers - map
@@ -17433,10 +21542,10 @@ class Sls extends OpenApiClient
     }
 
     /**
-     * Creates a log collection policy for a cloud service. This way, logs can be automatically collected from the service.
+     * Creates a collection rule for cloud service log collection to enable automated collection of cloud service logs.
      *
      * @remarks
-     * You must use the Simple Log Service endpoint for the China (Shanghai) or Singapore region to call the operation.
+     * The endpoint for this API operation can only be China East 2 (Shanghai), Singapore, or Heyuan Dedicated Cloud for Automotive Compliance (cn-heyuan-acdr-1).
      *
      * @param request - UpsertCollectionPolicyRequest
      *
@@ -17452,5 +21561,197 @@ class Sls extends OpenApiClient
         $headers = [];
 
         return $this->upsertCollectionPolicyWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Writes or updates the semantic elements of a context model in batches.
+     *
+     * @param request - UpsertContextModelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpsertContextModelResponse
+     *
+     * @param string                    $name
+     * @param UpsertContextModelRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return UpsertContextModelResponse
+     */
+    public function upsertContextModelWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->elements) {
+            @$body['elements'] = $request->elements;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpsertContextModel',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/context-models/' . $name . '/upsert',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpsertContextModelResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Writes or updates the semantic elements of a context model in batches.
+     *
+     * @param request - UpsertContextModelRequest
+     *
+     * @returns UpsertContextModelResponse
+     *
+     * @param string                    $name
+     * @param UpsertContextModelRequest $request
+     *
+     * @return UpsertContextModelResponse
+     */
+    public function upsertContextModel($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->upsertContextModelWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Writes or updates resource records in batches.
+     *
+     * @param request - UpsertResourceRecordRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpsertResourceRecordResponse
+     *
+     * @param string                      $resourceName
+     * @param UpsertResourceRecordRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return UpsertResourceRecordResponse
+     */
+    public function upsertResourceRecordWithOptions($resourceName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->records) {
+            @$body['records'] = $request->records;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpsertResourceRecord',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/resources/' . $resourceName . '/records',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return UpsertResourceRecordResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Writes or updates resource records in batches.
+     *
+     * @param request - UpsertResourceRecordRequest
+     *
+     * @returns UpsertResourceRecordResponse
+     *
+     * @param string                      $resourceName
+     * @param UpsertResourceRecordRequest $request
+     *
+     * @return UpsertResourceRecordResponse
+     */
+    public function upsertResourceRecord($resourceName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->upsertResourceRecordWithOptions($resourceName, $request, $headers, $runtime);
+    }
+
+    /**
+     * Writes or updates UModel content in batches.
+     *
+     * @param request - UpsertSourceModelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpsertSourceModelResponse
+     *
+     * @param string                   $project
+     * @param UpsertSourceModelRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return UpsertSourceModelResponse
+     */
+    public function upsertSourceModelWithOptions($project, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $hostMap = [];
+        @$hostMap['project'] = $project;
+        $body = [];
+        if (null !== $request->elements) {
+            @$body['elements'] = $request->elements;
+        }
+
+        $req = new OpenApiRequest([
+            'hostMap' => $hostMap,
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpsertSourceModel',
+            'version' => '2020-12-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/source-models/upsert',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpsertSourceModelResponse::fromMap($this->execute($params, $req, $runtime));
+    }
+
+    /**
+     * Writes or updates UModel content in batches.
+     *
+     * @param request - UpsertSourceModelRequest
+     *
+     * @returns UpsertSourceModelResponse
+     *
+     * @param string                   $project
+     * @param UpsertSourceModelRequest $request
+     *
+     * @return UpsertSourceModelResponse
+     */
+    public function upsertSourceModel($project, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->upsertSourceModelWithOptions($project, $request, $headers, $runtime);
     }
 }

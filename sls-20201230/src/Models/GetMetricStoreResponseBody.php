@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Sls\V20201230\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Sls\V20201230\Models\GetMetricStoreResponseBody\encryptConf;
 
 class GetMetricStoreResponseBody extends Model
 {
@@ -22,6 +23,11 @@ class GetMetricStoreResponseBody extends Model
      * @var int
      */
     public $createTime;
+
+    /**
+     * @var encryptConf
+     */
+    public $encryptConf;
 
     /**
      * @var int
@@ -81,6 +87,7 @@ class GetMetricStoreResponseBody extends Model
         'appendMeta' => 'appendMeta',
         'autoSplit' => 'autoSplit',
         'createTime' => 'createTime',
+        'encryptConf' => 'encryptConf',
         'hotTtl' => 'hot_ttl',
         'infrequentAccessTTL' => 'infrequentAccessTTL',
         'lastModifyTime' => 'lastModifyTime',
@@ -96,6 +103,9 @@ class GetMetricStoreResponseBody extends Model
 
     public function validate()
     {
+        if (null !== $this->encryptConf) {
+            $this->encryptConf->validate();
+        }
         if (null !== $this->shardingPolicy) {
             $this->shardingPolicy->validate();
         }
@@ -115,6 +125,10 @@ class GetMetricStoreResponseBody extends Model
 
         if (null !== $this->createTime) {
             $res['createTime'] = $this->createTime;
+        }
+
+        if (null !== $this->encryptConf) {
+            $res['encryptConf'] = null !== $this->encryptConf ? $this->encryptConf->toArray($noStream) : $this->encryptConf;
         }
 
         if (null !== $this->hotTtl) {
@@ -182,6 +196,10 @@ class GetMetricStoreResponseBody extends Model
 
         if (isset($map['createTime'])) {
             $model->createTime = $map['createTime'];
+        }
+
+        if (isset($map['encryptConf'])) {
+            $model->encryptConf = encryptConf::fromMap($map['encryptConf']);
         }
 
         if (isset($map['hot_ttl'])) {

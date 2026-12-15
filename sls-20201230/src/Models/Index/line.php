@@ -11,6 +11,16 @@ class line extends Model
     /**
      * @var bool
      */
+    public $autoKeyDetect;
+
+    /**
+     * @var string[]
+     */
+    public $autoTextKeys;
+
+    /**
+     * @var bool
+     */
     public $caseSensitive;
 
     /**
@@ -33,6 +43,8 @@ class line extends Model
      */
     public $token;
     protected $_name = [
+        'autoKeyDetect' => 'auto_key_detect',
+        'autoTextKeys' => 'auto_text_keys',
         'caseSensitive' => 'caseSensitive',
         'chn' => 'chn',
         'excludeKeys' => 'exclude_keys',
@@ -42,6 +54,9 @@ class line extends Model
 
     public function validate()
     {
+        if (\is_array($this->autoTextKeys)) {
+            Model::validateArray($this->autoTextKeys);
+        }
         if (\is_array($this->excludeKeys)) {
             Model::validateArray($this->excludeKeys);
         }
@@ -57,6 +72,21 @@ class line extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->autoKeyDetect) {
+            $res['auto_key_detect'] = $this->autoKeyDetect;
+        }
+
+        if (null !== $this->autoTextKeys) {
+            if (\is_array($this->autoTextKeys)) {
+                $res['auto_text_keys'] = [];
+                $n1 = 0;
+                foreach ($this->autoTextKeys as $item1) {
+                    $res['auto_text_keys'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->caseSensitive) {
             $res['caseSensitive'] = $this->caseSensitive;
         }
@@ -109,6 +139,21 @@ class line extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['auto_key_detect'])) {
+            $model->autoKeyDetect = $map['auto_key_detect'];
+        }
+
+        if (isset($map['auto_text_keys'])) {
+            if (!empty($map['auto_text_keys'])) {
+                $model->autoTextKeys = [];
+                $n1 = 0;
+                foreach ($map['auto_text_keys'] as $item1) {
+                    $model->autoTextKeys[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['caseSensitive'])) {
             $model->caseSensitive = $map['caseSensitive'];
         }

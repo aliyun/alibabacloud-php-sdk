@@ -6,7 +6,7 @@ namespace AlibabaCloud\SDK\Sls\V20201230\Models;
 
 use AlibabaCloud\Dara\Model;
 
-class ListMaterializedViewResponseBody extends Model
+class ListResourceRecordResponseBody extends Model
 {
     /**
      * @var int
@@ -14,9 +14,9 @@ class ListMaterializedViewResponseBody extends Model
     public $count;
 
     /**
-     * @var string[]
+     * @var ResourceRecord[]
      */
-    public $materializedViews;
+    public $items;
 
     /**
      * @var int
@@ -24,14 +24,14 @@ class ListMaterializedViewResponseBody extends Model
     public $total;
     protected $_name = [
         'count' => 'count',
-        'materializedViews' => 'materializedViews',
+        'items' => 'items',
         'total' => 'total',
     ];
 
     public function validate()
     {
-        if (\is_array($this->materializedViews)) {
-            Model::validateArray($this->materializedViews);
+        if (\is_array($this->items)) {
+            Model::validateArray($this->items);
         }
         parent::validate();
     }
@@ -43,12 +43,12 @@ class ListMaterializedViewResponseBody extends Model
             $res['count'] = $this->count;
         }
 
-        if (null !== $this->materializedViews) {
-            if (\is_array($this->materializedViews)) {
-                $res['materializedViews'] = [];
+        if (null !== $this->items) {
+            if (\is_array($this->items)) {
+                $res['items'] = [];
                 $n1 = 0;
-                foreach ($this->materializedViews as $item1) {
-                    $res['materializedViews'][$n1] = $item1;
+                foreach ($this->items as $item1) {
+                    $res['items'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
                     ++$n1;
                 }
             }
@@ -73,12 +73,12 @@ class ListMaterializedViewResponseBody extends Model
             $model->count = $map['count'];
         }
 
-        if (isset($map['materializedViews'])) {
-            if (!empty($map['materializedViews'])) {
-                $model->materializedViews = [];
+        if (isset($map['items'])) {
+            if (!empty($map['items'])) {
+                $model->items = [];
                 $n1 = 0;
-                foreach ($map['materializedViews'] as $item1) {
-                    $model->materializedViews[$n1] = $item1;
+                foreach ($map['items'] as $item1) {
+                    $model->items[$n1] = ResourceRecord::fromMap($item1);
                     ++$n1;
                 }
             }

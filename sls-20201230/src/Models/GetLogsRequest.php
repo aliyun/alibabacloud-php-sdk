@@ -9,9 +9,24 @@ use AlibabaCloud\Dara\Model;
 class GetLogsRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $forward;
+
+    /**
      * @var int
      */
     public $from;
+
+    /**
+     * @var bool
+     */
+    public $highlight;
+
+    /**
+     * @var bool
+     */
+    public $isAccurate;
 
     /**
      * @var int
@@ -39,6 +54,11 @@ class GetLogsRequest extends Model
     public $reverse;
 
     /**
+     * @var string
+     */
+    public $session;
+
+    /**
      * @var int
      */
     public $to;
@@ -48,12 +68,16 @@ class GetLogsRequest extends Model
      */
     public $topic;
     protected $_name = [
+        'forward' => 'forward',
         'from' => 'from',
+        'highlight' => 'highlight',
+        'isAccurate' => 'isAccurate',
         'line' => 'line',
         'offset' => 'offset',
         'powerSql' => 'powerSql',
         'query' => 'query',
         'reverse' => 'reverse',
+        'session' => 'session',
         'to' => 'to',
         'topic' => 'topic',
     ];
@@ -66,8 +90,20 @@ class GetLogsRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->forward) {
+            $res['forward'] = $this->forward;
+        }
+
         if (null !== $this->from) {
             $res['from'] = $this->from;
+        }
+
+        if (null !== $this->highlight) {
+            $res['highlight'] = $this->highlight;
+        }
+
+        if (null !== $this->isAccurate) {
+            $res['isAccurate'] = $this->isAccurate;
         }
 
         if (null !== $this->line) {
@@ -90,6 +126,10 @@ class GetLogsRequest extends Model
             $res['reverse'] = $this->reverse;
         }
 
+        if (null !== $this->session) {
+            $res['session'] = $this->session;
+        }
+
         if (null !== $this->to) {
             $res['to'] = $this->to;
         }
@@ -109,8 +149,20 @@ class GetLogsRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['forward'])) {
+            $model->forward = $map['forward'];
+        }
+
         if (isset($map['from'])) {
             $model->from = $map['from'];
+        }
+
+        if (isset($map['highlight'])) {
+            $model->highlight = $map['highlight'];
+        }
+
+        if (isset($map['isAccurate'])) {
+            $model->isAccurate = $map['isAccurate'];
         }
 
         if (isset($map['line'])) {
@@ -131,6 +183,10 @@ class GetLogsRequest extends Model
 
         if (isset($map['reverse'])) {
             $model->reverse = $map['reverse'];
+        }
+
+        if (isset($map['session'])) {
+            $model->session = $map['session'];
         }
 
         if (isset($map['to'])) {

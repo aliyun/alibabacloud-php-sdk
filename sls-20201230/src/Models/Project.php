@@ -26,6 +26,16 @@ class Project extends Model
     /**
      * @var string
      */
+    public $internalEndpoint;
+
+    /**
+     * @var string
+     */
+    public $internetEndpoint;
+
+    /**
+     * @var string
+     */
     public $lastModifyTime;
 
     /**
@@ -66,6 +76,8 @@ class Project extends Model
         'createTime' => 'createTime',
         'dataRedundancyType' => 'dataRedundancyType',
         'description' => 'description',
+        'internalEndpoint' => 'internalEndpoint',
+        'internetEndpoint' => 'internetEndpoint',
         'lastModifyTime' => 'lastModifyTime',
         'owner' => 'owner',
         'projectName' => 'projectName',
@@ -97,6 +109,14 @@ class Project extends Model
 
         if (null !== $this->description) {
             $res['description'] = $this->description;
+        }
+
+        if (null !== $this->internalEndpoint) {
+            $res['internalEndpoint'] = $this->internalEndpoint;
+        }
+
+        if (null !== $this->internetEndpoint) {
+            $res['internetEndpoint'] = $this->internetEndpoint;
         }
 
         if (null !== $this->lastModifyTime) {
@@ -157,6 +177,14 @@ class Project extends Model
 
         if (isset($map['description'])) {
             $model->description = $map['description'];
+        }
+
+        if (isset($map['internalEndpoint'])) {
+            $model->internalEndpoint = $map['internalEndpoint'];
+        }
+
+        if (isset($map['internetEndpoint'])) {
+            $model->internetEndpoint = $map['internetEndpoint'];
         }
 
         if (isset($map['lastModifyTime'])) {

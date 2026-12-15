@@ -74,11 +74,6 @@ class GCSIngestionConfigurationSource extends Model
     public $processorId;
 
     /**
-     * @var bool
-     */
-    public $restoreObjectEnabled;
-
-    /**
      * @var int
      */
     public $startTime;
@@ -121,7 +116,6 @@ class GCSIngestionConfigurationSource extends Model
         'pattern' => 'pattern',
         'prefix' => 'prefix',
         'processorId' => 'processorId',
-        'restoreObjectEnabled' => 'restoreObjectEnabled',
         'startTime' => 'startTime',
         'tagPackId' => 'tagPackId',
         'timeField' => 'timeField',
@@ -204,10 +198,6 @@ class GCSIngestionConfigurationSource extends Model
 
         if (null !== $this->processorId) {
             $res['processorId'] = $this->processorId;
-        }
-
-        if (null !== $this->restoreObjectEnabled) {
-            $res['restoreObjectEnabled'] = $this->restoreObjectEnabled;
         }
 
         if (null !== $this->startTime) {
@@ -305,10 +295,6 @@ class GCSIngestionConfigurationSource extends Model
 
         if (isset($map['processorId'])) {
             $model->processorId = $map['processorId'];
-        }
-
-        if (isset($map['restoreObjectEnabled'])) {
-            $model->restoreObjectEnabled = $map['restoreObjectEnabled'];
         }
 
         if (isset($map['startTime'])) {

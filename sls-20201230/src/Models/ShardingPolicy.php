@@ -11,6 +11,11 @@ use AlibabaCloud\SDK\Sls\V20201230\Models\ShardingPolicy\shardHash;
 class ShardingPolicy extends Model
 {
     /**
+     * @var bool
+     */
+    public $enabled;
+
+    /**
      * @var int
      */
     public $queryActiveTime;
@@ -25,6 +30,7 @@ class ShardingPolicy extends Model
      */
     public $shardHash;
     protected $_name = [
+        'enabled' => 'enabled',
         'queryActiveTime' => 'queryActiveTime',
         'shardGroup' => 'shardGroup',
         'shardHash' => 'shardHash',
@@ -44,6 +50,10 @@ class ShardingPolicy extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->enabled) {
+            $res['enabled'] = $this->enabled;
+        }
+
         if (null !== $this->queryActiveTime) {
             $res['queryActiveTime'] = $this->queryActiveTime;
         }
@@ -67,6 +77,10 @@ class ShardingPolicy extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['enabled'])) {
+            $model->enabled = $map['enabled'];
+        }
+
         if (isset($map['queryActiveTime'])) {
             $model->queryActiveTime = $map['queryActiveTime'];
         }

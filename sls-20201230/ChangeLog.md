@@ -1,3 +1,71 @@
+2026-12-15 Version: 4.11.0
+- Support API CreateApiKey.
+- Support API CreateChat.
+- Support API CreateCnameToken.
+- Support API CreateContextModel.
+- Support API CreateDataAgent.
+- Support API CreateKafkaIngestion.
+- Support API CreateResourceRecord.
+- Support API CreateSourceModel.
+- Support API CreateThread.
+- Support API DeleteApiKey.
+- Support API DeleteCname.
+- Support API DeleteContextModel.
+- Support API DeleteContextModelElement.
+- Support API DeleteDataAgent.
+- Support API DeleteKafkaIngestion.
+- Support API DeleteLogs.
+- Support API DeleteResourceRecord.
+- Support API DeleteSourceModel.
+- Support API DeleteSourceModelElement.
+- Support API DeleteThread.
+- Support API DisableApiKey.
+- Support API EnableApiKey.
+- Support API GetApiKey.
+- Support API GetCnameToken.
+- Support API GetContextModel.
+- Support API GetDataAgent.
+- Support API GetJobInstance.
+- Support API GetResourceRecord.
+- Support API GetSourceModelStatus.
+- Support API GetThread.
+- Support API GetThreadData.
+- Support API ListApiKeys.
+- Support API ListCname.
+- Support API ListContextModels.
+- Support API ListDataAgents.
+- Support API ListJobInstances.
+- Support API ListNextResourceRecord.
+- Support API ListResourceRecord.
+- Support API ListSourceModels.
+- Support API ListThreads.
+- Support API PutCname.
+- Support API QueryContextModel.
+- Support API QuerySourceModel.
+- Support API RegenerateSourceModel.
+- Support API UpdateApiKey.
+- Support API UpdateContextModel.
+- Support API UpdateDataAgent.
+- Support API UpdateLogs.
+- Support API UpdateResourceRecord.
+- Support API UpdateThread.
+- Support API UpsertContextModel.
+- Support API UpsertResourceRecord.
+- Support API UpsertSourceModel.
+- Update API CreateMaterializedView: add request parameters body.shardCount.
+- Update API CreateMetricStore: add request parameters body.encryptConf.
+- Update API DeleteProject: add request parameters moveToRecycleBin.
+- Update API GetLogs: add request parameters Accept-Encoding.
+- Update API GetLogs: add request parameters body.
+- Update API GetMaterializedView: add response parameters Body.createTime.
+- Update API GetMaterializedView: add response parameters Body.shardCount.
+- Update API GetMaterializedView: add response parameters Body.status.
+- Update API GetMetricStore: add response parameters Body.encryptConf.
+- Update API GetProject: add request parameters crossRegion.
+- Update API MergeShard: add request parameters shardCount.
+- Update API UpdateMetricStore: add request parameters body.encryptConf.
+
+
 2026-06-12 Version: 4.10.1
 - Update API CreateLogStore: add request parameters body.enableModify.
 - Update API GetMaterializedView: add request parameters returnStatus.

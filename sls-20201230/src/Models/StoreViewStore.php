@@ -11,6 +11,11 @@ class StoreViewStore extends Model
     /**
      * @var string
      */
+    public $accountId;
+
+    /**
+     * @var string
+     */
     public $project;
 
     /**
@@ -23,6 +28,7 @@ class StoreViewStore extends Model
      */
     public $storeName;
     protected $_name = [
+        'accountId' => 'accountId',
         'project' => 'project',
         'query' => 'query',
         'storeName' => 'storeName',
@@ -36,6 +42,10 @@ class StoreViewStore extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->accountId) {
+            $res['accountId'] = $this->accountId;
+        }
+
         if (null !== $this->project) {
             $res['project'] = $this->project;
         }
@@ -59,6 +69,10 @@ class StoreViewStore extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['accountId'])) {
+            $model->accountId = $map['accountId'];
+        }
+
         if (isset($map['project'])) {
             $model->project = $map['project'];
         }

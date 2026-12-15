@@ -6,7 +6,7 @@ namespace AlibabaCloud\SDK\Sls\V20201230\Models;
 
 use AlibabaCloud\Dara\Model;
 
-class ListMaterializedViewResponse extends Model
+class QuerySourceModelResponse extends Model
 {
     /**
      * @var string[]
@@ -19,7 +19,7 @@ class ListMaterializedViewResponse extends Model
     public $statusCode;
 
     /**
-     * @var ListMaterializedViewResponseBody
+     * @var QuerySourceModelResponseBody
      */
     public $body;
     protected $_name = [
@@ -84,7 +84,7 @@ class ListMaterializedViewResponse extends Model
         }
 
         if (isset($map['body'])) {
-            $model->body = ListMaterializedViewResponseBody::fromMap($map['body']);
+            $model->body = QuerySourceModelResponseBody::fromMap($map['body']);
         }
 
         return $model;

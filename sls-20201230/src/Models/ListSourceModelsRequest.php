@@ -6,25 +6,31 @@ namespace AlibabaCloud\SDK\Sls\V20201230\Models;
 
 use AlibabaCloud\Dara\Model;
 
-class ListMaterializedViewRequest extends Model
+class ListSourceModelsRequest extends Model
 {
-    /**
-     * @var string
-     */
-    public $name;
-
     /**
      * @var int
      */
     public $offset;
 
     /**
+     * @var string
+     */
+    public $projectName;
+
+    /**
+     * @var string
+     */
+    public $regionId;
+
+    /**
      * @var int
      */
     public $size;
     protected $_name = [
-        'name' => 'name',
         'offset' => 'offset',
+        'projectName' => 'projectName',
+        'regionId' => 'regionId',
         'size' => 'size',
     ];
 
@@ -36,12 +42,16 @@ class ListMaterializedViewRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
-        if (null !== $this->name) {
-            $res['name'] = $this->name;
-        }
-
         if (null !== $this->offset) {
             $res['offset'] = $this->offset;
+        }
+
+        if (null !== $this->projectName) {
+            $res['projectName'] = $this->projectName;
+        }
+
+        if (null !== $this->regionId) {
+            $res['regionId'] = $this->regionId;
         }
 
         if (null !== $this->size) {
@@ -59,12 +69,16 @@ class ListMaterializedViewRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
-        if (isset($map['name'])) {
-            $model->name = $map['name'];
-        }
-
         if (isset($map['offset'])) {
             $model->offset = $map['offset'];
+        }
+
+        if (isset($map['projectName'])) {
+            $model->projectName = $map['projectName'];
+        }
+
+        if (isset($map['regionId'])) {
+            $model->regionId = $map['regionId'];
         }
 
         if (isset($map['size'])) {
