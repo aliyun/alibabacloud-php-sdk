@@ -10,7 +10,9 @@ use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagePipelinesResponseBody\ima
 use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagePipelinesResponseBody\imagePipeline\imagePipelineSet\imageOptions;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagePipelinesResponseBody\imagePipeline\imagePipelineSet\imageSecurityOptions;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagePipelinesResponseBody\imagePipeline\imagePipelineSet\importImageOptions;
+use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagePipelinesResponseBody\imagePipeline\imagePipelineSet\instanceTypeFamilyOptions;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagePipelinesResponseBody\imagePipeline\imagePipelineSet\repairItems;
+use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagePipelinesResponseBody\imagePipeline\imagePipelineSet\resourceRetentionOptions;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagePipelinesResponseBody\imagePipeline\imagePipelineSet\tags;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagePipelinesResponseBody\imagePipeline\imagePipelineSet\toRegionIds;
 
@@ -92,6 +94,11 @@ class imagePipelineSet extends Model
     public $instanceType;
 
     /**
+     * @var instanceTypeFamilyOptions
+     */
+    public $instanceTypeFamilyOptions;
+
+    /**
      * @var int
      */
     public $internetMaxBandwidthOut;
@@ -120,6 +127,16 @@ class imagePipelineSet extends Model
      * @var string
      */
     public $resourceGroupId;
+
+    /**
+     * @var resourceRetentionOptions
+     */
+    public $resourceRetentionOptions;
+
+    /**
+     * @var string
+     */
+    public $securityGroupId;
 
     /**
      * @var int
@@ -161,12 +178,15 @@ class imagePipelineSet extends Model
         'imageSecurityOptions' => 'ImageSecurityOptions',
         'importImageOptions' => 'ImportImageOptions',
         'instanceType' => 'InstanceType',
+        'instanceTypeFamilyOptions' => 'InstanceTypeFamilyOptions',
         'internetMaxBandwidthOut' => 'InternetMaxBandwidthOut',
         'name' => 'Name',
         'nvmeSupport' => 'NvmeSupport',
         'repairItems' => 'RepairItems',
         'repairMode' => 'RepairMode',
         'resourceGroupId' => 'ResourceGroupId',
+        'resourceRetentionOptions' => 'ResourceRetentionOptions',
+        'securityGroupId' => 'SecurityGroupId',
         'systemDiskSize' => 'SystemDiskSize',
         'tags' => 'Tags',
         'testContent' => 'TestContent',
@@ -191,8 +211,14 @@ class imagePipelineSet extends Model
         if (null !== $this->importImageOptions) {
             $this->importImageOptions->validate();
         }
+        if (null !== $this->instanceTypeFamilyOptions) {
+            $this->instanceTypeFamilyOptions->validate();
+        }
         if (null !== $this->repairItems) {
             $this->repairItems->validate();
+        }
+        if (null !== $this->resourceRetentionOptions) {
+            $this->resourceRetentionOptions->validate();
         }
         if (null !== $this->tags) {
             $this->tags->validate();
@@ -266,6 +292,10 @@ class imagePipelineSet extends Model
             $res['InstanceType'] = $this->instanceType;
         }
 
+        if (null !== $this->instanceTypeFamilyOptions) {
+            $res['InstanceTypeFamilyOptions'] = null !== $this->instanceTypeFamilyOptions ? $this->instanceTypeFamilyOptions->toArray($noStream) : $this->instanceTypeFamilyOptions;
+        }
+
         if (null !== $this->internetMaxBandwidthOut) {
             $res['InternetMaxBandwidthOut'] = $this->internetMaxBandwidthOut;
         }
@@ -288,6 +318,14 @@ class imagePipelineSet extends Model
 
         if (null !== $this->resourceGroupId) {
             $res['ResourceGroupId'] = $this->resourceGroupId;
+        }
+
+        if (null !== $this->resourceRetentionOptions) {
+            $res['ResourceRetentionOptions'] = null !== $this->resourceRetentionOptions ? $this->resourceRetentionOptions->toArray($noStream) : $this->resourceRetentionOptions;
+        }
+
+        if (null !== $this->securityGroupId) {
+            $res['SecurityGroupId'] = $this->securityGroupId;
         }
 
         if (null !== $this->systemDiskSize) {
@@ -381,6 +419,10 @@ class imagePipelineSet extends Model
             $model->instanceType = $map['InstanceType'];
         }
 
+        if (isset($map['InstanceTypeFamilyOptions'])) {
+            $model->instanceTypeFamilyOptions = instanceTypeFamilyOptions::fromMap($map['InstanceTypeFamilyOptions']);
+        }
+
         if (isset($map['InternetMaxBandwidthOut'])) {
             $model->internetMaxBandwidthOut = $map['InternetMaxBandwidthOut'];
         }
@@ -403,6 +445,14 @@ class imagePipelineSet extends Model
 
         if (isset($map['ResourceGroupId'])) {
             $model->resourceGroupId = $map['ResourceGroupId'];
+        }
+
+        if (isset($map['ResourceRetentionOptions'])) {
+            $model->resourceRetentionOptions = resourceRetentionOptions::fromMap($map['ResourceRetentionOptions']);
+        }
+
+        if (isset($map['SecurityGroupId'])) {
+            $model->securityGroupId = $map['SecurityGroupId'];
         }
 
         if (isset($map['SystemDiskSize'])) {

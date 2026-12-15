@@ -9,6 +9,8 @@ use AlibabaCloud\SDK\Ecs\V20140526\Models\CreateImagePipelineRequest\advancedOpt
 use AlibabaCloud\SDK\Ecs\V20140526\Models\CreateImagePipelineRequest\imageOptions;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\CreateImagePipelineRequest\imageSecurityOptions;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\CreateImagePipelineRequest\importImageOptions;
+use AlibabaCloud\SDK\Ecs\V20140526\Models\CreateImagePipelineRequest\instanceTypeFamilyOptions;
+use AlibabaCloud\SDK\Ecs\V20140526\Models\CreateImagePipelineRequest\resourceRetentionOptions;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\CreateImagePipelineRequest\tag;
 
 class CreateImagePipelineRequest extends Model
@@ -84,6 +86,11 @@ class CreateImagePipelineRequest extends Model
     public $instanceType;
 
     /**
+     * @var instanceTypeFamilyOptions
+     */
+    public $instanceTypeFamilyOptions;
+
+    /**
      * @var int
      */
     public $internetMaxBandwidthOut;
@@ -139,6 +146,16 @@ class CreateImagePipelineRequest extends Model
     public $resourceOwnerId;
 
     /**
+     * @var resourceRetentionOptions
+     */
+    public $resourceRetentionOptions;
+
+    /**
+     * @var string
+     */
+    public $securityGroupId;
+
+    /**
      * @var int
      */
     public $systemDiskSize;
@@ -177,6 +194,7 @@ class CreateImagePipelineRequest extends Model
         'imageSecurityOptions' => 'ImageSecurityOptions',
         'importImageOptions' => 'ImportImageOptions',
         'instanceType' => 'InstanceType',
+        'instanceTypeFamilyOptions' => 'InstanceTypeFamilyOptions',
         'internetMaxBandwidthOut' => 'InternetMaxBandwidthOut',
         'name' => 'Name',
         'nvmeSupport' => 'NvmeSupport',
@@ -188,6 +206,8 @@ class CreateImagePipelineRequest extends Model
         'resourceGroupId' => 'ResourceGroupId',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
         'resourceOwnerId' => 'ResourceOwnerId',
+        'resourceRetentionOptions' => 'ResourceRetentionOptions',
+        'securityGroupId' => 'SecurityGroupId',
         'systemDiskSize' => 'SystemDiskSize',
         'tag' => 'Tag',
         'testContent' => 'TestContent',
@@ -212,8 +232,14 @@ class CreateImagePipelineRequest extends Model
         if (null !== $this->importImageOptions) {
             $this->importImageOptions->validate();
         }
+        if (null !== $this->instanceTypeFamilyOptions) {
+            $this->instanceTypeFamilyOptions->validate();
+        }
         if (\is_array($this->repairItem)) {
             Model::validateArray($this->repairItem);
+        }
+        if (null !== $this->resourceRetentionOptions) {
+            $this->resourceRetentionOptions->validate();
         }
         if (\is_array($this->tag)) {
             Model::validateArray($this->tag);
@@ -290,6 +316,10 @@ class CreateImagePipelineRequest extends Model
             $res['InstanceType'] = $this->instanceType;
         }
 
+        if (null !== $this->instanceTypeFamilyOptions) {
+            $res['InstanceTypeFamilyOptions'] = null !== $this->instanceTypeFamilyOptions ? $this->instanceTypeFamilyOptions->toArray($noStream) : $this->instanceTypeFamilyOptions;
+        }
+
         if (null !== $this->internetMaxBandwidthOut) {
             $res['InternetMaxBandwidthOut'] = $this->internetMaxBandwidthOut;
         }
@@ -339,6 +369,14 @@ class CreateImagePipelineRequest extends Model
 
         if (null !== $this->resourceOwnerId) {
             $res['ResourceOwnerId'] = $this->resourceOwnerId;
+        }
+
+        if (null !== $this->resourceRetentionOptions) {
+            $res['ResourceRetentionOptions'] = null !== $this->resourceRetentionOptions ? $this->resourceRetentionOptions->toArray($noStream) : $this->resourceRetentionOptions;
+        }
+
+        if (null !== $this->securityGroupId) {
+            $res['SecurityGroupId'] = $this->securityGroupId;
         }
 
         if (null !== $this->systemDiskSize) {
@@ -449,6 +487,10 @@ class CreateImagePipelineRequest extends Model
             $model->instanceType = $map['InstanceType'];
         }
 
+        if (isset($map['InstanceTypeFamilyOptions'])) {
+            $model->instanceTypeFamilyOptions = instanceTypeFamilyOptions::fromMap($map['InstanceTypeFamilyOptions']);
+        }
+
         if (isset($map['InternetMaxBandwidthOut'])) {
             $model->internetMaxBandwidthOut = $map['InternetMaxBandwidthOut'];
         }
@@ -498,6 +540,14 @@ class CreateImagePipelineRequest extends Model
 
         if (isset($map['ResourceOwnerId'])) {
             $model->resourceOwnerId = $map['ResourceOwnerId'];
+        }
+
+        if (isset($map['ResourceRetentionOptions'])) {
+            $model->resourceRetentionOptions = resourceRetentionOptions::fromMap($map['ResourceRetentionOptions']);
+        }
+
+        if (isset($map['SecurityGroupId'])) {
+            $model->securityGroupId = $map['SecurityGroupId'];
         }
 
         if (isset($map['SystemDiskSize'])) {

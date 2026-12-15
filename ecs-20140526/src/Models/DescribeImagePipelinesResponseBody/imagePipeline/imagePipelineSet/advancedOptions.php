@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class advancedOptions extends Model
 {
     /**
+     * @var bool
+     */
+    public $completeOnImageInstantAccess;
+
+    /**
      * @var string
      */
     public $imageNameSuffix;
@@ -18,6 +23,7 @@ class advancedOptions extends Model
      */
     public $retainCloudAssistant;
     protected $_name = [
+        'completeOnImageInstantAccess' => 'CompleteOnImageInstantAccess',
         'imageNameSuffix' => 'ImageNameSuffix',
         'retainCloudAssistant' => 'RetainCloudAssistant',
     ];
@@ -30,6 +36,10 @@ class advancedOptions extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->completeOnImageInstantAccess) {
+            $res['CompleteOnImageInstantAccess'] = $this->completeOnImageInstantAccess;
+        }
+
         if (null !== $this->imageNameSuffix) {
             $res['ImageNameSuffix'] = $this->imageNameSuffix;
         }
@@ -49,6 +59,10 @@ class advancedOptions extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['CompleteOnImageInstantAccess'])) {
+            $model->completeOnImageInstantAccess = $map['CompleteOnImageInstantAccess'];
+        }
+
         if (isset($map['ImageNameSuffix'])) {
             $model->imageNameSuffix = $map['ImageNameSuffix'];
         }
