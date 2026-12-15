@@ -18,9 +18,15 @@ class data extends Model
      * @var string
      */
     public $nextCursor;
+
+    /**
+     * @var int
+     */
+    public $totalCount;
     protected $_name = [
         'items' => 'Items',
         'nextCursor' => 'NextCursor',
+        'totalCount' => 'TotalCount',
     ];
 
     public function validate()
@@ -49,6 +55,10 @@ class data extends Model
             $res['NextCursor'] = $this->nextCursor;
         }
 
+        if (null !== $this->totalCount) {
+            $res['TotalCount'] = $this->totalCount;
+        }
+
         return $res;
     }
 
@@ -73,6 +83,10 @@ class data extends Model
 
         if (isset($map['NextCursor'])) {
             $model->nextCursor = $map['NextCursor'];
+        }
+
+        if (isset($map['TotalCount'])) {
+            $model->totalCount = $map['TotalCount'];
         }
 
         return $model;

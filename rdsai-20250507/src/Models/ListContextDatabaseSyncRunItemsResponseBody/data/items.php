@@ -29,6 +29,16 @@ class items extends Model
     public $decisionCategory;
 
     /**
+     * @var int
+     */
+    public $linkHop;
+
+    /**
+     * @var string
+     */
+    public $linkParentProviderDocumentId;
+
+    /**
      * @var string
      */
     public $providerDocumentId;
@@ -67,6 +77,8 @@ class items extends Model
         'ctxdbDocumentId' => 'CtxdbDocumentId',
         'decision' => 'Decision',
         'decisionCategory' => 'DecisionCategory',
+        'linkHop' => 'LinkHop',
+        'linkParentProviderDocumentId' => 'LinkParentProviderDocumentId',
         'providerDocumentId' => 'ProviderDocumentId',
         'reason' => 'Reason',
         'sizeBytes' => 'SizeBytes',
@@ -98,6 +110,14 @@ class items extends Model
 
         if (null !== $this->decisionCategory) {
             $res['DecisionCategory'] = $this->decisionCategory;
+        }
+
+        if (null !== $this->linkHop) {
+            $res['LinkHop'] = $this->linkHop;
+        }
+
+        if (null !== $this->linkParentProviderDocumentId) {
+            $res['LinkParentProviderDocumentId'] = $this->linkParentProviderDocumentId;
         }
 
         if (null !== $this->providerDocumentId) {
@@ -153,6 +173,14 @@ class items extends Model
 
         if (isset($map['DecisionCategory'])) {
             $model->decisionCategory = $map['DecisionCategory'];
+        }
+
+        if (isset($map['LinkHop'])) {
+            $model->linkHop = $map['LinkHop'];
+        }
+
+        if (isset($map['LinkParentProviderDocumentId'])) {
+            $model->linkParentProviderDocumentId = $map['LinkParentProviderDocumentId'];
         }
 
         if (isset($map['ProviderDocumentId'])) {

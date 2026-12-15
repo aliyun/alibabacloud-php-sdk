@@ -21,6 +21,11 @@ class DescribeAppInstanceAttributeResponseBody extends Model
     public $appType;
 
     /**
+     * @var bool
+     */
+    public $archived;
+
+    /**
      * @var string
      */
     public $branchName;
@@ -157,6 +162,7 @@ class DescribeAppInstanceAttributeResponseBody extends Model
     protected $_name = [
         'appName' => 'AppName',
         'appType' => 'AppType',
+        'archived' => 'Archived',
         'branchName' => 'BranchName',
         'branchingEnabled' => 'BranchingEnabled',
         'components' => 'Components',
@@ -206,6 +212,10 @@ class DescribeAppInstanceAttributeResponseBody extends Model
 
         if (null !== $this->appType) {
             $res['AppType'] = $this->appType;
+        }
+
+        if (null !== $this->archived) {
+            $res['Archived'] = $this->archived;
         }
 
         if (null !== $this->branchName) {
@@ -347,6 +357,10 @@ class DescribeAppInstanceAttributeResponseBody extends Model
 
         if (isset($map['AppType'])) {
             $model->appType = $map['AppType'];
+        }
+
+        if (isset($map['Archived'])) {
+            $model->archived = $map['Archived'];
         }
 
         if (isset($map['BranchName'])) {
