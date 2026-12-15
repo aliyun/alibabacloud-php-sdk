@@ -31,7 +31,17 @@ class BrandKnowledgeWebsiteTask extends Model
     /**
      * @var string
      */
+    public $deadlineAt;
+
+    /**
+     * @var string
+     */
     public $description;
+
+    /**
+     * @var string
+     */
+    public $errorCode;
 
     /**
      * @var string
@@ -42,6 +52,11 @@ class BrandKnowledgeWebsiteTask extends Model
      * @var BrandKnowledgeProfileEvidence[]
      */
     public $evidence;
+
+    /**
+     * @var string[]
+     */
+    public $identifierList;
 
     /**
      * @var string
@@ -96,6 +111,16 @@ class BrandKnowledgeWebsiteTask extends Model
     /**
      * @var string
      */
+    public $researchReason;
+
+    /**
+     * @var string
+     */
+    public $researchStatus;
+
+    /**
+     * @var string
+     */
     public $sourceDomainType;
 
     /**
@@ -117,9 +142,12 @@ class BrandKnowledgeWebsiteTask extends Model
         'analysisStatus' => 'AnalysisStatus',
         'brandName' => 'BrandName',
         'captureScope' => 'CaptureScope',
+        'deadlineAt' => 'DeadlineAt',
         'description' => 'Description',
+        'errorCode' => 'ErrorCode',
         'errorMessage' => 'ErrorMessage',
         'evidence' => 'Evidence',
+        'identifierList' => 'IdentifierList',
         'importStatus' => 'ImportStatus',
         'knowledgeBaseId' => 'KnowledgeBaseId',
         'latestAnalysisStatus' => 'LatestAnalysisStatus',
@@ -130,6 +158,8 @@ class BrandKnowledgeWebsiteTask extends Model
         'platformFallback' => 'PlatformFallback',
         'refreshMaterialId' => 'RefreshMaterialId',
         'researchJson' => 'ResearchJson',
+        'researchReason' => 'ResearchReason',
+        'researchStatus' => 'ResearchStatus',
         'sourceDomainType' => 'SourceDomainType',
         'sourceUrl' => 'SourceUrl',
         'status' => 'Status',
@@ -143,6 +173,9 @@ class BrandKnowledgeWebsiteTask extends Model
         }
         if (\is_array($this->evidence)) {
             Model::validateArray($this->evidence);
+        }
+        if (\is_array($this->identifierList)) {
+            Model::validateArray($this->identifierList);
         }
         if (\is_array($this->pages)) {
             Model::validateArray($this->pages);
@@ -169,8 +202,16 @@ class BrandKnowledgeWebsiteTask extends Model
             $res['CaptureScope'] = $this->captureScope;
         }
 
+        if (null !== $this->deadlineAt) {
+            $res['DeadlineAt'] = $this->deadlineAt;
+        }
+
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->errorCode) {
+            $res['ErrorCode'] = $this->errorCode;
         }
 
         if (null !== $this->errorMessage) {
@@ -183,6 +224,17 @@ class BrandKnowledgeWebsiteTask extends Model
                 $n1 = 0;
                 foreach ($this->evidence as $item1) {
                     $res['Evidence'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->identifierList) {
+            if (\is_array($this->identifierList)) {
+                $res['IdentifierList'] = [];
+                $n1 = 0;
+                foreach ($this->identifierList as $item1) {
+                    $res['IdentifierList'][$n1] = $item1;
                     ++$n1;
                 }
             }
@@ -235,6 +287,14 @@ class BrandKnowledgeWebsiteTask extends Model
             $res['ResearchJson'] = $this->researchJson;
         }
 
+        if (null !== $this->researchReason) {
+            $res['ResearchReason'] = $this->researchReason;
+        }
+
+        if (null !== $this->researchStatus) {
+            $res['ResearchStatus'] = $this->researchStatus;
+        }
+
         if (null !== $this->sourceDomainType) {
             $res['SourceDomainType'] = $this->sourceDomainType;
         }
@@ -278,8 +338,16 @@ class BrandKnowledgeWebsiteTask extends Model
             $model->captureScope = $map['CaptureScope'];
         }
 
+        if (isset($map['DeadlineAt'])) {
+            $model->deadlineAt = $map['DeadlineAt'];
+        }
+
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['ErrorCode'])) {
+            $model->errorCode = $map['ErrorCode'];
         }
 
         if (isset($map['ErrorMessage'])) {
@@ -292,6 +360,17 @@ class BrandKnowledgeWebsiteTask extends Model
                 $n1 = 0;
                 foreach ($map['Evidence'] as $item1) {
                     $model->evidence[$n1] = BrandKnowledgeProfileEvidence::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['IdentifierList'])) {
+            if (!empty($map['IdentifierList'])) {
+                $model->identifierList = [];
+                $n1 = 0;
+                foreach ($map['IdentifierList'] as $item1) {
+                    $model->identifierList[$n1] = $item1;
                     ++$n1;
                 }
             }
@@ -342,6 +421,14 @@ class BrandKnowledgeWebsiteTask extends Model
 
         if (isset($map['ResearchJson'])) {
             $model->researchJson = $map['ResearchJson'];
+        }
+
+        if (isset($map['ResearchReason'])) {
+            $model->researchReason = $map['ResearchReason'];
+        }
+
+        if (isset($map['ResearchStatus'])) {
+            $model->researchStatus = $map['ResearchStatus'];
         }
 
         if (isset($map['SourceDomainType'])) {
