@@ -36,7 +36,27 @@ class WebFetchResponseBody extends Model
     /**
      * @var string
      */
+    public $imageBase64;
+
+    /**
+     * @var string
+     */
+    public $imageContentType;
+
+    /**
+     * @var string
+     */
     public $requestId;
+
+    /**
+     * @var string
+     */
+    public $screenshotBase64;
+
+    /**
+     * @var string
+     */
+    public $screenshotContentType;
 
     /**
      * @var bool
@@ -63,7 +83,11 @@ class WebFetchResponseBody extends Model
         'errorCode' => 'ErrorCode',
         'errorMessage' => 'ErrorMessage',
         'httpStatusCode' => 'HttpStatusCode',
+        'imageBase64' => 'ImageBase64',
+        'imageContentType' => 'ImageContentType',
         'requestId' => 'RequestId',
+        'screenshotBase64' => 'ScreenshotBase64',
+        'screenshotContentType' => 'ScreenshotContentType',
         'success' => 'Success',
         'title' => 'Title',
         'url' => 'Url',
@@ -98,8 +122,24 @@ class WebFetchResponseBody extends Model
             $res['HttpStatusCode'] = $this->httpStatusCode;
         }
 
+        if (null !== $this->imageBase64) {
+            $res['ImageBase64'] = $this->imageBase64;
+        }
+
+        if (null !== $this->imageContentType) {
+            $res['ImageContentType'] = $this->imageContentType;
+        }
+
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->screenshotBase64) {
+            $res['ScreenshotBase64'] = $this->screenshotBase64;
+        }
+
+        if (null !== $this->screenshotContentType) {
+            $res['ScreenshotContentType'] = $this->screenshotContentType;
         }
 
         if (null !== $this->success) {
@@ -149,8 +189,24 @@ class WebFetchResponseBody extends Model
             $model->httpStatusCode = $map['HttpStatusCode'];
         }
 
+        if (isset($map['ImageBase64'])) {
+            $model->imageBase64 = $map['ImageBase64'];
+        }
+
+        if (isset($map['ImageContentType'])) {
+            $model->imageContentType = $map['ImageContentType'];
+        }
+
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['ScreenshotBase64'])) {
+            $model->screenshotBase64 = $map['ScreenshotBase64'];
+        }
+
+        if (isset($map['ScreenshotContentType'])) {
+            $model->screenshotContentType = $map['ScreenshotContentType'];
         }
 
         if (isset($map['Success'])) {

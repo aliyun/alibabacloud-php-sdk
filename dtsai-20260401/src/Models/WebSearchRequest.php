@@ -14,6 +14,16 @@ class WebSearchRequest extends Model
     public $agentName;
 
     /**
+     * @var bool
+     */
+    public $includeOriginalUrl;
+
+    /**
+     * @var bool
+     */
+    public $includeScreenshot;
+
+    /**
      * @var int
      */
     public $maxResults;
@@ -49,6 +59,8 @@ class WebSearchRequest extends Model
     public $urlScopeMode;
     protected $_name = [
         'agentName' => 'AgentName',
+        'includeOriginalUrl' => 'IncludeOriginalUrl',
+        'includeScreenshot' => 'IncludeScreenshot',
         'maxResults' => 'MaxResults',
         'query' => 'Query',
         'regionId' => 'RegionId',
@@ -71,6 +83,14 @@ class WebSearchRequest extends Model
         $res = [];
         if (null !== $this->agentName) {
             $res['AgentName'] = $this->agentName;
+        }
+
+        if (null !== $this->includeOriginalUrl) {
+            $res['IncludeOriginalUrl'] = $this->includeOriginalUrl;
+        }
+
+        if (null !== $this->includeScreenshot) {
+            $res['IncludeScreenshot'] = $this->includeScreenshot;
         }
 
         if (null !== $this->maxResults) {
@@ -119,6 +139,14 @@ class WebSearchRequest extends Model
         $model = new self();
         if (isset($map['AgentName'])) {
             $model->agentName = $map['AgentName'];
+        }
+
+        if (isset($map['IncludeOriginalUrl'])) {
+            $model->includeOriginalUrl = $map['IncludeOriginalUrl'];
+        }
+
+        if (isset($map['IncludeScreenshot'])) {
+            $model->includeScreenshot = $map['IncludeScreenshot'];
         }
 
         if (isset($map['MaxResults'])) {

@@ -11,6 +11,21 @@ class searchResult extends Model
     /**
      * @var string
      */
+    public $originalUrl;
+
+    /**
+     * @var string
+     */
+    public $searchEngine;
+
+    /**
+     * @var string
+     */
+    public $searchEngineUrl;
+
+    /**
+     * @var string
+     */
     public $snippet;
 
     /**
@@ -23,6 +38,9 @@ class searchResult extends Model
      */
     public $url;
     protected $_name = [
+        'originalUrl' => 'OriginalUrl',
+        'searchEngine' => 'SearchEngine',
+        'searchEngineUrl' => 'SearchEngineUrl',
         'snippet' => 'Snippet',
         'title' => 'Title',
         'url' => 'Url',
@@ -36,6 +54,18 @@ class searchResult extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->originalUrl) {
+            $res['OriginalUrl'] = $this->originalUrl;
+        }
+
+        if (null !== $this->searchEngine) {
+            $res['SearchEngine'] = $this->searchEngine;
+        }
+
+        if (null !== $this->searchEngineUrl) {
+            $res['SearchEngineUrl'] = $this->searchEngineUrl;
+        }
+
         if (null !== $this->snippet) {
             $res['Snippet'] = $this->snippet;
         }
@@ -59,6 +89,18 @@ class searchResult extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['OriginalUrl'])) {
+            $model->originalUrl = $map['OriginalUrl'];
+        }
+
+        if (isset($map['SearchEngine'])) {
+            $model->searchEngine = $map['SearchEngine'];
+        }
+
+        if (isset($map['SearchEngineUrl'])) {
+            $model->searchEngineUrl = $map['SearchEngineUrl'];
+        }
+
         if (isset($map['Snippet'])) {
             $model->snippet = $map['Snippet'];
         }

@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\DtsAI\V20260401\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\DtsAI\V20260401\Models\WebSearchResponseBody\searchPageScreenshots;
 use AlibabaCloud\SDK\DtsAI\V20260401\Models\WebSearchResponseBody\searchResult;
 
 class WebSearchResponseBody extends Model
@@ -35,6 +36,11 @@ class WebSearchResponseBody extends Model
     public $requestId;
 
     /**
+     * @var searchPageScreenshots[]
+     */
+    public $searchPageScreenshots;
+
+    /**
      * @var searchResult[]
      */
     public $searchResult;
@@ -54,6 +60,7 @@ class WebSearchResponseBody extends Model
         'httpStatusCode' => 'HttpStatusCode',
         'query' => 'Query',
         'requestId' => 'RequestId',
+        'searchPageScreenshots' => 'SearchPageScreenshots',
         'searchResult' => 'SearchResult',
         'success' => 'Success',
         'totalResults' => 'TotalResults',
@@ -61,6 +68,9 @@ class WebSearchResponseBody extends Model
 
     public function validate()
     {
+        if (\is_array($this->searchPageScreenshots)) {
+            Model::validateArray($this->searchPageScreenshots);
+        }
         if (\is_array($this->searchResult)) {
             Model::validateArray($this->searchResult);
         }
@@ -88,6 +98,17 @@ class WebSearchResponseBody extends Model
 
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->searchPageScreenshots) {
+            if (\is_array($this->searchPageScreenshots)) {
+                $res['SearchPageScreenshots'] = [];
+                $n1 = 0;
+                foreach ($this->searchPageScreenshots as $item1) {
+                    $res['SearchPageScreenshots'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->searchResult) {
@@ -138,6 +159,17 @@ class WebSearchResponseBody extends Model
 
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['SearchPageScreenshots'])) {
+            if (!empty($map['SearchPageScreenshots'])) {
+                $model->searchPageScreenshots = [];
+                $n1 = 0;
+                foreach ($map['SearchPageScreenshots'] as $item1) {
+                    $model->searchPageScreenshots[$n1] = searchPageScreenshots::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['SearchResult'])) {

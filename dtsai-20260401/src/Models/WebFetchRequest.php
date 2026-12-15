@@ -14,6 +14,11 @@ class WebFetchRequest extends Model
     public $agentName;
 
     /**
+     * @var bool
+     */
+    public $includeScreenshot;
+
+    /**
      * @var string
      */
     public $outputFormat;
@@ -34,6 +39,7 @@ class WebFetchRequest extends Model
     public $url;
     protected $_name = [
         'agentName' => 'AgentName',
+        'includeScreenshot' => 'IncludeScreenshot',
         'outputFormat' => 'OutputFormat',
         'regionId' => 'RegionId',
         'reserved' => 'Reserved',
@@ -53,6 +59,10 @@ class WebFetchRequest extends Model
         $res = [];
         if (null !== $this->agentName) {
             $res['AgentName'] = $this->agentName;
+        }
+
+        if (null !== $this->includeScreenshot) {
+            $res['IncludeScreenshot'] = $this->includeScreenshot;
         }
 
         if (null !== $this->outputFormat) {
@@ -89,6 +99,10 @@ class WebFetchRequest extends Model
         $model = new self();
         if (isset($map['AgentName'])) {
             $model->agentName = $map['AgentName'];
+        }
+
+        if (isset($map['IncludeScreenshot'])) {
+            $model->includeScreenshot = $map['IncludeScreenshot'];
         }
 
         if (isset($map['OutputFormat'])) {
