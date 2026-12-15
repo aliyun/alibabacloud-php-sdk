@@ -19,6 +19,16 @@ class ExportScanResultShrinkRequest extends Model
     public $endDate;
 
     /**
+     * @var string
+     */
+    public $exportMode;
+
+    /**
+     * @var string
+     */
+    public $exportName;
+
+    /**
      * @var int
      */
     public $pageSize;
@@ -41,6 +51,11 @@ class ExportScanResultShrinkRequest extends Model
     /**
      * @var string
      */
+    public $scene;
+
+    /**
+     * @var string
+     */
     public $sortShrink;
 
     /**
@@ -50,10 +65,13 @@ class ExportScanResultShrinkRequest extends Model
     protected $_name = [
         'currentPage' => 'CurrentPage',
         'endDate' => 'EndDate',
+        'exportMode' => 'ExportMode',
+        'exportName' => 'ExportName',
         'pageSize' => 'PageSize',
         'queryShrink' => 'Query',
         'regionId' => 'RegionId',
         'resourceType' => 'ResourceType',
+        'scene' => 'Scene',
         'sortShrink' => 'Sort',
         'startDate' => 'StartDate',
     ];
@@ -74,6 +92,14 @@ class ExportScanResultShrinkRequest extends Model
             $res['EndDate'] = $this->endDate;
         }
 
+        if (null !== $this->exportMode) {
+            $res['ExportMode'] = $this->exportMode;
+        }
+
+        if (null !== $this->exportName) {
+            $res['ExportName'] = $this->exportName;
+        }
+
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
         }
@@ -88,6 +114,10 @@ class ExportScanResultShrinkRequest extends Model
 
         if (null !== $this->resourceType) {
             $res['ResourceType'] = $this->resourceType;
+        }
+
+        if (null !== $this->scene) {
+            $res['Scene'] = $this->scene;
         }
 
         if (null !== $this->sortShrink) {
@@ -117,6 +147,14 @@ class ExportScanResultShrinkRequest extends Model
             $model->endDate = $map['EndDate'];
         }
 
+        if (isset($map['ExportMode'])) {
+            $model->exportMode = $map['ExportMode'];
+        }
+
+        if (isset($map['ExportName'])) {
+            $model->exportName = $map['ExportName'];
+        }
+
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
         }
@@ -131,6 +169,10 @@ class ExportScanResultShrinkRequest extends Model
 
         if (isset($map['ResourceType'])) {
             $model->resourceType = $map['ResourceType'];
+        }
+
+        if (isset($map['Scene'])) {
+            $model->scene = $map['Scene'];
         }
 
         if (isset($map['Sort'])) {

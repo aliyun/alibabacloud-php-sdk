@@ -2525,10 +2525,10 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Retrieves OSS results v2.
+     * Retrieves OSS scan results V2.
      *
      * @remarks
-     * This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.
+     * API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.
      *
      * @param request - DescribeOssV2ResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2591,10 +2591,10 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Retrieves OSS results v2.
+     * Retrieves OSS scan results V2.
      *
      * @remarks
-     * This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.
+     * API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.
      *
      * @param request - DescribeOssV2ResultRequest
      *
@@ -3048,6 +3048,14 @@ class Green extends OpenApiClient
             @$body['EndDate'] = $request->endDate;
         }
 
+        if (null !== $request->exportMode) {
+            @$body['ExportMode'] = $request->exportMode;
+        }
+
+        if (null !== $request->exportName) {
+            @$body['ExportName'] = $request->exportName;
+        }
+
         if (null !== $request->pageSize) {
             @$body['PageSize'] = $request->pageSize;
         }
@@ -3058,6 +3066,10 @@ class Green extends OpenApiClient
 
         if (null !== $request->resourceType) {
             @$body['ResourceType'] = $request->resourceType;
+        }
+
+        if (null !== $request->scene) {
+            @$body['Scene'] = $request->scene;
         }
 
         if (null !== $request->sortShrink) {
@@ -3252,7 +3264,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Retrieves the statistics of an AI application.
+     * Retrieves the statistical data of an AI application.
      *
      * @param request - GetAiAppDetailStatRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3303,7 +3315,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Retrieves the statistics of an AI application.
+     * Retrieves the statistical data of an AI application.
      *
      * @param request - GetAiAppDetailStatRequest
      *
@@ -3395,7 +3407,7 @@ class Green extends OpenApiClient
      * Retrieves the details of an app node.
      *
      * @remarks
-     * AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
+     * AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
      *
      * @param request - GetAiAppNodeDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3461,7 +3473,7 @@ class Green extends OpenApiClient
      * Retrieves the details of an app node.
      *
      * @remarks
-     * AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
+     * AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
      *
      * @param request - GetAiAppNodeDetailRequest
      *
@@ -4999,7 +5011,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Retrieves the OSS detection user status.
+     * Retrieves the user status for OSS detection.
      *
      * @param request - GetOssCheckStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5038,7 +5050,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Retrieves the OSS detection user status.
+     * Retrieves the user status for OSS detection.
      *
      * @param request - GetOssCheckStatusRequest
      *
@@ -7794,7 +7806,7 @@ class Green extends OpenApiClient
      * Saves the feature configuration.
      *
      * @remarks
-     * Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.
+     * Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.
      *
      * @param request - ModifyFeatureConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7862,7 +7874,7 @@ class Green extends OpenApiClient
      * Saves the feature configuration.
      *
      * @remarks
-     * Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.
+     * Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.
      *
      * @param request - ModifyFeatureConfigRequest
      *
@@ -8050,7 +8062,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Saves and publishes the application configuration.
+     * Saves and publishes the app configuration.
      *
      * @param request - PublishAppConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8113,7 +8125,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Saves and publishes the application configuration.
+     * Saves and publishes the app configuration.
      *
      * @param request - PublishAppConfigRequest
      *
@@ -8555,7 +8567,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Updates the scan status of an AI application.
+     * Updates the scan status of AI applications.
      *
      * @param request - UpdateAiAppScanStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8602,7 +8614,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Updates the scan status of an AI application.
+     * Updates the scan status of AI applications.
      *
      * @param request - UpdateAiAppScanStatusRequest
      *
