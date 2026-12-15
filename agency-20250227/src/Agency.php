@@ -29,6 +29,8 @@ use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerOrderListRequest;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerOrderListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerOrderListShrinkRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\OutboundQueryRecordListRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\OutboundQueryRecordListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\VisitDetailRequest;
 use AlibabaCloud\SDK\Agency\V20250227\Models\VisitDetailResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\VisitListRequest;
@@ -1057,6 +1059,117 @@ class Agency extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getSubPartnerOrderListWithOptions($request, $runtime);
+    }
+
+    /**
+     * 外呼-分页查询外呼记录列表.
+     *
+     * @param request - OutboundQueryRecordListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns OutboundQueryRecordListResponse
+     *
+     * @param OutboundQueryRecordListRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return OutboundQueryRecordListResponse
+     */
+    public function outboundQueryRecordListWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->callStatus) {
+            @$query['CallStatus'] = $request->callStatus;
+        }
+
+        if (null !== $request->callTimeEnd) {
+            @$query['CallTimeEnd'] = $request->callTimeEnd;
+        }
+
+        if (null !== $request->callTimeStart) {
+            @$query['CallTimeStart'] = $request->callTimeStart;
+        }
+
+        if (null !== $request->callerName) {
+            @$query['CallerName'] = $request->callerName;
+        }
+
+        if (null !== $request->customerName) {
+            @$query['CustomerName'] = $request->customerName;
+        }
+
+        if (null !== $request->language) {
+            @$query['Language'] = $request->language;
+        }
+
+        if (null !== $request->leadName) {
+            @$query['LeadName'] = $request->leadName;
+        }
+
+        if (null !== $request->pageNum) {
+            @$query['PageNum'] = $request->pageNum;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->phoneLast4) {
+            @$query['PhoneLast4'] = $request->phoneLast4;
+        }
+
+        if (null !== $request->sortField) {
+            @$query['SortField'] = $request->sortField;
+        }
+
+        if (null !== $request->sortOrder) {
+            @$query['SortOrder'] = $request->sortOrder;
+        }
+
+        $body = [];
+        if (null !== $request->viewPartnerUid) {
+            @$body['ViewPartnerUid'] = $request->viewPartnerUid;
+        }
+
+        if (null !== $request->viewRamUid) {
+            @$body['ViewRamUid'] = $request->viewRamUid;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'OutboundQueryRecordList',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return OutboundQueryRecordListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 外呼-分页查询外呼记录列表.
+     *
+     * @param request - OutboundQueryRecordListRequest
+     *
+     * @returns OutboundQueryRecordListResponse
+     *
+     * @param OutboundQueryRecordListRequest $request
+     *
+     * @return OutboundQueryRecordListResponse
+     */
+    public function outboundQueryRecordList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->outboundQueryRecordListWithOptions($request, $runtime);
     }
 
     /**
