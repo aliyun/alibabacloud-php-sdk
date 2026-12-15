@@ -11,6 +11,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $retryOf;
+
+    /**
+     * @var string
+     */
     public $status;
 
     /**
@@ -18,6 +23,7 @@ class data extends Model
      */
     public $taskId;
     protected $_name = [
+        'retryOf' => 'retryOf',
         'status' => 'status',
         'taskId' => 'taskId',
     ];
@@ -30,6 +36,10 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->retryOf) {
+            $res['retryOf'] = $this->retryOf;
+        }
+
         if (null !== $this->status) {
             $res['status'] = $this->status;
         }
@@ -49,6 +59,10 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['retryOf'])) {
+            $model->retryOf = $map['retryOf'];
+        }
+
         if (isset($map['status'])) {
             $model->status = $map['status'];
         }

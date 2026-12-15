@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateKnowledgeBaseRequest
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateKnowledgeBaseRequest\body\chunkConfiguration;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateKnowledgeBaseRequest\body\encryption;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateKnowledgeBaseRequest\body\metadataSchema;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateKnowledgeBaseRequest\body\searchConfiguration;
 
@@ -32,6 +33,11 @@ class body extends Model
     public $embeddingModel;
 
     /**
+     * @var encryption
+     */
+    public $encryption;
+
+    /**
      * @var metadataSchema[]
      */
     public $metadataSchema;
@@ -50,6 +56,7 @@ class body extends Model
         'description' => 'description',
         'embeddingDimension' => 'embeddingDimension',
         'embeddingModel' => 'embeddingModel',
+        'encryption' => 'encryption',
         'metadataSchema' => 'metadataSchema',
         'name' => 'name',
         'searchConfiguration' => 'searchConfiguration',
@@ -59,6 +66,9 @@ class body extends Model
     {
         if (null !== $this->chunkConfiguration) {
             $this->chunkConfiguration->validate();
+        }
+        if (null !== $this->encryption) {
+            $this->encryption->validate();
         }
         if (\is_array($this->metadataSchema)) {
             Model::validateArray($this->metadataSchema);
@@ -86,6 +96,10 @@ class body extends Model
 
         if (null !== $this->embeddingModel) {
             $res['embeddingModel'] = $this->embeddingModel;
+        }
+
+        if (null !== $this->encryption) {
+            $res['encryption'] = null !== $this->encryption ? $this->encryption->toArray($noStream) : $this->encryption;
         }
 
         if (null !== $this->metadataSchema) {
@@ -132,6 +146,10 @@ class body extends Model
 
         if (isset($map['embeddingModel'])) {
             $model->embeddingModel = $map['embeddingModel'];
+        }
+
+        if (isset($map['encryption'])) {
+            $model->encryption = encryption::fromMap($map['encryption']);
         }
 
         if (isset($map['metadataSchema'])) {

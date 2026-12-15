@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateMemoryStoreResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateMemoryStoreResponseBody\data\encryption;
 
 class data extends Model
 {
@@ -17,6 +18,11 @@ class data extends Model
      * @var string
      */
     public $description;
+
+    /**
+     * @var encryption
+     */
+    public $encryption;
 
     /**
      * @var int
@@ -60,6 +66,7 @@ class data extends Model
     protected $_name = [
         'createdAt' => 'createdAt',
         'description' => 'description',
+        'encryption' => 'encryption',
         'eventCount' => 'eventCount',
         'extractInstructions' => 'extractInstructions',
         'memoryCount' => 'memoryCount',
@@ -72,6 +79,9 @@ class data extends Model
 
     public function validate()
     {
+        if (null !== $this->encryption) {
+            $this->encryption->validate();
+        }
         parent::validate();
     }
 
@@ -84,6 +94,10 @@ class data extends Model
 
         if (null !== $this->description) {
             $res['description'] = $this->description;
+        }
+
+        if (null !== $this->encryption) {
+            $res['encryption'] = null !== $this->encryption ? $this->encryption->toArray($noStream) : $this->encryption;
         }
 
         if (null !== $this->eventCount) {
@@ -135,6 +149,10 @@ class data extends Model
 
         if (isset($map['description'])) {
             $model->description = $map['description'];
+        }
+
+        if (isset($map['encryption'])) {
+            $model->encryption = encryption::fromMap($map['encryption']);
         }
 
         if (isset($map['eventCount'])) {

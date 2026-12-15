@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\GetKnowledgeBaseResponseBo
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetKnowledgeBaseResponseBody\data\chunkConfiguration;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetKnowledgeBaseResponseBody\data\encryption;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetKnowledgeBaseResponseBody\data\lastError;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetKnowledgeBaseResponseBody\data\metadataSchema;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetKnowledgeBaseResponseBody\data\searchConfiguration;
@@ -36,6 +37,11 @@ class data extends Model
      * @var string
      */
     public $embeddingModel;
+
+    /**
+     * @var encryption
+     */
+    public $encryption;
 
     /**
      * @var string
@@ -92,6 +98,7 @@ class data extends Model
         'description' => 'description',
         'embeddingDimension' => 'embeddingDimension',
         'embeddingModel' => 'embeddingModel',
+        'encryption' => 'encryption',
         'knowledgeBaseId' => 'knowledgeBaseId',
         'lastError' => 'lastError',
         'metadataSchema' => 'metadataSchema',
@@ -108,6 +115,9 @@ class data extends Model
     {
         if (null !== $this->chunkConfiguration) {
             $this->chunkConfiguration->validate();
+        }
+        if (null !== $this->encryption) {
+            $this->encryption->validate();
         }
         if (null !== $this->lastError) {
             $this->lastError->validate();
@@ -142,6 +152,10 @@ class data extends Model
 
         if (null !== $this->embeddingModel) {
             $res['embeddingModel'] = $this->embeddingModel;
+        }
+
+        if (null !== $this->encryption) {
+            $res['encryption'] = null !== $this->encryption ? $this->encryption->toArray($noStream) : $this->encryption;
         }
 
         if (null !== $this->knowledgeBaseId) {
@@ -220,6 +234,10 @@ class data extends Model
 
         if (isset($map['embeddingModel'])) {
             $model->embeddingModel = $map['embeddingModel'];
+        }
+
+        if (isset($map['encryption'])) {
+            $model->encryption = encryption::fromMap($map['encryption']);
         }
 
         if (isset($map['knowledgeBaseId'])) {

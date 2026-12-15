@@ -15,6 +15,11 @@ class ListMemoryStoresResponseBody extends Model
     public $code;
 
     /**
+     * @var bool
+     */
+    public $customerManagedEncryptionAvailable;
+
+    /**
      * @var int
      */
     public $httpStatusCode;
@@ -55,6 +60,7 @@ class ListMemoryStoresResponseBody extends Model
     public $totalCount;
     protected $_name = [
         'code' => 'code',
+        'customerManagedEncryptionAvailable' => 'customerManagedEncryptionAvailable',
         'httpStatusCode' => 'httpStatusCode',
         'items' => 'items',
         'maxResults' => 'maxResults',
@@ -78,6 +84,10 @@ class ListMemoryStoresResponseBody extends Model
         $res = [];
         if (null !== $this->code) {
             $res['code'] = $this->code;
+        }
+
+        if (null !== $this->customerManagedEncryptionAvailable) {
+            $res['customerManagedEncryptionAvailable'] = $this->customerManagedEncryptionAvailable;
         }
 
         if (null !== $this->httpStatusCode) {
@@ -132,6 +142,10 @@ class ListMemoryStoresResponseBody extends Model
         $model = new self();
         if (isset($map['code'])) {
             $model->code = $map['code'];
+        }
+
+        if (isset($map['customerManagedEncryptionAvailable'])) {
+            $model->customerManagedEncryptionAvailable = $map['customerManagedEncryptionAvailable'];
         }
 
         if (isset($map['httpStatusCode'])) {

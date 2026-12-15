@@ -50,6 +50,11 @@ class items extends Model
     /**
      * @var string
      */
+    public $retryOf;
+
+    /**
+     * @var string
+     */
     public $startedAt;
 
     /**
@@ -79,6 +84,7 @@ class items extends Model
         'inputMessageCount' => 'inputMessageCount',
         'inputTokenCount' => 'inputTokenCount',
         'memories' => 'memories',
+        'retryOf' => 'retryOf',
         'startedAt' => 'startedAt',
         'status' => 'status',
         'strategyConfig' => 'strategyConfig',
@@ -146,6 +152,10 @@ class items extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->retryOf) {
+            $res['retryOf'] = $this->retryOf;
         }
 
         if (null !== $this->startedAt) {
@@ -219,6 +229,10 @@ class items extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['retryOf'])) {
+            $model->retryOf = $map['retryOf'];
         }
 
         if (isset($map['startedAt'])) {

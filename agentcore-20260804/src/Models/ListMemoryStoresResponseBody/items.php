@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\ListMemoryStoresResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListMemoryStoresResponseBody\items\encryption;
 
 class items extends Model
 {
@@ -17,6 +18,11 @@ class items extends Model
      * @var string
      */
     public $description;
+
+    /**
+     * @var encryption
+     */
+    public $encryption;
 
     /**
      * @var string
@@ -50,6 +56,7 @@ class items extends Model
     protected $_name = [
         'createdAt' => 'createdAt',
         'description' => 'description',
+        'encryption' => 'encryption',
         'extractInstructions' => 'extractInstructions',
         'memoryStoreId' => 'memoryStoreId',
         'memoryStoreName' => 'memoryStoreName',
@@ -60,6 +67,9 @@ class items extends Model
 
     public function validate()
     {
+        if (null !== $this->encryption) {
+            $this->encryption->validate();
+        }
         parent::validate();
     }
 
@@ -72,6 +82,10 @@ class items extends Model
 
         if (null !== $this->description) {
             $res['description'] = $this->description;
+        }
+
+        if (null !== $this->encryption) {
+            $res['encryption'] = null !== $this->encryption ? $this->encryption->toArray($noStream) : $this->encryption;
         }
 
         if (null !== $this->extractInstructions) {
@@ -115,6 +129,10 @@ class items extends Model
 
         if (isset($map['description'])) {
             $model->description = $map['description'];
+        }
+
+        if (isset($map['encryption'])) {
+            $model->encryption = encryption::fromMap($map['encryption']);
         }
 
         if (isset($map['extractInstructions'])) {
