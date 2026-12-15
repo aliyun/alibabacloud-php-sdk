@@ -45,6 +45,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\CreateDatasetRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateDatasetResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateDeliveryTaskRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateDeliveryTaskResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateDigitalEmployeeSkillRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateDigitalEmployeeSkillResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateEntityStoreRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateEntityStoreResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateIntegrationPolicyRequest;
@@ -57,6 +59,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\CreateMemoryStoreRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateMemoryStoreResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateNotifyPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateNotifyPolicyResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateNotifyStrategyRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateNotifyStrategyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateOncallScheduleRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateOncallScheduleResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreatePipelineRequest;
@@ -79,6 +83,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\CreateSubscriptionRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateSubscriptionResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateTicketRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateTicketResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateTransformerRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateTransformerResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateUmodelRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateUmodelResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteAddonReleaseRequest;
@@ -122,6 +128,10 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDatasetRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDatasetResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDeliveryTaskRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDeliveryTaskResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDigitalEmployeeRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDigitalEmployeeResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDigitalEmployeeSkillRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteDigitalEmployeeSkillResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEntityPortraitRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEntityPortraitResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEntityStoreRequest;
@@ -161,6 +171,10 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteServiceTaskRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteServiceTaskResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteSubscriptionRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteSubscriptionResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteThreadRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteThreadResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteTransformerRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteTransformerResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteUmodelCommonSchemaRefRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteUmodelCommonSchemaRefResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteUmodelDataRequest;
@@ -174,16 +188,26 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeMetricMetaListResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeMetricMetaListShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeRegionsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeRegionsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DisableAlertEventIntegrationPolicyRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DisableAlertEventIntegrationPolicyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DisableMaintainWindowRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DisableMaintainWindowResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DisableNotifyPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DisableNotifyPolicyResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DisableNotifyStrategyRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DisableNotifyStrategyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DisableSubscriptionRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DisableSubscriptionResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DisableTransformerRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DisableTransformerResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\EnableAlertEventIntegrationPolicyRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\EnableAlertEventIntegrationPolicyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\EnableMaintainWindowRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\EnableMaintainWindowResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\EnableNotifyPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\EnableNotifyPolicyResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\EnableNotifyStrategyRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\EnableNotifyStrategyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\EnableSubscriptionRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\EnableSubscriptionResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\EnsureSharedPrometheusInstanceRequest;
@@ -202,6 +226,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\GetAggTaskGroupRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetAggTaskGroupResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetAlertActionRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetAlertActionResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetAlertEventIntegrationPolicyRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetAlertEventIntegrationPolicyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetBizTraceRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetBizTraceResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetCloudResourceDataRequest;
@@ -252,6 +278,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\GetMemoryStoreRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetMemoryStoreResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetNotifyPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetNotifyPolicyResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetNotifyStrategyRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetNotifyStrategyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetOncallScheduleRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetOncallScheduleResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetPipelineRequest;
@@ -333,6 +361,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListDeliveryTasksResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListDeliveryTasksShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListDigitalEmployeeSkillsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListDigitalEmployeeSkillsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListDigitalEmployeeSkillVersionsRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListDigitalEmployeeSkillVersionsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListEventLabelCacheKeysRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListEventLabelCacheKeysResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListEventLabelCacheValuesRequest;
@@ -428,6 +458,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\RenderAlertMetricResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\RenderAlertMetricShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ResendVerifyActivateRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ResendVerifyActivateResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ResolveIncidentRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ResolveIncidentResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\SearchContextRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\SearchContextResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\SearchMemoriesRequest;
@@ -445,6 +477,10 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAggTaskGroupStatusRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAggTaskGroupStatusResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertActionRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertActionResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertEventIntegrationPolicyRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertEventIntegrationPolicyResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertEventIntegrationPolicyTokenRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertEventIntegrationPolicyTokenResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertNotifyTemplateRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertNotifyTemplateResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRobotRequest;
@@ -467,6 +503,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateDatasetRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateDatasetResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateDeliveryTaskRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateDeliveryTaskResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateDigitalEmployeeSkillRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateDigitalEmployeeSkillResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateIntegrationPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateIntegrationPolicyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateMaintainWindowRequest;
@@ -497,6 +535,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateServiceRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateServiceResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateSubscriptionRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateSubscriptionResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateTransformerRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateTransformerResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateUmodelRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateUmodelResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpsertUmodelCommonSchemaRefRequest;
@@ -2357,6 +2397,95 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Creates a skill.
+     *
+     * @remarks
+     * Creates a skill.
+     *
+     * @param request - CreateDigitalEmployeeSkillRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateDigitalEmployeeSkillResponse
+     *
+     * @param string                            $name
+     * @param CreateDigitalEmployeeSkillRequest $request
+     * @param string[]                          $headers
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return CreateDigitalEmployeeSkillResponse
+     */
+    public function createDigitalEmployeeSkillWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->enable) {
+            @$body['enable'] = $request->enable;
+        }
+
+        if (null !== $request->files) {
+            @$body['files'] = $request->files;
+        }
+
+        if (null !== $request->remark) {
+            @$body['remark'] = $request->remark;
+        }
+
+        if (null !== $request->skillName) {
+            @$body['skillName'] = $request->skillName;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateDigitalEmployeeSkill',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/skill',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateDigitalEmployeeSkillResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a skill.
+     *
+     * @remarks
+     * Creates a skill.
+     *
+     * @param request - CreateDigitalEmployeeSkillRequest
+     *
+     * @returns CreateDigitalEmployeeSkillResponse
+     *
+     * @param string                            $name
+     * @param CreateDigitalEmployeeSkillRequest $request
+     *
+     * @return CreateDigitalEmployeeSkillResponse
+     */
+    public function createDigitalEmployeeSkill($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createDigitalEmployeeSkillWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
      * Creates storage for EntityStore.
      *
      * @param request - CreateEntityStoreRequest
@@ -2818,6 +2947,68 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->createNotifyPolicyWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a notification policy.
+     *
+     * @param request - CreateNotifyStrategyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateNotifyStrategyResponse
+     *
+     * @param CreateNotifyStrategyRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return CreateNotifyStrategyResponse
+     */
+    public function createNotifyStrategyWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($request->body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateNotifyStrategy',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/notifyStrategies',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateNotifyStrategyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a notification policy.
+     *
+     * @param request - CreateNotifyStrategyRequest
+     *
+     * @returns CreateNotifyStrategyResponse
+     *
+     * @param CreateNotifyStrategyRequest $request
+     *
+     * @return CreateNotifyStrategyResponse
+     */
+    public function createNotifyStrategy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createNotifyStrategyWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3730,6 +3921,68 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->createTicketWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Creates an event processing flow.
+     *
+     * @param request - CreateTransformerRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateTransformerResponse
+     *
+     * @param CreateTransformerRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return CreateTransformerResponse
+     */
+    public function createTransformerWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($request->body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateTransformer',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/transformers',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateTransformerResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an event processing flow.
+     *
+     * @param request - CreateTransformerRequest
+     *
+     * @returns CreateTransformerResponse
+     *
+     * @param CreateTransformerRequest $request
+     *
+     * @return CreateTransformerResponse
+     */
+    public function createTransformer($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createTransformerWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -4952,6 +5205,134 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->deleteDeliveryTaskWithOptions($taskId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes a digital employee.
+     *
+     * @remarks
+     * Deletes a digital employee.
+     *
+     * @param request - DeleteDigitalEmployeeRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteDigitalEmployeeResponse
+     *
+     * @param string                       $name
+     * @param DeleteDigitalEmployeeRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return DeleteDigitalEmployeeResponse
+     */
+    public function deleteDigitalEmployeeWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteDigitalEmployee',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digital-employee/' . Url::percentEncode($name) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteDigitalEmployeeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a digital employee.
+     *
+     * @remarks
+     * Deletes a digital employee.
+     *
+     * @param request - DeleteDigitalEmployeeRequest
+     *
+     * @returns DeleteDigitalEmployeeResponse
+     *
+     * @param string                       $name
+     * @param DeleteDigitalEmployeeRequest $request
+     *
+     * @return DeleteDigitalEmployeeResponse
+     */
+    public function deleteDigitalEmployee($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteDigitalEmployeeWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes a skill.
+     *
+     * @remarks
+     * Deletes a skill.
+     *
+     * @param request - DeleteDigitalEmployeeSkillRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteDigitalEmployeeSkillResponse
+     *
+     * @param string                            $name
+     * @param string                            $skillName
+     * @param DeleteDigitalEmployeeSkillRequest $request
+     * @param string[]                          $headers
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return DeleteDigitalEmployeeSkillResponse
+     */
+    public function deleteDigitalEmployeeSkillWithOptions($name, $skillName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteDigitalEmployeeSkill',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/skill/' . Url::percentEncode($skillName) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteDigitalEmployeeSkillResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a skill.
+     *
+     * @remarks
+     * Deletes a skill.
+     *
+     * @param request - DeleteDigitalEmployeeSkillRequest
+     *
+     * @returns DeleteDigitalEmployeeSkillResponse
+     *
+     * @param string                            $name
+     * @param string                            $skillName
+     * @param DeleteDigitalEmployeeSkillRequest $request
+     *
+     * @return DeleteDigitalEmployeeSkillResponse
+     */
+    public function deleteDigitalEmployeeSkill($name, $skillName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteDigitalEmployeeSkillWithOptions($name, $skillName, $request, $headers, $runtime);
     }
 
     /**
@@ -6208,6 +6589,140 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Deletes a session.
+     *
+     * @remarks
+     * Deletes a session.
+     *
+     * @param request - DeleteThreadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteThreadResponse
+     *
+     * @param string              $name
+     * @param string              $threadId
+     * @param DeleteThreadRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return DeleteThreadResponse
+     */
+    public function deleteThreadWithOptions($name, $threadId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteThread',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/thread/' . Url::percentEncode($threadId) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteThreadResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a session.
+     *
+     * @remarks
+     * Deletes a session.
+     *
+     * @param request - DeleteThreadRequest
+     *
+     * @returns DeleteThreadResponse
+     *
+     * @param string              $name
+     * @param string              $threadId
+     * @param DeleteThreadRequest $request
+     *
+     * @return DeleteThreadResponse
+     */
+    public function deleteThread($name, $threadId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteThreadWithOptions($name, $threadId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes an event processing flow.
+     *
+     * @remarks
+     * Deletes an event processing flow by ID.
+     *
+     * @param request - DeleteTransformerRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteTransformerResponse
+     *
+     * @param string                   $transformerId
+     * @param DeleteTransformerRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return DeleteTransformerResponse
+     */
+    public function deleteTransformerWithOptions($transformerId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteTransformer',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/transformers/' . Url::percentEncode($transformerId) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteTransformerResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes an event processing flow.
+     *
+     * @remarks
+     * Deletes an event processing flow by ID.
+     *
+     * @param request - DeleteTransformerRequest
+     *
+     * @returns DeleteTransformerResponse
+     *
+     * @param string                   $transformerId
+     * @param DeleteTransformerRequest $request
+     *
+     * @return DeleteTransformerResponse
+     */
+    public function deleteTransformer($transformerId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteTransformerWithOptions($transformerId, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes a Umodel configuration.
      *
      * @remarks
@@ -6638,6 +7153,75 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Pauses an integration.
+     *
+     * @remarks
+     * Pauses the integration feature based on the specified integration UUID.
+     *
+     * @param request - DisableAlertEventIntegrationPolicyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DisableAlertEventIntegrationPolicyResponse
+     *
+     * @param string                                    $alertEventIntegrationPolicyId
+     * @param DisableAlertEventIntegrationPolicyRequest $request
+     * @param string[]                                  $headers
+     * @param RuntimeOptions                            $runtime
+     *
+     * @return DisableAlertEventIntegrationPolicyResponse
+     */
+    public function disableAlertEventIntegrationPolicyWithOptions($alertEventIntegrationPolicyId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DisableAlertEventIntegrationPolicy',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertEventIntegrationPolicies/' . Url::percentEncode($alertEventIntegrationPolicyId) . '/disable',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DisableAlertEventIntegrationPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Pauses an integration.
+     *
+     * @remarks
+     * Pauses the integration feature based on the specified integration UUID.
+     *
+     * @param request - DisableAlertEventIntegrationPolicyRequest
+     *
+     * @returns DisableAlertEventIntegrationPolicyResponse
+     *
+     * @param string                                    $alertEventIntegrationPolicyId
+     * @param DisableAlertEventIntegrationPolicyRequest $request
+     *
+     * @return DisableAlertEventIntegrationPolicyResponse
+     */
+    public function disableAlertEventIntegrationPolicy($alertEventIntegrationPolicyId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->disableAlertEventIntegrationPolicyWithOptions($alertEventIntegrationPolicyId, $request, $headers, $runtime);
+    }
+
+    /**
      * Pauses a silence policy.
      *
      * @remarks
@@ -6776,6 +7360,69 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Pauses a notification policy.
+     *
+     * @param request - DisableNotifyStrategyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DisableNotifyStrategyResponse
+     *
+     * @param string                       $notifyStrategyId
+     * @param DisableNotifyStrategyRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return DisableNotifyStrategyResponse
+     */
+    public function disableNotifyStrategyWithOptions($notifyStrategyId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DisableNotifyStrategy',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/notifyStrategies/' . Url::percentEncode($notifyStrategyId) . '/disable',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DisableNotifyStrategyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Pauses a notification policy.
+     *
+     * @param request - DisableNotifyStrategyRequest
+     *
+     * @returns DisableNotifyStrategyResponse
+     *
+     * @param string                       $notifyStrategyId
+     * @param DisableNotifyStrategyRequest $request
+     *
+     * @return DisableNotifyStrategyResponse
+     */
+    public function disableNotifyStrategy($notifyStrategyId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->disableNotifyStrategyWithOptions($notifyStrategyId, $request, $headers, $runtime);
+    }
+
+    /**
      * Disables a subscription.
      *
      * @param request - DisableSubscriptionRequest
@@ -6836,6 +7483,138 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->disableSubscriptionWithOptions($subscriptionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Disables an event processing flow.
+     *
+     * @param request - DisableTransformerRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DisableTransformerResponse
+     *
+     * @param string                    $transformerId
+     * @param DisableTransformerRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return DisableTransformerResponse
+     */
+    public function disableTransformerWithOptions($transformerId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DisableTransformer',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/transformers/' . Url::percentEncode($transformerId) . '/disable',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DisableTransformerResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Disables an event processing flow.
+     *
+     * @param request - DisableTransformerRequest
+     *
+     * @returns DisableTransformerResponse
+     *
+     * @param string                    $transformerId
+     * @param DisableTransformerRequest $request
+     *
+     * @return DisableTransformerResponse
+     */
+    public function disableTransformer($transformerId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->disableTransformerWithOptions($transformerId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Starts the integration.
+     *
+     * @remarks
+     * Starts an integration based on the specified ID.
+     *
+     * @param request - EnableAlertEventIntegrationPolicyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns EnableAlertEventIntegrationPolicyResponse
+     *
+     * @param string                                   $alertEventIntegrationPolicyId
+     * @param EnableAlertEventIntegrationPolicyRequest $request
+     * @param string[]                                 $headers
+     * @param RuntimeOptions                           $runtime
+     *
+     * @return EnableAlertEventIntegrationPolicyResponse
+     */
+    public function enableAlertEventIntegrationPolicyWithOptions($alertEventIntegrationPolicyId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'EnableAlertEventIntegrationPolicy',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertEventIntegrationPolicies/' . Url::percentEncode($alertEventIntegrationPolicyId) . '/enable',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return EnableAlertEventIntegrationPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Starts the integration.
+     *
+     * @remarks
+     * Starts an integration based on the specified ID.
+     *
+     * @param request - EnableAlertEventIntegrationPolicyRequest
+     *
+     * @returns EnableAlertEventIntegrationPolicyResponse
+     *
+     * @param string                                   $alertEventIntegrationPolicyId
+     * @param EnableAlertEventIntegrationPolicyRequest $request
+     *
+     * @return EnableAlertEventIntegrationPolicyResponse
+     */
+    public function enableAlertEventIntegrationPolicy($alertEventIntegrationPolicyId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->enableAlertEventIntegrationPolicyWithOptions($alertEventIntegrationPolicyId, $request, $headers, $runtime);
     }
 
     /**
@@ -6974,6 +7753,69 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->enableNotifyPolicyWithOptions($uuid, $request, $headers, $runtime);
+    }
+
+    /**
+     * Enables a notification policy.
+     *
+     * @param request - EnableNotifyStrategyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns EnableNotifyStrategyResponse
+     *
+     * @param string                      $notifyStrategyId
+     * @param EnableNotifyStrategyRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return EnableNotifyStrategyResponse
+     */
+    public function enableNotifyStrategyWithOptions($notifyStrategyId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'EnableNotifyStrategy',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/notifyStrategies/' . Url::percentEncode($notifyStrategyId) . '/enable',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return EnableNotifyStrategyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Enables a notification policy.
+     *
+     * @param request - EnableNotifyStrategyRequest
+     *
+     * @returns EnableNotifyStrategyResponse
+     *
+     * @param string                      $notifyStrategyId
+     * @param EnableNotifyStrategyRequest $request
+     *
+     * @return EnableNotifyStrategyResponse
+     */
+    public function enableNotifyStrategy($notifyStrategyId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->enableNotifyStrategyWithOptions($notifyStrategyId, $request, $headers, $runtime);
     }
 
     /**
@@ -7589,6 +8431,75 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->getAlertActionWithOptions($alertActionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves an integration.
+     *
+     * @remarks
+     * Retrieves an integration based on the specified ID.
+     *
+     * @param request - GetAlertEventIntegrationPolicyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAlertEventIntegrationPolicyResponse
+     *
+     * @param string                                $alertEventIntegrationPolicyId
+     * @param GetAlertEventIntegrationPolicyRequest $request
+     * @param string[]                              $headers
+     * @param RuntimeOptions                        $runtime
+     *
+     * @return GetAlertEventIntegrationPolicyResponse
+     */
+    public function getAlertEventIntegrationPolicyWithOptions($alertEventIntegrationPolicyId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAlertEventIntegrationPolicy',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertEventIntegrationPolicies/' . Url::percentEncode($alertEventIntegrationPolicyId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAlertEventIntegrationPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves an integration.
+     *
+     * @remarks
+     * Retrieves an integration based on the specified ID.
+     *
+     * @param request - GetAlertEventIntegrationPolicyRequest
+     *
+     * @returns GetAlertEventIntegrationPolicyResponse
+     *
+     * @param string                                $alertEventIntegrationPolicyId
+     * @param GetAlertEventIntegrationPolicyRequest $request
+     *
+     * @return GetAlertEventIntegrationPolicyResponse
+     */
+    public function getAlertEventIntegrationPolicy($alertEventIntegrationPolicyId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getAlertEventIntegrationPolicyWithOptions($alertEventIntegrationPolicyId, $request, $headers, $runtime);
     }
 
     /**
@@ -9292,6 +10203,69 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->getNotifyPolicyWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the notification policy.
+     *
+     * @param request - GetNotifyStrategyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetNotifyStrategyResponse
+     *
+     * @param string                   $notifyStrategyId
+     * @param GetNotifyStrategyRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetNotifyStrategyResponse
+     */
+    public function getNotifyStrategyWithOptions($notifyStrategyId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetNotifyStrategy',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/notifyStrategies/' . Url::percentEncode($notifyStrategyId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetNotifyStrategyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the notification policy.
+     *
+     * @param request - GetNotifyStrategyRequest
+     *
+     * @returns GetNotifyStrategyResponse
+     *
+     * @param string                   $notifyStrategyId
+     * @param GetNotifyStrategyRequest $request
+     *
+     * @return GetNotifyStrategyResponse
+     */
+    public function getNotifyStrategy($notifyStrategyId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getNotifyStrategyWithOptions($notifyStrategyId, $request, $headers, $runtime);
     }
 
     /**
@@ -12061,6 +13035,71 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->listDeliveryTasksWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Lists skill versions.
+     *
+     * @remarks
+     * Lists historical skill versions.
+     *
+     * @param request - ListDigitalEmployeeSkillVersionsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDigitalEmployeeSkillVersionsResponse
+     *
+     * @param string                                  $name
+     * @param string                                  $skillName
+     * @param ListDigitalEmployeeSkillVersionsRequest $request
+     * @param string[]                                $headers
+     * @param RuntimeOptions                          $runtime
+     *
+     * @return ListDigitalEmployeeSkillVersionsResponse
+     */
+    public function listDigitalEmployeeSkillVersionsWithOptions($name, $skillName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'ListDigitalEmployeeSkillVersions',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/skill/' . Url::percentEncode($skillName) . '/versions',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDigitalEmployeeSkillVersionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists skill versions.
+     *
+     * @remarks
+     * Lists historical skill versions.
+     *
+     * @param request - ListDigitalEmployeeSkillVersionsRequest
+     *
+     * @returns ListDigitalEmployeeSkillVersionsResponse
+     *
+     * @param string                                  $name
+     * @param string                                  $skillName
+     * @param ListDigitalEmployeeSkillVersionsRequest $request
+     *
+     * @return ListDigitalEmployeeSkillVersionsResponse
+     */
+    public function listDigitalEmployeeSkillVersions($name, $skillName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listDigitalEmployeeSkillVersionsWithOptions($name, $skillName, $request, $headers, $runtime);
     }
 
     /**
@@ -15757,6 +16796,93 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Resolves an incident.
+     *
+     * @remarks
+     * Resolves a specified incident and marks it as resolved.
+     *
+     * @param request - ResolveIncidentRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ResolveIncidentResponse
+     *
+     * @param string                 $uuid
+     * @param ResolveIncidentRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return ResolveIncidentResponse
+     */
+    public function resolveIncidentWithOptions($uuid, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $body = [];
+        if (null !== $request->operatorContactId) {
+            @$body['operatorContactId'] = $request->operatorContactId;
+        }
+
+        if (null !== $request->operatorName) {
+            @$body['operatorName'] = $request->operatorName;
+        }
+
+        if (null !== $request->rootCauseCategory) {
+            @$body['rootCauseCategory'] = $request->rootCauseCategory;
+        }
+
+        if (null !== $request->solution) {
+            @$body['solution'] = $request->solution;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ResolveIncident',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/incident/pop/' . Url::percentEncode($uuid) . '/resolve',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ResolveIncidentResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Resolves an incident.
+     *
+     * @remarks
+     * Resolves a specified incident and marks it as resolved.
+     *
+     * @param request - ResolveIncidentRequest
+     *
+     * @returns ResolveIncidentResponse
+     *
+     * @param string                 $uuid
+     * @param ResolveIncidentRequest $request
+     *
+     * @return ResolveIncidentResponse
+     */
+    public function resolveIncident($uuid, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->resolveIncidentWithOptions($uuid, $request, $headers, $runtime);
+    }
+
+    /**
      * Searches the context.
      *
      * @param request - SearchContextRequest
@@ -16470,6 +17596,145 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->updateAlertActionWithOptions($alertActionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates the integration.
+     *
+     * @remarks
+     * Updates the integration configuration.
+     *
+     * @param request - UpdateAlertEventIntegrationPolicyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateAlertEventIntegrationPolicyResponse
+     *
+     * @param string                                   $alertEventIntegrationPolicyId
+     * @param UpdateAlertEventIntegrationPolicyRequest $request
+     * @param string[]                                 $headers
+     * @param RuntimeOptions                           $runtime
+     *
+     * @return UpdateAlertEventIntegrationPolicyResponse
+     */
+    public function updateAlertEventIntegrationPolicyWithOptions($alertEventIntegrationPolicyId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($request->body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateAlertEventIntegrationPolicy',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertEventIntegrationPolicies/' . Url::percentEncode($alertEventIntegrationPolicyId) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateAlertEventIntegrationPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the integration.
+     *
+     * @remarks
+     * Updates the integration configuration.
+     *
+     * @param request - UpdateAlertEventIntegrationPolicyRequest
+     *
+     * @returns UpdateAlertEventIntegrationPolicyResponse
+     *
+     * @param string                                   $alertEventIntegrationPolicyId
+     * @param UpdateAlertEventIntegrationPolicyRequest $request
+     *
+     * @return UpdateAlertEventIntegrationPolicyResponse
+     */
+    public function updateAlertEventIntegrationPolicy($alertEventIntegrationPolicyId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateAlertEventIntegrationPolicyWithOptions($alertEventIntegrationPolicyId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates the integration key.
+     *
+     * @remarks
+     * Updates the integration key.
+     *
+     * @param request - UpdateAlertEventIntegrationPolicyTokenRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateAlertEventIntegrationPolicyTokenResponse
+     *
+     * @param string                                        $alertEventIntegrationPolicyId
+     * @param UpdateAlertEventIntegrationPolicyTokenRequest $request
+     * @param string[]                                      $headers
+     * @param RuntimeOptions                                $runtime
+     *
+     * @return UpdateAlertEventIntegrationPolicyTokenResponse
+     */
+    public function updateAlertEventIntegrationPolicyTokenWithOptions($alertEventIntegrationPolicyId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateAlertEventIntegrationPolicyToken',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertEventIntegrationPolicies/' . Url::percentEncode($alertEventIntegrationPolicyId) . '/updateToken',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateAlertEventIntegrationPolicyTokenResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the integration key.
+     *
+     * @remarks
+     * Updates the integration key.
+     *
+     * @param request - UpdateAlertEventIntegrationPolicyTokenRequest
+     *
+     * @returns UpdateAlertEventIntegrationPolicyTokenResponse
+     *
+     * @param string                                        $alertEventIntegrationPolicyId
+     * @param UpdateAlertEventIntegrationPolicyTokenRequest $request
+     *
+     * @return UpdateAlertEventIntegrationPolicyTokenResponse
+     */
+    public function updateAlertEventIntegrationPolicyToken($alertEventIntegrationPolicyId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateAlertEventIntegrationPolicyTokenWithOptions($alertEventIntegrationPolicyId, $request, $headers, $runtime);
     }
 
     /**
@@ -17351,6 +18616,93 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->updateDeliveryTaskWithOptions($taskId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates a skill.
+     *
+     * @remarks
+     * Updates a skill.
+     *
+     * @param request - UpdateDigitalEmployeeSkillRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateDigitalEmployeeSkillResponse
+     *
+     * @param string                            $name
+     * @param string                            $skillName
+     * @param UpdateDigitalEmployeeSkillRequest $request
+     * @param string[]                          $headers
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return UpdateDigitalEmployeeSkillResponse
+     */
+    public function updateDigitalEmployeeSkillWithOptions($name, $skillName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->enable) {
+            @$body['enable'] = $request->enable;
+        }
+
+        if (null !== $request->files) {
+            @$body['files'] = $request->files;
+        }
+
+        if (null !== $request->remark) {
+            @$body['remark'] = $request->remark;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateDigitalEmployeeSkill',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/skill/' . Url::percentEncode($skillName) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateDigitalEmployeeSkillResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates a skill.
+     *
+     * @remarks
+     * Updates a skill.
+     *
+     * @param request - UpdateDigitalEmployeeSkillRequest
+     *
+     * @returns UpdateDigitalEmployeeSkillResponse
+     *
+     * @param string                            $name
+     * @param string                            $skillName
+     * @param UpdateDigitalEmployeeSkillRequest $request
+     *
+     * @return UpdateDigitalEmployeeSkillResponse
+     */
+    public function updateDigitalEmployeeSkill($name, $skillName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateDigitalEmployeeSkillWithOptions($name, $skillName, $request, $headers, $runtime);
     }
 
     /**
@@ -18538,6 +19890,70 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->updateSubscriptionWithOptions($subscriptionId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates an event processing flow.
+     *
+     * @param request - UpdateTransformerRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateTransformerResponse
+     *
+     * @param string                   $transformerId
+     * @param UpdateTransformerRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return UpdateTransformerResponse
+     */
+    public function updateTransformerWithOptions($transformerId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($request->body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateTransformer',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/transformers/' . Url::percentEncode($transformerId) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateTransformerResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates an event processing flow.
+     *
+     * @param request - UpdateTransformerRequest
+     *
+     * @returns UpdateTransformerResponse
+     *
+     * @param string                   $transformerId
+     * @param UpdateTransformerRequest $request
+     *
+     * @return UpdateTransformerResponse
+     */
+    public function updateTransformer($transformerId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateTransformerWithOptions($transformerId, $request, $headers, $runtime);
     }
 
     /**
