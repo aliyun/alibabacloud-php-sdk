@@ -18,9 +18,15 @@ class ListRayClusterResponseBody extends Model
      * @var string
      */
     public $requestId;
+
+    /**
+     * @var int
+     */
+    public $totalCount;
     protected $_name = [
         'rayClusters' => 'rayClusters',
         'requestId' => 'requestId',
+        'totalCount' => 'totalCount',
     ];
 
     public function validate()
@@ -49,6 +55,10 @@ class ListRayClusterResponseBody extends Model
             $res['requestId'] = $this->requestId;
         }
 
+        if (null !== $this->totalCount) {
+            $res['totalCount'] = $this->totalCount;
+        }
+
         return $res;
     }
 
@@ -73,6 +83,10 @@ class ListRayClusterResponseBody extends Model
 
         if (isset($map['requestId'])) {
             $model->requestId = $map['requestId'];
+        }
+
+        if (isset($map['totalCount'])) {
+            $model->totalCount = $map['totalCount'];
         }
 
         return $model;
