@@ -11,6 +11,8 @@ use AlibabaCloud\SDK\AnyTrans\V20250707\Models\BatchTranslateForHtmlShrinkReques
 use AlibabaCloud\SDK\AnyTrans\V20250707\Models\BatchTranslateRequest;
 use AlibabaCloud\SDK\AnyTrans\V20250707\Models\BatchTranslateResponse;
 use AlibabaCloud\SDK\AnyTrans\V20250707\Models\BatchTranslateShrinkRequest;
+use AlibabaCloud\SDK\AnyTrans\V20250707\Models\CacheTranslateRequest;
+use AlibabaCloud\SDK\AnyTrans\V20250707\Models\CacheTranslateResponse;
 use AlibabaCloud\SDK\AnyTrans\V20250707\Models\GetDocTranslateTaskRequest;
 use AlibabaCloud\SDK\AnyTrans\V20250707\Models\GetDocTranslateTaskResponse;
 use AlibabaCloud\SDK\AnyTrans\V20250707\Models\GetHtmlTranslateTaskRequest;
@@ -42,6 +44,7 @@ use AlibabaCloud\SDK\AnyTrans\V20250707\Models\TextTranslateResponse;
 use AlibabaCloud\SDK\AnyTrans\V20250707\Models\TextTranslateShrinkRequest;
 use AlibabaCloud\SDK\AnyTrans\V20250707\Models\UsageQueryRequest;
 use AlibabaCloud\SDK\AnyTrans\V20250707\Models\UsageQueryResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -52,10 +55,10 @@ class AnyTrans extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'AnyTrans';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
-        $this->_endpointMap = [
-            'cn-beijing' => 'anytrans.cn-beijing.aliyuncs.com',
-        ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('anytrans', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
     }
@@ -85,7 +88,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Tongyi Multimodal Translation: Batch Translation.
+     * Translates text in batches by using the Qwen multimodal translation model.
      *
      * @param tmpReq - BatchTranslateRequest
      * @param headers - map
@@ -165,7 +168,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Tongyi Multimodal Translation: Batch Translation.
+     * Translates text in batches by using the Qwen multimodal translation model.
      *
      * @param request - BatchTranslateRequest
      *
@@ -280,6 +283,87 @@ class AnyTrans extends OpenApiClient
         $headers = [];
 
         return $this->batchTranslateForHtmlWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 翻译结果缓存.
+     *
+     * @param request - CacheTranslateRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CacheTranslateResponse
+     *
+     * @param CacheTranslateRequest $request
+     * @param string[]              $headers
+     * @param RuntimeOptions        $runtime
+     *
+     * @return CacheTranslateResponse
+     */
+    public function cacheTranslateWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->model) {
+            @$body['model'] = $request->model;
+        }
+
+        if (null !== $request->operation) {
+            @$body['operation'] = $request->operation;
+        }
+
+        if (null !== $request->srcText) {
+            @$body['srcText'] = $request->srcText;
+        }
+
+        if (null !== $request->tgtLang) {
+            @$body['tgtLang'] = $request->tgtLang;
+        }
+
+        if (null !== $request->tgtText) {
+            @$body['tgtText'] = $request->tgtText;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$body['workspaceId'] = $request->workspaceId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CacheTranslate',
+            'version' => '2025-07-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/pop/anytrans/translate/cache',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CacheTranslateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 翻译结果缓存.
+     *
+     * @param request - CacheTranslateRequest
+     *
+     * @returns CacheTranslateResponse
+     *
+     * @param CacheTranslateRequest $request
+     *
+     * @return CacheTranslateResponse
+     */
+    public function cacheTranslate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->cacheTranslateWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -549,7 +633,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Submit a document translation task to Tongyi Multimodal Translation.
+     * Submits a document translation task.
      *
      * @param tmpReq - SubmitDocTranslateTaskRequest
      * @param headers - map
@@ -621,7 +705,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Submit a document translation task to Tongyi Multimodal Translation.
+     * Submits a document translation task.
      *
      * @param request - SubmitDocTranslateTaskRequest
      *
@@ -826,7 +910,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Submitting a long text translation task using Translate Multimodal.
+     * Submits a long text translation task.
      *
      * @param tmpReq - SubmitLongTextTranslateTaskRequest
      * @param headers - map
@@ -898,7 +982,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Submitting a long text translation task using Translate Multimodal.
+     * Submits a long text translation task.
      *
      * @param request - SubmitLongTextTranslateTaskRequest
      *
@@ -917,7 +1001,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Editing the Tongyi Multimodal Translation termbase.
+     * Edits the glossary for Tongyi multimodal translation.
      *
      * @param tmpReq - TermEditRequest
      * @param headers - map
@@ -985,7 +1069,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Editing the Tongyi Multimodal Translation termbase.
+     * Edits the glossary for Tongyi multimodal translation.
      *
      * @param request - TermEditRequest
      *
@@ -1004,7 +1088,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Queries the Tongyi Multimodal Translation termbase for intervention terms.
+     * Queries the glossary for Tongyi multimodal translation.
      *
      * @param tmpReq - TermQueryRequest
      * @param headers - map
@@ -1072,7 +1156,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Queries the Tongyi Multimodal Translation termbase for intervention terms.
+     * Queries the glossary for Tongyi multimodal translation.
      *
      * @param request - TermQueryRequest
      *
@@ -1091,7 +1175,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Tongyi Multimodal Translation: Text Translation.
+     * Translates text by using the Tongyi multimodal translation model.
      *
      * @param tmpReq - TextTranslateRequest
      * @param headers - map
@@ -1163,7 +1247,7 @@ class AnyTrans extends OpenApiClient
     }
 
     /**
-     * Tongyi Multimodal Translation: Text Translation.
+     * Translates text by using the Tongyi multimodal translation model.
      *
      * @param request - TextTranslateRequest
      *
