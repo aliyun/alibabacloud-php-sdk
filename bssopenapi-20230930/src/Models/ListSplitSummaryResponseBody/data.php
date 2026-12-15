@@ -26,6 +26,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $amountAfterSubscriptionDeduction;
+
+    /**
+     * @var string
+     */
     public $billingDate;
 
     /**
@@ -251,11 +256,17 @@ class data extends Model
     /**
      * @var string
      */
+    public $subscriptionDeductGrossAmount;
+
+    /**
+     * @var string
+     */
     public $zone;
     protected $_name = [
         'amountAfterCouponDeduction' => 'AmountAfterCouponDeduction',
         'amountAfterPromotionDeduction' => 'AmountAfterPromotionDeduction',
         'amountAfterSavingPlanDeduction' => 'AmountAfterSavingPlanDeduction',
+        'amountAfterSubscriptionDeduction' => 'AmountAfterSubscriptionDeduction',
         'billingDate' => 'BillingDate',
         'billingItemCode' => 'BillingItemCode',
         'billingItemName' => 'BillingItemName',
@@ -301,6 +312,7 @@ class data extends Model
         'serviceEntity' => 'ServiceEntity',
         'splitItemId' => 'SplitItemId',
         'splitItemName' => 'SplitItemName',
+        'subscriptionDeductGrossAmount' => 'SubscriptionDeductGrossAmount',
         'zone' => 'Zone',
     ];
 
@@ -322,6 +334,10 @@ class data extends Model
 
         if (null !== $this->amountAfterSavingPlanDeduction) {
             $res['AmountAfterSavingPlanDeduction'] = $this->amountAfterSavingPlanDeduction;
+        }
+
+        if (null !== $this->amountAfterSubscriptionDeduction) {
+            $res['AmountAfterSubscriptionDeduction'] = $this->amountAfterSubscriptionDeduction;
         }
 
         if (null !== $this->billingDate) {
@@ -504,6 +520,10 @@ class data extends Model
             $res['SplitItemName'] = $this->splitItemName;
         }
 
+        if (null !== $this->subscriptionDeductGrossAmount) {
+            $res['SubscriptionDeductGrossAmount'] = $this->subscriptionDeductGrossAmount;
+        }
+
         if (null !== $this->zone) {
             $res['Zone'] = $this->zone;
         }
@@ -529,6 +549,10 @@ class data extends Model
 
         if (isset($map['AmountAfterSavingPlanDeduction'])) {
             $model->amountAfterSavingPlanDeduction = $map['AmountAfterSavingPlanDeduction'];
+        }
+
+        if (isset($map['AmountAfterSubscriptionDeduction'])) {
+            $model->amountAfterSubscriptionDeduction = $map['AmountAfterSubscriptionDeduction'];
         }
 
         if (isset($map['BillingDate'])) {
@@ -709,6 +733,10 @@ class data extends Model
 
         if (isset($map['SplitItemName'])) {
             $model->splitItemName = $map['SplitItemName'];
+        }
+
+        if (isset($map['SubscriptionDeductGrossAmount'])) {
+            $model->subscriptionDeductGrossAmount = $map['SubscriptionDeductGrossAmount'];
         }
 
         if (isset($map['Zone'])) {
