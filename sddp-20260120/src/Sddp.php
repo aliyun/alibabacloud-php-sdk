@@ -7,9 +7,13 @@ namespace AlibabaCloud\SDK\Sddp\V20260120;
 use AlibabaCloud\Dara\Models\RuntimeOptions;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\CheckDataMaskingInstanceRequest;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\CheckDataMaskingInstanceResponse;
+use AlibabaCloud\SDK\Sddp\V20260120\Models\CreateAuditRuleRequest;
+use AlibabaCloud\SDK\Sddp\V20260120\Models\CreateAuditRuleResponse;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\CreateDataMaskingRuleRequest;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\CreateDataMaskingRuleResponse;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\CreateDataMaskingRuleShrinkRequest;
+use AlibabaCloud\SDK\Sddp\V20260120\Models\CreateRevisionsRequest;
+use AlibabaCloud\SDK\Sddp\V20260120\Models\CreateRevisionsResponse;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\DeleteDataMaskingRuleRequest;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\DeleteDataMaskingRuleResponse;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\DeleteDataMaskingRuleShrinkRequest;
@@ -184,6 +188,135 @@ class Sddp extends OpenApiClient
     }
 
     /**
+     * Creates a custom rule.
+     *
+     * @param request - CreateAuditRuleRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateAuditRuleResponse
+     *
+     * @param CreateAuditRuleRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return CreateAuditRuleResponse
+     */
+    public function createAuditRuleWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->category) {
+            @$query['Category'] = $request->category;
+        }
+
+        if (null !== $request->content) {
+            @$query['Content'] = $request->content;
+        }
+
+        if (null !== $request->contentCategory) {
+            @$query['ContentCategory'] = $request->contentCategory;
+        }
+
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->lang) {
+            @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->matchType) {
+            @$query['MatchType'] = $request->matchType;
+        }
+
+        if (null !== $request->modelRuleIds) {
+            @$query['ModelRuleIds'] = $request->modelRuleIds;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->productCode) {
+            @$query['ProductCode'] = $request->productCode;
+        }
+
+        if (null !== $request->productId) {
+            @$query['ProductId'] = $request->productId;
+        }
+
+        if (null !== $request->riskLevelId) {
+            @$query['RiskLevelId'] = $request->riskLevelId;
+        }
+
+        if (null !== $request->ruleType) {
+            @$query['RuleType'] = $request->ruleType;
+        }
+
+        if (null !== $request->sourceIp) {
+            @$query['SourceIp'] = $request->sourceIp;
+        }
+
+        if (null !== $request->statExpress) {
+            @$query['StatExpress'] = $request->statExpress;
+        }
+
+        if (null !== $request->status) {
+            @$query['Status'] = $request->status;
+        }
+
+        if (null !== $request->supportForm) {
+            @$query['SupportForm'] = $request->supportForm;
+        }
+
+        if (null !== $request->target) {
+            @$query['Target'] = $request->target;
+        }
+
+        if (null !== $request->templateRuleIds) {
+            @$query['TemplateRuleIds'] = $request->templateRuleIds;
+        }
+
+        if (null !== $request->warnLevel) {
+            @$query['WarnLevel'] = $request->warnLevel;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateAuditRule',
+            'version' => '2026-01-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateAuditRuleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a custom rule.
+     *
+     * @param request - CreateAuditRuleRequest
+     *
+     * @returns CreateAuditRuleResponse
+     *
+     * @param CreateAuditRuleRequest $request
+     *
+     * @return CreateAuditRuleResponse
+     */
+    public function createAuditRule($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createAuditRuleWithOptions($request, $runtime);
+    }
+
+    /**
      * Creates a column encryption rule.
      *
      * @remarks
@@ -308,6 +441,77 @@ class Sddp extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createDataMaskingRuleWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates multiple correction records.
+     *
+     * @remarks
+     * Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.
+     *
+     * @param request - CreateRevisionsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateRevisionsResponse
+     *
+     * @param CreateRevisionsRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return CreateRevisionsResponse
+     */
+    public function createRevisionsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->isSyncReadOnlyResult) {
+            @$query['IsSyncReadOnlyResult'] = $request->isSyncReadOnlyResult;
+        }
+
+        if (null !== $request->revisionList) {
+            @$query['RevisionList'] = $request->revisionList;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateRevisions',
+            'version' => '2026-01-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateRevisionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates multiple correction records.
+     *
+     * @remarks
+     * Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.
+     *
+     * @param request - CreateRevisionsRequest
+     *
+     * @returns CreateRevisionsResponse
+     *
+     * @param CreateRevisionsRequest $request
+     *
+     * @return CreateRevisionsResponse
+     */
+    public function createRevisions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createRevisionsWithOptions($request, $runtime);
     }
 
     /**
@@ -633,7 +837,7 @@ class Sddp extends OpenApiClient
     }
 
     /**
-     * Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+     * Performs a paging query of audit risk rules and returns rule information, alert statistics, and handling statuses. You can filter results by rule name, rule category, instance, or risk level.
      *
      * @param request - ListAuditRiskRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -724,7 +928,7 @@ class Sddp extends OpenApiClient
     }
 
     /**
-     * Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+     * Performs a paging query of audit risk rules and returns rule information, alert statistics, and handling statuses. You can filter results by rule name, rule category, instance, or risk level.
      *
      * @param request - ListAuditRiskRulesRequest
      *
