@@ -53,6 +53,8 @@ use AlibabaCloud\SDK\Yike\V20260707\Models\GetMediaRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetMediaResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetProjectRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetProjectResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\GetStoryboardRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\GetStoryboardResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetStoryboardTaskStatusRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetStoryboardTaskStatusResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoCharacterReplaceJobRequest;
@@ -97,8 +99,14 @@ use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitImageGenerationJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitImageGenerationJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitMediaComprehensionJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitMediaComprehensionJobResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitStoryboardComposeRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitStoryboardComposeResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitStoryboardMaterialGenerateRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitStoryboardMaterialGenerateResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitStoryboardScriptGenerateRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitStoryboardScriptGenerateResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitStoryboardShotGenerateRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitStoryboardShotGenerateResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoCharacterReplaceJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoCharacterReplaceJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoCreativeGenerationJobRequest;
@@ -121,6 +129,10 @@ use AlibabaCloud\SDK\Yike\V20260707\Models\UpdateMediaRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\UpdateMediaResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\UpdateProjectRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\UpdateProjectResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\UpdateStoryboardMaterialRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\UpdateStoryboardMaterialResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\UpdateStoryboardShotRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\UpdateStoryboardShotResponse;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -1851,6 +1863,63 @@ class Yike extends OpenApiClient
     }
 
     /**
+     * Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.
+     *
+     * @param request - GetStoryboardRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetStoryboardResponse
+     *
+     * @param GetStoryboardRequest $request
+     * @param RuntimeOptions       $runtime
+     *
+     * @return GetStoryboardResponse
+     */
+    public function getStoryboardWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->storyboardId) {
+            @$query['StoryboardId'] = $request->storyboardId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetStoryboard',
+            'version' => '2026-07-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetStoryboardResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.
+     *
+     * @param request - GetStoryboardRequest
+     *
+     * @returns GetStoryboardResponse
+     *
+     * @param GetStoryboardRequest $request
+     *
+     * @return GetStoryboardResponse
+     */
+    public function getStoryboard($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getStoryboardWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the status of storyboard generation tasks.
      *
      * @param request - GetStoryboardTaskStatusRequest
@@ -3408,6 +3477,132 @@ class Yike extends OpenApiClient
     }
 
     /**
+     * Submits a video composition task.
+     *
+     * @param request - SubmitStoryboardComposeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SubmitStoryboardComposeResponse
+     *
+     * @param SubmitStoryboardComposeRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return SubmitStoryboardComposeResponse
+     */
+    public function submitStoryboardComposeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->composeParams) {
+            @$query['ComposeParams'] = $request->composeParams;
+        }
+
+        if (null !== $request->storyboardId) {
+            @$query['StoryboardId'] = $request->storyboardId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SubmitStoryboardCompose',
+            'version' => '2026-07-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SubmitStoryboardComposeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits a video composition task.
+     *
+     * @param request - SubmitStoryboardComposeRequest
+     *
+     * @returns SubmitStoryboardComposeResponse
+     *
+     * @param SubmitStoryboardComposeRequest $request
+     *
+     * @return SubmitStoryboardComposeResponse
+     */
+    public function submitStoryboardCompose($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->submitStoryboardComposeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Submits materials for batch generation.
+     *
+     * @param request - SubmitStoryboardMaterialGenerateRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SubmitStoryboardMaterialGenerateResponse
+     *
+     * @param SubmitStoryboardMaterialGenerateRequest $request
+     * @param RuntimeOptions                          $runtime
+     *
+     * @return SubmitStoryboardMaterialGenerateResponse
+     */
+    public function submitStoryboardMaterialGenerateWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->generateType) {
+            @$query['GenerateType'] = $request->generateType;
+        }
+
+        if (null !== $request->materialIds) {
+            @$query['MaterialIds'] = $request->materialIds;
+        }
+
+        if (null !== $request->storyboardId) {
+            @$query['StoryboardId'] = $request->storyboardId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SubmitStoryboardMaterialGenerate',
+            'version' => '2026-07-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SubmitStoryboardMaterialGenerateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits materials for batch generation.
+     *
+     * @param request - SubmitStoryboardMaterialGenerateRequest
+     *
+     * @returns SubmitStoryboardMaterialGenerateResponse
+     *
+     * @param SubmitStoryboardMaterialGenerateRequest $request
+     *
+     * @return SubmitStoryboardMaterialGenerateResponse
+     */
+    public function submitStoryboardMaterialGenerate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->submitStoryboardMaterialGenerateWithOptions($request, $runtime);
+    }
+
+    /**
      * Submits a storyboard shot script generation task.
      *
      * @param request - SubmitStoryboardScriptGenerateRequest
@@ -3498,6 +3693,75 @@ class Yike extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->submitStoryboardScriptGenerateWithOptions($request, $runtime);
+    }
+
+    /**
+     * Submits batch storyboard generation.
+     *
+     * @param request - SubmitStoryboardShotGenerateRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SubmitStoryboardShotGenerateResponse
+     *
+     * @param SubmitStoryboardShotGenerateRequest $request
+     * @param RuntimeOptions                      $runtime
+     *
+     * @return SubmitStoryboardShotGenerateResponse
+     */
+    public function submitStoryboardShotGenerateWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->mode) {
+            @$query['Mode'] = $request->mode;
+        }
+
+        if (null !== $request->params) {
+            @$query['Params'] = $request->params;
+        }
+
+        if (null !== $request->shotIds) {
+            @$query['ShotIds'] = $request->shotIds;
+        }
+
+        if (null !== $request->storyboardId) {
+            @$query['StoryboardId'] = $request->storyboardId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SubmitStoryboardShotGenerate',
+            'version' => '2026-07-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SubmitStoryboardShotGenerateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits batch storyboard generation.
+     *
+     * @param request - SubmitStoryboardShotGenerateRequest
+     *
+     * @returns SubmitStoryboardShotGenerateResponse
+     *
+     * @param SubmitStoryboardShotGenerateRequest $request
+     *
+     * @return SubmitStoryboardShotGenerateResponse
+     */
+    public function submitStoryboardShotGenerate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->submitStoryboardShotGenerateWithOptions($request, $runtime);
     }
 
     /**
@@ -4419,5 +4683,135 @@ class Yike extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateProjectWithOptions($request, $runtime);
+    }
+
+    /**
+     * Modifies materials.
+     *
+     * @param request - UpdateStoryboardMaterialRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateStoryboardMaterialResponse
+     *
+     * @param UpdateStoryboardMaterialRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return UpdateStoryboardMaterialResponse
+     */
+    public function updateStoryboardMaterialWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->materials) {
+            @$query['Materials'] = $request->materials;
+        }
+
+        if (null !== $request->storyboardId) {
+            @$query['StoryboardId'] = $request->storyboardId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateStoryboardMaterial',
+            'version' => '2026-07-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateStoryboardMaterialResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies materials.
+     *
+     * @param request - UpdateStoryboardMaterialRequest
+     *
+     * @returns UpdateStoryboardMaterialResponse
+     *
+     * @param UpdateStoryboardMaterialRequest $request
+     *
+     * @return UpdateStoryboardMaterialResponse
+     */
+    public function updateStoryboardMaterial($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateStoryboardMaterialWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates a shot.
+     *
+     * @param request - UpdateStoryboardShotRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateStoryboardShotResponse
+     *
+     * @param UpdateStoryboardShotRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return UpdateStoryboardShotResponse
+     */
+    public function updateStoryboardShotWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->durationSeconds) {
+            @$query['DurationSeconds'] = $request->durationSeconds;
+        }
+
+        if (null !== $request->shotDesc) {
+            @$query['ShotDesc'] = $request->shotDesc;
+        }
+
+        if (null !== $request->shotId) {
+            @$query['ShotId'] = $request->shotId;
+        }
+
+        if (null !== $request->storyboardId) {
+            @$query['StoryboardId'] = $request->storyboardId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateStoryboardShot',
+            'version' => '2026-07-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateStoryboardShotResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates a shot.
+     *
+     * @param request - UpdateStoryboardShotRequest
+     *
+     * @returns UpdateStoryboardShotResponse
+     *
+     * @param UpdateStoryboardShotRequest $request
+     *
+     * @return UpdateStoryboardShotResponse
+     */
+    public function updateStoryboardShot($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateStoryboardShotWithOptions($request, $runtime);
     }
 }
