@@ -8,6 +8,9 @@ use AlibabaCloud\Dara\Models\RuntimeOptions;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AddAppLoginMethodRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AddAppLoginMethodResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AddAppLoginMethodShrinkRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AggregateAppDatabaseRecordsRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AggregateAppDatabaseRecordsResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AggregateAppDatabaseRecordsShrinkRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AllocateSupabaseForAdminRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AllocateSupabaseForAdminResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AssignRbacUserRoleRequest;
@@ -16,6 +19,12 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AuthorizeAppProxyOpsRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\AuthorizeAppProxyOpsResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\BatchCheckResourceMeasureRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\BatchCheckResourceMeasureResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\BatchUpdateAppDatabaseRecordsRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\BatchUpdateAppDatabaseRecordsResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\BatchUpdateAppDatabaseRecordsShrinkRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\BatchUpsertAppDatabaseRecordsRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\BatchUpsertAppDatabaseRecordsResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\BatchUpsertAppDatabaseRecordsShrinkRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\BindAppDomainRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\BindAppDomainResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CheckAppVerifyCodeRequest;
@@ -38,6 +47,9 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppAssistantAgentSsoLog
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppAssistantAgentSsoLoginResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppChatRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppChatResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppDatabaseRecordRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppDatabaseRecordResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppDatabaseRecordShrinkRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppInstanceRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppInstanceResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateAppInstanceShrinkRequest;
@@ -68,6 +80,8 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateRbacPermissionRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateRbacPermissionResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateRbacRoleRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\CreateRbacRoleResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\DeleteAppDatabaseRecordRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\DeleteAppDatabaseRecordResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\DeleteAppDomainCertificateRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\DeleteAppDomainCertificateResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\DeleteAppDomainRedirectRequest;
@@ -116,6 +130,9 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppConversationLockStatusR
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppConversationLockStatusResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppConversationRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppConversationResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppDatabaseRecordRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppDatabaseRecordResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppDatabaseRecordShrinkRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppDatabaseTableSchemasRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppDatabaseTableSchemasResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppFileContentRequest;
@@ -286,6 +303,9 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\PublishAppInstanceRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\PublishAppInstanceResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\PushResourceMeasureRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\PushResourceMeasureResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\QueryAppDatabaseRecordsRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\QueryAppDatabaseRecordsResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\QueryAppDatabaseRecordsShrinkRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\QueryInspirationAccountDetailsRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\QueryInspirationAccountDetailsResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\QueryInspirationBalanceForPartnerRequest;
@@ -350,6 +370,9 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\RollbackAppInstancePublishReq
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\RollbackAppInstancePublishResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\RollbackAppPluginVersionRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\RollbackAppPluginVersionResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\SaveAppProductAtomicRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\SaveAppProductAtomicResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\SaveAppProductAtomicShrinkRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\SaveAppRequirementRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\SaveAppRequirementResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\SaveAppSupabaseSecretsRequest;
@@ -388,6 +411,9 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppChatMessageRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppChatMessageResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppCodeRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppCodeResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppDatabaseRecordRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppDatabaseRecordResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppDatabaseRecordShrinkRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppFileRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppFileResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppInstanceRequest;
@@ -544,6 +570,109 @@ class WebsiteBuild extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->addAppLoginMethodWithOptions($request, $runtime);
+    }
+
+    /**
+     * 站点内容聚合.
+     *
+     * @param tmpReq - AggregateAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AggregateAppDatabaseRecordsResponse
+     *
+     * @param AggregateAppDatabaseRecordsRequest $tmpReq
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return AggregateAppDatabaseRecordsResponse
+     */
+    public function aggregateAppDatabaseRecordsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new AggregateAppDatabaseRecordsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->filters) {
+            $request->filtersShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->filters, 'Filters', 'json');
+        }
+
+        if (null !== $tmpReq->groupBy) {
+            $request->groupByShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->groupBy, 'GroupBy', 'json');
+        }
+
+        if (null !== $tmpReq->metrics) {
+            $request->metricsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->metrics, 'Metrics', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->distinctField) {
+            @$query['DistinctField'] = $request->distinctField;
+        }
+
+        if (null !== $request->filtersShrink) {
+            @$query['Filters'] = $request->filtersShrink;
+        }
+
+        if (null !== $request->groupByShrink) {
+            @$query['GroupBy'] = $request->groupByShrink;
+        }
+
+        if (null !== $request->includeDeleted) {
+            @$query['IncludeDeleted'] = $request->includeDeleted;
+        }
+
+        if (null !== $request->limit) {
+            @$query['Limit'] = $request->limit;
+        }
+
+        if (null !== $request->metricsShrink) {
+            @$query['Metrics'] = $request->metricsShrink;
+        }
+
+        if (null !== $request->mode) {
+            @$query['Mode'] = $request->mode;
+        }
+
+        if (null !== $request->table) {
+            @$query['Table'] = $request->table;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'AggregateAppDatabaseRecords',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return AggregateAppDatabaseRecordsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 站点内容聚合.
+     *
+     * @param request - AggregateAppDatabaseRecordsRequest
+     *
+     * @returns AggregateAppDatabaseRecordsResponse
+     *
+     * @param AggregateAppDatabaseRecordsRequest $request
+     *
+     * @return AggregateAppDatabaseRecordsResponse
+     */
+    public function aggregateAppDatabaseRecords($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->aggregateAppDatabaseRecordsWithOptions($request, $runtime);
     }
 
     /**
@@ -838,6 +967,188 @@ class WebsiteBuild extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->batchCheckResourceMeasureWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates site content in batches.
+     *
+     * @param tmpReq - BatchUpdateAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns BatchUpdateAppDatabaseRecordsResponse
+     *
+     * @param BatchUpdateAppDatabaseRecordsRequest $tmpReq
+     * @param RuntimeOptions                       $runtime
+     *
+     * @return BatchUpdateAppDatabaseRecordsResponse
+     */
+    public function batchUpdateAppDatabaseRecordsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new BatchUpdateAppDatabaseRecordsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->expectedRevisions) {
+            $request->expectedRevisionsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->expectedRevisions, 'ExpectedRevisions', 'json');
+        }
+
+        if (null !== $tmpReq->filters) {
+            $request->filtersShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->filters, 'Filters', 'json');
+        }
+
+        if (null !== $tmpReq->ids) {
+            $request->idsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->ids, 'Ids', 'json');
+        }
+
+        if (null !== $tmpReq->patch) {
+            $request->patchShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->patch, 'Patch', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->expectedRevisionsShrink) {
+            @$query['ExpectedRevisions'] = $request->expectedRevisionsShrink;
+        }
+
+        if (null !== $request->filtersShrink) {
+            @$query['Filters'] = $request->filtersShrink;
+        }
+
+        if (null !== $request->idsShrink) {
+            @$query['Ids'] = $request->idsShrink;
+        }
+
+        if (null !== $request->limit) {
+            @$query['Limit'] = $request->limit;
+        }
+
+        if (null !== $request->patchShrink) {
+            @$query['Patch'] = $request->patchShrink;
+        }
+
+        if (null !== $request->table) {
+            @$query['Table'] = $request->table;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'BatchUpdateAppDatabaseRecords',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return BatchUpdateAppDatabaseRecordsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates site content in batches.
+     *
+     * @param request - BatchUpdateAppDatabaseRecordsRequest
+     *
+     * @returns BatchUpdateAppDatabaseRecordsResponse
+     *
+     * @param BatchUpdateAppDatabaseRecordsRequest $request
+     *
+     * @return BatchUpdateAppDatabaseRecordsResponse
+     */
+    public function batchUpdateAppDatabaseRecords($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->batchUpdateAppDatabaseRecordsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Writes site content in batches.
+     *
+     * @param tmpReq - BatchUpsertAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns BatchUpsertAppDatabaseRecordsResponse
+     *
+     * @param BatchUpsertAppDatabaseRecordsRequest $tmpReq
+     * @param RuntimeOptions                       $runtime
+     *
+     * @return BatchUpsertAppDatabaseRecordsResponse
+     */
+    public function batchUpsertAppDatabaseRecordsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new BatchUpsertAppDatabaseRecordsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->records) {
+            $request->recordsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->records, 'Records', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->conflictKey) {
+            @$query['ConflictKey'] = $request->conflictKey;
+        }
+
+        if (null !== $request->limit) {
+            @$query['Limit'] = $request->limit;
+        }
+
+        if (null !== $request->onExisting) {
+            @$query['OnExisting'] = $request->onExisting;
+        }
+
+        if (null !== $request->recordsShrink) {
+            @$query['Records'] = $request->recordsShrink;
+        }
+
+        if (null !== $request->table) {
+            @$query['Table'] = $request->table;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'BatchUpsertAppDatabaseRecords',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return BatchUpsertAppDatabaseRecordsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Writes site content in batches.
+     *
+     * @param request - BatchUpsertAppDatabaseRecordsRequest
+     *
+     * @returns BatchUpsertAppDatabaseRecordsResponse
+     *
+     * @param BatchUpsertAppDatabaseRecordsRequest $request
+     *
+     * @return BatchUpsertAppDatabaseRecordsResponse
+     */
+    public function batchUpsertAppDatabaseRecords($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->batchUpsertAppDatabaseRecordsWithOptions($request, $runtime);
     }
 
     /**
@@ -1778,6 +2089,81 @@ class WebsiteBuild extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createAppChatWithOptions($request, $runtime);
+    }
+
+    /**
+     * 站点内容创建.
+     *
+     * @param tmpReq - CreateAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateAppDatabaseRecordResponse
+     *
+     * @param CreateAppDatabaseRecordRequest $tmpReq
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return CreateAppDatabaseRecordResponse
+     */
+    public function createAppDatabaseRecordWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateAppDatabaseRecordShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->record) {
+            $request->recordShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->record, 'Record', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->recordShrink) {
+            @$query['Record'] = $request->recordShrink;
+        }
+
+        if (null !== $request->table) {
+            @$query['Table'] = $request->table;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateAppDatabaseRecord',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateAppDatabaseRecordResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 站点内容创建.
+     *
+     * @param request - CreateAppDatabaseRecordRequest
+     *
+     * @returns CreateAppDatabaseRecordResponse
+     *
+     * @param CreateAppDatabaseRecordRequest $request
+     *
+     * @return CreateAppDatabaseRecordResponse
+     */
+    public function createAppDatabaseRecord($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createAppDatabaseRecordWithOptions($request, $runtime);
     }
 
     /**
@@ -2882,6 +3268,79 @@ class WebsiteBuild extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createRbacRoleWithOptions($request, $runtime);
+    }
+
+    /**
+     * 站点内容软删.
+     *
+     * @param request - DeleteAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteAppDatabaseRecordResponse
+     *
+     * @param DeleteAppDatabaseRecordRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return DeleteAppDatabaseRecordResponse
+     */
+    public function deleteAppDatabaseRecordWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->checkReferences) {
+            @$query['CheckReferences'] = $request->checkReferences;
+        }
+
+        if (null !== $request->expectedRevision) {
+            @$query['ExpectedRevision'] = $request->expectedRevision;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->table) {
+            @$query['Table'] = $request->table;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteAppDatabaseRecord',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteAppDatabaseRecordResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 站点内容软删.
+     *
+     * @param request - DeleteAppDatabaseRecordRequest
+     *
+     * @returns DeleteAppDatabaseRecordResponse
+     *
+     * @param DeleteAppDatabaseRecordRequest $request
+     *
+     * @return DeleteAppDatabaseRecordResponse
+     */
+    public function deleteAppDatabaseRecord($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteAppDatabaseRecordWithOptions($request, $runtime);
     }
 
     /**
@@ -4399,6 +4858,97 @@ class WebsiteBuild extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getAppConversationLockStatusWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves the details of a site content record.
+     *
+     * @param tmpReq - GetAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAppDatabaseRecordResponse
+     *
+     * @param GetAppDatabaseRecordRequest $tmpReq
+     * @param RuntimeOptions              $runtime
+     *
+     * @return GetAppDatabaseRecordResponse
+     */
+    public function getAppDatabaseRecordWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new GetAppDatabaseRecordShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->include) {
+            $request->includeShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->include, 'Include', 'json');
+        }
+
+        if (null !== $tmpReq->lookupKey) {
+            $request->lookupKeyShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->lookupKey, 'LookupKey', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->includeShrink) {
+            @$query['Include'] = $request->includeShrink;
+        }
+
+        if (null !== $request->includeDeleted) {
+            @$query['IncludeDeleted'] = $request->includeDeleted;
+        }
+
+        if (null !== $request->includeDeletedChildren) {
+            @$query['IncludeDeletedChildren'] = $request->includeDeletedChildren;
+        }
+
+        if (null !== $request->lookupKeyShrink) {
+            @$query['LookupKey'] = $request->lookupKeyShrink;
+        }
+
+        if (null !== $request->table) {
+            @$query['Table'] = $request->table;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAppDatabaseRecord',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAppDatabaseRecordResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the details of a site content record.
+     *
+     * @param request - GetAppDatabaseRecordRequest
+     *
+     * @returns GetAppDatabaseRecordResponse
+     *
+     * @param GetAppDatabaseRecordRequest $request
+     *
+     * @return GetAppDatabaseRecordResponse
+     */
+    public function getAppDatabaseRecord($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getAppDatabaseRecordWithOptions($request, $runtime);
     }
 
     /**
@@ -6244,10 +6794,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 查询合作商生图任务
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6286,10 +6836,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 查询合作商生图任务
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      *
@@ -10540,6 +11090,133 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
+     * 站点内容查询.
+     *
+     * @param tmpReq - QueryAppDatabaseRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns QueryAppDatabaseRecordsResponse
+     *
+     * @param QueryAppDatabaseRecordsRequest $tmpReq
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return QueryAppDatabaseRecordsResponse
+     */
+    public function queryAppDatabaseRecordsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new QueryAppDatabaseRecordsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->cursor) {
+            $request->cursorShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->cursor, 'Cursor', 'json');
+        }
+
+        if (null !== $tmpReq->filters) {
+            $request->filtersShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->filters, 'Filters', 'json');
+        }
+
+        if (null !== $tmpReq->include) {
+            $request->includeShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->include, 'Include', 'json');
+        }
+
+        if (null !== $tmpReq->orderBy) {
+            $request->orderByShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->orderBy, 'OrderBy', 'json');
+        }
+
+        if (null !== $tmpReq->select) {
+            $request->selectShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->select, 'Select', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->cursorShrink) {
+            @$query['Cursor'] = $request->cursorShrink;
+        }
+
+        if (null !== $request->filtersShrink) {
+            @$query['Filters'] = $request->filtersShrink;
+        }
+
+        if (null !== $request->includeShrink) {
+            @$query['Include'] = $request->includeShrink;
+        }
+
+        if (null !== $request->includeDeleted) {
+            @$query['IncludeDeleted'] = $request->includeDeleted;
+        }
+
+        if (null !== $request->includeDeletedChildren) {
+            @$query['IncludeDeletedChildren'] = $request->includeDeletedChildren;
+        }
+
+        if (null !== $request->needTotal) {
+            @$query['NeedTotal'] = $request->needTotal;
+        }
+
+        if (null !== $request->orderByShrink) {
+            @$query['OrderBy'] = $request->orderByShrink;
+        }
+
+        if (null !== $request->page) {
+            @$query['Page'] = $request->page;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->paginationMode) {
+            @$query['PaginationMode'] = $request->paginationMode;
+        }
+
+        if (null !== $request->selectShrink) {
+            @$query['Select'] = $request->selectShrink;
+        }
+
+        if (null !== $request->table) {
+            @$query['Table'] = $request->table;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'QueryAppDatabaseRecords',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryAppDatabaseRecordsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 站点内容查询.
+     *
+     * @param request - QueryAppDatabaseRecordsRequest
+     *
+     * @returns QueryAppDatabaseRecordsResponse
+     *
+     * @param QueryAppDatabaseRecordsRequest $request
+     *
+     * @return QueryAppDatabaseRecordsResponse
+     */
+    public function queryAppDatabaseRecords($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->queryAppDatabaseRecordsWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the acquisition details of inspiration points, including the list of quota accounts and their expiration status.
      *
      * @remarks
@@ -12958,6 +13635,109 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
+     * Atomically saves site products, category associations, and SKUs.
+     *
+     * @param tmpReq - SaveAppProductAtomicRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SaveAppProductAtomicResponse
+     *
+     * @param SaveAppProductAtomicRequest $tmpReq
+     * @param RuntimeOptions              $runtime
+     *
+     * @return SaveAppProductAtomicResponse
+     */
+    public function saveAppProductAtomicWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new SaveAppProductAtomicShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->categoryIds) {
+            $request->categoryIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->categoryIds, 'CategoryIds', 'json');
+        }
+
+        if (null !== $tmpReq->product) {
+            $request->productShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->product, 'Product', 'json');
+        }
+
+        if (null !== $tmpReq->skus) {
+            $request->skusShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->skus, 'Skus', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->categoryIdsShrink) {
+            @$query['CategoryIds'] = $request->categoryIdsShrink;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->expectedRevision) {
+            @$query['ExpectedRevision'] = $request->expectedRevision;
+        }
+
+        if (null !== $request->externalSyncKey) {
+            @$query['ExternalSyncKey'] = $request->externalSyncKey;
+        }
+
+        if (null !== $request->productShrink) {
+            @$query['Product'] = $request->productShrink;
+        }
+
+        if (null !== $request->productId) {
+            @$query['ProductId'] = $request->productId;
+        }
+
+        if (null !== $request->skusShrink) {
+            @$query['Skus'] = $request->skusShrink;
+        }
+
+        if (null !== $request->syncMode) {
+            @$query['SyncMode'] = $request->syncMode;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SaveAppProductAtomic',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SaveAppProductAtomicResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Atomically saves site products, category associations, and SKUs.
+     *
+     * @param request - SaveAppProductAtomicRequest
+     *
+     * @returns SaveAppProductAtomicResponse
+     *
+     * @param SaveAppProductAtomicRequest $request
+     *
+     * @return SaveAppProductAtomicResponse
+     */
+    public function saveAppProductAtomic($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->saveAppProductAtomicWithOptions($request, $runtime);
+    }
+
+    /**
      * Saves a requirement.
      *
      * @remarks
@@ -13622,10 +14402,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 提交合作商异步批量生图任务
+     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
      *
      * @remarks
-     * 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13676,10 +14456,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 提交合作商异步批量生图任务
+     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
      *
      * @remarks
-     * 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      *
@@ -14244,6 +15024,85 @@ class WebsiteBuild extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateAppCodeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates a site content record.
+     *
+     * @param tmpReq - UpdateAppDatabaseRecordRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateAppDatabaseRecordResponse
+     *
+     * @param UpdateAppDatabaseRecordRequest $tmpReq
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return UpdateAppDatabaseRecordResponse
+     */
+    public function updateAppDatabaseRecordWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new UpdateAppDatabaseRecordShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->patch) {
+            $request->patchShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->patch, 'Patch', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->expectedRevision) {
+            @$query['ExpectedRevision'] = $request->expectedRevision;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->patchShrink) {
+            @$query['Patch'] = $request->patchShrink;
+        }
+
+        if (null !== $request->table) {
+            @$query['Table'] = $request->table;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateAppDatabaseRecord',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateAppDatabaseRecordResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates a site content record.
+     *
+     * @param request - UpdateAppDatabaseRecordRequest
+     *
+     * @returns UpdateAppDatabaseRecordResponse
+     *
+     * @param UpdateAppDatabaseRecordRequest $request
+     *
+     * @return UpdateAppDatabaseRecordResponse
+     */
+    public function updateAppDatabaseRecord($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateAppDatabaseRecordWithOptions($request, $runtime);
     }
 
     /**
