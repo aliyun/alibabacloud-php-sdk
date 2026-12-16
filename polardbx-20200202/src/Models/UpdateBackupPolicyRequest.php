@@ -69,6 +69,11 @@ class UpdateBackupPolicyRequest extends Model
     public $destCrossRegion;
 
     /**
+     * @var bool
+     */
+    public $enableImmutableBackup;
+
+    /**
      * @var int
      */
     public $forceCleanOnHighSpaceUsage;
@@ -125,6 +130,7 @@ class UpdateBackupPolicyRequest extends Model
         'crossRegionLogBackupRetention' => 'CrossRegionLogBackupRetention',
         'DBInstanceName' => 'DBInstanceName',
         'destCrossRegion' => 'DestCrossRegion',
+        'enableImmutableBackup' => 'EnableImmutableBackup',
         'forceCleanOnHighSpaceUsage' => 'ForceCleanOnHighSpaceUsage',
         'isCrossRegionDataBackupEnabled' => 'IsCrossRegionDataBackupEnabled',
         'isCrossRegionLogBackupEnabled' => 'IsCrossRegionLogBackupEnabled',
@@ -190,6 +196,10 @@ class UpdateBackupPolicyRequest extends Model
 
         if (null !== $this->destCrossRegion) {
             $res['DestCrossRegion'] = $this->destCrossRegion;
+        }
+
+        if (null !== $this->enableImmutableBackup) {
+            $res['EnableImmutableBackup'] = $this->enableImmutableBackup;
         }
 
         if (null !== $this->forceCleanOnHighSpaceUsage) {
@@ -285,6 +295,10 @@ class UpdateBackupPolicyRequest extends Model
 
         if (isset($map['DestCrossRegion'])) {
             $model->destCrossRegion = $map['DestCrossRegion'];
+        }
+
+        if (isset($map['EnableImmutableBackup'])) {
+            $model->enableImmutableBackup = $map['EnableImmutableBackup'];
         }
 
         if (isset($map['ForceCleanOnHighSpaceUsage'])) {
