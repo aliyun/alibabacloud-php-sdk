@@ -30,6 +30,8 @@ use AlibabaCloud\SDK\APIG\V20240327\Models\BatchUndeployHttpApiRoutesRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\BatchUndeployHttpApiRoutesResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\BatchUpdateHttpApiOperationRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\BatchUpdateHttpApiOperationResponse;
+use AlibabaCloud\SDK\APIG\V20240327\Models\ChangeGatewaySpecRequest;
+use AlibabaCloud\SDK\APIG\V20240327\Models\ChangeGatewaySpecResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ChangeResourceGroupRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ChangeResourceGroupResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\CheckCommodityStatusRequest;
@@ -170,6 +172,8 @@ use AlibabaCloud\SDK\APIG\V20240327\Models\DetectHttpApiConflictsRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\DetectHttpApiConflictsResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ExportHttpApiRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ExportHttpApiResponse;
+use AlibabaCloud\SDK\APIG\V20240327\Models\ForceDeleteSourceRequest;
+use AlibabaCloud\SDK\APIG\V20240327\Models\ForceDeleteSourceResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetAiModelCardRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetAiModelCardResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetAiModelProviderRequest;
@@ -241,6 +245,8 @@ use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelApiRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelApiResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelGroupRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelGroupResponse;
+use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelRequestRateLimitRequest;
+use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelRequestRateLimitResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelTokenRateLimitRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelTokenRateLimitResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetPluginAttachmentResponse;
@@ -510,6 +516,8 @@ use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelApiRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelApiResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelGroupRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelGroupResponse;
+use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelRequestRateLimitRequest;
+use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelRequestRateLimitResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelTokenRateLimitRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelTokenRateLimitResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateNetworkAccessRequest;
@@ -586,12 +594,12 @@ class APIG extends OpenApiClient
      * This operation adds a quota rule based on consumers or consumer groups for an AI gateway. Note that this operation takes effect only for AI gateways of a version later than 2.1.21.
      * >
      * >  Recommended call logic:
-     * > - 1. First, perform a dry run to check for rule conflicts.
+     * > - 1. Perform a dry run to check for rule conflicts.
      * > - - Set dryRun=true.
      * > - - The response returns a conflict preview containing a conflictHash.
-     * > - 2. After confirmation, formally submit the request.
-     * > - - No conflicts: Set dryRun=false and overwrite=false.
-     * > - - Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
+     * > - 2. Formally submit the request after confirmation.
+     * > - - If no conflicts exist: Set dryRun=false and overwrite=false.
+     * > - - If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
      *
      * @param request - AddGatewayQuotaRuleRequest
      * @param headers - map
@@ -688,12 +696,12 @@ class APIG extends OpenApiClient
      * This operation adds a quota rule based on consumers or consumer groups for an AI gateway. Note that this operation takes effect only for AI gateways of a version later than 2.1.21.
      * >
      * >  Recommended call logic:
-     * > - 1. First, perform a dry run to check for rule conflicts.
+     * > - 1. Perform a dry run to check for rule conflicts.
      * > - - Set dryRun=true.
      * > - - The response returns a conflict preview containing a conflictHash.
-     * > - 2. After confirmation, formally submit the request.
-     * > - - No conflicts: Set dryRun=false and overwrite=false.
-     * > - - Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
+     * > - 2. Formally submit the request after confirmation.
+     * > - - If no conflicts exist: Set dryRun=false and overwrite=false.
+     * > - - If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
      *
      * @param request - AddGatewayQuotaRuleRequest
      *
@@ -983,7 +991,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * 批量删除HttpApi的路由.
+     * Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.
+     *
+     * @remarks
+     * Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (`NotDeployed`), failed to publish (`DeployFailed`), or failed to go offline (`UndeployFailed`). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.
      *
      * @param request - BatchDeleteHttpApiRoutesRequest
      * @param headers - map
@@ -1030,7 +1041,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * 批量删除HttpApi的路由.
+     * Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.
+     *
+     * @remarks
+     * Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (`NotDeployed`), failed to publish (`DeployFailed`), or failed to go offline (`UndeployFailed`). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.
      *
      * @param request - BatchDeleteHttpApiRoutesRequest
      *
@@ -1050,10 +1064,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Publishes specified routes or all visible routes under the same HTTP API in a batch.
+     * Publishes the specified routes or all visible routes under the same HTTP API in a batch.
      *
      * @remarks
-     * Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.
+     * Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.
      *
      * @param request - BatchDeployHttpApiRoutesRequest
      * @param headers - map
@@ -1104,10 +1118,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Publishes specified routes or all visible routes under the same HTTP API in a batch.
+     * Publishes the specified routes or all visible routes under the same HTTP API in a batch.
      *
      * @remarks
-     * Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.
+     * Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.
      *
      * @param request - BatchDeployHttpApiRoutesRequest
      *
@@ -1364,7 +1378,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * 批量下线HttpApi的路由.
+     * Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.
+     *
+     * @remarks
+     * Routes that are already in the unpublished state (`NotDeployed`) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return `Pending`, you can call `GetHttpApiRoute` to check the subsequent deployment status. To obtain the final results in the current response, set `async=false`.
      *
      * @param request - BatchUndeployHttpApiRoutesRequest
      * @param headers - map
@@ -1415,7 +1432,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * 批量下线HttpApi的路由.
+     * Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.
+     *
+     * @remarks
+     * Routes that are already in the unpublished state (`NotDeployed`) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return `Pending`, you can call `GetHttpApiRoute` to check the subsequent deployment status. To obtain the final results in the current response, set `async=false`.
      *
      * @param request - BatchUndeployHttpApiRoutesRequest
      *
@@ -1503,6 +1523,75 @@ class APIG extends OpenApiClient
         $headers = [];
 
         return $this->batchUpdateHttpApiOperationWithOptions($httpApiId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Modifies the specifications of a gateway.
+     *
+     * @remarks
+     * Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\\n\\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.
+     *
+     * @param request - ChangeGatewaySpecRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ChangeGatewaySpecResponse
+     *
+     * @param string                   $gatewayId
+     * @param ChangeGatewaySpecRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return ChangeGatewaySpecResponse
+     */
+    public function changeGatewaySpecWithOptions($gatewayId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->spec) {
+            @$body['spec'] = $request->spec;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ChangeGatewaySpec',
+            'version' => '2024-03-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/gateways/' . Url::percentEncode($gatewayId) . '/spec-orders',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ChangeGatewaySpecResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the specifications of a gateway.
+     *
+     * @remarks
+     * Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\\n\\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.
+     *
+     * @param request - ChangeGatewaySpecRequest
+     *
+     * @returns ChangeGatewaySpecResponse
+     *
+     * @param string                   $gatewayId
+     * @param ChangeGatewaySpecRequest $request
+     *
+     * @return ChangeGatewaySpecResponse
+     */
+    public function changeGatewaySpec($gatewayId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->changeGatewaySpecWithOptions($gatewayId, $request, $headers, $runtime);
     }
 
     /**
@@ -2326,12 +2415,12 @@ class APIG extends OpenApiClient
      * Creates a consumer authorization rule.
      *
      * @remarks
-     * Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+     * Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
      * Gateway instance (CreateGateway → gatewayId, gw- prefix)
-     * Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+     * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
      * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-     * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)
+     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+     * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)
      *
      * @param request - CreateConsumerAuthorizationRulesRequest
      * @param headers - map
@@ -2376,12 +2465,12 @@ class APIG extends OpenApiClient
      * Creates a consumer authorization rule.
      *
      * @remarks
-     * Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+     * Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
      * Gateway instance (CreateGateway → gatewayId, gw- prefix)
-     * Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+     * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
      * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-     * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)
+     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+     * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)
      *
      * @param request - CreateConsumerAuthorizationRulesRequest
      *
@@ -3640,7 +3729,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Creates an API for model creation.
+     * Creates a model creation API.
      *
      * @param request - CreateModelApiRequest
      * @param headers - map
@@ -3732,7 +3821,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Creates an API for model creation.
+     * Creates a model creation API.
      *
      * @param request - CreateModelApiRequest
      *
@@ -4689,7 +4778,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Creates a service.
+     * Creates one or more services.
      *
      * @remarks
      * This operation supports creating multiple services.
@@ -4752,7 +4841,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Creates a service.
+     * Creates one or more services.
      *
      * @remarks
      * This operation supports creating multiple services.
@@ -5217,6 +5306,9 @@ class APIG extends OpenApiClient
     /**
      * Deletes a consumer authorization rule.
      *
+     * @remarks
+     * *[Deprecated]** This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.
+     *
      * @deprecated OpenAPI DeleteConsumerAuthorizationRule is deprecated
      *
      * @param headers - map
@@ -5254,6 +5346,9 @@ class APIG extends OpenApiClient
     // Deprecated
     /**
      * Deletes a consumer authorization rule.
+     *
+     * @remarks
+     * *[Deprecated]** This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.
      *
      * @deprecated OpenAPI DeleteConsumerAuthorizationRule is deprecated
      *
@@ -5791,7 +5886,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Deletes the specified logical model.
+     * Deletes a specified logical model.
      *
      * @param request - DeleteLogicalModelRequest
      * @param headers - map
@@ -5834,7 +5929,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Deletes the specified logical model.
+     * Deletes a specified logical model.
      *
      * @param request - DeleteLogicalModelRequest
      *
@@ -6754,10 +6849,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Publishes an HTTP API, including routes in REST APIs and HTTP APIs.
+     * Publishes an HTTP API, including routes for REST APIs and HTTP APIs.
      *
      * @remarks
-     * Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
+     * Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
      *
      * @param request - DeployHttpApiRequest
      * @param headers - map
@@ -6808,10 +6903,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Publishes an HTTP API, including routes in REST APIs and HTTP APIs.
+     * Publishes an HTTP API, including routes for REST APIs and HTTP APIs.
      *
      * @remarks
-     * Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
+     * Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
      *
      * @param request - DeployHttpApiRequest
      *
@@ -7012,7 +7107,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * 检测HttpApi间的路由冲突
+     * Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.
+     *
+     * @remarks
+     * The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.
      *
      * @param request - DetectHttpApiConflictsRequest
      * @param headers - map
@@ -7059,7 +7157,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * 检测HttpApi间的路由冲突
+     * Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.
+     *
+     * @remarks
+     * The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.
      *
      * @param request - DetectHttpApiConflictsRequest
      *
@@ -7147,6 +7248,79 @@ class APIG extends OpenApiClient
         $headers = [];
 
         return $this->exportHttpApiWithOptions($httpApiId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.
+     *
+     * @remarks
+     * First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
+     *
+     * @param request - ForceDeleteSourceRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ForceDeleteSourceResponse
+     *
+     * @param string                   $sourceId
+     * @param ForceDeleteSourceRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return ForceDeleteSourceResponse
+     */
+    public function forceDeleteSourceWithOptions($sourceId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->confirmationToken) {
+            @$body['confirmationToken'] = $request->confirmationToken;
+        }
+
+        if (null !== $request->dryRun) {
+            @$body['dryRun'] = $request->dryRun;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ForceDeleteSource',
+            'version' => '2024-03-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/sources/' . Url::percentEncode($sourceId) . '/force-delete',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ForceDeleteSourceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.
+     *
+     * @remarks
+     * First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
+     *
+     * @param request - ForceDeleteSourceRequest
+     *
+     * @returns ForceDeleteSourceResponse
+     *
+     * @param string                   $sourceId
+     * @param ForceDeleteSourceRequest $request
+     *
+     * @return ForceDeleteSourceResponse
+     */
+    public function forceDeleteSource($sourceId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->forceDeleteSourceWithOptions($sourceId, $request, $headers, $runtime);
     }
 
     /**
@@ -7749,6 +7923,10 @@ class APIG extends OpenApiClient
             @$query['gatewayId'] = $request->gatewayId;
         }
 
+        if (null !== $request->includeModelRpm) {
+            @$query['includeModelRpm'] = $request->includeModelRpm;
+        }
+
         if (null !== $request->includeModelTpm) {
             @$query['includeModelTpm'] = $request->includeModelTpm;
         }
@@ -8329,10 +8507,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the dynamic forwarding ExtProc service bound to a gateway.
+     * Retrieves the dynamic forwarding ExtProc service bound to the gateway.
      *
      * @remarks
-     * Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.
+     * Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.
      *
      * @param request - GetGatewayDfpExtProcServiceRequest
      * @param headers - map
@@ -8369,10 +8547,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the dynamic forwarding ExtProc service bound to a gateway.
+     * Retrieves the dynamic forwarding ExtProc service bound to the gateway.
      *
      * @remarks
-     * Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.
+     * Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.
      *
      * @param request - GetGatewayDfpExtProcServiceRequest
      *
@@ -8775,10 +8953,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
+     * Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
      *
      * @remarks
-     * Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
+     * Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
      *
      * @param request - GetGatewayWebsocketUsageRequest
      * @param headers - map
@@ -8815,10 +8993,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
+     * Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
      *
      * @remarks
-     * Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
+     * Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
      *
      * @param request - GetGatewayWebsocketUsageRequest
      *
@@ -8895,7 +9073,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
+     * Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
      *
      * @param request - GetHiMarketConsumerCredentialRequest
      * @param headers - map
@@ -8932,7 +9110,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
+     * Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
      *
      * @param request - GetHiMarketConsumerCredentialRequest
      *
@@ -9406,10 +9584,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the details of a model API.
+     * Query Model API Details.
      *
      * @remarks
-     * During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.
+     * During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.
      *
      * @param request - GetModelApiRequest
      * @param headers - map
@@ -9446,10 +9624,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the details of a model API.
+     * Query Model API Details.
      *
      * @remarks
-     * During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.
+     * During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.
      *
      * @param request - GetModelApiRequest
      *
@@ -9523,6 +9701,65 @@ class APIG extends OpenApiClient
         $headers = [];
 
         return $this->getModelGroupWithOptions($modelGroupId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.
+     *
+     * @param request - GetModelRequestRateLimitRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetModelRequestRateLimitResponse
+     *
+     * @param string                          $gatewayId
+     * @param string                          $modelId
+     * @param GetModelRequestRateLimitRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return GetModelRequestRateLimitResponse
+     */
+    public function getModelRequestRateLimitWithOptions($gatewayId, $modelId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetModelRequestRateLimit',
+            'version' => '2024-03-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/gateways/' . Url::percentEncode($gatewayId) . '/model-rpm/' . Url::percentEncode($modelId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetModelRequestRateLimitResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.
+     *
+     * @param request - GetModelRequestRateLimitRequest
+     *
+     * @returns GetModelRequestRateLimitResponse
+     *
+     * @param string                          $gatewayId
+     * @param string                          $modelId
+     * @param GetModelRequestRateLimitRequest $request
+     *
+     * @return GetModelRequestRateLimitResponse
+     */
+    public function getModelRequestRateLimit($gatewayId, $modelId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getModelRequestRateLimitWithOptions($gatewayId, $modelId, $request, $headers, $runtime);
     }
 
     /**
@@ -9852,7 +10089,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.
+     * Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.
      *
      * @param request - GetPortalRequest
      * @param headers - map
@@ -9889,7 +10126,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.
+     * Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.
      *
      * @param request - GetPortalRequest
      *
@@ -10080,7 +10317,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the resource overview information.
+     * Retrieves resource overview information.
      *
      * @param request - GetResourceOverviewRequest
      * @param headers - map
@@ -10122,7 +10359,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the resource overview information.
+     * Retrieves resource overview information.
      *
      * @param request - GetResourceOverviewRequest
      *
@@ -11008,7 +11245,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the list of AI model providers.
+     * Queries AI model providers.
      *
      * @param request - ListAiModelProvidersRequest
      * @param headers - map
@@ -11028,6 +11265,10 @@ class APIG extends OpenApiClient
         $query = [];
         if (null !== $request->gatewayId) {
             @$query['gatewayId'] = $request->gatewayId;
+        }
+
+        if (null !== $request->includeTaskScenarioModels) {
+            @$query['includeTaskScenarioModels'] = $request->includeTaskScenarioModels;
         }
 
         if (null !== $request->pageNumber) {
@@ -11062,7 +11303,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the list of AI model providers.
+     * Queries AI model providers.
      *
      * @param request - ListAiModelProvidersRequest
      *
@@ -11389,7 +11630,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the list of batch import tasks.
+     * Queries a list of batch import tasks.
      *
      * @param request - ListBatchImportTasksRequest
      * @param headers - map
@@ -11459,7 +11700,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the list of batch import tasks.
+     * Queries a list of batch import tasks.
      *
      * @param request - ListBatchImportTasksRequest
      *
@@ -12783,7 +13024,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the list of gateway load balancers.
+     * Retrieves the list of gateway load balancers.
      *
      * @param request - ListGatewayLoadBalancersRequest
      * @param headers - map
@@ -12846,7 +13087,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the list of gateway load balancers.
+     * Retrieves the list of gateway load balancers.
      *
      * @param request - ListGatewayLoadBalancersRequest
      *
@@ -12959,10 +13200,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
+     * Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\\"s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
      *
      * @remarks
-     * Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
+     * Retrieves historical events delivered by the current user\\"s dedicated Professional AI gateway to the user\\"s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
      *
      * @param request - ListGatewayWebsocketEventsRequest
      * @param headers - map
@@ -13037,10 +13278,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
+     * Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\\"s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
      *
      * @remarks
-     * Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
+     * Retrieves historical events delivered by the current user\\"s dedicated Professional AI gateway to the user\\"s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
      *
      * @param request - ListGatewayWebsocketEventsRequest
      *
@@ -13432,7 +13673,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of API operations.
+     * Retrieves a list of APIs.
      *
      * @param request - ListHttpApiOperationsRequest
      * @param headers - map
@@ -13523,7 +13764,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of API operations.
+     * Retrieves a list of APIs.
      *
      * @param request - ListHttpApiOperationsRequest
      *
@@ -13662,7 +13903,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of HTTP APIs.
+     * Retrieves the list of HTTP APIs.
      *
      * @param request - ListHttpApisRequest
      * @param headers - map
@@ -13768,7 +14009,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of HTTP APIs.
+     * Retrieves the list of HTTP APIs.
      *
      * @param request - ListHttpApisRequest
      *
@@ -14207,7 +14448,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries model APIs.
+     * Queries the list of model APIs.
      *
      * @param request - ListModelApisRequest
      * @param headers - map
@@ -14273,7 +14514,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries model APIs.
+     * Queries the list of model APIs.
      *
      * @param request - ListModelApisRequest
      *
@@ -14483,7 +14724,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the plugin mount list.
+     * Retrieves the list of plugin mounts.
      *
      * @param request - ListPluginAttachmentsRequest
      * @param headers - map
@@ -14557,7 +14798,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the plugin mount list.
+     * Retrieves the list of plugin mounts.
      *
      * @param request - ListPluginAttachmentsRequest
      *
@@ -14799,7 +15040,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of plug-ins.
+     * Retrieves a list of plugins.
      *
      * @param request - ListPluginsRequest
      * @param headers - map
@@ -14877,7 +15118,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of plug-ins.
+     * Retrieves a list of plugins.
      *
      * @param request - ListPluginsRequest
      *
@@ -15141,7 +15382,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.
+     * Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.
      *
      * @param request - ListPortalsRequest
      * @param headers - map
@@ -15199,7 +15440,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.
+     * Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.
      *
      * @param request - ListPortalsRequest
      *
@@ -15508,7 +15749,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.
+     * Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.
      *
      * @param request - ListProductsRequest
      * @param headers - map
@@ -15582,7 +15823,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.
+     * Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.
      *
      * @param request - ListProductsRequest
      *
@@ -16467,7 +16708,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Simulates the impact of logical model modifications.
+     * Previews the impact of modifying a logical model.
      *
      * @param request - PreviewLogicalModelUpdateRequest
      * @param headers - map
@@ -16534,7 +16775,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Simulates the impact of logical model modifications.
+     * Previews the impact of modifying a logical model.
      *
      * @param request - PreviewLogicalModelUpdateRequest
      *
@@ -16657,6 +16898,10 @@ class APIG extends OpenApiClient
 
         if (null !== $request->environmentId) {
             @$query['environmentId'] = $request->environmentId;
+        }
+
+        if (null !== $request->gatewayId) {
+            @$query['gatewayId'] = $request->gatewayId;
         }
 
         if (null !== $request->groupByApi) {
@@ -17138,7 +17383,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Revokes the model card entitlements for a consumer.
+     * Revokes model card permissions for a consumer.
      *
      * @param request - RevokeConsumerModelCardGrantsRequest
      * @param headers - map
@@ -17193,7 +17438,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Revokes the model card entitlements for a consumer.
+     * Revokes model card permissions for a consumer.
      *
      * @param request - RevokeConsumerModelCardGrantsRequest
      *
@@ -20123,6 +20368,83 @@ class APIG extends OpenApiClient
     }
 
     /**
+     * Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.
+     *
+     * @param request - UpdateModelRequestRateLimitRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateModelRequestRateLimitResponse
+     *
+     * @param string                             $gatewayId
+     * @param string                             $modelId
+     * @param UpdateModelRequestRateLimitRequest $request
+     * @param string[]                           $headers
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return UpdateModelRequestRateLimitResponse
+     */
+    public function updateModelRequestRateLimitWithOptions($gatewayId, $modelId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->consumerGroups) {
+            @$body['consumerGroups'] = $request->consumerGroups;
+        }
+
+        if (null !== $request->consumers) {
+            @$body['consumers'] = $request->consumers;
+        }
+
+        if (null !== $request->expectedRevision) {
+            @$body['expectedRevision'] = $request->expectedRevision;
+        }
+
+        if (null !== $request->globalRpm) {
+            @$body['globalRpm'] = $request->globalRpm;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateModelRequestRateLimit',
+            'version' => '2024-03-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/gateways/' . Url::percentEncode($gatewayId) . '/model-rpm/' . Url::percentEncode($modelId) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateModelRequestRateLimitResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.
+     *
+     * @param request - UpdateModelRequestRateLimitRequest
+     *
+     * @returns UpdateModelRequestRateLimitResponse
+     *
+     * @param string                             $gatewayId
+     * @param string                             $modelId
+     * @param UpdateModelRequestRateLimitRequest $request
+     *
+     * @return UpdateModelRequestRateLimitResponse
+     */
+    public function updateModelRequestRateLimit($gatewayId, $modelId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateModelRequestRateLimitWithOptions($gatewayId, $modelId, $request, $headers, $runtime);
+    }
+
+    /**
      * Modifies the token throttling rules for a model.
      *
      * @param request - UpdateModelTokenRateLimitRequest
@@ -20143,6 +20465,10 @@ class APIG extends OpenApiClient
     {
         $request->validate();
         $body = [];
+        if (null !== $request->consumerGroups) {
+            @$body['consumerGroups'] = $request->consumerGroups;
+        }
+
         if (null !== $request->consumers) {
             @$body['consumers'] = $request->consumers;
         }
@@ -20855,6 +21181,10 @@ class APIG extends OpenApiClient
 
         if (null !== $request->protocol) {
             @$body['protocol'] = $request->protocol;
+        }
+
+        if (null !== $request->useSocks5Proxy) {
+            @$body['useSocks5Proxy'] = $request->useSocks5Proxy;
         }
 
         $req = new OpenApiRequest([

@@ -14,6 +14,11 @@ use AlibabaCloud\SDK\APIG\V20240327\Models\HttpApiDeployConfig\subDomains;
 class HttpApiDeployConfig extends Model
 {
     /**
+     * @var string
+     */
+    public $aiAutoRouterSubtype;
+
+    /**
      * @var bool
      */
     public $autoDeploy;
@@ -112,7 +117,13 @@ class HttpApiDeployConfig extends Model
      * @var string[]
      */
     public $systemModelTiers;
+
+    /**
+     * @var TaskScenarioRouting
+     */
+    public $taskScenarioRouting;
     protected $_name = [
+        'aiAutoRouterSubtype' => 'aiAutoRouterSubtype',
         'autoDeploy' => 'autoDeploy',
         'backendScene' => 'backendScene',
         'builtinRouteNames' => 'builtinRouteNames',
@@ -133,6 +144,7 @@ class HttpApiDeployConfig extends Model
         'serviceConfigs' => 'serviceConfigs',
         'subDomains' => 'subDomains',
         'systemModelTiers' => 'systemModelTiers',
+        'taskScenarioRouting' => 'taskScenarioRouting',
     ];
 
     public function validate()
@@ -176,12 +188,19 @@ class HttpApiDeployConfig extends Model
         if (\is_array($this->systemModelTiers)) {
             Model::validateArray($this->systemModelTiers);
         }
+        if (null !== $this->taskScenarioRouting) {
+            $this->taskScenarioRouting->validate();
+        }
         parent::validate();
     }
 
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->aiAutoRouterSubtype) {
+            $res['aiAutoRouterSubtype'] = $this->aiAutoRouterSubtype;
+        }
+
         if (null !== $this->autoDeploy) {
             $res['autoDeploy'] = $this->autoDeploy;
         }
@@ -325,6 +344,10 @@ class HttpApiDeployConfig extends Model
             }
         }
 
+        if (null !== $this->taskScenarioRouting) {
+            $res['taskScenarioRouting'] = null !== $this->taskScenarioRouting ? $this->taskScenarioRouting->toArray($noStream) : $this->taskScenarioRouting;
+        }
+
         return $res;
     }
 
@@ -336,6 +359,10 @@ class HttpApiDeployConfig extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['aiAutoRouterSubtype'])) {
+            $model->aiAutoRouterSubtype = $map['aiAutoRouterSubtype'];
+        }
+
         if (isset($map['autoDeploy'])) {
             $model->autoDeploy = $map['autoDeploy'];
         }
@@ -477,6 +504,10 @@ class HttpApiDeployConfig extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['taskScenarioRouting'])) {
+            $model->taskScenarioRouting = TaskScenarioRouting::fromMap($map['taskScenarioRouting']);
         }
 
         return $model;

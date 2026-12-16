@@ -16,6 +16,11 @@ class ingressConfig extends Model
     /**
      * @var string
      */
+    public $gatewayId;
+
+    /**
+     * @var string
+     */
     public $ingressClass;
 
     /**
@@ -34,6 +39,7 @@ class ingressConfig extends Model
     public $watchNamespace;
     protected $_name = [
         'environmentId' => 'environmentId',
+        'gatewayId' => 'gatewayId',
         'ingressClass' => 'ingressClass',
         'overrideIngressIp' => 'overrideIngressIp',
         'sourceId' => 'sourceId',
@@ -50,6 +56,10 @@ class ingressConfig extends Model
         $res = [];
         if (null !== $this->environmentId) {
             $res['environmentId'] = $this->environmentId;
+        }
+
+        if (null !== $this->gatewayId) {
+            $res['gatewayId'] = $this->gatewayId;
         }
 
         if (null !== $this->ingressClass) {
@@ -81,6 +91,10 @@ class ingressConfig extends Model
         $model = new self();
         if (isset($map['environmentId'])) {
             $model->environmentId = $map['environmentId'];
+        }
+
+        if (isset($map['gatewayId'])) {
+            $model->gatewayId = $map['gatewayId'];
         }
 
         if (isset($map['ingressClass'])) {

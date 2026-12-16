@@ -24,10 +24,16 @@ class items extends Model
      * @var string
      */
     public $value;
+
+    /**
+     * @var string
+     */
+    public $valueState;
     protected $_name = [
         'constraints' => 'constraints',
         'definition' => 'definition',
         'value' => 'value',
+        'valueState' => 'valueState',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class items extends Model
             $res['value'] = $this->value;
         }
 
+        if (null !== $this->valueState) {
+            $res['valueState'] = $this->valueState;
+        }
+
         return $res;
     }
 
@@ -77,6 +87,10 @@ class items extends Model
 
         if (isset($map['value'])) {
             $model->value = $map['value'];
+        }
+
+        if (isset($map['valueState'])) {
+            $model->valueState = $map['valueState'];
         }
 
         return $model;

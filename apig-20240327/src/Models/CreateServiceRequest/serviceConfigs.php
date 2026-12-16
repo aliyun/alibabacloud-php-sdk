@@ -67,6 +67,11 @@ class serviceConfigs extends Model
     public $sourceId;
 
     /**
+     * @var bool
+     */
+    public $useSocks5Proxy;
+
+    /**
      * @var validationOptions
      */
     public $validationOptions;
@@ -82,6 +87,7 @@ class serviceConfigs extends Model
         'namespace' => 'namespace',
         'qualifier' => 'qualifier',
         'sourceId' => 'sourceId',
+        'useSocks5Proxy' => 'useSocks5Proxy',
         'validationOptions' => 'validationOptions',
     ];
 
@@ -166,6 +172,10 @@ class serviceConfigs extends Model
             $res['sourceId'] = $this->sourceId;
         }
 
+        if (null !== $this->useSocks5Proxy) {
+            $res['useSocks5Proxy'] = $this->useSocks5Proxy;
+        }
+
         if (null !== $this->validationOptions) {
             $res['validationOptions'] = null !== $this->validationOptions ? $this->validationOptions->toArray($noStream) : $this->validationOptions;
         }
@@ -237,6 +247,10 @@ class serviceConfigs extends Model
 
         if (isset($map['sourceId'])) {
             $model->sourceId = $map['sourceId'];
+        }
+
+        if (isset($map['useSocks5Proxy'])) {
+            $model->useSocks5Proxy = $map['useSocks5Proxy'];
         }
 
         if (isset($map['validationOptions'])) {

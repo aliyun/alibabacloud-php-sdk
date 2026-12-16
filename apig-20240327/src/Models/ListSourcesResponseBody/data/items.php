@@ -26,6 +26,11 @@ class items extends Model
     public $createTimestamp;
 
     /**
+     * @var bool
+     */
+    public $forceDeleteSupported;
+
+    /**
      * @var k8sSourceInfo
      */
     public $k8sSourceInfo;
@@ -58,6 +63,7 @@ class items extends Model
         'associationReason' => 'associationReason',
         'associationStatus' => 'associationStatus',
         'createTimestamp' => 'createTimestamp',
+        'forceDeleteSupported' => 'forceDeleteSupported',
         'k8sSourceInfo' => 'k8sSourceInfo',
         'nacosSourceInfo' => 'nacosSourceInfo',
         'name' => 'name',
@@ -90,6 +96,10 @@ class items extends Model
 
         if (null !== $this->createTimestamp) {
             $res['createTimestamp'] = $this->createTimestamp;
+        }
+
+        if (null !== $this->forceDeleteSupported) {
+            $res['forceDeleteSupported'] = $this->forceDeleteSupported;
         }
 
         if (null !== $this->k8sSourceInfo) {
@@ -137,6 +147,10 @@ class items extends Model
 
         if (isset($map['createTimestamp'])) {
             $model->createTimestamp = $map['createTimestamp'];
+        }
+
+        if (isset($map['forceDeleteSupported'])) {
+            $model->forceDeleteSupported = $map['forceDeleteSupported'];
         }
 
         if (isset($map['k8sSourceInfo'])) {

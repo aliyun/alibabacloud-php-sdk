@@ -14,6 +14,11 @@ class ListAiModelProvidersRequest extends Model
     public $gatewayId;
 
     /**
+     * @var bool
+     */
+    public $includeTaskScenarioModels;
+
+    /**
      * @var int
      */
     public $pageNumber;
@@ -29,6 +34,7 @@ class ListAiModelProvidersRequest extends Model
     public $provider;
     protected $_name = [
         'gatewayId' => 'gatewayId',
+        'includeTaskScenarioModels' => 'includeTaskScenarioModels',
         'pageNumber' => 'pageNumber',
         'pageSize' => 'pageSize',
         'provider' => 'provider',
@@ -44,6 +50,10 @@ class ListAiModelProvidersRequest extends Model
         $res = [];
         if (null !== $this->gatewayId) {
             $res['gatewayId'] = $this->gatewayId;
+        }
+
+        if (null !== $this->includeTaskScenarioModels) {
+            $res['includeTaskScenarioModels'] = $this->includeTaskScenarioModels;
         }
 
         if (null !== $this->pageNumber) {
@@ -71,6 +81,10 @@ class ListAiModelProvidersRequest extends Model
         $model = new self();
         if (isset($map['gatewayId'])) {
             $model->gatewayId = $map['gatewayId'];
+        }
+
+        if (isset($map['includeTaskScenarioModels'])) {
+            $model->includeTaskScenarioModels = $map['includeTaskScenarioModels'];
         }
 
         if (isset($map['pageNumber'])) {

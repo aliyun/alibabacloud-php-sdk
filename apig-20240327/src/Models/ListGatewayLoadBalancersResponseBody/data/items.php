@@ -22,6 +22,11 @@ class items extends Model
     public $editEnable;
 
     /**
+     * @var bool
+     */
+    public $enablePvlConnectionInfo;
+
+    /**
      * @var string
      */
     public $gatewayId;
@@ -103,6 +108,7 @@ class items extends Model
     protected $_name = [
         'defaultGatewayIngress' => 'defaultGatewayIngress',
         'editEnable' => 'editEnable',
+        'enablePvlConnectionInfo' => 'enablePvlConnectionInfo',
         'gatewayId' => 'gatewayId',
         'loadBalancerAddress' => 'loadBalancerAddress',
         'loadBalancerAddressIpVersion' => 'loadBalancerAddressIpVersion',
@@ -144,6 +150,10 @@ class items extends Model
 
         if (null !== $this->editEnable) {
             $res['editEnable'] = $this->editEnable;
+        }
+
+        if (null !== $this->enablePvlConnectionInfo) {
+            $res['enablePvlConnectionInfo'] = $this->enablePvlConnectionInfo;
         }
 
         if (null !== $this->gatewayId) {
@@ -248,6 +258,10 @@ class items extends Model
 
         if (isset($map['editEnable'])) {
             $model->editEnable = $map['editEnable'];
+        }
+
+        if (isset($map['enablePvlConnectionInfo'])) {
+            $model->enablePvlConnectionInfo = $map['enablePvlConnectionInfo'];
         }
 
         if (isset($map['gatewayId'])) {

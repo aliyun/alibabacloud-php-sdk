@@ -26,6 +26,11 @@ class data extends Model
     public $createTimestamp;
 
     /**
+     * @var bool
+     */
+    public $forceDeleteSupported;
+
+    /**
      * @var string
      */
     public $gatewayId;
@@ -68,6 +73,7 @@ class data extends Model
         'associationReason' => 'associationReason',
         'associationStatus' => 'associationStatus',
         'createTimestamp' => 'createTimestamp',
+        'forceDeleteSupported' => 'forceDeleteSupported',
         'gatewayId' => 'gatewayId',
         'k8SSourceInfo' => 'k8SSourceInfo',
         'nacosSourceInfo' => 'nacosSourceInfo',
@@ -102,6 +108,10 @@ class data extends Model
 
         if (null !== $this->createTimestamp) {
             $res['createTimestamp'] = $this->createTimestamp;
+        }
+
+        if (null !== $this->forceDeleteSupported) {
+            $res['forceDeleteSupported'] = $this->forceDeleteSupported;
         }
 
         if (null !== $this->gatewayId) {
@@ -157,6 +167,10 @@ class data extends Model
 
         if (isset($map['createTimestamp'])) {
             $model->createTimestamp = $map['createTimestamp'];
+        }
+
+        if (isset($map['forceDeleteSupported'])) {
+            $model->forceDeleteSupported = $map['forceDeleteSupported'];
         }
 
         if (isset($map['gatewayId'])) {

@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewRespon
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\gateway;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\impacts;
+use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\modelRpmLimits;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\modelTpmLimits;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\quotas;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\resources;
@@ -34,6 +35,11 @@ class data extends Model
     public $impacts;
 
     /**
+     * @var modelRpmLimits[]
+     */
+    public $modelRpmLimits;
+
+    /**
      * @var modelTpmLimits[]
      */
     public $modelTpmLimits;
@@ -52,6 +58,7 @@ class data extends Model
         'gateway' => 'gateway',
         'identityDescription' => 'identityDescription',
         'impacts' => 'impacts',
+        'modelRpmLimits' => 'modelRpmLimits',
         'modelTpmLimits' => 'modelTpmLimits',
         'quotas' => 'quotas',
         'resources' => 'resources',
@@ -64,6 +71,9 @@ class data extends Model
         }
         if (\is_array($this->impacts)) {
             Model::validateArray($this->impacts);
+        }
+        if (\is_array($this->modelRpmLimits)) {
+            Model::validateArray($this->modelRpmLimits);
         }
         if (\is_array($this->modelTpmLimits)) {
             Model::validateArray($this->modelTpmLimits);
@@ -98,6 +108,17 @@ class data extends Model
                 $n1 = 0;
                 foreach ($this->impacts as $item1) {
                     $res['impacts'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->modelRpmLimits) {
+            if (\is_array($this->modelRpmLimits)) {
+                $res['modelRpmLimits'] = [];
+                $n1 = 0;
+                foreach ($this->modelRpmLimits as $item1) {
+                    $res['modelRpmLimits'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
                     ++$n1;
                 }
             }
@@ -165,6 +186,17 @@ class data extends Model
                 $n1 = 0;
                 foreach ($map['impacts'] as $item1) {
                     $model->impacts[$n1] = impacts::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['modelRpmLimits'])) {
+            if (!empty($map['modelRpmLimits'])) {
+                $model->modelRpmLimits = [];
+                $n1 = 0;
+                foreach ($map['modelRpmLimits'] as $item1) {
+                    $model->modelRpmLimits[$n1] = modelRpmLimits::fromMap($item1);
                     ++$n1;
                 }
             }

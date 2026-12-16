@@ -80,6 +80,11 @@ class UpdateServiceRequest extends Model
      * @var string
      */
     public $protocol;
+
+    /**
+     * @var bool
+     */
+    public $useSocks5Proxy;
     protected $_name = [
         'addresses' => 'addresses',
         'agentServiceConfig' => 'agentServiceConfig',
@@ -95,6 +100,7 @@ class UpdateServiceRequest extends Model
         'outlierDetectionConfig' => 'outlierDetectionConfig',
         'ports' => 'ports',
         'protocol' => 'protocol',
+        'useSocks5Proxy' => 'useSocks5Proxy',
     ];
 
     public function validate()
@@ -223,6 +229,10 @@ class UpdateServiceRequest extends Model
             $res['protocol'] = $this->protocol;
         }
 
+        if (null !== $this->useSocks5Proxy) {
+            $res['useSocks5Proxy'] = $this->useSocks5Proxy;
+        }
+
         return $res;
     }
 
@@ -323,6 +333,10 @@ class UpdateServiceRequest extends Model
 
         if (isset($map['protocol'])) {
             $model->protocol = $map['protocol'];
+        }
+
+        if (isset($map['useSocks5Proxy'])) {
+            $model->useSocks5Proxy = $map['useSocks5Proxy'];
         }
 
         return $model;

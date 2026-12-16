@@ -13,8 +13,14 @@ class data extends Model
      * @var items[]
      */
     public $items;
+
+    /**
+     * @var bool
+     */
+    public $pvlConnectionInfoSupported;
     protected $_name = [
         'items' => 'items',
+        'pvlConnectionInfoSupported' => 'pvlConnectionInfoSupported',
     ];
 
     public function validate()
@@ -39,6 +45,10 @@ class data extends Model
             }
         }
 
+        if (null !== $this->pvlConnectionInfoSupported) {
+            $res['pvlConnectionInfoSupported'] = $this->pvlConnectionInfoSupported;
+        }
+
         return $res;
     }
 
@@ -59,6 +69,10 @@ class data extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['pvlConnectionInfoSupported'])) {
+            $model->pvlConnectionInfoSupported = $map['pvlConnectionInfoSupported'];
         }
 
         return $model;

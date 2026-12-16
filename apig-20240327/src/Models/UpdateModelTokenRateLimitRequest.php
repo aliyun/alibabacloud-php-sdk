@@ -5,10 +5,16 @@
 namespace AlibabaCloud\SDK\APIG\V20240327\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelTokenRateLimitRequest\consumerGroups;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelTokenRateLimitRequest\consumers;
 
 class UpdateModelTokenRateLimitRequest extends Model
 {
+    /**
+     * @var consumerGroups[]
+     */
+    public $consumerGroups;
+
     /**
      * @var consumers[]
      */
@@ -24,6 +30,7 @@ class UpdateModelTokenRateLimitRequest extends Model
      */
     public $globalTpm;
     protected $_name = [
+        'consumerGroups' => 'consumerGroups',
         'consumers' => 'consumers',
         'expectedRevision' => 'expectedRevision',
         'globalTpm' => 'globalTpm',
@@ -31,6 +38,9 @@ class UpdateModelTokenRateLimitRequest extends Model
 
     public function validate()
     {
+        if (\is_array($this->consumerGroups)) {
+            Model::validateArray($this->consumerGroups);
+        }
         if (\is_array($this->consumers)) {
             Model::validateArray($this->consumers);
         }
@@ -40,6 +50,17 @@ class UpdateModelTokenRateLimitRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->consumerGroups) {
+            if (\is_array($this->consumerGroups)) {
+                $res['consumerGroups'] = [];
+                $n1 = 0;
+                foreach ($this->consumerGroups as $item1) {
+                    $res['consumerGroups'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->consumers) {
             if (\is_array($this->consumers)) {
                 $res['consumers'] = [];
@@ -70,6 +91,17 @@ class UpdateModelTokenRateLimitRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['consumerGroups'])) {
+            if (!empty($map['consumerGroups'])) {
+                $model->consumerGroups = [];
+                $n1 = 0;
+                foreach ($map['consumerGroups'] as $item1) {
+                    $model->consumerGroups[$n1] = consumerGroups::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['consumers'])) {
             if (!empty($map['consumers'])) {
                 $model->consumers = [];

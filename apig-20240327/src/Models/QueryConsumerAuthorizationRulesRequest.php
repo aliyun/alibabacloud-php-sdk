@@ -39,6 +39,11 @@ class QueryConsumerAuthorizationRulesRequest extends Model
     public $environmentId;
 
     /**
+     * @var string
+     */
+    public $gatewayId;
+
+    /**
      * @var bool
      */
     public $groupByApi;
@@ -84,6 +89,7 @@ class QueryConsumerAuthorizationRulesRequest extends Model
         'consumerId' => 'consumerId',
         'consumerNameLike' => 'consumerNameLike',
         'environmentId' => 'environmentId',
+        'gatewayId' => 'gatewayId',
         'groupByApi' => 'groupByApi',
         'pageNumber' => 'pageNumber',
         'pageSize' => 'pageSize',
@@ -124,6 +130,10 @@ class QueryConsumerAuthorizationRulesRequest extends Model
 
         if (null !== $this->environmentId) {
             $res['environmentId'] = $this->environmentId;
+        }
+
+        if (null !== $this->gatewayId) {
+            $res['gatewayId'] = $this->gatewayId;
         }
 
         if (null !== $this->groupByApi) {
@@ -191,6 +201,10 @@ class QueryConsumerAuthorizationRulesRequest extends Model
 
         if (isset($map['environmentId'])) {
             $model->environmentId = $map['environmentId'];
+        }
+
+        if (isset($map['gatewayId'])) {
+            $model->gatewayId = $map['gatewayId'];
         }
 
         if (isset($map['groupByApi'])) {

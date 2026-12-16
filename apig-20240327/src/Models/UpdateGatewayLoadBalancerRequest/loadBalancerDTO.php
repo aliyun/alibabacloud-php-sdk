@@ -10,6 +10,11 @@ use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateGatewayLoadBalancerRequest\load
 class loadBalancerDTO extends Model
 {
     /**
+     * @var bool
+     */
+    public $enablePvlConnectionInfo;
+
+    /**
      * @var string
      */
     public $loadBalancerId;
@@ -34,6 +39,7 @@ class loadBalancerDTO extends Model
      */
     public $virtualServiceList;
     protected $_name = [
+        'enablePvlConnectionInfo' => 'enablePvlConnectionInfo',
         'loadBalancerId' => 'loadBalancerId',
         'loadBalancerType' => 'loadBalancerType',
         'networkType' => 'networkType',
@@ -52,6 +58,10 @@ class loadBalancerDTO extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->enablePvlConnectionInfo) {
+            $res['enablePvlConnectionInfo'] = $this->enablePvlConnectionInfo;
+        }
+
         if (null !== $this->loadBalancerId) {
             $res['loadBalancerId'] = $this->loadBalancerId;
         }
@@ -90,6 +100,10 @@ class loadBalancerDTO extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['enablePvlConnectionInfo'])) {
+            $model->enablePvlConnectionInfo = $map['enablePvlConnectionInfo'];
+        }
+
         if (isset($map['loadBalancerId'])) {
             $model->loadBalancerId = $map['loadBalancerId'];
         }

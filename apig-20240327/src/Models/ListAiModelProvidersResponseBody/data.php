@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\APIG\V20240327\Models\ListAiModelProvidersResponseBod
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ListAiModelProvidersResponseBody\data\items;
+use AlibabaCloud\SDK\APIG\V20240327\Models\ListAiModelProvidersResponseBody\data\taskScenarioModels;
 
 class data extends Model
 {
@@ -25,6 +26,11 @@ class data extends Model
     public $pageSize;
 
     /**
+     * @var taskScenarioModels[]
+     */
+    public $taskScenarioModels;
+
+    /**
      * @var int
      */
     public $totalSize;
@@ -32,6 +38,7 @@ class data extends Model
         'items' => 'items',
         'pageNumber' => 'pageNumber',
         'pageSize' => 'pageSize',
+        'taskScenarioModels' => 'taskScenarioModels',
         'totalSize' => 'totalSize',
     ];
 
@@ -39,6 +46,9 @@ class data extends Model
     {
         if (\is_array($this->items)) {
             Model::validateArray($this->items);
+        }
+        if (\is_array($this->taskScenarioModels)) {
+            Model::validateArray($this->taskScenarioModels);
         }
         parent::validate();
     }
@@ -63,6 +73,17 @@ class data extends Model
 
         if (null !== $this->pageSize) {
             $res['pageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->taskScenarioModels) {
+            if (\is_array($this->taskScenarioModels)) {
+                $res['taskScenarioModels'] = [];
+                $n1 = 0;
+                foreach ($this->taskScenarioModels as $item1) {
+                    $res['taskScenarioModels'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->totalSize) {
@@ -97,6 +118,17 @@ class data extends Model
 
         if (isset($map['pageSize'])) {
             $model->pageSize = $map['pageSize'];
+        }
+
+        if (isset($map['taskScenarioModels'])) {
+            if (!empty($map['taskScenarioModels'])) {
+                $model->taskScenarioModels = [];
+                $n1 = 0;
+                foreach ($map['taskScenarioModels'] as $item1) {
+                    $model->taskScenarioModels[$n1] = taskScenarioModels::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['totalSize'])) {

@@ -15,6 +15,11 @@ class data extends Model
     public $editEnable;
 
     /**
+     * @var bool
+     */
+    public $enablePvlConnectionInfo;
+
+    /**
      * @var string
      */
     public $loadBalancerAddress;
@@ -60,6 +65,7 @@ class data extends Model
     public $virtualServiceList;
     protected $_name = [
         'editEnable' => 'editEnable',
+        'enablePvlConnectionInfo' => 'enablePvlConnectionInfo',
         'loadBalancerAddress' => 'loadBalancerAddress',
         'loadBalancerId' => 'loadBalancerId',
         'loadBalancerName' => 'loadBalancerName',
@@ -87,6 +93,10 @@ class data extends Model
         $res = [];
         if (null !== $this->editEnable) {
             $res['editEnable'] = $this->editEnable;
+        }
+
+        if (null !== $this->enablePvlConnectionInfo) {
+            $res['enablePvlConnectionInfo'] = $this->enablePvlConnectionInfo;
         }
 
         if (null !== $this->loadBalancerAddress) {
@@ -152,6 +162,10 @@ class data extends Model
         $model = new self();
         if (isset($map['editEnable'])) {
             $model->editEnable = $map['editEnable'];
+        }
+
+        if (isset($map['enablePvlConnectionInfo'])) {
+            $model->enablePvlConnectionInfo = $map['enablePvlConnectionInfo'];
         }
 
         if (isset($map['loadBalancerAddress'])) {

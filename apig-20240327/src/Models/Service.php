@@ -130,6 +130,11 @@ class Service extends Model
     /**
      * @var string
      */
+    public $serviceFQDN;
+
+    /**
+     * @var string
+     */
     public $serviceId;
 
     /**
@@ -151,6 +156,11 @@ class Service extends Model
      * @var int
      */
     public $updateTimestamp;
+
+    /**
+     * @var bool
+     */
+    public $useSocks5Proxy;
 
     /**
      * @var versions[]
@@ -180,11 +190,13 @@ class Service extends Model
         'resourceGroupId' => 'resourceGroupId',
         'runtimeDetailErrorCode' => 'runtimeDetailErrorCode',
         'runtimeDetailStatus' => 'runtimeDetailStatus',
+        'serviceFQDN' => 'serviceFQDN',
         'serviceId' => 'serviceId',
         'serviceMetaData' => 'serviceMetaData',
         'sourceType' => 'sourceType',
         'unhealthyEndpoints' => 'unhealthyEndpoints',
         'updateTimestamp' => 'updateTimestamp',
+        'useSocks5Proxy' => 'useSocks5Proxy',
         'versions' => 'versions',
     ];
 
@@ -359,6 +371,10 @@ class Service extends Model
             $res['runtimeDetailStatus'] = $this->runtimeDetailStatus;
         }
 
+        if (null !== $this->serviceFQDN) {
+            $res['serviceFQDN'] = $this->serviceFQDN;
+        }
+
         if (null !== $this->serviceId) {
             $res['serviceId'] = $this->serviceId;
         }
@@ -384,6 +400,10 @@ class Service extends Model
 
         if (null !== $this->updateTimestamp) {
             $res['updateTimestamp'] = $this->updateTimestamp;
+        }
+
+        if (null !== $this->useSocks5Proxy) {
+            $res['useSocks5Proxy'] = $this->useSocks5Proxy;
         }
 
         if (null !== $this->versions) {
@@ -535,6 +555,10 @@ class Service extends Model
             $model->runtimeDetailStatus = $map['runtimeDetailStatus'];
         }
 
+        if (isset($map['serviceFQDN'])) {
+            $model->serviceFQDN = $map['serviceFQDN'];
+        }
+
         if (isset($map['serviceId'])) {
             $model->serviceId = $map['serviceId'];
         }
@@ -560,6 +584,10 @@ class Service extends Model
 
         if (isset($map['updateTimestamp'])) {
             $model->updateTimestamp = $map['updateTimestamp'];
+        }
+
+        if (isset($map['useSocks5Proxy'])) {
+            $model->useSocks5Proxy = $map['useSocks5Proxy'];
         }
 
         if (isset($map['versions'])) {

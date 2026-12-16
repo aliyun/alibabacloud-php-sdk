@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\APIG\V20240327\Models\ModelApiApiInfo\ingressInfo;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ModelApiApiInfo\modelApiInfo;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ModelApiApiInfo\modelCardRuntimeDiagnostics;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ModelApiApiInfo\publishedEndpoints;
+use AlibabaCloud\SDK\APIG\V20240327\Models\ModelApiApiInfo\publishedExecution;
 
 class ModelApiApiInfo extends Model
 {
@@ -123,6 +124,11 @@ class ModelApiApiInfo extends Model
     public $publishedEndpoints;
 
     /**
+     * @var publishedExecution
+     */
+    public $publishedExecution;
+
+    /**
      * @var string
      */
     public $resourceGroupId;
@@ -164,6 +170,7 @@ class ModelApiApiInfo extends Model
         'policyConfigs' => 'policyConfigs',
         'protocols' => 'protocols',
         'publishedEndpoints' => 'publishedEndpoints',
+        'publishedExecution' => 'publishedExecution',
         'resourceGroupId' => 'resourceGroupId',
         'status' => 'status',
         'type' => 'type',
@@ -204,6 +211,9 @@ class ModelApiApiInfo extends Model
         }
         if (\is_array($this->publishedEndpoints)) {
             Model::validateArray($this->publishedEndpoints);
+        }
+        if (null !== $this->publishedExecution) {
+            $this->publishedExecution->validate();
         }
         if (null !== $this->versionInfo) {
             $this->versionInfo->validate();
@@ -354,6 +364,10 @@ class ModelApiApiInfo extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->publishedExecution) {
+            $res['publishedExecution'] = null !== $this->publishedExecution ? $this->publishedExecution->toArray($noStream) : $this->publishedExecution;
         }
 
         if (null !== $this->resourceGroupId) {
@@ -523,6 +537,10 @@ class ModelApiApiInfo extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['publishedExecution'])) {
+            $model->publishedExecution = publishedExecution::fromMap($map['publishedExecution']);
         }
 
         if (isset($map['resourceGroupId'])) {

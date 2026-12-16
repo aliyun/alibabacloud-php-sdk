@@ -16,6 +16,11 @@ class resourceIdentifier extends Model
     /**
      * @var string
      */
+    public $gatewayId;
+
+    /**
+     * @var string
+     */
     public $parentResourceId;
 
     /**
@@ -29,6 +34,7 @@ class resourceIdentifier extends Model
     public $resources;
     protected $_name = [
         'environmentId' => 'environmentId',
+        'gatewayId' => 'gatewayId',
         'parentResourceId' => 'parentResourceId',
         'resourceId' => 'resourceId',
         'resources' => 'resources',
@@ -47,6 +53,10 @@ class resourceIdentifier extends Model
         $res = [];
         if (null !== $this->environmentId) {
             $res['environmentId'] = $this->environmentId;
+        }
+
+        if (null !== $this->gatewayId) {
+            $res['gatewayId'] = $this->gatewayId;
         }
 
         if (null !== $this->parentResourceId) {
@@ -81,6 +91,10 @@ class resourceIdentifier extends Model
         $model = new self();
         if (isset($map['environmentId'])) {
             $model->environmentId = $map['environmentId'];
+        }
+
+        if (isset($map['gatewayId'])) {
+            $model->gatewayId = $map['gatewayId'];
         }
 
         if (isset($map['parentResourceId'])) {
