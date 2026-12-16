@@ -1,3 +1,7 @@
+2026-12-16 Version: 3.0.0
+- Update API ChangeResourceGroup: update response parameters Body.Success' type has changed.
+
+
 2026-11-02 Version: 2.15.1
 - Update API GetInstanceList: add response parameters Body.InstanceList.$.UpgradeServiceDetailInfo.MinorVersion.
 
