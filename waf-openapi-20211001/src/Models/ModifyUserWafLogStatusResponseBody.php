@@ -14,6 +14,11 @@ class ModifyUserWafLogStatusResponseBody extends Model
     public $logStoreName;
 
     /**
+     * @var string
+     */
+    public $project;
+
+    /**
      * @var bool
      */
     public $projectName;
@@ -24,6 +29,7 @@ class ModifyUserWafLogStatusResponseBody extends Model
     public $requestId;
     protected $_name = [
         'logStoreName' => 'LogStoreName',
+        'project' => 'Project',
         'projectName' => 'ProjectName',
         'requestId' => 'RequestId',
     ];
@@ -38,6 +44,10 @@ class ModifyUserWafLogStatusResponseBody extends Model
         $res = [];
         if (null !== $this->logStoreName) {
             $res['LogStoreName'] = $this->logStoreName;
+        }
+
+        if (null !== $this->project) {
+            $res['Project'] = $this->project;
         }
 
         if (null !== $this->projectName) {
@@ -61,6 +71,10 @@ class ModifyUserWafLogStatusResponseBody extends Model
         $model = new self();
         if (isset($map['LogStoreName'])) {
             $model->logStoreName = $map['LogStoreName'];
+        }
+
+        if (isset($map['Project'])) {
+            $model->project = $map['Project'];
         }
 
         if (isset($map['ProjectName'])) {
