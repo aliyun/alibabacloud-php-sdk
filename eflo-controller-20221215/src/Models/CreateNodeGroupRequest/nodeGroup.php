@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateNodeGroupRequest;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateNodeGroupRequest\nodeGroup\networkInterface;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateNodeGroupRequest\nodeGroup\systemDisk;
 
 class nodeGroup extends Model
@@ -38,6 +39,11 @@ class nodeGroup extends Model
      * @var string
      */
     public $machineType;
+
+    /**
+     * @var networkInterface[]
+     */
+    public $networkInterface;
 
     /**
      * @var string
@@ -75,6 +81,7 @@ class nodeGroup extends Model
         'keyPairName' => 'KeyPairName',
         'loginPassword' => 'LoginPassword',
         'machineType' => 'MachineType',
+        'networkInterface' => 'NetworkInterface',
         'nodeGroupDescription' => 'NodeGroupDescription',
         'nodeGroupName' => 'NodeGroupName',
         'ramRoleName' => 'RamRoleName',
@@ -85,6 +92,9 @@ class nodeGroup extends Model
 
     public function validate()
     {
+        if (\is_array($this->networkInterface)) {
+            Model::validateArray($this->networkInterface);
+        }
         if (null !== $this->systemDisk) {
             $this->systemDisk->validate();
         }
@@ -116,6 +126,17 @@ class nodeGroup extends Model
 
         if (null !== $this->machineType) {
             $res['MachineType'] = $this->machineType;
+        }
+
+        if (null !== $this->networkInterface) {
+            if (\is_array($this->networkInterface)) {
+                $res['NetworkInterface'] = [];
+                $n1 = 0;
+                foreach ($this->networkInterface as $item1) {
+                    $res['NetworkInterface'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->nodeGroupDescription) {
@@ -175,6 +196,17 @@ class nodeGroup extends Model
 
         if (isset($map['MachineType'])) {
             $model->machineType = $map['MachineType'];
+        }
+
+        if (isset($map['NetworkInterface'])) {
+            if (!empty($map['NetworkInterface'])) {
+                $model->networkInterface = [];
+                $n1 = 0;
+                foreach ($map['NetworkInterface'] as $item1) {
+                    $model->networkInterface[$n1] = networkInterface::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['NodeGroupDescription'])) {

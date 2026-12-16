@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Eflocontroller\V20221215\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\DescribeNodeGroupResponseBody\networkInterface;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\DescribeNodeGroupResponseBody\systemDisk;
 
 class DescribeNodeGroupResponseBody extends Model
@@ -58,6 +59,11 @@ class DescribeNodeGroupResponseBody extends Model
      * @var string
      */
     public $machineType;
+
+    /**
+     * @var networkInterface[]
+     */
+    public $networkInterface;
 
     /**
      * @var string
@@ -119,6 +125,7 @@ class DescribeNodeGroupResponseBody extends Model
         'keyPairName' => 'KeyPairName',
         'loginType' => 'LoginType',
         'machineType' => 'MachineType',
+        'networkInterface' => 'NetworkInterface',
         'nodeCount' => 'NodeCount',
         'nodeGroupDescription' => 'NodeGroupDescription',
         'nodeGroupId' => 'NodeGroupId',
@@ -133,6 +140,9 @@ class DescribeNodeGroupResponseBody extends Model
 
     public function validate()
     {
+        if (\is_array($this->networkInterface)) {
+            Model::validateArray($this->networkInterface);
+        }
         if (null !== $this->systemDisk) {
             $this->systemDisk->validate();
         }
@@ -180,6 +190,17 @@ class DescribeNodeGroupResponseBody extends Model
 
         if (null !== $this->machineType) {
             $res['MachineType'] = $this->machineType;
+        }
+
+        if (null !== $this->networkInterface) {
+            if (\is_array($this->networkInterface)) {
+                $res['NetworkInterface'] = [];
+                $n1 = 0;
+                foreach ($this->networkInterface as $item1) {
+                    $res['NetworkInterface'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->nodeCount) {
@@ -271,6 +292,17 @@ class DescribeNodeGroupResponseBody extends Model
 
         if (isset($map['MachineType'])) {
             $model->machineType = $map['MachineType'];
+        }
+
+        if (isset($map['NetworkInterface'])) {
+            if (!empty($map['NetworkInterface'])) {
+                $model->networkInterface = [];
+                $n1 = 0;
+                foreach ($map['NetworkInterface'] as $item1) {
+                    $model->networkInterface[$n1] = networkInterface::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['NodeCount'])) {

@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateClusterRequest;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateClusterRequest\nodeGroups\hyperNodes;
+use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateClusterRequest\nodeGroups\networkInterface;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateClusterRequest\nodeGroups\nodes;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateClusterRequest\nodeGroups\systemDisk;
 
@@ -40,6 +41,11 @@ class nodeGroups extends Model
      * @var string
      */
     public $machineType;
+
+    /**
+     * @var networkInterface[]
+     */
+    public $networkInterface;
 
     /**
      * @var string
@@ -87,6 +93,7 @@ class nodeGroups extends Model
         'keyPairName' => 'KeyPairName',
         'loginPassword' => 'LoginPassword',
         'machineType' => 'MachineType',
+        'networkInterface' => 'NetworkInterface',
         'nodeGroupDescription' => 'NodeGroupDescription',
         'nodeGroupName' => 'NodeGroupName',
         'nodes' => 'Nodes',
@@ -101,6 +108,9 @@ class nodeGroups extends Model
     {
         if (\is_array($this->hyperNodes)) {
             Model::validateArray($this->hyperNodes);
+        }
+        if (\is_array($this->networkInterface)) {
+            Model::validateArray($this->networkInterface);
         }
         if (\is_array($this->nodes)) {
             Model::validateArray($this->nodes);
@@ -143,6 +153,17 @@ class nodeGroups extends Model
 
         if (null !== $this->machineType) {
             $res['MachineType'] = $this->machineType;
+        }
+
+        if (null !== $this->networkInterface) {
+            if (\is_array($this->networkInterface)) {
+                $res['NetworkInterface'] = [];
+                $n1 = 0;
+                foreach ($this->networkInterface as $item1) {
+                    $res['NetworkInterface'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->nodeGroupDescription) {
@@ -224,6 +245,17 @@ class nodeGroups extends Model
 
         if (isset($map['MachineType'])) {
             $model->machineType = $map['MachineType'];
+        }
+
+        if (isset($map['NetworkInterface'])) {
+            if (!empty($map['NetworkInterface'])) {
+                $model->networkInterface = [];
+                $n1 = 0;
+                foreach ($map['NetworkInterface'] as $item1) {
+                    $model->networkInterface[$n1] = networkInterface::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['NodeGroupDescription'])) {
