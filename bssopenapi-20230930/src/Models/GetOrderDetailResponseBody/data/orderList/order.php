@@ -41,6 +41,11 @@ class order extends Model
     public $currency;
 
     /**
+     * @var string
+     */
+    public $exchangeRate;
+
+    /**
      * @var string[]
      */
     public $extendInfos;
@@ -138,6 +143,21 @@ class order extends Model
     /**
      * @var string
      */
+    public $settleCurrency;
+
+    /**
+     * @var string
+     */
+    public $settleTaxFee;
+
+    /**
+     * @var string
+     */
+    public $settleTotalPayFee;
+
+    /**
+     * @var string
+     */
     public $subOrderId;
 
     /**
@@ -166,6 +186,7 @@ class order extends Model
         'config' => 'Config',
         'createTime' => 'CreateTime',
         'currency' => 'Currency',
+        'exchangeRate' => 'ExchangeRate',
         'extendInfos' => 'ExtendInfos',
         'instanceIds' => 'InstanceIds',
         'operator' => 'Operator',
@@ -185,6 +206,9 @@ class order extends Model
         'quantity' => 'Quantity',
         'region' => 'Region',
         'relatedOrderId' => 'RelatedOrderId',
+        'settleCurrency' => 'SettleCurrency',
+        'settleTaxFee' => 'SettleTaxFee',
+        'settleTotalPayFee' => 'SettleTotalPayFee',
         'subOrderId' => 'SubOrderId',
         'subscriptionType' => 'SubscriptionType',
         'tax' => 'Tax',
@@ -231,6 +255,10 @@ class order extends Model
 
         if (null !== $this->currency) {
             $res['Currency'] = $this->currency;
+        }
+
+        if (null !== $this->exchangeRate) {
+            $res['ExchangeRate'] = $this->exchangeRate;
         }
 
         if (null !== $this->extendInfos) {
@@ -314,6 +342,18 @@ class order extends Model
             $res['RelatedOrderId'] = $this->relatedOrderId;
         }
 
+        if (null !== $this->settleCurrency) {
+            $res['SettleCurrency'] = $this->settleCurrency;
+        }
+
+        if (null !== $this->settleTaxFee) {
+            $res['SettleTaxFee'] = $this->settleTaxFee;
+        }
+
+        if (null !== $this->settleTotalPayFee) {
+            $res['SettleTotalPayFee'] = $this->settleTotalPayFee;
+        }
+
         if (null !== $this->subOrderId) {
             $res['SubOrderId'] = $this->subOrderId;
         }
@@ -367,6 +407,10 @@ class order extends Model
 
         if (isset($map['Currency'])) {
             $model->currency = $map['Currency'];
+        }
+
+        if (isset($map['ExchangeRate'])) {
+            $model->exchangeRate = $map['ExchangeRate'];
         }
 
         if (isset($map['ExtendInfos'])) {
@@ -448,6 +492,18 @@ class order extends Model
 
         if (isset($map['RelatedOrderId'])) {
             $model->relatedOrderId = $map['RelatedOrderId'];
+        }
+
+        if (isset($map['SettleCurrency'])) {
+            $model->settleCurrency = $map['SettleCurrency'];
+        }
+
+        if (isset($map['SettleTaxFee'])) {
+            $model->settleTaxFee = $map['SettleTaxFee'];
+        }
+
+        if (isset($map['SettleTotalPayFee'])) {
+            $model->settleTotalPayFee = $map['SettleTotalPayFee'];
         }
 
         if (isset($map['SubOrderId'])) {
