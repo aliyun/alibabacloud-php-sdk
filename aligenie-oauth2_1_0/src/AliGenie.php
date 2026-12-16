@@ -12,9 +12,13 @@ use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\ExecuteSceneRequest;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\ExecuteSceneResponse;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\ExecuteSmartHomeSceneRequest;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\ExecuteSmartHomeSceneResponse;
+use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\GetSceneListRequest;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\GetSceneListResponse;
+use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\GetSmartHomeSceneListRequest;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\GetSmartHomeSceneListResponse;
+use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\GetUserBasicInfoRequest;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\GetUserBasicInfoResponse;
+use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\GetUserPhoneRequest;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\GetUserPhoneResponse;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\OAuth2RevocationEndpointHeaders;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\OAuth2RevocationEndpointRequest;
@@ -25,7 +29,9 @@ use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\OAuth2TokenEndpointResponse;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\PushDeviceNotificationRequest;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\PushDeviceNotificationResponse;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\PushDeviceNotificationShrinkRequest;
+use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\QueryDeviceListRequest;
 use AlibabaCloud\SDK\AliGenie\Voauth2_1_0\Models\QueryDeviceListResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -36,7 +42,10 @@ class AliGenie extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
-        $this->_endpointRule = '';
+        $this->_productId = 'AliGenie';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
+        $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('aligenie', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
     }
@@ -66,7 +75,7 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 创建播放列表.
+     * Create a playlist.
      *
      * @param tmpReq - CreatePlayingListRequest
      * @param headers - map
@@ -124,7 +133,7 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 创建播放列表.
+     * Create a playlist.
      *
      * @param request - CreatePlayingListRequest
      *
@@ -143,7 +152,7 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 执行场景.
+     * Execute scenario.
      *
      * @param request - ExecuteSceneRequest
      * @param headers - map
@@ -185,7 +194,7 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 执行场景.
+     * Execute scenario.
      *
      * @param request - ExecuteSceneRequest
      *
@@ -204,7 +213,7 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 执行场景（全屋）.
+     * Execute a scenario configured by the User in the Whole House App that includes third-party devices.
      *
      * @param request - ExecuteSmartHomeSceneRequest
      * @param headers - map
@@ -250,7 +259,7 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 执行场景（全屋）.
+     * Execute a scenario configured by the User in the Whole House App that includes third-party devices.
      *
      * @param request - ExecuteSmartHomeSceneRequest
      *
@@ -269,20 +278,23 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 获取场景列表.
+     * Retrieve the scenario list.
      *
+     * @param request - GetSceneListRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetSceneListResponse
      *
-     * @param string[]       $headers
-     * @param RuntimeOptions $runtime
+     * @param GetSceneListRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
      *
      * @return GetSceneListResponse
      */
-    public function getSceneListWithOptions($headers, $runtime)
+    public function getSceneListWithOptions($request, $headers, $runtime)
     {
+        $request->validate();
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -302,35 +314,42 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 获取场景列表.
+     * Retrieve the scenario list.
+     *
+     * @param request - GetSceneListRequest
      *
      * @returns GetSceneListResponse
      *
+     * @param GetSceneListRequest $request
+     *
      * @return GetSceneListResponse
      */
-    public function getSceneList()
+    public function getSceneList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->getSceneListWithOptions($headers, $runtime);
+        return $this->getSceneListWithOptions($request, $headers, $runtime);
     }
 
     /**
-     * 获取场景列表（全屋）.
+     * Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.
      *
+     * @param request - GetSmartHomeSceneListRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetSmartHomeSceneListResponse
      *
-     * @param string[]       $headers
-     * @param RuntimeOptions $runtime
+     * @param GetSmartHomeSceneListRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
      *
      * @return GetSmartHomeSceneListResponse
      */
-    public function getSmartHomeSceneListWithOptions($headers, $runtime)
+    public function getSmartHomeSceneListWithOptions($request, $headers, $runtime)
     {
+        $request->validate();
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -350,35 +369,42 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 获取场景列表（全屋）.
+     * Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.
+     *
+     * @param request - GetSmartHomeSceneListRequest
      *
      * @returns GetSmartHomeSceneListResponse
      *
+     * @param GetSmartHomeSceneListRequest $request
+     *
      * @return GetSmartHomeSceneListResponse
      */
-    public function getSmartHomeSceneList()
+    public function getSmartHomeSceneList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->getSmartHomeSceneListWithOptions($headers, $runtime);
+        return $this->getSmartHomeSceneListWithOptions($request, $headers, $runtime);
     }
 
     /**
-     * 获取.
+     * Obtain basic user information.
      *
+     * @param request - GetUserBasicInfoRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetUserBasicInfoResponse
      *
-     * @param string[]       $headers
-     * @param RuntimeOptions $runtime
+     * @param GetUserBasicInfoRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
      *
      * @return GetUserBasicInfoResponse
      */
-    public function getUserBasicInfoWithOptions($headers, $runtime)
+    public function getUserBasicInfoWithOptions($request, $headers, $runtime)
     {
+        $request->validate();
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -398,35 +424,42 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 获取.
+     * Obtain basic user information.
+     *
+     * @param request - GetUserBasicInfoRequest
      *
      * @returns GetUserBasicInfoResponse
      *
+     * @param GetUserBasicInfoRequest $request
+     *
      * @return GetUserBasicInfoResponse
      */
-    public function getUserBasicInfo()
+    public function getUserBasicInfo($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->getUserBasicInfoWithOptions($headers, $runtime);
+        return $this->getUserBasicInfoWithOptions($request, $headers, $runtime);
     }
 
     /**
-     * 获取天猫精灵用户绑定的手机号.
+     * Retrieve the phone number attached to a Tmall Genie user.
      *
+     * @param request - GetUserPhoneRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns GetUserPhoneResponse
      *
-     * @param string[]       $headers
-     * @param RuntimeOptions $runtime
+     * @param GetUserPhoneRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
      *
      * @return GetUserPhoneResponse
      */
-    public function getUserPhoneWithOptions($headers, $runtime)
+    public function getUserPhoneWithOptions($request, $headers, $runtime)
     {
+        $request->validate();
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -446,22 +479,26 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 获取天猫精灵用户绑定的手机号.
+     * Retrieve the phone number attached to a Tmall Genie user.
+     *
+     * @param request - GetUserPhoneRequest
      *
      * @returns GetUserPhoneResponse
      *
+     * @param GetUserPhoneRequest $request
+     *
      * @return GetUserPhoneResponse
      */
-    public function getUserPhone()
+    public function getUserPhone($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->getUserPhoneWithOptions($headers, $runtime);
+        return $this->getUserPhoneWithOptions($request, $headers, $runtime);
     }
 
     /**
-     * OAuth2令牌撤销端点.
+     * OAuth 2.0 token revocation endpoint.
      *
      * @param request - OAuth2RevocationEndpointRequest
      * @param headers - OAuth2RevocationEndpointHeaders
@@ -520,7 +557,7 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * OAuth2令牌撤销端点.
+     * OAuth 2.0 token revocation endpoint.
      *
      * @param request - OAuth2RevocationEndpointRequest
      *
@@ -539,7 +576,9 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * OAuth2令牌端点.
+     * The OAuth2 token endpoint currently supports the following two operations:
+     * 1. Obtain an access_token by using an authorization code.
+     * 2. Refresh an access_token by using a refresh token.
      *
      * @param request - OAuth2TokenEndpointRequest
      * @param headers - OAuth2TokenEndpointHeaders
@@ -606,7 +645,9 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * OAuth2令牌端点.
+     * The OAuth2 token endpoint currently supports the following two operations:
+     * 1. Obtain an access_token by using an authorization code.
+     * 2. Refresh an access_token by using a refresh token.
      *
      * @param request - OAuth2TokenEndpointRequest
      *
@@ -625,7 +666,7 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 推送设备通知.
+     * Push device notifications.
      *
      * @param tmpReq - PushDeviceNotificationRequest
      * @param headers - map
@@ -681,7 +722,7 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 推送设备通知.
+     * Push device notifications.
      *
      * @param request - PushDeviceNotificationRequest
      *
@@ -700,20 +741,23 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 查询设备列表.
+     * Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).
      *
+     * @param request - QueryDeviceListRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns QueryDeviceListResponse
      *
-     * @param string[]       $headers
-     * @param RuntimeOptions $runtime
+     * @param QueryDeviceListRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
      *
      * @return QueryDeviceListResponse
      */
-    public function queryDeviceListWithOptions($headers, $runtime)
+    public function queryDeviceListWithOptions($request, $headers, $runtime)
     {
+        $request->validate();
         $req = new OpenApiRequest([
             'headers' => $headers,
         ]);
@@ -733,17 +777,21 @@ class AliGenie extends OpenApiClient
     }
 
     /**
-     * 查询设备列表.
+     * Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).
+     *
+     * @param request - QueryDeviceListRequest
      *
      * @returns QueryDeviceListResponse
      *
+     * @param QueryDeviceListRequest $request
+     *
      * @return QueryDeviceListResponse
      */
-    public function queryDeviceList()
+    public function queryDeviceList($request)
     {
         $runtime = new RuntimeOptions([]);
         $headers = [];
 
-        return $this->queryDeviceListWithOptions($headers, $runtime);
+        return $this->queryDeviceListWithOptions($request, $headers, $runtime);
     }
 }

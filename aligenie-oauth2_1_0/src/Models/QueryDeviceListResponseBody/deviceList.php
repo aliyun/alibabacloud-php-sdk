@@ -32,12 +32,18 @@ class deviceList extends Model
     /**
      * @var string
      */
+    public $model;
+
+    /**
+     * @var string
+     */
     public $online;
     protected $_name = [
         'deviceIconUrl' => 'DeviceIconUrl',
         'deviceName' => 'DeviceName',
         'deviceOpenId' => 'DeviceOpenId',
         'deviceUnionIds' => 'DeviceUnionIds',
+        'model' => 'Model',
         'online' => 'Online',
     ];
 
@@ -73,6 +79,10 @@ class deviceList extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->model) {
+            $res['Model'] = $this->model;
         }
 
         if (null !== $this->online) {
@@ -111,6 +121,10 @@ class deviceList extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['Model'])) {
+            $model->model = $map['Model'];
         }
 
         if (isset($map['Online'])) {
