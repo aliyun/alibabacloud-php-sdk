@@ -120,6 +120,8 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\ExportMaterialFileResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\ExportMaterialFileShrinkRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\ExportRbacConfigRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\ExportRbacConfigResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GenerateAppInstanceShareUrlForPartnerRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GenerateAppInstanceShareUrlForPartnerResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAIStaffPreviewUrlRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAIStaffPreviewUrlResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAklessTmpIdentityForPartnerRequest;
@@ -573,7 +575,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 站点内容聚合.
+     * Aggregates site content.
      *
      * @param tmpReq - AggregateAppDatabaseRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -658,7 +660,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 站点内容聚合.
+     * Aggregates site content.
      *
      * @param request - AggregateAppDatabaseRecordsRequest
      *
@@ -2092,7 +2094,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 站点内容创建.
+     * Creates a site content record.
      *
      * @param tmpReq - CreateAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2149,7 +2151,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 站点内容创建.
+     * Creates a site content record.
      *
      * @param request - CreateAppDatabaseRecordRequest
      *
@@ -2713,7 +2715,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+     * Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
      *
      * @param request - CreateDesignLoginTicketForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2764,7 +2766,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+     * Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
      *
      * @param request - CreateDesignLoginTicketForPartnerRequest
      *
@@ -2782,10 +2784,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @remarks
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @param tmpReq - CreateDistributionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2815,6 +2817,10 @@ class WebsiteBuild extends OpenApiClient
             @$query['Channels'] = $request->channelsShrink;
         }
 
+        if (null !== $request->websiteId) {
+            @$query['WebsiteId'] = $request->websiteId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -2834,10 +2840,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @remarks
-     * Generates and distributes channel drafts.
+     * Generates channel drafts for distribution.
      *
      * @param request - CreateDistributionRequest
      *
@@ -3271,7 +3277,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 站点内容软删.
+     * Soft deletes a site content record.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3326,7 +3332,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 站点内容软删.
+     * Soft deletes a site content record.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      *
@@ -4529,6 +4535,67 @@ class WebsiteBuild extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->exportRbacConfigWithOptions($request, $runtime);
+    }
+
+    /**
+     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     *
+     * @param request - GenerateAppInstanceShareUrlForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GenerateAppInstanceShareUrlForPartnerResponse
+     *
+     * @param GenerateAppInstanceShareUrlForPartnerRequest $request
+     * @param RuntimeOptions                               $runtime
+     *
+     * @return GenerateAppInstanceShareUrlForPartnerResponse
+     */
+    public function generateAppInstanceShareUrlForPartnerWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->publishOrderId) {
+            @$query['PublishOrderId'] = $request->publishOrderId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GenerateAppInstanceShareUrlForPartner',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GenerateAppInstanceShareUrlForPartnerResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     *
+     * @param request - GenerateAppInstanceShareUrlForPartnerRequest
+     *
+     * @returns GenerateAppInstanceShareUrlForPartnerResponse
+     *
+     * @param GenerateAppInstanceShareUrlForPartnerRequest $request
+     *
+     * @return GenerateAppInstanceShareUrlForPartnerResponse
+     */
+    public function generateAppInstanceShareUrlForPartner($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->generateAppInstanceShareUrlForPartnerWithOptions($request, $runtime);
     }
 
     /**
@@ -6042,7 +6109,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
      *
      * @param request - GetAppServiceForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6085,7 +6152,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
      *
      * @param request - GetAppServiceForPartnerRequest
      *
@@ -6483,7 +6550,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries the website requirement analysis details.
+     * Queries the details of website requirement analysis.
      *
      * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6522,7 +6589,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries the website requirement analysis details.
+     * Queries the details of website requirement analysis.
      *
      * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
      *
@@ -6794,10 +6861,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+     * This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6836,10 +6903,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+     * Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
      *
      * @remarks
-     * This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+     * This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
      *
      * @param request - GetImageGenerationTaskForPartnerRequest
      *
@@ -11090,7 +11157,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 站点内容查询.
+     * Queries site content records.
      *
      * @param tmpReq - QueryAppDatabaseRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11199,7 +11266,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * 站点内容查询.
+     * Queries site content records.
      *
      * @param request - QueryAppDatabaseRecordsRequest
      *
@@ -13229,10 +13296,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @remarks
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @param request - RetryChannelPublishRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13271,10 +13338,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @remarks
-     * Retries a publish operation.
+     * Retries publishing.
      *
      * @param request - RetryChannelPublishRequest
      *
@@ -14402,10 +14469,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+     * Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
      *
      * @remarks
-     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+     * This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14456,10 +14523,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+     * Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
      *
      * @remarks
-     * This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+     * This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
      *
      * @param request - SubmitImageGenerationTaskForPartnerRequest
      *

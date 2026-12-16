@@ -17,9 +17,15 @@ class CreateDistributionRequest extends Model
      * @var string[]
      */
     public $channels;
+
+    /**
+     * @var string
+     */
+    public $websiteId;
     protected $_name = [
         'articleId' => 'ArticleId',
         'channels' => 'Channels',
+        'websiteId' => 'WebsiteId',
     ];
 
     public function validate()
@@ -48,6 +54,10 @@ class CreateDistributionRequest extends Model
             }
         }
 
+        if (null !== $this->websiteId) {
+            $res['WebsiteId'] = $this->websiteId;
+        }
+
         return $res;
     }
 
@@ -72,6 +82,10 @@ class CreateDistributionRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['WebsiteId'])) {
+            $model->websiteId = $map['WebsiteId'];
         }
 
         return $model;

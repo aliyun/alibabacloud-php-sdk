@@ -17,9 +17,15 @@ class CreateDistributionShrinkRequest extends Model
      * @var string
      */
     public $channelsShrink;
+
+    /**
+     * @var string
+     */
+    public $websiteId;
     protected $_name = [
         'articleId' => 'ArticleId',
         'channelsShrink' => 'Channels',
+        'websiteId' => 'WebsiteId',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class CreateDistributionShrinkRequest extends Model
 
         if (null !== $this->channelsShrink) {
             $res['Channels'] = $this->channelsShrink;
+        }
+
+        if (null !== $this->websiteId) {
+            $res['WebsiteId'] = $this->websiteId;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class CreateDistributionShrinkRequest extends Model
 
         if (isset($map['Channels'])) {
             $model->channelsShrink = $map['Channels'];
+        }
+
+        if (isset($map['WebsiteId'])) {
+            $model->websiteId = $map['WebsiteId'];
         }
 
         return $model;
