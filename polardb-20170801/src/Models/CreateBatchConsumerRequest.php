@@ -36,7 +36,17 @@ class CreateBatchConsumerRequest extends Model
     /**
      * @var string
      */
+    public $expireTime;
+
+    /**
+     * @var string
+     */
     public $gwClusterId;
+
+    /**
+     * @var int
+     */
+    public $points;
 
     /**
      * @var string
@@ -48,7 +58,9 @@ class CreateBatchConsumerRequest extends Model
         'count' => 'Count',
         'creditToken' => 'CreditToken',
         'description' => 'Description',
+        'expireTime' => 'ExpireTime',
         'gwClusterId' => 'GwClusterId',
+        'points' => 'Points',
         'regionId' => 'RegionId',
     ];
 
@@ -80,8 +92,16 @@ class CreateBatchConsumerRequest extends Model
             $res['Description'] = $this->description;
         }
 
+        if (null !== $this->expireTime) {
+            $res['ExpireTime'] = $this->expireTime;
+        }
+
         if (null !== $this->gwClusterId) {
             $res['GwClusterId'] = $this->gwClusterId;
+        }
+
+        if (null !== $this->points) {
+            $res['Points'] = $this->points;
         }
 
         if (null !== $this->regionId) {
@@ -119,8 +139,16 @@ class CreateBatchConsumerRequest extends Model
             $model->description = $map['Description'];
         }
 
+        if (isset($map['ExpireTime'])) {
+            $model->expireTime = $map['ExpireTime'];
+        }
+
         if (isset($map['GwClusterId'])) {
             $model->gwClusterId = $map['GwClusterId'];
+        }
+
+        if (isset($map['Points'])) {
+            $model->points = $map['Points'];
         }
 
         if (isset($map['RegionId'])) {
