@@ -99,6 +99,11 @@ class JobSpec extends Model
     public $restartPolicy;
 
     /**
+     * @var string
+     */
+    public $restartScope;
+
+    /**
      * @var ServiceSpec
      */
     public $serviceSpec;
@@ -151,6 +156,7 @@ class JobSpec extends Model
         'quotaId' => 'QuotaId',
         'resourceConfig' => 'ResourceConfig',
         'restartPolicy' => 'RestartPolicy',
+        'restartScope' => 'RestartScope',
         'serviceSpec' => 'ServiceSpec',
         'spotSpec' => 'SpotSpec',
         'startupDependencies' => 'StartupDependencies',
@@ -290,6 +296,10 @@ class JobSpec extends Model
             $res['RestartPolicy'] = $this->restartPolicy;
         }
 
+        if (null !== $this->restartScope) {
+            $res['RestartScope'] = $this->restartScope;
+        }
+
         if (null !== $this->serviceSpec) {
             $res['ServiceSpec'] = null !== $this->serviceSpec ? $this->serviceSpec->toArray($noStream) : $this->serviceSpec;
         }
@@ -420,6 +430,10 @@ class JobSpec extends Model
 
         if (isset($map['RestartPolicy'])) {
             $model->restartPolicy = $map['RestartPolicy'];
+        }
+
+        if (isset($map['RestartScope'])) {
+            $model->restartScope = $map['RestartScope'];
         }
 
         if (isset($map['ServiceSpec'])) {

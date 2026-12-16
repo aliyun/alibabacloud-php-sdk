@@ -50,6 +50,16 @@ class restartRecord extends Model
     public $restartLevelType;
 
     /**
+     * @var string[]
+     */
+    public $restartPods;
+
+    /**
+     * @var string[]
+     */
+    public $restartRoles;
+
+    /**
      * @var string
      */
     public $restartStatus;
@@ -67,6 +77,8 @@ class restartRecord extends Model
         'restartDurationInSec' => 'RestartDurationInSec',
         'restartFailReason' => 'RestartFailReason',
         'restartLevelType' => 'RestartLevelType',
+        'restartPods' => 'RestartPods',
+        'restartRoles' => 'RestartRoles',
         'restartStatus' => 'RestartStatus',
         'triggerID' => 'TriggerID',
     ];
@@ -75,6 +87,12 @@ class restartRecord extends Model
     {
         if (\is_array($this->detailErrorInfoList)) {
             Model::validateArray($this->detailErrorInfoList);
+        }
+        if (\is_array($this->restartPods)) {
+            Model::validateArray($this->restartPods);
+        }
+        if (\is_array($this->restartRoles)) {
+            Model::validateArray($this->restartRoles);
         }
         parent::validate();
     }
@@ -119,6 +137,28 @@ class restartRecord extends Model
 
         if (null !== $this->restartLevelType) {
             $res['RestartLevelType'] = $this->restartLevelType;
+        }
+
+        if (null !== $this->restartPods) {
+            if (\is_array($this->restartPods)) {
+                $res['RestartPods'] = [];
+                $n1 = 0;
+                foreach ($this->restartPods as $item1) {
+                    $res['RestartPods'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->restartRoles) {
+            if (\is_array($this->restartRoles)) {
+                $res['RestartRoles'] = [];
+                $n1 = 0;
+                foreach ($this->restartRoles as $item1) {
+                    $res['RestartRoles'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->restartStatus) {
@@ -177,6 +217,28 @@ class restartRecord extends Model
 
         if (isset($map['RestartLevelType'])) {
             $model->restartLevelType = $map['RestartLevelType'];
+        }
+
+        if (isset($map['RestartPods'])) {
+            if (!empty($map['RestartPods'])) {
+                $model->restartPods = [];
+                $n1 = 0;
+                foreach ($map['RestartPods'] as $item1) {
+                    $model->restartPods[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['RestartRoles'])) {
+            if (!empty($map['RestartRoles'])) {
+                $model->restartRoles = [];
+                $n1 = 0;
+                foreach ($map['RestartRoles'] as $item1) {
+                    $model->restartRoles[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['RestartStatus'])) {
