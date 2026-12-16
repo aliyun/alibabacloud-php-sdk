@@ -71,6 +71,8 @@ use AlibabaCloud\SDK\Wyota\V20210420\Models\ListUserInvitationCodesRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListUserInvitationCodesResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListVersionDistributionRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ListVersionDistributionResponse;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ModifyP2pDesktopEgressModeRequest;
+use AlibabaCloud\SDK\Wyota\V20210420\Models\ModifyP2pDesktopEgressModeResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ModifySdnNameRequest;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\ModifySdnNameResponse;
 use AlibabaCloud\SDK\Wyota\V20210420\Models\SendOpsMessageToTerminalsRequest;
@@ -2361,6 +2363,71 @@ class Wyota extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listVersionDistributionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Modifies the P2P single-desktop egress mode.
+     *
+     * @param request - ModifyP2pDesktopEgressModeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyP2pDesktopEgressModeResponse
+     *
+     * @param ModifyP2pDesktopEgressModeRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return ModifyP2pDesktopEgressModeResponse
+     */
+    public function modifyP2pDesktopEgressModeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->desktopId) {
+            @$body['DesktopId'] = $request->desktopId;
+        }
+
+        if (null !== $request->egressMode) {
+            @$body['EgressMode'] = $request->egressMode;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyP2pDesktopEgressMode',
+            'version' => '2021-04-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyP2pDesktopEgressModeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the P2P single-desktop egress mode.
+     *
+     * @param request - ModifyP2pDesktopEgressModeRequest
+     *
+     * @returns ModifyP2pDesktopEgressModeResponse
+     *
+     * @param ModifyP2pDesktopEgressModeRequest $request
+     *
+     * @return ModifyP2pDesktopEgressModeResponse
+     */
+    public function modifyP2pDesktopEgressMode($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyP2pDesktopEgressModeWithOptions($request, $runtime);
     }
 
     /**
