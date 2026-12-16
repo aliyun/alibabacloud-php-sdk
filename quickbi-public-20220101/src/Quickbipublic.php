@@ -219,6 +219,8 @@ use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\QueryTicketInfoRequest;
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\QueryTicketInfoResponse;
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\QueryUserByMobileAccountRequest;
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\QueryUserByMobileAccountResponse;
+use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\QueryUserCreditUsageRequest;
+use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\QueryUserCreditUsageResponse;
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\QueryUserGroupListByParentIdRequest;
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\QueryUserGroupListByParentIdResponse;
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\QueryUserGroupMemberRequest;
@@ -256,6 +258,8 @@ use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\SetDataLevelPermissionRuleCo
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\SetDataLevelPermissionRuleConfigResponse;
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\SetDataLevelPermissionWhiteListRequest;
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\SetDataLevelPermissionWhiteListResponse;
+use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\SetUserCreditLimitRequest;
+use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\SetUserCreditLimitResponse;
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\SmartqAuthorizeRequest;
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\SmartqAuthorizeResponse;
 use AlibabaCloud\SDK\Quickbipublic\V20220101\Models\SmartqAuthTransferRequest;
@@ -2040,7 +2044,7 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
-     * Generates an AIPro Super Box embedding ticket.
+     * Generates an embedding ticket for the AIPro Super Box.
      *
      * @param request - CreateTicket4AiProRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2107,7 +2111,7 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
-     * Generates an AIPro Super Box embedding ticket.
+     * Generates an embedding ticket for the AIPro Super Box.
      *
      * @param request - CreateTicket4AiProRequest
      *
@@ -3279,7 +3283,7 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of tracking tasks. Note: If the caller\\"s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.
+     * Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.
      *
      * @param request - GetMailTaskListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3330,7 +3334,7 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of tracking tasks. Note: If the caller\\"s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.
+     * Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.
      *
      * @param request - GetMailTaskListRequest
      *
@@ -3657,7 +3661,7 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
-     * Retrieves acceleration engine task information from the management page of a workspace.
+     * Retrieves task information from the acceleration engine management page in a workspace.
      *
      * @param request - ListAccelerationOfWorkspaceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3712,7 +3716,7 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
-     * Retrieves acceleration engine task information from the management page of a workspace.
+     * Retrieves task information from the acceleration engine management page in a workspace.
      *
      * @param request - ListAccelerationOfWorkspaceRequest
      *
@@ -5943,15 +5947,15 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
-     * Calls an API created in Data Service.
+     * Calls an API that is created in Data Service.
      *
      * @remarks
      * ### Before you begin
-     * You must first create an API in the Data Service of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
+     * You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
      * ### Limits
      * * The Data Service feature is available only to Professional Edition users.
-     * * For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.
-     * * If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.
+     * * For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.
+     * * If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.
      *
      * @param request - QueryDataRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6002,15 +6006,15 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
-     * Calls an API created in Data Service.
+     * Calls an API that is created in Data Service.
      *
      * @remarks
      * ### Before you begin
-     * You must first create an API in the Data Service of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
+     * You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
      * ### Limits
      * * The Data Service feature is available only to Professional Edition users.
-     * * For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.
-     * * If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.
+     * * For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.
+     * * If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.
      *
      * @param request - QueryDataRequest
      *
@@ -7402,6 +7406,75 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
+     * Queries the credit usage of users.
+     *
+     * @param request - QueryUserCreditUsageRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns QueryUserCreditUsageResponse
+     *
+     * @param QueryUserCreditUsageRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return QueryUserCreditUsageResponse
+     */
+    public function queryUserCreditUsageWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->pageNum) {
+            @$query['PageNum'] = $request->pageNum;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->userGroupIds) {
+            @$query['UserGroupIds'] = $request->userGroupIds;
+        }
+
+        if (null !== $request->userIds) {
+            @$query['UserIds'] = $request->userIds;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'QueryUserCreditUsage',
+            'version' => '2022-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryUserCreditUsageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the credit usage of users.
+     *
+     * @param request - QueryUserCreditUsageRequest
+     *
+     * @returns QueryUserCreditUsageResponse
+     *
+     * @param QueryUserCreditUsageRequest $request
+     *
+     * @return QueryUserCreditUsageResponse
+     */
+    public function queryUserCreditUsage($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->queryUserCreditUsageWithOptions($request, $runtime);
+    }
+
+    /**
      * You can this operation to obtain information about child user groups under a specified parent user group.
      *
      * @param request - QueryUserGroupListByParentIdRequest
@@ -8561,6 +8634,71 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
+     * Sets the credit limit for users.
+     *
+     * @param request - SetUserCreditLimitRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SetUserCreditLimitResponse
+     *
+     * @param SetUserCreditLimitRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return SetUserCreditLimitResponse
+     */
+    public function setUserCreditLimitWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->creditLimit) {
+            @$query['CreditLimit'] = $request->creditLimit;
+        }
+
+        if (null !== $request->userGroupIds) {
+            @$query['UserGroupIds'] = $request->userGroupIds;
+        }
+
+        if (null !== $request->userIds) {
+            @$query['UserIds'] = $request->userIds;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SetUserCreditLimit',
+            'version' => '2022-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SetUserCreditLimitResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Sets the credit limit for users.
+     *
+     * @param request - SetUserCreditLimitRequest
+     *
+     * @returns SetUserCreditLimitResponse
+     *
+     * @param SetUserCreditLimitRequest $request
+     *
+     * @return SetUserCreditLimitResponse
+     */
+    public function setUserCreditLimit($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->setUserCreditLimitWithOptions($request, $runtime);
+    }
+
+    /**
      * Synchronize the question count permissions of a specified user to other users.
      *
      * @param request - SmartqAuthTransferRequest
@@ -8841,7 +8979,7 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
-     * Modifies the permission attributes of resource collaborative authorization.
+     * Modifies the permission attributes of collaborative resource authorization.
      *
      * @param request - UpdateAuthorizationAttributesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8892,7 +9030,7 @@ class Quickbipublic extends OpenApiClient
     }
 
     /**
-     * Modifies the permission attributes of resource collaborative authorization.
+     * Modifies the permission attributes of collaborative resource authorization.
      *
      * @param request - UpdateAuthorizationAttributesRequest
      *
