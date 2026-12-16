@@ -21,6 +21,8 @@ use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateDBRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateDBResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateEndpointRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateEndpointResponse;
+use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateLangfuseInstanceRequest;
+use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateLangfuseInstanceResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateLangfuseOrgMemberRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateLangfuseOrgMemberResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateLangfuseOrgRequest;
@@ -75,6 +77,8 @@ use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeEndpointsRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeEndpointsResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseEndpointsRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseEndpointsResponse;
+use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseInstanceAttributeRequest;
+use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseInstanceAttributeResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseOrgMembershipsRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseOrgMembershipsResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseOrgsRequest;
@@ -85,6 +89,8 @@ use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseProjectsRequest
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseProjectsResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseSecurityIPListRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseSecurityIPListResponse;
+use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseSSOSettingsRequest;
+use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseSSOSettingsResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseUserRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseUserResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\DescribeLangfuseUsersRequest;
@@ -126,6 +132,8 @@ use AlibabaCloud\SDK\Clickhouse\V20230522\Models\ModifyDBInstanceConfigRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\ModifyDBInstanceConfigResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\ModifyDBInstanceConnectionStringRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\ModifyDBInstanceConnectionStringResponse;
+use AlibabaCloud\SDK\Clickhouse\V20230522\Models\ModifyLangfuseLoginSettingsRequest;
+use AlibabaCloud\SDK\Clickhouse\V20230522\Models\ModifyLangfuseLoginSettingsResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\ModifyLangfuseOrgMembershipRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\ModifyLangfuseOrgMembershipResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\ModifyLangfuseProjectMembershipRequest;
@@ -830,6 +838,75 @@ class Clickhouse extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createEndpointWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a Langfuse instance.
+     *
+     * @param request - CreateLangfuseInstanceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateLangfuseInstanceResponse
+     *
+     * @param CreateLangfuseInstanceRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return CreateLangfuseInstanceResponse
+     */
+    public function createLangfuseInstanceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clickHouseInstanceId) {
+            @$query['ClickHouseInstanceId'] = $request->clickHouseInstanceId;
+        }
+
+        if (null !== $request->clickHouseInstanceType) {
+            @$query['ClickHouseInstanceType'] = $request->clickHouseInstanceType;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateLangfuseInstance',
+            'version' => '2023-05-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateLangfuseInstanceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a Langfuse instance.
+     *
+     * @param request - CreateLangfuseInstanceRequest
+     *
+     * @returns CreateLangfuseInstanceResponse
+     *
+     * @param CreateLangfuseInstanceRequest $request
+     *
+     * @return CreateLangfuseInstanceResponse
+     */
+    public function createLangfuseInstance($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createLangfuseInstanceWithOptions($request, $runtime);
     }
 
     /**
@@ -2439,7 +2516,7 @@ class Clickhouse extends OpenApiClient
     }
 
     /**
-     * Queries a list of clusters.
+     * Queries the list of clusters.
      *
      * @param request - DescribeDBInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2510,7 +2587,7 @@ class Clickhouse extends OpenApiClient
     }
 
     /**
-     * Queries a list of clusters.
+     * Queries the list of clusters.
      *
      * @param request - DescribeDBInstancesRequest
      *
@@ -2651,6 +2728,67 @@ class Clickhouse extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeLangfuseEndpointsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the details of a Langfuse instance.
+     *
+     * @param request - DescribeLangfuseInstanceAttributeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeLangfuseInstanceAttributeResponse
+     *
+     * @param DescribeLangfuseInstanceAttributeRequest $request
+     * @param RuntimeOptions                           $runtime
+     *
+     * @return DescribeLangfuseInstanceAttributeResponse
+     */
+    public function describeLangfuseInstanceAttributeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeLangfuseInstanceAttribute',
+            'version' => '2023-05-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeLangfuseInstanceAttributeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a Langfuse instance.
+     *
+     * @param request - DescribeLangfuseInstanceAttributeRequest
+     *
+     * @returns DescribeLangfuseInstanceAttributeResponse
+     *
+     * @param DescribeLangfuseInstanceAttributeRequest $request
+     *
+     * @return DescribeLangfuseInstanceAttributeResponse
+     */
+    public function describeLangfuseInstanceAttribute($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeLangfuseInstanceAttributeWithOptions($request, $runtime);
     }
 
     /**
@@ -2935,6 +3073,67 @@ class Clickhouse extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeLangfuseProjectsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the SSO logon configuration of a Langfuse instance.
+     *
+     * @param request - DescribeLangfuseSSOSettingsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeLangfuseSSOSettingsResponse
+     *
+     * @param DescribeLangfuseSSOSettingsRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return DescribeLangfuseSSOSettingsResponse
+     */
+    public function describeLangfuseSSOSettingsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeLangfuseSSOSettings',
+            'version' => '2023-05-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeLangfuseSSOSettingsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the SSO logon configuration of a Langfuse instance.
+     *
+     * @param request - DescribeLangfuseSSOSettingsRequest
+     *
+     * @returns DescribeLangfuseSSOSettingsResponse
+     *
+     * @param DescribeLangfuseSSOSettingsRequest $request
+     *
+     * @return DescribeLangfuseSSOSettingsResponse
+     */
+    public function describeLangfuseSSOSettings($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeLangfuseSSOSettingsWithOptions($request, $runtime);
     }
 
     /**
@@ -4450,6 +4649,79 @@ class Clickhouse extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->modifyDBInstanceConnectionStringWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the logon configuration of a Langfuse instance.
+     *
+     * @param request - ModifyLangfuseLoginSettingsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyLangfuseLoginSettingsResponse
+     *
+     * @param ModifyLangfuseLoginSettingsRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return ModifyLangfuseLoginSettingsResponse
+     */
+    public function modifyLangfuseLoginSettingsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->DBInstanceId) {
+            @$query['DBInstanceId'] = $request->DBInstanceId;
+        }
+
+        if (null !== $request->disableSignup) {
+            @$query['DisableSignup'] = $request->disableSignup;
+        }
+
+        if (null !== $request->disableUsernamePassword) {
+            @$query['DisableUsernamePassword'] = $request->disableUsernamePassword;
+        }
+
+        if (null !== $request->loginEndpointType) {
+            @$query['LoginEndpointType'] = $request->loginEndpointType;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyLangfuseLoginSettings',
+            'version' => '2023-05-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyLangfuseLoginSettingsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the logon configuration of a Langfuse instance.
+     *
+     * @param request - ModifyLangfuseLoginSettingsRequest
+     *
+     * @returns ModifyLangfuseLoginSettingsResponse
+     *
+     * @param ModifyLangfuseLoginSettingsRequest $request
+     *
+     * @return ModifyLangfuseLoginSettingsResponse
+     */
+    public function modifyLangfuseLoginSettings($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyLangfuseLoginSettingsWithOptions($request, $runtime);
     }
 
     /**
