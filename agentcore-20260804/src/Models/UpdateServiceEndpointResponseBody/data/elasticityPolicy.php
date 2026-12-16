@@ -27,12 +27,24 @@ class elasticityPolicy extends Model
     /**
      * @var int
      */
+    public $minIdleSessions;
+
+    /**
+     * @var int
+     */
     public $minSandboxCount;
+
+    /**
+     * @var string
+     */
+    public $scalingMode;
     protected $_name = [
         'dynamicPolicy' => 'dynamicPolicy',
         'enabled' => 'enabled',
         'maxSandboxCount' => 'maxSandboxCount',
+        'minIdleSessions' => 'minIdleSessions',
         'minSandboxCount' => 'minSandboxCount',
+        'scalingMode' => 'scalingMode',
     ];
 
     public function validate()
@@ -58,8 +70,16 @@ class elasticityPolicy extends Model
             $res['maxSandboxCount'] = $this->maxSandboxCount;
         }
 
+        if (null !== $this->minIdleSessions) {
+            $res['minIdleSessions'] = $this->minIdleSessions;
+        }
+
         if (null !== $this->minSandboxCount) {
             $res['minSandboxCount'] = $this->minSandboxCount;
+        }
+
+        if (null !== $this->scalingMode) {
+            $res['scalingMode'] = $this->scalingMode;
         }
 
         return $res;
@@ -85,8 +105,16 @@ class elasticityPolicy extends Model
             $model->maxSandboxCount = $map['maxSandboxCount'];
         }
 
+        if (isset($map['minIdleSessions'])) {
+            $model->minIdleSessions = $map['minIdleSessions'];
+        }
+
         if (isset($map['minSandboxCount'])) {
             $model->minSandboxCount = $map['minSandboxCount'];
+        }
+
+        if (isset($map['scalingMode'])) {
+            $model->scalingMode = $map['scalingMode'];
         }
 
         return $model;

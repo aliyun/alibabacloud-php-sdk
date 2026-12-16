@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetServiceEndpointResponseBody\d
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetServiceEndpointResponseBody\data\authentication;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetServiceEndpointResponseBody\data\effectiveCapacity;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetServiceEndpointResponseBody\data\elasticityPolicy;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetServiceEndpointResponseBody\data\sessionCapacity;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetServiceEndpointResponseBody\data\target;
 
 class data extends Model
@@ -74,6 +75,11 @@ class data extends Model
     public $serviceEndpointId;
 
     /**
+     * @var sessionCapacity
+     */
+    public $sessionCapacity;
+
+    /**
      * @var string
      */
     public $status;
@@ -115,6 +121,7 @@ class data extends Model
         'publicAccessEnabled' => 'publicAccessEnabled',
         'regionId' => 'regionId',
         'serviceEndpointId' => 'serviceEndpointId',
+        'sessionCapacity' => 'sessionCapacity',
         'status' => 'status',
         'statusReason' => 'statusReason',
         'supportedProtocols' => 'supportedProtocols',
@@ -136,6 +143,9 @@ class data extends Model
         }
         if (null !== $this->elasticityPolicy) {
             $this->elasticityPolicy->validate();
+        }
+        if (null !== $this->sessionCapacity) {
+            $this->sessionCapacity->validate();
         }
         if (\is_array($this->supportedProtocols)) {
             Model::validateArray($this->supportedProtocols);
@@ -202,6 +212,10 @@ class data extends Model
 
         if (null !== $this->serviceEndpointId) {
             $res['serviceEndpointId'] = $this->serviceEndpointId;
+        }
+
+        if (null !== $this->sessionCapacity) {
+            $res['sessionCapacity'] = null !== $this->sessionCapacity ? $this->sessionCapacity->toArray($noStream) : $this->sessionCapacity;
         }
 
         if (null !== $this->status) {
@@ -299,6 +313,10 @@ class data extends Model
 
         if (isset($map['serviceEndpointId'])) {
             $model->serviceEndpointId = $map['serviceEndpointId'];
+        }
+
+        if (isset($map['sessionCapacity'])) {
+            $model->sessionCapacity = sessionCapacity::fromMap($map['sessionCapacity']);
         }
 
         if (isset($map['status'])) {

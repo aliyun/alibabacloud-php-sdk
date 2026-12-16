@@ -9,9 +9,19 @@ use AlibabaCloud\Dara\Model;
 class vpc extends Model
 {
     /**
+     * @var string
+     */
+    public $egressSecurityGroupId;
+
+    /**
      * @var bool
      */
     public $enabled;
+
+    /**
+     * @var string
+     */
+    public $ingressSecurityGroupId;
 
     /**
      * @var string[]
@@ -23,7 +33,9 @@ class vpc extends Model
      */
     public $vpcId;
     protected $_name = [
+        'egressSecurityGroupId' => 'egressSecurityGroupId',
         'enabled' => 'enabled',
+        'ingressSecurityGroupId' => 'ingressSecurityGroupId',
         'vSwitchIds' => 'vSwitchIds',
         'vpcId' => 'vpcId',
     ];
@@ -39,8 +51,16 @@ class vpc extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->egressSecurityGroupId) {
+            $res['egressSecurityGroupId'] = $this->egressSecurityGroupId;
+        }
+
         if (null !== $this->enabled) {
             $res['enabled'] = $this->enabled;
+        }
+
+        if (null !== $this->ingressSecurityGroupId) {
+            $res['ingressSecurityGroupId'] = $this->ingressSecurityGroupId;
         }
 
         if (null !== $this->vSwitchIds) {
@@ -69,8 +89,16 @@ class vpc extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['egressSecurityGroupId'])) {
+            $model->egressSecurityGroupId = $map['egressSecurityGroupId'];
+        }
+
         if (isset($map['enabled'])) {
             $model->enabled = $map['enabled'];
+        }
+
+        if (isset($map['ingressSecurityGroupId'])) {
+            $model->ingressSecurityGroupId = $map['ingressSecurityGroupId'];
         }
 
         if (isset($map['vSwitchIds'])) {

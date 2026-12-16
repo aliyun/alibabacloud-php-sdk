@@ -8,6 +8,7 @@ use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateCustomAgentRequest\body\agenticFsMounts;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateCustomAgentRequest\body\artifact;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateCustomAgentRequest\body\customImage;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateCustomAgentRequest\body\defaultEndpointElasticityPolicy;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateCustomAgentRequest\body\environment;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateCustomAgentRequest\body\healthCheck;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateCustomAgentRequest\body\logging;
@@ -43,6 +44,11 @@ class body extends Model
      * @var customImage
      */
     public $customImage;
+
+    /**
+     * @var defaultEndpointElasticityPolicy
+     */
+    public $defaultEndpointElasticityPolicy;
 
     /**
      * @var string
@@ -114,6 +120,7 @@ class body extends Model
         'agenticFsMounts' => 'agenticFsMounts',
         'artifact' => 'artifact',
         'customImage' => 'customImage',
+        'defaultEndpointElasticityPolicy' => 'defaultEndpointElasticityPolicy',
         'description' => 'description',
         'environment' => 'environment',
         'healthCheck' => 'healthCheck',
@@ -139,6 +146,9 @@ class body extends Model
         }
         if (null !== $this->customImage) {
             $this->customImage->validate();
+        }
+        if (null !== $this->defaultEndpointElasticityPolicy) {
+            $this->defaultEndpointElasticityPolicy->validate();
         }
         if (null !== $this->environment) {
             $this->environment->validate();
@@ -195,6 +205,10 @@ class body extends Model
 
         if (null !== $this->customImage) {
             $res['customImage'] = null !== $this->customImage ? $this->customImage->toArray($noStream) : $this->customImage;
+        }
+
+        if (null !== $this->defaultEndpointElasticityPolicy) {
+            $res['defaultEndpointElasticityPolicy'] = null !== $this->defaultEndpointElasticityPolicy ? $this->defaultEndpointElasticityPolicy->toArray($noStream) : $this->defaultEndpointElasticityPolicy;
         }
 
         if (null !== $this->description) {
@@ -299,6 +313,10 @@ class body extends Model
 
         if (isset($map['customImage'])) {
             $model->customImage = customImage::fromMap($map['customImage']);
+        }
+
+        if (isset($map['defaultEndpointElasticityPolicy'])) {
+            $model->defaultEndpointElasticityPolicy = defaultEndpointElasticityPolicy::fromMap($map['defaultEndpointElasticityPolicy']);
         }
 
         if (isset($map['description'])) {

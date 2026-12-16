@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentRequest;
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentRequest\body\agenticFsMounts;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentRequest\body\contextConfiguration;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentRequest\body\defaultEndpointElasticityPolicy;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentRequest\body\environment;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentRequest\body\harness;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentRequest\body\hitl;
@@ -41,6 +42,11 @@ class body extends Model
      * @var contextConfiguration
      */
     public $contextConfiguration;
+
+    /**
+     * @var defaultEndpointElasticityPolicy
+     */
+    public $defaultEndpointElasticityPolicy;
 
     /**
      * @var string
@@ -121,6 +127,7 @@ class body extends Model
         'accessScope' => 'accessScope',
         'agenticFsMounts' => 'agenticFsMounts',
         'contextConfiguration' => 'contextConfiguration',
+        'defaultEndpointElasticityPolicy' => 'defaultEndpointElasticityPolicy',
         'description' => 'description',
         'environment' => 'environment',
         'harness' => 'harness',
@@ -145,6 +152,9 @@ class body extends Model
         }
         if (null !== $this->contextConfiguration) {
             $this->contextConfiguration->validate();
+        }
+        if (null !== $this->defaultEndpointElasticityPolicy) {
+            $this->defaultEndpointElasticityPolicy->validate();
         }
         if (null !== $this->environment) {
             $this->environment->validate();
@@ -209,6 +219,10 @@ class body extends Model
 
         if (null !== $this->contextConfiguration) {
             $res['contextConfiguration'] = null !== $this->contextConfiguration ? $this->contextConfiguration->toArray($noStream) : $this->contextConfiguration;
+        }
+
+        if (null !== $this->defaultEndpointElasticityPolicy) {
+            $res['defaultEndpointElasticityPolicy'] = null !== $this->defaultEndpointElasticityPolicy ? $this->defaultEndpointElasticityPolicy->toArray($noStream) : $this->defaultEndpointElasticityPolicy;
         }
 
         if (null !== $this->description) {
@@ -338,6 +352,10 @@ class body extends Model
 
         if (isset($map['contextConfiguration'])) {
             $model->contextConfiguration = contextConfiguration::fromMap($map['contextConfiguration']);
+        }
+
+        if (isset($map['defaultEndpointElasticityPolicy'])) {
+            $model->defaultEndpointElasticityPolicy = defaultEndpointElasticityPolicy::fromMap($map['defaultEndpointElasticityPolicy']);
         }
 
         if (isset($map['description'])) {
