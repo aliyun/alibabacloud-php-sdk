@@ -61,6 +61,8 @@ use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoCreativeGenerationJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoCreativeGenerationJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoDetextJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoDetextJobResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoEnhanceJobRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoEnhanceJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoGenerationJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoGenerationJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\GetVideoRemakeRenderJobRequest;
@@ -103,6 +105,8 @@ use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoCreativeGenerationJobReque
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoCreativeGenerationJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoDetextJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoDetextJobResponse;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoEnhanceJobRequest;
+use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoEnhanceJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoGenerationJobRequest;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoGenerationJobResponse;
 use AlibabaCloud\SDK\Yike\V20260707\Models\SubmitVideoRemakeRenderJobRequest;
@@ -573,13 +577,13 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.
+     * Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.
      *
      * @remarks
      * ## Request description
-     * - This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.
-     * - The `FileExt` parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.
-     * - The `FileType` parameter is optional. The default value is `Media`. This parameter affects the path segment in the returned `ObjectKey`.
+     * - This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.
+     * - The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.
+     * - The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.
      *
      * @param request - CreateOssUploadRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -634,13 +638,13 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.
+     * Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.
      *
      * @remarks
      * ## Request description
-     * - This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.
-     * - The `FileExt` parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.
-     * - The `FileType` parameter is optional. The default value is `Media`. This parameter affects the path segment in the returned `ObjectKey`.
+     * - This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.
+     * - The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.
+     * - The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.
      *
      * @param request - CreateOssUploadRequest
      *
@@ -725,7 +729,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+     * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.
      *
      * @param request - CreateStoryboardRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -804,7 +808,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+     * Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.
      *
      * @param request - CreateStoryboardRequest
      *
@@ -1345,7 +1349,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Retrieves an AI workflow task.
+     * Retrieves an intelligent workflow task.
      *
      * @param request - GetAIAppJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1388,7 +1392,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Retrieves an AI workflow task.
+     * Retrieves an intelligent workflow task.
      *
      * @param request - GetAIAppJobRequest
      *
@@ -1969,7 +1973,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Queries video creative generation jobs.
+     * Queries a video creative generation job.
      *
      * @param request - GetVideoCreativeGenerationJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2008,7 +2012,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Queries video creative generation jobs.
+     * Queries a video creative generation job.
      *
      * @param request - GetVideoCreativeGenerationJobRequest
      *
@@ -2086,6 +2090,63 @@ class Yike extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getVideoDetextJobWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries a video enhancement task.
+     *
+     * @param request - GetVideoEnhanceJobRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetVideoEnhanceJobResponse
+     *
+     * @param GetVideoEnhanceJobRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return GetVideoEnhanceJobResponse
+     */
+    public function getVideoEnhanceJobWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->jobId) {
+            @$query['JobId'] = $request->jobId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetVideoEnhanceJob',
+            'version' => '2026-07-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetVideoEnhanceJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries a video enhancement task.
+     *
+     * @param request - GetVideoEnhanceJobRequest
+     *
+     * @returns GetVideoEnhanceJobResponse
+     *
+     * @param GetVideoEnhanceJobRequest $request
+     *
+     * @return GetVideoEnhanceJobResponse
+     */
+    public function getVideoEnhanceJob($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getVideoEnhanceJobWithOptions($request, $runtime);
     }
 
     /**
@@ -2387,7 +2448,7 @@ class Yike extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * This API operation queries media content understanding jobs.
+     * This API queries media content understanding jobs.
      *
      * @param request - ImportMediaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2490,7 +2551,7 @@ class Yike extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * This API operation queries media content understanding jobs.
+     * This API queries media content understanding jobs.
      *
      * @param request - ImportMediaRequest
      *
@@ -2658,7 +2719,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Queries a paginated list of media folders in a specified project.
+     * Queries the media folders in a specified project. Pagination is supported.
      *
      * @remarks
      * ## Request description
@@ -2710,7 +2771,7 @@ class Yike extends OpenApiClient
     }
 
     /**
-     * Queries a paginated list of media folders in a specified project.
+     * Queries the media folders in a specified project. Pagination is supported.
      *
      * @remarks
      * ## Request description
@@ -3685,6 +3746,95 @@ class Yike extends OpenApiClient
     }
 
     /**
+     * Submits a video enhancement task.
+     *
+     * @param request - SubmitVideoEnhanceJobRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SubmitVideoEnhanceJobResponse
+     *
+     * @param SubmitVideoEnhanceJobRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return SubmitVideoEnhanceJobResponse
+     */
+    public function submitVideoEnhanceJobWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->height) {
+            @$query['Height'] = $request->height;
+        }
+
+        if (null !== $request->input) {
+            @$query['Input'] = $request->input;
+        }
+
+        if (null !== $request->jobParams) {
+            @$query['JobParams'] = $request->jobParams;
+        }
+
+        if (null !== $request->model) {
+            @$query['Model'] = $request->model;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->output) {
+            @$query['Output'] = $request->output;
+        }
+
+        if (null !== $request->targetShortEdge) {
+            @$query['TargetShortEdge'] = $request->targetShortEdge;
+        }
+
+        if (null !== $request->userData) {
+            @$query['UserData'] = $request->userData;
+        }
+
+        if (null !== $request->width) {
+            @$query['Width'] = $request->width;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SubmitVideoEnhanceJob',
+            'version' => '2026-07-07',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SubmitVideoEnhanceJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits a video enhancement task.
+     *
+     * @param request - SubmitVideoEnhanceJobRequest
+     *
+     * @returns SubmitVideoEnhanceJobResponse
+     *
+     * @param SubmitVideoEnhanceJobRequest $request
+     *
+     * @return SubmitVideoEnhanceJobResponse
+     */
+    public function submitVideoEnhanceJob($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->submitVideoEnhanceJobWithOptions($request, $runtime);
+    }
+
+    /**
      * Submits a video generation task.
      *
      * @param request - SubmitVideoGenerationJobRequest
@@ -3723,6 +3873,10 @@ class Yike extends OpenApiClient
 
         if (null !== $request->jobType) {
             @$query['JobType'] = $request->jobType;
+        }
+
+        if (null !== $request->mediaProcessing) {
+            @$query['MediaProcessing'] = $request->mediaProcessing;
         }
 
         if (null !== $request->model) {

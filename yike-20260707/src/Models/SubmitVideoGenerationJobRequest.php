@@ -41,6 +41,11 @@ class SubmitVideoGenerationJobRequest extends Model
     /**
      * @var string
      */
+    public $mediaProcessing;
+
+    /**
+     * @var string
+     */
     public $model;
 
     /**
@@ -74,6 +79,7 @@ class SubmitVideoGenerationJobRequest extends Model
         'input' => 'Input',
         'jobParameters' => 'JobParameters',
         'jobType' => 'JobType',
+        'mediaProcessing' => 'MediaProcessing',
         'model' => 'Model',
         'n' => 'N',
         'output' => 'Output',
@@ -112,6 +118,10 @@ class SubmitVideoGenerationJobRequest extends Model
 
         if (null !== $this->jobType) {
             $res['JobType'] = $this->jobType;
+        }
+
+        if (null !== $this->mediaProcessing) {
+            $res['MediaProcessing'] = $this->mediaProcessing;
         }
 
         if (null !== $this->model) {
@@ -171,6 +181,10 @@ class SubmitVideoGenerationJobRequest extends Model
 
         if (isset($map['JobType'])) {
             $model->jobType = $map['JobType'];
+        }
+
+        if (isset($map['MediaProcessing'])) {
+            $model->mediaProcessing = $map['MediaProcessing'];
         }
 
         if (isset($map['Model'])) {
