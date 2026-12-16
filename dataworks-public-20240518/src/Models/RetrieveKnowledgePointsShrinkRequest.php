@@ -19,6 +19,11 @@ class RetrieveKnowledgePointsShrinkRequest extends Model
     public $knowledgeBaseIdsShrink;
 
     /**
+     * @var string
+     */
+    public $knowledgePointTypesShrink;
+
+    /**
      * @var int
      */
     public $maxResults;
@@ -30,6 +35,7 @@ class RetrieveKnowledgePointsShrinkRequest extends Model
     protected $_name = [
         'focusObjectsShrink' => 'FocusObjects',
         'knowledgeBaseIdsShrink' => 'KnowledgeBaseIds',
+        'knowledgePointTypesShrink' => 'KnowledgePointTypes',
         'maxResults' => 'MaxResults',
         'query' => 'Query',
     ];
@@ -48,6 +54,10 @@ class RetrieveKnowledgePointsShrinkRequest extends Model
 
         if (null !== $this->knowledgeBaseIdsShrink) {
             $res['KnowledgeBaseIds'] = $this->knowledgeBaseIdsShrink;
+        }
+
+        if (null !== $this->knowledgePointTypesShrink) {
+            $res['KnowledgePointTypes'] = $this->knowledgePointTypesShrink;
         }
 
         if (null !== $this->maxResults) {
@@ -75,6 +85,10 @@ class RetrieveKnowledgePointsShrinkRequest extends Model
 
         if (isset($map['KnowledgeBaseIds'])) {
             $model->knowledgeBaseIdsShrink = $map['KnowledgeBaseIds'];
+        }
+
+        if (isset($map['KnowledgePointTypes'])) {
+            $model->knowledgePointTypesShrink = $map['KnowledgePointTypes'];
         }
 
         if (isset($map['MaxResults'])) {

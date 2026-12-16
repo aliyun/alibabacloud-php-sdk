@@ -22,10 +22,16 @@ class ExecPipelineRunStageRequest extends Model
      * @var int
      */
     public $projectId;
+
+    /**
+     * @var bool
+     */
+    public $skip;
     protected $_name = [
         'code' => 'Code',
         'id' => 'Id',
         'projectId' => 'ProjectId',
+        'skip' => 'Skip',
     ];
 
     public function validate()
@@ -46,6 +52,10 @@ class ExecPipelineRunStageRequest extends Model
 
         if (null !== $this->projectId) {
             $res['ProjectId'] = $this->projectId;
+        }
+
+        if (null !== $this->skip) {
+            $res['Skip'] = $this->skip;
         }
 
         return $res;
@@ -69,6 +79,10 @@ class ExecPipelineRunStageRequest extends Model
 
         if (isset($map['ProjectId'])) {
             $model->projectId = $map['ProjectId'];
+        }
+
+        if (isset($map['Skip'])) {
+            $model->skip = $map['Skip'];
         }
 
         return $model;

@@ -12,6 +12,21 @@ class results extends Model
     /**
      * @var string
      */
+    public $definition;
+
+    /**
+     * @var string
+     */
+    public $expression;
+
+    /**
+     * @var string
+     */
+    public $expressionDialect;
+
+    /**
+     * @var string
+     */
     public $id;
 
     /**
@@ -39,6 +54,9 @@ class results extends Model
      */
     public $type;
     protected $_name = [
+        'definition' => 'Definition',
+        'expression' => 'Expression',
+        'expressionDialect' => 'ExpressionDialect',
         'id' => 'Id',
         'knowledgeBaseId' => 'KnowledgeBaseId',
         'sources' => 'Sources',
@@ -58,6 +76,18 @@ class results extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->definition) {
+            $res['Definition'] = $this->definition;
+        }
+
+        if (null !== $this->expression) {
+            $res['Expression'] = $this->expression;
+        }
+
+        if (null !== $this->expressionDialect) {
+            $res['ExpressionDialect'] = $this->expressionDialect;
+        }
+
         if (null !== $this->id) {
             $res['Id'] = $this->id;
         }
@@ -100,6 +130,18 @@ class results extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['Definition'])) {
+            $model->definition = $map['Definition'];
+        }
+
+        if (isset($map['Expression'])) {
+            $model->expression = $map['Expression'];
+        }
+
+        if (isset($map['ExpressionDialect'])) {
+            $model->expressionDialect = $map['ExpressionDialect'];
+        }
+
         if (isset($map['Id'])) {
             $model->id = $map['Id'];
         }

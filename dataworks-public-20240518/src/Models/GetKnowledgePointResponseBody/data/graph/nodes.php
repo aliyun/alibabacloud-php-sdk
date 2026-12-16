@@ -31,6 +31,16 @@ class nodes extends Model
     /**
      * @var string
      */
+    public $expression;
+
+    /**
+     * @var string
+     */
+    public $expressionDialect;
+
+    /**
+     * @var string
+     */
     public $knowledgeBaseId;
 
     /**
@@ -52,6 +62,8 @@ class nodes extends Model
         'definition' => 'Definition',
         'description' => 'Description',
         'entityId' => 'EntityId',
+        'expression' => 'Expression',
+        'expressionDialect' => 'ExpressionDialect',
         'knowledgeBaseId' => 'KnowledgeBaseId',
         'name' => 'Name',
         'nodeId' => 'NodeId',
@@ -90,6 +102,14 @@ class nodes extends Model
 
         if (null !== $this->entityId) {
             $res['EntityId'] = $this->entityId;
+        }
+
+        if (null !== $this->expression) {
+            $res['Expression'] = $this->expression;
+        }
+
+        if (null !== $this->expressionDialect) {
+            $res['ExpressionDialect'] = $this->expressionDialect;
         }
 
         if (null !== $this->knowledgeBaseId) {
@@ -140,6 +160,14 @@ class nodes extends Model
 
         if (isset($map['EntityId'])) {
             $model->entityId = $map['EntityId'];
+        }
+
+        if (isset($map['Expression'])) {
+            $model->expression = $map['Expression'];
+        }
+
+        if (isset($map['ExpressionDialect'])) {
+            $model->expressionDialect = $map['ExpressionDialect'];
         }
 
         if (isset($map['KnowledgeBaseId'])) {

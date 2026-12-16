@@ -19,6 +19,11 @@ class ListNodesRequest extends Model
     public $name;
 
     /**
+     * @var string
+     */
+    public $orderBy;
+
+    /**
      * @var int
      */
     public $pageNumber;
@@ -27,6 +32,11 @@ class ListNodesRequest extends Model
      * @var int
      */
     public $pageSize;
+
+    /**
+     * @var string
+     */
+    public $path;
 
     /**
      * @var int
@@ -50,8 +60,10 @@ class ListNodesRequest extends Model
     protected $_name = [
         'containerId' => 'ContainerId',
         'name' => 'Name',
+        'orderBy' => 'OrderBy',
         'pageNumber' => 'PageNumber',
         'pageSize' => 'PageSize',
+        'path' => 'Path',
         'projectId' => 'ProjectId',
         'recurrence' => 'Recurrence',
         'rerunMode' => 'RerunMode',
@@ -74,12 +86,20 @@ class ListNodesRequest extends Model
             $res['Name'] = $this->name;
         }
 
+        if (null !== $this->orderBy) {
+            $res['OrderBy'] = $this->orderBy;
+        }
+
         if (null !== $this->pageNumber) {
             $res['PageNumber'] = $this->pageNumber;
         }
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->path) {
+            $res['Path'] = $this->path;
         }
 
         if (null !== $this->projectId) {
@@ -117,12 +137,20 @@ class ListNodesRequest extends Model
             $model->name = $map['Name'];
         }
 
+        if (isset($map['OrderBy'])) {
+            $model->orderBy = $map['OrderBy'];
+        }
+
         if (isset($map['PageNumber'])) {
             $model->pageNumber = $map['PageNumber'];
         }
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['Path'])) {
+            $model->path = $map['Path'];
         }
 
         if (isset($map['ProjectId'])) {

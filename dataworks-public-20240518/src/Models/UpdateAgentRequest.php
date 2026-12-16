@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\Dataworkspublic\V20240518\Models;
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\UpdateAgentRequest\callableAgents;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\UpdateAgentRequest\expertSuites;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\UpdateAgentRequest\initialConfigOptions;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\UpdateAgentRequest\skills;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\UpdateAgentRequest\tools;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\UpdateAgentRequest\visibilityScope;
@@ -37,6 +38,11 @@ class UpdateAgentRequest extends Model
      * @var expertSuites[]
      */
     public $expertSuites;
+
+    /**
+     * @var initialConfigOptions
+     */
+    public $initialConfigOptions;
 
     /**
      * @var mixed[]
@@ -88,6 +94,7 @@ class UpdateAgentRequest extends Model
         'displayName' => 'DisplayName',
         'expectedVersion' => 'ExpectedVersion',
         'expertSuites' => 'ExpertSuites',
+        'initialConfigOptions' => 'InitialConfigOptions',
         'metadata' => 'Metadata',
         'model' => 'Model',
         'name' => 'Name',
@@ -106,6 +113,9 @@ class UpdateAgentRequest extends Model
         }
         if (\is_array($this->expertSuites)) {
             Model::validateArray($this->expertSuites);
+        }
+        if (null !== $this->initialConfigOptions) {
+            $this->initialConfigOptions->validate();
         }
         if (\is_array($this->metadata)) {
             Model::validateArray($this->metadata);
@@ -160,6 +170,10 @@ class UpdateAgentRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->initialConfigOptions) {
+            $res['InitialConfigOptions'] = null !== $this->initialConfigOptions ? $this->initialConfigOptions->toArray($noStream) : $this->initialConfigOptions;
         }
 
         if (null !== $this->metadata) {
@@ -265,6 +279,10 @@ class UpdateAgentRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['InitialConfigOptions'])) {
+            $model->initialConfigOptions = initialConfigOptions::fromMap($map['InitialConfigOptions']);
         }
 
         if (isset($map['Metadata'])) {

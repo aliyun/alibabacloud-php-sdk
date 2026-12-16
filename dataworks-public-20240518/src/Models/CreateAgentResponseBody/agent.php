@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateAgentResponseB
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateAgentResponseBody\agent\expertSuites;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateAgentResponseBody\agent\initialConfigOptions;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateAgentResponseBody\agent\skills;
 
 class agent extends Model
@@ -26,6 +27,11 @@ class agent extends Model
     public $gmtModifiedTime;
 
     /**
+     * @var initialConfigOptions
+     */
+    public $initialConfigOptions;
+
+    /**
      * @var string
      */
     public $name;
@@ -38,6 +44,7 @@ class agent extends Model
         'expertSuites' => 'ExpertSuites',
         'gmtCreateTime' => 'GmtCreateTime',
         'gmtModifiedTime' => 'GmtModifiedTime',
+        'initialConfigOptions' => 'InitialConfigOptions',
         'name' => 'Name',
         'skills' => 'Skills',
     ];
@@ -46,6 +53,9 @@ class agent extends Model
     {
         if (\is_array($this->expertSuites)) {
             Model::validateArray($this->expertSuites);
+        }
+        if (null !== $this->initialConfigOptions) {
+            $this->initialConfigOptions->validate();
         }
         if (\is_array($this->skills)) {
             Model::validateArray($this->skills);
@@ -73,6 +83,10 @@ class agent extends Model
 
         if (null !== $this->gmtModifiedTime) {
             $res['GmtModifiedTime'] = $this->gmtModifiedTime;
+        }
+
+        if (null !== $this->initialConfigOptions) {
+            $res['InitialConfigOptions'] = null !== $this->initialConfigOptions ? $this->initialConfigOptions->toArray($noStream) : $this->initialConfigOptions;
         }
 
         if (null !== $this->name) {
@@ -118,6 +132,10 @@ class agent extends Model
 
         if (isset($map['GmtModifiedTime'])) {
             $model->gmtModifiedTime = $map['GmtModifiedTime'];
+        }
+
+        if (isset($map['InitialConfigOptions'])) {
+            $model->initialConfigOptions = initialConfigOptions::fromMap($map['InitialConfigOptions']);
         }
 
         if (isset($map['Name'])) {

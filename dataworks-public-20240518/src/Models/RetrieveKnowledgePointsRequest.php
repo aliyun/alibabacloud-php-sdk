@@ -20,6 +20,11 @@ class RetrieveKnowledgePointsRequest extends Model
     public $knowledgeBaseIds;
 
     /**
+     * @var string[]
+     */
+    public $knowledgePointTypes;
+
+    /**
      * @var int
      */
     public $maxResults;
@@ -31,6 +36,7 @@ class RetrieveKnowledgePointsRequest extends Model
     protected $_name = [
         'focusObjects' => 'FocusObjects',
         'knowledgeBaseIds' => 'KnowledgeBaseIds',
+        'knowledgePointTypes' => 'KnowledgePointTypes',
         'maxResults' => 'MaxResults',
         'query' => 'Query',
     ];
@@ -42,6 +48,9 @@ class RetrieveKnowledgePointsRequest extends Model
         }
         if (\is_array($this->knowledgeBaseIds)) {
             Model::validateArray($this->knowledgeBaseIds);
+        }
+        if (\is_array($this->knowledgePointTypes)) {
+            Model::validateArray($this->knowledgePointTypes);
         }
         parent::validate();
     }
@@ -66,6 +75,17 @@ class RetrieveKnowledgePointsRequest extends Model
                 $n1 = 0;
                 foreach ($this->knowledgeBaseIds as $item1) {
                     $res['KnowledgeBaseIds'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->knowledgePointTypes) {
+            if (\is_array($this->knowledgePointTypes)) {
+                $res['KnowledgePointTypes'] = [];
+                $n1 = 0;
+                foreach ($this->knowledgePointTypes as $item1) {
+                    $res['KnowledgePointTypes'][$n1] = $item1;
                     ++$n1;
                 }
             }
@@ -107,6 +127,17 @@ class RetrieveKnowledgePointsRequest extends Model
                 $n1 = 0;
                 foreach ($map['KnowledgeBaseIds'] as $item1) {
                     $model->knowledgeBaseIds[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['KnowledgePointTypes'])) {
+            if (!empty($map['KnowledgePointTypes'])) {
+                $model->knowledgePointTypes = [];
+                $n1 = 0;
+                foreach ($map['KnowledgePointTypes'] as $item1) {
+                    $model->knowledgePointTypes[$n1] = $item1;
                     ++$n1;
                 }
             }

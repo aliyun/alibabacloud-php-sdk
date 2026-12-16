@@ -45,6 +45,26 @@ class skill extends Model
     public $name;
 
     /**
+     * @var int
+     */
+    public $publishedVersion;
+
+    /**
+     * @var string
+     */
+    public $skillId;
+
+    /**
+     * @var int
+     */
+    public $skillVersion;
+
+    /**
+     * @var string
+     */
+    public $status;
+
+    /**
      * @var string
      */
     public $visibility;
@@ -61,6 +81,10 @@ class skill extends Model
         'gmtModifiedTime' => 'GmtModifiedTime',
         'modifierId' => 'ModifierId',
         'name' => 'Name',
+        'publishedVersion' => 'PublishedVersion',
+        'skillId' => 'SkillId',
+        'skillVersion' => 'SkillVersion',
+        'status' => 'Status',
         'visibility' => 'Visibility',
         'visibilityScope' => 'VisibilityScope',
     ];
@@ -102,6 +126,22 @@ class skill extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->publishedVersion) {
+            $res['PublishedVersion'] = $this->publishedVersion;
+        }
+
+        if (null !== $this->skillId) {
+            $res['SkillId'] = $this->skillId;
+        }
+
+        if (null !== $this->skillVersion) {
+            $res['SkillVersion'] = $this->skillVersion;
+        }
+
+        if (null !== $this->status) {
+            $res['Status'] = $this->status;
         }
 
         if (null !== $this->visibility) {
@@ -149,6 +189,22 @@ class skill extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['PublishedVersion'])) {
+            $model->publishedVersion = $map['PublishedVersion'];
+        }
+
+        if (isset($map['SkillId'])) {
+            $model->skillId = $map['SkillId'];
+        }
+
+        if (isset($map['SkillVersion'])) {
+            $model->skillVersion = $map['SkillVersion'];
+        }
+
+        if (isset($map['Status'])) {
+            $model->status = $map['Status'];
         }
 
         if (isset($map['Visibility'])) {

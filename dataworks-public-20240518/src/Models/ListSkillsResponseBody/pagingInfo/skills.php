@@ -36,6 +36,11 @@ class skills extends Model
     /**
      * @var string
      */
+    public $skillId;
+
+    /**
+     * @var string
+     */
     public $visibility;
     protected $_name = [
         'creatorId' => 'CreatorId',
@@ -43,6 +48,7 @@ class skills extends Model
         'gmtCreateTime' => 'GmtCreateTime',
         'modifierId' => 'ModifierId',
         'name' => 'Name',
+        'skillId' => 'SkillId',
         'visibility' => 'Visibility',
     ];
 
@@ -72,6 +78,10 @@ class skills extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->skillId) {
+            $res['SkillId'] = $this->skillId;
         }
 
         if (null !== $this->visibility) {
@@ -107,6 +117,10 @@ class skills extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['SkillId'])) {
+            $model->skillId = $map['SkillId'];
         }
 
         if (isset($map['Visibility'])) {

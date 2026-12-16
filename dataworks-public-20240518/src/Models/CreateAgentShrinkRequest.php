@@ -31,6 +31,11 @@ class CreateAgentShrinkRequest extends Model
     /**
      * @var string
      */
+    public $initialConfigOptionsShrink;
+
+    /**
+     * @var string
+     */
     public $metadataShrink;
 
     /**
@@ -77,6 +82,7 @@ class CreateAgentShrinkRequest extends Model
         'description' => 'Description',
         'displayName' => 'DisplayName',
         'expertSuitesShrink' => 'ExpertSuites',
+        'initialConfigOptionsShrink' => 'InitialConfigOptions',
         'metadataShrink' => 'Metadata',
         'modelShrink' => 'Model',
         'name' => 'Name',
@@ -110,6 +116,10 @@ class CreateAgentShrinkRequest extends Model
 
         if (null !== $this->expertSuitesShrink) {
             $res['ExpertSuites'] = $this->expertSuitesShrink;
+        }
+
+        if (null !== $this->initialConfigOptionsShrink) {
+            $res['InitialConfigOptions'] = $this->initialConfigOptionsShrink;
         }
 
         if (null !== $this->metadataShrink) {
@@ -173,6 +183,10 @@ class CreateAgentShrinkRequest extends Model
 
         if (isset($map['ExpertSuites'])) {
             $model->expertSuitesShrink = $map['ExpertSuites'];
+        }
+
+        if (isset($map['InitialConfigOptions'])) {
+            $model->initialConfigOptionsShrink = $map['InitialConfigOptions'];
         }
 
         if (isset($map['Metadata'])) {

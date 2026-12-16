@@ -35,6 +35,11 @@ class UpdateSkillRequest extends Model
     public $name;
 
     /**
+     * @var bool
+     */
+    public $publishImmediately;
+
+    /**
      * @var string
      */
     public $skillMdOverride;
@@ -54,6 +59,7 @@ class UpdateSkillRequest extends Model
         'expectedVersion' => 'ExpectedVersion',
         'extra' => 'Extra',
         'name' => 'Name',
+        'publishImmediately' => 'PublishImmediately',
         'skillMdOverride' => 'SkillMdOverride',
         'versionNote' => 'VersionNote',
         'visibilityScope' => 'VisibilityScope',
@@ -96,6 +102,10 @@ class UpdateSkillRequest extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->publishImmediately) {
+            $res['PublishImmediately'] = $this->publishImmediately;
         }
 
         if (null !== $this->skillMdOverride) {
@@ -144,6 +154,10 @@ class UpdateSkillRequest extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['PublishImmediately'])) {
+            $model->publishImmediately = $map['PublishImmediately'];
         }
 
         if (isset($map['SkillMdOverride'])) {

@@ -30,6 +30,11 @@ class CreateSkillRequest extends Model
     public $name;
 
     /**
+     * @var bool
+     */
+    public $publishImmediately;
+
+    /**
      * @var string
      */
     public $skillMdOverride;
@@ -53,6 +58,7 @@ class CreateSkillRequest extends Model
         'description' => 'Description',
         'extra' => 'Extra',
         'name' => 'Name',
+        'publishImmediately' => 'PublishImmediately',
         'skillMdOverride' => 'SkillMdOverride',
         'versionNote' => 'VersionNote',
         'visibility' => 'Visibility',
@@ -92,6 +98,10 @@ class CreateSkillRequest extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->publishImmediately) {
+            $res['PublishImmediately'] = $this->publishImmediately;
         }
 
         if (null !== $this->skillMdOverride) {
@@ -140,6 +150,10 @@ class CreateSkillRequest extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['PublishImmediately'])) {
+            $model->publishImmediately = $map['PublishImmediately'];
         }
 
         if (isset($map['SkillMdOverride'])) {

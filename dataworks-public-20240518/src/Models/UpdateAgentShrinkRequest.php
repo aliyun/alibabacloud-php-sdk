@@ -36,6 +36,11 @@ class UpdateAgentShrinkRequest extends Model
     /**
      * @var string
      */
+    public $initialConfigOptionsShrink;
+
+    /**
+     * @var string
+     */
     public $metadataShrink;
 
     /**
@@ -83,6 +88,7 @@ class UpdateAgentShrinkRequest extends Model
         'displayName' => 'DisplayName',
         'expectedVersion' => 'ExpectedVersion',
         'expertSuitesShrink' => 'ExpertSuites',
+        'initialConfigOptionsShrink' => 'InitialConfigOptions',
         'metadataShrink' => 'Metadata',
         'modelShrink' => 'Model',
         'name' => 'Name',
@@ -120,6 +126,10 @@ class UpdateAgentShrinkRequest extends Model
 
         if (null !== $this->expertSuitesShrink) {
             $res['ExpertSuites'] = $this->expertSuitesShrink;
+        }
+
+        if (null !== $this->initialConfigOptionsShrink) {
+            $res['InitialConfigOptions'] = $this->initialConfigOptionsShrink;
         }
 
         if (null !== $this->metadataShrink) {
@@ -187,6 +197,10 @@ class UpdateAgentShrinkRequest extends Model
 
         if (isset($map['ExpertSuites'])) {
             $model->expertSuitesShrink = $map['ExpertSuites'];
+        }
+
+        if (isset($map['InitialConfigOptions'])) {
+            $model->initialConfigOptionsShrink = $map['InitialConfigOptions'];
         }
 
         if (isset($map['Metadata'])) {

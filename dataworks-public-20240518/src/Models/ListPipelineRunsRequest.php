@@ -14,6 +14,16 @@ class ListPipelineRunsRequest extends Model
     public $creator;
 
     /**
+     * @var int
+     */
+    public $modifyTimeFrom;
+
+    /**
+     * @var int
+     */
+    public $modifyTimeTo;
+
+    /**
      * @var string
      */
     public $objectId;
@@ -39,6 +49,8 @@ class ListPipelineRunsRequest extends Model
     public $status;
     protected $_name = [
         'creator' => 'Creator',
+        'modifyTimeFrom' => 'ModifyTimeFrom',
+        'modifyTimeTo' => 'ModifyTimeTo',
         'objectId' => 'ObjectId',
         'pageNumber' => 'PageNumber',
         'pageSize' => 'PageSize',
@@ -56,6 +68,14 @@ class ListPipelineRunsRequest extends Model
         $res = [];
         if (null !== $this->creator) {
             $res['Creator'] = $this->creator;
+        }
+
+        if (null !== $this->modifyTimeFrom) {
+            $res['ModifyTimeFrom'] = $this->modifyTimeFrom;
+        }
+
+        if (null !== $this->modifyTimeTo) {
+            $res['ModifyTimeTo'] = $this->modifyTimeTo;
         }
 
         if (null !== $this->objectId) {
@@ -91,6 +111,14 @@ class ListPipelineRunsRequest extends Model
         $model = new self();
         if (isset($map['Creator'])) {
             $model->creator = $map['Creator'];
+        }
+
+        if (isset($map['ModifyTimeFrom'])) {
+            $model->modifyTimeFrom = $map['ModifyTimeFrom'];
+        }
+
+        if (isset($map['ModifyTimeTo'])) {
+            $model->modifyTimeTo = $map['ModifyTimeTo'];
         }
 
         if (isset($map['ObjectId'])) {

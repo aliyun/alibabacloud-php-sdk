@@ -34,6 +34,11 @@ class UpdateSkillShrinkRequest extends Model
     public $name;
 
     /**
+     * @var bool
+     */
+    public $publishImmediately;
+
+    /**
      * @var string
      */
     public $skillMdOverride;
@@ -53,6 +58,7 @@ class UpdateSkillShrinkRequest extends Model
         'expectedVersion' => 'ExpectedVersion',
         'extraShrink' => 'Extra',
         'name' => 'Name',
+        'publishImmediately' => 'PublishImmediately',
         'skillMdOverride' => 'SkillMdOverride',
         'versionNote' => 'VersionNote',
         'visibilityScopeShrink' => 'VisibilityScope',
@@ -84,6 +90,10 @@ class UpdateSkillShrinkRequest extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->publishImmediately) {
+            $res['PublishImmediately'] = $this->publishImmediately;
         }
 
         if (null !== $this->skillMdOverride) {
@@ -127,6 +137,10 @@ class UpdateSkillShrinkRequest extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['PublishImmediately'])) {
+            $model->publishImmediately = $map['PublishImmediately'];
         }
 
         if (isset($map['SkillMdOverride'])) {
