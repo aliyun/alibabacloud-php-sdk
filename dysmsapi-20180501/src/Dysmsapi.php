@@ -15,8 +15,12 @@ use AlibabaCloud\SDK\Dysmsapi\V20180501\Models\SendMessageToGlobeRequest;
 use AlibabaCloud\SDK\Dysmsapi\V20180501\Models\SendMessageToGlobeResponse;
 use AlibabaCloud\SDK\Dysmsapi\V20180501\Models\SendMessageWithTemplateRequest;
 use AlibabaCloud\SDK\Dysmsapi\V20180501\Models\SendMessageWithTemplateResponse;
+use AlibabaCloud\SDK\Dysmsapi\V20180501\Models\SendRcsMessageRequest;
+use AlibabaCloud\SDK\Dysmsapi\V20180501\Models\SendRcsMessageResponse;
+use AlibabaCloud\SDK\Dysmsapi\V20180501\Models\SendRcsMessageShrinkRequest;
 use AlibabaCloud\SDK\Dysmsapi\V20180501\Models\SmsConversionRequest;
 use AlibabaCloud\SDK\Dysmsapi\V20180501\Models\SmsConversionResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -27,6 +31,9 @@ class Dysmsapi extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'Dysmsapi';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'central';
         $this->_endpointMap = [
             'ap-southeast-1' => 'dysmsapi.ap-southeast-1.aliyuncs.com',
@@ -65,14 +72,15 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * Sends a message to multiple recipients in countries or regions outside the Chinese mainland.
+     * Sends text messages in batches to destinations outside the Chinese mainland.
      *
      * @remarks
-     * ## Usage notes
-     * *   You cannot call the BatchSendMessageToGlobe operation to send messages to the Chinese mainland.
-     * *   You can call the BatchSendMessageToGlobe operation to send notifications and promotional messages to a small number of mobile phone numbers at a time. To send messages to a large number of mobile phone numbers at a time, use the mass messaging feature of the SMS console.
-     * *   To ensure that messages can be sent on time, call the [SendMessageToGlobe](https://help.aliyun.com/document_detail/406238.html) operation.
-     * *   In each request, you can send messages to up to 1,000 mobile phone numbers.
+     * - This operation does not support sending text messages to the Chinese mainland.
+     * - The BatchSendMessageToGlobe operation is mainly used for sending small batches of promotional and notification text messages. To send text messages in large batches, use the quick send feature in the Short Message Service (SMS) console.
+     * - If you have requirements for text message timeliness, use the [SendMessageToGlobe](https://www.alibabacloud.com/help/zh/sms/developer-reference/api-dysmsapi-2018-05-01-batchsendmessagetoglobe) operation.
+     * - In a single request, you can send text messages to up to 1,000 mobile phone numbers.
+     * ### QPS limit
+     * The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) is 1 call per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
      *
      * @param request - BatchSendMessageToGlobeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -135,14 +143,15 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * Sends a message to multiple recipients in countries or regions outside the Chinese mainland.
+     * Sends text messages in batches to destinations outside the Chinese mainland.
      *
      * @remarks
-     * ## Usage notes
-     * *   You cannot call the BatchSendMessageToGlobe operation to send messages to the Chinese mainland.
-     * *   You can call the BatchSendMessageToGlobe operation to send notifications and promotional messages to a small number of mobile phone numbers at a time. To send messages to a large number of mobile phone numbers at a time, use the mass messaging feature of the SMS console.
-     * *   To ensure that messages can be sent on time, call the [SendMessageToGlobe](https://help.aliyun.com/document_detail/406238.html) operation.
-     * *   In each request, you can send messages to up to 1,000 mobile phone numbers.
+     * - This operation does not support sending text messages to the Chinese mainland.
+     * - The BatchSendMessageToGlobe operation is mainly used for sending small batches of promotional and notification text messages. To send text messages in large batches, use the quick send feature in the Short Message Service (SMS) console.
+     * - If you have requirements for text message timeliness, use the [SendMessageToGlobe](https://www.alibabacloud.com/help/zh/sms/developer-reference/api-dysmsapi-2018-05-01-batchsendmessagetoglobe) operation.
+     * - In a single request, you can send text messages to up to 1,000 mobile phone numbers.
+     * ### QPS limit
+     * The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) is 1 call per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
      *
      * @param request - BatchSendMessageToGlobeRequest
      *
@@ -160,13 +169,13 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * This API, sends conversion data to the Alibaba SMS service.
+     * Reports SMS conversion rate statistics to the Alibaba Cloud international SMS platform.
      *
      * @remarks
-     * Metrics:
-     * *   Requested OTP messages
-     * *   Verified OTP messages
-     * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.
+     * Metric descriptions:
+     * - OTP sent: The number of OTP messages sent.
+     * - OTP conversions: The number of OTP conversions. (The user successfully receives the verification code, and the event is reported back.)
+     * Conversion rate = OTP conversions / OTP sent.
      *
      * @param request - ConversionDataRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -209,13 +218,13 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * This API, sends conversion data to the Alibaba SMS service.
+     * Reports SMS conversion rate statistics to the Alibaba Cloud international SMS platform.
      *
      * @remarks
-     * Metrics:
-     * *   Requested OTP messages
-     * *   Verified OTP messages
-     * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.
+     * Metric descriptions:
+     * - OTP sent: The number of OTP messages sent.
+     * - OTP conversions: The number of OTP conversions. (The user successfully receives the verification code, and the event is reported back.)
+     * Conversion rate = OTP conversions / OTP sent.
      *
      * @param request - ConversionDataRequest
      *
@@ -233,11 +242,11 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * Queries the delivery report of a message.
+     * Queries the SMS delivery records by using the message ID.
      *
      * @remarks
-     * ### QPS limit
-     * You can call this operation up to 300 times per second. If the number of the calls per second exceeds a limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limits when you call this operation.
+     * ### QPS limits
+     * The queries per second (QPS) limit on this API operation for a single user (within the same Alibaba Cloud account) is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
      *
      * @param request - QueryMessageRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -276,11 +285,11 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * Queries the delivery report of a message.
+     * Queries the SMS delivery records by using the message ID.
      *
      * @remarks
-     * ### QPS limit
-     * You can call this operation up to 300 times per second. If the number of the calls per second exceeds a limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limits when you call this operation.
+     * ### QPS limits
+     * The queries per second (QPS) limit on this API operation for a single user (within the same Alibaba Cloud account) is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
      *
      * @param request - QueryMessageRequest
      *
@@ -298,13 +307,15 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * Sends a message to regions outside the Chinese mainland.
+     * Sends a text message to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland.
      *
      * @remarks
-     * ### [](#)
-     * The SendMessageToGlobe API operation does not support message delivery to the Chinese mainland.
-     * ### [](#qps-)QPS limit
-     * You can call this operation up to 2,000 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation.
+     * - You can invoke this operation to send text messages to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland, or manually send text messages on the [Send node](https://sms.console.alibabacloud.com/batch) interface.
+     * - This operation does not support sending text messages to the Chinese mainland.
+     * - Resource plans cannot be used when your account has an overdue payment. Check your [account balance](https://home.console.alibabacloud.com/home/dashboard/ProductAndService) and [resource plan balance](https://sms-intl.console.aliyun.com/expense) before you invoke this operation.
+     * - Short Message Service (SMS) on the international site is billed based on the commit status of text messages. You are still charged even if the carrier receipt indicates "failed". For details about resource plans and the pay-as-you-go billing method, see [Billing](https://www.alibabacloud.com/help/zh/sms/product-overview/pricing).
+     * ### QPS limit
+     * The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) on this operation is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
      *
      * @param request - SendMessageToGlobeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -367,13 +378,15 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * Sends a message to regions outside the Chinese mainland.
+     * Sends a text message to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland.
      *
      * @remarks
-     * ### [](#)
-     * The SendMessageToGlobe API operation does not support message delivery to the Chinese mainland.
-     * ### [](#qps-)QPS limit
-     * You can call this operation up to 2,000 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation.
+     * - You can invoke this operation to send text messages to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland, or manually send text messages on the [Send node](https://sms.console.alibabacloud.com/batch) interface.
+     * - This operation does not support sending text messages to the Chinese mainland.
+     * - Resource plans cannot be used when your account has an overdue payment. Check your [account balance](https://home.console.alibabacloud.com/home/dashboard/ProductAndService) and [resource plan balance](https://sms-intl.console.aliyun.com/expense) before you invoke this operation.
+     * - Short Message Service (SMS) on the international site is billed based on the commit status of text messages. You are still charged even if the carrier receipt indicates "failed". For details about resource plans and the pay-as-you-go billing method, see [Billing](https://www.alibabacloud.com/help/zh/sms/product-overview/pricing).
+     * ### QPS limit
+     * The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) on this operation is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
      *
      * @param request - SendMessageToGlobeRequest
      *
@@ -391,11 +404,11 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * Sends a message to the Chinese mainland by using a message template.
+     * Sends a text message by using a message template. This operation supports sending text messages only to the Chinese mainland.
      *
      * @remarks
      * ### Usage notes
-     * You can call the SendMessageWithTemplate operation to send messages only to the Chinese mainland.
+     * The SendMessageWithTemplate operation only supports sending text messages to the Chinese mainland.
      *
      * @param request - SendMessageWithTemplateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -458,11 +471,11 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * Sends a message to the Chinese mainland by using a message template.
+     * Sends a text message by using a message template. This operation supports sending text messages only to the Chinese mainland.
      *
      * @remarks
      * ### Usage notes
-     * You can call the SendMessageWithTemplate operation to send messages only to the Chinese mainland.
+     * The SendMessageWithTemplate operation only supports sending text messages to the Chinese mainland.
      *
      * @param request - SendMessageWithTemplateRequest
      *
@@ -480,16 +493,91 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * Delivers one-time password (OTP) message statuses to Alibaba Cloud, which calculates and monitors OTP conversion rates.
+     * 国际RCS消息受理.
+     *
+     * @param tmpReq - SendRcsMessageRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SendRcsMessageResponse
+     *
+     * @param SendRcsMessageRequest $tmpReq
+     * @param RuntimeOptions        $runtime
+     *
+     * @return SendRcsMessageResponse
+     */
+    public function sendRcsMessageWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new SendRcsMessageShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->content) {
+            $request->contentShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->content, 'Content', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->agentId) {
+            @$query['AgentId'] = $request->agentId;
+        }
+
+        if (null !== $request->contentShrink) {
+            @$query['Content'] = $request->contentShrink;
+        }
+
+        if (null !== $request->extra) {
+            @$query['Extra'] = $request->extra;
+        }
+
+        if (null !== $request->recipient) {
+            @$query['Recipient'] = $request->recipient;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SendRcsMessage',
+            'version' => '2018-05-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SendRcsMessageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 国际RCS消息受理.
+     *
+     * @param request - SendRcsMessageRequest
+     *
+     * @returns SendRcsMessageResponse
+     *
+     * @param SendRcsMessageRequest $request
+     *
+     * @return SendRcsMessageResponse
+     */
+    public function sendRcsMessage($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->sendRcsMessageWithOptions($request, $runtime);
+    }
+
+    /**
+     * Reports the delivery status of the SMS message corresponding to each message ID to the Alibaba Cloud international SMS platform.
      *
      * @remarks
-     * Metrics:
-     * *   Requested OTP messages
-     * *   Verified OTP messages
-     * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.
-     * > If you call the SmsConversion operation to query OTP conversion rates, your business may be affected. We recommend that you perform the following operations:
-     * >*   Call the SmsConversion operation in an asynchronous manner by configuring queues or events.
-     * >*   Manually degrade your services or use a circuit breaker to automatically degrade services.
+     * Metric description:
+     * - OTP sent: The number of verification codes sent.
+     * - OTP conversions: The number of verification codes successfully received and reported back by users.
+     * Conversion rate = OTP conversions / OTP sent.
+     * > The conversion rate feedback feature may intrude on your business system to some extent. To prevent API call fluctuations from affecting your business logic, consider the following measures:
+     * - Use an asynchronous mode, such as a queue or event-driven approach, to call the API.
+     * - Implement a fallback mechanism to protect your business logic, such as manual fallback or automatic fallback by using a circuit breaker.
      *
      * @param request - SmsConversionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -540,16 +628,16 @@ class Dysmsapi extends OpenApiClient
     }
 
     /**
-     * Delivers one-time password (OTP) message statuses to Alibaba Cloud, which calculates and monitors OTP conversion rates.
+     * Reports the delivery status of the SMS message corresponding to each message ID to the Alibaba Cloud international SMS platform.
      *
      * @remarks
-     * Metrics:
-     * *   Requested OTP messages
-     * *   Verified OTP messages
-     * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.
-     * > If you call the SmsConversion operation to query OTP conversion rates, your business may be affected. We recommend that you perform the following operations:
-     * >*   Call the SmsConversion operation in an asynchronous manner by configuring queues or events.
-     * >*   Manually degrade your services or use a circuit breaker to automatically degrade services.
+     * Metric description:
+     * - OTP sent: The number of verification codes sent.
+     * - OTP conversions: The number of verification codes successfully received and reported back by users.
+     * Conversion rate = OTP conversions / OTP sent.
+     * > The conversion rate feedback feature may intrude on your business system to some extent. To prevent API call fluctuations from affecting your business logic, consider the following measures:
+     * - Use an asynchronous mode, such as a queue or event-driven approach, to call the API.
+     * - Implement a fallback mechanism to protect your business logic, such as manual fallback or automatic fallback by using a circuit breaker.
      *
      * @param request - SmsConversionRequest
      *
