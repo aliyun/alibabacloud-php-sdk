@@ -179,6 +179,8 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMetricRuleTemplateListRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMetricRuleTemplateListResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMetricTopRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMetricTopResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMetricUnitListRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMetricUnitListResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMonitorGroupCategoriesRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMonitorGroupCategoriesResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMonitorGroupDynamicRulesRequest;
@@ -353,6 +355,7 @@ class Cms extends OpenApiClient
             'ap-northeast-2' => 'metrics.ap-northeast-2.aliyuncs.com',
             'ap-northeast-1' => 'metrics.ap-northeast-1.aliyuncs.com',
             'ap-southeast-1' => 'metrics.ap-southeast-1.aliyuncs.com',
+            'ap-southeast-2' => 'metrics.ap-southeast-2.aliyuncs.com',
             'ap-southeast-3' => 'metrics.ap-southeast-3.aliyuncs.com',
             'ap-southeast-5' => 'metrics.ap-southeast-5.aliyuncs.com',
             'ap-southeast-6' => 'metrics.ap-southeast-6.aliyuncs.com',
@@ -365,6 +368,8 @@ class Cms extends OpenApiClient
             'cn-shanghai' => 'metrics.cn-shanghai.aliyuncs.com',
             'cn-hongkong' => 'metrics.cn-hongkong.aliyuncs.com',
             'cn-shenzhen' => 'metrics.cn-shenzhen.aliyuncs.com',
+            'cn-nanjing' => 'metrics.cn-nanjing.aliyuncs.com',
+            'cn-fuzhou' => 'metrics.cn-fuzhou.aliyuncs.com',
             'cn-chengdu' => 'metrics.cn-chengdu.aliyuncs.com',
             'cn-guangzhou' => 'metrics.cn-guangzhou.aliyuncs.com',
             'cn-huhehaote' => 'metrics.cn-huhehaote.aliyuncs.com',
@@ -372,8 +377,10 @@ class Cms extends OpenApiClient
             'us-southeast-1' => 'metrics.us-southeast-1.aliyuncs.com',
             'eu-west-1' => 'metrics.eu-west-1.aliyuncs.com',
             'eu-west-2' => 'metrics.eu-west-2.aliyuncs.com',
+            'eu-west-3' => 'metrics.eu-west-3.aliyuncs.com',
             'eu-central-1' => 'metrics.eu-central-1.aliyuncs.com',
             'us-east-1' => 'metrics.us-east-1.aliyuncs.com',
+            'sa-east-1' => 'metrics.sa-east-1.aliyuncs.com',
             'us-west-1' => 'metrics.us-west-1.aliyuncs.com',
             'na-south-1' => 'metrics.na-south-1.aliyuncs.com',
             'me-east-1' => 'metrics.me-east-1.aliyuncs.com',
@@ -2683,7 +2690,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * exporteroutput.
+     * Deletes a monitoring data export configuration.
      *
      * @deprecated OpenAPI DeleteExporterOutput is deprecated
      *
@@ -2725,7 +2732,7 @@ class Cms extends OpenApiClient
 
     // Deprecated
     /**
-     * exporteroutput.
+     * Deletes a monitoring data export configuration.
      *
      * @deprecated OpenAPI DeleteExporterOutput is deprecated
      *
@@ -3745,7 +3752,7 @@ class Cms extends OpenApiClient
      * Deletes a specified process monitoring task on a specified host.
      *
      * @remarks
-     * Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
+     * Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
      *
      * @param request - DeleteMonitoringAgentProcessRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3795,7 +3802,7 @@ class Cms extends OpenApiClient
      * Deletes a specified process monitoring task on a specified host.
      *
      * @remarks
-     * Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
+     * Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
      *
      * @param request - DeleteMonitoringAgentProcessRequest
      *
@@ -5316,7 +5323,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * exporteroutput.
+     * Queries the monitoring data export list.
      *
      * @deprecated OpenAPI DescribeExporterOutputList is deprecated
      *
@@ -5362,7 +5369,7 @@ class Cms extends OpenApiClient
 
     // Deprecated
     /**
-     * exporteroutput.
+     * Queries the monitoring data export list.
      *
      * @deprecated OpenAPI DescribeExporterOutputList is deprecated
      *
@@ -5385,7 +5392,7 @@ class Cms extends OpenApiClient
      * Queries the list of data export rules.
      *
      * @remarks
-     * This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
+     * This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named `Rule_01` with the ID `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
      *
      * @deprecated OpenAPI DescribeExporterRuleList is deprecated
      *
@@ -5434,7 +5441,7 @@ class Cms extends OpenApiClient
      * Queries the list of data export rules.
      *
      * @remarks
-     * This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
+     * This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named `Rule_01` with the ID `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
      *
      * @deprecated OpenAPI DescribeExporterRuleList is deprecated
      *
@@ -7070,6 +7077,56 @@ class Cms extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeMetricTopWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries all metric units.
+     *
+     * @param request - DescribeMetricUnitListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeMetricUnitListResponse
+     *
+     * @param DescribeMetricUnitListRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return DescribeMetricUnitListResponse
+     */
+    public function describeMetricUnitListWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([]);
+        $params = new Params([
+            'action' => 'DescribeMetricUnitList',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeMetricUnitListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries all metric units.
+     *
+     * @param request - DescribeMetricUnitListRequest
+     *
+     * @returns DescribeMetricUnitListResponse
+     *
+     * @param DescribeMetricUnitListRequest $request
+     *
+     * @return DescribeMetricUnitListResponse
+     */
+    public function describeMetricUnitList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeMetricUnitListWithOptions($request, $runtime);
     }
 
     /**
@@ -11651,7 +11708,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Invokes the PutExporterRule API operation to create or modify data export rules.
+     * Invokes the PutExporterRule operation to create or modify export rules.
      *
      * @deprecated OpenAPI PutExporterRule is deprecated
      *
@@ -11713,7 +11770,7 @@ class Cms extends OpenApiClient
 
     // Deprecated
     /**
-     * Invokes the PutExporterRule API operation to create or modify data export rules.
+     * Invokes the PutExporterRule operation to create or modify export rules.
      *
      * @deprecated OpenAPI PutExporterRule is deprecated
      *
