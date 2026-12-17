@@ -29,6 +29,25 @@ use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerOrderListRequest;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerOrderListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerOrderListShrinkRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\IntelligenceDetailRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\IntelligenceDetailResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\IntelligenceFeedbackRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\IntelligenceFeedbackResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\IntelligenceListRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\IntelligenceListResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\IntelligenceListShrinkRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\IntelligenceProcessRecordsRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\IntelligenceProcessRecordsResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\LeadsDetailRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\LeadsDetailResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\LeadsListRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\LeadsListResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\LeadsProcessRecordsRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\LeadsProcessRecordsResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\LeadsReportRecordsRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\LeadsReportRecordsResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\LeadsSubmitFeedbackRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\LeadsSubmitFeedbackResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\OutboundQueryRecordListRequest;
 use AlibabaCloud\SDK\Agency\V20250227\Models\OutboundQueryRecordListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\VisitDetailRequest;
@@ -287,7 +306,7 @@ class Agency extends OpenApiClient
     }
 
     /**
-     * Queries the customer note list by using paging.
+     * Queries the list of customer notes by using paging.
      *
      * @param request - CustomerNoteListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -334,7 +353,7 @@ class Agency extends OpenApiClient
     }
 
     /**
-     * Queries the customer note list by using paging.
+     * Queries the list of customer notes by using paging.
      *
      * @param request - CustomerNoteListRequest
      *
@@ -1062,7 +1081,674 @@ class Agency extends OpenApiClient
     }
 
     /**
-     * 外呼-分页查询外呼记录列表.
+     * Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.
+     *
+     * @param request - IntelligenceDetailRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns IntelligenceDetailResponse
+     *
+     * @param IntelligenceDetailRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return IntelligenceDetailResponse
+     */
+    public function intelligenceDetailWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->groupId) {
+            @$body['GroupId'] = $request->groupId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'IntelligenceDetail',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return IntelligenceDetailResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.
+     *
+     * @param request - IntelligenceDetailRequest
+     *
+     * @returns IntelligenceDetailResponse
+     *
+     * @param IntelligenceDetailRequest $request
+     *
+     * @return IntelligenceDetailResponse
+     */
+    public function intelligenceDetail($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->intelligenceDetailWithOptions($request, $runtime);
+    }
+
+    /**
+     * Submits batch feedback for intelligence groups.
+     *
+     * @param request - IntelligenceFeedbackRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns IntelligenceFeedbackResponse
+     *
+     * @param IntelligenceFeedbackRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return IntelligenceFeedbackResponse
+     */
+    public function intelligenceFeedbackWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->feedbackInfo) {
+            @$body['FeedbackInfo'] = $request->feedbackInfo;
+        }
+
+        if (null !== $request->feedbackJson) {
+            @$body['FeedbackJson'] = $request->feedbackJson;
+        }
+
+        if (null !== $request->groupId) {
+            @$body['GroupId'] = $request->groupId;
+        }
+
+        if (null !== $request->opportunityId) {
+            @$body['OpportunityId'] = $request->opportunityId;
+        }
+
+        if (null !== $request->opportunityName) {
+            @$body['OpportunityName'] = $request->opportunityName;
+        }
+
+        if (null !== $request->targetStatus) {
+            @$body['TargetStatus'] = $request->targetStatus;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'IntelligenceFeedback',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return IntelligenceFeedbackResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits batch feedback for intelligence groups.
+     *
+     * @param request - IntelligenceFeedbackRequest
+     *
+     * @returns IntelligenceFeedbackResponse
+     *
+     * @param IntelligenceFeedbackRequest $request
+     *
+     * @return IntelligenceFeedbackResponse
+     */
+    public function intelligenceFeedback($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->intelligenceFeedbackWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the intelligence records grouped by customer.
+     *
+     * @param tmpReq - IntelligenceListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns IntelligenceListResponse
+     *
+     * @param IntelligenceListRequest $tmpReq
+     * @param RuntimeOptions          $runtime
+     *
+     * @return IntelligenceListResponse
+     */
+    public function intelligenceListWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new IntelligenceListShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->intelligenceStatusList) {
+            $request->intelligenceStatusListShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->intelligenceStatusList, 'IntelligenceStatusList', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->accountName) {
+            @$body['AccountName'] = $request->accountName;
+        }
+
+        if (null !== $request->businessRelationType) {
+            @$body['BusinessRelationType'] = $request->businessRelationType;
+        }
+
+        if (null !== $request->customerName) {
+            @$body['CustomerName'] = $request->customerName;
+        }
+
+        if (null !== $request->employeeAccountName) {
+            @$body['EmployeeAccountName'] = $request->employeeAccountName;
+        }
+
+        if (null !== $request->followDaysMax) {
+            @$body['FollowDaysMax'] = $request->followDaysMax;
+        }
+
+        if (null !== $request->followDaysMin) {
+            @$body['FollowDaysMin'] = $request->followDaysMin;
+        }
+
+        if (null !== $request->gmtCreateEnd) {
+            @$body['GmtCreateEnd'] = $request->gmtCreateEnd;
+        }
+
+        if (null !== $request->gmtCreateStart) {
+            @$body['GmtCreateStart'] = $request->gmtCreateStart;
+        }
+
+        if (null !== $request->intelligenceName) {
+            @$body['IntelligenceName'] = $request->intelligenceName;
+        }
+
+        if (null !== $request->intelligenceStatusListShrink) {
+            @$body['IntelligenceStatusList'] = $request->intelligenceStatusListShrink;
+        }
+
+        if (null !== $request->orderDirection) {
+            @$body['OrderDirection'] = $request->orderDirection;
+        }
+
+        if (null !== $request->orderField) {
+            @$body['OrderField'] = $request->orderField;
+        }
+
+        if (null !== $request->pageNo) {
+            @$body['PageNo'] = $request->pageNo;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'IntelligenceList',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return IntelligenceListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the intelligence records grouped by customer.
+     *
+     * @param request - IntelligenceListRequest
+     *
+     * @returns IntelligenceListResponse
+     *
+     * @param IntelligenceListRequest $request
+     *
+     * @return IntelligenceListResponse
+     */
+    public function intelligenceList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->intelligenceListWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.
+     *
+     * @param request - IntelligenceProcessRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns IntelligenceProcessRecordsResponse
+     *
+     * @param IntelligenceProcessRecordsRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return IntelligenceProcessRecordsResponse
+     */
+    public function intelligenceProcessRecordsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->groupId) {
+            @$body['GroupId'] = $request->groupId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'IntelligenceProcessRecords',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return IntelligenceProcessRecordsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.
+     *
+     * @param request - IntelligenceProcessRecordsRequest
+     *
+     * @returns IntelligenceProcessRecordsResponse
+     *
+     * @param IntelligenceProcessRecordsRequest $request
+     *
+     * @return IntelligenceProcessRecordsResponse
+     */
+    public function intelligenceProcessRecords($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->intelligenceProcessRecordsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the details of a lead based on the lead ID.
+     *
+     * @param request - LeadsDetailRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns LeadsDetailResponse
+     *
+     * @param LeadsDetailRequest $request
+     * @param RuntimeOptions     $runtime
+     *
+     * @return LeadsDetailResponse
+     */
+    public function leadsDetailWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->leadsId) {
+            @$body['LeadsId'] = $request->leadsId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'LeadsDetail',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return LeadsDetailResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a lead based on the lead ID.
+     *
+     * @param request - LeadsDetailRequest
+     *
+     * @returns LeadsDetailResponse
+     *
+     * @param LeadsDetailRequest $request
+     *
+     * @return LeadsDetailResponse
+     */
+    public function leadsDetail($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->leadsDetailWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.
+     *
+     * @param request - LeadsListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns LeadsListResponse
+     *
+     * @param LeadsListRequest $request
+     * @param RuntimeOptions   $runtime
+     *
+     * @return LeadsListResponse
+     */
+    public function leadsListWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->assignedEmpId) {
+            @$body['AssignedEmpId'] = $request->assignedEmpId;
+        }
+
+        if (null !== $request->businessRelationType) {
+            @$body['BusinessRelationType'] = $request->businessRelationType;
+        }
+
+        if (null !== $request->customerName) {
+            @$body['CustomerName'] = $request->customerName;
+        }
+
+        if (null !== $request->gmtCreateEnd) {
+            @$body['GmtCreateEnd'] = $request->gmtCreateEnd;
+        }
+
+        if (null !== $request->gmtCreateStart) {
+            @$body['GmtCreateStart'] = $request->gmtCreateStart;
+        }
+
+        if (null !== $request->gmtProtectionEndEnd) {
+            @$body['GmtProtectionEndEnd'] = $request->gmtProtectionEndEnd;
+        }
+
+        if (null !== $request->gmtProtectionEndStart) {
+            @$body['GmtProtectionEndStart'] = $request->gmtProtectionEndStart;
+        }
+
+        if (null !== $request->leadsName) {
+            @$body['LeadsName'] = $request->leadsName;
+        }
+
+        if (null !== $request->leadsStatus) {
+            @$body['LeadsStatus'] = $request->leadsStatus;
+        }
+
+        if (null !== $request->leadsTag) {
+            @$body['LeadsTag'] = $request->leadsTag;
+        }
+
+        if (null !== $request->orderDirection) {
+            @$body['OrderDirection'] = $request->orderDirection;
+        }
+
+        if (null !== $request->orderField) {
+            @$body['OrderField'] = $request->orderField;
+        }
+
+        if (null !== $request->pageNo) {
+            @$body['PageNo'] = $request->pageNo;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'LeadsList',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return LeadsListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.
+     *
+     * @param request - LeadsListRequest
+     *
+     * @returns LeadsListResponse
+     *
+     * @param LeadsListRequest $request
+     *
+     * @return LeadsListResponse
+     */
+    public function leadsList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->leadsListWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the feedback records for a lead by lead ID, sorted in descending order by time.
+     *
+     * @param request - LeadsProcessRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns LeadsProcessRecordsResponse
+     *
+     * @param LeadsProcessRecordsRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return LeadsProcessRecordsResponse
+     */
+    public function leadsProcessRecordsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->leadsId) {
+            @$body['LeadsId'] = $request->leadsId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'LeadsProcessRecords',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return LeadsProcessRecordsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the feedback records for a lead by lead ID, sorted in descending order by time.
+     *
+     * @param request - LeadsProcessRecordsRequest
+     *
+     * @returns LeadsProcessRecordsResponse
+     *
+     * @param LeadsProcessRecordsRequest $request
+     *
+     * @return LeadsProcessRecordsResponse
+     */
+    public function leadsProcessRecords($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->leadsProcessRecordsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the registration records of a lead customer based on the lead ID.
+     *
+     * @param request - LeadsReportRecordsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns LeadsReportRecordsResponse
+     *
+     * @param LeadsReportRecordsRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return LeadsReportRecordsResponse
+     */
+    public function leadsReportRecordsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->leadsId) {
+            @$body['LeadsId'] = $request->leadsId;
+        }
+
+        if (null !== $request->pageNo) {
+            @$body['PageNo'] = $request->pageNo;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'LeadsReportRecords',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return LeadsReportRecordsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the registration records of a lead customer based on the lead ID.
+     *
+     * @param request - LeadsReportRecordsRequest
+     *
+     * @returns LeadsReportRecordsResponse
+     *
+     * @param LeadsReportRecordsRequest $request
+     *
+     * @return LeadsReportRecordsResponse
+     */
+    public function leadsReportRecords($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->leadsReportRecordsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Submits lead feedback information.
+     *
+     * @param request - LeadsSubmitFeedbackRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns LeadsSubmitFeedbackResponse
+     *
+     * @param LeadsSubmitFeedbackRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return LeadsSubmitFeedbackResponse
+     */
+    public function leadsSubmitFeedbackWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->feedbackInfo) {
+            @$body['FeedbackInfo'] = $request->feedbackInfo;
+        }
+
+        if (null !== $request->feedbackJson) {
+            @$body['FeedbackJson'] = $request->feedbackJson;
+        }
+
+        if (null !== $request->leadsId) {
+            @$body['LeadsId'] = $request->leadsId;
+        }
+
+        if (null !== $request->leadsStatus) {
+            @$body['LeadsStatus'] = $request->leadsStatus;
+        }
+
+        if (null !== $request->noIntentionReason) {
+            @$body['NoIntentionReason'] = $request->noIntentionReason;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'LeadsSubmitFeedback',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return LeadsSubmitFeedbackResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits lead feedback information.
+     *
+     * @param request - LeadsSubmitFeedbackRequest
+     *
+     * @returns LeadsSubmitFeedbackResponse
+     *
+     * @param LeadsSubmitFeedbackRequest $request
+     *
+     * @return LeadsSubmitFeedbackResponse
+     */
+    public function leadsSubmitFeedback($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->leadsSubmitFeedbackWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.
      *
      * @param request - OutboundQueryRecordListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1155,7 +1841,7 @@ class Agency extends OpenApiClient
     }
 
     /**
-     * 外呼-分页查询外呼记录列表.
+     * Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.
      *
      * @param request - OutboundQueryRecordListRequest
      *
