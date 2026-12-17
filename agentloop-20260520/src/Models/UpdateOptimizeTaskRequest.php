@@ -16,6 +16,11 @@ class UpdateOptimizeTaskRequest extends Model
     /**
      * @var string
      */
+    public $expectedUpdateTime;
+
+    /**
+     * @var string
+     */
     public $status;
 
     /**
@@ -24,6 +29,7 @@ class UpdateOptimizeTaskRequest extends Model
     public $clientToken;
     protected $_name = [
         'config' => 'config',
+        'expectedUpdateTime' => 'expectedUpdateTime',
         'status' => 'status',
         'clientToken' => 'clientToken',
     ];
@@ -46,6 +52,10 @@ class UpdateOptimizeTaskRequest extends Model
                     $res['config'][$key1] = $value1;
                 }
             }
+        }
+
+        if (null !== $this->expectedUpdateTime) {
+            $res['expectedUpdateTime'] = $this->expectedUpdateTime;
         }
 
         if (null !== $this->status) {
@@ -74,6 +84,10 @@ class UpdateOptimizeTaskRequest extends Model
                     $model->config[$key1] = $value1;
                 }
             }
+        }
+
+        if (isset($map['expectedUpdateTime'])) {
+            $model->expectedUpdateTime = $map['expectedUpdateTime'];
         }
 
         if (isset($map['status'])) {

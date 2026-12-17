@@ -10,6 +10,11 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeRunsResponseBody\opt
 class ListOptimizeRunsResponseBody extends Model
 {
     /**
+     * @var mixed[]
+     */
+    public $extra;
+
+    /**
      * @var int
      */
     public $maxResults;
@@ -34,6 +39,7 @@ class ListOptimizeRunsResponseBody extends Model
      */
     public $totalCount;
     protected $_name = [
+        'extra' => 'extra',
         'maxResults' => 'maxResults',
         'nextToken' => 'nextToken',
         'optimizeRuns' => 'optimizeRuns',
@@ -43,6 +49,9 @@ class ListOptimizeRunsResponseBody extends Model
 
     public function validate()
     {
+        if (\is_array($this->extra)) {
+            Model::validateArray($this->extra);
+        }
         if (\is_array($this->optimizeRuns)) {
             Model::validateArray($this->optimizeRuns);
         }
@@ -52,6 +61,15 @@ class ListOptimizeRunsResponseBody extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->extra) {
+            if (\is_array($this->extra)) {
+                $res['extra'] = [];
+                foreach ($this->extra as $key1 => $value1) {
+                    $res['extra'][$key1] = $value1;
+                }
+            }
+        }
+
         if (null !== $this->maxResults) {
             $res['maxResults'] = $this->maxResults;
         }
@@ -90,6 +108,15 @@ class ListOptimizeRunsResponseBody extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['extra'])) {
+            if (!empty($map['extra'])) {
+                $model->extra = [];
+                foreach ($map['extra'] as $key1 => $value1) {
+                    $model->extra[$key1] = $value1;
+                }
+            }
+        }
+
         if (isset($map['maxResults'])) {
             $model->maxResults = $map['maxResults'];
         }

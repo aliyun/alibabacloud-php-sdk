@@ -36,6 +36,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateGymRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateGymResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateMultiModalTaskRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateMultiModalTaskResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateOptimizationProjectRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateOptimizationProjectResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateOptimizeRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateOptimizeRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateOptimizeTaskRequest;
@@ -66,6 +68,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteExperimentRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteExperimentRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteGymRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteGymResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteOptimizationProjectRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteOptimizationProjectResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteOptimizeTaskRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeleteOptimizeTaskResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\DeletePipelineDraftRequest;
@@ -100,6 +104,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetExperimentRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetExperimentRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetGymRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetGymResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizationProjectRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizationProjectResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizeRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizeRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizeTaskRequest;
@@ -140,8 +146,11 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListExperimentRunsRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListExperimentRunsResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListGymsRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListGymsResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizationProjectsRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizationProjectsResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeRunsRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeRunsResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeRunsShrinkRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeTasksRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeTasksResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListPipelineDraftsRequest;
@@ -196,6 +205,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateExperimentRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateExperimentRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateGymRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateGymResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateOptimizationProjectRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateOptimizationProjectResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateOptimizeRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateOptimizeRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\UpdateOptimizeTaskRequest;
@@ -1559,6 +1570,93 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Creates an optimization project.
+     *
+     * @remarks
+     * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+     *
+     * @param request - CreateOptimizationProjectRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateOptimizationProjectResponse
+     *
+     * @param string                           $agentSpace
+     * @param CreateOptimizationProjectRequest $request
+     * @param string[]                         $headers
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return CreateOptimizationProjectResponse
+     */
+    public function createOptimizationProjectWithOptions($agentSpace, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['clientToken'] = $request->clientToken;
+        }
+
+        $body = [];
+        if (null !== $request->config) {
+            @$body['config'] = $request->config;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->projectName) {
+            @$body['projectName'] = $request->projectName;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateOptimizationProject',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/optimizationprojects',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateOptimizationProjectResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an optimization project.
+     *
+     * @remarks
+     * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+     *
+     * @param request - CreateOptimizationProjectRequest
+     *
+     * @returns CreateOptimizationProjectResponse
+     *
+     * @param string                           $agentSpace
+     * @param CreateOptimizationProjectRequest $request
+     *
+     * @return CreateOptimizationProjectResponse
+     */
+    public function createOptimizationProject($agentSpace, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createOptimizationProjectWithOptions($agentSpace, $request, $headers, $runtime);
+    }
+
+    /**
      * Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent preview run is executed to generate candidate results and evidence. The preview run does not publish candidate artifacts or advance the formal run history.
      *
      * @param request - CreateOptimizeRunRequest
@@ -1715,14 +1813,16 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Creates a pipeline.
+     * Creates a pipeline. When an OSS data source is used, an import task is asynchronously executed after the pipeline is created.
      *
      * @remarks
      * ## OSS import
-     * - When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.
-     * - sink.type must be dataset, and sink.dataset must point to an existing dataset.
-     * - executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.
-     * - A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
+     * - Set `source.type` to `oss`, and specify `format`, `region`, `roleArn`, and `uri` in `source.oss`. Omit `source.inputFields`. For `formatOptions`, you can only omit it or pass an empty object `{}`.
+     * - Valid values for `format`: `media` (audio and video), `mcap` (MCAP), and `lerobot` (LeRobot). To import data directly, set `pipeline.nodes` to `[]`. Audio and video (`media`) and MCAP (`mcap`) only support the `where`, `extend`, and `project` row-by-row processing nodes. The `id` of each node must be non-empty and unique within the same pipeline.
+     * - Set `sink.type` to `dataset`, and specify an existing dataset in the same agent space by using `sink.dataset`. The destination dataset must contain all output fields, and the field types must be compatible. You can call `PreviewPipeline` to view the output fields first.
+     * - Set `executePolicy.mode` to `RunOnce`. You can omit `runOnce`. OSS import ignores time windows. If a time field is passed, the value must be an integer.
+     * - The import scope is re-determined upon submission. During formal execution, the service first checks whether the audio, video, and MCAP files exist, are non-empty, and are readable, and then processes each record. A successful preview does not guarantee that the files can be imported.
+     * - A successful creation indicates that the asynchronous task has been accepted. Use the pipeline name to call `ListPipelineRuns` to query the import progress and results.
      * ### Sample OSS creation request
      * ```json
      * {
@@ -1805,14 +1905,16 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Creates a pipeline.
+     * Creates a pipeline. When an OSS data source is used, an import task is asynchronously executed after the pipeline is created.
      *
      * @remarks
      * ## OSS import
-     * - When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.
-     * - sink.type must be dataset, and sink.dataset must point to an existing dataset.
-     * - executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.
-     * - A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
+     * - Set `source.type` to `oss`, and specify `format`, `region`, `roleArn`, and `uri` in `source.oss`. Omit `source.inputFields`. For `formatOptions`, you can only omit it or pass an empty object `{}`.
+     * - Valid values for `format`: `media` (audio and video), `mcap` (MCAP), and `lerobot` (LeRobot). To import data directly, set `pipeline.nodes` to `[]`. Audio and video (`media`) and MCAP (`mcap`) only support the `where`, `extend`, and `project` row-by-row processing nodes. The `id` of each node must be non-empty and unique within the same pipeline.
+     * - Set `sink.type` to `dataset`, and specify an existing dataset in the same agent space by using `sink.dataset`. The destination dataset must contain all output fields, and the field types must be compatible. You can call `PreviewPipeline` to view the output fields first.
+     * - Set `executePolicy.mode` to `RunOnce`. You can omit `runOnce`. OSS import ignores time windows. If a time field is passed, the value must be an integer.
+     * - The import scope is re-determined upon submission. During formal execution, the service first checks whether the audio, video, and MCAP files exist, are non-empty, and are readable, and then processes each record. A successful preview does not guarantee that the files can be imported.
+     * - A successful creation indicates that the asynchronous task has been accepted. Use the pipeline name to call `ListPipelineRuns` to query the import progress and results.
      * ### Sample OSS creation request
      * ```json
      * {
@@ -2608,6 +2710,77 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Deletes an optimization project.
+     *
+     * @remarks
+     * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.
+     *
+     * @param request - DeleteOptimizationProjectRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteOptimizationProjectResponse
+     *
+     * @param string                           $agentSpace
+     * @param string                           $projectName
+     * @param DeleteOptimizationProjectRequest $request
+     * @param string[]                         $headers
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return DeleteOptimizationProjectResponse
+     */
+    public function deleteOptimizationProjectWithOptions($agentSpace, $projectName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->retainData) {
+            @$query['retainData'] = $request->retainData;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteOptimizationProject',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/optimizationprojects/' . Url::percentEncode($projectName) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteOptimizationProjectResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes an optimization project.
+     *
+     * @remarks
+     * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.
+     *
+     * @param request - DeleteOptimizationProjectRequest
+     *
+     * @returns DeleteOptimizationProjectResponse
+     *
+     * @param string                           $agentSpace
+     * @param string                           $projectName
+     * @param DeleteOptimizationProjectRequest $request
+     *
+     * @return DeleteOptimizationProjectResponse
+     */
+    public function deleteOptimizationProject($agentSpace, $projectName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteOptimizationProjectWithOptions($agentSpace, $projectName, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes an optimization task in a specified AgentSpace.
      *
      * @param request - DeleteOptimizeTaskRequest
@@ -2735,7 +2908,7 @@ class AgentLoop extends OpenApiClient
      * Deletes a historical user pipeline draft.
      *
      * @remarks
-     * Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.
+     * Deletes a single draft or published snapshot of a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response, and the deleted field indicates whether a record was actually deleted.
      *
      * @param request - DeletePipelineDraftRequest
      * @param headers - map
@@ -2776,7 +2949,7 @@ class AgentLoop extends OpenApiClient
      * Deletes a historical user pipeline draft.
      *
      * @remarks
-     * Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.
+     * Deletes a single draft or published snapshot of a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response, and the deleted field indicates whether a record was actually deleted.
      *
      * @param request - DeletePipelineDraftRequest
      *
@@ -3749,6 +3922,71 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Queries an optimization project.
+     *
+     * @remarks
+     * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.
+     *
+     * @param request - GetOptimizationProjectRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetOptimizationProjectResponse
+     *
+     * @param string                        $agentSpace
+     * @param string                        $projectName
+     * @param GetOptimizationProjectRequest $request
+     * @param string[]                      $headers
+     * @param RuntimeOptions                $runtime
+     *
+     * @return GetOptimizationProjectResponse
+     */
+    public function getOptimizationProjectWithOptions($agentSpace, $projectName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetOptimizationProject',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/optimizationprojects/' . Url::percentEncode($projectName) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetOptimizationProjectResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries an optimization project.
+     *
+     * @remarks
+     * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.
+     *
+     * @param request - GetOptimizationProjectRequest
+     *
+     * @returns GetOptimizationProjectResponse
+     *
+     * @param string                        $agentSpace
+     * @param string                        $projectName
+     * @param GetOptimizationProjectRequest $request
+     *
+     * @return GetOptimizationProjectResponse
+     */
+    public function getOptimizationProject($agentSpace, $projectName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getOptimizationProjectWithOptions($agentSpace, $projectName, $request, $headers, $runtime);
+    }
+
+    /**
      * Queries the status, errors, execution progress, type-related results, and artifact references of a specified run.
      *
      * @param request - GetOptimizeRunRequest
@@ -3931,7 +4169,7 @@ class AgentLoop extends OpenApiClient
      * Retrieves the details of a single pipeline draft, including the full payload.
      *
      * @remarks
-     * Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
+     * Queries a single draft or published snapshot in a specified AgentSpace by draft ID, and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
      *
      * @param request - GetPipelineDraftRequest
      * @param headers - map
@@ -3972,7 +4210,7 @@ class AgentLoop extends OpenApiClient
      * Retrieves the details of a single pipeline draft, including the full payload.
      *
      * @remarks
-     * Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
+     * Queries a single draft or published snapshot in a specified AgentSpace by draft ID, and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
      *
      * @param request - GetPipelineDraftRequest
      *
@@ -4137,7 +4375,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Triggers a gym action.
+     * Invoke a gym action.
      *
      * @param request - InvokeGymActionRequest
      * @param headers - map
@@ -4195,7 +4433,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Triggers a gym action.
+     * Invoke a gym action.
      *
      * @param request - InvokeGymActionRequest
      *
@@ -5200,9 +5438,82 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.
+     * Lists optimization projects.
      *
-     * @param request - ListOptimizeRunsRequest
+     * @remarks
+     * Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.
+     *
+     * @param request - ListOptimizationProjectsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListOptimizationProjectsResponse
+     *
+     * @param string                          $agentSpace
+     * @param ListOptimizationProjectsRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return ListOptimizationProjectsResponse
+     */
+    public function listOptimizationProjectsWithOptions($agentSpace, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListOptimizationProjects',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/optimizationprojects',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListOptimizationProjectsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists optimization projects.
+     *
+     * @remarks
+     * Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.
+     *
+     * @param request - ListOptimizationProjectsRequest
+     *
+     * @returns ListOptimizationProjectsResponse
+     *
+     * @param string                          $agentSpace
+     * @param ListOptimizationProjectsRequest $request
+     *
+     * @return ListOptimizationProjectsResponse
+     */
+    public function listOptimizationProjects($agentSpace, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listOptimizationProjectsWithOptions($agentSpace, $request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paging query on the run records of a specified optimization task. Full result references and frozen outputs are queried by calling GetOptimizeRun.
+     *
+     * @param tmpReq - ListOptimizeRunsRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -5210,16 +5521,26 @@ class AgentLoop extends OpenApiClient
      *
      * @param string                  $agentSpace
      * @param string                  $optimizeTaskName
-     * @param ListOptimizeRunsRequest $request
+     * @param ListOptimizeRunsRequest $tmpReq
      * @param string[]                $headers
      * @param RuntimeOptions          $runtime
      *
      * @return ListOptimizeRunsResponse
      */
-    public function listOptimizeRunsWithOptions($agentSpace, $optimizeTaskName, $request, $headers, $runtime)
+    public function listOptimizeRunsWithOptions($agentSpace, $optimizeTaskName, $tmpReq, $headers, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new ListOptimizeRunsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->filters) {
+            $request->filtersShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->filters, 'filters', 'json');
+        }
+
         $query = [];
+        if (null !== $request->filtersShrink) {
+            @$query['filters'] = $request->filtersShrink;
+        }
+
         if (null !== $request->maxResults) {
             @$query['maxResults'] = $request->maxResults;
         }
@@ -5260,7 +5581,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.
+     * Performs a paging query on the run records of a specified optimization task. Full result references and frozen outputs are queried by calling GetOptimizeRun.
      *
      * @param request - ListOptimizeRunsRequest
      *
@@ -5281,7 +5602,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.
+     * Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configuration, and scheduling checkpoints.
      *
      * @param request - ListOptimizeTasksRequest
      * @param headers - map
@@ -5300,8 +5621,16 @@ class AgentLoop extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->hasActiveRun) {
+            @$query['hasActiveRun'] = $request->hasActiveRun;
+        }
+
         if (null !== $request->maxResults) {
             @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->namePrefix) {
+            @$query['namePrefix'] = $request->namePrefix;
         }
 
         if (null !== $request->nextToken) {
@@ -5336,7 +5665,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.
+     * Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configuration, and scheduling checkpoints.
      *
      * @param request - ListOptimizeTasksRequest
      *
@@ -5356,7 +5685,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.
+     * Queries a list of pipeline draft summaries. Supports filtering by associated pipeline name and draft type.
      *
      * @remarks
      * Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.
@@ -5414,7 +5743,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.
+     * Queries a list of pipeline draft summaries. Supports filtering by associated pipeline name and draft type.
      *
      * @remarks
      * Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.
@@ -5774,10 +6103,11 @@ class AgentLoop extends OpenApiClient
      * @remarks
      * ## Request description
      * - agentSpace must be an AgentSpace created under the current account.
-     * - source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
-     * - If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.
-     * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.
-     * - A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.
+     * - source.type supports `logstore`, `dataset`, `trace`, and `oss`. If you select `logstore`, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
+     * - If you select `oss`, specify source.oss and omit source.inputFields. The server infers the input fields and ignores fromTime and toTime. To preview directly, set pipeline.nodes to `[]`. Audio, video (`media`), and MCAP (`mcap`) support only the `where`, `extend`, and `project` row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.
+     * - When previewing audio, video, and MCAP, the directory still lists objects, but no HEAD requests are sent to candidate files. A successful preview does not guarantee that the files can be imported. During formal execution, the service checks whether the files exist, are non-empty, and are readable before processing records.
+     * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in Unix seconds. fromTime must be less than toTime.
+     * - The preview returns up to 5 samples and filters out internal fields of the data source. OSS tries up to 5 candidate records per batch. Records that fail to be processed or are filtered out also count towards the limit, and no additional samples are provided. If the sample is empty but the schema can be inferred, meta.schema is still returned.
      *
      * @param request - PreviewPipelineRequest
      * @param headers - map
@@ -5837,10 +6167,11 @@ class AgentLoop extends OpenApiClient
      * @remarks
      * ## Request description
      * - agentSpace must be an AgentSpace created under the current account.
-     * - source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
-     * - If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.
-     * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.
-     * - A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.
+     * - source.type supports `logstore`, `dataset`, `trace`, and `oss`. If you select `logstore`, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
+     * - If you select `oss`, specify source.oss and omit source.inputFields. The server infers the input fields and ignores fromTime and toTime. To preview directly, set pipeline.nodes to `[]`. Audio, video (`media`), and MCAP (`mcap`) support only the `where`, `extend`, and `project` row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.
+     * - When previewing audio, video, and MCAP, the directory still lists objects, but no HEAD requests are sent to candidate files. A successful preview does not guarantee that the files can be imported. During formal execution, the service checks whether the files exist, are non-empty, and are readable before processing records.
+     * - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in Unix seconds. fromTime must be less than toTime.
+     * - The preview returns up to 5 samples and filters out internal fields of the data source. OSS tries up to 5 candidate records per batch. Records that fail to be processed or are filtered out also count towards the limit, and no additional samples are provided. If the sample is empty but the schema can be inferred, meta.schema is still returned.
      *
      * @param request - PreviewPipelineRequest
      *
@@ -7461,6 +7792,91 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Updates an optimization project.
+     *
+     * @remarks
+     * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+     *
+     * @param request - UpdateOptimizationProjectRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateOptimizationProjectResponse
+     *
+     * @param string                           $agentSpace
+     * @param string                           $projectName
+     * @param UpdateOptimizationProjectRequest $request
+     * @param string[]                         $headers
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return UpdateOptimizationProjectResponse
+     */
+    public function updateOptimizationProjectWithOptions($agentSpace, $projectName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['clientToken'] = $request->clientToken;
+        }
+
+        $body = [];
+        if (null !== $request->config) {
+            @$body['config'] = $request->config;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateOptimizationProject',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/agentspace/' . Url::percentEncode($agentSpace) . '/optimizationprojects/' . Url::percentEncode($projectName) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateOptimizationProjectResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates an optimization project.
+     *
+     * @remarks
+     * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+     *
+     * @param request - UpdateOptimizationProjectRequest
+     *
+     * @returns UpdateOptimizationProjectResponse
+     *
+     * @param string                           $agentSpace
+     * @param string                           $projectName
+     * @param UpdateOptimizationProjectRequest $request
+     *
+     * @return UpdateOptimizationProjectResponse
+     */
+    public function updateOptimizationProject($agentSpace, $projectName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateOptimizationProjectWithOptions($agentSpace, $projectName, $request, $headers, $runtime);
+    }
+
+    /**
      * Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.
      *
      * @param request - UpdateOptimizeRunRequest
@@ -7538,7 +7954,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Updates the status and type-related configurations of a specified optimization task.
+     * Updates the status and type-specific configurations of a specified optimization task.
      *
      * @param request - UpdateOptimizeTaskRequest
      * @param headers - map
@@ -7567,6 +7983,10 @@ class AgentLoop extends OpenApiClient
             @$body['config'] = $request->config;
         }
 
+        if (null !== $request->expectedUpdateTime) {
+            @$body['expectedUpdateTime'] = $request->expectedUpdateTime;
+        }
+
         if (null !== $request->status) {
             @$body['status'] = $request->status;
         }
@@ -7592,7 +8012,7 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
-     * Updates the status and type-related configurations of a specified optimization task.
+     * Updates the status and type-specific configurations of a specified optimization task.
      *
      * @param request - UpdateOptimizeTaskRequest
      *

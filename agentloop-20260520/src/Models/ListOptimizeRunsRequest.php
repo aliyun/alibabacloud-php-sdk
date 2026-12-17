@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class ListOptimizeRunsRequest extends Model
 {
     /**
+     * @var string[]
+     */
+    public $filters;
+
+    /**
      * @var int
      */
     public $maxResults;
@@ -33,6 +38,7 @@ class ListOptimizeRunsRequest extends Model
      */
     public $windowStartTimeEnd;
     protected $_name = [
+        'filters' => 'filters',
         'maxResults' => 'maxResults',
         'nextToken' => 'nextToken',
         'status' => 'status',
@@ -42,12 +48,24 @@ class ListOptimizeRunsRequest extends Model
 
     public function validate()
     {
+        if (\is_array($this->filters)) {
+            Model::validateArray($this->filters);
+        }
         parent::validate();
     }
 
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->filters) {
+            if (\is_array($this->filters)) {
+                $res['filters'] = [];
+                foreach ($this->filters as $key1 => $value1) {
+                    $res['filters'][$key1] = $value1;
+                }
+            }
+        }
+
         if (null !== $this->maxResults) {
             $res['maxResults'] = $this->maxResults;
         }
@@ -79,6 +97,15 @@ class ListOptimizeRunsRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['filters'])) {
+            if (!empty($map['filters'])) {
+                $model->filters = [];
+                foreach ($map['filters'] as $key1 => $value1) {
+                    $model->filters[$key1] = $value1;
+                }
+            }
+        }
+
         if (isset($map['maxResults'])) {
             $model->maxResults = $map['maxResults'];
         }

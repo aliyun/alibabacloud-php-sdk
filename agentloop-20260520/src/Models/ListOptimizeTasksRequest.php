@@ -9,9 +9,19 @@ use AlibabaCloud\Dara\Model;
 class ListOptimizeTasksRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $hasActiveRun;
+
+    /**
      * @var int
      */
     public $maxResults;
+
+    /**
+     * @var string
+     */
+    public $namePrefix;
 
     /**
      * @var string
@@ -28,7 +38,9 @@ class ListOptimizeTasksRequest extends Model
      */
     public $type;
     protected $_name = [
+        'hasActiveRun' => 'hasActiveRun',
         'maxResults' => 'maxResults',
+        'namePrefix' => 'namePrefix',
         'nextToken' => 'nextToken',
         'status' => 'status',
         'type' => 'type',
@@ -42,8 +54,16 @@ class ListOptimizeTasksRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->hasActiveRun) {
+            $res['hasActiveRun'] = $this->hasActiveRun;
+        }
+
         if (null !== $this->maxResults) {
             $res['maxResults'] = $this->maxResults;
+        }
+
+        if (null !== $this->namePrefix) {
+            $res['namePrefix'] = $this->namePrefix;
         }
 
         if (null !== $this->nextToken) {
@@ -69,8 +89,16 @@ class ListOptimizeTasksRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['hasActiveRun'])) {
+            $model->hasActiveRun = $map['hasActiveRun'];
+        }
+
         if (isset($map['maxResults'])) {
             $model->maxResults = $map['maxResults'];
+        }
+
+        if (isset($map['namePrefix'])) {
+            $model->namePrefix = $map['namePrefix'];
         }
 
         if (isset($map['nextToken'])) {
