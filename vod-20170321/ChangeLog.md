@@ -1,3 +1,7 @@
+2026-12-17 Version: 3.14.1
+- Update API SetDefaultTranscodeTemplateGroup: add request parameters AppId.
+
+
 2026-11-27 Version: 3.14.0
 - Support API AddMediaConvertTemplateGroup.
 - Support API DeleteMediaConvertTemplateGroup.
