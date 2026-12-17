@@ -137,6 +137,8 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\CreateDynamicDictRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateDynamicDictResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateFileDeepAnalyzeRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateFileDeepAnalyzeResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\CreateFileDetectCustomEventNameRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\CreateFileDetectCustomEventNameResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateFileDetectCustomRuleRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateFileDetectCustomRuleResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\CreateFileDetectRequest;
@@ -269,6 +271,8 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteCycleTaskRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteCycleTaskResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteDingTalkRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteDingTalkResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteFileDetectCustomEventNameRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteFileDetectCustomEventNameResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteFileProtectClientRuleRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteFileProtectClientRuleResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DeleteFileProtectRuleRequest;
@@ -785,6 +789,8 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeQuaraFileDownloadInfoRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeQuaraFileDownloadInfoResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeRdGlobalConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeRdGlobalConfigResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeRegionsRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeRegionsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeReportExportRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeReportExportResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\DescribeReportRecipientStatusRequest;
@@ -1111,6 +1117,8 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\GetBuildRiskDefineRuleConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetBuildRiskDefineRuleConfigResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetCanTrySasRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetCanTrySasResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetCheckAiAnalysisRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\GetCheckAiAnalysisResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetCheckConfigRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetCheckConfigResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\GetCheckCountStatisticRequest;
@@ -1472,6 +1480,8 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ListContainerDefenseRuleRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListContainerDefenseRuleResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListCriteriaStrategyRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListCriteriaStrategyResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListCspmAiReportHistoryRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListCspmAiReportHistoryResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListDiscoveryAssetsRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListDiscoveryAssetsResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListDockerhubImageRequest;
@@ -1480,6 +1490,8 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ListFeedbackRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListFeedbackResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListFileDetectCustomEventNameRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListFileDetectCustomEventNameResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListFileDetectCustomRuleRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ListFileDetectCustomRuleResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListFileProtectBindMachineRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListFileProtectBindMachineResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ListFileProtectClientEventRequest;
@@ -1700,6 +1712,8 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\ModifyEmgVulSubmitRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ModifyEmgVulSubmitResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ModifyGroupPropertyRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ModifyGroupPropertyResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ModifyHybridPaidModuleSwitchRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\ModifyHybridPaidModuleSwitchResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ModifyHybridProxyClusterRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ModifyHybridProxyClusterResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\ModifyHybridProxyPolicyRequest;
@@ -1942,6 +1956,8 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitCheckRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitCheckResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitCspmAiReportRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitCspmAiReportResponse;
+use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitFeedbackRequest;
+use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitFeedbackResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitOperationTaskRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitOperationTaskResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\SubmitTenantCheckRequest;
@@ -2634,7 +2650,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds multi-cloud asset configuration information.
+     * Creates multi-cloud asset configuration information.
      *
      * @param request - AddCloudVendorAccountAKRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2725,7 +2741,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds multi-cloud asset configuration information.
+     * Creates multi-cloud asset configuration information.
      *
      * @param request - AddCloudVendorAccountAKRequest
      *
@@ -2743,7 +2759,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds an audit log access configuration for third-party cloud assets.
+     * Adds the ingestion configuration for third-party cloud asset audit logs.
      *
      * @param request - AddCloudVendorTrialConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2790,7 +2806,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds an audit log access configuration for third-party cloud assets.
+     * Adds the ingestion configuration for third-party cloud asset audit logs.
      *
      * @param request - AddCloudVendorTrialConfigRequest
      *
@@ -3045,10 +3061,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates an IDC probe to add assets in a data center to Security Center and manage the assets by using the Security Center console.
+     * Adds an IDC probe to connect assets in an on-premises Internet Data Center (IDC) to Security Center, allowing unified management of IDC asset information through the Security Center console.
      *
      * @remarks
-     * Security Center allows you to create an IDC probe only on servers on which the Security Center agent is installed.
+     * Security Center supports adding IDC probes only on IDC servers where the agent is installed.
      *
      * @param request - AddIdcProbeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3115,10 +3131,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates an IDC probe to add assets in a data center to Security Center and manage the assets by using the Security Center console.
+     * Adds an IDC probe to connect assets in an on-premises Internet Data Center (IDC) to Security Center, allowing unified management of IDC asset information through the Security Center console.
      *
      * @remarks
-     * Security Center allows you to create an IDC probe only on servers on which the Security Center agent is installed.
+     * Security Center supports adding IDC probes only on IDC servers where the agent is installed.
      *
      * @param request - AddIdcProbeRequest
      *
@@ -3379,7 +3395,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates or updates the automatic vulnerability fix configuration in Security Center and supports configuring the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.
+     * Creates or updates the automatic vulnerability fix configuration in Security Center. You can configure the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.
      *
      * @param request - AddOrUpdateAutoFixConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3470,7 +3486,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates or updates the automatic vulnerability fix configuration in Security Center and supports configuring the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.
+     * Creates or updates the automatic vulnerability fix configuration in Security Center. You can configure the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.
      *
      * @param request - AddOrUpdateAutoFixConfigRequest
      *
@@ -3660,10 +3676,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a release batch for Security Center upgrades.
+     * Creates an upgrade release batch for Security Center.
      *
      * @remarks
-     * Before calling this operation, call GetCurrentVersionPublish to check the account eligibility. You can call this operation only when the returned BigCustomer parameter is true, which indicates that the account is a premium customer.
+     * Before calling this operation, call GetCurrentVersionPublish to check account eligibility. You can call this operation only if the returned BigCustomer value is true, which indicates that the account has key account eligibility.
      *
      * @param request - AddPublishBatchRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3714,10 +3730,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a release batch for Security Center upgrades.
+     * Creates an upgrade release batch for Security Center.
      *
      * @remarks
-     * Before calling this operation, call GetCurrentVersionPublish to check the account eligibility. You can call this operation only when the returned BigCustomer parameter is true, which indicates that the account is a premium customer.
+     * Before calling this operation, call GetCurrentVersionPublish to check account eligibility. You can call this operation only if the returned BigCustomer value is true, which indicates that the account has key account eligibility.
      *
      * @param request - AddPublishBatchRequest
      *
@@ -7336,7 +7352,64 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 创建文件检测自定义规则.
+     * Creates a custom threat tag.
+     *
+     * @param request - CreateFileDetectCustomEventNameRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateFileDetectCustomEventNameResponse
+     *
+     * @param CreateFileDetectCustomEventNameRequest $request
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return CreateFileDetectCustomEventNameResponse
+     */
+    public function createFileDetectCustomEventNameWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->eventName) {
+            @$query['EventName'] = $request->eventName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateFileDetectCustomEventName',
+            'version' => '2018-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateFileDetectCustomEventNameResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a custom threat tag.
+     *
+     * @param request - CreateFileDetectCustomEventNameRequest
+     *
+     * @returns CreateFileDetectCustomEventNameResponse
+     *
+     * @param CreateFileDetectCustomEventNameRequest $request
+     *
+     * @return CreateFileDetectCustomEventNameResponse
+     */
+    public function createFileDetectCustomEventName($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createFileDetectCustomEventNameWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a custom rule for file detection.
      *
      * @param request - CreateFileDetectCustomRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7407,7 +7480,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 创建文件检测自定义规则.
+     * Creates a custom rule for file detection.
      *
      * @param request - CreateFileDetectCustomRuleRequest
      *
@@ -8168,7 +8241,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a hybrid-cloud proxy cluster.
+     * Creates a hybrid cloud proxy cluster.
      *
      * @param request - CreateHybridProxyClusterRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8215,7 +8288,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a hybrid-cloud proxy cluster.
+     * Creates a hybrid cloud proxy cluster.
      *
      * @param request - CreateHybridProxyClusterRequest
      *
@@ -8233,7 +8306,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a micro-segmentation interception rule.
+     * Creates a microsegmentation interception rule.
      *
      * @param tmpReq - CreateInterceptionRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8314,7 +8387,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a micro-segmentation interception rule.
+     * Creates a microsegmentation interception rule.
      *
      * @param request - CreateInterceptionRuleRequest
      *
@@ -10248,7 +10321,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a recovery task for database anti-ransomware.
+     * Creates a database anti-ransomware recovery task.
      *
      * @param request - CreateUniRestorePlanRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10311,7 +10384,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates a recovery task for database anti-ransomware.
+     * Creates a database anti-ransomware recovery task.
      *
      * @param request - CreateUniRestorePlanRequest
      *
@@ -10532,7 +10605,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Generates a ticket for accessing Simple Log Service (SLS) logs without logging on. This ticket is used to view the SLS logs of member accounts in multi-account (resource directory) scenarios.
+     * Generates a ticket for password-free access to Simple Log Service (SLS) logs to view the SLS logs of member accounts without logging on in multi-account (resource directory) scenarios.
      *
      * @param request - CreateUserTicketRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10564,7 +10637,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Generates a ticket for accessing Simple Log Service (SLS) logs without logging on. This ticket is used to view the SLS logs of member accounts in multi-account (resource directory) scenarios.
+     * Generates a ticket for password-free access to Simple Log Service (SLS) logs to view the SLS logs of member accounts without logging on in multi-account (resource directory) scenarios.
      *
      * @param request - CreateUserTicketRequest
      *
@@ -11950,7 +12023,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes an epoch-based scan node, including image scans, emergency vulnerability scanning, and virus scans.
+     * Deletes epoch scan nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
      *
      * @param request - DeleteCycleTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11989,7 +12062,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes an epoch-based scan node, including image scans, emergency vulnerability scanning, and virus scans.
+     * Deletes epoch scan nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
      *
      * @param request - DeleteCycleTaskRequest
      *
@@ -12061,6 +12134,63 @@ class Sas extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteDingTalkWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes custom threat labels.
+     *
+     * @param request - DeleteFileDetectCustomEventNameRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteFileDetectCustomEventNameResponse
+     *
+     * @param DeleteFileDetectCustomEventNameRequest $request
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return DeleteFileDetectCustomEventNameResponse
+     */
+    public function deleteFileDetectCustomEventNameWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->idList) {
+            @$query['IdList'] = $request->idList;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteFileDetectCustomEventName',
+            'version' => '2018-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteFileDetectCustomEventNameResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes custom threat labels.
+     *
+     * @param request - DeleteFileDetectCustomEventNameRequest
+     *
+     * @returns DeleteFileDetectCustomEventNameResponse
+     *
+     * @param DeleteFileDetectCustomEventNameRequest $request
+     *
+     * @return DeleteFileDetectCustomEventNameResponse
+     */
+    public function deleteFileDetectCustomEventName($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteFileDetectCustomEventNameWithOptions($request, $runtime);
     }
 
     /**
@@ -12700,7 +12830,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes an IDC probe that is created in the IDC probe feature of Security Center.
+     * Deletes an existing IDC probe in Security Center.
      *
      * @param request - DeleteIdcProbeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12739,7 +12869,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes an IDC probe that is created in the IDC probe feature of Security Center.
+     * Deletes an existing IDC probe in Security Center.
      *
      * @param request - DeleteIdcProbeRequest
      *
@@ -14220,7 +14350,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * sasClaw删除.
+     * Deletes a specified SasClaw instance of the current user. Locates the instance that belongs to the current account by using the ClawId, calls an internal API to delete the instance resources, and sets the instance status to DELETING. After the server polls and confirms the deletion, the status changes to DELETED. Returns the ID of the deleted instance.
      *
      * @param request - DeleteUserClawRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14259,7 +14389,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * sasClaw删除.
+     * Deletes a specified SasClaw instance of the current user. Locates the instance that belongs to the current account by using the ClawId, calls an internal API to delete the instance resources, and sets the instance status to DELETING. After the server polls and confirms the deletion, the status changes to DELETED. Returns the ID of the deleted instance.
      *
      * @param request - DeleteUserClawRequest
      *
@@ -14521,7 +14651,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of an AccessKey pair leak event.
+     * Retrieves the details of an AccessKey leak event.
      *
      * @param request - DescribeAccessKeyLeakDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14564,7 +14694,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of an AccessKey pair leak event.
+     * Retrieves the details of an AccessKey leak event.
      *
      * @param request - DescribeAccessKeyLeakDetailRequest
      *
@@ -14991,7 +15121,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the overview information of AI-BOM and returns asset names, counts, and extended information based on the business type.
+     * Queries the overview information of the AI Bill of Materials (AI-BOM) and returns asset names, counts, and extended information by business type.
      *
      * @param request - DescribeAiBomSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15046,7 +15176,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the overview information of AI-BOM and returns asset names, counts, and extended information based on the business type.
+     * Queries the overview information of the AI Bill of Materials (AI-BOM) and returns asset names, counts, and extended information by business type.
      *
      * @param request - DescribeAiBomSummaryRequest
      *
@@ -16092,7 +16222,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 查询证明者.
+     * Queries the details of a specified attestor in the container image signing feature and returns the attestor name, remarks, and bound KMS key information, including the key ID, region, and key version. If the attestor does not exist, AttestorNotExists is returned.
      *
      * @param request - DescribeAttestorRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16139,7 +16269,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 查询证明者.
+     * Queries the details of a specified attestor in the container image signing feature and returns the attestor name, remarks, and bound KMS key information, including the key ID, region, and key version. If the attestor does not exist, AttestorNotExists is returned.
      *
      * @param request - DescribeAttestorRequest
      *
@@ -16287,7 +16417,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix interval, execution time window, fix scope, and snapshot settings.
+     * Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix cycle, execution time window, fix scope, and snapshot settings.
      *
      * @param request - DescribeAutoFixConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16330,7 +16460,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix interval, execution time window, fix scope, and snapshot settings.
+     * Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix cycle, execution time window, fix scope, and snapshot settings.
      *
      * @param request - DescribeAutoFixConfigRequest
      *
@@ -16971,7 +17101,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 查询策略.
+     * Queries the details of a specified binary security policy for container image signing and verification. Returns the policy name, status, policy content, remarks, and effective namespaces. Returns PolicyNotExists if the policy does not exist.
      *
      * @param request - DescribeBinarySecurityPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17018,7 +17148,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 查询策略.
+     * Queries the details of a specified binary security policy for container image signing and verification. Returns the policy name, status, policy content, remarks, and effective namespaces. Returns PolicyNotExists if the policy does not exist.
      *
      * @param request - DescribeBinarySecurityPolicyRequest
      *
@@ -19567,7 +19697,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of apps in a cluster.
+     * Retrieves the list of applications in a cluster.
      *
      * @param request - DescribeContainerAppsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19618,7 +19748,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of apps in a cluster.
+     * Retrieves the list of applications in a cluster.
      *
      * @param request - DescribeContainerAppsRequest
      *
@@ -28497,7 +28627,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 查询运营信息.
+     * Queries operational information.
      *
      * @param request - DescribeOperateInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -28540,7 +28670,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 查询运营信息.
+     * Queries operational information.
      *
      * @param request - DescribeOperateInfoRequest
      *
@@ -30087,7 +30217,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the global multi-account configurations in a resource directory (RD) folder and retrieves the global configuration values saved in the administrator account dimension based on the configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If the Settings for this configuration have not been applied, an empty Config object is returned.
+     * Queries the global multi-account configurations in a resource folder (RD). This operation retrieves the global configuration values saved at the administrator account dimension based on a configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If no Settings are configured for this configuration, an empty Config object is returned.
      *
      * @param request - DescribeRdGlobalConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -30134,7 +30264,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the global multi-account configurations in a resource directory (RD) folder and retrieves the global configuration values saved in the administrator account dimension based on the configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If the Settings for this configuration have not been applied, an empty Config object is returned.
+     * Queries the global multi-account configurations in a resource folder (RD). This operation retrieves the global configuration values saved at the administrator account dimension based on a configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If no Settings are configured for this configuration, an empty Config object is returned.
      *
      * @param request - DescribeRdGlobalConfigRequest
      *
@@ -30149,6 +30279,71 @@ class Sas extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeRdGlobalConfigWithOptions($request, $runtime);
+    }
+
+    /**
+     * 查看地域对应的endpoint.
+     *
+     * @param request - DescribeRegionsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeRegionsResponse
+     *
+     * @param DescribeRegionsRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return DescribeRegionsResponse
+     */
+    public function describeRegionsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->aliUid) {
+            @$query['AliUid'] = $request->aliUid;
+        }
+
+        if (null !== $request->bizType) {
+            @$query['BizType'] = $request->bizType;
+        }
+
+        if (null !== $request->queryRegion) {
+            @$query['QueryRegion'] = $request->queryRegion;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeRegions',
+            'version' => '2018-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeRegionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 查看地域对应的endpoint.
+     *
+     * @param request - DescribeRegionsRequest
+     *
+     * @returns DescribeRegionsResponse
+     *
+     * @param DescribeRegionsRequest $request
+     *
+     * @return DescribeRegionsResponse
+     */
+    public function describeRegions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeRegionsWithOptions($request, $runtime);
     }
 
     /**
@@ -31073,7 +31268,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 查询健康状况.
+     * Queries the left-side filter conditions of the asset list in Security Center. Returns the value identifiers, display names, and corresponding asset counts for each filter option based on the filter condition type (ConditionType), and supports additional filtering by using FilterConditions.
      *
      * @param request - DescribeSasLeftConditionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -31124,7 +31319,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 查询健康状况.
+     * Queries the left-side filter conditions of the asset list in Security Center. Returns the value identifiers, display names, and corresponding asset counts for each filter option based on the filter condition type (ConditionType), and supports additional filtering by using FilterConditions.
      *
      * @param request - DescribeSasLeftConditionRequest
      *
@@ -34497,7 +34692,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of an anti-ransomware backup policy for databases.
+     * Queries the details of a database anti-ransomware backup policy.
      *
      * @param request - DescribeUniBackupPolicyDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -34536,7 +34731,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of an anti-ransomware backup policy for databases.
+     * Queries the details of a database anti-ransomware backup policy.
      *
      * @param request - DescribeUniBackupPolicyDetailRequest
      *
@@ -35470,7 +35665,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and vulnerability name.
+     * Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and name.
      *
      * @param request - DescribeVulAiAssessmentResultsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -35513,7 +35708,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and vulnerability name.
+     * Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and name.
      *
      * @param request - DescribeVulAiAssessmentResultsRequest
      *
@@ -36750,7 +36945,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 查询防止篡改事件.
+     * Queries a list of web tamper-proofing exception events by page. You can filter events by event name, vulnerability priority, processing status, asset name, asset tag, and asset group. The response includes event details and affected asset information. By default, 10 entries are returned per page and sorted in descending order of event time.
      *
      * @param request - DescribeWebLockEventsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -36873,7 +37068,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 查询防止篡改事件.
+     * Queries a list of web tamper-proofing exception events by page. You can filter events by event name, vulnerability priority, processing status, asset name, asset tag, and asset group. The response includes event details and affected asset information. By default, 10 entries are returned per page and sorted in descending order of event time.
      *
      * @param request - DescribeWebLockEventsRequest
      *
@@ -41199,7 +41394,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the asset overview statistics information for attack surface management and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
+     * Queries the statistics information of the asset overview for attack surface management, and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
      *
      * @param request - GetAttackSurfaceStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -41242,7 +41437,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the asset overview statistics information for attack surface management and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
+     * Queries the statistics information of the asset overview for attack surface management, and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
      *
      * @param request - GetAttackSurfaceStatisticsRequest
      *
@@ -41660,6 +41855,67 @@ class Sas extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getCanTrySasWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the AI analysis results of a specified check item in Cloud Security Posture Management (CSPM) and returns check item interpretations, remediation policy recommendations, and check reports by type.
+     *
+     * @param request - GetCheckAiAnalysisRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetCheckAiAnalysisResponse
+     *
+     * @param GetCheckAiAnalysisRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return GetCheckAiAnalysisResponse
+     */
+    public function getCheckAiAnalysisWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->checkId) {
+            @$query['CheckId'] = $request->checkId;
+        }
+
+        if (null !== $request->types) {
+            @$query['Types'] = $request->types;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetCheckAiAnalysis',
+            'version' => '2018-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetCheckAiAnalysisResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the AI analysis results of a specified check item in Cloud Security Posture Management (CSPM) and returns check item interpretations, remediation policy recommendations, and check reports by type.
+     *
+     * @param request - GetCheckAiAnalysisRequest
+     *
+     * @returns GetCheckAiAnalysisResponse
+     *
+     * @param GetCheckAiAnalysisRequest $request
+     *
+     * @return GetCheckAiAnalysisResponse
+     */
+    public function getCheckAiAnalysis($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getCheckAiAnalysisWithOptions($request, $runtime);
     }
 
     /**
@@ -43644,7 +43900,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics information of feedback tickets.
+     * Queries feedback ticket statistics information.
      *
      * @param request - GetFeedbackSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -43676,7 +43932,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the statistics information of feedback tickets.
+     * Queries feedback ticket statistics information.
      *
      * @param request - GetFeedbackSummaryRequest
      *
@@ -46746,7 +47002,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). Specifically, it queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batch across all managed member accounts. The multi-account management service must be activated.
+     * Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). This operation queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batches across all managed member accounts. The multi-account management feature must be enabled.
      *
      * @param request - GetRdGlobalOnceTaskResultInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -46789,7 +47045,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). Specifically, it queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batch across all managed member accounts. The multi-account management service must be activated.
+     * Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). This operation queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batches across all managed member accounts. The multi-account management feature must be enabled.
      *
      * @param request - GetRdGlobalOnceTaskResultInfoRequest
      *
@@ -49003,7 +49259,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Initializes the business module configurations of Security Center, such as weak password baselines and Cloud Security Posture Management (CSPM) check items. Binds pay-as-you-go host authorizations to a specified list of assets, and supports trial activation and automatic binding settings for new assets.
+     * Initializes the business module configurations of Security Center, such as the weak password baseline and Cloud Security Posture Management (CSPM) check items, binds pay-as-you-go authorizations to hosts for a specified list of assets, and supports trial activation and automatic binding settings for new assets.
      *
      * @param request - InitSasModuleRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -49050,7 +49306,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Initializes the business module configurations of Security Center, such as weak password baselines and Cloud Security Posture Management (CSPM) check items. Binds pay-as-you-go host authorizations to a specified list of assets, and supports trial activation and automatic binding settings for new assets.
+     * Initializes the business module configurations of Security Center, such as the weak password baseline and Cloud Security Posture Management (CSPM) check items, binds pay-as-you-go authorizations to hosts for a specified list of assets, and supports trial activation and automatic binding settings for new assets.
      *
      * @param request - InitSasModuleRuleRequest
      *
@@ -49068,7 +49324,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, initializes business module configurations, and supports specifying an asset list, trial activation, and automatic binding of new assets.
+     * Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, and initializes business module configurations. It supports specifying an asset list, trial activation, and automatic binding of new assets.
      *
      * @param request - InitSasPostPaidAsyncRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -49119,7 +49375,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, initializes business module configurations, and supports specifying an asset list, trial activation, and automatic binding of new assets.
+     * Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, and initializes business module configurations. It supports specifying an asset list, trial activation, and automatic binding of new assets.
      *
      * @param request - InitSasPostPaidAsyncRequest
      *
@@ -50349,7 +50605,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of AI Bill of Materials (AI-BOM) for a user. Filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.
+     * Queries the AI Bill of Materials (AI-BOM) list for a user, filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.
      *
      * @param request - ListAiBomRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -50416,7 +50672,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of AI Bill of Materials (AI-BOM) for a user. Filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.
+     * Queries the AI Bill of Materials (AI-BOM) list for a user, filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.
      *
      * @param request - ListAiBomRequest
      *
@@ -50755,7 +51011,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries whether specified server assets can be selected under a specified asset selection business type. If an asset is not supported, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.
+     * Queries whether specified server assets can be selected for a specified business type. If an asset cannot be selected, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.
      *
      * @param request - ListAssetSelectionTargetSupportStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -50802,7 +51058,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries whether specified server assets can be selected under a specified asset selection business type. If an asset is not supported, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.
+     * Queries whether specified server assets can be selected for a specified business type. If an asset cannot be selected, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.
      *
      * @param request - ListAssetSelectionTargetSupportStatusRequest
      *
@@ -51075,7 +51331,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Performs a paged query to retrieve the list of attack surface path events that end at a specified cloud service asset. This paging operation locates the destination asset by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.
+     * Queries a paginated list of attack surface path events that end at a specified cloud service asset. The destination asset is located by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.
      *
      * @param request - ListAttackSurfacePathEventRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -51146,7 +51402,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Performs a paged query to retrieve the list of attack surface path events that end at a specified cloud service asset. This paging operation locates the destination asset by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.
+     * Queries a paginated list of attack surface path events that end at a specified cloud service asset. The destination asset is located by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.
      *
      * @param request - ListAttackSurfacePathEventRequest
      *
@@ -51511,10 +51767,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the cloud platform configuration check policies.
+     * Queries the cloud platform check policies.
      *
      * @remarks
-     * Queries the cloud platform check policies of the current account in pages. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, which includes the system default policy row. Therefore, the threshold for disabling the creation button is 20, and you do not need to subtract one from TotalCount to calculate the available quota. The minimum value of PageNumber is 1. Valid values of PageSize: 1 to 20. If the value exceeds the limit, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are passed through for multiple policies. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact time window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run and will not rerun them on the same day. Callers with strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If this parameter is not specified, no filtering by type is performed and all policies under the account are returned. It is also returned as an output parameter of CheckConfigs with the original database column value. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).
+     * Queries the list of cloud platform check policies under the current account by page. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, including the system default policy. Therefore, the threshold for graying out the create button is 20, and you do not need to subtract one from TotalCount. The minimum value of PageNumber is 1, and the value range of PageSize is 1 to 20. If the limit is exceeded, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds. For multiple policies, the original database values are passed through. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current run of some policies and will not execute them later on the same day. Callers with strong consistency requirements for the execution time should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If it is not specified, no filtering is performed by type, and all policies under the account are returned. It is also used as an output parameter of CheckConfigs and passed through from the original database column. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).
      *
      * @param request - ListCheckConfigsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -51569,10 +51825,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the cloud platform configuration check policies.
+     * Queries the cloud platform check policies.
      *
      * @remarks
-     * Queries the cloud platform check policies of the current account in pages. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, which includes the system default policy row. Therefore, the threshold for disabling the creation button is 20, and you do not need to subtract one from TotalCount to calculate the available quota. The minimum value of PageNumber is 1. Valid values of PageSize: 1 to 20. If the value exceeds the limit, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are passed through for multiple policies. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact time window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run and will not rerun them on the same day. Callers with strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If this parameter is not specified, no filtering by type is performed and all policies under the account are returned. It is also returned as an output parameter of CheckConfigs with the original database column value. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).
+     * Queries the list of cloud platform check policies under the current account by page. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, including the system default policy. Therefore, the threshold for graying out the create button is 20, and you do not need to subtract one from TotalCount. The minimum value of PageNumber is 1, and the value range of PageSize is 1 to 20. If the limit is exceeded, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds. For multiple policies, the original database values are passed through. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current run of some policies and will not execute them later on the same day. Callers with strong consistency requirements for the execution time should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If it is not specified, no filtering is performed by type, and all policies under the account are returned. It is also used as an output parameter of CheckConfigs and passed through from the original database column. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).
      *
      * @param request - ListCheckConfigsRequest
      *
@@ -52501,7 +52757,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of choke points in attack surface management by using paging and returns the node type, name, details, number of attack paths passing through each node, and number of sensitive assets.
+     * Performs a paged query to retrieve the list of choke points in attack surface management, and returns the paging results, including the node type, name, details, number of attack paths passing through the node, and number of sensitive assets.
      *
      * @param request - ListChokePointNodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -52548,7 +52804,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of choke points in attack surface management by using paging and returns the node type, name, details, number of attack paths passing through each node, and number of sensitive assets.
+     * Performs a paged query to retrieve the list of choke points in attack surface management, and returns the paging results, including the node type, name, details, number of attack paths passing through the node, and number of sensitive assets.
      *
      * @param request - ListChokePointNodeRequest
      *
@@ -53633,10 +53889,115 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Performs a paged query on the asset discovery checklist for Attack Surface Management (CAASM). This paging operation returns discovered expose assets, along with their ownership status, sources, and statistics information, categorized by type such as subdomains, IP addresses, certificates, cloud resources, and websites.
+     * Queries the history of Cloud Security Posture Management (CSPM) AI-generated reports. Supports filtering by status, generation mode, cloud provider, creation time range, and keywords, and returns paginated report task records.
      *
      * @remarks
-     * The paginated inventory of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain their historical category semantics. For domain name details, applications, endpoints, URLs, APIs, and certificates, use the GetDiscoveryAsset operation for pagination. This operation does not support Category values from 20 to 24.
+     * ## Request description
+     * This API operation retrieves the history of CSPM AI-generated reports based on specified conditions. You can set different filter parameters to precisely find the required report information, such as report status, generation mode, and cloud provider. In addition, you can search by creation time range and keywords.
+     * - The **StartTime** and **EndTime** parameters require UNIX timestamps in milliseconds.
+     * - The **Keyword** parameter supports fuzzy matching for report names or ReportId.
+     *
+     * @param request - ListCspmAiReportHistoryRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListCspmAiReportHistoryResponse
+     *
+     * @param ListCspmAiReportHistoryRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ListCspmAiReportHistoryResponse
+     */
+    public function listCspmAiReportHistoryWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->currentPage) {
+            @$query['CurrentPage'] = $request->currentPage;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->keyword) {
+            @$query['Keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->mode) {
+            @$query['Mode'] = $request->mode;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->status) {
+            @$query['Status'] = $request->status;
+        }
+
+        if (null !== $request->vendor) {
+            @$query['Vendor'] = $request->vendor;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListCspmAiReportHistory',
+            'version' => '2018-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListCspmAiReportHistoryResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the history of Cloud Security Posture Management (CSPM) AI-generated reports. Supports filtering by status, generation mode, cloud provider, creation time range, and keywords, and returns paginated report task records.
+     *
+     * @remarks
+     * ## Request description
+     * This API operation retrieves the history of CSPM AI-generated reports based on specified conditions. You can set different filter parameters to precisely find the required report information, such as report status, generation mode, and cloud provider. In addition, you can search by creation time range and keywords.
+     * - The **StartTime** and **EndTime** parameters require UNIX timestamps in milliseconds.
+     * - The **Keyword** parameter supports fuzzy matching for report names or ReportId.
+     *
+     * @param request - ListCspmAiReportHistoryRequest
+     *
+     * @returns ListCspmAiReportHistoryResponse
+     *
+     * @param ListCspmAiReportHistoryRequest $request
+     *
+     * @return ListCspmAiReportHistoryResponse
+     */
+    public function listCspmAiReportHistory($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listCspmAiReportHistoryWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs a paged query for paging the Attack Surface Management (CAASM) asset discovery checklist and returns discovered assets that expose the attack surface along with their ownership status, sources, and statistics information by category, such as subdomains, IP addresses, certificates, cloud resources, and websites.
+     *
+     * @remarks
+     * The paginated list of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain historical category semantics. For domain name details and the pagination of applications, endpoints, URLs, APIs, and certificates, use GetDiscoveryAsset. This operation does not support Category values from 20 to 24.
      *
      * @param request - ListDiscoveryAssetsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -53695,10 +54056,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Performs a paged query on the asset discovery checklist for Attack Surface Management (CAASM). This paging operation returns discovered expose assets, along with their ownership status, sources, and statistics information, categorized by type such as subdomains, IP addresses, certificates, cloud resources, and websites.
+     * Performs a paged query for paging the Attack Surface Management (CAASM) asset discovery checklist and returns discovered assets that expose the attack surface along with their ownership status, sources, and statistics information by category, such as subdomains, IP addresses, certificates, cloud resources, and websites.
      *
      * @remarks
-     * The paginated inventory of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain their historical category semantics. For domain name details, applications, endpoints, URLs, APIs, and certificates, use the GetDiscoveryAsset operation for pagination. This operation does not support Category values from 20 to 24.
+     * The paginated list of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain historical category semantics. For domain name details and the pagination of applications, endpoints, URLs, APIs, and certificates, use GetDiscoveryAsset. This operation does not support Category values from 20 to 24.
      *
      * @param request - ListDiscoveryAssetsRequest
      *
@@ -53920,6 +54281,87 @@ class Sas extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listFileDetectCustomEventNameWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries custom file detection rules.
+     *
+     * @param request - ListFileDetectCustomRuleRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListFileDetectCustomRuleResponse
+     *
+     * @param ListFileDetectCustomRuleRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return ListFileDetectCustomRuleResponse
+     */
+    public function listFileDetectCustomRuleWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->currentPage) {
+            @$query['CurrentPage'] = $request->currentPage;
+        }
+
+        if (null !== $request->eventName) {
+            @$query['EventName'] = $request->eventName;
+        }
+
+        if (null !== $request->idList) {
+            @$query['IdList'] = $request->idList;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->riskLevel) {
+            @$query['RiskLevel'] = $request->riskLevel;
+        }
+
+        if (null !== $request->source) {
+            @$query['Source'] = $request->source;
+        }
+
+        if (null !== $request->status) {
+            @$query['Status'] = $request->status;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListFileDetectCustomRule',
+            'version' => '2018-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListFileDetectCustomRuleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries custom file detection rules.
+     *
+     * @param request - ListFileDetectCustomRuleRequest
+     *
+     * @returns ListFileDetectCustomRuleResponse
+     *
+     * @param ListFileDetectCustomRuleRequest $request
+     *
+     * @return ListFileDetectCustomRuleResponse
+     */
+    public function listFileDetectCustomRule($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listFileDetectCustomRuleWithOptions($request, $runtime);
     }
 
     /**
@@ -57096,7 +57538,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of kernels supported by plugins.
+     * Queries the list of kernels supported by the plugin.
      *
      * @param request - ListPluginSupportKernelStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -57139,7 +57581,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of kernels supported by plugins.
+     * Queries the list of kernels supported by the plugin.
      *
      * @param request - ListPluginSupportKernelStatusRequest
      *
@@ -57539,7 +57981,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Performs a paged query on the list of risky assets in the attack surface. Risky assets refer to cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic information of the assets, the number of reachable attack paths, and the statistics of path risk levels.
+     * Queries the list of risky assets in the attack surface by using paging. Risky assets are cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic asset information, the number of reachable attack paths, and statistics on path risk levels.
      *
      * @param request - ListRiskAttackSurfaceAssetsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -57602,7 +58044,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Performs a paged query on the list of risky assets in the attack surface. Risky assets refer to cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic information of the assets, the number of reachable attack paths, and the statistics of path risk levels.
+     * Queries the list of risky assets in the attack surface by using paging. Risky assets are cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic asset information, the number of reachable attack paths, and statistics on path risk levels.
      *
      * @param request - ListRiskAttackSurfaceAssetsRequest
      *
@@ -59486,10 +59928,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Handles AccessKey leak records.
+     * Processes AccessKey leak records.
      *
      * @remarks
-     * An HTTP 200 status code only indicates that the request was accepted, not that the record was actually modified. Call [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) to query and verify the operation result.
+     * An HTTP 200 status code only indicates that the request was accepted and does not mean that the records were actually modified. Call DescribeAccesskeyLeakList to query and verify the operation results.
      *
      * @param request - ModifyAccessKeyLeakDealRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -59540,10 +59982,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Handles AccessKey leak records.
+     * Processes AccessKey leak records.
      *
      * @remarks
-     * An HTTP 200 status code only indicates that the request was accepted, not that the record was actually modified. Call [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) to query and verify the operation result.
+     * An HTTP 200 status code only indicates that the request was accepted and does not mean that the records were actually modified. Call DescribeAccesskeyLeakList to query and verify the operation results.
      *
      * @param request - ModifyAccessKeyLeakDealRequest
      *
@@ -61772,6 +62214,67 @@ class Sas extends OpenApiClient
     }
 
     /**
+     * Toggles the hybrid billing switch.
+     *
+     * @param request - ModifyHybridPaidModuleSwitchRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyHybridPaidModuleSwitchResponse
+     *
+     * @param ModifyHybridPaidModuleSwitchRequest $request
+     * @param RuntimeOptions                      $runtime
+     *
+     * @return ModifyHybridPaidModuleSwitchResponse
+     */
+    public function modifyHybridPaidModuleSwitchWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->hybridSwitch) {
+            @$query['HybridSwitch'] = $request->hybridSwitch;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyHybridPaidModuleSwitch',
+            'version' => '2018-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyHybridPaidModuleSwitchResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Toggles the hybrid billing switch.
+     *
+     * @param request - ModifyHybridPaidModuleSwitchRequest
+     *
+     * @returns ModifyHybridPaidModuleSwitchResponse
+     *
+     * @param ModifyHybridPaidModuleSwitchRequest $request
+     *
+     * @return ModifyHybridPaidModuleSwitchResponse
+     */
+    public function modifyHybridPaidModuleSwitch($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyHybridPaidModuleSwitchWithOptions($request, $runtime);
+    }
+
+    /**
      * Modifies the remarks of a proxy cluster.
      *
      * @param request - ModifyHybridProxyClusterRequest
@@ -62644,7 +63147,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 修改模块配置.
+     * Modifies the configuration of the client (Agent) module. Enables the scheduled Webshell scan feature for specified assets based on the UuidList parameter and disables the feature for all other assets within the account. This is a legacy Server Guard operation. The current implementation does not differentiate configurations by ModuleName or ConfigName.
      *
      * @param request - ModifyModuleConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -62695,7 +63198,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 修改模块配置.
+     * Modifies the configuration of the client (Agent) module. Enables the scheduled Webshell scan feature for specified assets based on the UuidList parameter and disables the feature for all other assets within the account. This is a legacy Server Guard operation. The current implementation does not differentiate configurations by ModuleName or ConfigName.
      *
      * @param request - ModifyModuleConfigRequest
      *
@@ -63323,7 +63826,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Sets the global configurations for a resource directory (RD) in multi-account management. Saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.
+     * Configures the global settings for multi-account management in a resource directory (RD). This operation saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.
      *
      * @param request - ModifyRdGlobalConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -63374,7 +63877,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Sets the global configurations for a resource directory (RD) in multi-account management. Saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.
+     * Configures the global settings for multi-account management in a resource directory (RD). This operation saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.
      *
      * @param request - ModifyRdGlobalConfigRequest
      *
@@ -65565,7 +66068,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 开通后付费免费试用套餐.
+     * Activates the pay-as-you-go free trial plan for Security Center. The automatic deactivation behavior after the trial expires is controlled by the AutoCloseSwitch parameter.
      *
      * @param request - OpenTrialPackageRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -65604,7 +66107,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 开通后付费免费试用套餐.
+     * Activates the pay-as-you-go free trial plan for Security Center. The automatic deactivation behavior after the trial expires is controlled by the AutoCloseSwitch parameter.
      *
      * @param request - OpenTrialPackageRequest
      *
@@ -65920,7 +66423,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Configures the general switches for feature modules by type, including image scanning, endpoint engine detection, container network visualization, and container escape prevention.
+     * Configures the general switches for feature modules based on the type, such as image scanning, endpoint engine detection, container network visualization, and container escape prevention.
      *
      * @param request - OperateCommonTargetConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -65983,7 +66486,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Configures the general switches for feature modules by type, including image scanning, endpoint engine detection, container network visualization, and container escape prevention.
+     * Configures the general switches for feature modules based on the type, such as image scanning, endpoint engine detection, container network visualization, and container escape prevention.
      *
      * @param request - OperateCommonTargetConfigRequest
      *
@@ -66293,7 +66796,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Changes the status of a container file defense rule.
+     * Modifies the status of a container file defense rule.
+     *
+     * @remarks
+     * Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Ultimate Edition for containers (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be an existing rule ID. If it is not provided, the ILLEGAL_PARAM error is returned. Valid values for the Status parameter: on (enabled) and off (disabled).
      *
      * @param request - OperateSwitchStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -66336,7 +66842,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Changes the status of a container file defense rule.
+     * Modifies the status of a container file defense rule.
+     *
+     * @remarks
+     * Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Ultimate Edition for containers (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be an existing rule ID. If it is not provided, the ILLEGAL_PARAM error is returned. Valid values for the Status parameter: on (enabled) and off (disabled).
      *
      * @param request - OperateSwitchStatusRequest
      *
@@ -70296,6 +70805,67 @@ class Sas extends OpenApiClient
     }
 
     /**
+     * Submits a feedback ticket.
+     *
+     * @param request - SubmitFeedbackRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SubmitFeedbackResponse
+     *
+     * @param SubmitFeedbackRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return SubmitFeedbackResponse
+     */
+    public function submitFeedbackWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->userAttachments) {
+            @$query['UserAttachments'] = $request->userAttachments;
+        }
+
+        if (null !== $request->userContent) {
+            @$query['UserContent'] = $request->userContent;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SubmitFeedback',
+            'version' => '2018-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SubmitFeedbackResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits a feedback ticket.
+     *
+     * @param request - SubmitFeedbackRequest
+     *
+     * @returns SubmitFeedbackResponse
+     *
+     * @param SubmitFeedbackRequest $request
+     *
+     * @return SubmitFeedbackResponse
+     */
+    public function submitFeedback($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->submitFeedbackWithOptions($request, $runtime);
+    }
+
+    /**
      * Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.
      *
      * @param request - SubmitOperationTaskRequest
@@ -70855,7 +71425,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates or deletes account labels of a specified series for an Alibaba Cloud account, and supports batch input of label values for user tagging scenarios such as the public preview of Attack Surface Management (CAASM).
+     * Creates or deletes account labels of a specified series for an Alibaba Cloud account. This operation supports batch input of label values and applies to user tagging scenarios such as the public preview of attack surface management (CAASM).
      *
      * @param request - UpdateAccountLabelRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -70902,7 +71472,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates or deletes account labels of a specified series for an Alibaba Cloud account, and supports batch input of label values for user tagging scenarios such as the public preview of Attack Surface Management (CAASM).
+     * Creates or deletes account labels of a specified series for an Alibaba Cloud account. This operation supports batch input of label values and applies to user tagging scenarios such as the public preview of attack surface management (CAASM).
      *
      * @param request - UpdateAccountLabelRequest
      *
@@ -71275,7 +71845,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Processes the ownership status of domain name, IP address, and certificate assets in attack surface management (asset discovery) in batches. For domain names, it also maintains ownership information such as the business system, owner department, and exclusion reason, and handles associated IP assets in conjunction.
+     * Updates the ownership status of domain name, IP address, and certificate assets in batches in Attack Surface Management (Asset Discovery). For domain names, this operation also maintains ownership information such as the business system, owner department, and exclusion reason, and can synchronously process associated IP assets.
      *
      * @param request - UpdateCaasmAssetStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -71350,7 +71920,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Processes the ownership status of domain name, IP address, and certificate assets in attack surface management (asset discovery) in batches. For domain names, it also maintains ownership information such as the business system, owner department, and exclusion reason, and handles associated IP assets in conjunction.
+     * Updates the ownership status of domain name, IP address, and certificate assets in batches in Attack Surface Management (Asset Discovery). For domain names, this operation also maintains ownership information such as the business system, owner department, and exclusion reason, and can synchronously process associated IP assets.
      *
      * @param request - UpdateCaasmAssetStatusRequest
      *
@@ -74313,7 +74883,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 更新sasClaw相关配置.
+     * Updates the configuration of a specified SasClaw instance for the current user. You can modify the ApiKey, Model, WhiteIp, and Description parameters. Unspecified parameters retain their original values. The ClawId parameter is required. The instance must belong to the current account and be in the RUNNING state. An updated ApiKey parameter is encrypted and stored. Changes to the ApiKey or Model parameter are pushed to running instances to take effect. Changes to the WhiteIp parameter synchronously update the security group whitelist rules of the instance. The operation returns the instance ID.
      *
      * @param request - UpdateUserClawRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -74368,7 +74938,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * 更新sasClaw相关配置.
+     * Updates the configuration of a specified SasClaw instance for the current user. You can modify the ApiKey, Model, WhiteIp, and Description parameters. Unspecified parameters retain their original values. The ClawId parameter is required. The instance must belong to the current account and be in the RUNNING state. An updated ApiKey parameter is encrypted and stored. Changes to the ApiKey or Model parameter are pushed to running instances to take effect. Changes to the WhiteIp parameter synchronously update the security group whitelist rules of the instance. The operation returns the instance ID.
      *
      * @param request - UpdateUserClawRequest
      *
@@ -74676,7 +75246,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Manually upgrades the client of an asset.
+     * Manually upgrades the agent for an asset.
      *
      * @param request - UpgradeVersionByUuidsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -74719,7 +75289,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Manually upgrades the client of an asset.
+     * Manually upgrades the agent for an asset.
      *
      * @param request - UpgradeVersionByUuidsRequest
      *
