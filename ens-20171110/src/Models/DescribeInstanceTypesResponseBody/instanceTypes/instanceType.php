@@ -24,6 +24,11 @@ class instanceType extends Model
     public $instanceBandwidthTx;
 
     /**
+     * @var int
+     */
+    public $instancePpsRx;
+
+    /**
      * @var string
      */
     public $instanceType;
@@ -42,14 +47,21 @@ class instanceType extends Model
      * @var int
      */
     public $memorySize;
+
+    /**
+     * @var int
+     */
+    public $queueNumber;
     protected $_name = [
         'cpuCoreCount' => 'CpuCoreCount',
         'instanceBandwidthRx' => 'InstanceBandwidthRx',
         'instanceBandwidthTx' => 'InstanceBandwidthTx',
+        'instancePpsRx' => 'InstancePpsRx',
         'instanceType' => 'InstanceType',
         'instanceTypeId' => 'InstanceTypeId',
         'instanceTypeName' => 'InstanceTypeName',
         'memorySize' => 'MemorySize',
+        'queueNumber' => 'QueueNumber',
     ];
 
     public function validate()
@@ -72,6 +84,10 @@ class instanceType extends Model
             $res['InstanceBandwidthTx'] = $this->instanceBandwidthTx;
         }
 
+        if (null !== $this->instancePpsRx) {
+            $res['InstancePpsRx'] = $this->instancePpsRx;
+        }
+
         if (null !== $this->instanceType) {
             $res['InstanceType'] = $this->instanceType;
         }
@@ -86,6 +102,10 @@ class instanceType extends Model
 
         if (null !== $this->memorySize) {
             $res['MemorySize'] = $this->memorySize;
+        }
+
+        if (null !== $this->queueNumber) {
+            $res['QueueNumber'] = $this->queueNumber;
         }
 
         return $res;
@@ -111,6 +131,10 @@ class instanceType extends Model
             $model->instanceBandwidthTx = $map['InstanceBandwidthTx'];
         }
 
+        if (isset($map['InstancePpsRx'])) {
+            $model->instancePpsRx = $map['InstancePpsRx'];
+        }
+
         if (isset($map['InstanceType'])) {
             $model->instanceType = $map['InstanceType'];
         }
@@ -125,6 +149,10 @@ class instanceType extends Model
 
         if (isset($map['MemorySize'])) {
             $model->memorySize = $map['MemorySize'];
+        }
+
+        if (isset($map['QueueNumber'])) {
+            $model->queueNumber = $map['QueueNumber'];
         }
 
         return $model;
