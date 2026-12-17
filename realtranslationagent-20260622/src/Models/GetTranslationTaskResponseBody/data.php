@@ -13,6 +13,21 @@ class data extends Model
     /**
      * @var string
      */
+    public $agentRequestId;
+
+    /**
+     * @var string
+     */
+    public $agentSessionId;
+
+    /**
+     * @var string
+     */
+    public $agentTraceId;
+
+    /**
+     * @var string
+     */
     public $baseTaskId;
 
     /**
@@ -115,6 +130,9 @@ class data extends Model
      */
     public $workSpaceId;
     protected $_name = [
+        'agentRequestId' => 'AgentRequestId',
+        'agentSessionId' => 'AgentSessionId',
+        'agentTraceId' => 'AgentTraceId',
         'baseTaskId' => 'BaseTaskId',
         'config' => 'Config',
         'costCredits' => 'CostCredits',
@@ -155,6 +173,18 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agentRequestId) {
+            $res['AgentRequestId'] = $this->agentRequestId;
+        }
+
+        if (null !== $this->agentSessionId) {
+            $res['AgentSessionId'] = $this->agentSessionId;
+        }
+
+        if (null !== $this->agentTraceId) {
+            $res['AgentTraceId'] = $this->agentTraceId;
+        }
+
         if (null !== $this->baseTaskId) {
             $res['BaseTaskId'] = $this->baseTaskId;
         }
@@ -269,6 +299,18 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AgentRequestId'])) {
+            $model->agentRequestId = $map['AgentRequestId'];
+        }
+
+        if (isset($map['AgentSessionId'])) {
+            $model->agentSessionId = $map['AgentSessionId'];
+        }
+
+        if (isset($map['AgentTraceId'])) {
+            $model->agentTraceId = $map['AgentTraceId'];
+        }
+
         if (isset($map['BaseTaskId'])) {
             $model->baseTaskId = $map['BaseTaskId'];
         }
