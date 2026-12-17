@@ -12,14 +12,28 @@ use AlibabaCloud\SDK\Aiad\V20261022\Models\ConfirmUploadRequest;
 use AlibabaCloud\SDK\Aiad\V20261022\Models\ConfirmUploadResponse;
 use AlibabaCloud\SDK\Aiad\V20261022\Models\CreateOssUploadRequest;
 use AlibabaCloud\SDK\Aiad\V20261022\Models\CreateOssUploadResponse;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\GetAiGenerationWithSuperResolutionJobRequest;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\GetAiGenerationWithSuperResolutionJobResponse;
 use AlibabaCloud\SDK\Aiad\V20261022\Models\GetMediaInfoRequest;
 use AlibabaCloud\SDK\Aiad\V20261022\Models\GetMediaInfoResponse;
 use AlibabaCloud\SDK\Aiad\V20261022\Models\GetVideoAutoFlipJobRequest;
 use AlibabaCloud\SDK\Aiad\V20261022\Models\GetVideoAutoFlipJobResponse;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\GetVideoSuperResolutionJobRequest;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\GetVideoSuperResolutionJobResponse;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\ListAiGenerationWithSuperResolutionJobRequest;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\ListAiGenerationWithSuperResolutionJobResponse;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\ListAiGenerationWithSuperResolutionJobShrinkRequest;
 use AlibabaCloud\SDK\Aiad\V20261022\Models\ListVideoAutoFlipJobRequest;
 use AlibabaCloud\SDK\Aiad\V20261022\Models\ListVideoAutoFlipJobResponse;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\ListVideoSuperResolutionJobRequest;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\ListVideoSuperResolutionJobResponse;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\SubmitAiGenerationWithSuperResolutionJobRequest;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\SubmitAiGenerationWithSuperResolutionJobResponse;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\SubmitAiGenerationWithSuperResolutionJobShrinkRequest;
 use AlibabaCloud\SDK\Aiad\V20261022\Models\SubmitVideoAutoFlipJobRequest;
 use AlibabaCloud\SDK\Aiad\V20261022\Models\SubmitVideoAutoFlipJobResponse;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\SubmitVideoSuperResolutionJobRequest;
+use AlibabaCloud\SDK\Aiad\V20261022\Models\SubmitVideoSuperResolutionJobResponse;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -34,7 +48,10 @@ class Aiad extends OpenApiClient
         $this->_productId = 'Aiad';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
-        $this->_endpointRule = '';
+        $this->_endpointRule = 'regional';
+        $this->_endpointMap = [
+            'cn-shanghai' => 'aiadinner-pre.cn-shanghai.aliyuncs.com',
+        ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('aiad', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
     }
@@ -64,10 +81,11 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 批量查询媒资详情并列出忽略项.
+     * Queries the details of up to 100 media assets in a batch and lists the ignored items.
      *
      * @remarks
-     * MediaIds 可为空列表；最多 100 个。不可见、无效或已删除的媒资进入 IgnoredList，不代表整次请求失败。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+     * Queries up to 100 items at a time. If an empty array is passed, both MediaInfos and IgnoredList are empty. If some media assets are not found, deleted, inaccessible, or temporarily unavailable, their IDs may appear in IgnoredList, and the remaining visible results are returned as usual.
+     * When the original asset is available and watermark processing information exists, the outer MediaId identifies the original asset, and Watermark.Status indicates whether the watermark is being processed, available, or failed. Read the file URL of the watermarked version only when the status is SUCCESS. File and cover URLs are temporary. Query them again after they expire.
      *
      * @param tmpReq - BatchGetMediaInfosRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -112,10 +130,11 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 批量查询媒资详情并列出忽略项.
+     * Queries the details of up to 100 media assets in a batch and lists the ignored items.
      *
      * @remarks
-     * MediaIds 可为空列表；最多 100 个。不可见、无效或已删除的媒资进入 IgnoredList，不代表整次请求失败。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+     * Queries up to 100 items at a time. If an empty array is passed, both MediaInfos and IgnoredList are empty. If some media assets are not found, deleted, inaccessible, or temporarily unavailable, their IDs may appear in IgnoredList, and the remaining visible results are returned as usual.
+     * When the original asset is available and watermark processing information exists, the outer MediaId identifies the original asset, and Watermark.Status indicates whether the watermark is being processed, available, or failed. Read the file URL of the watermarked version only when the status is SUCCESS. File and cover URLs are temporary. Query them again after they expire.
      *
      * @param request - BatchGetMediaInfosRequest
      *
@@ -133,10 +152,10 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 确认直传文件并登记上传媒资.
+     * Confirms a directly uploaded file and registers the uploaded media asset.
      *
      * @remarks
-     * 必须先完成实际 OSS 上传。服务端验证文件并登记媒资；成功返回不等于所有异步媒资处理已完成。
+     * After you upload a file to OSS, confirm the upload by using the `UploadRecordId`. The media asset is available for use once it is ready.
      *
      * @param request - ConfirmUploadRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -175,10 +194,10 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 确认直传文件并登记上传媒资.
+     * Confirms a directly uploaded file and registers the uploaded media asset.
      *
      * @remarks
-     * 必须先完成实际 OSS 上传。服务端验证文件并登记媒资；成功返回不等于所有异步媒资处理已完成。
+     * After you upload a file to OSS, confirm the upload by using the `UploadRecordId`. The media asset is available for use once it is ready.
      *
      * @param request - ConfirmUploadRequest
      *
@@ -196,10 +215,10 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 申请文件直传 OSS 的临时凭证
+     * Obtains temporary credentials for uploading files directly to OSS.
      *
      * @remarks
-     * 只返回临时上传凭证及 UploadRecordId，不代表文件已上传。前端/客户端直传完成后调用 ConfirmUpload。响应含临时 AK/SK/STS，沿用旧包 responseLog=false。
+     * Use the temporary credentials provided by this operation to upload a file to OSS, and then call ConfirmUpload to confirm the upload.
      *
      * @param request - CreateOssUploadRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -250,10 +269,10 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 申请文件直传 OSS 的临时凭证
+     * Obtains temporary credentials for uploading files directly to OSS.
      *
      * @remarks
-     * 只返回临时上传凭证及 UploadRecordId，不代表文件已上传。前端/客户端直传完成后调用 ConfirmUpload。响应含临时 AK/SK/STS，沿用旧包 responseLog=false。
+     * Use the temporary credentials provided by this operation to upload a file to OSS, and then call ConfirmUpload to confirm the upload.
      *
      * @param request - CreateOssUploadRequest
      *
@@ -271,10 +290,81 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 查询单个媒资详细信息.
+     * Queries the video generation parameters, super-resolution configurations, task status, and final video by task ID.
      *
      * @remarks
-     * 按 ID 查询详情；不存在或不可访问时 ResourceNotFound。与列表查询不同，不能以列表曾出现推断详情必然存在。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+     * Queries a task submitted by calling SubmitAiGenerationWithSuperResolutionJob.
+     *
+     * @param request - GetAiGenerationWithSuperResolutionJobRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAiGenerationWithSuperResolutionJobResponse
+     *
+     * @param GetAiGenerationWithSuperResolutionJobRequest $request
+     * @param RuntimeOptions                               $runtime
+     *
+     * @return GetAiGenerationWithSuperResolutionJobResponse
+     */
+    public function getAiGenerationWithSuperResolutionJobWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->jobId) {
+            @$query['JobId'] = $request->jobId;
+        }
+
+        if (null !== $request->teamId) {
+            @$query['TeamId'] = $request->teamId;
+        }
+
+        if (null !== $request->yikeLang) {
+            @$query['YikeLang'] = $request->yikeLang;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAiGenerationWithSuperResolutionJob',
+            'version' => '2026-10-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAiGenerationWithSuperResolutionJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the video generation parameters, super-resolution configurations, task status, and final video by task ID.
+     *
+     * @remarks
+     * Queries a task submitted by calling SubmitAiGenerationWithSuperResolutionJob.
+     *
+     * @param request - GetAiGenerationWithSuperResolutionJobRequest
+     *
+     * @returns GetAiGenerationWithSuperResolutionJobResponse
+     *
+     * @param GetAiGenerationWithSuperResolutionJobRequest $request
+     *
+     * @return GetAiGenerationWithSuperResolutionJobResponse
+     */
+    public function getAiGenerationWithSuperResolutionJob($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getAiGenerationWithSuperResolutionJobWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the details of a single media asset.
+     *
+     * @remarks
+     * Queries a specified media asset. Returns `ResourceNotFound` if the media asset does not exist or you do not have permission to access it.
      *
      * @param request - GetMediaInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -313,10 +403,10 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 查询单个媒资详细信息.
+     * Queries the details of a single media asset.
      *
      * @remarks
-     * 按 ID 查询详情；不存在或不可访问时 ResourceNotFound。与列表查询不同，不能以列表曾出现推断详情必然存在。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+     * Queries a specified media asset. Returns `ResourceNotFound` if the media asset does not exist or you do not have permission to access it.
      *
      * @param request - GetMediaInfoRequest
      *
@@ -334,10 +424,10 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 查询视频横竖屏转换任务
+     * Queries video orientation conversion tasks.
      *
      * @remarks
-     * 查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+     * Queries the progress and output video of a video orientation conversion task by job ID.
      *
      * @param request - GetVideoAutoFlipJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -380,10 +470,10 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 查询视频横竖屏转换任务
+     * Queries video orientation conversion tasks.
      *
      * @remarks
-     * 查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+     * Queries the progress and output video of a video orientation conversion task by job ID.
      *
      * @param request - GetVideoAutoFlipJobRequest
      *
@@ -401,10 +491,174 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 分页查询视频横竖屏转换任务
+     * Queries the super-resolution progress, processing parameters, and output video of an existing video by job ID.
      *
      * @remarks
-     * 分页查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+     * Queries the video super-resolution processing progress and output video by job ID.
+     *
+     * @param request - GetVideoSuperResolutionJobRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetVideoSuperResolutionJobResponse
+     *
+     * @param GetVideoSuperResolutionJobRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return GetVideoSuperResolutionJobResponse
+     */
+    public function getVideoSuperResolutionJobWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->jobId) {
+            @$query['JobId'] = $request->jobId;
+        }
+
+        if (null !== $request->teamId) {
+            @$query['TeamId'] = $request->teamId;
+        }
+
+        if (null !== $request->yikeLang) {
+            @$query['YikeLang'] = $request->yikeLang;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetVideoSuperResolutionJob',
+            'version' => '2026-10-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetVideoSuperResolutionJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the super-resolution progress, processing parameters, and output video of an existing video by job ID.
+     *
+     * @remarks
+     * Queries the video super-resolution processing progress and output video by job ID.
+     *
+     * @param request - GetVideoSuperResolutionJobRequest
+     *
+     * @returns GetVideoSuperResolutionJobResponse
+     *
+     * @param GetVideoSuperResolutionJobRequest $request
+     *
+     * @return GetVideoSuperResolutionJobResponse
+     */
+    public function getVideoSuperResolutionJob($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getVideoSuperResolutionJobWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries video generation and super-resolution tasks filtered by status and creation time, and returns the results in descending order of creation time.
+     *
+     * @remarks
+     * You can filter tasks by multiple statuses simultaneously. To query only completed tasks, set Statuses to ["Finished"].
+     *
+     * @param tmpReq - ListAiGenerationWithSuperResolutionJobRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAiGenerationWithSuperResolutionJobResponse
+     *
+     * @param ListAiGenerationWithSuperResolutionJobRequest $tmpReq
+     * @param RuntimeOptions                                $runtime
+     *
+     * @return ListAiGenerationWithSuperResolutionJobResponse
+     */
+    public function listAiGenerationWithSuperResolutionJobWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListAiGenerationWithSuperResolutionJobShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->statuses) {
+            $request->statusesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->statuses, 'Statuses', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->statusesShrink) {
+            @$query['Statuses'] = $request->statusesShrink;
+        }
+
+        if (null !== $request->teamId) {
+            @$query['TeamId'] = $request->teamId;
+        }
+
+        if (null !== $request->yikeLang) {
+            @$query['YikeLang'] = $request->yikeLang;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAiGenerationWithSuperResolutionJob',
+            'version' => '2026-10-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAiGenerationWithSuperResolutionJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries video generation and super-resolution tasks filtered by status and creation time, and returns the results in descending order of creation time.
+     *
+     * @remarks
+     * You can filter tasks by multiple statuses simultaneously. To query only completed tasks, set Statuses to ["Finished"].
+     *
+     * @param request - ListAiGenerationWithSuperResolutionJobRequest
+     *
+     * @returns ListAiGenerationWithSuperResolutionJobResponse
+     *
+     * @param ListAiGenerationWithSuperResolutionJobRequest $request
+     *
+     * @return ListAiGenerationWithSuperResolutionJobResponse
+     */
+    public function listAiGenerationWithSuperResolutionJob($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listAiGenerationWithSuperResolutionJobWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs a paged query on video landscape-to-portrait transform nodes and returns the results with paging.
+     *
+     * @remarks
+     * Filters video landscape-to-portrait conversion tasks by status and returns the results by page.
      *
      * @param request - ListVideoAutoFlipJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -455,10 +709,10 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 分页查询视频横竖屏转换任务
+     * Performs a paged query on video landscape-to-portrait transform nodes and returns the results with paging.
      *
      * @remarks
-     * 分页查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+     * Filters video landscape-to-portrait conversion tasks by status and returns the results by page.
      *
      * @param request - ListVideoAutoFlipJobRequest
      *
@@ -476,10 +730,202 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 提交视频智能横竖屏转换.
+     * Queries existing super resolution jobs by status with paging and returns them in descending order of creation time.
      *
      * @remarks
-     * 输入 MediaId，OutputWidth/OutputHeight 为必填正整数。UserData 不支持 NotifyAddress。任务完成后输出媒资仍应按媒资可用状态使用。
+     * Filters video super resolution jobs by status and returns the results by paging.
+     *
+     * @param request - ListVideoSuperResolutionJobRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListVideoSuperResolutionJobResponse
+     *
+     * @param ListVideoSuperResolutionJobRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return ListVideoSuperResolutionJobResponse
+     */
+    public function listVideoSuperResolutionJobWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->status) {
+            @$query['Status'] = $request->status;
+        }
+
+        if (null !== $request->teamId) {
+            @$query['TeamId'] = $request->teamId;
+        }
+
+        if (null !== $request->yikeLang) {
+            @$query['YikeLang'] = $request->yikeLang;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListVideoSuperResolutionJob',
+            'version' => '2026-10-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListVideoSuperResolutionJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries existing super resolution jobs by status with paging and returns them in descending order of creation time.
+     *
+     * @remarks
+     * Filters video super resolution jobs by status and returns the results by paging.
+     *
+     * @param request - ListVideoSuperResolutionJobRequest
+     *
+     * @returns ListVideoSuperResolutionJobResponse
+     *
+     * @param ListVideoSuperResolutionJobRequest $request
+     *
+     * @return ListVideoSuperResolutionJobResponse
+     */
+    public function listVideoSuperResolutionJob($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listVideoSuperResolutionJobWithOptions($request, $runtime);
+    }
+
+    /**
+     * Generates a video based on a prompt and optional materials, and then applies Video Ultra HD super resolution to the video to a specified short-side resolution.
+     *
+     * @remarks
+     * Select a HappyWan or Wan 3.0 series model to generate the original video. Use Resolution to specify the resolution of the original video, and use SuperResolution.TargetResolution to specify the number of pixels for the short side of the final video.
+     *
+     * @param tmpReq - SubmitAiGenerationWithSuperResolutionJobRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SubmitAiGenerationWithSuperResolutionJobResponse
+     *
+     * @param SubmitAiGenerationWithSuperResolutionJobRequest $tmpReq
+     * @param RuntimeOptions                                  $runtime
+     *
+     * @return SubmitAiGenerationWithSuperResolutionJobResponse
+     */
+    public function submitAiGenerationWithSuperResolutionJobWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new SubmitAiGenerationWithSuperResolutionJobShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->inputAssets) {
+            $request->inputAssetsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->inputAssets, 'InputAssets', 'json');
+        }
+
+        if (null !== $tmpReq->jobParams) {
+            $request->jobParamsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->jobParams, 'JobParams', 'json');
+        }
+
+        if (null !== $tmpReq->superResolution) {
+            $request->superResolutionShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->superResolution, 'SuperResolution', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->aspectRatio) {
+            @$query['AspectRatio'] = $request->aspectRatio;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->duration) {
+            @$query['Duration'] = $request->duration;
+        }
+
+        if (null !== $request->inputAssetsShrink) {
+            @$query['InputAssets'] = $request->inputAssetsShrink;
+        }
+
+        if (null !== $request->jobParamsShrink) {
+            @$query['JobParams'] = $request->jobParamsShrink;
+        }
+
+        if (null !== $request->jobType) {
+            @$query['JobType'] = $request->jobType;
+        }
+
+        if (null !== $request->model) {
+            @$query['Model'] = $request->model;
+        }
+
+        if (null !== $request->prompt) {
+            @$query['Prompt'] = $request->prompt;
+        }
+
+        if (null !== $request->resolution) {
+            @$query['Resolution'] = $request->resolution;
+        }
+
+        if (null !== $request->superResolutionShrink) {
+            @$query['SuperResolution'] = $request->superResolutionShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SubmitAiGenerationWithSuperResolutionJob',
+            'version' => '2026-10-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SubmitAiGenerationWithSuperResolutionJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Generates a video based on a prompt and optional materials, and then applies Video Ultra HD super resolution to the video to a specified short-side resolution.
+     *
+     * @remarks
+     * Select a HappyWan or Wan 3.0 series model to generate the original video. Use Resolution to specify the resolution of the original video, and use SuperResolution.TargetResolution to specify the number of pixels for the short side of the final video.
+     *
+     * @param request - SubmitAiGenerationWithSuperResolutionJobRequest
+     *
+     * @returns SubmitAiGenerationWithSuperResolutionJobResponse
+     *
+     * @param SubmitAiGenerationWithSuperResolutionJobRequest $request
+     *
+     * @return SubmitAiGenerationWithSuperResolutionJobResponse
+     */
+    public function submitAiGenerationWithSuperResolutionJob($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->submitAiGenerationWithSuperResolutionJobWithOptions($request, $runtime);
+    }
+
+    /**
+     * Submits an intelligent landscape-to-portrait video conversion job.
+     *
+     * @remarks
+     * Specifies the source video and output dimensions. After the job is completed, you can use the returned media asset ID to query the video.
      *
      * @param request - SubmitVideoAutoFlipJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -534,10 +980,10 @@ class Aiad extends OpenApiClient
     }
 
     /**
-     * 提交视频智能横竖屏转换.
+     * Submits an intelligent landscape-to-portrait video conversion job.
      *
      * @remarks
-     * 输入 MediaId，OutputWidth/OutputHeight 为必填正整数。UserData 不支持 NotifyAddress。任务完成后输出媒资仍应按媒资可用状态使用。
+     * Specifies the source video and output dimensions. After the job is completed, you can use the returned media asset ID to query the video.
      *
      * @param request - SubmitVideoAutoFlipJobRequest
      *
@@ -552,5 +998,88 @@ class Aiad extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->submitVideoAutoFlipJobWithOptions($request, $runtime);
+    }
+
+    /**
+     * Submits a super-resolution task for a registered video and returns a task ID for querying the processing progress and the output video.
+     *
+     * @remarks
+     * By default, the short side of the output video is 1080 pixels and the algorithm is standard. If you select pro, you can specify the enhancement strength, which defaults to mid. If you select standard, omit Strength.
+     *
+     * @param request - SubmitVideoSuperResolutionJobRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SubmitVideoSuperResolutionJobResponse
+     *
+     * @param SubmitVideoSuperResolutionJobRequest $request
+     * @param RuntimeOptions                       $runtime
+     *
+     * @return SubmitVideoSuperResolutionJobResponse
+     */
+    public function submitVideoSuperResolutionJobWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->algoType) {
+            @$query['AlgoType'] = $request->algoType;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->mediaId) {
+            @$query['MediaId'] = $request->mediaId;
+        }
+
+        if (null !== $request->strength) {
+            @$query['Strength'] = $request->strength;
+        }
+
+        if (null !== $request->targetResolution) {
+            @$query['TargetResolution'] = $request->targetResolution;
+        }
+
+        if (null !== $request->userData) {
+            @$query['UserData'] = $request->userData;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SubmitVideoSuperResolutionJob',
+            'version' => '2026-10-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SubmitVideoSuperResolutionJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits a super-resolution task for a registered video and returns a task ID for querying the processing progress and the output video.
+     *
+     * @remarks
+     * By default, the short side of the output video is 1080 pixels and the algorithm is standard. If you select pro, you can specify the enhancement strength, which defaults to mid. If you select standard, omit Strength.
+     *
+     * @param request - SubmitVideoSuperResolutionJobRequest
+     *
+     * @returns SubmitVideoSuperResolutionJobResponse
+     *
+     * @param SubmitVideoSuperResolutionJobRequest $request
+     *
+     * @return SubmitVideoSuperResolutionJobResponse
+     */
+    public function submitVideoSuperResolutionJob($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->submitVideoSuperResolutionJobWithOptions($request, $runtime);
     }
 }
