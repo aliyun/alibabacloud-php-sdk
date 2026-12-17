@@ -5,9 +5,15 @@
 namespace AlibabaCloud\SDK\Cms\V20240330\Models\GetIntegrationPolicyResponseBody\policy;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetIntegrationPolicyResponseBody\policy\bindResource\apiServerAccess;
 
 class bindResource extends Model
 {
+    /**
+     * @var apiServerAccess
+     */
+    public $apiServerAccess;
+
     /**
      * @var string
      */
@@ -33,6 +39,7 @@ class bindResource extends Model
      */
     public $vpcId;
     protected $_name = [
+        'apiServerAccess' => 'apiServerAccess',
         'clusterId' => 'clusterId',
         'clusterType' => 'clusterType',
         'entityUserId' => 'entityUserId',
@@ -42,12 +49,19 @@ class bindResource extends Model
 
     public function validate()
     {
+        if (null !== $this->apiServerAccess) {
+            $this->apiServerAccess->validate();
+        }
         parent::validate();
     }
 
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->apiServerAccess) {
+            $res['apiServerAccess'] = null !== $this->apiServerAccess ? $this->apiServerAccess->toArray($noStream) : $this->apiServerAccess;
+        }
+
         if (null !== $this->clusterId) {
             $res['clusterId'] = $this->clusterId;
         }
@@ -79,6 +93,10 @@ class bindResource extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['apiServerAccess'])) {
+            $model->apiServerAccess = apiServerAccess::fromMap($map['apiServerAccess']);
+        }
+
         if (isset($map['clusterId'])) {
             $model->clusterId = $map['clusterId'];
         }

@@ -14,6 +14,9 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\AddMemoriesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\AddMemoriesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ChangeResourceGroupRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ChangeResourceGroupResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CountAlertHistoriesByFieldsRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CountAlertHistoriesByFieldsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CountAlertHistoriesByFieldsShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateAddonReleaseRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateAddonReleaseResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateAggTaskGroupRequest;
@@ -183,6 +186,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteUmodelRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteUmodelResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteWorkspaceRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteWorkspaceResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeMetricDataForAlertPreviewRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeMetricDataForAlertPreviewResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeMetricMetaListRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeMetricMetaListResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeMetricMetaListShrinkRequest;
@@ -296,6 +301,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\GetRumSymbolFilesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetRumSymbolFilesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetRumSymbolicStackRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetRumSymbolicStackResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetServiceDictionaryRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetServiceDictionaryResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetServiceObservabilityRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetServiceObservabilityResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetServiceRecordRequest;
@@ -331,6 +338,10 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertEventIntegrationPoliciesRespo
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertHistoriesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertHistoriesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertHistoriesShrinkRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertMetricGroupsRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertMetricGroupsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertMetricsRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertMetricsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertNotifyTemplatesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertNotifyTemplatesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertNotifyTemplatesShrinkRequest;
@@ -340,6 +351,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertRobotsShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertWebhooksRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertWebhooksResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertWebhooksShrinkRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListArtifactsRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListArtifactsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListBizTracesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListBizTracesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListContactGroupsRequest;
@@ -420,6 +433,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListServicesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListServicesShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListServiceTaskRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListServiceTaskResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListSubscriptionAndNotifyStrategiesRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListSubscriptionAndNotifyStrategiesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListSubscriptionsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListSubscriptionsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListTagResourcesRequest;
@@ -537,6 +552,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateSubscriptionRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateSubscriptionResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateTransformerRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateTransformerResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateTransformerSortIdRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateTransformerSortIdResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateUmodelRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateUmodelResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpsertUmodelCommonSchemaRefRequest;
@@ -943,6 +960,141 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->changeResourceGroupWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Counts the number of alert history records grouped by field values.
+     *
+     * @param tmpReq - CountAlertHistoriesByFieldsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CountAlertHistoriesByFieldsResponse
+     *
+     * @param CountAlertHistoriesByFieldsRequest $tmpReq
+     * @param string[]                           $headers
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return CountAlertHistoriesByFieldsResponse
+     */
+    public function countAlertHistoriesByFieldsWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CountAlertHistoriesByFieldsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->fieldList) {
+            $request->fieldListShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->fieldList, 'fieldList', 'json');
+        }
+
+        if (null !== $tmpReq->labelFilter) {
+            $request->labelFilterShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->labelFilter, 'labelFilter', 'json');
+        }
+
+        if (null !== $tmpReq->notificationFilter) {
+            $request->notificationFilterShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->notificationFilter, 'notificationFilter', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->alertRuleId) {
+            @$query['alertRuleId'] = $request->alertRuleId;
+        }
+
+        if (null !== $request->bizSource) {
+            @$query['bizSource'] = $request->bizSource;
+        }
+
+        if (null !== $request->displayNameKeyWord) {
+            @$query['displayNameKeyWord'] = $request->displayNameKeyWord;
+        }
+
+        if (null !== $request->fieldListShrink) {
+            @$query['fieldList'] = $request->fieldListShrink;
+        }
+
+        if (null !== $request->instanceKey) {
+            @$query['instanceKey'] = $request->instanceKey;
+        }
+
+        if (null !== $request->labelFilterShrink) {
+            @$query['labelFilter'] = $request->labelFilterShrink;
+        }
+
+        if (null !== $request->latestLevel) {
+            @$query['latestLevel'] = $request->latestLevel;
+        }
+
+        if (null !== $request->maxLevel) {
+            @$query['maxLevel'] = $request->maxLevel;
+        }
+
+        if (null !== $request->notificationFilterShrink) {
+            @$query['notificationFilter'] = $request->notificationFilterShrink;
+        }
+
+        if (null !== $request->observeResourceGlobalScope) {
+            @$query['observeResourceGlobalScope'] = $request->observeResourceGlobalScope;
+        }
+
+        if (null !== $request->observeResourceInstanceId) {
+            @$query['observeResourceInstanceId'] = $request->observeResourceInstanceId;
+        }
+
+        if (null !== $request->observeResourceType) {
+            @$query['observeResourceType'] = $request->observeResourceType;
+        }
+
+        if (null !== $request->startTimeFrom) {
+            @$query['startTimeFrom'] = $request->startTimeFrom;
+        }
+
+        if (null !== $request->startTimeTo) {
+            @$query['startTimeTo'] = $request->startTimeTo;
+        }
+
+        if (null !== $request->status) {
+            @$query['status'] = $request->status;
+        }
+
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CountAlertHistoriesByFields',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertHistories/countByFields',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CountAlertHistoriesByFieldsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Counts the number of alert history records grouped by field values.
+     *
+     * @param request - CountAlertHistoriesByFieldsRequest
+     *
+     * @returns CountAlertHistoriesByFieldsResponse
+     *
+     * @param CountAlertHistoriesByFieldsRequest $request
+     *
+     * @return CountAlertHistoriesByFieldsResponse
+     */
+    public function countAlertHistoriesByFields($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->countAlertHistoriesByFieldsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -2574,6 +2726,10 @@ class Cms extends OpenApiClient
             @$body['apiVersion'] = $request->apiVersion;
         }
 
+        if (null !== $request->dryRun) {
+            @$body['dryRun'] = $request->dryRun;
+        }
+
         if (null !== $request->entityGroup) {
             @$body['entityGroup'] = $request->entityGroup;
         }
@@ -4064,7 +4220,7 @@ class Cms extends OpenApiClient
      * Deletes addon release information.
      *
      * @remarks
-     * 请先通过 ListIntegrationPolicies 查询已存在的接入策略，取得 `policyId`；再使用 ListAddonReleases 查询该策略下的组件接入记录，取得 `addonReleaseName`，最后调用本接口删除对应记录。尚无接入策略时，可先使用 CreateIntegrationPolicy 创建。
+     * First, call ListIntegrationPolicies to query existing integration policies and obtain the `policyId`. Then, call ListAddonReleases to query the component integration records under the policy and obtain the `addonReleaseName`. Finally, call this operation to delete the corresponding record. If no integration policy exists, call CreateIntegrationPolicy to create one first.
      *
      * @param request - DeleteAddonReleaseRequest
      * @param headers - map
@@ -4085,6 +4241,10 @@ class Cms extends OpenApiClient
         $query = [];
         if (null !== $request->addonName) {
             @$query['addonName'] = $request->addonName;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['dryRun'] = $request->dryRun;
         }
 
         if (null !== $request->force) {
@@ -4118,7 +4278,7 @@ class Cms extends OpenApiClient
      * Deletes addon release information.
      *
      * @remarks
-     * 请先通过 ListIntegrationPolicies 查询已存在的接入策略，取得 `policyId`；再使用 ListAddonReleases 查询该策略下的组件接入记录，取得 `addonReleaseName`，最后调用本接口删除对应记录。尚无接入策略时，可先使用 CreateIntegrationPolicy 创建。
+     * First, call ListIntegrationPolicies to query existing integration policies and obtain the `policyId`. Then, call ListAddonReleases to query the component integration records under the policy and obtain the `addonReleaseName`. Finally, call this operation to delete the corresponding record. If no integration policy exists, call CreateIntegrationPolicy to create one first.
      *
      * @param request - DeleteAddonReleaseRequest
      *
@@ -6987,6 +7147,123 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Previews the monitoring metrics data within a specified time range.
+     *
+     * @param request - DescribeMetricDataForAlertPreviewRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeMetricDataForAlertPreviewResponse
+     *
+     * @param DescribeMetricDataForAlertPreviewRequest $request
+     * @param string[]                                 $headers
+     * @param RuntimeOptions                           $runtime
+     *
+     * @return DescribeMetricDataForAlertPreviewResponse
+     */
+    public function describeMetricDataForAlertPreviewWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->comparator) {
+            @$query['comparator'] = $request->comparator;
+        }
+
+        if (null !== $request->conditionConfig) {
+            @$query['conditionConfig'] = $request->conditionConfig;
+        }
+
+        if (null !== $request->datasource) {
+            @$query['datasource'] = $request->datasource;
+        }
+
+        if (null !== $request->datasourceConfig) {
+            @$query['datasourceConfig'] = $request->datasourceConfig;
+        }
+
+        if (null !== $request->direction) {
+            @$query['direction'] = $request->direction;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['endTime'] = $request->endTime;
+        }
+
+        if (null !== $request->forecastHorizonSecs) {
+            @$query['forecastHorizonSecs'] = $request->forecastHorizonSecs;
+        }
+
+        if (null !== $request->limit) {
+            @$query['limit'] = $request->limit;
+        }
+
+        if (null !== $request->previewAction) {
+            @$query['previewAction'] = $request->previewAction;
+        }
+
+        if (null !== $request->query) {
+            @$query['query'] = $request->query;
+        }
+
+        if (null !== $request->queryConfig) {
+            @$query['queryConfig'] = $request->queryConfig;
+        }
+
+        if (null !== $request->queryIndex) {
+            @$query['queryIndex'] = $request->queryIndex;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['startTime'] = $request->startTime;
+        }
+
+        if (null !== $request->threshold) {
+            @$query['threshold'] = $request->threshold;
+        }
+
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeMetricDataForAlertPreview',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/metric/preview/list',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeMetricDataForAlertPreviewResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Previews the monitoring metrics data within a specified time range.
+     *
+     * @param request - DescribeMetricDataForAlertPreviewRequest
+     *
+     * @returns DescribeMetricDataForAlertPreviewResponse
+     *
+     * @param DescribeMetricDataForAlertPreviewRequest $request
+     *
+     * @return DescribeMetricDataForAlertPreviewResponse
+     */
+    public function describeMetricDataForAlertPreview($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->describeMetricDataForAlertPreviewWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Queries metadata.
      *
      * @remarks
@@ -7549,7 +7826,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Starts the integration.
+     * Starts an integration.
      *
      * @remarks
      * Starts an integration based on the specified ID.
@@ -7595,7 +7872,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Starts the integration.
+     * Starts an integration.
      *
      * @remarks
      * Starts an integration based on the specified ID.
@@ -9587,7 +9864,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries Access Center policy information.
+     * Queries access center policy information.
      *
      * @param request - GetIntegrationPolicyRequest
      * @param headers - map
@@ -9624,7 +9901,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries Access Center policy information.
+     * Queries access center policy information.
      *
      * @param request - GetIntegrationPolicyRequest
      *
@@ -10206,7 +10483,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Retrieves the notification policy.
+     * Retrieves a notification policy.
      *
      * @param request - GetNotifyStrategyRequest
      * @param headers - map
@@ -10249,7 +10526,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Retrieves the notification policy.
+     * Retrieves a notification policy.
      *
      * @param request - GetNotifyStrategyRequest
      *
@@ -10913,6 +11190,75 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->getServiceWithOptions($workspace, $serviceId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the application monitoring dictionary in a specified workspace and returns the text corresponding to exception, SQL, or API codes by application.
+     *
+     * @param request - GetServiceDictionaryRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetServiceDictionaryResponse
+     *
+     * @param string                      $workspace
+     * @param string                      $type
+     * @param GetServiceDictionaryRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return GetServiceDictionaryResponse
+     */
+    public function getServiceDictionaryWithOptions($workspace, $type, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->metaKeys) {
+            @$body['metaKeys'] = $request->metaKeys;
+        }
+
+        if (null !== $request->metaType) {
+            @$body['metaType'] = $request->metaType;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetServiceDictionary',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspace/' . Url::percentEncode($workspace) . '/service-dictionary/' . Url::percentEncode($type) . '',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetServiceDictionaryResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the application monitoring dictionary in a specified workspace and returns the text corresponding to exception, SQL, or API codes by application.
+     *
+     * @param request - GetServiceDictionaryRequest
+     *
+     * @returns GetServiceDictionaryResponse
+     *
+     * @param string                      $workspace
+     * @param string                      $type
+     * @param GetServiceDictionaryRequest $request
+     *
+     * @return GetServiceDictionaryResponse
+     */
+    public function getServiceDictionary($workspace, $type, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getServiceDictionaryWithOptions($workspace, $type, $request, $headers, $runtime);
     }
 
     /**
@@ -12125,6 +12471,172 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Queries the alert metric groups of CloudMonitor 2.0.
+     *
+     * @param request - ListAlertMetricGroupsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAlertMetricGroupsResponse
+     *
+     * @param ListAlertMetricGroupsRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return ListAlertMetricGroupsResponse
+     */
+    public function listAlertMetricGroupsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->alertMetricGroupId) {
+            @$query['alertMetricGroupId'] = $request->alertMetricGroupId;
+        }
+
+        if (null !== $request->alertMetricGroupIdPrefix) {
+            @$query['alertMetricGroupIdPrefix'] = $request->alertMetricGroupIdPrefix;
+        }
+
+        if (null !== $request->datasourceType) {
+            @$query['datasourceType'] = $request->datasourceType;
+        }
+
+        if (null !== $request->includeDetails) {
+            @$query['includeDetails'] = $request->includeDetails;
+        }
+
+        if (null !== $request->lang) {
+            @$query['lang'] = $request->lang;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAlertMetricGroups',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertMetricGroups',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAlertMetricGroupsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the alert metric groups of CloudMonitor 2.0.
+     *
+     * @param request - ListAlertMetricGroupsRequest
+     *
+     * @returns ListAlertMetricGroupsResponse
+     *
+     * @param ListAlertMetricGroupsRequest $request
+     *
+     * @return ListAlertMetricGroupsResponse
+     */
+    public function listAlertMetricGroups($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listAlertMetricGroupsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the alert metrics for CloudMonitor 2.0.
+     *
+     * @param request - ListAlertMetricsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAlertMetricsResponse
+     *
+     * @param ListAlertMetricsRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return ListAlertMetricsResponse
+     */
+    public function listAlertMetricsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->alertMetricId) {
+            @$query['alertMetricId'] = $request->alertMetricId;
+        }
+
+        if (null !== $request->group) {
+            @$query['group'] = $request->group;
+        }
+
+        if (null !== $request->includeDetails) {
+            @$query['includeDetails'] = $request->includeDetails;
+        }
+
+        if (null !== $request->lang) {
+            @$query['lang'] = $request->lang;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAlertMetrics',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertMetrics',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAlertMetricsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the alert metrics for CloudMonitor 2.0.
+     *
+     * @param request - ListAlertMetricsRequest
+     *
+     * @returns ListAlertMetricsResponse
+     *
+     * @param ListAlertMetricsRequest $request
+     *
+     * @return ListAlertMetricsResponse
+     */
+    public function listAlertMetrics($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listAlertMetricsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Queries notification templates.
      *
      * @param tmpReq - ListAlertNotifyTemplatesRequest
@@ -12389,6 +12901,77 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->listAlertWebhooksWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Lists the artifacts of a specified digital worker.
+     *
+     * @param request - ListArtifactsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListArtifactsResponse
+     *
+     * @param string               $name
+     * @param ListArtifactsRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return ListArtifactsResponse
+     */
+    public function listArtifactsWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->artifactPath) {
+            @$query['artifactPath'] = $request->artifactPath;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListArtifacts',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digitalEmployee/' . Url::percentEncode($name) . '/artifacts',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListArtifactsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the artifacts of a specified digital worker.
+     *
+     * @param request - ListArtifactsRequest
+     *
+     * @returns ListArtifactsResponse
+     *
+     * @param string               $name
+     * @param ListArtifactsRequest $request
+     *
+     * @return ListArtifactsResponse
+     */
+    public function listArtifacts($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listArtifactsWithOptions($name, $request, $headers, $runtime);
     }
 
     /**
@@ -13038,7 +13621,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Lists skill versions.
+     * Lists the skill versions.
      *
      * @remarks
      * Lists historical skill versions.
@@ -13079,7 +13662,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Lists skill versions.
+     * Lists the skill versions.
      *
      * @remarks
      * Lists historical skill versions.
@@ -15382,6 +15965,87 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Queries the subscription and notification policies in a specified workspace by using paging.
+     *
+     * @param request - ListSubscriptionAndNotifyStrategiesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSubscriptionAndNotifyStrategiesResponse
+     *
+     * @param ListSubscriptionAndNotifyStrategiesRequest $request
+     * @param string[]                                   $headers
+     * @param RuntimeOptions                             $runtime
+     *
+     * @return ListSubscriptionAndNotifyStrategiesResponse
+     */
+    public function listSubscriptionAndNotifyStrategiesWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->name) {
+            @$query['name'] = $request->name;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->orderBy) {
+            @$query['orderBy'] = $request->orderBy;
+        }
+
+        if (null !== $request->orderDesc) {
+            @$query['orderDesc'] = $request->orderDesc;
+        }
+
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSubscriptionAndNotifyStrategies',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/eventbase/strategy/subscription-and-notify/listV2',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSubscriptionAndNotifyStrategiesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the subscription and notification policies in a specified workspace by using paging.
+     *
+     * @param request - ListSubscriptionAndNotifyStrategiesRequest
+     *
+     * @returns ListSubscriptionAndNotifyStrategiesResponse
+     *
+     * @param ListSubscriptionAndNotifyStrategiesRequest $request
+     *
+     * @return ListSubscriptionAndNotifyStrategiesResponse
+     */
+    public function listSubscriptionAndNotifyStrategies($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listSubscriptionAndNotifyStrategiesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Queries subscriptions.
      *
      * @param request - ListSubscriptionsRequest
@@ -15816,7 +16480,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+     * Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
      *
      * @remarks
      * Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
@@ -15880,7 +16544,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+     * Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
      *
      * @remarks
      * Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
@@ -17599,7 +18263,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Updates the integration.
+     * Updates an integration.
      *
      * @remarks
      * Updates the integration configuration.
@@ -17646,7 +18310,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Updates the integration.
+     * Updates an integration.
      *
      * @remarks
      * Updates the integration configuration.
@@ -19954,6 +20618,73 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->updateTransformerWithOptions($transformerId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Adjusts the execution order of event processing flows.
+     *
+     * @param request - UpdateTransformerSortIdRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateTransformerSortIdResponse
+     *
+     * @param string                         $transformerId
+     * @param UpdateTransformerSortIdRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return UpdateTransformerSortIdResponse
+     */
+    public function updateTransformerSortIdWithOptions($transformerId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->sortId) {
+            @$query['sortId'] = $request->sortId;
+        }
+
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateTransformerSortId',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/transformers/' . Url::percentEncode($transformerId) . '/updateSortId',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateTransformerSortIdResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Adjusts the execution order of event processing flows.
+     *
+     * @param request - UpdateTransformerSortIdRequest
+     *
+     * @returns UpdateTransformerSortIdResponse
+     *
+     * @param string                         $transformerId
+     * @param UpdateTransformerSortIdRequest $request
+     *
+     * @return UpdateTransformerSortIdResponse
+     */
+    public function updateTransformerSortId($transformerId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateTransformerSortIdWithOptions($transformerId, $request, $headers, $runtime);
     }
 
     /**

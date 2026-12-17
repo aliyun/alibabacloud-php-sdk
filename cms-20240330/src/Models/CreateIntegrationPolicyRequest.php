@@ -16,6 +16,11 @@ class CreateIntegrationPolicyRequest extends Model
     public $apiVersion;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var entityGroup
      */
     public $entityGroup;
@@ -46,6 +51,7 @@ class CreateIntegrationPolicyRequest extends Model
     public $workspace;
     protected $_name = [
         'apiVersion' => 'apiVersion',
+        'dryRun' => 'dryRun',
         'entityGroup' => 'entityGroup',
         'policyName' => 'policyName',
         'policyType' => 'policyType',
@@ -70,6 +76,10 @@ class CreateIntegrationPolicyRequest extends Model
         $res = [];
         if (null !== $this->apiVersion) {
             $res['apiVersion'] = $this->apiVersion;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['dryRun'] = $this->dryRun;
         }
 
         if (null !== $this->entityGroup) {
@@ -116,6 +126,10 @@ class CreateIntegrationPolicyRequest extends Model
         $model = new self();
         if (isset($map['apiVersion'])) {
             $model->apiVersion = $map['apiVersion'];
+        }
+
+        if (isset($map['dryRun'])) {
+            $model->dryRun = $map['dryRun'];
         }
 
         if (isset($map['entityGroup'])) {

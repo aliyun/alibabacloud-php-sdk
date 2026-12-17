@@ -16,6 +16,11 @@ class DeleteAddonReleaseRequest extends Model
     /**
      * @var bool
      */
+    public $dryRun;
+
+    /**
+     * @var bool
+     */
     public $force;
 
     /**
@@ -24,6 +29,7 @@ class DeleteAddonReleaseRequest extends Model
     public $releaseName;
     protected $_name = [
         'addonName' => 'addonName',
+        'dryRun' => 'dryRun',
         'force' => 'force',
         'releaseName' => 'releaseName',
     ];
@@ -38,6 +44,10 @@ class DeleteAddonReleaseRequest extends Model
         $res = [];
         if (null !== $this->addonName) {
             $res['addonName'] = $this->addonName;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['dryRun'] = $this->dryRun;
         }
 
         if (null !== $this->force) {
@@ -61,6 +71,10 @@ class DeleteAddonReleaseRequest extends Model
         $model = new self();
         if (isset($map['addonName'])) {
             $model->addonName = $map['addonName'];
+        }
+
+        if (isset($map['dryRun'])) {
+            $model->dryRun = $map['dryRun'];
         }
 
         if (isset($map['force'])) {
