@@ -613,24 +613,12 @@ class WebsiteBuild extends OpenApiClient
             @$query['DistinctField'] = $request->distinctField;
         }
 
-        if (null !== $request->filtersShrink) {
-            @$query['Filters'] = $request->filtersShrink;
-        }
-
-        if (null !== $request->groupByShrink) {
-            @$query['GroupBy'] = $request->groupByShrink;
-        }
-
         if (null !== $request->includeDeleted) {
             @$query['IncludeDeleted'] = $request->includeDeleted;
         }
 
         if (null !== $request->limit) {
             @$query['Limit'] = $request->limit;
-        }
-
-        if (null !== $request->metricsShrink) {
-            @$query['Metrics'] = $request->metricsShrink;
         }
 
         if (null !== $request->mode) {
@@ -641,8 +629,22 @@ class WebsiteBuild extends OpenApiClient
             @$query['Table'] = $request->table;
         }
 
+        $body = [];
+        if (null !== $request->filtersShrink) {
+            @$body['Filters'] = $request->filtersShrink;
+        }
+
+        if (null !== $request->groupByShrink) {
+            @$body['GroupBy'] = $request->groupByShrink;
+        }
+
+        if (null !== $request->metricsShrink) {
+            @$body['Metrics'] = $request->metricsShrink;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
             'action' => 'AggregateAppDatabaseRecords',
@@ -1010,32 +1012,34 @@ class WebsiteBuild extends OpenApiClient
             @$query['BizId'] = $request->bizId;
         }
 
-        if (null !== $request->expectedRevisionsShrink) {
-            @$query['ExpectedRevisions'] = $request->expectedRevisionsShrink;
-        }
-
-        if (null !== $request->filtersShrink) {
-            @$query['Filters'] = $request->filtersShrink;
-        }
-
-        if (null !== $request->idsShrink) {
-            @$query['Ids'] = $request->idsShrink;
-        }
-
         if (null !== $request->limit) {
             @$query['Limit'] = $request->limit;
-        }
-
-        if (null !== $request->patchShrink) {
-            @$query['Patch'] = $request->patchShrink;
         }
 
         if (null !== $request->table) {
             @$query['Table'] = $request->table;
         }
 
+        $body = [];
+        if (null !== $request->expectedRevisionsShrink) {
+            @$body['ExpectedRevisions'] = $request->expectedRevisionsShrink;
+        }
+
+        if (null !== $request->filtersShrink) {
+            @$body['Filters'] = $request->filtersShrink;
+        }
+
+        if (null !== $request->idsShrink) {
+            @$body['Ids'] = $request->idsShrink;
+        }
+
+        if (null !== $request->patchShrink) {
+            @$body['Patch'] = $request->patchShrink;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
             'action' => 'BatchUpdateAppDatabaseRecords',
@@ -1109,16 +1113,18 @@ class WebsiteBuild extends OpenApiClient
             @$query['OnExisting'] = $request->onExisting;
         }
 
-        if (null !== $request->recordsShrink) {
-            @$query['Records'] = $request->recordsShrink;
-        }
-
         if (null !== $request->table) {
             @$query['Table'] = $request->table;
         }
 
+        $body = [];
+        if (null !== $request->recordsShrink) {
+            @$body['Records'] = $request->recordsShrink;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
             'action' => 'BatchUpsertAppDatabaseRecords',
@@ -2124,16 +2130,18 @@ class WebsiteBuild extends OpenApiClient
             @$query['ClientToken'] = $request->clientToken;
         }
 
-        if (null !== $request->recordShrink) {
-            @$query['Record'] = $request->recordShrink;
-        }
-
         if (null !== $request->table) {
             @$query['Table'] = $request->table;
         }
 
+        $body = [];
+        if (null !== $request->recordShrink) {
+            @$body['Record'] = $request->recordShrink;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
             'action' => 'CreateAppDatabaseRecord',
@@ -3277,7 +3285,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Soft deletes a site content record.
+     * Soft deletes site content records.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3332,7 +3340,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Soft deletes a site content record.
+     * Soft deletes site content records.
      *
      * @param request - DeleteAppDatabaseRecordRequest
      *
@@ -4538,7 +4546,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     * Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.
      *
      * @param request - GenerateAppInstanceShareUrlForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4581,7 +4589,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+     * Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.
      *
      * @param request - GenerateAppInstanceShareUrlForPartnerRequest
      *
@@ -4962,10 +4970,6 @@ class WebsiteBuild extends OpenApiClient
             @$query['Id'] = $request->id;
         }
 
-        if (null !== $request->includeShrink) {
-            @$query['Include'] = $request->includeShrink;
-        }
-
         if (null !== $request->includeDeleted) {
             @$query['IncludeDeleted'] = $request->includeDeleted;
         }
@@ -4974,16 +4978,22 @@ class WebsiteBuild extends OpenApiClient
             @$query['IncludeDeletedChildren'] = $request->includeDeletedChildren;
         }
 
-        if (null !== $request->lookupKeyShrink) {
-            @$query['LookupKey'] = $request->lookupKeyShrink;
-        }
-
         if (null !== $request->table) {
             @$query['Table'] = $request->table;
         }
 
+        $body = [];
+        if (null !== $request->includeShrink) {
+            @$body['Include'] = $request->includeShrink;
+        }
+
+        if (null !== $request->lookupKeyShrink) {
+            @$body['LookupKey'] = $request->lookupKeyShrink;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
             'action' => 'GetAppDatabaseRecord',
@@ -11199,18 +11209,6 @@ class WebsiteBuild extends OpenApiClient
             @$query['BizId'] = $request->bizId;
         }
 
-        if (null !== $request->cursorShrink) {
-            @$query['Cursor'] = $request->cursorShrink;
-        }
-
-        if (null !== $request->filtersShrink) {
-            @$query['Filters'] = $request->filtersShrink;
-        }
-
-        if (null !== $request->includeShrink) {
-            @$query['Include'] = $request->includeShrink;
-        }
-
         if (null !== $request->includeDeleted) {
             @$query['IncludeDeleted'] = $request->includeDeleted;
         }
@@ -11221,10 +11219,6 @@ class WebsiteBuild extends OpenApiClient
 
         if (null !== $request->needTotal) {
             @$query['NeedTotal'] = $request->needTotal;
-        }
-
-        if (null !== $request->orderByShrink) {
-            @$query['OrderBy'] = $request->orderByShrink;
         }
 
         if (null !== $request->page) {
@@ -11239,16 +11233,34 @@ class WebsiteBuild extends OpenApiClient
             @$query['PaginationMode'] = $request->paginationMode;
         }
 
-        if (null !== $request->selectShrink) {
-            @$query['Select'] = $request->selectShrink;
-        }
-
         if (null !== $request->table) {
             @$query['Table'] = $request->table;
         }
 
+        $body = [];
+        if (null !== $request->cursorShrink) {
+            @$body['Cursor'] = $request->cursorShrink;
+        }
+
+        if (null !== $request->filtersShrink) {
+            @$body['Filters'] = $request->filtersShrink;
+        }
+
+        if (null !== $request->includeShrink) {
+            @$body['Include'] = $request->includeShrink;
+        }
+
+        if (null !== $request->orderByShrink) {
+            @$body['OrderBy'] = $request->orderByShrink;
+        }
+
+        if (null !== $request->selectShrink) {
+            @$body['Select'] = $request->selectShrink;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
             'action' => 'QueryAppDatabaseRecords',
@@ -13702,7 +13714,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Atomically saves a site product, its category associations, and SKUs.
+     * Atomically saves products, category associations, and SKUs for a site.
      *
      * @param tmpReq - SaveAppProductAtomicRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13736,10 +13748,6 @@ class WebsiteBuild extends OpenApiClient
             @$query['BizId'] = $request->bizId;
         }
 
-        if (null !== $request->categoryIdsShrink) {
-            @$query['CategoryIds'] = $request->categoryIdsShrink;
-        }
-
         if (null !== $request->clientToken) {
             @$query['ClientToken'] = $request->clientToken;
         }
@@ -13752,24 +13760,30 @@ class WebsiteBuild extends OpenApiClient
             @$query['ExternalSyncKey'] = $request->externalSyncKey;
         }
 
-        if (null !== $request->productShrink) {
-            @$query['Product'] = $request->productShrink;
-        }
-
         if (null !== $request->productId) {
             @$query['ProductId'] = $request->productId;
-        }
-
-        if (null !== $request->skusShrink) {
-            @$query['Skus'] = $request->skusShrink;
         }
 
         if (null !== $request->syncMode) {
             @$query['SyncMode'] = $request->syncMode;
         }
 
+        $body = [];
+        if (null !== $request->categoryIdsShrink) {
+            @$body['CategoryIds'] = $request->categoryIdsShrink;
+        }
+
+        if (null !== $request->productShrink) {
+            @$body['Product'] = $request->productShrink;
+        }
+
+        if (null !== $request->skusShrink) {
+            @$body['Skus'] = $request->skusShrink;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
             'action' => 'SaveAppProductAtomic',
@@ -13787,7 +13801,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Atomically saves a site product, its category associations, and SKUs.
+     * Atomically saves products, category associations, and SKUs for a site.
      *
      * @param request - SaveAppProductAtomicRequest
      *
@@ -15094,7 +15108,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Updates a site content record.
+     * Updates site content.
      *
      * @param tmpReq - UpdateAppDatabaseRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15128,16 +15142,18 @@ class WebsiteBuild extends OpenApiClient
             @$query['Id'] = $request->id;
         }
 
-        if (null !== $request->patchShrink) {
-            @$query['Patch'] = $request->patchShrink;
-        }
-
         if (null !== $request->table) {
             @$query['Table'] = $request->table;
         }
 
+        $body = [];
+        if (null !== $request->patchShrink) {
+            @$body['Patch'] = $request->patchShrink;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
             'action' => 'UpdateAppDatabaseRecord',
@@ -15155,7 +15171,7 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Updates a site content record.
+     * Updates site content.
      *
      * @param request - UpdateAppDatabaseRecordRequest
      *
