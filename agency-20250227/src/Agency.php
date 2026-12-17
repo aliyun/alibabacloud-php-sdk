@@ -17,11 +17,22 @@ use AlibabaCloud\SDK\Agency\V20250227\Models\GetBillDetailFileListRequest;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetBillDetailFileListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetCommissionDetailFileListRequest;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetCommissionDetailFileListResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerBasicDetailRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerBasicDetailResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerInvitationListRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerInvitationListResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerListRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerListResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerListShrinkRequest;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerOrderListRequest;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerOrderListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerOrderListShrinkRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerReportListRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\GetCustomerReportListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetIntlCommissionDetailFileListRequest;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetIntlCommissionDetailFileListResponse;
+use AlibabaCloud\SDK\Agency\V20250227\Models\GetReleasedCustomerListRequest;
+use AlibabaCloud\SDK\Agency\V20250227\Models\GetReleasedCustomerListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetRenewalRateListRequest;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetRenewalRateListResponse;
 use AlibabaCloud\SDK\Agency\V20250227\Models\GetSubPartnerListRequest;
@@ -604,6 +615,271 @@ class Agency extends OpenApiClient
     }
 
     /**
+     * Queries the basic details of a customer (basic information block).
+     *
+     * @param request - GetCustomerBasicDetailRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetCustomerBasicDetailResponse
+     *
+     * @param GetCustomerBasicDetailRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return GetCustomerBasicDetailResponse
+     */
+    public function getCustomerBasicDetailWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->businessRelationType) {
+            @$query['BusinessRelationType'] = $request->businessRelationType;
+        }
+
+        if (null !== $request->customerPk) {
+            @$query['CustomerPk'] = $request->customerPk;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetCustomerBasicDetail',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetCustomerBasicDetailResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the basic details of a customer (basic information block).
+     *
+     * @param request - GetCustomerBasicDetailRequest
+     *
+     * @returns GetCustomerBasicDetailResponse
+     *
+     * @param GetCustomerBasicDetailRequest $request
+     *
+     * @return GetCustomerBasicDetailResponse
+     */
+    public function getCustomerBasicDetail($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getCustomerBasicDetailWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the customer invitations for a registration record.
+     *
+     * @param request - GetCustomerInvitationListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetCustomerInvitationListResponse
+     *
+     * @param GetCustomerInvitationListRequest $request
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return GetCustomerInvitationListResponse
+     */
+    public function getCustomerInvitationListWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->recordId) {
+            @$query['RecordId'] = $request->recordId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetCustomerInvitationList',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetCustomerInvitationListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the customer invitations for a registration record.
+     *
+     * @param request - GetCustomerInvitationListRequest
+     *
+     * @returns GetCustomerInvitationListResponse
+     *
+     * @param GetCustomerInvitationListRequest $request
+     *
+     * @return GetCustomerInvitationListResponse
+     */
+    public function getCustomerInvitationList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getCustomerInvitationListWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs a paging query to retrieve the customers associated with a partner.
+     *
+     * @param tmpReq - GetCustomerListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetCustomerListResponse
+     *
+     * @param GetCustomerListRequest $tmpReq
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetCustomerListResponse
+     */
+    public function getCustomerListWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new GetCustomerListShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->globalConsumptionTag) {
+            $request->globalConsumptionTagShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->globalConsumptionTag, 'GlobalConsumptionTag', 'json');
+        }
+
+        if (null !== $tmpReq->maasConsumptionTag) {
+            $request->maasConsumptionTagShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->maasConsumptionTag, 'MaasConsumptionTag', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->businessRelationType) {
+            @$query['BusinessRelationType'] = $request->businessRelationType;
+        }
+
+        if (null !== $request->cashBalanceMax) {
+            @$query['CashBalanceMax'] = $request->cashBalanceMax;
+        }
+
+        if (null !== $request->cashBalanceMin) {
+            @$query['CashBalanceMin'] = $request->cashBalanceMin;
+        }
+
+        if (null !== $request->customerAccount) {
+            @$query['CustomerAccount'] = $request->customerAccount;
+        }
+
+        if (null !== $request->customerClassification) {
+            @$query['CustomerClassification'] = $request->customerClassification;
+        }
+
+        if (null !== $request->customerPk) {
+            @$query['CustomerPk'] = $request->customerPk;
+        }
+
+        if (null !== $request->customerRebateType) {
+            @$query['CustomerRebateType'] = $request->customerRebateType;
+        }
+
+        if (null !== $request->globalConsumptionTagShrink) {
+            @$query['GlobalConsumptionTag'] = $request->globalConsumptionTagShrink;
+        }
+
+        if (null !== $request->isNewCustomer) {
+            @$query['IsNewCustomer'] = $request->isNewCustomer;
+        }
+
+        if (null !== $request->maasConsumptionTagShrink) {
+            @$query['MaasConsumptionTag'] = $request->maasConsumptionTagShrink;
+        }
+
+        if (null !== $request->maasLibraryType) {
+            @$query['MaasLibraryType'] = $request->maasLibraryType;
+        }
+
+        if (null !== $request->pageNum) {
+            @$query['PageNum'] = $request->pageNum;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->paymentNotificationStatus) {
+            @$query['PaymentNotificationStatus'] = $request->paymentNotificationStatus;
+        }
+
+        if (null !== $request->pendingInvoiceAmountMax) {
+            @$query['PendingInvoiceAmountMax'] = $request->pendingInvoiceAmountMax;
+        }
+
+        if (null !== $request->pendingInvoiceAmountMin) {
+            @$query['PendingInvoiceAmountMin'] = $request->pendingInvoiceAmountMin;
+        }
+
+        if (null !== $request->planReleaseDateEnd) {
+            @$query['PlanReleaseDateEnd'] = $request->planReleaseDateEnd;
+        }
+
+        if (null !== $request->planReleaseDateStart) {
+            @$query['PlanReleaseDateStart'] = $request->planReleaseDateStart;
+        }
+
+        if (null !== $request->planReleaseReason) {
+            @$query['PlanReleaseReason'] = $request->planReleaseReason;
+        }
+
+        if (null !== $request->realName) {
+            @$query['RealName'] = $request->realName;
+        }
+
+        if (null !== $request->reportType) {
+            @$query['ReportType'] = $request->reportType;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetCustomerList',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetCustomerListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query to retrieve the customers associated with a partner.
+     *
+     * @param request - GetCustomerListRequest
+     *
+     * @returns GetCustomerListResponse
+     *
+     * @param GetCustomerListRequest $request
+     *
+     * @return GetCustomerListResponse
+     */
+    public function getCustomerList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getCustomerListWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries partner customer acquisition orders.
      *
      * @param tmpReq - GetCustomerOrderListRequest
@@ -739,6 +1015,119 @@ class Agency extends OpenApiClient
     }
 
     /**
+     * Queries a list of customer registration records by using paging.
+     *
+     * @param request - GetCustomerReportListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetCustomerReportListResponse
+     *
+     * @param GetCustomerReportListRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return GetCustomerReportListResponse
+     */
+    public function getCustomerReportListWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->applyType) {
+            @$query['ApplyType'] = $request->applyType;
+        }
+
+        if (null !== $request->businessRelationType) {
+            @$query['BusinessRelationType'] = $request->businessRelationType;
+        }
+
+        if (null !== $request->customerAccount) {
+            @$query['CustomerAccount'] = $request->customerAccount;
+        }
+
+        if (null !== $request->customerPk) {
+            @$query['CustomerPk'] = $request->customerPk;
+        }
+
+        if (null !== $request->pageNum) {
+            @$query['PageNum'] = $request->pageNum;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->reportInvalidTimeEnd) {
+            @$query['ReportInvalidTimeEnd'] = $request->reportInvalidTimeEnd;
+        }
+
+        if (null !== $request->reportInvalidTimeStart) {
+            @$query['ReportInvalidTimeStart'] = $request->reportInvalidTimeStart;
+        }
+
+        if (null !== $request->reportName) {
+            @$query['ReportName'] = $request->reportName;
+        }
+
+        if (null !== $request->reportStatus) {
+            @$query['ReportStatus'] = $request->reportStatus;
+        }
+
+        if (null !== $request->reportTimeEnd) {
+            @$query['ReportTimeEnd'] = $request->reportTimeEnd;
+        }
+
+        if (null !== $request->reportTimeStart) {
+            @$query['ReportTimeStart'] = $request->reportTimeStart;
+        }
+
+        if (null !== $request->sceneType) {
+            @$query['SceneType'] = $request->sceneType;
+        }
+
+        if (null !== $request->submittedByAccount) {
+            @$query['SubmittedByAccount'] = $request->submittedByAccount;
+        }
+
+        if (null !== $request->submittedByName) {
+            @$query['SubmittedByName'] = $request->submittedByName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetCustomerReportList',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetCustomerReportListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries a list of customer registration records by using paging.
+     *
+     * @param request - GetCustomerReportListRequest
+     *
+     * @returns GetCustomerReportListResponse
+     *
+     * @param GetCustomerReportListRequest $request
+     *
+     * @return GetCustomerReportListResponse
+     */
+    public function getCustomerReportList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getCustomerReportListWithOptions($request, $runtime);
+    }
+
+    /**
      * Downloads the commission details of international partners.
      *
      * @remarks
@@ -825,6 +1214,127 @@ class Agency extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getIntlCommissionDetailFileListWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs a paging query to retrieve the list of released customers for a partner.
+     *
+     * @param request - GetReleasedCustomerListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetReleasedCustomerListResponse
+     *
+     * @param GetReleasedCustomerListRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return GetReleasedCustomerListResponse
+     */
+    public function getReleasedCustomerListWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->actualReleaseDateEnd) {
+            @$query['ActualReleaseDateEnd'] = $request->actualReleaseDateEnd;
+        }
+
+        if (null !== $request->actualReleaseDateStart) {
+            @$query['ActualReleaseDateStart'] = $request->actualReleaseDateStart;
+        }
+
+        if (null !== $request->actualReleaseReason) {
+            @$query['ActualReleaseReason'] = $request->actualReleaseReason;
+        }
+
+        if (null !== $request->businessRelationType) {
+            @$query['BusinessRelationType'] = $request->businessRelationType;
+        }
+
+        if (null !== $request->cashBalanceMax) {
+            @$query['CashBalanceMax'] = $request->cashBalanceMax;
+        }
+
+        if (null !== $request->cashBalanceMin) {
+            @$query['CashBalanceMin'] = $request->cashBalanceMin;
+        }
+
+        if (null !== $request->customerAccount) {
+            @$query['CustomerAccount'] = $request->customerAccount;
+        }
+
+        if (null !== $request->customerClassification) {
+            @$query['CustomerClassification'] = $request->customerClassification;
+        }
+
+        if (null !== $request->customerPk) {
+            @$query['CustomerPk'] = $request->customerPk;
+        }
+
+        if (null !== $request->customerRebateType) {
+            @$query['CustomerRebateType'] = $request->customerRebateType;
+        }
+
+        if (null !== $request->pageNum) {
+            @$query['PageNum'] = $request->pageNum;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->paymentNotificationStatus) {
+            @$query['PaymentNotificationStatus'] = $request->paymentNotificationStatus;
+        }
+
+        if (null !== $request->pendingInvoiceAmountMax) {
+            @$query['PendingInvoiceAmountMax'] = $request->pendingInvoiceAmountMax;
+        }
+
+        if (null !== $request->pendingInvoiceAmountMin) {
+            @$query['PendingInvoiceAmountMin'] = $request->pendingInvoiceAmountMin;
+        }
+
+        if (null !== $request->realName) {
+            @$query['RealName'] = $request->realName;
+        }
+
+        if (null !== $request->reportType) {
+            @$query['ReportType'] = $request->reportType;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetReleasedCustomerList',
+            'version' => '2025-02-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetReleasedCustomerListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query to retrieve the list of released customers for a partner.
+     *
+     * @param request - GetReleasedCustomerListRequest
+     *
+     * @returns GetReleasedCustomerListResponse
+     *
+     * @param GetReleasedCustomerListRequest $request
+     *
+     * @return GetReleasedCustomerListResponse
+     */
+    public function getReleasedCustomerList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getReleasedCustomerListWithOptions($request, $runtime);
     }
 
     /**
