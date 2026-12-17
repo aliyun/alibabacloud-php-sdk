@@ -11,8 +11,20 @@ class results extends Model
     /**
      * @var string
      */
+    public $lastFrameUrl;
+
+    /**
+     * @var string
+     */
+    public $outputFormat;
+
+    /**
+     * @var string
+     */
     public $url;
     protected $_name = [
+        'lastFrameUrl' => 'lastFrameUrl',
+        'outputFormat' => 'outputFormat',
         'url' => 'url',
     ];
 
@@ -24,6 +36,14 @@ class results extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->lastFrameUrl) {
+            $res['lastFrameUrl'] = $this->lastFrameUrl;
+        }
+
+        if (null !== $this->outputFormat) {
+            $res['outputFormat'] = $this->outputFormat;
+        }
+
         if (null !== $this->url) {
             $res['url'] = $this->url;
         }
@@ -39,6 +59,14 @@ class results extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['lastFrameUrl'])) {
+            $model->lastFrameUrl = $map['lastFrameUrl'];
+        }
+
+        if (isset($map['outputFormat'])) {
+            $model->outputFormat = $map['outputFormat'];
+        }
+
         if (isset($map['url'])) {
             $model->url = $map['url'];
         }
