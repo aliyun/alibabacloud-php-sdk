@@ -76,6 +76,11 @@ class audioStream extends Model
     /**
      * @var string
      */
+    public $profile;
+
+    /**
+     * @var string
+     */
     public $sampleFmt;
 
     /**
@@ -106,6 +111,7 @@ class audioStream extends Model
         'index' => 'Index',
         'lang' => 'Lang',
         'numFrames' => 'NumFrames',
+        'profile' => 'Profile',
         'sampleFmt' => 'SampleFmt',
         'samplerate' => 'Samplerate',
         'startTime' => 'StartTime',
@@ -170,6 +176,10 @@ class audioStream extends Model
 
         if (null !== $this->numFrames) {
             $res['NumFrames'] = $this->numFrames;
+        }
+
+        if (null !== $this->profile) {
+            $res['Profile'] = $this->profile;
         }
 
         if (null !== $this->sampleFmt) {
@@ -249,6 +259,10 @@ class audioStream extends Model
 
         if (isset($map['NumFrames'])) {
             $model->numFrames = $map['NumFrames'];
+        }
+
+        if (isset($map['Profile'])) {
+            $model->profile = $map['Profile'];
         }
 
         if (isset($map['SampleFmt'])) {
