@@ -28,17 +28,26 @@ class modelConfig extends Model
      * @var serverRunConfig
      */
     public $serverRunConfig;
+
+    /**
+     * @var mixed[]
+     */
+    public $serverRunConfigMap;
     protected $_name = [
         'modelAccessMethod' => 'ModelAccessMethod',
         'modelId' => 'ModelId',
         'servedModelName' => 'ServedModelName',
         'serverRunConfig' => 'ServerRunConfig',
+        'serverRunConfigMap' => 'ServerRunConfigMap',
     ];
 
     public function validate()
     {
         if (null !== $this->serverRunConfig) {
             $this->serverRunConfig->validate();
+        }
+        if (\is_array($this->serverRunConfigMap)) {
+            Model::validateArray($this->serverRunConfigMap);
         }
         parent::validate();
     }
@@ -60,6 +69,15 @@ class modelConfig extends Model
 
         if (null !== $this->serverRunConfig) {
             $res['ServerRunConfig'] = null !== $this->serverRunConfig ? $this->serverRunConfig->toArray($noStream) : $this->serverRunConfig;
+        }
+
+        if (null !== $this->serverRunConfigMap) {
+            if (\is_array($this->serverRunConfigMap)) {
+                $res['ServerRunConfigMap'] = [];
+                foreach ($this->serverRunConfigMap as $key1 => $value1) {
+                    $res['ServerRunConfigMap'][$key1] = $value1;
+                }
+            }
         }
 
         return $res;
@@ -87,6 +105,15 @@ class modelConfig extends Model
 
         if (isset($map['ServerRunConfig'])) {
             $model->serverRunConfig = serverRunConfig::fromMap($map['ServerRunConfig']);
+        }
+
+        if (isset($map['ServerRunConfigMap'])) {
+            if (!empty($map['ServerRunConfigMap'])) {
+                $model->serverRunConfigMap = [];
+                foreach ($map['ServerRunConfigMap'] as $key1 => $value1) {
+                    $model->serverRunConfigMap[$key1] = $value1;
+                }
+            }
         }
 
         return $model;

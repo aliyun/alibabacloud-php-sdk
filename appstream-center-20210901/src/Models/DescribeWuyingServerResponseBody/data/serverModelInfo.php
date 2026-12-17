@@ -54,6 +54,11 @@ class serverModelInfo extends Model
     public $outputModalities;
 
     /**
+     * @var mixed[]
+     */
+    public $runConfig;
+
+    /**
      * @var string
      */
     public $servedModelName;
@@ -67,6 +72,7 @@ class serverModelInfo extends Model
         'modelName' => 'ModelName',
         'modelServiceInferenceStatus' => 'ModelServiceInferenceStatus',
         'outputModalities' => 'OutputModalities',
+        'runConfig' => 'RunConfig',
         'servedModelName' => 'ServedModelName',
     ];
 
@@ -77,6 +83,9 @@ class serverModelInfo extends Model
         }
         if (\is_array($this->outputModalities)) {
             Model::validateArray($this->outputModalities);
+        }
+        if (\is_array($this->runConfig)) {
+            Model::validateArray($this->runConfig);
         }
         parent::validate();
     }
@@ -130,6 +139,15 @@ class serverModelInfo extends Model
                 foreach ($this->outputModalities as $item1) {
                     $res['OutputModalities'][$n1] = $item1;
                     ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->runConfig) {
+            if (\is_array($this->runConfig)) {
+                $res['RunConfig'] = [];
+                foreach ($this->runConfig as $key1 => $value1) {
+                    $res['RunConfig'][$key1] = $value1;
                 }
             }
         }
@@ -195,6 +213,15 @@ class serverModelInfo extends Model
                 foreach ($map['OutputModalities'] as $item1) {
                     $model->outputModalities[$n1] = $item1;
                     ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['RunConfig'])) {
+            if (!empty($map['RunConfig'])) {
+                $model->runConfig = [];
+                foreach ($map['RunConfig'] as $key1 => $value1) {
+                    $model->runConfig[$key1] = $value1;
                 }
             }
         }

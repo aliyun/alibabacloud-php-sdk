@@ -11,8 +11,14 @@ class DeleteWuyingServerRequest extends Model
     /**
      * @var string
      */
+    public $productType;
+
+    /**
+     * @var string
+     */
     public $wuyingServerId;
     protected $_name = [
+        'productType' => 'ProductType',
         'wuyingServerId' => 'WuyingServerId',
     ];
 
@@ -24,6 +30,10 @@ class DeleteWuyingServerRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->productType) {
+            $res['ProductType'] = $this->productType;
+        }
+
         if (null !== $this->wuyingServerId) {
             $res['WuyingServerId'] = $this->wuyingServerId;
         }
@@ -39,6 +49,10 @@ class DeleteWuyingServerRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ProductType'])) {
+            $model->productType = $map['ProductType'];
+        }
+
         if (isset($map['WuyingServerId'])) {
             $model->wuyingServerId = $map['WuyingServerId'];
         }

@@ -19,6 +19,11 @@ class wuyingServerModelMetaInfo extends Model
     public $description;
 
     /**
+     * @var mixed[]
+     */
+    public $displayProperties;
+
+    /**
      * @var float
      */
     public $firstTokenLatencySeconds;
@@ -92,9 +97,20 @@ class wuyingServerModelMetaInfo extends Model
      * @var int
      */
     public $recommendedMaxNumSeqs;
+
+    /**
+     * @var mixed[]
+     */
+    public $runConfigDefaults;
+
+    /**
+     * @var mixed[][]
+     */
+    public $runConfigOptions;
     protected $_name = [
         'defaultInferenceEngine' => 'DefaultInferenceEngine',
         'description' => 'Description',
+        'displayProperties' => 'DisplayProperties',
         'firstTokenLatencySeconds' => 'FirstTokenLatencySeconds',
         'imageId' => 'ImageId',
         'inputModalities' => 'InputModalities',
@@ -110,15 +126,26 @@ class wuyingServerModelMetaInfo extends Model
         'outputModalities' => 'OutputModalities',
         'recommended' => 'Recommended',
         'recommendedMaxNumSeqs' => 'RecommendedMaxNumSeqs',
+        'runConfigDefaults' => 'RunConfigDefaults',
+        'runConfigOptions' => 'RunConfigOptions',
     ];
 
     public function validate()
     {
+        if (\is_array($this->displayProperties)) {
+            Model::validateArray($this->displayProperties);
+        }
         if (\is_array($this->inputModalities)) {
             Model::validateArray($this->inputModalities);
         }
         if (\is_array($this->outputModalities)) {
             Model::validateArray($this->outputModalities);
+        }
+        if (\is_array($this->runConfigDefaults)) {
+            Model::validateArray($this->runConfigDefaults);
+        }
+        if (\is_array($this->runConfigOptions)) {
+            Model::validateArray($this->runConfigOptions);
         }
         parent::validate();
     }
@@ -132,6 +159,15 @@ class wuyingServerModelMetaInfo extends Model
 
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->displayProperties) {
+            if (\is_array($this->displayProperties)) {
+                $res['DisplayProperties'] = [];
+                foreach ($this->displayProperties as $key1 => $value1) {
+                    $res['DisplayProperties'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->firstTokenLatencySeconds) {
@@ -208,6 +244,31 @@ class wuyingServerModelMetaInfo extends Model
             $res['RecommendedMaxNumSeqs'] = $this->recommendedMaxNumSeqs;
         }
 
+        if (null !== $this->runConfigDefaults) {
+            if (\is_array($this->runConfigDefaults)) {
+                $res['RunConfigDefaults'] = [];
+                foreach ($this->runConfigDefaults as $key1 => $value1) {
+                    $res['RunConfigDefaults'][$key1] = $value1;
+                }
+            }
+        }
+
+        if (null !== $this->runConfigOptions) {
+            if (\is_array($this->runConfigOptions)) {
+                $res['RunConfigOptions'] = [];
+                foreach ($this->runConfigOptions as $key1 => $value1) {
+                    if (\is_array($value1)) {
+                        $res['RunConfigOptions'][$key1] = [];
+                        $n2 = 0;
+                        foreach ($value1 as $item2) {
+                            $res['RunConfigOptions'][$key1][$n2] = $item2;
+                            ++$n2;
+                        }
+                    }
+                }
+            }
+        }
+
         return $res;
     }
 
@@ -225,6 +286,15 @@ class wuyingServerModelMetaInfo extends Model
 
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['DisplayProperties'])) {
+            if (!empty($map['DisplayProperties'])) {
+                $model->displayProperties = [];
+                foreach ($map['DisplayProperties'] as $key1 => $value1) {
+                    $model->displayProperties[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['FirstTokenLatencySeconds'])) {
@@ -299,6 +369,31 @@ class wuyingServerModelMetaInfo extends Model
 
         if (isset($map['RecommendedMaxNumSeqs'])) {
             $model->recommendedMaxNumSeqs = $map['RecommendedMaxNumSeqs'];
+        }
+
+        if (isset($map['RunConfigDefaults'])) {
+            if (!empty($map['RunConfigDefaults'])) {
+                $model->runConfigDefaults = [];
+                foreach ($map['RunConfigDefaults'] as $key1 => $value1) {
+                    $model->runConfigDefaults[$key1] = $value1;
+                }
+            }
+        }
+
+        if (isset($map['RunConfigOptions'])) {
+            if (!empty($map['RunConfigOptions'])) {
+                $model->runConfigOptions = [];
+                foreach ($map['RunConfigOptions'] as $key1 => $value1) {
+                    if (!empty($value1)) {
+                        $model->runConfigOptions[$key1] = [];
+                        $n2 = 0;
+                        foreach ($value1 as $item2) {
+                            $model->runConfigOptions[$key1][$n2] = $item2;
+                            ++$n2;
+                        }
+                    }
+                }
+            }
         }
 
         return $model;
