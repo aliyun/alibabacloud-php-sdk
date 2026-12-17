@@ -7,6 +7,8 @@ namespace AlibabaCloud\SDK\Pvtz\V20180101;
 use AlibabaCloud\Dara\Models\RuntimeOptions;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\AddCustomLineRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\AddCustomLineResponse;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\AddInboundEndpointRequest;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\AddInboundEndpointResponse;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\AddResolverEndpointRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\AddResolverEndpointResponse;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\AddResolverRuleRequest;
@@ -27,6 +29,8 @@ use AlibabaCloud\SDK\Pvtz\V20180101\Models\CheckZoneNameRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\CheckZoneNameResponse;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\DeleteCustomLineRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\DeleteCustomLineResponse;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\DeleteInboundEndpointRequest;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\DeleteInboundEndpointResponse;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\DeleteResolverEndpointRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\DeleteResolverEndpointResponse;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\DeleteResolverRuleRequest;
@@ -43,6 +47,10 @@ use AlibabaCloud\SDK\Pvtz\V20180101\Models\DescribeCustomLineInfoRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\DescribeCustomLineInfoResponse;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\DescribeCustomLinesRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\DescribeCustomLinesResponse;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\DescribeInboundEndpointRequest;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\DescribeInboundEndpointResponse;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\DescribeInboundEndpointsRequest;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\DescribeInboundEndpointsResponse;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\DescribeIntranetUserCanAnalysisVpcsRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\DescribeIntranetUserCanAnalysisVpcsResponse;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\DescribePvtzStatisticsGlobalOverviewRequest;
@@ -105,6 +113,11 @@ use AlibabaCloud\SDK\Pvtz\V20180101\Models\UntagResourcesRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\UntagResourcesResponse;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdateCustomLineRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdateCustomLineResponse;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdateInboundEndpointRequest;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdateInboundEndpointResponse;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdatePvtzGlobalAlertRequest;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdatePvtzGlobalAlertResponse;
+use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdatePvtzGlobalAlertShrinkRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdateRecordRemarkRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdateRecordRemarkResponse;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdateResolverEndpointRequest;
@@ -119,6 +132,7 @@ use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdateZoneRecordWeightRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdateZoneRecordWeightResponse;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdateZoneRemarkRequest;
 use AlibabaCloud\SDK\Pvtz\V20180101\Models\UpdateZoneRemarkResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -129,23 +143,10 @@ class Pvtz extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
-        $this->_endpointRule = 'regional';
-        $this->_endpointMap = [
-            'ap-northeast-1' => 'pvtz.aliyuncs.com',
-            'cn-hangzhou' => 'pvtz.aliyuncs.com',
-            'cn-qingdao' => 'pvtz.aliyuncs.com',
-            'cn-zhangjiakou' => 'pvtz.aliyuncs.com',
-            'eu-west-1' => 'pvtz.aliyuncs.com',
-            'us-east-1' => 'pvtz.aliyuncs.com',
-            'us-west-1' => 'pvtz.aliyuncs.com',
-            'ap-south-1' => 'pvtz.aliyuncs.com',
-            'me-east-1' => 'pvtz.aliyuncs.com',
-            'cn-beijing-finance-1' => 'pvtz.aliyuncs.com',
-            'cn-hangzhou-finance' => 'pvtz.aliyuncs.com',
-            'cn-north-2-gov-1' => 'pvtz.aliyuncs.com',
-            'cn-shanghai-finance-1' => 'pvtz.aliyuncs.com',
-            'cn-shenzhen-finance-1' => 'pvtz.aliyuncs.com',
-        ];
+        $this->_productId = 'pvtz';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
+        $this->_endpointRule = 'central';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('pvtz', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
     }
@@ -248,7 +249,98 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call this operation to add an endpoint.
+     * Creates an inbound endpoint.
+     *
+     * @remarks
+     * Creates an inbound endpoint for PrivateZone.
+     *
+     * @param request - AddInboundEndpointRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AddInboundEndpointResponse
+     *
+     * @param AddInboundEndpointRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return AddInboundEndpointResponse
+     */
+    public function addInboundEndpointWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->ipConfig) {
+            @$query['IpConfig'] = $request->ipConfig;
+        }
+
+        if (null !== $request->lang) {
+            @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->securityGroupId) {
+            @$query['SecurityGroupId'] = $request->securityGroupId;
+        }
+
+        if (null !== $request->specVersion) {
+            @$query['SpecVersion'] = $request->specVersion;
+        }
+
+        if (null !== $request->vpcId) {
+            @$query['VpcId'] = $request->vpcId;
+        }
+
+        if (null !== $request->vpcRegionId) {
+            @$query['VpcRegionId'] = $request->vpcRegionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'AddInboundEndpoint',
+            'version' => '2018-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return AddInboundEndpointResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an inbound endpoint.
+     *
+     * @remarks
+     * Creates an inbound endpoint for PrivateZone.
+     *
+     * @param request - AddInboundEndpointRequest
+     *
+     * @returns AddInboundEndpointResponse
+     *
+     * @param AddInboundEndpointRequest $request
+     *
+     * @return AddInboundEndpointResponse
+     */
+    public function addInboundEndpoint($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->addInboundEndpointWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates an outbound endpoint.
      *
      * @param request - AddResolverEndpointRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -307,7 +399,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call this operation to add an endpoint.
+     * Creates an outbound endpoint.
      *
      * @param request - AddResolverEndpointRequest
      *
@@ -325,10 +417,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Adds a forwarding rule.
+     * Creates a forwarding rule.
      *
      * @remarks
-     * If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.
+     * #### **Precautions**
+     * If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.
      *
      * @param request - AddResolverRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -395,10 +488,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Adds a forwarding rule.
+     * Creates a forwarding rule.
      *
      * @remarks
-     * If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.
+     * #### **Precautions**
+     * If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.
      *
      * @param request - AddResolverRuleRequest
      *
@@ -499,10 +593,10 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.
+     * Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.
      *
      * @remarks
-     * Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, [enable NSCD for your ECS instances](https://help.aliyun.com/document_detail/2592999.html).
+     * Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the lack of local cache.
      *
      * @param request - AddZoneRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -569,10 +663,10 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.
+     * Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.
      *
      * @remarks
-     * Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, [enable NSCD for your ECS instances](https://help.aliyun.com/document_detail/2592999.html).
+     * Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the lack of local cache.
      *
      * @param request - AddZoneRequest
      *
@@ -590,7 +684,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.
+     * Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.
      *
      * @param request - AddZoneRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -673,7 +767,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.
+     * Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.
      *
      * @param request - AddZoneRecordRequest
      *
@@ -691,11 +785,10 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).
+     * Associates a forwarding rule with a VPC.
      *
      * @remarks
-     * >Notice:
-     * This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.
+     * >Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
      *
      * @param request - BindResolverRuleVpcRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -742,11 +835,10 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).
+     * Associates a forwarding rule with a VPC.
      *
      * @remarks
-     * >Notice:
-     * This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.
+     * >Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
      *
      * @param request - BindResolverRuleVpcRequest
      *
@@ -764,12 +856,12 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.
+     * Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.
      *
      * @remarks
-     * ##### Notes
-     * We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.
-     * >Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.
+     * ##### Precautions:
+     * Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.
+     * >Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
      *
      * @param request - BindZoneVpcRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -824,12 +916,12 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.
+     * Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.
      *
      * @remarks
-     * ##### Notes
-     * We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.
-     * >Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.
+     * ##### Precautions:
+     * Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.
+     * >Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
      *
      * @param request - BindZoneVpcRequest
      *
@@ -847,10 +939,10 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Modify the location of a ZONE.
+     * Modifies the location zone of a zone.
      *
      * @remarks
-     * Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. <props="china">Starting October 30, 2025 (UTC+8)<props="intl">Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in DNS requests caused by the lack of a local cache.
+     * Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. [Enable NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the absence of a local cache.
      *
      * @param request - ChangeZoneDnsGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -897,10 +989,10 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Modify the location of a ZONE.
+     * Modifies the location zone of a zone.
      *
      * @remarks
-     * Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. <props="china">Starting October 30, 2025 (UTC+8)<props="intl">Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in DNS requests caused by the lack of a local cache.
+     * Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. [Enable NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the absence of a local cache.
      *
      * @param request - ChangeZoneDnsGroupRequest
      *
@@ -918,7 +1010,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call the CheckZoneName operation to check whether a zone name is available.
+     * Checks whether a zone name can be added based on rules.
      *
      * @param request - CheckZoneNameRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -965,7 +1057,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call the CheckZoneName operation to check whether a zone name is available.
+     * Checks whether a zone name can be added based on rules.
      *
      * @param request - CheckZoneNameRequest
      *
@@ -1044,7 +1136,78 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.
+     * Deletes an inbound endpoint.
+     *
+     * @remarks
+     * Deletes an inbound endpoint.
+     *
+     * @param request - DeleteInboundEndpointRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteInboundEndpointResponse
+     *
+     * @param DeleteInboundEndpointRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return DeleteInboundEndpointResponse
+     */
+    public function deleteInboundEndpointWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->endpointId) {
+            @$query['EndpointId'] = $request->endpointId;
+        }
+
+        if (null !== $request->lang) {
+            @$query['Lang'] = $request->lang;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteInboundEndpoint',
+            'version' => '2018-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteInboundEndpointResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes an inbound endpoint.
+     *
+     * @remarks
+     * Deletes an inbound endpoint.
+     *
+     * @param request - DeleteInboundEndpointRequest
+     *
+     * @returns DeleteInboundEndpointResponse
+     *
+     * @param DeleteInboundEndpointRequest $request
+     *
+     * @return DeleteInboundEndpointResponse
+     */
+    public function deleteInboundEndpoint($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteInboundEndpointWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes an endpoint based on the endpoint ID.
      *
      * @param request - DeleteResolverEndpointRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1087,7 +1250,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.
+     * Deletes an endpoint based on the endpoint ID.
      *
      * @param request - DeleteResolverEndpointRequest
      *
@@ -1166,7 +1329,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Deletes a cross-account authorization based on a specified account ID and authorization type.
+     * Deletes cross-account authorization based on the account ID and authorization type.
      *
      * @param request - DeleteUserVpcAuthorizationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1209,7 +1372,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Deletes a cross-account authorization based on a specified account ID and authorization type.
+     * Deletes cross-account authorization based on the account ID and authorization type.
      *
      * @param request - DeleteUserVpcAuthorizationRequest
      *
@@ -1227,11 +1390,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Deletes an idle zone (built-in authoritative domain name).
+     * Deletes an idle built-in authoritative zone.
      *
      * @remarks
-     * #### Notes
-     * You must dissociate a zone from its scope before you delete it.
+     * #### Precautions
+     * If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.
      *
      * @param request - DeleteZoneRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1282,11 +1445,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Deletes an idle zone (built-in authoritative domain name).
+     * Deletes an idle built-in authoritative zone.
      *
      * @remarks
-     * #### Notes
-     * You must dissociate a zone from its scope before you delete it.
+     * #### Precautions
+     * If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.
      *
      * @param request - DeleteZoneRequest
      *
@@ -1304,11 +1467,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * The DeleteZoneRecord operation deletes a DNS record by its ID.
+     * Deletes a DNS record based on the record ID.
      *
      * @remarks
-     * #### **Notes**
-     * This operation is irreversible. Deleted records cannot be recovered.
+     * #### **Precautions**
+     * Deleted records cannot be recovered. Proceed with caution.
      *
      * @param request - DeleteZoneRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1359,11 +1522,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * The DeleteZoneRecord operation deletes a DNS record by its ID.
+     * Deletes a DNS record based on the record ID.
      *
      * @remarks
-     * #### **Notes**
-     * This operation is irreversible. Deleted records cannot be recovered.
+     * #### **Precautions**
+     * Deleted records cannot be recovered. Proceed with caution.
      *
      * @param request - DeleteZoneRecordRequest
      *
@@ -1381,11 +1544,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.
+     * Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.
      *
      * @remarks
      * #### **Limits**
-     * You can query operation logs for a private zone generated within the last six months.
+     * The time limit for querying internal DNS operation logs is 6 months.
      *
      * @param request - DescribeChangeLogsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1456,11 +1619,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.
+     * Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.
      *
      * @remarks
      * #### **Limits**
-     * You can query operation logs for a private zone generated within the last six months.
+     * The time limit for querying internal DNS operation logs is 6 months.
      *
      * @param request - DescribeChangeLogsRequest
      *
@@ -1478,7 +1641,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a custom line.
+     * Queries the details of a custom line.
      *
      * @param request - DescribeCustomLineInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1521,7 +1684,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a custom line.
+     * Queries the details of a custom line.
      *
      * @param request - DescribeCustomLineInfoRequest
      *
@@ -1539,7 +1702,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Queries a list of custom lines.
+     * Queries the list of custom lines.
      *
      * @param request - DescribeCustomLinesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1586,7 +1749,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Queries a list of custom lines.
+     * Queries the list of custom lines.
      *
      * @param request - DescribeCustomLinesRequest
      *
@@ -1604,10 +1767,148 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of VPCs that a user can analyze.
+     * Retrieves the inbound endpoint.
      *
      * @remarks
-     * This operation is not recommended due to its low performance. To retrieve a list of zones, call the `DescribeZones` operation. To get details about a VPC in a specific zone, call `DescribeZoneInfo` and specify the `zoneId`.
+     * Retrieves the inbound endpoint.
+     *
+     * @param request - DescribeInboundEndpointRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeInboundEndpointResponse
+     *
+     * @param DescribeInboundEndpointRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return DescribeInboundEndpointResponse
+     */
+    public function describeInboundEndpointWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->endpointId) {
+            @$query['EndpointId'] = $request->endpointId;
+        }
+
+        if (null !== $request->lang) {
+            @$query['Lang'] = $request->lang;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeInboundEndpoint',
+            'version' => '2018-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeInboundEndpointResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the inbound endpoint.
+     *
+     * @remarks
+     * Retrieves the inbound endpoint.
+     *
+     * @param request - DescribeInboundEndpointRequest
+     *
+     * @returns DescribeInboundEndpointResponse
+     *
+     * @param DescribeInboundEndpointRequest $request
+     *
+     * @return DescribeInboundEndpointResponse
+     */
+    public function describeInboundEndpoint($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeInboundEndpointWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the list of inbound endpoints.
+     *
+     * @remarks
+     * Queries the list of inbound endpoints.
+     *
+     * @param request - DescribeInboundEndpointsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeInboundEndpointsResponse
+     *
+     * @param DescribeInboundEndpointsRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return DescribeInboundEndpointsResponse
+     */
+    public function describeInboundEndpointsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->lang) {
+            @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeInboundEndpoints',
+            'version' => '2018-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeInboundEndpointsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the list of inbound endpoints.
+     *
+     * @remarks
+     * Queries the list of inbound endpoints.
+     *
+     * @param request - DescribeInboundEndpointsRequest
+     *
+     * @returns DescribeInboundEndpointsResponse
+     *
+     * @param DescribeInboundEndpointsRequest $request
+     *
+     * @return DescribeInboundEndpointsResponse
+     */
+    public function describeInboundEndpoints($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeInboundEndpointsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves the list of VPCs that the user can analyze.
+     *
+     * @remarks
+     * This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.
      *
      * @param request - DescribeIntranetUserCanAnalysisVpcsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1670,10 +1971,10 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of VPCs that a user can analyze.
+     * Retrieves the list of VPCs that the user can analyze.
      *
      * @remarks
-     * This operation is not recommended due to its low performance. To retrieve a list of zones, call the `DescribeZones` operation. To get details about a VPC in a specific zone, call `DescribeZoneInfo` and specify the `zoneId`.
+     * This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.
      *
      * @param request - DescribeIntranetUserCanAnalysisVpcsRequest
      *
@@ -1691,11 +1992,12 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Retrieves global DNS resolution statistics for PrivateZone.
+     * Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.
      *
      * @remarks
-     * #### **Usage notes**
-     * This operation queries tag information only for zone resources.
+     * #### **Limits**
+     * - Currently, only label information of zone resources can be queried.
+     * - This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
      *
      * @param request - DescribePvtzStatisticsGlobalOverviewRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1742,11 +2044,12 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Retrieves global DNS resolution statistics for PrivateZone.
+     * Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.
      *
      * @remarks
-     * #### **Usage notes**
-     * This operation queries tag information only for zone resources.
+     * #### **Limits**
+     * - Currently, only label information of zone resources can be queried.
+     * - This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
      *
      * @param request - DescribePvtzStatisticsGlobalOverviewRequest
      *
@@ -1764,11 +2067,12 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * PrivateZone Resolution Trends.
+     * Queries the trends of PrivateZone resolution statistics.
      *
      * @remarks
      * #### **Limits**
-     * Currently, you can only query tags for availability zone resources.
+     * - Currently, only the tag information of zone resources can be queried.
+     * - This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.
      *
      * @param request - DescribePvtzStatisticsHistoryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1839,11 +2143,12 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * PrivateZone Resolution Trends.
+     * Queries the trends of PrivateZone resolution statistics.
      *
      * @remarks
      * #### **Limits**
-     * Currently, you can only query tags for availability zone resources.
+     * - Currently, only the tag information of zone resources can be queried.
+     * - This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.
      *
      * @param request - DescribePvtzStatisticsHistoryRequest
      *
@@ -1861,11 +2166,12 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * PrivateZone Resolution Statistics Summary.
+     * Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.
      *
      * @remarks
      * #### **Limits**
-     * You can only query tags for zone resources.
+     * - Currently, only label information of Zone resources can be queried.
+     * - This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or [submit a ticket](~~recent~~) to request whitelist access permissions.
      *
      * @param request - DescribePvtzStatisticsSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1960,11 +2266,12 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * PrivateZone Resolution Statistics Summary.
+     * Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.
      *
      * @remarks
      * #### **Limits**
-     * You can only query tags for zone resources.
+     * - Currently, only label information of Zone resources can be queried.
+     * - This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or [submit a ticket](~~recent~~) to request whitelist access permissions.
      *
      * @param request - DescribePvtzStatisticsSummaryRequest
      *
@@ -1982,10 +2289,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Provides an overview of resolution statistics for zones in PrivateZone.
+     * Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.
      *
      * @remarks
-     * This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.
+     * - This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.
+     * - This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
      *
      * @param request - DescribePvtzStatisticsZoneOverviewRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2044,10 +2352,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Provides an overview of resolution statistics for zones in PrivateZone.
+     * Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.
      *
      * @remarks
-     * This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.
+     * - This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.
+     * - This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
      *
      * @param request - DescribePvtzStatisticsZoneOverviewRequest
      *
@@ -2065,7 +2374,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.
+     * Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.
      *
      * @param request - DescribeRegionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2124,7 +2433,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.
+     * Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.
      *
      * @param request - DescribeRegionsRequest
      *
@@ -2142,7 +2451,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Queries details about the number of requests based on conditions such as a time range.
+     * Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.
      *
      * @param request - DescribeRequestGraphRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2209,7 +2518,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Queries details about the number of requests based on conditions such as a time range.
+     * Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.
      *
      * @param request - DescribeRequestGraphRequest
      *
@@ -2292,7 +2601,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.
+     * Retrieves the details of an endpoint based on the endpoint ID.
      *
      * @param request - DescribeResolverEndpointRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2335,7 +2644,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.
+     * Retrieves the details of an endpoint based on the endpoint ID.
      *
      * @param request - DescribeResolverEndpointRequest
      *
@@ -2353,7 +2662,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call DescribeResolverEndpoints to retrieve a list of endpoints.
+     * Queries a list of endpoints.
      *
      * @param request - DescribeResolverEndpointsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2412,7 +2721,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call DescribeResolverEndpoints to retrieve a list of endpoints.
+     * Queries a list of endpoints.
      *
      * @param request - DescribeResolverEndpointsRequest
      *
@@ -2430,7 +2739,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.
+     * Queries the details of a forwarding rule by forwarding rule ID.
      *
      * @param request - DescribeResolverRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2473,7 +2782,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.
+     * Queries the details of a forwarding rule by forwarding rule ID.
      *
      * @param request - DescribeResolverRuleRequest
      *
@@ -2491,7 +2800,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Describes one or more forwarding rules.
+     * Queries a list of forwarding rules.
      *
      * @param request - DescribeResolverRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2550,7 +2859,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Describes one or more forwarding rules.
+     * Queries a list of forwarding rules.
      *
      * @param request - DescribeResolverRulesRequest
      *
@@ -2824,7 +3133,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.
+     * Queries the cross-account authorizations.
      *
      * @param request - DescribeUserVpcAuthorizationsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2875,7 +3184,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.
+     * Queries the cross-account authorizations.
      *
      * @param request - DescribeUserVpcAuthorizationsRequest
      *
@@ -2893,7 +3202,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.
+     * Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.
      *
      * @param request - DescribeZoneInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2936,7 +3245,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.
+     * Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.
      *
      * @param request - DescribeZoneInfoRequest
      *
@@ -3011,7 +3320,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call DescribeZoneRecords to query DNS records for a zone.
+     * Queries the DNS records.
      *
      * @param request - DescribeZoneRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3078,7 +3387,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call DescribeZoneRecords to query DNS records for a zone.
+     * Queries the DNS records.
      *
      * @param request - DescribeZoneRecordsRequest
      *
@@ -3163,7 +3472,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call the DescribeZones operation to query a list of zones available to your account.
+     * Queries the zones of the current user.
      *
      * @param request - DescribeZonesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3242,7 +3551,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call the DescribeZones operation to query a list of zones available to your account.
+     * Queries the zones of the current user.
      *
      * @param request - DescribeZonesRequest
      *
@@ -3422,7 +3731,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Searches for custom access control lists (ACLs).
+     * Searches for custom lines.
      *
      * @param request - SearchCustomLinesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3497,7 +3806,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Searches for custom access control lists (ACLs).
+     * Searches for custom lines.
      *
      * @param request - SearchCustomLinesRequest
      *
@@ -3588,11 +3897,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Sets the weight enabling status.
+     * Sets the weight enablement status.
      *
      * @remarks
      * #### Precautions
-     * Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.
+     * You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.
      *
      * @param request - SetZoneLbaStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3659,11 +3968,11 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Sets the weight enabling status.
+     * Sets the weight enablement status.
      *
      * @remarks
      * #### Precautions
-     * Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.
+     * You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.
      *
      * @param request - SetZoneLbaStatusRequest
      *
@@ -3989,7 +4298,167 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.
+     * Modifies an inbound endpoint.
+     *
+     * @remarks
+     * #### **Precautions**
+     * Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.
+     *
+     * @param request - UpdateInboundEndpointRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateInboundEndpointResponse
+     *
+     * @param UpdateInboundEndpointRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return UpdateInboundEndpointResponse
+     */
+    public function updateInboundEndpointWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->endpointId) {
+            @$query['EndpointId'] = $request->endpointId;
+        }
+
+        if (null !== $request->ipConfig) {
+            @$query['IpConfig'] = $request->ipConfig;
+        }
+
+        if (null !== $request->lang) {
+            @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateInboundEndpoint',
+            'version' => '2018-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateInboundEndpointResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies an inbound endpoint.
+     *
+     * @remarks
+     * #### **Precautions**
+     * Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.
+     *
+     * @param request - UpdateInboundEndpointRequest
+     *
+     * @returns UpdateInboundEndpointResponse
+     *
+     * @param UpdateInboundEndpointRequest $request
+     *
+     * @return UpdateInboundEndpointResponse
+     */
+    public function updateInboundEndpoint($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateInboundEndpointWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the global alert configuration for private DNS resolution.
+     *
+     * @param tmpReq - UpdatePvtzGlobalAlertRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdatePvtzGlobalAlertResponse
+     *
+     * @param UpdatePvtzGlobalAlertRequest $tmpReq
+     * @param RuntimeOptions               $runtime
+     *
+     * @return UpdatePvtzGlobalAlertResponse
+     */
+    public function updatePvtzGlobalAlertWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new UpdatePvtzGlobalAlertShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->alertConfig) {
+            $request->alertConfigShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->alertConfig, 'AlertConfig', 'json');
+        }
+
+        if (null !== $tmpReq->alertGroup) {
+            $request->alertGroupShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->alertGroup, 'AlertGroup', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->acceptLanguage) {
+            @$query['AcceptLanguage'] = $request->acceptLanguage;
+        }
+
+        if (null !== $request->alertConfigShrink) {
+            @$query['AlertConfig'] = $request->alertConfigShrink;
+        }
+
+        if (null !== $request->alertGroupShrink) {
+            @$query['AlertGroup'] = $request->alertGroupShrink;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdatePvtzGlobalAlert',
+            'version' => '2018-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdatePvtzGlobalAlertResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the global alert configuration for private DNS resolution.
+     *
+     * @param request - UpdatePvtzGlobalAlertRequest
+     *
+     * @returns UpdatePvtzGlobalAlertResponse
+     *
+     * @param UpdatePvtzGlobalAlertRequest $request
+     *
+     * @return UpdatePvtzGlobalAlertResponse
+     */
+    public function updatePvtzGlobalAlert($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updatePvtzGlobalAlertWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the remark of a DNS record based on the DNS record ID.
      *
      * @param request - UpdateRecordRemarkRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4040,7 +4509,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.
+     * Updates the remark of a DNS record based on the DNS record ID.
      *
      * @param request - UpdateRecordRemarkRequest
      *
@@ -4204,7 +4673,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.
+     * Creates or updates a hostname synchronization task.
      *
      * @param request - UpdateSyncEcsHostTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4255,7 +4724,7 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.
+     * Creates or updates a hostname synchronization task.
      *
      * @param request - UpdateSyncEcsHostTaskRequest
      *
@@ -4378,10 +4847,10 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+     * Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
      *
      * @remarks
-     * Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+     * Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
      *
      * @param request - UpdateZoneRecordWeightRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4432,10 +4901,10 @@ class Pvtz extends OpenApiClient
     }
 
     /**
-     * Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+     * Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
      *
      * @remarks
-     * Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+     * Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
      *
      * @param request - UpdateZoneRecordWeightRequest
      *
