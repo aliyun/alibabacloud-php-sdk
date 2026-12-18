@@ -99,6 +99,8 @@ use AlibabaCloud\SDK\NAS\V20170626\Models\DeleteLDAPConfigRequest;
 use AlibabaCloud\SDK\NAS\V20170626\Models\DeleteLDAPConfigResponse;
 use AlibabaCloud\SDK\NAS\V20170626\Models\DeleteLifecyclePolicyRequest;
 use AlibabaCloud\SDK\NAS\V20170626\Models\DeleteLifecyclePolicyResponse;
+use AlibabaCloud\SDK\NAS\V20170626\Models\DeleteLifecycleRetrieveJobRequest;
+use AlibabaCloud\SDK\NAS\V20170626\Models\DeleteLifecycleRetrieveJobResponse;
 use AlibabaCloud\SDK\NAS\V20170626\Models\DeleteLogAnalysisRequest;
 use AlibabaCloud\SDK\NAS\V20170626\Models\DeleteLogAnalysisResponse;
 use AlibabaCloud\SDK\NAS\V20170626\Models\DeleteMountTargetRequest;
@@ -1260,7 +1262,7 @@ class NAS extends OpenApiClient
      * Cancels a data retrieval task that is in the active state.
      *
      * @remarks
-     * Only general-purpose NAS file systems support this feature.
+     * Only General-purpose NAS file systems support this feature.
      *
      * @param request - CancelLifecycleRetrieveJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1306,7 +1308,7 @@ class NAS extends OpenApiClient
      * Cancels a data retrieval task that is in the active state.
      *
      * @remarks
-     * Only general-purpose NAS file systems support this feature.
+     * Only General-purpose NAS file systems support this feature.
      *
      * @param request - CancelLifecycleRetrieveJobRequest
      *
@@ -4715,6 +4717,67 @@ class NAS extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteLifecyclePolicyWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes a data retrieval task.
+     *
+     * @param request - DeleteLifecycleRetrieveJobRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteLifecycleRetrieveJobResponse
+     *
+     * @param DeleteLifecycleRetrieveJobRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return DeleteLifecycleRetrieveJobResponse
+     */
+    public function deleteLifecycleRetrieveJobWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->fileSystemId) {
+            @$query['FileSystemId'] = $request->fileSystemId;
+        }
+
+        if (null !== $request->jobId) {
+            @$query['JobId'] = $request->jobId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteLifecycleRetrieveJob',
+            'version' => '2017-06-26',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteLifecycleRetrieveJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a data retrieval task.
+     *
+     * @param request - DeleteLifecycleRetrieveJobRequest
+     *
+     * @returns DeleteLifecycleRetrieveJobResponse
+     *
+     * @param DeleteLifecycleRetrieveJobRequest $request
+     *
+     * @return DeleteLifecycleRetrieveJobResponse
+     */
+    public function deleteLifecycleRetrieveJob($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteLifecycleRetrieveJobWithOptions($request, $runtime);
     }
 
     /**
@@ -8959,7 +9022,7 @@ class NAS extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of created data retrieval tasks.
+     * Queries a list of created data retrieval tasks.
      *
      * @remarks
      * Only General-purpose NAS file systems support this feature.
@@ -9017,7 +9080,7 @@ class NAS extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of created data retrieval tasks.
+     * Queries a list of created data retrieval tasks.
      *
      * @remarks
      * Only General-purpose NAS file systems support this feature.
@@ -11630,7 +11693,7 @@ class NAS extends OpenApiClient
     }
 
     /**
-     * Deletes the specified resource tags.
+     * Deletes the tags of a specified resource.
      *
      * @param request - UntagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11681,7 +11744,7 @@ class NAS extends OpenApiClient
     }
 
     /**
-     * Deletes the specified resource tags.
+     * Deletes the tags of a specified resource.
      *
      * @param request - UntagResourcesRequest
      *
