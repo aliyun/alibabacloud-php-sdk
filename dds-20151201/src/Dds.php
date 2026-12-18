@@ -357,6 +357,7 @@ class Dds extends OpenApiClient
             'cn-zhengzhou-nebula-1' => 'mongodb.aliyuncs.com',
             'eu-west-1-oxs' => 'mongodb.aliyuncs.com',
             'rus-west-1-pop' => 'mongodb.aliyuncs.com',
+            'cn-zhongwei' => 'mongodb.cn-zhongwei.aliyuncs.com',
             'cn-zhengzhou-jva' => 'mongodb.cn-zhengzhou-jva.aliyuncs.com',
             'cn-wuhan-lr' => 'mongodb.cn-wuhan-lr.aliyuncs.com',
             'cn-nanjing' => 'mongodb.cn-nanjing.aliyuncs.com',
@@ -364,8 +365,10 @@ class Dds extends OpenApiClient
             'cn-fuzhou' => 'mongodb.cn-fuzhou.aliyuncs.com',
             'ap-southeast-6' => 'mongodb.ap-southeast-6.aliyuncs.com',
             'ap-southeast-7' => 'mongodb.ap-southeast-7.aliyuncs.com',
+            'ap-southeast-8' => 'mongodb.ap-southeast-8.aliyuncs.com',
             'us-southeast-1' => 'mongodb.us-southeast-1.aliyuncs.com',
             'sa-east-1' => 'mongodb.sa-east-1.aliyuncs.com',
+            'eu-west-2' => 'mongodb.eu-west-2.aliyuncs.com',
             'na-south-1' => 'mongodb.na-south-1.aliyuncs.com',
             'me-central-1' => 'mongodb.me-central-1.aliyuncs.com',
             'cn-heyuan-acdr-1' => 'mongodb.cn-heyuan-acdr-1.aliyuncs.com',
@@ -1022,11 +1025,10 @@ class Dds extends OpenApiClient
      * Creates a database account for a specified ApsaraDB for MongoDB instance and grants one or more database role permissions to the account.
      *
      * @remarks
-     * - Supports **cloud disk** and **local disk** instances, and supports **replica set** and **sharded cluster** architectures.
-     * - Accounts use a non-persistent architecture, and account information is read from the instance in real time. During the transition period before an account is created, the account does not appear in the DescribeAccounts list. After the account is created, it directly appears in the Available state.
-     * - The combination of account name and database name (DBName) must be unique within the same instance. Creating a duplicate account is rejected.
-     * - The account name cannot use the system reserved name root (case-insensitive) or the reserved prefix __cloud.
-     * - The requirement for Roles depends on the instance architecture: it is **required** for replica set and sharded cluster ConfigServer (cs) accounts. It is **prohibited** for sharded cluster Shard direct connection (db) accounts (passing it returns InvalidRoles.NotSupported).
+     * - Supports **cloud disk** and **local disk** instances. Architecturally, it supports **replica set** and **sharded cluster** instances.
+     * - The combination of the account name and the database name (DBName) must be unique within the same instance. Attempts to create duplicate accounts are rejected.
+     * - The account name cannot be the system-reserved name `root` (case-insensitive) or start with the reserved prefix `__cloud`.
+     * - The requirement for the `Roles` parameter depends on the instance architecture: it is **required** for replica set instances and ConfigServer (cs) accounts of sharded cluster instances. It **must not be specified** for Shard direct connection (db) accounts of sharded cluster instances. If specified, the `InvalidRoles.NotSupported` error is returned.
      *
      * @param request - CreateAccountRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1108,11 +1110,10 @@ class Dds extends OpenApiClient
      * Creates a database account for a specified ApsaraDB for MongoDB instance and grants one or more database role permissions to the account.
      *
      * @remarks
-     * - Supports **cloud disk** and **local disk** instances, and supports **replica set** and **sharded cluster** architectures.
-     * - Accounts use a non-persistent architecture, and account information is read from the instance in real time. During the transition period before an account is created, the account does not appear in the DescribeAccounts list. After the account is created, it directly appears in the Available state.
-     * - The combination of account name and database name (DBName) must be unique within the same instance. Creating a duplicate account is rejected.
-     * - The account name cannot use the system reserved name root (case-insensitive) or the reserved prefix __cloud.
-     * - The requirement for Roles depends on the instance architecture: it is **required** for replica set and sharded cluster ConfigServer (cs) accounts. It is **prohibited** for sharded cluster Shard direct connection (db) accounts (passing it returns InvalidRoles.NotSupported).
+     * - Supports **cloud disk** and **local disk** instances. Architecturally, it supports **replica set** and **sharded cluster** instances.
+     * - The combination of the account name and the database name (DBName) must be unique within the same instance. Attempts to create duplicate accounts are rejected.
+     * - The account name cannot be the system-reserved name `root` (case-insensitive) or start with the reserved prefix `__cloud`.
+     * - The requirement for the `Roles` parameter depends on the instance architecture: it is **required** for replica set instances and ConfigServer (cs) accounts of sharded cluster instances. It **must not be specified** for Shard direct connection (db) accounts of sharded cluster instances. If specified, the `InvalidRoles.NotSupported` error is returned.
      *
      * @param request - CreateAccountRequest
      *
@@ -2523,7 +2524,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the defined roles, including role names and definition databases, on a specified ApsaraDB for MongoDB instance. This serves as a data source for role selection when creating accounts or modifying account permissions.
+     * Queries the defined roles (role names and definition databases) on a specified ApsaraDB for MongoDB instance as a data source for role selection when creating accounts or modifying account permissions.
+     *
+     * @remarks
+     * The control plane uses a short-lived cache. Repeated calls within a short period may not return real-time results.
      *
      * @param request - DescribeAccountRolesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2566,7 +2570,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the defined roles, including role names and definition databases, on a specified ApsaraDB for MongoDB instance. This serves as a data source for role selection when creating accounts or modifying account permissions.
+     * Queries the defined roles (role names and definition databases) on a specified ApsaraDB for MongoDB instance as a data source for role selection when creating accounts or modifying account permissions.
+     *
+     * @remarks
+     * The control plane uses a short-lived cache. Repeated calls within a short period may not return real-time results.
      *
      * @param request - DescribeAccountRolesRequest
      *
@@ -2584,11 +2591,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the accounts of a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, associated database, and assigned role permissions.
+     * Queries the list of accounts for a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, database, and role permissions.
      *
      * @remarks
-     * - Accounts use an architecture where information is not stored in a central database, and account information is read from the instance in real time. External accounts (not stored in the central database) are returned through direct connection queries to the instance and displayed in the same way as internal accounts. The response includes the system account `root`.
-     * - If `DBName` is specified, only the accounts under this database are returned (filtered by the database to which the account belongs).
+     * The control plane uses a short-lived cache, so repeated calls within a short period may not return real-time data.
      *
      * @param request - DescribeAccountsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2655,11 +2661,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the accounts of a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, associated database, and assigned role permissions.
+     * Queries the list of accounts for a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, database, and role permissions.
      *
      * @remarks
-     * - Accounts use an architecture where information is not stored in a central database, and account information is read from the instance in real time. External accounts (not stored in the central database) are returned through direct connection queries to the instance and displayed in the same way as internal accounts. The response includes the system account `root`.
-     * - If `DBName` is specified, only the accounts under this database are returned (filtered by the database to which the account belongs).
+     * The control plane uses a short-lived cache, so repeated calls within a short period may not return real-time data.
      *
      * @param request - DescribeAccountsRequest
      *
@@ -4743,7 +4748,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the information of ApsaraDB for MongoDB instances.
+     * Queries the details of an ApsaraDB for MongoDB instance.
      *
      * @param request - DescribeDBInstanceAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4814,7 +4819,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Queries the information of ApsaraDB for MongoDB instances.
+     * Queries the details of an ApsaraDB for MongoDB instance.
      *
      * @param request - DescribeDBInstanceAttributeRequest
      *
@@ -5736,10 +5741,8 @@ class Dds extends OpenApiClient
      * Queries the names of all existing databases on a specified ApsaraDB for MongoDB instance.
      *
      * @remarks
-     * - **Read-only API operation with synchronous responses** (not processed asynchronously).
-     * - The data source is a direct connection to the instance (`listDatabases`), and no metadata is persisted. The response includes the system databases `admin`, `local`, and `config`, which are returned as-is without filtering. The control plane uses a short-term cache, so repeated calls within a short period may not return real-time results.
-     * - Supports cloud disk and local disk instances.
-     * - If the `DBName` (the database to which the account belongs) field in the account creation form is implemented as a drop-down list, this API operation serves as the data source. The `local` database must be filtered out from the drop-down list because the backend prohibits creating accounts in the `local` database, whereas the `admin` database can be retained.
+     * - The control plane uses a short-term cache. Repeated calls within a short period may not return real-time results.
+     * - Cloud disk and local disk instances are supported.
      *
      * @param request - DescribeDatabasesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5781,10 +5784,8 @@ class Dds extends OpenApiClient
      * Queries the names of all existing databases on a specified ApsaraDB for MongoDB instance.
      *
      * @remarks
-     * - **Read-only API operation with synchronous responses** (not processed asynchronously).
-     * - The data source is a direct connection to the instance (`listDatabases`), and no metadata is persisted. The response includes the system databases `admin`, `local`, and `config`, which are returned as-is without filtering. The control plane uses a short-term cache, so repeated calls within a short period may not return real-time results.
-     * - Supports cloud disk and local disk instances.
-     * - If the `DBName` (the database to which the account belongs) field in the account creation form is implemented as a drop-down list, this API operation serves as the data source. The `local` database must be filtered out from the drop-down list because the backend prohibits creating accounts in the `local` database, whereas the `admin` database can be retained.
+     * - The control plane uses a short-term cache. Repeated calls within a short period may not return real-time results.
+     * - Cloud disk and local disk instances are supported.
      *
      * @param request - DescribeDatabasesRequest
      *
@@ -8983,11 +8984,6 @@ class Dds extends OpenApiClient
     /**
      * Modifies the description of an account in a specified ApsaraDB for MongoDB instance.
      *
-     * @remarks
-     * - **Asynchronous operation**: Returns `RequestId` to indicate that the request is accepted.
-     * - System account handling: The description of the `root` account can be modified (it is a database account, and the accounts table is updated, which is a standard online capability). The descriptions of system accounts with prefixes such as `__cloud` cannot be modified, and the `InvalidAccountName.Malformed` error is returned.
-     * - If the account does not exist or the `DBName` does not match, the `InvalidAccountName.NotFound` error is returned.
-     *
      * @param request - ModifyAccountDescriptionRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -9058,11 +9054,6 @@ class Dds extends OpenApiClient
 
     /**
      * Modifies the description of an account in a specified ApsaraDB for MongoDB instance.
-     *
-     * @remarks
-     * - **Asynchronous operation**: Returns `RequestId` to indicate that the request is accepted.
-     * - System account handling: The description of the `root` account can be modified (it is a database account, and the accounts table is updated, which is a standard online capability). The descriptions of system accounts with prefixes such as `__cloud` cannot be modified, and the `InvalidAccountName.Malformed` error is returned.
-     * - If the account does not exist or the `DBName` does not match, the `InvalidAccountName.NotFound` error is returned.
      *
      * @param request - ModifyAccountDescriptionRequest
      *
@@ -9690,7 +9681,7 @@ class Dds extends OpenApiClient
      * Modifies the backup policy of a MongoDB instance.
      *
      * @remarks
-     * Cross-region backup is applicable only to replica set and sharded cluster instances that use cloud disks.
+     * Cross-region backup is supported only for replica set and sharded cluster instances that use cloud disks.
      *
      * @param request - ModifyBackupPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9828,7 +9819,7 @@ class Dds extends OpenApiClient
      * Modifies the backup policy of a MongoDB instance.
      *
      * @remarks
-     * Cross-region backup is applicable only to replica set and sharded cluster instances that use cloud disks.
+     * Cross-region backup is supported only for replica set and sharded cluster instances that use cloud disks.
      *
      * @param request - ModifyBackupPolicyRequest
      *
@@ -11535,11 +11526,11 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.
+     * Modifies the specifications and storage capacity of nodes in an ApsaraDB for MongoDB sharded cluster instance.
      *
      * @remarks
-     * Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
-     * > This operation is applicable only to sharded cluster instances.
+     * Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+     * > This operation applies only to sharded cluster instances.
      *
      * @param request - ModifyNodeSpecRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11666,11 +11657,11 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.
+     * Modifies the specifications and storage capacity of nodes in an ApsaraDB for MongoDB sharded cluster instance.
      *
      * @remarks
-     * Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
-     * > This operation is applicable only to sharded cluster instances.
+     * Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+     * > This operation applies only to sharded cluster instances.
      *
      * @param request - ModifyNodeSpecRequest
      *
@@ -12015,10 +12006,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies the ECS security group bound to an ApsaraDB for MongoDB instance.
+     * Modifies the ECS security groups associated with a MongoDB instance.
      *
      * @remarks
-     * > For a sharded cluster instance, the bound ECS security group takes effect only for mongos nodes.
+     * > For sharded cluster instances, the associated ECS security groups apply only to Mongos nodes.
      *
      * @param request - ModifySecurityGroupConfigurationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12077,10 +12068,10 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Modifies the ECS security group bound to an ApsaraDB for MongoDB instance.
+     * Modifies the ECS security groups associated with a MongoDB instance.
      *
      * @remarks
-     * > For a sharded cluster instance, the bound ECS security group takes effect only for mongos nodes.
+     * > For sharded cluster instances, the associated ECS security groups apply only to Mongos nodes.
      *
      * @param request - ModifySecurityGroupConfigurationRequest
      *
@@ -12656,13 +12647,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Resets the password of a database account in an ApsaraDB for MongoDB instance.
-     *
-     * @remarks
-     * - **Asynchronous operation**: Returns a `RequestId` to indicate that the request is accepted.
-     * - The backend verifies whether the account exists. For accounts in the database, the system queries the accounts table. For accounts outside the database, the system queries the instance directly by using a fail-closed mechanism. If the account does not exist or the `DBName` does not match the actual database where the account resides, `InvalidAccountName.NotFound` is returned.
-     * - System account handling: The password of the `root` account can be reset. This is a standard feature, and accounts in the database follow the original path. In scenarios outside the database, requests to reset the password of the `root` account or accounts with the `__cloud` prefix are rejected, and `IncorrectDBInstanceAccountMode` is returned.
-     * - For sharded cluster instances, `CharacterType` is **required** and must be set to `db` or `cs`. If you set this parameter to `normal` or leave it empty, `InvalidCharacterType` is returned.
+     * Resets the password of a database account in a MongoDB instance.
      *
      * @param request - ResetAccountPasswordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12733,13 +12718,7 @@ class Dds extends OpenApiClient
     }
 
     /**
-     * Resets the password of a database account in an ApsaraDB for MongoDB instance.
-     *
-     * @remarks
-     * - **Asynchronous operation**: Returns a `RequestId` to indicate that the request is accepted.
-     * - The backend verifies whether the account exists. For accounts in the database, the system queries the accounts table. For accounts outside the database, the system queries the instance directly by using a fail-closed mechanism. If the account does not exist or the `DBName` does not match the actual database where the account resides, `InvalidAccountName.NotFound` is returned.
-     * - System account handling: The password of the `root` account can be reset. This is a standard feature, and accounts in the database follow the original path. In scenarios outside the database, requests to reset the password of the `root` account or accounts with the `__cloud` prefix are rejected, and `IncorrectDBInstanceAccountMode` is returned.
-     * - For sharded cluster instances, `CharacterType` is **required** and must be set to `db` or `cs`. If you set this parameter to `normal` or leave it empty, `InvalidCharacterType` is returned.
+     * Resets the password of a database account in a MongoDB instance.
      *
      * @param request - ResetAccountPasswordRequest
      *
