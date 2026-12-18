@@ -11,6 +11,12 @@ use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\si
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\networkType;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\password;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\securityGroupId;
+use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\tlsCaCertId;
+use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\tlsClientCertId;
+use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\tlsEnabled;
+use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\tlsProtocols;
+use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\tlsRoleName;
+use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\tlsVerifyHostname;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\URL;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\username;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkPrometheusParameters\vpcId;
@@ -49,6 +55,36 @@ class sinkPrometheusParameters extends Model
     public $securityGroupId;
 
     /**
+     * @var tlsCaCertId
+     */
+    public $tlsCaCertId;
+
+    /**
+     * @var tlsClientCertId
+     */
+    public $tlsClientCertId;
+
+    /**
+     * @var tlsEnabled
+     */
+    public $tlsEnabled;
+
+    /**
+     * @var tlsProtocols
+     */
+    public $tlsProtocols;
+
+    /**
+     * @var tlsRoleName
+     */
+    public $tlsRoleName;
+
+    /**
+     * @var tlsVerifyHostname
+     */
+    public $tlsVerifyHostname;
+
+    /**
      * @var URL
      */
     public $URL;
@@ -74,6 +110,12 @@ class sinkPrometheusParameters extends Model
         'networkType' => 'NetworkType',
         'password' => 'Password',
         'securityGroupId' => 'SecurityGroupId',
+        'tlsCaCertId' => 'TlsCaCertId',
+        'tlsClientCertId' => 'TlsClientCertId',
+        'tlsEnabled' => 'TlsEnabled',
+        'tlsProtocols' => 'TlsProtocols',
+        'tlsRoleName' => 'TlsRoleName',
+        'tlsVerifyHostname' => 'TlsVerifyHostname',
         'URL' => 'URL',
         'username' => 'Username',
         'vSwitchId' => 'VSwitchId',
@@ -99,6 +141,24 @@ class sinkPrometheusParameters extends Model
         }
         if (null !== $this->securityGroupId) {
             $this->securityGroupId->validate();
+        }
+        if (null !== $this->tlsCaCertId) {
+            $this->tlsCaCertId->validate();
+        }
+        if (null !== $this->tlsClientCertId) {
+            $this->tlsClientCertId->validate();
+        }
+        if (null !== $this->tlsEnabled) {
+            $this->tlsEnabled->validate();
+        }
+        if (null !== $this->tlsProtocols) {
+            $this->tlsProtocols->validate();
+        }
+        if (null !== $this->tlsRoleName) {
+            $this->tlsRoleName->validate();
+        }
+        if (null !== $this->tlsVerifyHostname) {
+            $this->tlsVerifyHostname->validate();
         }
         if (null !== $this->URL) {
             $this->URL->validate();
@@ -140,6 +200,30 @@ class sinkPrometheusParameters extends Model
 
         if (null !== $this->securityGroupId) {
             $res['SecurityGroupId'] = null !== $this->securityGroupId ? $this->securityGroupId->toArray($noStream) : $this->securityGroupId;
+        }
+
+        if (null !== $this->tlsCaCertId) {
+            $res['TlsCaCertId'] = null !== $this->tlsCaCertId ? $this->tlsCaCertId->toArray($noStream) : $this->tlsCaCertId;
+        }
+
+        if (null !== $this->tlsClientCertId) {
+            $res['TlsClientCertId'] = null !== $this->tlsClientCertId ? $this->tlsClientCertId->toArray($noStream) : $this->tlsClientCertId;
+        }
+
+        if (null !== $this->tlsEnabled) {
+            $res['TlsEnabled'] = null !== $this->tlsEnabled ? $this->tlsEnabled->toArray($noStream) : $this->tlsEnabled;
+        }
+
+        if (null !== $this->tlsProtocols) {
+            $res['TlsProtocols'] = null !== $this->tlsProtocols ? $this->tlsProtocols->toArray($noStream) : $this->tlsProtocols;
+        }
+
+        if (null !== $this->tlsRoleName) {
+            $res['TlsRoleName'] = null !== $this->tlsRoleName ? $this->tlsRoleName->toArray($noStream) : $this->tlsRoleName;
+        }
+
+        if (null !== $this->tlsVerifyHostname) {
+            $res['TlsVerifyHostname'] = null !== $this->tlsVerifyHostname ? $this->tlsVerifyHostname->toArray($noStream) : $this->tlsVerifyHostname;
         }
 
         if (null !== $this->URL) {
@@ -191,6 +275,30 @@ class sinkPrometheusParameters extends Model
 
         if (isset($map['SecurityGroupId'])) {
             $model->securityGroupId = securityGroupId::fromMap($map['SecurityGroupId']);
+        }
+
+        if (isset($map['TlsCaCertId'])) {
+            $model->tlsCaCertId = tlsCaCertId::fromMap($map['TlsCaCertId']);
+        }
+
+        if (isset($map['TlsClientCertId'])) {
+            $model->tlsClientCertId = tlsClientCertId::fromMap($map['TlsClientCertId']);
+        }
+
+        if (isset($map['TlsEnabled'])) {
+            $model->tlsEnabled = tlsEnabled::fromMap($map['TlsEnabled']);
+        }
+
+        if (isset($map['TlsProtocols'])) {
+            $model->tlsProtocols = tlsProtocols::fromMap($map['TlsProtocols']);
+        }
+
+        if (isset($map['TlsRoleName'])) {
+            $model->tlsRoleName = tlsRoleName::fromMap($map['TlsRoleName']);
+        }
+
+        if (isset($map['TlsVerifyHostname'])) {
+            $model->tlsVerifyHostname = tlsVerifyHostname::fromMap($map['TlsVerifyHostname']);
         }
 
         if (isset($map['URL'])) {

@@ -4077,7 +4077,7 @@ class Eventbridge extends OpenApiClient
     }
 
     /**
-     * Queries the details of an event rule.
+     * Retrieves the details of an event rule.
      *
      * @remarks
      * Retrieves the details of an event rule.
@@ -4123,7 +4123,7 @@ class Eventbridge extends OpenApiClient
     }
 
     /**
-     * Queries the details of an event rule.
+     * Retrieves the details of an event rule.
      *
      * @remarks
      * Retrieves the details of an event rule.
@@ -5556,7 +5556,7 @@ class Eventbridge extends OpenApiClient
      * Queries all rules of an event bus.
      *
      * @remarks
-     * You can call this API operation to query all rules of an event bus.
+     * Queries all rules of an event bus.
      *
      * @param request - ListRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5610,7 +5610,7 @@ class Eventbridge extends OpenApiClient
      * Queries all rules of an event bus.
      *
      * @remarks
-     * You can call this API operation to query all rules of an event bus.
+     * Queries all rules of an event bus.
      *
      * @param request - ListRulesRequest
      *
@@ -7800,10 +7800,10 @@ class Eventbridge extends OpenApiClient
     }
 
     /**
-     * Modifies the basic information, event source, event filter pattern, or event target of an event stream.
+     * Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
      *
      * @remarks
-     * Modifies the basic information, event source, event filter pattern, or event target of an event stream.
+     * Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
      *
      * @param tmpReq - UpdateEventStreamingRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7888,10 +7888,10 @@ class Eventbridge extends OpenApiClient
     }
 
     /**
-     * Modifies the basic information, event source, event filter pattern, or event target of an event stream.
+     * Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
      *
      * @remarks
-     * Modifies the basic information, event source, event filter pattern, or event target of an event stream.
+     * Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
      *
      * @param request - UpdateEventStreamingRequest
      *

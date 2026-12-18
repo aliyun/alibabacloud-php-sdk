@@ -21,6 +21,7 @@ use AlibabaCloud\SDK\Eventbridge\V20200401\Models\GetEventStreamingResponseBody\
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\GetEventStreamingResponseBody\data\source\sourceRocketMQCheckpointParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\GetEventStreamingResponseBody\data\source\sourceRocketMQParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\GetEventStreamingResponseBody\data\source\sourceSLSParameters;
+use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SourceDingTalkDocsParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SourceFeiShuDocsParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SourceJDBCParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SourceMySQLParameters;
@@ -54,6 +55,11 @@ class source extends Model
      * @var sourceDTSParameters
      */
     public $sourceDTSParameters;
+
+    /**
+     * @var SourceDingTalkDocsParameters
+     */
+    public $sourceDingTalkDocsParameters;
 
     /**
      * @var sourceEventBusParameters
@@ -145,6 +151,7 @@ class source extends Model
         'sourceCustomizedKafkaConnectorParameters' => 'SourceCustomizedKafkaConnectorParameters',
         'sourceCustomizedKafkaParameters' => 'SourceCustomizedKafkaParameters',
         'sourceDTSParameters' => 'SourceDTSParameters',
+        'sourceDingTalkDocsParameters' => 'SourceDingTalkDocsParameters',
         'sourceEventBusParameters' => 'SourceEventBusParameters',
         'sourceFeiShuDocsParameters' => 'SourceFeiShuDocsParameters',
         'sourceJDBCParameters' => 'SourceJDBCParameters',
@@ -180,6 +187,9 @@ class source extends Model
         }
         if (null !== $this->sourceDTSParameters) {
             $this->sourceDTSParameters->validate();
+        }
+        if (null !== $this->sourceDingTalkDocsParameters) {
+            $this->sourceDingTalkDocsParameters->validate();
         }
         if (null !== $this->sourceEventBusParameters) {
             $this->sourceEventBusParameters->validate();
@@ -256,6 +266,10 @@ class source extends Model
 
         if (null !== $this->sourceDTSParameters) {
             $res['SourceDTSParameters'] = null !== $this->sourceDTSParameters ? $this->sourceDTSParameters->toArray($noStream) : $this->sourceDTSParameters;
+        }
+
+        if (null !== $this->sourceDingTalkDocsParameters) {
+            $res['SourceDingTalkDocsParameters'] = null !== $this->sourceDingTalkDocsParameters ? $this->sourceDingTalkDocsParameters->toArray($noStream) : $this->sourceDingTalkDocsParameters;
         }
 
         if (null !== $this->sourceEventBusParameters) {
@@ -355,6 +369,10 @@ class source extends Model
 
         if (isset($map['SourceDTSParameters'])) {
             $model->sourceDTSParameters = sourceDTSParameters::fromMap($map['SourceDTSParameters']);
+        }
+
+        if (isset($map['SourceDingTalkDocsParameters'])) {
+            $model->sourceDingTalkDocsParameters = SourceDingTalkDocsParameters::fromMap($map['SourceDingTalkDocsParameters']);
         }
 
         if (isset($map['SourceEventBusParameters'])) {

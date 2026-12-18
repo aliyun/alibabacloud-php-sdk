@@ -24,12 +24,14 @@ use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\si
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkRocketMQParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\CreateEventStreamingRequest\sink\sinkSLSParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkAgentCoreKnowledgeBaseParameters;
+use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkAgentMQKnowledgeBaseParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkAgentRunParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkApiDestinationParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkBaiLianParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkDataWorksTriggerParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkHttpsParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkKnowledgeBaseParameters;
+use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkLingqueKnowledgeBaseParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkMQTTParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkOSSParameters;
 use AlibabaCloud\SDK\Eventbridge\V20200401\Models\SinkRabbitMQMetaParameters;
@@ -41,6 +43,11 @@ class sink extends Model
      * @var SinkAgentCoreKnowledgeBaseParameters
      */
     public $sinkAgentCoreKnowledgeBaseParameters;
+
+    /**
+     * @var SinkAgentMQKnowledgeBaseParameters
+     */
+    public $sinkAgentMQKnowledgeBaseParameters;
 
     /**
      * @var SinkAgentRunParameters
@@ -128,6 +135,11 @@ class sink extends Model
     public $sinkKnowledgeBaseParameters;
 
     /**
+     * @var SinkLingqueKnowledgeBaseParameters
+     */
+    public $sinkLingqueKnowledgeBaseParameters;
+
+    /**
      * @var sinkMNSParameters
      */
     public $sinkMNSParameters;
@@ -183,6 +195,7 @@ class sink extends Model
     public $sinkSLSParameters;
     protected $_name = [
         'sinkAgentCoreKnowledgeBaseParameters' => 'SinkAgentCoreKnowledgeBaseParameters',
+        'sinkAgentMQKnowledgeBaseParameters' => 'SinkAgentMQKnowledgeBaseParameters',
         'sinkAgentRunParameters' => 'SinkAgentRunParameters',
         'sinkApacheKafkaParameters' => 'SinkApacheKafkaParameters',
         'sinkApacheRocketMQCheckpointParameters' => 'SinkApacheRocketMQCheckpointParameters',
@@ -200,6 +213,7 @@ class sink extends Model
         'sinkHttpsParameters' => 'SinkHttpsParameters',
         'sinkKafkaParameters' => 'SinkKafkaParameters',
         'sinkKnowledgeBaseParameters' => 'SinkKnowledgeBaseParameters',
+        'sinkLingqueKnowledgeBaseParameters' => 'SinkLingqueKnowledgeBaseParameters',
         'sinkMNSParameters' => 'SinkMNSParameters',
         'sinkMQTTParameters' => 'SinkMQTTParameters',
         'sinkOSSParameters' => 'SinkOSSParameters',
@@ -217,6 +231,9 @@ class sink extends Model
     {
         if (null !== $this->sinkAgentCoreKnowledgeBaseParameters) {
             $this->sinkAgentCoreKnowledgeBaseParameters->validate();
+        }
+        if (null !== $this->sinkAgentMQKnowledgeBaseParameters) {
+            $this->sinkAgentMQKnowledgeBaseParameters->validate();
         }
         if (null !== $this->sinkAgentRunParameters) {
             $this->sinkAgentRunParameters->validate();
@@ -269,6 +286,9 @@ class sink extends Model
         if (null !== $this->sinkKnowledgeBaseParameters) {
             $this->sinkKnowledgeBaseParameters->validate();
         }
+        if (null !== $this->sinkLingqueKnowledgeBaseParameters) {
+            $this->sinkLingqueKnowledgeBaseParameters->validate();
+        }
         if (null !== $this->sinkMNSParameters) {
             $this->sinkMNSParameters->validate();
         }
@@ -310,6 +330,10 @@ class sink extends Model
         $res = [];
         if (null !== $this->sinkAgentCoreKnowledgeBaseParameters) {
             $res['SinkAgentCoreKnowledgeBaseParameters'] = null !== $this->sinkAgentCoreKnowledgeBaseParameters ? $this->sinkAgentCoreKnowledgeBaseParameters->toArray($noStream) : $this->sinkAgentCoreKnowledgeBaseParameters;
+        }
+
+        if (null !== $this->sinkAgentMQKnowledgeBaseParameters) {
+            $res['SinkAgentMQKnowledgeBaseParameters'] = null !== $this->sinkAgentMQKnowledgeBaseParameters ? $this->sinkAgentMQKnowledgeBaseParameters->toArray($noStream) : $this->sinkAgentMQKnowledgeBaseParameters;
         }
 
         if (null !== $this->sinkAgentRunParameters) {
@@ -380,6 +404,10 @@ class sink extends Model
             $res['SinkKnowledgeBaseParameters'] = null !== $this->sinkKnowledgeBaseParameters ? $this->sinkKnowledgeBaseParameters->toArray($noStream) : $this->sinkKnowledgeBaseParameters;
         }
 
+        if (null !== $this->sinkLingqueKnowledgeBaseParameters) {
+            $res['SinkLingqueKnowledgeBaseParameters'] = null !== $this->sinkLingqueKnowledgeBaseParameters ? $this->sinkLingqueKnowledgeBaseParameters->toArray($noStream) : $this->sinkLingqueKnowledgeBaseParameters;
+        }
+
         if (null !== $this->sinkMNSParameters) {
             $res['SinkMNSParameters'] = null !== $this->sinkMNSParameters ? $this->sinkMNSParameters->toArray($noStream) : $this->sinkMNSParameters;
         }
@@ -437,6 +465,10 @@ class sink extends Model
         $model = new self();
         if (isset($map['SinkAgentCoreKnowledgeBaseParameters'])) {
             $model->sinkAgentCoreKnowledgeBaseParameters = SinkAgentCoreKnowledgeBaseParameters::fromMap($map['SinkAgentCoreKnowledgeBaseParameters']);
+        }
+
+        if (isset($map['SinkAgentMQKnowledgeBaseParameters'])) {
+            $model->sinkAgentMQKnowledgeBaseParameters = SinkAgentMQKnowledgeBaseParameters::fromMap($map['SinkAgentMQKnowledgeBaseParameters']);
         }
 
         if (isset($map['SinkAgentRunParameters'])) {
@@ -505,6 +537,10 @@ class sink extends Model
 
         if (isset($map['SinkKnowledgeBaseParameters'])) {
             $model->sinkKnowledgeBaseParameters = SinkKnowledgeBaseParameters::fromMap($map['SinkKnowledgeBaseParameters']);
+        }
+
+        if (isset($map['SinkLingqueKnowledgeBaseParameters'])) {
+            $model->sinkLingqueKnowledgeBaseParameters = SinkLingqueKnowledgeBaseParameters::fromMap($map['SinkLingqueKnowledgeBaseParameters']);
         }
 
         if (isset($map['SinkMNSParameters'])) {
