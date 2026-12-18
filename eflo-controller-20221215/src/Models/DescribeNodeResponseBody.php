@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Eflocontroller\V20221215\Models;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\DescribeNodeResponseBody\disks;
+use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\DescribeNodeResponseBody\networkOptions;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\DescribeNodeResponseBody\networks;
 
 class DescribeNodeResponseBody extends Model
@@ -69,6 +70,11 @@ class DescribeNodeResponseBody extends Model
      * @var string
      */
     public $machineType;
+
+    /**
+     * @var networkOptions
+     */
+    public $networkOptions;
 
     /**
      * @var networks[]
@@ -142,6 +148,7 @@ class DescribeNodeResponseBody extends Model
         'imageId' => 'ImageId',
         'imageName' => 'ImageName',
         'machineType' => 'MachineType',
+        'networkOptions' => 'NetworkOptions',
         'networks' => 'Networks',
         'nodeGroupId' => 'NodeGroupId',
         'nodeGroupName' => 'NodeGroupName',
@@ -160,6 +167,9 @@ class DescribeNodeResponseBody extends Model
     {
         if (\is_array($this->disks)) {
             Model::validateArray($this->disks);
+        }
+        if (null !== $this->networkOptions) {
+            $this->networkOptions->validate();
         }
         if (\is_array($this->networks)) {
             Model::validateArray($this->networks);
@@ -223,6 +233,10 @@ class DescribeNodeResponseBody extends Model
 
         if (null !== $this->machineType) {
             $res['MachineType'] = $this->machineType;
+        }
+
+        if (null !== $this->networkOptions) {
+            $res['NetworkOptions'] = null !== $this->networkOptions ? $this->networkOptions->toArray($noStream) : $this->networkOptions;
         }
 
         if (null !== $this->networks) {
@@ -344,6 +358,10 @@ class DescribeNodeResponseBody extends Model
 
         if (isset($map['MachineType'])) {
             $model->machineType = $map['MachineType'];
+        }
+
+        if (isset($map['NetworkOptions'])) {
+            $model->networkOptions = networkOptions::fromMap($map['NetworkOptions']);
         }
 
         if (isset($map['Networks'])) {

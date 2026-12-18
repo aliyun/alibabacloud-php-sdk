@@ -155,6 +155,9 @@ use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\TagResourcesRequest;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\TagResourcesResponse;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\UntagResourcesRequest;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\UntagResourcesResponse;
+use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\UpdateNodeAttributeRequest;
+use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\UpdateNodeAttributeResponse;
+use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\UpdateNodeAttributeShrinkRequest;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\UpdateNodeGroupRequest;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\UpdateNodeGroupResponse;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\UpdateNodeGroupShrinkRequest;
@@ -202,7 +205,7 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Approves an O&M operation.
+     * Approves O&M operations.
      *
      * @param request - ApproveOperationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -245,7 +248,7 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
-     * Approves an O&M operation.
+     * Approves O&M operations.
      *
      * @param request - ApproveOperationRequest
      *
@@ -1751,7 +1754,7 @@ class Eflocontroller extends OpenApiClient
      * Queries the list of nodes.
      *
      * @remarks
-     * Queries the details of a super node.
+     * Queries the details of supernodes.
      *
      * @param request - DescribeNodeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1793,7 +1796,7 @@ class Eflocontroller extends OpenApiClient
      * Queries the list of nodes.
      *
      * @remarks
-     * Queries the details of a super node.
+     * Queries the details of supernodes.
      *
      * @param request - DescribeNodeRequest
      *
@@ -4880,6 +4883,91 @@ class Eflocontroller extends OpenApiClient
     }
 
     /**
+     * Modifies the attributes of nodes.
+     *
+     * @param tmpReq - UpdateNodeAttributeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateNodeAttributeResponse
+     *
+     * @param UpdateNodeAttributeRequest $tmpReq
+     * @param RuntimeOptions             $runtime
+     *
+     * @return UpdateNodeAttributeResponse
+     */
+    public function updateNodeAttributeWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new UpdateNodeAttributeShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->networkOptions) {
+            $request->networkOptionsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->networkOptions, 'NetworkOptions', 'json');
+        }
+
+        if (null !== $tmpReq->nodeIds) {
+            $request->nodeIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->nodeIds, 'NodeIds', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->ignoreFailedNodeTasks) {
+            @$query['IgnoreFailedNodeTasks'] = $request->ignoreFailedNodeTasks;
+        }
+
+        $body = [];
+        if (null !== $request->keyPairName) {
+            @$body['KeyPairName'] = $request->keyPairName;
+        }
+
+        if (null !== $request->loginPassword) {
+            @$body['LoginPassword'] = $request->loginPassword;
+        }
+
+        if (null !== $request->networkOptionsShrink) {
+            @$body['NetworkOptions'] = $request->networkOptionsShrink;
+        }
+
+        if (null !== $request->nodeIdsShrink) {
+            @$body['NodeIds'] = $request->nodeIdsShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateNodeAttribute',
+            'version' => '2022-12-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateNodeAttributeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the attributes of nodes.
+     *
+     * @param request - UpdateNodeAttributeRequest
+     *
+     * @returns UpdateNodeAttributeResponse
+     *
+     * @param UpdateNodeAttributeRequest $request
+     *
+     * @return UpdateNodeAttributeResponse
+     */
+    public function updateNodeAttribute($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateNodeAttributeWithOptions($request, $runtime);
+    }
+
+    /**
      * Updates a node group.
      *
      * @remarks
@@ -4900,6 +4988,10 @@ class Eflocontroller extends OpenApiClient
         $tmpReq->validate();
         $request = new UpdateNodeGroupShrinkRequest([]);
         Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->networkOptions) {
+            $request->networkOptionsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->networkOptions, 'NetworkOptions', 'json');
+        }
+
         if (null !== $tmpReq->systemDisk) {
             $request->systemDiskShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->systemDisk, 'SystemDisk', 'json');
         }
@@ -4919,6 +5011,10 @@ class Eflocontroller extends OpenApiClient
 
         if (null !== $request->loginPassword) {
             @$body['LoginPassword'] = $request->loginPassword;
+        }
+
+        if (null !== $request->networkOptionsShrink) {
+            @$body['NetworkOptions'] = $request->networkOptionsShrink;
         }
 
         if (null !== $request->newNodeGroupName) {

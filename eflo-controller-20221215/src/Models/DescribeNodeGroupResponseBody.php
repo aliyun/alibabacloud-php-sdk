@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Eflocontroller\V20221215\Models;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\DescribeNodeGroupResponseBody\networkInterface;
+use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\DescribeNodeGroupResponseBody\networkOptions;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\DescribeNodeGroupResponseBody\systemDisk;
 
 class DescribeNodeGroupResponseBody extends Model
@@ -64,6 +65,11 @@ class DescribeNodeGroupResponseBody extends Model
      * @var networkInterface[]
      */
     public $networkInterface;
+
+    /**
+     * @var networkOptions
+     */
+    public $networkOptions;
 
     /**
      * @var string
@@ -126,6 +132,7 @@ class DescribeNodeGroupResponseBody extends Model
         'loginType' => 'LoginType',
         'machineType' => 'MachineType',
         'networkInterface' => 'NetworkInterface',
+        'networkOptions' => 'NetworkOptions',
         'nodeCount' => 'NodeCount',
         'nodeGroupDescription' => 'NodeGroupDescription',
         'nodeGroupId' => 'NodeGroupId',
@@ -142,6 +149,9 @@ class DescribeNodeGroupResponseBody extends Model
     {
         if (\is_array($this->networkInterface)) {
             Model::validateArray($this->networkInterface);
+        }
+        if (null !== $this->networkOptions) {
+            $this->networkOptions->validate();
         }
         if (null !== $this->systemDisk) {
             $this->systemDisk->validate();
@@ -201,6 +211,10 @@ class DescribeNodeGroupResponseBody extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->networkOptions) {
+            $res['NetworkOptions'] = null !== $this->networkOptions ? $this->networkOptions->toArray($noStream) : $this->networkOptions;
         }
 
         if (null !== $this->nodeCount) {
@@ -303,6 +317,10 @@ class DescribeNodeGroupResponseBody extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['NetworkOptions'])) {
+            $model->networkOptions = networkOptions::fromMap($map['NetworkOptions']);
         }
 
         if (isset($map['NodeCount'])) {

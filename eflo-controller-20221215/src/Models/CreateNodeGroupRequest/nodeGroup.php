@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateNodeGroupReques
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateNodeGroupRequest\nodeGroup\networkInterface;
+use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateNodeGroupRequest\nodeGroup\networkOptions;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\CreateNodeGroupRequest\nodeGroup\systemDisk;
 
 class nodeGroup extends Model
@@ -46,6 +47,11 @@ class nodeGroup extends Model
     public $networkInterface;
 
     /**
+     * @var networkOptions
+     */
+    public $networkOptions;
+
+    /**
      * @var string
      */
     public $nodeGroupDescription;
@@ -82,6 +88,7 @@ class nodeGroup extends Model
         'loginPassword' => 'LoginPassword',
         'machineType' => 'MachineType',
         'networkInterface' => 'NetworkInterface',
+        'networkOptions' => 'NetworkOptions',
         'nodeGroupDescription' => 'NodeGroupDescription',
         'nodeGroupName' => 'NodeGroupName',
         'ramRoleName' => 'RamRoleName',
@@ -94,6 +101,9 @@ class nodeGroup extends Model
     {
         if (\is_array($this->networkInterface)) {
             Model::validateArray($this->networkInterface);
+        }
+        if (null !== $this->networkOptions) {
+            $this->networkOptions->validate();
         }
         if (null !== $this->systemDisk) {
             $this->systemDisk->validate();
@@ -137,6 +147,10 @@ class nodeGroup extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->networkOptions) {
+            $res['NetworkOptions'] = null !== $this->networkOptions ? $this->networkOptions->toArray($noStream) : $this->networkOptions;
         }
 
         if (null !== $this->nodeGroupDescription) {
@@ -207,6 +221,10 @@ class nodeGroup extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['NetworkOptions'])) {
+            $model->networkOptions = networkOptions::fromMap($map['NetworkOptions']);
         }
 
         if (isset($map['NodeGroupDescription'])) {

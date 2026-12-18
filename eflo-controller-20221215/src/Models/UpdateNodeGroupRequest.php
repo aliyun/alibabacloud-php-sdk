@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Eflocontroller\V20221215\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\UpdateNodeGroupRequest\networkOptions;
 use AlibabaCloud\SDK\Eflocontroller\V20221215\Models\UpdateNodeGroupRequest\systemDisk;
 
 class UpdateNodeGroupRequest extends Model
@@ -28,6 +29,11 @@ class UpdateNodeGroupRequest extends Model
      * @var string
      */
     public $loginPassword;
+
+    /**
+     * @var networkOptions
+     */
+    public $networkOptions;
 
     /**
      * @var string
@@ -58,6 +64,7 @@ class UpdateNodeGroupRequest extends Model
         'imageId' => 'ImageId',
         'keyPairName' => 'KeyPairName',
         'loginPassword' => 'LoginPassword',
+        'networkOptions' => 'NetworkOptions',
         'newNodeGroupName' => 'NewNodeGroupName',
         'nodeGroupId' => 'NodeGroupId',
         'ramRoleName' => 'RamRoleName',
@@ -67,6 +74,9 @@ class UpdateNodeGroupRequest extends Model
 
     public function validate()
     {
+        if (null !== $this->networkOptions) {
+            $this->networkOptions->validate();
+        }
         if (null !== $this->systemDisk) {
             $this->systemDisk->validate();
         }
@@ -90,6 +100,10 @@ class UpdateNodeGroupRequest extends Model
 
         if (null !== $this->loginPassword) {
             $res['LoginPassword'] = $this->loginPassword;
+        }
+
+        if (null !== $this->networkOptions) {
+            $res['NetworkOptions'] = null !== $this->networkOptions ? $this->networkOptions->toArray($noStream) : $this->networkOptions;
         }
 
         if (null !== $this->newNodeGroupName) {
@@ -137,6 +151,10 @@ class UpdateNodeGroupRequest extends Model
 
         if (isset($map['LoginPassword'])) {
             $model->loginPassword = $map['LoginPassword'];
+        }
+
+        if (isset($map['NetworkOptions'])) {
+            $model->networkOptions = networkOptions::fromMap($map['NetworkOptions']);
         }
 
         if (isset($map['NewNodeGroupName'])) {

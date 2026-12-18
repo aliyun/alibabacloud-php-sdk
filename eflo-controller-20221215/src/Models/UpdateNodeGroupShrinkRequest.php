@@ -31,6 +31,11 @@ class UpdateNodeGroupShrinkRequest extends Model
     /**
      * @var string
      */
+    public $networkOptionsShrink;
+
+    /**
+     * @var string
+     */
     public $newNodeGroupName;
 
     /**
@@ -57,6 +62,7 @@ class UpdateNodeGroupShrinkRequest extends Model
         'imageId' => 'ImageId',
         'keyPairName' => 'KeyPairName',
         'loginPassword' => 'LoginPassword',
+        'networkOptionsShrink' => 'NetworkOptions',
         'newNodeGroupName' => 'NewNodeGroupName',
         'nodeGroupId' => 'NodeGroupId',
         'ramRoleName' => 'RamRoleName',
@@ -86,6 +92,10 @@ class UpdateNodeGroupShrinkRequest extends Model
 
         if (null !== $this->loginPassword) {
             $res['LoginPassword'] = $this->loginPassword;
+        }
+
+        if (null !== $this->networkOptionsShrink) {
+            $res['NetworkOptions'] = $this->networkOptionsShrink;
         }
 
         if (null !== $this->newNodeGroupName) {
@@ -133,6 +143,10 @@ class UpdateNodeGroupShrinkRequest extends Model
 
         if (isset($map['LoginPassword'])) {
             $model->loginPassword = $map['LoginPassword'];
+        }
+
+        if (isset($map['NetworkOptions'])) {
+            $model->networkOptionsShrink = $map['NetworkOptions'];
         }
 
         if (isset($map['NewNodeGroupName'])) {
