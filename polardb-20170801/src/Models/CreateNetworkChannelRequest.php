@@ -26,6 +26,11 @@ class CreateNetworkChannelRequest extends Model
     /**
      * @var string
      */
+    public $endpointId;
+
+    /**
+     * @var string
+     */
     public $notes;
 
     /**
@@ -37,6 +42,11 @@ class CreateNetworkChannelRequest extends Model
      * @var int
      */
     public $ownerId;
+
+    /**
+     * @var bool
+     */
+    public $rebuildIfExists;
 
     /**
      * @var string
@@ -86,9 +96,11 @@ class CreateNetworkChannelRequest extends Model
         'channelName' => 'ChannelName',
         'clientToken' => 'ClientToken',
         'DBClusterId' => 'DBClusterId',
+        'endpointId' => 'EndpointId',
         'notes' => 'Notes',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
+        'rebuildIfExists' => 'RebuildIfExists',
         'regionId' => 'RegionId',
         'resourceGroupId' => 'ResourceGroupId',
         'resourceOwnerAccount' => 'ResourceOwnerAccount',
@@ -120,6 +132,10 @@ class CreateNetworkChannelRequest extends Model
             $res['DBClusterId'] = $this->DBClusterId;
         }
 
+        if (null !== $this->endpointId) {
+            $res['EndpointId'] = $this->endpointId;
+        }
+
         if (null !== $this->notes) {
             $res['Notes'] = $this->notes;
         }
@@ -130,6 +146,10 @@ class CreateNetworkChannelRequest extends Model
 
         if (null !== $this->ownerId) {
             $res['OwnerId'] = $this->ownerId;
+        }
+
+        if (null !== $this->rebuildIfExists) {
+            $res['RebuildIfExists'] = $this->rebuildIfExists;
         }
 
         if (null !== $this->regionId) {
@@ -191,6 +211,10 @@ class CreateNetworkChannelRequest extends Model
             $model->DBClusterId = $map['DBClusterId'];
         }
 
+        if (isset($map['EndpointId'])) {
+            $model->endpointId = $map['EndpointId'];
+        }
+
         if (isset($map['Notes'])) {
             $model->notes = $map['Notes'];
         }
@@ -201,6 +225,10 @@ class CreateNetworkChannelRequest extends Model
 
         if (isset($map['OwnerId'])) {
             $model->ownerId = $map['OwnerId'];
+        }
+
+        if (isset($map['RebuildIfExists'])) {
+            $model->rebuildIfExists = $map['RebuildIfExists'];
         }
 
         if (isset($map['RegionId'])) {

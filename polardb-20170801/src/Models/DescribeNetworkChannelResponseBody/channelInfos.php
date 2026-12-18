@@ -16,7 +16,17 @@ class channelInfos extends Model
     /**
      * @var string
      */
+    public $channelStatus;
+
+    /**
+     * @var string
+     */
     public $DBClusterId;
+
+    /**
+     * @var string
+     */
+    public $endpointId;
 
     /**
      * @var string
@@ -59,7 +69,9 @@ class channelInfos extends Model
     public $vpcId;
     protected $_name = [
         'channelName' => 'ChannelName',
+        'channelStatus' => 'ChannelStatus',
         'DBClusterId' => 'DBClusterId',
+        'endpointId' => 'EndpointId',
         'eniId' => 'EniId',
         'notes' => 'Notes',
         'regionId' => 'RegionId',
@@ -82,8 +94,16 @@ class channelInfos extends Model
             $res['ChannelName'] = $this->channelName;
         }
 
+        if (null !== $this->channelStatus) {
+            $res['ChannelStatus'] = $this->channelStatus;
+        }
+
         if (null !== $this->DBClusterId) {
             $res['DBClusterId'] = $this->DBClusterId;
+        }
+
+        if (null !== $this->endpointId) {
+            $res['EndpointId'] = $this->endpointId;
         }
 
         if (null !== $this->eniId) {
@@ -133,8 +153,16 @@ class channelInfos extends Model
             $model->channelName = $map['ChannelName'];
         }
 
+        if (isset($map['ChannelStatus'])) {
+            $model->channelStatus = $map['ChannelStatus'];
+        }
+
         if (isset($map['DBClusterId'])) {
             $model->DBClusterId = $map['DBClusterId'];
+        }
+
+        if (isset($map['EndpointId'])) {
+            $model->endpointId = $map['EndpointId'];
         }
 
         if (isset($map['EniId'])) {
