@@ -19,9 +19,19 @@ class BrandKnowledgeProfile extends Model
     public $competitors;
 
     /**
+     * @var string
+     */
+    public $customers;
+
+    /**
      * @var BrandKnowledgeFaq[]
      */
     public $faqs;
+
+    /**
+     * @var BrandKnowledgeGaps
+     */
+    public $gaps;
 
     /**
      * @var string[]
@@ -29,9 +39,24 @@ class BrandKnowledgeProfile extends Model
     public $identifierList;
 
     /**
+     * @var string
+     */
+    public $identity;
+
+    /**
      * @var string[]
      */
     public $keywords;
+
+    /**
+     * @var string
+     */
+    public $offerings;
+
+    /**
+     * @var string
+     */
+    public $perception;
 
     /**
      * @var string
@@ -55,9 +80,14 @@ class BrandKnowledgeProfile extends Model
     protected $_name = [
         'advantages' => 'Advantages',
         'competitors' => 'Competitors',
+        'customers' => 'Customers',
         'faqs' => 'Faqs',
+        'gaps' => 'Gaps',
         'identifierList' => 'IdentifierList',
+        'identity' => 'Identity',
         'keywords' => 'Keywords',
+        'offerings' => 'Offerings',
+        'perception' => 'Perception',
         'positioning' => 'Positioning',
         'products' => 'Products',
         'targetAudience' => 'TargetAudience',
@@ -71,6 +101,9 @@ class BrandKnowledgeProfile extends Model
         }
         if (\is_array($this->faqs)) {
             Model::validateArray($this->faqs);
+        }
+        if (null !== $this->gaps) {
+            $this->gaps->validate();
         }
         if (\is_array($this->identifierList)) {
             Model::validateArray($this->identifierList);
@@ -99,6 +132,10 @@ class BrandKnowledgeProfile extends Model
             }
         }
 
+        if (null !== $this->customers) {
+            $res['Customers'] = $this->customers;
+        }
+
         if (null !== $this->faqs) {
             if (\is_array($this->faqs)) {
                 $res['Faqs'] = [];
@@ -108,6 +145,10 @@ class BrandKnowledgeProfile extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->gaps) {
+            $res['Gaps'] = null !== $this->gaps ? $this->gaps->toArray($noStream) : $this->gaps;
         }
 
         if (null !== $this->identifierList) {
@@ -121,6 +162,10 @@ class BrandKnowledgeProfile extends Model
             }
         }
 
+        if (null !== $this->identity) {
+            $res['Identity'] = $this->identity;
+        }
+
         if (null !== $this->keywords) {
             if (\is_array($this->keywords)) {
                 $res['Keywords'] = [];
@@ -130,6 +175,14 @@ class BrandKnowledgeProfile extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->offerings) {
+            $res['Offerings'] = $this->offerings;
+        }
+
+        if (null !== $this->perception) {
+            $res['Perception'] = $this->perception;
         }
 
         if (null !== $this->positioning) {
@@ -174,6 +227,10 @@ class BrandKnowledgeProfile extends Model
             }
         }
 
+        if (isset($map['Customers'])) {
+            $model->customers = $map['Customers'];
+        }
+
         if (isset($map['Faqs'])) {
             if (!empty($map['Faqs'])) {
                 $model->faqs = [];
@@ -183,6 +240,10 @@ class BrandKnowledgeProfile extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['Gaps'])) {
+            $model->gaps = BrandKnowledgeGaps::fromMap($map['Gaps']);
         }
 
         if (isset($map['IdentifierList'])) {
@@ -196,6 +257,10 @@ class BrandKnowledgeProfile extends Model
             }
         }
 
+        if (isset($map['Identity'])) {
+            $model->identity = $map['Identity'];
+        }
+
         if (isset($map['Keywords'])) {
             if (!empty($map['Keywords'])) {
                 $model->keywords = [];
@@ -205,6 +270,14 @@ class BrandKnowledgeProfile extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['Offerings'])) {
+            $model->offerings = $map['Offerings'];
+        }
+
+        if (isset($map['Perception'])) {
+            $model->perception = $map['Perception'];
         }
 
         if (isset($map['Positioning'])) {

@@ -39,6 +39,11 @@ class BrandKnowledgeProfileAnalysis extends Model
     public $faqs;
 
     /**
+     * @var BrandKnowledgeProfile
+     */
+    public $impression;
+
+    /**
      * @var string[]
      */
     public $keywords;
@@ -99,6 +104,7 @@ class BrandKnowledgeProfileAnalysis extends Model
         'evidence' => 'Evidence',
         'excludedMaterials' => 'ExcludedMaterials',
         'faqs' => 'Faqs',
+        'impression' => 'Impression',
         'keywords' => 'Keywords',
         'name' => 'Name',
         'positioning' => 'Positioning',
@@ -122,6 +128,9 @@ class BrandKnowledgeProfileAnalysis extends Model
         }
         if (\is_array($this->faqs)) {
             Model::validateArray($this->faqs);
+        }
+        if (null !== $this->impression) {
+            $this->impression->validate();
         }
         if (\is_array($this->keywords)) {
             Model::validateArray($this->keywords);
@@ -187,6 +196,10 @@ class BrandKnowledgeProfileAnalysis extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->impression) {
+            $res['Impression'] = null !== $this->impression ? $this->impression->toArray($noStream) : $this->impression;
         }
 
         if (null !== $this->keywords) {
@@ -322,6 +335,10 @@ class BrandKnowledgeProfileAnalysis extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['Impression'])) {
+            $model->impression = BrandKnowledgeProfile::fromMap($map['Impression']);
         }
 
         if (isset($map['Keywords'])) {

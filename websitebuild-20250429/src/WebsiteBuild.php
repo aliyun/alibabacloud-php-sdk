@@ -180,6 +180,8 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppSupabaseSecretsResponse
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppTemplateRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppTemplateResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppTokenServiceResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppTranslateConfigRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppTranslateConfigResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppWebsiteRequirementAnalysisForPartnerRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppWebsiteRequirementAnalysisForPartnerResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\GetAppWorkspaceDirectoryRequest;
@@ -429,6 +431,9 @@ use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppSupabaseAuthConfigRe
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppSupabaseAuthConfigResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppSupabaseSecretRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppSupabaseSecretResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppTranslateConfigRequest;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppTranslateConfigResponse;
+use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateAppTranslateConfigShrinkRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateMiniAppBindingRequest;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateMiniAppBindingResponse;
 use AlibabaCloud\SDK\WebsiteBuild\V20250429\Models\UpdateRbacOrgUnitRequest;
@@ -6557,6 +6562,69 @@ class WebsiteBuild extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getAppTokenServiceWithOptions($runtime);
+    }
+
+    /**
+     * Queries the intelligent translation configuration of an application.
+     *
+     * @remarks
+     * Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.
+     *
+     * @param request - GetAppTranslateConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAppTranslateConfigResponse
+     *
+     * @param GetAppTranslateConfigRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return GetAppTranslateConfigResponse
+     */
+    public function getAppTranslateConfigWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAppTranslateConfig',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAppTranslateConfigResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the intelligent translation configuration of an application.
+     *
+     * @remarks
+     * Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.
+     *
+     * @param request - GetAppTranslateConfigRequest
+     *
+     * @returns GetAppTranslateConfigResponse
+     *
+     * @param GetAppTranslateConfigRequest $request
+     *
+     * @return GetAppTranslateConfigResponse
+     */
+    public function getAppTranslateConfig($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getAppTranslateConfigWithOptions($request, $runtime);
     }
 
     /**
@@ -15708,6 +15776,99 @@ class WebsiteBuild extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateAppSupabaseSecretWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the intelligent translation configuration for an application.
+     *
+     * @remarks
+     * Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+     *
+     * @param tmpReq - UpdateAppTranslateConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateAppTranslateConfigResponse
+     *
+     * @param UpdateAppTranslateConfigRequest $tmpReq
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return UpdateAppTranslateConfigResponse
+     */
+    public function updateAppTranslateConfigWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new UpdateAppTranslateConfigShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->targetLanguages) {
+            $request->targetLanguagesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->targetLanguages, 'TargetLanguages', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizId) {
+            @$query['BizId'] = $request->bizId;
+        }
+
+        if (null !== $request->displayMode) {
+            @$query['DisplayMode'] = $request->displayMode;
+        }
+
+        if (null !== $request->enabled) {
+            @$query['Enabled'] = $request->enabled;
+        }
+
+        if (null !== $request->skipBotTranslate) {
+            @$query['SkipBotTranslate'] = $request->skipBotTranslate;
+        }
+
+        if (null !== $request->sourceLanguage) {
+            @$query['SourceLanguage'] = $request->sourceLanguage;
+        }
+
+        if (null !== $request->targetLanguagesShrink) {
+            @$query['TargetLanguages'] = $request->targetLanguagesShrink;
+        }
+
+        if (null !== $request->targetSelector) {
+            @$query['TargetSelector'] = $request->targetSelector;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateAppTranslateConfig',
+            'version' => '2025-04-29',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateAppTranslateConfigResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the intelligent translation configuration for an application.
+     *
+     * @remarks
+     * Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+     *
+     * @param request - UpdateAppTranslateConfigRequest
+     *
+     * @returns UpdateAppTranslateConfigResponse
+     *
+     * @param UpdateAppTranslateConfigRequest $request
+     *
+     * @return UpdateAppTranslateConfigResponse
+     */
+    public function updateAppTranslateConfig($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateAppTranslateConfigWithOptions($request, $runtime);
     }
 
     /**
