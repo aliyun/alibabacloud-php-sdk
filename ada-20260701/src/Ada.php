@@ -8,11 +8,17 @@ use AlibabaCloud\Dara\Models\RuntimeOptions;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CancelAgentSessionRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CancelAgentSessionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CancelAgentSessionShrinkRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\CancelDashboardExecutionRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\CancelDashboardExecutionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CreateAgentRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CreateAgentResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CreateAgentSessionRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CreateAgentSessionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CreateAgentSessionShrinkRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\CreateDashboardRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\CreateDashboardResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\CreateDashboardSourceUploadRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\CreateDashboardSourceUploadResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CreateSkillRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CreateSkillResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CreateTransitUploadPolicyRequest;
@@ -22,8 +28,13 @@ use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteAgentResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteAgentSessionRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteAgentSessionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteAgentSessionShrinkRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteDashboardRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteDashboardResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteSkillRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteSkillResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ExecuteDashboardQueriesRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ExecuteDashboardQueriesResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ExecuteDashboardQueriesShrinkRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\GetAgentRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\GetAgentResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\GetAgentSessionModelRequest;
@@ -32,6 +43,12 @@ use AlibabaCloud\SDK\Ada\V20260701\Models\GetAgentSessionModelShrinkRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\GetAgentSessionRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\GetAgentSessionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\GetAgentSessionShrinkRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\GetDashboardExecutionRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\GetDashboardExecutionResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\GetDashboardExecutionResultRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\GetDashboardExecutionResultResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\GetDashboardRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\GetDashboardResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\GetSkillRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\GetSkillResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\GetTransitMetaRequest;
@@ -43,6 +60,10 @@ use AlibabaCloud\SDK\Ada\V20260701\Models\ListAgentSessionsResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListAgentSessionsShrinkRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListAgentsRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListAgentsResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ListDashboardsRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ListDashboardsResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ListDashboardVersionsRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ListDashboardVersionsResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListModelsRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListModelsResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListSkillsRequest;
@@ -53,9 +74,13 @@ use AlibabaCloud\SDK\Ada\V20260701\Models\LoadAgentSessionShrinkRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\PromptAgentSessionRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\PromptAgentSessionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\PromptAgentSessionShrinkRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\PublishDashboardVersionRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\PublishDashboardVersionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ReplyAgentSessionRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ReplyAgentSessionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ReplyAgentSessionShrinkRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\RestoreDashboardVersionRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\RestoreDashboardVersionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\SaveWorkflowGlobalEnvRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\SaveWorkflowGlobalEnvResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\SetAgentSessionModelRequest;
@@ -63,6 +88,8 @@ use AlibabaCloud\SDK\Ada\V20260701\Models\SetAgentSessionModelResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\SetAgentSessionModelShrinkRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\UpdateAgentRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\UpdateAgentResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\UpdateDashboardRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\UpdateDashboardResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\UpdateSkillRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\UpdateSkillResponse;
 use Darabonba\GatewayPop\Client;
@@ -183,6 +210,87 @@ class Ada extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->cancelAgentSessionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Cancels a running dashboard query job.
+     *
+     * @remarks
+     * - Permission rules:
+     *   - Callers with `OWNER` or `EDIT` permissions can cancel queries that execute under this dashboard.
+     *   - Callers with only `READ` permissions can only cancel queries that they initiated to execute in the current published version (`PublishedVersion`). Querying or canceling execution records of other users or non-published versions returns `404 Execution.NotFound`.
+     *   - If the caller does not have access permissions for the dashboard, `403 Forbidden.Dashboard` is returned.
+     * - Cancellation results:
+     *   - A returned `Status: "CANCELLED"` indicates that the job is still in the queue and has been directly marked as canceled locally.
+     *   - A returned `Status: "CANCELLING"` indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke `GetDashboardExecution` to check the final status.
+     *   - A returned `Status: "ALREADY_FINISHED"` indicates that the job reached a desired state (succeeded or failed) before the cancellation.
+     *
+     * @param request - CancelDashboardExecutionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CancelDashboardExecutionResponse
+     *
+     * @param CancelDashboardExecutionRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return CancelDashboardExecutionResponse
+     */
+    public function cancelDashboardExecutionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dashboardId) {
+            @$body['DashboardId'] = $request->dashboardId;
+        }
+
+        if (null !== $request->executionId) {
+            @$body['ExecutionId'] = $request->executionId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CancelDashboardExecution',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CancelDashboardExecutionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Cancels a running dashboard query job.
+     *
+     * @remarks
+     * - Permission rules:
+     *   - Callers with `OWNER` or `EDIT` permissions can cancel queries that execute under this dashboard.
+     *   - Callers with only `READ` permissions can only cancel queries that they initiated to execute in the current published version (`PublishedVersion`). Querying or canceling execution records of other users or non-published versions returns `404 Execution.NotFound`.
+     *   - If the caller does not have access permissions for the dashboard, `403 Forbidden.Dashboard` is returned.
+     * - Cancellation results:
+     *   - A returned `Status: "CANCELLED"` indicates that the job is still in the queue and has been directly marked as canceled locally.
+     *   - A returned `Status: "CANCELLING"` indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke `GetDashboardExecution` to check the final status.
+     *   - A returned `Status: "ALREADY_FINISHED"` indicates that the job reached a desired state (succeeded or failed) before the cancellation.
+     *
+     * @param request - CancelDashboardExecutionRequest
+     *
+     * @returns CancelDashboardExecutionResponse
+     *
+     * @param CancelDashboardExecutionRequest $request
+     *
+     * @return CancelDashboardExecutionResponse
+     */
+    public function cancelDashboardExecution($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->cancelDashboardExecutionWithOptions($request, $runtime);
     }
 
     /**
@@ -355,6 +463,174 @@ class Ada extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createAgentSessionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a dashboard and saves the initial version.
+     *
+     * @remarks
+     * - You must specify either `Source` or `SourceUploadId`, but not both. To use the upload method, first call `CreateDashboardSourceUpload` to obtain a ticket and upload the envelope JSON (`{"source": {...}, "filterValues"?: {...}}`), and then pass the `SourceUploadId`.
+     * - If the uploaded envelope already contains `filterValues`, do not pass `FilterValues` again in the request. If `FilterValues` is omitted, the server automatically populates it with the default filter values from the descriptor object.
+     * - `Title` and `Description` are persisted in the dashboard body and overwrite the fields with the same names in `Source.descriptor.metadata`. `CommitMessage` similarly overwrites `descriptor.commitMessage`. To modify metadata later, call `UpdateDashboard`.
+     * - `Name` must be unique within the current tenant. If `Name` is not provided, the server uses the generated `DashboardId` by default.
+     * - Repeated calls using the same `SourceUploadId` are idempotent and return the same dashboard and initial version.
+     * - Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling `ExecuteDashboardQueries(AutoPin=true)` and polling `GetDashboardExecution` until `Status=SUCCEEDED` and `AutoPinStatus=PINNED`, and then call `PublishDashboardVersion`.
+     *
+     * @param request - CreateDashboardRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateDashboardResponse
+     *
+     * @param CreateDashboardRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return CreateDashboardResponse
+     */
+    public function createDashboardWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->commitMessage) {
+            @$body['CommitMessage'] = $request->commitMessage;
+        }
+
+        if (null !== $request->description) {
+            @$body['Description'] = $request->description;
+        }
+
+        if (null !== $request->filterValues) {
+            @$body['FilterValues'] = $request->filterValues;
+        }
+
+        if (null !== $request->name) {
+            @$body['Name'] = $request->name;
+        }
+
+        if (null !== $request->source) {
+            @$body['Source'] = $request->source;
+        }
+
+        if (null !== $request->sourceUploadId) {
+            @$body['SourceUploadId'] = $request->sourceUploadId;
+        }
+
+        if (null !== $request->title) {
+            @$body['Title'] = $request->title;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateDashboard',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateDashboardResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a dashboard and saves the initial version.
+     *
+     * @remarks
+     * - You must specify either `Source` or `SourceUploadId`, but not both. To use the upload method, first call `CreateDashboardSourceUpload` to obtain a ticket and upload the envelope JSON (`{"source": {...}, "filterValues"?: {...}}`), and then pass the `SourceUploadId`.
+     * - If the uploaded envelope already contains `filterValues`, do not pass `FilterValues` again in the request. If `FilterValues` is omitted, the server automatically populates it with the default filter values from the descriptor object.
+     * - `Title` and `Description` are persisted in the dashboard body and overwrite the fields with the same names in `Source.descriptor.metadata`. `CommitMessage` similarly overwrites `descriptor.commitMessage`. To modify metadata later, call `UpdateDashboard`.
+     * - `Name` must be unique within the current tenant. If `Name` is not provided, the server uses the generated `DashboardId` by default.
+     * - Repeated calls using the same `SourceUploadId` are idempotent and return the same dashboard and initial version.
+     * - Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling `ExecuteDashboardQueries(AutoPin=true)` and polling `GetDashboardExecution` until `Status=SUCCEEDED` and `AutoPinStatus=PINNED`, and then call `PublishDashboardVersion`.
+     *
+     * @param request - CreateDashboardRequest
+     *
+     * @returns CreateDashboardResponse
+     *
+     * @param CreateDashboardRequest $request
+     *
+     * @return CreateDashboardResponse
+     */
+    public function createDashboard($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createDashboardWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a temporary upload ticket for the dashboard authoring source.
+     *
+     * @remarks
+     * - When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP `POST` request with `multipart/form-data` to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.
+     * - The uploaded file content must be a UTF-8 encoded JSON object envelope: `{"source": {...}, "filterValues"?: {...}}`. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).
+     * - UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.
+     *
+     * @param request - CreateDashboardSourceUploadRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateDashboardSourceUploadResponse
+     *
+     * @param CreateDashboardSourceUploadRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return CreateDashboardSourceUploadResponse
+     */
+    public function createDashboardSourceUploadWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->endpoint) {
+            @$body['Endpoint'] = $request->endpoint;
+        }
+
+        if (null !== $request->sizeBytes) {
+            @$body['SizeBytes'] = $request->sizeBytes;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateDashboardSourceUpload',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateDashboardSourceUploadResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a temporary upload ticket for the dashboard authoring source.
+     *
+     * @remarks
+     * - When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP `POST` request with `multipart/form-data` to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.
+     * - The uploaded file content must be a UTF-8 encoded JSON object envelope: `{"source": {...}, "filterValues"?: {...}}`. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).
+     * - UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.
+     *
+     * @param request - CreateDashboardSourceUploadRequest
+     *
+     * @returns CreateDashboardSourceUploadResponse
+     *
+     * @param CreateDashboardSourceUploadRequest $request
+     *
+     * @return CreateDashboardSourceUploadResponse
+     */
+    public function createDashboardSourceUpload($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createDashboardSourceUploadWithOptions($request, $runtime);
     }
 
     /**
@@ -686,6 +962,77 @@ class Ada extends OpenApiClient
     }
 
     /**
+     * Deletes a specified dashboard.
+     *
+     * @remarks
+     * - Only the dashboard owner (`OWNER`) can delete the dashboard. Callers with `EDIT` or `READ` permissions, or without permissions, receive a `403 Forbidden.Dashboard` error.
+     * - After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.
+     * - Uses `ExpectedRevision` for optimistic concurrency control. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
+     *
+     * @param request - DeleteDashboardRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteDashboardResponse
+     *
+     * @param DeleteDashboardRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return DeleteDashboardResponse
+     */
+    public function deleteDashboardWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dashboardId) {
+            @$body['DashboardId'] = $request->dashboardId;
+        }
+
+        if (null !== $request->expectedRevision) {
+            @$body['ExpectedRevision'] = $request->expectedRevision;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteDashboard',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteDashboardResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a specified dashboard.
+     *
+     * @remarks
+     * - Only the dashboard owner (`OWNER`) can delete the dashboard. Callers with `EDIT` or `READ` permissions, or without permissions, receive a `403 Forbidden.Dashboard` error.
+     * - After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.
+     * - Uses `ExpectedRevision` for optimistic concurrency control. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
+     *
+     * @param request - DeleteDashboardRequest
+     *
+     * @returns DeleteDashboardResponse
+     *
+     * @param DeleteDashboardRequest $request
+     *
+     * @return DeleteDashboardResponse
+     */
+    public function deleteDashboard($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteDashboardWithOptions($request, $runtime);
+    }
+
+    /**
      * Soft-deletes a skill that the current caller has permission to modify.
      *
      * @remarks
@@ -756,6 +1103,113 @@ class Ada extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteSkillWithOptions($request, $runtime);
+    }
+
+    /**
+     * Asynchronously triggers the execution of one or more queries for a specified version of a dashboard.
+     *
+     * @remarks
+     * - Permissions:
+     *   - `OWNER` or `EDIT` can execute queries on any saved version and can set `AutoPin=true`.
+     *   - `READ` can only trigger query execution on the `PublishedVersion` (for real-time queries or filter switching by readers). Setting `AutoPin=true` and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns `429 Throttling.Dashboard`.
+     * - Write operations and `AutoPin` semantics (RAM authorization is required for write operations):
+     *   - `AutoPin=true` indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the `Revision`, and the current `FilterValues` are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. `AutoPin=true` is only allowed for the current latest version or a published version. Calls to other historical versions return `409 Conflict.VersionNotPinnable`.
+     *   - If `AutoPin=true` and `FilterValues` change, `QueryIds` must cover all queries affected by the changed filters. Otherwise, the submission phase returns `400 InvalidParameter`.
+     *   - `ReuseSucceededResults=true` only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous `AutoPin=true` failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.
+     *   - When `AutoPin=true` and all queries in the batch hit `REUSED`, the server synchronously completes pinning with a new batch and returns the original `ExecutionId`. Because the original execution belongs to the old batch, subsequent polling of `GetDashboardExecution` may observe `AutoPinStatus: "SUPERSEDED"`. In this case, call `GetDashboard` with `IncludeContent=true` to verify the version binding results.
+     * - If `QueryIds` is omitted, all queries declared in the target version are executed. If `QueryIds` is provided, only the specified queries (1 to 50, no duplicates) are executed.
+     * - This operation asynchronously returns an execution receipt (`ExecutionId`). Poll `GetDashboardExecution` (strictly read-only, including `AutoPinStatus`) until the status changes to `SUCCEEDED`, and then call `GetDashboardExecutionResult` to read the data.
+     *
+     * @param tmpReq - ExecuteDashboardQueriesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ExecuteDashboardQueriesResponse
+     *
+     * @param ExecuteDashboardQueriesRequest $tmpReq
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ExecuteDashboardQueriesResponse
+     */
+    public function executeDashboardQueriesWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ExecuteDashboardQueriesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->queryIds) {
+            $request->queryIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->queryIds, 'QueryIds', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->autoPin) {
+            @$body['AutoPin'] = $request->autoPin;
+        }
+
+        if (null !== $request->dashboardId) {
+            @$body['DashboardId'] = $request->dashboardId;
+        }
+
+        if (null !== $request->dashboardVersion) {
+            @$body['DashboardVersion'] = $request->dashboardVersion;
+        }
+
+        if (null !== $request->filterValues) {
+            @$body['FilterValues'] = $request->filterValues;
+        }
+
+        if (null !== $request->queryIdsShrink) {
+            @$body['QueryIds'] = $request->queryIdsShrink;
+        }
+
+        if (null !== $request->reuseSucceededResults) {
+            @$body['ReuseSucceededResults'] = $request->reuseSucceededResults;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ExecuteDashboardQueries',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ExecuteDashboardQueriesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Asynchronously triggers the execution of one or more queries for a specified version of a dashboard.
+     *
+     * @remarks
+     * - Permissions:
+     *   - `OWNER` or `EDIT` can execute queries on any saved version and can set `AutoPin=true`.
+     *   - `READ` can only trigger query execution on the `PublishedVersion` (for real-time queries or filter switching by readers). Setting `AutoPin=true` and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns `429 Throttling.Dashboard`.
+     * - Write operations and `AutoPin` semantics (RAM authorization is required for write operations):
+     *   - `AutoPin=true` indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the `Revision`, and the current `FilterValues` are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. `AutoPin=true` is only allowed for the current latest version or a published version. Calls to other historical versions return `409 Conflict.VersionNotPinnable`.
+     *   - If `AutoPin=true` and `FilterValues` change, `QueryIds` must cover all queries affected by the changed filters. Otherwise, the submission phase returns `400 InvalidParameter`.
+     *   - `ReuseSucceededResults=true` only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous `AutoPin=true` failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.
+     *   - When `AutoPin=true` and all queries in the batch hit `REUSED`, the server synchronously completes pinning with a new batch and returns the original `ExecutionId`. Because the original execution belongs to the old batch, subsequent polling of `GetDashboardExecution` may observe `AutoPinStatus: "SUPERSEDED"`. In this case, call `GetDashboard` with `IncludeContent=true` to verify the version binding results.
+     * - If `QueryIds` is omitted, all queries declared in the target version are executed. If `QueryIds` is provided, only the specified queries (1 to 50, no duplicates) are executed.
+     * - This operation asynchronously returns an execution receipt (`ExecutionId`). Poll `GetDashboardExecution` (strictly read-only, including `AutoPinStatus`) until the status changes to `SUCCEEDED`, and then call `GetDashboardExecutionResult` to read the data.
+     *
+     * @param request - ExecuteDashboardQueriesRequest
+     *
+     * @returns ExecuteDashboardQueriesResponse
+     *
+     * @param ExecuteDashboardQueriesRequest $request
+     *
+     * @return ExecuteDashboardQueriesResponse
+     */
+    public function executeDashboardQueries($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->executeDashboardQueriesWithOptions($request, $runtime);
     }
 
     /**
@@ -979,6 +1433,255 @@ class Ada extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getAgentSessionModelWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves the metadata or unified version content of a single dashboard.
+     *
+     * @remarks
+     * - You can query by `DashboardId` or `Name`. Specify only one of these parameters. If `IncludeContent` is not specified or is set to `false`, only the lightweight `Dashboard` metadata is returned.
+     * - When `IncludeContent` is set to `true`, the response parameters are filtered based on the caller\\"s permissions:
+     *   - All authorized roles (`READ`, `EDIT`, and `OWNER`) return the server-compiled secure runtime `Content`, host configurations (`ViewMode`, `RefreshPolicy`, `RefreshIntervalSeconds`, `TimeZone`, `Filters`, `InsightSlots`, `HasUnpublishedChanges`, `PublishedVersion`, and `DataUpdateTime`), and the binding and pinned result references for each query.
+     *   - Only the `EDIT` and `OWNER` roles return edit-mode fields (`Source`, `FilterValues`, `CommitMessage`, `ChangeOrigin`, `RestoredFromVersion`, and `GmtCreate`, as well as `ConnectorId`, `Sql`, `Dialect`, and `ExecutionConfig` for each query). These fields are strictly excluded for the `READ` role, and `HasUnpublishedChanges` is always `false`.
+     * - Callers with only `READ` permissions can only read the `PublishedVersion`. A `403 Forbidden.Dashboard` error is uniformly returned for unpublished versions, unauthorized access, non-existent `Name` values, or when a non-published `DashboardVersion` is specified.
+     * - Data reading loop: When `ViewMode` is `SNAPSHOT`, the system preferentially calls `GetDashboardExecutionResult` by `Queries[].PinnedExecutionId` to read pinned data in pages. When `ViewMode` is `LIVE`, the reader switches filters, or the pinned results have expired, the system calls `ExecuteDashboardQueries` for asynchronous execution, polls `GetDashboardExecution` until the status is `SUCCEEDED`, and then calls `GetDashboardExecutionResult` to read the data.
+     *
+     * @param request - GetDashboardRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDashboardResponse
+     *
+     * @param GetDashboardRequest $request
+     * @param RuntimeOptions      $runtime
+     *
+     * @return GetDashboardResponse
+     */
+    public function getDashboardWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dashboardId) {
+            @$body['DashboardId'] = $request->dashboardId;
+        }
+
+        if (null !== $request->dashboardVersion) {
+            @$body['DashboardVersion'] = $request->dashboardVersion;
+        }
+
+        if (null !== $request->includeContent) {
+            @$body['IncludeContent'] = $request->includeContent;
+        }
+
+        if (null !== $request->name) {
+            @$body['Name'] = $request->name;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetDashboard',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDashboardResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the metadata or unified version content of a single dashboard.
+     *
+     * @remarks
+     * - You can query by `DashboardId` or `Name`. Specify only one of these parameters. If `IncludeContent` is not specified or is set to `false`, only the lightweight `Dashboard` metadata is returned.
+     * - When `IncludeContent` is set to `true`, the response parameters are filtered based on the caller\\"s permissions:
+     *   - All authorized roles (`READ`, `EDIT`, and `OWNER`) return the server-compiled secure runtime `Content`, host configurations (`ViewMode`, `RefreshPolicy`, `RefreshIntervalSeconds`, `TimeZone`, `Filters`, `InsightSlots`, `HasUnpublishedChanges`, `PublishedVersion`, and `DataUpdateTime`), and the binding and pinned result references for each query.
+     *   - Only the `EDIT` and `OWNER` roles return edit-mode fields (`Source`, `FilterValues`, `CommitMessage`, `ChangeOrigin`, `RestoredFromVersion`, and `GmtCreate`, as well as `ConnectorId`, `Sql`, `Dialect`, and `ExecutionConfig` for each query). These fields are strictly excluded for the `READ` role, and `HasUnpublishedChanges` is always `false`.
+     * - Callers with only `READ` permissions can only read the `PublishedVersion`. A `403 Forbidden.Dashboard` error is uniformly returned for unpublished versions, unauthorized access, non-existent `Name` values, or when a non-published `DashboardVersion` is specified.
+     * - Data reading loop: When `ViewMode` is `SNAPSHOT`, the system preferentially calls `GetDashboardExecutionResult` by `Queries[].PinnedExecutionId` to read pinned data in pages. When `ViewMode` is `LIVE`, the reader switches filters, or the pinned results have expired, the system calls `ExecuteDashboardQueries` for asynchronous execution, polls `GetDashboardExecution` until the status is `SUCCEEDED`, and then calls `GetDashboardExecutionResult` to read the data.
+     *
+     * @param request - GetDashboardRequest
+     *
+     * @returns GetDashboardResponse
+     *
+     * @param GetDashboardRequest $request
+     *
+     * @return GetDashboardResponse
+     */
+    public function getDashboard($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getDashboardWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the latest status and diagnostic information of a single dashboard query execution.
+     *
+     * @remarks
+     * - This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.
+     * - Users with `OWNER` or `EDIT` permissions can query the query executions under the dashboard. Users with `READ` permissions can only query the execution records initiated by themselves in the current `PublishedVersion`.
+     * - `Status` state machine:
+     *   - Non-terminal states: `QUEUED` (queued) and `RUNNING` (executing or writing results). The caller can continue polling.
+     *   - Terminal states: `SUCCEEDED` (execution succeeded, and you can call `GetDashboardExecutionResult` to read the results), `FAILED` (execution failed, see `Error` for details), `CANCELLED` (cancelled), and `EXPIRED` (the execution deadline `DeadlineAt` is exceeded, and you must call `ExecuteDashboardQueries` again).
+     * - When the execution is initiated by `ExecuteDashboardQueries(AutoPin=true)`, `AutoPinStatus` is additionally returned: `PENDING` (waiting for the entire batch to complete pinning), `PINNED` (the current batch is pinned), `SUPERSEDED` (overwritten by a newer batch), and `FAILED` (failures or timeouts exist in the batch, or pinning validation fails).
+     * - The `Error` object is returned only in non-success terminal states or when a failure occurs. You can use `Error.Retryable` to determine whether a retry is recommended.
+     *
+     * @param request - GetDashboardExecutionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDashboardExecutionResponse
+     *
+     * @param GetDashboardExecutionRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return GetDashboardExecutionResponse
+     */
+    public function getDashboardExecutionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dashboardId) {
+            @$body['DashboardId'] = $request->dashboardId;
+        }
+
+        if (null !== $request->executionId) {
+            @$body['ExecutionId'] = $request->executionId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetDashboardExecution',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDashboardExecutionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the latest status and diagnostic information of a single dashboard query execution.
+     *
+     * @remarks
+     * - This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.
+     * - Users with `OWNER` or `EDIT` permissions can query the query executions under the dashboard. Users with `READ` permissions can only query the execution records initiated by themselves in the current `PublishedVersion`.
+     * - `Status` state machine:
+     *   - Non-terminal states: `QUEUED` (queued) and `RUNNING` (executing or writing results). The caller can continue polling.
+     *   - Terminal states: `SUCCEEDED` (execution succeeded, and you can call `GetDashboardExecutionResult` to read the results), `FAILED` (execution failed, see `Error` for details), `CANCELLED` (cancelled), and `EXPIRED` (the execution deadline `DeadlineAt` is exceeded, and you must call `ExecuteDashboardQueries` again).
+     * - When the execution is initiated by `ExecuteDashboardQueries(AutoPin=true)`, `AutoPinStatus` is additionally returned: `PENDING` (waiting for the entire batch to complete pinning), `PINNED` (the current batch is pinned), `SUPERSEDED` (overwritten by a newer batch), and `FAILED` (failures or timeouts exist in the batch, or pinning validation fails).
+     * - The `Error` object is returned only in non-success terminal states or when a failure occurs. You can use `Error.Retryable` to determine whether a retry is recommended.
+     *
+     * @param request - GetDashboardExecutionRequest
+     *
+     * @returns GetDashboardExecutionResponse
+     *
+     * @param GetDashboardExecutionRequest $request
+     *
+     * @return GetDashboardExecutionResponse
+     */
+    public function getDashboardExecution($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getDashboardExecutionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves paginated tabular result data for a dashboard query execution.
+     *
+     * @remarks
+     * - Permission rules:
+     *   - Callers with only `READ` permissions can read the execution results pinned to the current published version (`PinnedExecutionId`), as well as the real-time or filter-switching query results they initiated in the current published version. Querying other execution IDs returns `404 Execution.NotFound`.
+     *   - Callers with `OWNER` or `EDIT` permissions can read published results and successful trial run results that are not yet pinned.
+     * - Only execution results with a status of `SUCCEEDED` are readable. If the execution is not finished, `409 Execution.NotFinished` is returned. If the result has expired, `409 Execution.ResultExpired` is returned.
+     * - `Rows` is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in `Columns`. Cell types can be string, number, boolean, or `null`. `DECIMAL` values are uniformly output as strings, and `DATETIME` values are uniformly output in ISO 8601 UTC format.
+     * - Use `NextToken` (an opaque pagination token returned by the server) and `MaxResults` (1 to 500 rows per page, default 100) for pagination. Do not pass `NextToken` for the first page query. When there are no more rows, `NextToken` is empty or not returned.
+     *
+     * @param request - GetDashboardExecutionResultRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDashboardExecutionResultResponse
+     *
+     * @param GetDashboardExecutionResultRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return GetDashboardExecutionResultResponse
+     */
+    public function getDashboardExecutionResultWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dashboardId) {
+            @$body['DashboardId'] = $request->dashboardId;
+        }
+
+        if (null !== $request->executionId) {
+            @$body['ExecutionId'] = $request->executionId;
+        }
+
+        if (null !== $request->maxResults) {
+            @$body['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$body['NextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetDashboardExecutionResult',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDashboardExecutionResultResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves paginated tabular result data for a dashboard query execution.
+     *
+     * @remarks
+     * - Permission rules:
+     *   - Callers with only `READ` permissions can read the execution results pinned to the current published version (`PinnedExecutionId`), as well as the real-time or filter-switching query results they initiated in the current published version. Querying other execution IDs returns `404 Execution.NotFound`.
+     *   - Callers with `OWNER` or `EDIT` permissions can read published results and successful trial run results that are not yet pinned.
+     * - Only execution results with a status of `SUCCEEDED` are readable. If the execution is not finished, `409 Execution.NotFinished` is returned. If the result has expired, `409 Execution.ResultExpired` is returned.
+     * - `Rows` is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in `Columns`. Cell types can be string, number, boolean, or `null`. `DECIMAL` values are uniformly output as strings, and `DATETIME` values are uniformly output in ISO 8601 UTC format.
+     * - Use `NextToken` (an opaque pagination token returned by the server) and `MaxResults` (1 to 500 rows per page, default 100) for pagination. Do not pass `NextToken` for the first page query. When there are no more rows, `NextToken` is empty or not returned.
+     *
+     * @param request - GetDashboardExecutionResultRequest
+     *
+     * @returns GetDashboardExecutionResultResponse
+     *
+     * @param GetDashboardExecutionResultRequest $request
+     *
+     * @return GetDashboardExecutionResultResponse
+     */
+    public function getDashboardExecutionResult($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getDashboardExecutionResultWithOptions($request, $runtime);
     }
 
     /**
@@ -1387,6 +2090,168 @@ class Ada extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listAgentsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the list of historical versions of a dashboard by using paging.
+     *
+     * @remarks
+     * - Only callers with `OWNER` or `EDIT` permissions can query the version history. Callers with `READ` or no permissions will receive a `403 Forbidden.Dashboard` error.
+     * - Versions are returned in descending order of version number, with the latest version first.
+     * - Cursor-based pagination is used. If the response returns a non-empty `NextToken`, use it as the `NextToken` in the next request to retrieve more results. If no more results are available, `NextToken` is empty or not returned.
+     *
+     * @param request - ListDashboardVersionsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDashboardVersionsResponse
+     *
+     * @param ListDashboardVersionsRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return ListDashboardVersionsResponse
+     */
+    public function listDashboardVersionsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dashboardId) {
+            @$body['DashboardId'] = $request->dashboardId;
+        }
+
+        if (null !== $request->maxResults) {
+            @$body['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$body['NextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListDashboardVersions',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDashboardVersionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the list of historical versions of a dashboard by using paging.
+     *
+     * @remarks
+     * - Only callers with `OWNER` or `EDIT` permissions can query the version history. Callers with `READ` or no permissions will receive a `403 Forbidden.Dashboard` error.
+     * - Versions are returned in descending order of version number, with the latest version first.
+     * - Cursor-based pagination is used. If the response returns a non-empty `NextToken`, use it as the `NextToken` in the next request to retrieve more results. If no more results are available, `NextToken` is empty or not returned.
+     *
+     * @param request - ListDashboardVersionsRequest
+     *
+     * @returns ListDashboardVersionsResponse
+     *
+     * @param ListDashboardVersionsRequest $request
+     *
+     * @return ListDashboardVersionsResponse
+     */
+    public function listDashboardVersions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listDashboardVersionsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Lists the dashboards accessible to the current caller by using paging.
+     *
+     * @remarks
+     * - Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.
+     * - Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.
+     * - Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.
+     *
+     * @param request - ListDashboardsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDashboardsResponse
+     *
+     * @param ListDashboardsRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return ListDashboardsResponse
+     */
+    public function listDashboardsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->keyword) {
+            @$body['Keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->maxResults) {
+            @$body['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->name) {
+            @$body['Name'] = $request->name;
+        }
+
+        if (null !== $request->nextToken) {
+            @$body['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->sortBy) {
+            @$body['SortBy'] = $request->sortBy;
+        }
+
+        if (null !== $request->sortOrder) {
+            @$body['SortOrder'] = $request->sortOrder;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListDashboards',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDashboardsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the dashboards accessible to the current caller by using paging.
+     *
+     * @remarks
+     * - Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.
+     * - Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.
+     * - Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.
+     *
+     * @param request - ListDashboardsRequest
+     *
+     * @returns ListDashboardsResponse
+     *
+     * @param ListDashboardsRequest $request
+     *
+     * @return ListDashboardsResponse
+     */
+    public function listDashboards($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listDashboardsWithOptions($request, $runtime);
     }
 
     /**
@@ -1889,6 +2754,85 @@ class Ada extends OpenApiClient
     }
 
     /**
+     * Publishes a specified version of a dashboard as an externally visible version.
+     *
+     * @remarks
+     * - Requires `OWNER` or `EDIT` permissions. Returns `403 Forbidden.Dashboard` if you lack the required permissions.
+     * - When the target version is in snapshot pattern (`viewMode: "snapshot"`), all queries in the version must have been executed by using `ExecuteDashboardQueries` (Settings `AutoPin=true`) to automatically pin valid results. The results must meet the output contract and budget limits. Returns `409 Dashboard.ResultsNotPinned` if any query lacks pinned valid results. Returns `400 InvalidParameter` if the pinned results do not meet the output contract or budget limits. The real-time mode (`viewMode: "live"`) does not require pre-pinned query results.
+     * - Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns `409 Conflict`.
+     * - Uses `ExpectedRevision` for optimistic concurrent control. Returns `409 Conflict.ResourceVersion` if the dashboard has been modified by another request.
+     * - After the version is published, callers with only `READ` permissions can retrieve the published version and its compiled runtime content by calling `GetDashboard` (Settings `IncludeContent=true`).
+     *
+     * @param request - PublishDashboardVersionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns PublishDashboardVersionResponse
+     *
+     * @param PublishDashboardVersionRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return PublishDashboardVersionResponse
+     */
+    public function publishDashboardVersionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dashboardId) {
+            @$body['DashboardId'] = $request->dashboardId;
+        }
+
+        if (null !== $request->dashboardVersion) {
+            @$body['DashboardVersion'] = $request->dashboardVersion;
+        }
+
+        if (null !== $request->expectedRevision) {
+            @$body['ExpectedRevision'] = $request->expectedRevision;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'PublishDashboardVersion',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return PublishDashboardVersionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Publishes a specified version of a dashboard as an externally visible version.
+     *
+     * @remarks
+     * - Requires `OWNER` or `EDIT` permissions. Returns `403 Forbidden.Dashboard` if you lack the required permissions.
+     * - When the target version is in snapshot pattern (`viewMode: "snapshot"`), all queries in the version must have been executed by using `ExecuteDashboardQueries` (Settings `AutoPin=true`) to automatically pin valid results. The results must meet the output contract and budget limits. Returns `409 Dashboard.ResultsNotPinned` if any query lacks pinned valid results. Returns `400 InvalidParameter` if the pinned results do not meet the output contract or budget limits. The real-time mode (`viewMode: "live"`) does not require pre-pinned query results.
+     * - Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns `409 Conflict`.
+     * - Uses `ExpectedRevision` for optimistic concurrent control. Returns `409 Conflict.ResourceVersion` if the dashboard has been modified by another request.
+     * - After the version is published, callers with only `READ` permissions can retrieve the published version and its compiled runtime content by calling `GetDashboard` (Settings `IncludeContent=true`).
+     *
+     * @param request - PublishDashboardVersionRequest
+     *
+     * @returns PublishDashboardVersionResponse
+     *
+     * @param PublishDashboardVersionRequest $request
+     *
+     * @return PublishDashboardVersionResponse
+     */
+    public function publishDashboardVersion($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->publishDashboardVersionWithOptions($request, $runtime);
+    }
+
+    /**
      * Submits the approval choice or question answer for the current pending interaction.
      *
      * @remarks
@@ -1967,6 +2911,83 @@ class Ada extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->replyAgentSessionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Restores a dashboard to a specified historical version and generates a new version.
+     *
+     * @remarks
+     * - The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the `ChangeOrigin` of the new version as `MANUAL` and the `RestoredFromVersion` as the source version number.
+     * - You must have `OWNER` or `EDIT` permissions. If you lack the required permissions, a `403 Forbidden.Dashboard` error is returned.
+     * - Uses `ExpectedRevision` for optimistic concurrency control. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
+     * - The new version generated by the restoration is not automatically published. To make it take effect, call `PublishDashboardVersion`.
+     *
+     * @param request - RestoreDashboardVersionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RestoreDashboardVersionResponse
+     *
+     * @param RestoreDashboardVersionRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return RestoreDashboardVersionResponse
+     */
+    public function restoreDashboardVersionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dashboardId) {
+            @$body['DashboardId'] = $request->dashboardId;
+        }
+
+        if (null !== $request->dashboardVersion) {
+            @$body['DashboardVersion'] = $request->dashboardVersion;
+        }
+
+        if (null !== $request->expectedRevision) {
+            @$body['ExpectedRevision'] = $request->expectedRevision;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'RestoreDashboardVersion',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return RestoreDashboardVersionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Restores a dashboard to a specified historical version and generates a new version.
+     *
+     * @remarks
+     * - The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the `ChangeOrigin` of the new version as `MANUAL` and the `RestoredFromVersion` as the source version number.
+     * - You must have `OWNER` or `EDIT` permissions. If you lack the required permissions, a `403 Forbidden.Dashboard` error is returned.
+     * - Uses `ExpectedRevision` for optimistic concurrency control. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
+     * - The new version generated by the restoration is not automatically published. To make it take effect, call `PublishDashboardVersion`.
+     *
+     * @param request - RestoreDashboardVersionRequest
+     *
+     * @returns RestoreDashboardVersionResponse
+     *
+     * @param RestoreDashboardVersionRequest $request
+     *
+     * @return RestoreDashboardVersionResponse
+     */
+    public function restoreDashboardVersion($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->restoreDashboardVersionWithOptions($request, $runtime);
     }
 
     /**
@@ -2214,6 +3235,113 @@ class Ada extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateAgentWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates dashboard metadata or creates a new version based on source code or a partial patch.
+     *
+     * @remarks
+     * - Supports two types of updates. Both types are protected by the `ExpectedRevision` optimistic concurrency lock:
+     *   - **Metadata-only update**: Pass only `Name`, `Title`, or `Description`. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass `FilterValues` or `CommitMessage` alone.
+     *   - **Content version update**: Pass `Source`, `SourceUploadId`, or `Patch`. Choose one of these parameters. You can also pass it with `Name`, `Title`, `Description`, `FilterValues`, or `CommitMessage`. After the server performs static compilation and security validation, a new version is created. The `Version` and the latest `Revision` are returned. The `Patch` parameter is limited to 64 KiB and only allows partial merging of `meta`, `filters`, and `queries`. Direct modification of HTML is not supported.
+     * - Requires `OWNER` or `EDIT` permissions for the dashboard. If you do not have the required permissions, a `403 Forbidden.Dashboard` error is returned.
+     * - An optimistic concurrency conflict returns a `409 Conflict.ResourceVersion` error. Call `GetDashboard` again to obtain the latest `Revision` and then retry.
+     *
+     * @param request - UpdateDashboardRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateDashboardResponse
+     *
+     * @param UpdateDashboardRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return UpdateDashboardResponse
+     */
+    public function updateDashboardWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->commitMessage) {
+            @$body['CommitMessage'] = $request->commitMessage;
+        }
+
+        if (null !== $request->dashboardId) {
+            @$body['DashboardId'] = $request->dashboardId;
+        }
+
+        if (null !== $request->description) {
+            @$body['Description'] = $request->description;
+        }
+
+        if (null !== $request->expectedRevision) {
+            @$body['ExpectedRevision'] = $request->expectedRevision;
+        }
+
+        if (null !== $request->filterValues) {
+            @$body['FilterValues'] = $request->filterValues;
+        }
+
+        if (null !== $request->name) {
+            @$body['Name'] = $request->name;
+        }
+
+        if (null !== $request->patch) {
+            @$body['Patch'] = $request->patch;
+        }
+
+        if (null !== $request->source) {
+            @$body['Source'] = $request->source;
+        }
+
+        if (null !== $request->sourceUploadId) {
+            @$body['SourceUploadId'] = $request->sourceUploadId;
+        }
+
+        if (null !== $request->title) {
+            @$body['Title'] = $request->title;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateDashboard',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateDashboardResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates dashboard metadata or creates a new version based on source code or a partial patch.
+     *
+     * @remarks
+     * - Supports two types of updates. Both types are protected by the `ExpectedRevision` optimistic concurrency lock:
+     *   - **Metadata-only update**: Pass only `Name`, `Title`, or `Description`. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass `FilterValues` or `CommitMessage` alone.
+     *   - **Content version update**: Pass `Source`, `SourceUploadId`, or `Patch`. Choose one of these parameters. You can also pass it with `Name`, `Title`, `Description`, `FilterValues`, or `CommitMessage`. After the server performs static compilation and security validation, a new version is created. The `Version` and the latest `Revision` are returned. The `Patch` parameter is limited to 64 KiB and only allows partial merging of `meta`, `filters`, and `queries`. Direct modification of HTML is not supported.
+     * - Requires `OWNER` or `EDIT` permissions for the dashboard. If you do not have the required permissions, a `403 Forbidden.Dashboard` error is returned.
+     * - An optimistic concurrency conflict returns a `409 Conflict.ResourceVersion` error. Call `GetDashboard` again to obtain the latest `Revision` and then retry.
+     *
+     * @param request - UpdateDashboardRequest
+     *
+     * @returns UpdateDashboardResponse
+     *
+     * @param UpdateDashboardRequest $request
+     *
+     * @return UpdateDashboardResponse
+     */
+    public function updateDashboard($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateDashboardWithOptions($request, $runtime);
     }
 
     /**
