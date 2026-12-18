@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonResponseBody\data\environments;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonResponseBody\data\environments\policies\bindEntity;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonResponseBody\data\environments\policies\metricCheckRule;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonResponseBody\data\environments\policies\protocols;
 
@@ -14,6 +15,11 @@ class policies extends Model
      * @var string
      */
     public $alertDefaultStatus;
+
+    /**
+     * @var bindEntity
+     */
+    public $bindEntity;
 
     /**
      * @var bool
@@ -46,6 +52,7 @@ class policies extends Model
     public $targetAddonName;
     protected $_name = [
         'alertDefaultStatus' => 'alertDefaultStatus',
+        'bindEntity' => 'bindEntity',
         'defaultInstall' => 'defaultInstall',
         'enableServiceAccount' => 'enableServiceAccount',
         'metricCheckRule' => 'metricCheckRule',
@@ -56,6 +63,9 @@ class policies extends Model
 
     public function validate()
     {
+        if (null !== $this->bindEntity) {
+            $this->bindEntity->validate();
+        }
         if (null !== $this->metricCheckRule) {
             $this->metricCheckRule->validate();
         }
@@ -70,6 +80,10 @@ class policies extends Model
         $res = [];
         if (null !== $this->alertDefaultStatus) {
             $res['alertDefaultStatus'] = $this->alertDefaultStatus;
+        }
+
+        if (null !== $this->bindEntity) {
+            $res['bindEntity'] = null !== $this->bindEntity ? $this->bindEntity->toArray($noStream) : $this->bindEntity;
         }
 
         if (null !== $this->defaultInstall) {
@@ -116,6 +130,10 @@ class policies extends Model
         $model = new self();
         if (isset($map['alertDefaultStatus'])) {
             $model->alertDefaultStatus = $map['alertDefaultStatus'];
+        }
+
+        if (isset($map['bindEntity'])) {
+            $model->bindEntity = bindEntity::fromMap($map['bindEntity']);
         }
 
         if (isset($map['defaultInstall'])) {
