@@ -36,14 +36,26 @@ class PaiDashboardImportMount extends Model
     /**
      * @var string
      */
+    public $roleArn;
+
+    /**
+     * @var string
+     */
     public $sourceSubPath;
+
+    /**
+     * @var string
+     */
+    public $uri;
     protected $_name = [
         'dataSourceId' => 'DataSourceId',
         'dataSourceType' => 'DataSourceType',
         'dataSourceVersion' => 'DataSourceVersion',
         'id' => 'Id',
         'mountPath' => 'MountPath',
+        'roleArn' => 'RoleArn',
         'sourceSubPath' => 'SourceSubPath',
+        'uri' => 'Uri',
     ];
 
     public function validate()
@@ -74,8 +86,16 @@ class PaiDashboardImportMount extends Model
             $res['MountPath'] = $this->mountPath;
         }
 
+        if (null !== $this->roleArn) {
+            $res['RoleArn'] = $this->roleArn;
+        }
+
         if (null !== $this->sourceSubPath) {
             $res['SourceSubPath'] = $this->sourceSubPath;
+        }
+
+        if (null !== $this->uri) {
+            $res['Uri'] = $this->uri;
         }
 
         return $res;
@@ -109,8 +129,16 @@ class PaiDashboardImportMount extends Model
             $model->mountPath = $map['MountPath'];
         }
 
+        if (isset($map['RoleArn'])) {
+            $model->roleArn = $map['RoleArn'];
+        }
+
         if (isset($map['SourceSubPath'])) {
             $model->sourceSubPath = $map['SourceSubPath'];
+        }
+
+        if (isset($map['Uri'])) {
+            $model->uri = $map['Uri'];
         }
 
         return $model;

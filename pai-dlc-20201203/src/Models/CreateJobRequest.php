@@ -8,6 +8,7 @@ use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\CreateJobRequest\codeSource;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\CreateJobRequest\customEnvs;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\CreateJobRequest\dataSources;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\CreateJobRequest\profileSpec;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\CreateJobRequest\userVpc;
 
 class CreateJobRequest extends Model
@@ -93,6 +94,11 @@ class CreateJobRequest extends Model
     public $priority;
 
     /**
+     * @var profileSpec
+     */
+    public $profileSpec;
+
+    /**
      * @var string
      */
     public $resourceId;
@@ -163,6 +169,7 @@ class CreateJobRequest extends Model
         'jobType' => 'JobType',
         'options' => 'Options',
         'priority' => 'Priority',
+        'profileSpec' => 'ProfileSpec',
         'resourceId' => 'ResourceId',
         'schedulingStrategy' => 'SchedulingStrategy',
         'settings' => 'Settings',
@@ -198,6 +205,9 @@ class CreateJobRequest extends Model
         }
         if (\is_array($this->jobSpecs)) {
             Model::validateArray($this->jobSpecs);
+        }
+        if (null !== $this->profileSpec) {
+            $this->profileSpec->validate();
         }
         if (null !== $this->settings) {
             $this->settings->validate();
@@ -302,6 +312,10 @@ class CreateJobRequest extends Model
 
         if (null !== $this->priority) {
             $res['Priority'] = $this->priority;
+        }
+
+        if (null !== $this->profileSpec) {
+            $res['ProfileSpec'] = null !== $this->profileSpec ? $this->profileSpec->toArray($noStream) : $this->profileSpec;
         }
 
         if (null !== $this->resourceId) {
@@ -454,6 +468,10 @@ class CreateJobRequest extends Model
 
         if (isset($map['Priority'])) {
             $model->priority = $map['Priority'];
+        }
+
+        if (isset($map['ProfileSpec'])) {
+            $model->profileSpec = profileSpec::fromMap($map['ProfileSpec']);
         }
 
         if (isset($map['ResourceId'])) {

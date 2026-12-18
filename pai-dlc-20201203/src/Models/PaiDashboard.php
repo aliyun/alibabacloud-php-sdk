@@ -64,6 +64,11 @@ class PaiDashboard extends Model
     public $nasPath;
 
     /**
+     * @var string
+     */
+    public $nasUri;
+
+    /**
      * @var PaiDashboardPodResources
      */
     public $podResources;
@@ -199,6 +204,7 @@ class PaiDashboard extends Model
         'importStatus' => 'ImportStatus',
         'nasDataSourceId' => 'NasDataSourceId',
         'nasPath' => 'NasPath',
+        'nasUri' => 'NasUri',
         'podResources' => 'PodResources',
         'priority' => 'Priority',
         'privateIp' => 'PrivateIp',
@@ -302,6 +308,10 @@ class PaiDashboard extends Model
 
         if (null !== $this->nasPath) {
             $res['NasPath'] = $this->nasPath;
+        }
+
+        if (null !== $this->nasUri) {
+            $res['NasUri'] = $this->nasUri;
         }
 
         if (null !== $this->podResources) {
@@ -471,6 +481,10 @@ class PaiDashboard extends Model
 
         if (isset($map['NasPath'])) {
             $model->nasPath = $map['NasPath'];
+        }
+
+        if (isset($map['NasUri'])) {
+            $model->nasUri = $map['NasUri'];
         }
 
         if (isset($map['PodResources'])) {

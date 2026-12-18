@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobResponseBody\codeSource;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobResponseBody\customEnvs;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobResponseBody\dataSources;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobResponseBody\pods;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobResponseBody\profileSpec;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobResponseBody\restartRecord;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\GetJobResponseBody\userVpc;
 
@@ -75,6 +76,11 @@ class GetJobResponseBody extends Model
     public $envs;
 
     /**
+     * @var bool
+     */
+    public $GPUProfilingInjected;
+
+    /**
      * @var string
      */
     public $gmtCreateTime;
@@ -138,6 +144,11 @@ class GetJobResponseBody extends Model
      * @var int
      */
     public $priority;
+
+    /**
+     * @var profileSpec
+     */
+    public $profileSpec;
 
     /**
      * @var string
@@ -291,6 +302,7 @@ class GetJobResponseBody extends Model
         'elasticSpec' => 'ElasticSpec',
         'enabledDebugger' => 'EnabledDebugger',
         'envs' => 'Envs',
+        'GPUProfilingInjected' => 'GPUProfilingInjected',
         'gmtCreateTime' => 'GmtCreateTime',
         'gmtFailedTime' => 'GmtFailedTime',
         'gmtFinishTime' => 'GmtFinishTime',
@@ -304,6 +316,7 @@ class GetJobResponseBody extends Model
         'jobType' => 'JobType',
         'pods' => 'Pods',
         'priority' => 'Priority',
+        'profileSpec' => 'ProfileSpec',
         'reasonCode' => 'ReasonCode',
         'reasonMessage' => 'ReasonMessage',
         'requestCPU' => 'RequestCPU',
@@ -362,6 +375,9 @@ class GetJobResponseBody extends Model
         }
         if (\is_array($this->pods)) {
             Model::validateArray($this->pods);
+        }
+        if (null !== $this->profileSpec) {
+            $this->profileSpec->validate();
         }
         if (\is_array($this->restartRecord)) {
             Model::validateArray($this->restartRecord);
@@ -457,6 +473,10 @@ class GetJobResponseBody extends Model
             }
         }
 
+        if (null !== $this->GPUProfilingInjected) {
+            $res['GPUProfilingInjected'] = $this->GPUProfilingInjected;
+        }
+
         if (null !== $this->gmtCreateTime) {
             $res['GmtCreateTime'] = $this->gmtCreateTime;
         }
@@ -528,6 +548,10 @@ class GetJobResponseBody extends Model
 
         if (null !== $this->priority) {
             $res['Priority'] = $this->priority;
+        }
+
+        if (null !== $this->profileSpec) {
+            $res['ProfileSpec'] = null !== $this->profileSpec ? $this->profileSpec->toArray($noStream) : $this->profileSpec;
         }
 
         if (null !== $this->reasonCode) {
@@ -746,6 +770,10 @@ class GetJobResponseBody extends Model
             }
         }
 
+        if (isset($map['GPUProfilingInjected'])) {
+            $model->GPUProfilingInjected = $map['GPUProfilingInjected'];
+        }
+
         if (isset($map['GmtCreateTime'])) {
             $model->gmtCreateTime = $map['GmtCreateTime'];
         }
@@ -817,6 +845,10 @@ class GetJobResponseBody extends Model
 
         if (isset($map['Priority'])) {
             $model->priority = $map['Priority'];
+        }
+
+        if (isset($map['ProfileSpec'])) {
+            $model->profileSpec = profileSpec::fromMap($map['ProfileSpec']);
         }
 
         if (isset($map['ReasonCode'])) {
