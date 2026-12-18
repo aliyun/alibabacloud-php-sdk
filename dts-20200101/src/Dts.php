@@ -889,7 +889,7 @@ class Dts extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -897,7 +897,7 @@ class Dts extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $configureDtsJobReq->fileOssUrl = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -1008,7 +1008,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Configures alert rules to monitor the latency and abnormal status of a migration task.
+     * Configures alert rules to monitor the latency and abnormal status of a data migration task.
      *
      * @param Request - ConfigureMigrationJobAlertRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1083,7 +1083,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Configures alert rules to monitor the latency and abnormal status of a migration task.
+     * Configures alert rules to monitor the latency and abnormal status of a data migration task.
      *
      * @param Request - ConfigureMigrationJobAlertRequest
      *
@@ -1320,7 +1320,7 @@ class Dts extends OpenApiClient
      *
      * @remarks
      * Before you call this operation, you must call the [CreateSubscriptionInstance](https://help.aliyun.com/document_detail/49436.html) operation to create a change tracking instance.
-     * > In the **Advanced Settings** step of the console, move the pointer over the **Next: Save Task and Precheck** button, and then click **Preview OpenAPI Call** in the tooltip to view the parameter settings for configuring the instance by using API operations.
+     * > In the **Advanced Settings** step of the console, move the pointer over the **Save Task and Precheck** button, and then click **Preview OpenAPI Call** in the tooltip to view the parameter settings for configuring the instance by using API operations.
      *
      * @param Request - ConfigureSubscriptionInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1405,7 +1405,7 @@ class Dts extends OpenApiClient
      *
      * @remarks
      * Before you call this operation, you must call the [CreateSubscriptionInstance](https://help.aliyun.com/document_detail/49436.html) operation to create a change tracking instance.
-     * > In the **Advanced Settings** step of the console, move the pointer over the **Next: Save Task and Precheck** button, and then click **Preview OpenAPI Call** in the tooltip to view the parameter settings for configuring the instance by using API operations.
+     * > In the **Advanced Settings** step of the console, move the pointer over the **Save Task and Precheck** button, and then click **Preview OpenAPI Call** in the tooltip to view the parameter settings for configuring the instance by using API operations.
      *
      * @param Request - ConfigureSubscriptionInstanceRequest
      *
@@ -1423,7 +1423,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Configures monitoring alerts to monitor the latency and abnormal status of a change tracking channel.
+     * Configures alert rules to monitor the latency and abnormal states of a change tracking channel.
      *
      * @param Request - ConfigureSubscriptionInstanceAlertRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1498,7 +1498,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Configures monitoring alerts to monitor the latency and abnormal status of a change tracking channel.
+     * Configures alert rules to monitor the latency and abnormal states of a change tracking channel.
      *
      * @param Request - ConfigureSubscriptionInstanceAlertRequest
      *
@@ -1519,8 +1519,8 @@ class Dts extends OpenApiClient
      * Configures a legacy data synchronization task.
      *
      * @remarks
-     * Before calling this operation, ensure that you have called the [CreateSynchronizationJob](https://help.aliyun.com/document_detail/49446.html) operation to create a data synchronization instance.
-     * > - After this operation is successfully called, the data synchronization instance automatically starts and performs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
+     * Before you call this operation, you must call the [CreateSynchronizationJob](https://help.aliyun.com/document_detail/49446.html) operation to create a data synchronization instance.
+     * > - After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
      * - If the data synchronization instance fails to start, the precheck may have failed. You can call the [DescribeSynchronizationJobStatus](https://help.aliyun.com/document_detail/49453.html) operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to restart the data synchronization instance.
      *
      * @param Request - ConfigureSynchronizationJobRequest
@@ -1621,8 +1621,8 @@ class Dts extends OpenApiClient
      * Configures a legacy data synchronization task.
      *
      * @remarks
-     * Before calling this operation, ensure that you have called the [CreateSynchronizationJob](https://help.aliyun.com/document_detail/49446.html) operation to create a data synchronization instance.
-     * > - After this operation is successfully called, the data synchronization instance automatically starts and performs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
+     * Before you call this operation, you must call the [CreateSynchronizationJob](https://help.aliyun.com/document_detail/49446.html) operation to create a data synchronization instance.
+     * > - After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
      * - If the data synchronization instance fails to start, the precheck may have failed. You can call the [DescribeSynchronizationJobStatus](https://help.aliyun.com/document_detail/49453.html) operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to restart the data synchronization instance.
      *
      * @param Request - ConfigureSynchronizationJobRequest
@@ -1641,7 +1641,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Configures monitoring alerts to monitor the latency and abnormal status of a synchronization task.
+     * Configures monitoring alerts for the latency and abnormal status of a synchronization task.
      *
      * @param Request - ConfigureSynchronizationJobAlertRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1720,7 +1720,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Configures monitoring alerts to monitor the latency and abnormal status of a synchronization task.
+     * Configures monitoring alerts for the latency and abnormal status of a synchronization task.
      *
      * @param Request - ConfigureSynchronizationJobAlertRequest
      *
@@ -2259,7 +2259,7 @@ class Dts extends OpenApiClient
      * Creates a document parsing task.
      *
      * @remarks
-     * Creates a document parsing task and returns a task ID (DtsJobId).
+     * Calling this operation creates a document parsing task and returns a task ID (DtsJobId).
      * > - This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.
      * > - After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task and call the DescribeDocParserJobResult operation to obtain the document parsing results.
      *
@@ -2323,7 +2323,7 @@ class Dts extends OpenApiClient
      * Creates a document parsing task.
      *
      * @remarks
-     * Creates a document parsing task and returns a task ID (DtsJobId).
+     * Calling this operation creates a document parsing task and returns a task ID (DtsJobId).
      * > - This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.
      * > - After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task and call the DescribeDocParserJobResult operation to obtain the document parsing results.
      *
@@ -2419,7 +2419,7 @@ class Dts extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -2427,7 +2427,7 @@ class Dts extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $createDocParserJobReq->fileUrl = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -2687,7 +2687,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Creates a Global Active Database (GAD) instance group.
+     * Creates an ApsaraDB RDS globally active database (GAD) instance group.
      *
      * @remarks
      * When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.
@@ -3055,7 +3055,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Creates a Global Active Database (GAD) instance group.
+     * Creates an ApsaraDB RDS globally active database (GAD) instance group.
      *
      * @remarks
      * When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.
@@ -3076,13 +3076,13 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Creates or modifies an alert rule for a task.
+     * Creates or modifies an alert rule for a DTS task.
      *
      * @remarks
-     * Data Transmission Service (DTS) currently supports the following monitoring metrics: **latency**, **migration status**, and **full run duration**:
-     * - **Latency**: Monitors the latency of incremental data migration. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds.
-     * - **Migration status**: Monitors the status of the task. An alert is triggered when the task status is **Abnormal** or **Recovered**.
-     * - **Full run duration**: Monitors the duration of the full run. An alert is triggered when the duration exceeds the specified threshold in hours.
+     * DTS currently supports the following monitoring metrics: **latency**, **migration status**, and **full migration duration**:
+     * - **Latency**: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.
+     * - **Migration status**: Monitors the status of the task. If the task status is **Abnormal** or **Recovered**, the alert rule is triggered.
+     * - **Full migration duration**: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.
      *
      * @param Request - CreateJobMonitorRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3157,13 +3157,13 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Creates or modifies an alert rule for a task.
+     * Creates or modifies an alert rule for a DTS task.
      *
      * @remarks
-     * Data Transmission Service (DTS) currently supports the following monitoring metrics: **latency**, **migration status**, and **full run duration**:
-     * - **Latency**: Monitors the latency of incremental data migration. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds.
-     * - **Migration status**: Monitors the status of the task. An alert is triggered when the task status is **Abnormal** or **Recovered**.
-     * - **Full run duration**: Monitors the duration of the full run. An alert is triggered when the duration exceeds the specified threshold in hours.
+     * DTS currently supports the following monitoring metrics: **latency**, **migration status**, and **full migration duration**:
+     * - **Latency**: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.
+     * - **Migration status**: Monitors the status of the task. If the task status is **Abnormal** or **Recovered**, the alert rule is triggered.
+     * - **Full migration duration**: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.
      *
      * @param Request - CreateJobMonitorRuleRequest
      *
@@ -3622,7 +3622,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Deletes a consumer group from a change tracking channel.
+     * Deletes a consumer group in a change tracking channel.
      *
      * @param Request - DeleteConsumerGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3681,7 +3681,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Deletes a consumer group from a change tracking channel.
+     * Deletes a consumer group in a change tracking channel.
      *
      * @param Request - DeleteConsumerGroupRequest
      *
@@ -4812,7 +4812,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the DTS IP addresses that must be added to the whitelists of both the source and destination databases.
+     * Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.
      *
      * @param Request - DescribeDTSIPRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4863,7 +4863,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the DTS IP addresses that must be added to the whitelists of both the source and destination databases.
+     * Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.
      *
      * @param Request - DescribeDTSIPRequest
      *
@@ -5573,9 +5573,9 @@ class Dts extends OpenApiClient
      * Queries the details of a DTS task.
      *
      * @remarks
-     * This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
-     * - The cumulative threshold for calls allowed in a single region is 160 calls per second.
-     * - The threshold for calls allowed per account in a single region is 40 calls per second.
+     * This operation is subject to rate limits. Calls that exceed the limits are rejected.
+     * - The overall rate limit for a single region is 160 calls per second.
+     * - The rate limit for a single account in a single region is 40 calls per second.
      *
      * @param Request - DescribeDtsJobDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5645,9 +5645,9 @@ class Dts extends OpenApiClient
      * Queries the details of a DTS task.
      *
      * @remarks
-     * This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
-     * - The cumulative threshold for calls allowed in a single region is 160 calls per second.
-     * - The threshold for calls allowed per account in a single region is 40 calls per second.
+     * This operation is subject to rate limits. Calls that exceed the limits are rejected.
+     * - The overall rate limit for a single region is 160 calls per second.
+     * - The rate limit for a single account in a single region is 40 calls per second.
      *
      * @param Request - DescribeDtsJobDetailRequest
      *
@@ -5665,12 +5665,12 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Invokes DescribeDtsJobs to query the list of DTS tasks and the details of each node as it executes.
+     * Queries the list of DTS tasks and the execution details of each task.
      *
      * @remarks
      * This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
-     * - The cumulative threshold for calls in a single region is 200 calls per second.
-     * - The threshold for calls from a single account in a single region is 20 calls per second.
+     * - The cumulative threshold for a single region is 200 calls per second.
+     * - The threshold for a single account in a single region is 20 calls per second.
      *
      * @param Request - DescribeDtsJobsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5801,12 +5801,12 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Invokes DescribeDtsJobs to query the list of DTS tasks and the details of each node as it executes.
+     * Queries the list of DTS tasks and the execution details of each task.
      *
      * @remarks
      * This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
-     * - The cumulative threshold for calls in a single region is 200 calls per second.
-     * - The threshold for calls from a single account in a single region is 20 calls per second.
+     * - The cumulative threshold for a single region is 200 calls per second.
+     * - The threshold for a single account in a single region is 20 calls per second.
      *
      * @param Request - DescribeDtsJobsRequest
      *
@@ -6339,7 +6339,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries a list of GAD instances.
+     * Queries GAD instances.
      *
      * @param Request - DescribeGadInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6410,7 +6410,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries a list of GAD instances.
+     * Queries GAD instances.
      *
      * @param Request - DescribeGadInstancesRequest
      *
@@ -6428,7 +6428,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the initialization status of the legacy version.
+     * Retrieves the initialization status of the legacy version.
      *
      * @param Request - DescribeInitializationStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6491,7 +6491,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the initialization status of the legacy version.
+     * Retrieves the initialization status of the legacy version.
      *
      * @param Request - DescribeInitializationStatusRequest
      *
@@ -6574,7 +6574,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the full and incremental performance charts.
+     * Queries the performance charts for full and incremental data.
      *
      * @param Request - DescribeJobPerformanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6641,7 +6641,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the full and incremental performance charts.
+     * Queries the performance charts for full and incremental data.
      *
      * @param Request - DescribeJobPerformanceRequest
      *
@@ -6762,7 +6762,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the monitoring and alert settings of a data migration task.
+     * Queries the monitoring and alerting settings of a data migration task.
      *
      * @param Request - DescribeMigrationJobAlertRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6821,7 +6821,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the monitoring and alert settings of a data migration task.
+     * Queries the monitoring and alerting settings of a data migration task.
      *
      * @param Request - DescribeMigrationJobAlertRequest
      *
@@ -7163,7 +7163,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the execution details of subtasks for a DTS task, including the precheck, schema migration or initial schema synchronization, full data migration or initial full data synchronization, and incremental data migration or synchronization.
+     * Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.
      *
      * @param Request - DescribePreCheckStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7238,7 +7238,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the execution details of subtasks for a DTS task, including the precheck, schema migration or initial schema synchronization, full data migration or initial full data synchronization, and incremental data migration or synchronization.
+     * Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.
      *
      * @param Request - DescribePreCheckStatusRequest
      *
@@ -7671,7 +7671,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the details of the monitoring and alerting settings for a synchronization task.
+     * Queries the details of the monitoring and alerting settings for a data synchronization task.
      *
      * @param Request - DescribeSynchronizationJobAlertRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7734,7 +7734,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the details of the monitoring and alerting settings for a synchronization task.
+     * Queries the details of the monitoring and alerting settings for a data synchronization task.
      *
      * @param Request - DescribeSynchronizationJobAlertRequest
      *
@@ -7914,7 +7914,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the status list of legacy synchronization jobs.
+     * Queries the status list of synchronization jobs in the legacy version.
      *
      * @param Request - DescribeSynchronizationJobStatusListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7973,7 +7973,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the status list of legacy synchronization jobs.
+     * Queries the status list of synchronization jobs in the legacy version.
      *
      * @param Request - DescribeSynchronizationJobStatusListRequest
      *
@@ -8080,7 +8080,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the execution status of a legacy task for modifying synchronization objects.
+     * Queries the execution status of a legacy task that modifies synchronization objects.
      *
      * @param Request - DescribeSynchronizationObjectModifyStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8139,7 +8139,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the execution status of a legacy task for modifying synchronization objects.
+     * Queries the execution status of a legacy task that modifies synchronization objects.
      *
      * @param Request - DescribeSynchronizationObjectModifyStatusRequest
      *
@@ -8578,7 +8578,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the steps of a DTS migration or synchronization task.
+     * Queries the list of task steps for a DTS migration or synchronization node.
      *
      * @param Request - ListJobStepRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8629,7 +8629,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Queries the steps of a DTS migration or synchronization task.
+     * Queries the list of task steps for a DTS migration or synchronization node.
      *
      * @param Request - ListJobStepRequest
      *
@@ -9305,7 +9305,7 @@ class Dts extends OpenApiClient
                 'contentType' => '',
             ]);
             $ossHeader = [
-                'host' => Utils::getEndpoint(@$authResponseBody['Endpoint'], $useAccelerate, $this->_endpointType),
+                'host' => @$authResponseBody['Endpoint'],
                 'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
                 'policy' => @$authResponseBody['EncodedPolicy'],
                 'Signature' => @$authResponseBody['Signature'],
@@ -9313,7 +9313,7 @@ class Dts extends OpenApiClient
                 'file' => $fileObj,
                 'success_action_status' => '201',
             ];
-            $this->_postOSSObject(@$authResponseBody['Bucket'], $ossHeader, $runtime);
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
             $modifyDtsJobReq->fileOssUrl = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
         }
 
@@ -10189,7 +10189,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Modifies the subscription objects of a legacy change tracking instance.
+     * Modifies the change tracking objects of a legacy change tracking task.
      *
      * @param Request - ModifySubscriptionObjectRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10248,7 +10248,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Modifies the subscription objects of a legacy change tracking instance.
+     * Modifies the change tracking objects of a legacy change tracking task.
      *
      * @param Request - ModifySubscriptionObjectRequest
      *
@@ -10682,7 +10682,7 @@ class Dts extends OpenApiClient
      * Clears the configurations of a data synchronization task.
      *
      * @remarks
-     * > After you clear the configurations of a data synchronization task, the original synchronization task is released. To successfully start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
+     * > After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
      *
      * @param Request - ResetSynchronizationJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10744,7 +10744,7 @@ class Dts extends OpenApiClient
      * Clears the configurations of a data synchronization task.
      *
      * @remarks
-     * > After you clear the configurations of a data synchronization task, the original synchronization task is released. To successfully start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
+     * > After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
      *
      * @param Request - ResetSynchronizationJobRequest
      *
@@ -10831,7 +10831,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Skips legacy precheck items.
+     * Skips precheck items in the legacy version.
      *
      * @param Request - ShieldPrecheckRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10882,7 +10882,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Skips legacy precheck items.
+     * Skips precheck items in the legacy version.
      *
      * @param Request - ShieldPrecheckRequest
      *
@@ -11344,7 +11344,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Starts the subscription channel of a legacy change tracking instance.
+     * Starts the channel for a legacy change tracking instance.
      *
      * @param Request - StartSubscriptionInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11399,7 +11399,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Starts the subscription channel of a legacy change tracking instance.
+     * Starts the channel for a legacy change tracking instance.
      *
      * @param Request - StartSubscriptionInstanceRequest
      *
@@ -12029,7 +12029,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Suspends a data migration task that is in progress.
+     * Pauses a data migration task that is in the migrating state.
      *
      * @param Request - SuspendMigrationJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12088,7 +12088,7 @@ class Dts extends OpenApiClient
     }
 
     /**
-     * Suspends a data migration task that is in progress.
+     * Pauses a data migration task that is in the migrating state.
      *
      * @param Request - SuspendMigrationJobRequest
      *
@@ -12928,5 +12928,25 @@ class Dts extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->whiteIpListWithOptions($request, $runtime);
+    }
+
+    /**
+     * @param string         $bucketName
+     * @param mixed[]        $form
+     * @param bool           $useAccelerate
+     * @param RuntimeOptions $runtime
+     *
+     * @return mixed[]
+     */
+    public function _uploadOSSObject($bucketName, $form, $useAccelerate, $runtime)
+    {
+        $ossPrivateUrl = $this->getOSSPrivateUrl($runtime);
+        if (null !== $ossPrivateUrl && '' != $ossPrivateUrl) {
+            return $this->postOSSObjectWithURL($ossPrivateUrl, $bucketName, $form, $runtime);
+        }
+
+        @$form['host'] = Utils::getEndpoint('' . @$form['host'], $useAccelerate, $this->_endpointType);
+
+        return $this->_postOSSObject($bucketName, $form, $runtime);
     }
 }

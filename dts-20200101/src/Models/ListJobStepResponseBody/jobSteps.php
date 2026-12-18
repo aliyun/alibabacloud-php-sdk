@@ -5,7 +5,9 @@
 namespace AlibabaCloud\SDK\Dts\V20200101\Models\ListJobStepResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Dts\V20200101\Models\ListJobStepResponseBody\jobSteps\destConnForUser;
 use AlibabaCloud\SDK\Dts\V20200101\Models\ListJobStepResponseBody\jobSteps\errorDetails;
+use AlibabaCloud\SDK\Dts\V20200101\Models\ListJobStepResponseBody\jobSteps\srcConnForUser;
 use AlibabaCloud\SDK\Dts\V20200101\Models\ListJobStepResponseBody\jobSteps\subJobSteps;
 
 class jobSteps extends Model
@@ -24,6 +26,11 @@ class jobSteps extends Model
      * @var string
      */
     public $createTime;
+
+    /**
+     * @var destConnForUser[]
+     */
+    public $destConnForUser;
 
     /**
      * @var string
@@ -81,6 +88,11 @@ class jobSteps extends Model
     public $serial;
 
     /**
+     * @var srcConnForUser[]
+     */
+    public $srcConnForUser;
+
+    /**
      * @var string
      */
     public $state;
@@ -103,6 +115,7 @@ class jobSteps extends Model
         'bootTime' => 'BootTime',
         'code' => 'Code',
         'createTime' => 'CreateTime',
+        'destConnForUser' => 'DestConnForUser',
         'errMsg' => 'ErrMsg',
         'errorDetails' => 'ErrorDetails',
         'finishTime' => 'FinishTime',
@@ -114,6 +127,7 @@ class jobSteps extends Model
         'needAcceleration' => 'NeedAcceleration',
         'progress' => 'Progress',
         'serial' => 'Serial',
+        'srcConnForUser' => 'SrcConnForUser',
         'state' => 'State',
         'subJobCount' => 'SubJobCount',
         'subJobSteps' => 'SubJobSteps',
@@ -122,8 +136,14 @@ class jobSteps extends Model
 
     public function validate()
     {
+        if (\is_array($this->destConnForUser)) {
+            Model::validateArray($this->destConnForUser);
+        }
         if (\is_array($this->errorDetails)) {
             Model::validateArray($this->errorDetails);
+        }
+        if (\is_array($this->srcConnForUser)) {
+            Model::validateArray($this->srcConnForUser);
         }
         if (\is_array($this->subJobSteps)) {
             Model::validateArray($this->subJobSteps);
@@ -144,6 +164,17 @@ class jobSteps extends Model
 
         if (null !== $this->createTime) {
             $res['CreateTime'] = $this->createTime;
+        }
+
+        if (null !== $this->destConnForUser) {
+            if (\is_array($this->destConnForUser)) {
+                $res['DestConnForUser'] = [];
+                $n1 = 0;
+                foreach ($this->destConnForUser as $item1) {
+                    $res['DestConnForUser'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->errMsg) {
@@ -197,6 +228,17 @@ class jobSteps extends Model
             $res['Serial'] = $this->serial;
         }
 
+        if (null !== $this->srcConnForUser) {
+            if (\is_array($this->srcConnForUser)) {
+                $res['SrcConnForUser'] = [];
+                $n1 = 0;
+                foreach ($this->srcConnForUser as $item1) {
+                    $res['SrcConnForUser'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->state) {
             $res['State'] = $this->state;
         }
@@ -241,6 +283,17 @@ class jobSteps extends Model
 
         if (isset($map['CreateTime'])) {
             $model->createTime = $map['CreateTime'];
+        }
+
+        if (isset($map['DestConnForUser'])) {
+            if (!empty($map['DestConnForUser'])) {
+                $model->destConnForUser = [];
+                $n1 = 0;
+                foreach ($map['DestConnForUser'] as $item1) {
+                    $model->destConnForUser[$n1] = destConnForUser::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['ErrMsg'])) {
@@ -292,6 +345,17 @@ class jobSteps extends Model
 
         if (isset($map['Serial'])) {
             $model->serial = $map['Serial'];
+        }
+
+        if (isset($map['SrcConnForUser'])) {
+            if (!empty($map['SrcConnForUser'])) {
+                $model->srcConnForUser = [];
+                $n1 = 0;
+                foreach ($map['SrcConnForUser'] as $item1) {
+                    $model->srcConnForUser[$n1] = srcConnForUser::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['State'])) {

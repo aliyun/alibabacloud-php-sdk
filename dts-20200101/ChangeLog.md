@@ -1,3 +1,8 @@
+2026-12-18 Version: 1.12.1
+- Update API ListJobStep: add response parameters Body.JobSteps.$.DestConnForUser.
+- Update API ListJobStep: add response parameters Body.JobSteps.$.SrcConnForUser.
+
+
 2026-11-26 Version: 1.12.0
 - Support API DescribeJobPerformance.
 - Update API ModifyDtsJob: add request parameters NeedRestart.
