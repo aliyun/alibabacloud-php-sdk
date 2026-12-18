@@ -39,6 +39,11 @@ class UpdateHttpApiRouteRequest extends Model
     /**
      * @var string
      */
+    public $expectedPolicyRevision;
+
+    /**
+     * @var string
+     */
     public $gatewayId;
 
     /**
@@ -61,6 +66,7 @@ class UpdateHttpApiRouteRequest extends Model
         'dfpConfig' => 'dfpConfig',
         'domainIds' => 'domainIds',
         'environmentId' => 'environmentId',
+        'expectedPolicyRevision' => 'expectedPolicyRevision',
         'gatewayId' => 'gatewayId',
         'match' => 'match',
         'mcpRouteConfig' => 'mcpRouteConfig',
@@ -118,6 +124,10 @@ class UpdateHttpApiRouteRequest extends Model
 
         if (null !== $this->environmentId) {
             $res['environmentId'] = $this->environmentId;
+        }
+
+        if (null !== $this->expectedPolicyRevision) {
+            $res['expectedPolicyRevision'] = $this->expectedPolicyRevision;
         }
 
         if (null !== $this->gatewayId) {
@@ -179,6 +189,10 @@ class UpdateHttpApiRouteRequest extends Model
 
         if (isset($map['environmentId'])) {
             $model->environmentId = $map['environmentId'];
+        }
+
+        if (isset($map['expectedPolicyRevision'])) {
+            $model->expectedPolicyRevision = $map['expectedPolicyRevision'];
         }
 
         if (isset($map['gatewayId'])) {

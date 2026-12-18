@@ -73,6 +73,16 @@ class HttpRoute extends Model
     public $name;
 
     /**
+     * @var HttpApiPolicyConfigs[]
+     */
+    public $policyConfigs;
+
+    /**
+     * @var string
+     */
+    public $policyRevision;
+
+    /**
      * @var string
      */
     public $routeId;
@@ -94,6 +104,8 @@ class HttpRoute extends Model
         'match' => 'match',
         'mcpServerInfo' => 'mcpServerInfo',
         'name' => 'name',
+        'policyConfigs' => 'policyConfigs',
+        'policyRevision' => 'policyRevision',
         'routeId' => 'routeId',
         'updateTimestamp' => 'updateTimestamp',
     ];
@@ -120,6 +132,9 @@ class HttpRoute extends Model
         }
         if (null !== $this->mcpServerInfo) {
             $this->mcpServerInfo->validate();
+        }
+        if (\is_array($this->policyConfigs)) {
+            Model::validateArray($this->policyConfigs);
         }
         parent::validate();
     }
@@ -185,6 +200,21 @@ class HttpRoute extends Model
 
         if (null !== $this->name) {
             $res['name'] = $this->name;
+        }
+
+        if (null !== $this->policyConfigs) {
+            if (\is_array($this->policyConfigs)) {
+                $res['policyConfigs'] = [];
+                $n1 = 0;
+                foreach ($this->policyConfigs as $item1) {
+                    $res['policyConfigs'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->policyRevision) {
+            $res['policyRevision'] = $this->policyRevision;
         }
 
         if (null !== $this->routeId) {
@@ -264,6 +294,21 @@ class HttpRoute extends Model
 
         if (isset($map['name'])) {
             $model->name = $map['name'];
+        }
+
+        if (isset($map['policyConfigs'])) {
+            if (!empty($map['policyConfigs'])) {
+                $model->policyConfigs = [];
+                $n1 = 0;
+                foreach ($map['policyConfigs'] as $item1) {
+                    $model->policyConfigs[$n1] = HttpApiPolicyConfigs::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['policyRevision'])) {
+            $model->policyRevision = $map['policyRevision'];
         }
 
         if (isset($map['routeId'])) {

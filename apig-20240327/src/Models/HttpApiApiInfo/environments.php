@@ -61,6 +61,11 @@ class environments extends Model
      * @var subDomains[]
      */
     public $subDomains;
+
+    /**
+     * @var bool
+     */
+    public $subDomainsPublished;
     protected $_name = [
         'alias' => 'alias',
         'backendScene' => 'backendScene',
@@ -72,6 +77,7 @@ class environments extends Model
         'name' => 'name',
         'serviceConfigs' => 'serviceConfigs',
         'subDomains' => 'subDomains',
+        'subDomainsPublished' => 'subDomainsPublished',
     ];
 
     public function validate()
@@ -155,6 +161,10 @@ class environments extends Model
             }
         }
 
+        if (null !== $this->subDomainsPublished) {
+            $res['subDomainsPublished'] = $this->subDomainsPublished;
+        }
+
         return $res;
     }
 
@@ -225,6 +235,10 @@ class environments extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['subDomainsPublished'])) {
+            $model->subDomainsPublished = $map['subDomainsPublished'];
         }
 
         return $model;

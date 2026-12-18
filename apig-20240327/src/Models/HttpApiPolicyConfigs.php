@@ -65,6 +65,11 @@ class HttpApiPolicyConfigs extends Model
     public $semanticRouterConfig;
 
     /**
+     * @var HttpRouteSystemParameters
+     */
+    public $systemParametersConfig;
+
+    /**
      * @var string
      */
     public $type;
@@ -80,6 +85,7 @@ class HttpApiPolicyConfigs extends Model
         'enable' => 'enable',
         'policyReference' => 'policyReference',
         'semanticRouterConfig' => 'semanticRouterConfig',
+        'systemParametersConfig' => 'systemParametersConfig',
         'type' => 'type',
     ];
 
@@ -114,6 +120,9 @@ class HttpApiPolicyConfigs extends Model
         }
         if (null !== $this->semanticRouterConfig) {
             $this->semanticRouterConfig->validate();
+        }
+        if (null !== $this->systemParametersConfig) {
+            $this->systemParametersConfig->validate();
         }
         parent::validate();
     }
@@ -163,6 +172,10 @@ class HttpApiPolicyConfigs extends Model
 
         if (null !== $this->semanticRouterConfig) {
             $res['semanticRouterConfig'] = null !== $this->semanticRouterConfig ? $this->semanticRouterConfig->toArray($noStream) : $this->semanticRouterConfig;
+        }
+
+        if (null !== $this->systemParametersConfig) {
+            $res['systemParametersConfig'] = null !== $this->systemParametersConfig ? $this->systemParametersConfig->toArray($noStream) : $this->systemParametersConfig;
         }
 
         if (null !== $this->type) {
@@ -222,6 +235,10 @@ class HttpApiPolicyConfigs extends Model
 
         if (isset($map['semanticRouterConfig'])) {
             $model->semanticRouterConfig = semanticRouterConfig::fromMap($map['semanticRouterConfig']);
+        }
+
+        if (isset($map['systemParametersConfig'])) {
+            $model->systemParametersConfig = HttpRouteSystemParameters::fromMap($map['systemParametersConfig']);
         }
 
         if (isset($map['type'])) {

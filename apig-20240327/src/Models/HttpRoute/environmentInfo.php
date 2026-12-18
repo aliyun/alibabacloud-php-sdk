@@ -34,12 +34,18 @@ class environmentInfo extends Model
      * @var subDomains[]
      */
     public $subDomains;
+
+    /**
+     * @var bool
+     */
+    public $subDomainsPublished;
     protected $_name = [
         'alias' => 'alias',
         'environmentId' => 'environmentId',
         'gatewayInfo' => 'gatewayInfo',
         'name' => 'name',
         'subDomains' => 'subDomains',
+        'subDomainsPublished' => 'subDomainsPublished',
     ];
 
     public function validate()
@@ -83,6 +89,10 @@ class environmentInfo extends Model
             }
         }
 
+        if (null !== $this->subDomainsPublished) {
+            $res['subDomainsPublished'] = $this->subDomainsPublished;
+        }
+
         return $res;
     }
 
@@ -119,6 +129,10 @@ class environmentInfo extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['subDomainsPublished'])) {
+            $model->subDomainsPublished = $map['subDomainsPublished'];
         }
 
         return $model;

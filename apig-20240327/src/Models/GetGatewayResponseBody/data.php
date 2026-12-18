@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\APIG\V20240327\Models\GatewayNetworkAccessOperation;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayResponseBody\data\environments;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayResponseBody\data\loadBalancers;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayResponseBody\data\maintenancePeriod;
@@ -93,6 +94,16 @@ class data extends Model
      * @var networkAccessConfig
      */
     public $networkAccessConfig;
+
+    /**
+     * @var bool
+     */
+    public $networkAccessMutationEnabled;
+
+    /**
+     * @var GatewayNetworkAccessOperation
+     */
+    public $networkAccessOperation;
 
     /**
      * @var privateLink
@@ -184,6 +195,8 @@ class data extends Model
         'maintenancePeriod' => 'maintenancePeriod',
         'name' => 'name',
         'networkAccessConfig' => 'networkAccessConfig',
+        'networkAccessMutationEnabled' => 'networkAccessMutationEnabled',
+        'networkAccessOperation' => 'networkAccessOperation',
         'privateLink' => 'privateLink',
         'replicas' => 'replicas',
         'resourceGroupId' => 'resourceGroupId',
@@ -214,6 +227,9 @@ class data extends Model
         }
         if (null !== $this->networkAccessConfig) {
             $this->networkAccessConfig->validate();
+        }
+        if (null !== $this->networkAccessOperation) {
+            $this->networkAccessOperation->validate();
         }
         if (null !== $this->privateLink) {
             $this->privateLink->validate();
@@ -314,6 +330,14 @@ class data extends Model
 
         if (null !== $this->networkAccessConfig) {
             $res['networkAccessConfig'] = null !== $this->networkAccessConfig ? $this->networkAccessConfig->toArray($noStream) : $this->networkAccessConfig;
+        }
+
+        if (null !== $this->networkAccessMutationEnabled) {
+            $res['networkAccessMutationEnabled'] = $this->networkAccessMutationEnabled;
+        }
+
+        if (null !== $this->networkAccessOperation) {
+            $res['networkAccessOperation'] = null !== $this->networkAccessOperation ? $this->networkAccessOperation->toArray($noStream) : $this->networkAccessOperation;
         }
 
         if (null !== $this->privateLink) {
@@ -480,6 +504,14 @@ class data extends Model
 
         if (isset($map['networkAccessConfig'])) {
             $model->networkAccessConfig = networkAccessConfig::fromMap($map['networkAccessConfig']);
+        }
+
+        if (isset($map['networkAccessMutationEnabled'])) {
+            $model->networkAccessMutationEnabled = $map['networkAccessMutationEnabled'];
+        }
+
+        if (isset($map['networkAccessOperation'])) {
+            $model->networkAccessOperation = GatewayNetworkAccessOperation::fromMap($map['networkAccessOperation']);
         }
 
         if (isset($map['privateLink'])) {
