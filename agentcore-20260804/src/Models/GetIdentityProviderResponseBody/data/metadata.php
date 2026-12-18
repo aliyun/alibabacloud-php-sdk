@@ -11,6 +11,11 @@ class metadata extends Model
     /**
      * @var string
      */
+    public $agentId;
+
+    /**
+     * @var string
+     */
     public $appId;
 
     /**
@@ -42,7 +47,13 @@ class metadata extends Model
      * @var string
      */
     public $loginUrl;
+
+    /**
+     * @var string
+     */
+    public $proxyUrl;
     protected $_name = [
+        'agentId' => 'agentId',
         'appId' => 'appId',
         'appKey' => 'appKey',
         'binding' => 'binding',
@@ -50,6 +61,7 @@ class metadata extends Model
         'corpId' => 'corpId',
         'entityId' => 'entityId',
         'loginUrl' => 'loginUrl',
+        'proxyUrl' => 'proxyUrl',
     ];
 
     public function validate()
@@ -60,6 +72,10 @@ class metadata extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agentId) {
+            $res['agentId'] = $this->agentId;
+        }
+
         if (null !== $this->appId) {
             $res['appId'] = $this->appId;
         }
@@ -88,6 +104,10 @@ class metadata extends Model
             $res['loginUrl'] = $this->loginUrl;
         }
 
+        if (null !== $this->proxyUrl) {
+            $res['proxyUrl'] = $this->proxyUrl;
+        }
+
         return $res;
     }
 
@@ -99,6 +119,10 @@ class metadata extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['agentId'])) {
+            $model->agentId = $map['agentId'];
+        }
+
         if (isset($map['appId'])) {
             $model->appId = $map['appId'];
         }
@@ -125,6 +149,10 @@ class metadata extends Model
 
         if (isset($map['loginUrl'])) {
             $model->loginUrl = $map['loginUrl'];
+        }
+
+        if (isset($map['proxyUrl'])) {
+            $model->proxyUrl = $map['proxyUrl'];
         }
 
         return $model;

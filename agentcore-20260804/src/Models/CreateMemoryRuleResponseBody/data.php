@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateMemoryRuleResponseBo
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateMemoryRuleResponseBody\data\strategy;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateMemoryRuleResponseBody\data\trigger;
 
 class data extends Model
 {
@@ -45,6 +46,11 @@ class data extends Model
     public $strategy;
 
     /**
+     * @var trigger
+     */
+    public $trigger;
+
+    /**
      * @var string
      */
     public $updatedAt;
@@ -56,6 +62,7 @@ class data extends Model
         'name' => 'name',
         'ruleId' => 'ruleId',
         'strategy' => 'strategy',
+        'trigger' => 'trigger',
         'updatedAt' => 'updatedAt',
     ];
 
@@ -63,6 +70,9 @@ class data extends Model
     {
         if (null !== $this->strategy) {
             $this->strategy->validate();
+        }
+        if (null !== $this->trigger) {
+            $this->trigger->validate();
         }
         parent::validate();
     }
@@ -96,6 +106,10 @@ class data extends Model
 
         if (null !== $this->strategy) {
             $res['strategy'] = null !== $this->strategy ? $this->strategy->toArray($noStream) : $this->strategy;
+        }
+
+        if (null !== $this->trigger) {
+            $res['trigger'] = null !== $this->trigger ? $this->trigger->toArray($noStream) : $this->trigger;
         }
 
         if (null !== $this->updatedAt) {
@@ -139,6 +153,10 @@ class data extends Model
 
         if (isset($map['strategy'])) {
             $model->strategy = strategy::fromMap($map['strategy']);
+        }
+
+        if (isset($map['trigger'])) {
+            $model->trigger = trigger::fromMap($map['trigger']);
         }
 
         if (isset($map['updatedAt'])) {

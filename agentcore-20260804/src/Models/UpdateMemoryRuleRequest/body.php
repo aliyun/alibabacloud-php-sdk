@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateMemoryRuleRequest;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateMemoryRuleRequest\body\strategy;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateMemoryRuleRequest\body\trigger;
 
 class body extends Model
 {
@@ -28,17 +29,26 @@ class body extends Model
      * @var strategy
      */
     public $strategy;
+
+    /**
+     * @var trigger
+     */
+    public $trigger;
     protected $_name = [
         'description' => 'description',
         'enabled' => 'enabled',
         'name' => 'name',
         'strategy' => 'strategy',
+        'trigger' => 'trigger',
     ];
 
     public function validate()
     {
         if (null !== $this->strategy) {
             $this->strategy->validate();
+        }
+        if (null !== $this->trigger) {
+            $this->trigger->validate();
         }
         parent::validate();
     }
@@ -60,6 +70,10 @@ class body extends Model
 
         if (null !== $this->strategy) {
             $res['strategy'] = null !== $this->strategy ? $this->strategy->toArray($noStream) : $this->strategy;
+        }
+
+        if (null !== $this->trigger) {
+            $res['trigger'] = null !== $this->trigger ? $this->trigger->toArray($noStream) : $this->trigger;
         }
 
         return $res;
@@ -87,6 +101,10 @@ class body extends Model
 
         if (isset($map['strategy'])) {
             $model->strategy = strategy::fromMap($map['strategy']);
+        }
+
+        if (isset($map['trigger'])) {
+            $model->trigger = trigger::fromMap($map['trigger']);
         }
 
         return $model;

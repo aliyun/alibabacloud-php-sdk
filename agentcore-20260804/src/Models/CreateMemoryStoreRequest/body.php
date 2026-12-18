@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateMemoryStoreRequest;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateMemoryStoreRequest\body\encryption;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateMemoryStoreRequest\body\source;
 
 class body extends Model
 {
@@ -28,17 +29,26 @@ class body extends Model
      * @var string
      */
     public $memoryStoreName;
+
+    /**
+     * @var source
+     */
+    public $source;
     protected $_name = [
         'description' => 'description',
         'encryption' => 'encryption',
         'extractInstructions' => 'extractInstructions',
         'memoryStoreName' => 'memoryStoreName',
+        'source' => 'source',
     ];
 
     public function validate()
     {
         if (null !== $this->encryption) {
             $this->encryption->validate();
+        }
+        if (null !== $this->source) {
+            $this->source->validate();
         }
         parent::validate();
     }
@@ -60,6 +70,10 @@ class body extends Model
 
         if (null !== $this->memoryStoreName) {
             $res['memoryStoreName'] = $this->memoryStoreName;
+        }
+
+        if (null !== $this->source) {
+            $res['source'] = null !== $this->source ? $this->source->toArray($noStream) : $this->source;
         }
 
         return $res;
@@ -87,6 +101,10 @@ class body extends Model
 
         if (isset($map['memoryStoreName'])) {
             $model->memoryStoreName = $map['memoryStoreName'];
+        }
+
+        if (isset($map['source'])) {
+            $model->source = source::fromMap($map['source']);
         }
 
         return $model;

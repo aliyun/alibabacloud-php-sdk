@@ -6,6 +6,8 @@ namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateMemoryStoreResponseB
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateMemoryStoreResponseBody\data\encryption;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateMemoryStoreResponseBody\data\importProgress;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateMemoryStoreResponseBody\data\source;
 
 class data extends Model
 {
@@ -35,6 +37,11 @@ class data extends Model
     public $extractInstructions;
 
     /**
+     * @var importProgress
+     */
+    public $importProgress;
+
+    /**
      * @var int
      */
     public $memoryCount;
@@ -48,6 +55,11 @@ class data extends Model
      * @var string
      */
     public $memoryStoreName;
+
+    /**
+     * @var source
+     */
+    public $source;
 
     /**
      * @var string
@@ -69,9 +81,11 @@ class data extends Model
         'encryption' => 'encryption',
         'eventCount' => 'eventCount',
         'extractInstructions' => 'extractInstructions',
+        'importProgress' => 'importProgress',
         'memoryCount' => 'memoryCount',
         'memoryStoreId' => 'memoryStoreId',
         'memoryStoreName' => 'memoryStoreName',
+        'source' => 'source',
         'status' => 'status',
         'updatedAt' => 'updatedAt',
         'workspaceId' => 'workspaceId',
@@ -81,6 +95,12 @@ class data extends Model
     {
         if (null !== $this->encryption) {
             $this->encryption->validate();
+        }
+        if (null !== $this->importProgress) {
+            $this->importProgress->validate();
+        }
+        if (null !== $this->source) {
+            $this->source->validate();
         }
         parent::validate();
     }
@@ -108,6 +128,10 @@ class data extends Model
             $res['extractInstructions'] = $this->extractInstructions;
         }
 
+        if (null !== $this->importProgress) {
+            $res['importProgress'] = null !== $this->importProgress ? $this->importProgress->toArray($noStream) : $this->importProgress;
+        }
+
         if (null !== $this->memoryCount) {
             $res['memoryCount'] = $this->memoryCount;
         }
@@ -118,6 +142,10 @@ class data extends Model
 
         if (null !== $this->memoryStoreName) {
             $res['memoryStoreName'] = $this->memoryStoreName;
+        }
+
+        if (null !== $this->source) {
+            $res['source'] = null !== $this->source ? $this->source->toArray($noStream) : $this->source;
         }
 
         if (null !== $this->status) {
@@ -163,6 +191,10 @@ class data extends Model
             $model->extractInstructions = $map['extractInstructions'];
         }
 
+        if (isset($map['importProgress'])) {
+            $model->importProgress = importProgress::fromMap($map['importProgress']);
+        }
+
         if (isset($map['memoryCount'])) {
             $model->memoryCount = $map['memoryCount'];
         }
@@ -173,6 +205,10 @@ class data extends Model
 
         if (isset($map['memoryStoreName'])) {
             $model->memoryStoreName = $map['memoryStoreName'];
+        }
+
+        if (isset($map['source'])) {
+            $model->source = source::fromMap($map['source']);
         }
 
         if (isset($map['status'])) {

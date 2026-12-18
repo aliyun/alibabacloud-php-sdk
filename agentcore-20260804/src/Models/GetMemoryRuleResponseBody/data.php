@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\GetMemoryRuleResponseBody;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetMemoryRuleResponseBody\data\strategy;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetMemoryRuleResponseBody\data\trigger;
 
 class data extends Model
 {
@@ -75,6 +76,11 @@ class data extends Model
     public $taskCount;
 
     /**
+     * @var trigger
+     */
+    public $trigger;
+
+    /**
      * @var string
      */
     public $updatedAt;
@@ -92,6 +98,7 @@ class data extends Model
         'strategy' => 'strategy',
         'succeededTaskCount' => 'succeededTaskCount',
         'taskCount' => 'taskCount',
+        'trigger' => 'trigger',
         'updatedAt' => 'updatedAt',
     ];
 
@@ -99,6 +106,9 @@ class data extends Model
     {
         if (null !== $this->strategy) {
             $this->strategy->validate();
+        }
+        if (null !== $this->trigger) {
+            $this->trigger->validate();
         }
         parent::validate();
     }
@@ -156,6 +166,10 @@ class data extends Model
 
         if (null !== $this->taskCount) {
             $res['taskCount'] = $this->taskCount;
+        }
+
+        if (null !== $this->trigger) {
+            $res['trigger'] = null !== $this->trigger ? $this->trigger->toArray($noStream) : $this->trigger;
         }
 
         if (null !== $this->updatedAt) {
@@ -223,6 +237,10 @@ class data extends Model
 
         if (isset($map['taskCount'])) {
             $model->taskCount = $map['taskCount'];
+        }
+
+        if (isset($map['trigger'])) {
+            $model->trigger = trigger::fromMap($map['trigger']);
         }
 
         if (isset($map['updatedAt'])) {
