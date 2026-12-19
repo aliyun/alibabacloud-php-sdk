@@ -59,6 +59,16 @@ class QuotaConfig extends Model
     public $isEncryptedResource;
 
     /**
+     * @var string[]
+     */
+    public $nodeBindingModes;
+
+    /**
+     * @var NonBlockingScheduleConfig
+     */
+    public $nonBlockingScheduleConfig;
+
+    /**
      * @var OversoldUsageConfig
      */
     public $oversoldUsageConfig;
@@ -118,6 +128,8 @@ class QuotaConfig extends Model
         'enableSubQuotaPreemption' => 'EnableSubQuotaPreemption',
         'eniCacheConfig' => 'EniCacheConfig',
         'isEncryptedResource' => 'IsEncryptedResource',
+        'nodeBindingModes' => 'NodeBindingModes',
+        'nonBlockingScheduleConfig' => 'NonBlockingScheduleConfig',
         'oversoldUsageConfig' => 'OversoldUsageConfig',
         'resourceSpecs' => 'ResourceSpecs',
         'sandboxCacheConfig' => 'SandboxCacheConfig',
@@ -137,6 +149,12 @@ class QuotaConfig extends Model
         }
         if (null !== $this->eniCacheConfig) {
             $this->eniCacheConfig->validate();
+        }
+        if (\is_array($this->nodeBindingModes)) {
+            Model::validateArray($this->nodeBindingModes);
+        }
+        if (null !== $this->nonBlockingScheduleConfig) {
+            $this->nonBlockingScheduleConfig->validate();
         }
         if (null !== $this->oversoldUsageConfig) {
             $this->oversoldUsageConfig->validate();
@@ -206,6 +224,21 @@ class QuotaConfig extends Model
 
         if (null !== $this->isEncryptedResource) {
             $res['IsEncryptedResource'] = $this->isEncryptedResource;
+        }
+
+        if (null !== $this->nodeBindingModes) {
+            if (\is_array($this->nodeBindingModes)) {
+                $res['NodeBindingModes'] = [];
+                $n1 = 0;
+                foreach ($this->nodeBindingModes as $item1) {
+                    $res['NodeBindingModes'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->nonBlockingScheduleConfig) {
+            $res['NonBlockingScheduleConfig'] = null !== $this->nonBlockingScheduleConfig ? $this->nonBlockingScheduleConfig->toArray($noStream) : $this->nonBlockingScheduleConfig;
         }
 
         if (null !== $this->oversoldUsageConfig) {
@@ -318,6 +351,21 @@ class QuotaConfig extends Model
 
         if (isset($map['IsEncryptedResource'])) {
             $model->isEncryptedResource = $map['IsEncryptedResource'];
+        }
+
+        if (isset($map['NodeBindingModes'])) {
+            if (!empty($map['NodeBindingModes'])) {
+                $model->nodeBindingModes = [];
+                $n1 = 0;
+                foreach ($map['NodeBindingModes'] as $item1) {
+                    $model->nodeBindingModes[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['NonBlockingScheduleConfig'])) {
+            $model->nonBlockingScheduleConfig = NonBlockingScheduleConfig::fromMap($map['NonBlockingScheduleConfig']);
         }
 
         if (isset($map['OversoldUsageConfig'])) {

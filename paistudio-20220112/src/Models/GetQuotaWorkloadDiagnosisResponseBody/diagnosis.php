@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\PaiStudio\V20220112\Models\GetQuotaWorkloadDiagnosisR
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\PaiStudio\V20220112\Models\GetQuotaWorkloadDiagnosisResponseBody\diagnosis\resourceDiagnosis;
+use AlibabaCloud\SDK\PaiStudio\V20220112\Models\GetQuotaWorkloadDiagnosisResponseBody\diagnosis\schedulingDiagnosis;
 
 class diagnosis extends Model
 {
@@ -15,11 +16,17 @@ class diagnosis extends Model
     public $resourceDiagnosis;
 
     /**
+     * @var schedulingDiagnosis
+     */
+    public $schedulingDiagnosis;
+
+    /**
      * @var string
      */
     public $workloadId;
     protected $_name = [
         'resourceDiagnosis' => 'ResourceDiagnosis',
+        'schedulingDiagnosis' => 'SchedulingDiagnosis',
         'workloadId' => 'WorkloadId',
     ];
 
@@ -27,6 +34,9 @@ class diagnosis extends Model
     {
         if (null !== $this->resourceDiagnosis) {
             $this->resourceDiagnosis->validate();
+        }
+        if (null !== $this->schedulingDiagnosis) {
+            $this->schedulingDiagnosis->validate();
         }
         parent::validate();
     }
@@ -36,6 +46,10 @@ class diagnosis extends Model
         $res = [];
         if (null !== $this->resourceDiagnosis) {
             $res['ResourceDiagnosis'] = null !== $this->resourceDiagnosis ? $this->resourceDiagnosis->toArray($noStream) : $this->resourceDiagnosis;
+        }
+
+        if (null !== $this->schedulingDiagnosis) {
+            $res['SchedulingDiagnosis'] = null !== $this->schedulingDiagnosis ? $this->schedulingDiagnosis->toArray($noStream) : $this->schedulingDiagnosis;
         }
 
         if (null !== $this->workloadId) {
@@ -55,6 +69,10 @@ class diagnosis extends Model
         $model = new self();
         if (isset($map['ResourceDiagnosis'])) {
             $model->resourceDiagnosis = resourceDiagnosis::fromMap($map['ResourceDiagnosis']);
+        }
+
+        if (isset($map['SchedulingDiagnosis'])) {
+            $model->schedulingDiagnosis = schedulingDiagnosis::fromMap($map['SchedulingDiagnosis']);
         }
 
         if (isset($map['WorkloadId'])) {
