@@ -21,6 +21,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $attributionType;
+
+    /**
+     * @var string
+     */
     public $consumeTime;
 
     /**
@@ -42,14 +47,27 @@ class data extends Model
      * @var string
      */
     public $sceneName;
+
+    /**
+     * @var string
+     */
+    public $siteId;
+
+    /**
+     * @var string
+     */
+    public $sourceEventId;
     protected $_name = [
         'amount' => 'Amount',
         'amountStr' => 'AmountStr',
+        'attributionType' => 'AttributionType',
         'consumeTime' => 'ConsumeTime',
         'consumeType' => 'ConsumeType',
         'metaData' => 'MetaData',
         'recordKey' => 'RecordKey',
         'sceneName' => 'SceneName',
+        'siteId' => 'SiteId',
+        'sourceEventId' => 'SourceEventId',
     ];
 
     public function validate()
@@ -66,6 +84,10 @@ class data extends Model
 
         if (null !== $this->amountStr) {
             $res['AmountStr'] = $this->amountStr;
+        }
+
+        if (null !== $this->attributionType) {
+            $res['AttributionType'] = $this->attributionType;
         }
 
         if (null !== $this->consumeTime) {
@@ -88,6 +110,14 @@ class data extends Model
             $res['SceneName'] = $this->sceneName;
         }
 
+        if (null !== $this->siteId) {
+            $res['SiteId'] = $this->siteId;
+        }
+
+        if (null !== $this->sourceEventId) {
+            $res['SourceEventId'] = $this->sourceEventId;
+        }
+
         return $res;
     }
 
@@ -105,6 +135,10 @@ class data extends Model
 
         if (isset($map['AmountStr'])) {
             $model->amountStr = $map['AmountStr'];
+        }
+
+        if (isset($map['AttributionType'])) {
+            $model->attributionType = $map['AttributionType'];
         }
 
         if (isset($map['ConsumeTime'])) {
@@ -125,6 +159,14 @@ class data extends Model
 
         if (isset($map['SceneName'])) {
             $model->sceneName = $map['SceneName'];
+        }
+
+        if (isset($map['SiteId'])) {
+            $model->siteId = $map['SiteId'];
+        }
+
+        if (isset($map['SourceEventId'])) {
+            $model->sourceEventId = $map['SourceEventId'];
         }
 
         return $model;

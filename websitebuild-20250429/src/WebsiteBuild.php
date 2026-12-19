@@ -11187,6 +11187,10 @@ class WebsiteBuild extends OpenApiClient
             @$query['ResourceCode'] = $request->resourceCode;
         }
 
+        if (null !== $request->usageKey) {
+            @$query['UsageKey'] = $request->usageKey;
+        }
+
         if (null !== $request->useTime) {
             @$query['UseTime'] = $request->useTime;
         }
@@ -11561,10 +11565,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries the consumption details of inspiration points.
+     * Queries the consumption details of inspiration credits.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param request - QueryInspirationConsumeRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11627,10 +11631,10 @@ class WebsiteBuild extends OpenApiClient
     }
 
     /**
-     * Queries the consumption details of inspiration points.
+     * Queries the consumption details of inspiration credits.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plugin.
+     * Retrieves the configuration information of the code generation plug-in.
      *
      * @param request - QueryInspirationConsumeRecordsRequest
      *

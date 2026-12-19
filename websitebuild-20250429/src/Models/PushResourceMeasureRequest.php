@@ -46,6 +46,11 @@ class PushResourceMeasureRequest extends Model
     /**
      * @var string
      */
+    public $usageKey;
+
+    /**
+     * @var string
+     */
     public $useTime;
 
     /**
@@ -60,6 +65,7 @@ class PushResourceMeasureRequest extends Model
         'measureData' => 'MeasureData',
         'metaData' => 'MetaData',
         'resourceCode' => 'ResourceCode',
+        'usageKey' => 'UsageKey',
         'useTime' => 'UseTime',
         'useType' => 'UseType',
     ];
@@ -98,6 +104,10 @@ class PushResourceMeasureRequest extends Model
 
         if (null !== $this->resourceCode) {
             $res['ResourceCode'] = $this->resourceCode;
+        }
+
+        if (null !== $this->usageKey) {
+            $res['UsageKey'] = $this->usageKey;
         }
 
         if (null !== $this->useTime) {
@@ -145,6 +155,10 @@ class PushResourceMeasureRequest extends Model
 
         if (isset($map['ResourceCode'])) {
             $model->resourceCode = $map['ResourceCode'];
+        }
+
+        if (isset($map['UsageKey'])) {
+            $model->usageKey = $map['UsageKey'];
         }
 
         if (isset($map['UseTime'])) {
