@@ -122,6 +122,9 @@ use AlibabaCloud\SDK\Edsuser\V20210308\Models\MoveUserOrgRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\MoveUserOrgResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\OperateThirdAppSecretsRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\OperateThirdAppSecretsResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\PrepareMcpAuthorizationRequest;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\PrepareMcpAuthorizationResponse;
+use AlibabaCloud\SDK\Edsuser\V20210308\Models\PrepareMcpAuthorizationShrinkRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\QuerySyncStatusByAliUidRequest;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\QuerySyncStatusByAliUidResponse;
 use AlibabaCloud\SDK\Edsuser\V20210308\Models\RemoveGroupRequest;
@@ -2254,7 +2257,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * Queries the information of convenience users, such as usernames, email addresses, and remarks.
+     * Queries the information about convenience accounts, such as usernames, email addresses, and remarks.
      *
      * @param tmpReq - DescribeUsersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2377,7 +2380,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * Queries the information of convenience users, such as usernames, email addresses, and remarks.
+     * Queries the information about convenience accounts, such as usernames, email addresses, and remarks.
      *
      * @param request - DescribeUsersRequest
      *
@@ -4167,7 +4170,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * Processes a third-party application key.
+     * Processes keys.
      *
      * @param request - OperateThirdAppSecretsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4210,7 +4213,7 @@ class Edsuser extends OpenApiClient
     }
 
     /**
-     * Processes a third-party application key.
+     * Processes keys.
      *
      * @param request - OperateThirdAppSecretsRequest
      *
@@ -4225,6 +4228,81 @@ class Edsuser extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->operateThirdAppSecretsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.
+     *
+     * @param tmpReq - PrepareMcpAuthorizationRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns PrepareMcpAuthorizationResponse
+     *
+     * @param PrepareMcpAuthorizationRequest $tmpReq
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return PrepareMcpAuthorizationResponse
+     */
+    public function prepareMcpAuthorizationWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new PrepareMcpAuthorizationShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->resource) {
+            $request->resourceShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->resource, 'Resource', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->businessChannel) {
+            @$body['BusinessChannel'] = $request->businessChannel;
+        }
+
+        if (null !== $request->endUserId) {
+            @$body['EndUserId'] = $request->endUserId;
+        }
+
+        if (null !== $request->expiration) {
+            @$body['Expiration'] = $request->expiration;
+        }
+
+        if (null !== $request->resourceShrink) {
+            @$body['Resource'] = $request->resourceShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'PrepareMcpAuthorization',
+            'version' => '2021-03-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return PrepareMcpAuthorizationResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.
+     *
+     * @param request - PrepareMcpAuthorizationRequest
+     *
+     * @returns PrepareMcpAuthorizationResponse
+     *
+     * @param PrepareMcpAuthorizationRequest $request
+     *
+     * @return PrepareMcpAuthorizationResponse
+     */
+    public function prepareMcpAuthorization($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->prepareMcpAuthorizationWithOptions($request, $runtime);
     }
 
     /**
