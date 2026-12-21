@@ -41,6 +41,11 @@ class CreateC2paSignTaskRequest extends Model
     /**
      * @var string
      */
+    public $ingredientFileUrl;
+
+    /**
+     * @var string
+     */
     public $objectKey;
 
     /**
@@ -74,6 +79,7 @@ class CreateC2paSignTaskRequest extends Model
         'cawgCredentialId' => 'CawgCredentialId',
         'customAssertions' => 'CustomAssertions',
         'fileUrl' => 'FileUrl',
+        'ingredientFileUrl' => 'IngredientFileUrl',
         'objectKey' => 'ObjectKey',
         'softwareAgent' => 'SoftwareAgent',
         'sourceType' => 'SourceType',
@@ -112,6 +118,10 @@ class CreateC2paSignTaskRequest extends Model
 
         if (null !== $this->fileUrl) {
             $res['FileUrl'] = $this->fileUrl;
+        }
+
+        if (null !== $this->ingredientFileUrl) {
+            $res['IngredientFileUrl'] = $this->ingredientFileUrl;
         }
 
         if (null !== $this->objectKey) {
@@ -171,6 +181,10 @@ class CreateC2paSignTaskRequest extends Model
 
         if (isset($map['FileUrl'])) {
             $model->fileUrl = $map['FileUrl'];
+        }
+
+        if (isset($map['IngredientFileUrl'])) {
+            $model->ingredientFileUrl = $map['IngredientFileUrl'];
         }
 
         if (isset($map['ObjectKey'])) {

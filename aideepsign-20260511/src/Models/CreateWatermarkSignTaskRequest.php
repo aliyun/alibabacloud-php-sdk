@@ -36,6 +36,11 @@ class CreateWatermarkSignTaskRequest extends Model
     /**
      * @var string
      */
+    public $ingredientFileUrl;
+
+    /**
+     * @var string
+     */
     public $level;
 
     /**
@@ -78,6 +83,7 @@ class CreateWatermarkSignTaskRequest extends Model
         'customAssertions' => 'CustomAssertions',
         'fileType' => 'FileType',
         'fileUrl' => 'FileUrl',
+        'ingredientFileUrl' => 'IngredientFileUrl',
         'level' => 'Level',
         'reserved' => 'Reserved',
         'softwareAgent' => 'SoftwareAgent',
@@ -114,6 +120,10 @@ class CreateWatermarkSignTaskRequest extends Model
 
         if (null !== $this->fileUrl) {
             $res['FileUrl'] = $this->fileUrl;
+        }
+
+        if (null !== $this->ingredientFileUrl) {
+            $res['IngredientFileUrl'] = $this->ingredientFileUrl;
         }
 
         if (null !== $this->level) {
@@ -177,6 +187,10 @@ class CreateWatermarkSignTaskRequest extends Model
 
         if (isset($map['FileUrl'])) {
             $model->fileUrl = $map['FileUrl'];
+        }
+
+        if (isset($map['IngredientFileUrl'])) {
+            $model->ingredientFileUrl = $map['IngredientFileUrl'];
         }
 
         if (isset($map['Level'])) {

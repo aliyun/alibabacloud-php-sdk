@@ -14,17 +14,11 @@ class ExtractTextWatermarkRequest extends Model
     public $fromStart;
 
     /**
-     * @var bool
-     */
-    public $includePoints;
-
-    /**
      * @var string
      */
     public $text;
     protected $_name = [
         'fromStart' => 'FromStart',
-        'includePoints' => 'IncludePoints',
         'text' => 'Text',
     ];
 
@@ -38,10 +32,6 @@ class ExtractTextWatermarkRequest extends Model
         $res = [];
         if (null !== $this->fromStart) {
             $res['FromStart'] = $this->fromStart;
-        }
-
-        if (null !== $this->includePoints) {
-            $res['IncludePoints'] = $this->includePoints;
         }
 
         if (null !== $this->text) {
@@ -61,10 +51,6 @@ class ExtractTextWatermarkRequest extends Model
         $model = new self();
         if (isset($map['FromStart'])) {
             $model->fromStart = $map['FromStart'];
-        }
-
-        if (isset($map['IncludePoints'])) {
-            $model->includePoints = $map['IncludePoints'];
         }
 
         if (isset($map['Text'])) {

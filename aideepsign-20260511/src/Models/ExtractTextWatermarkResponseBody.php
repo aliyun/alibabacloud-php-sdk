@@ -5,7 +5,6 @@
 namespace AlibabaCloud\SDK\AIDeepSign\V20260511\Models;
 
 use AlibabaCloud\Dara\Model;
-use AlibabaCloud\SDK\AIDeepSign\V20260511\Models\ExtractTextWatermarkResponseBody\pointSummary;
 
 class ExtractTextWatermarkResponseBody extends Model
 {
@@ -40,16 +39,6 @@ class ExtractTextWatermarkResponseBody extends Model
     public $message;
 
     /**
-     * @var pointSummary[]
-     */
-    public $pointSummary;
-
-    /**
-     * @var string
-     */
-    public $pointsDetailJson;
-
-    /**
      * @var float
      */
     public $possibleWatermarkProbability;
@@ -80,8 +69,6 @@ class ExtractTextWatermarkResponseBody extends Model
         'extractionVersion' => 'ExtractionVersion',
         'httpStatusCode' => 'HttpStatusCode',
         'message' => 'Message',
-        'pointSummary' => 'PointSummary',
-        'pointsDetailJson' => 'PointsDetailJson',
         'possibleWatermarkProbability' => 'PossibleWatermarkProbability',
         'requestId' => 'RequestId',
         'scope' => 'Scope',
@@ -91,9 +78,6 @@ class ExtractTextWatermarkResponseBody extends Model
 
     public function validate()
     {
-        if (\is_array($this->pointSummary)) {
-            Model::validateArray($this->pointSummary);
-        }
         if (\is_array($this->warnings)) {
             Model::validateArray($this->warnings);
         }
@@ -125,21 +109,6 @@ class ExtractTextWatermarkResponseBody extends Model
 
         if (null !== $this->message) {
             $res['Message'] = $this->message;
-        }
-
-        if (null !== $this->pointSummary) {
-            if (\is_array($this->pointSummary)) {
-                $res['PointSummary'] = [];
-                $n1 = 0;
-                foreach ($this->pointSummary as $item1) {
-                    $res['PointSummary'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
-                    ++$n1;
-                }
-            }
-        }
-
-        if (null !== $this->pointsDetailJson) {
-            $res['PointsDetailJson'] = $this->pointsDetailJson;
         }
 
         if (null !== $this->possibleWatermarkProbability) {
@@ -202,21 +171,6 @@ class ExtractTextWatermarkResponseBody extends Model
 
         if (isset($map['Message'])) {
             $model->message = $map['Message'];
-        }
-
-        if (isset($map['PointSummary'])) {
-            if (!empty($map['PointSummary'])) {
-                $model->pointSummary = [];
-                $n1 = 0;
-                foreach ($map['PointSummary'] as $item1) {
-                    $model->pointSummary[$n1] = pointSummary::fromMap($item1);
-                    ++$n1;
-                }
-            }
-        }
-
-        if (isset($map['PointsDetailJson'])) {
-            $model->pointsDetailJson = $map['PointsDetailJson'];
         }
 
         if (isset($map['PossibleWatermarkProbability'])) {
