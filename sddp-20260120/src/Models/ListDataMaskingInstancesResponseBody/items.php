@@ -39,6 +39,11 @@ class items extends Model
     public $instanceId;
 
     /**
+     * @var int
+     */
+    public $memberAccount;
+
+    /**
      * @var string
      */
     public $productCode;
@@ -64,6 +69,7 @@ class items extends Model
         'engineType' => 'EngineType',
         'fullAccessAccountCount' => 'FullAccessAccountCount',
         'instanceId' => 'InstanceId',
+        'memberAccount' => 'MemberAccount',
         'productCode' => 'ProductCode',
         'productId' => 'ProductId',
         'regionId' => 'RegionId',
@@ -100,6 +106,10 @@ class items extends Model
 
         if (null !== $this->instanceId) {
             $res['InstanceId'] = $this->instanceId;
+        }
+
+        if (null !== $this->memberAccount) {
+            $res['MemberAccount'] = $this->memberAccount;
         }
 
         if (null !== $this->productCode) {
@@ -151,6 +161,10 @@ class items extends Model
 
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
+        }
+
+        if (isset($map['MemberAccount'])) {
+            $model->memberAccount = $map['MemberAccount'];
         }
 
         if (isset($map['ProductCode'])) {

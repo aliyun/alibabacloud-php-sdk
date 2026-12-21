@@ -39,6 +39,11 @@ class ListDataMaskingInstancesRequest extends Model
     public $lang;
 
     /**
+     * @var int
+     */
+    public $managedAccount;
+
+    /**
      * @var string
      */
     public $maskingStatus;
@@ -99,6 +104,7 @@ class ListDataMaskingInstancesRequest extends Model
         'engineType' => 'EngineType',
         'instanceId' => 'InstanceId',
         'lang' => 'Lang',
+        'managedAccount' => 'ManagedAccount',
         'maskingStatus' => 'MaskingStatus',
         'modelTagId' => 'ModelTagId',
         'pageSize' => 'PageSize',
@@ -142,6 +148,10 @@ class ListDataMaskingInstancesRequest extends Model
 
         if (null !== $this->lang) {
             $res['Lang'] = $this->lang;
+        }
+
+        if (null !== $this->managedAccount) {
+            $res['ManagedAccount'] = $this->managedAccount;
         }
 
         if (null !== $this->maskingStatus) {
@@ -221,6 +231,10 @@ class ListDataMaskingInstancesRequest extends Model
 
         if (isset($map['Lang'])) {
             $model->lang = $map['Lang'];
+        }
+
+        if (isset($map['ManagedAccount'])) {
+            $model->managedAccount = $map['ManagedAccount'];
         }
 
         if (isset($map['MaskingStatus'])) {

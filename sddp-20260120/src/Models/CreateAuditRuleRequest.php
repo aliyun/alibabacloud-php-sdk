@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class CreateAuditRuleRequest extends Model
 {
     /**
+     * @var string
+     */
+    public $aggConfig;
+
+    /**
      * @var int
      */
     public $category;
@@ -103,6 +108,7 @@ class CreateAuditRuleRequest extends Model
      */
     public $warnLevel;
     protected $_name = [
+        'aggConfig' => 'AggConfig',
         'category' => 'Category',
         'content' => 'Content',
         'contentCategory' => 'ContentCategory',
@@ -132,6 +138,10 @@ class CreateAuditRuleRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->aggConfig) {
+            $res['AggConfig'] = $this->aggConfig;
+        }
+
         if (null !== $this->category) {
             $res['Category'] = $this->category;
         }
@@ -219,6 +229,10 @@ class CreateAuditRuleRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AggConfig'])) {
+            $model->aggConfig = $map['AggConfig'];
+        }
+
         if (isset($map['Category'])) {
             $model->category = $map['Category'];
         }
