@@ -22,10 +22,16 @@ class EmbedMultiChannelTextWatermarkRequest extends Model
      * @var string
      */
     public $reasoningContent;
+
+    /**
+     * @var string
+     */
+    public $subkey;
     protected $_name = [
         'content' => 'Content',
         'prompt' => 'Prompt',
         'reasoningContent' => 'ReasoningContent',
+        'subkey' => 'Subkey',
     ];
 
     public function validate()
@@ -46,6 +52,10 @@ class EmbedMultiChannelTextWatermarkRequest extends Model
 
         if (null !== $this->reasoningContent) {
             $res['ReasoningContent'] = $this->reasoningContent;
+        }
+
+        if (null !== $this->subkey) {
+            $res['Subkey'] = $this->subkey;
         }
 
         return $res;
@@ -69,6 +79,10 @@ class EmbedMultiChannelTextWatermarkRequest extends Model
 
         if (isset($map['ReasoningContent'])) {
             $model->reasoningContent = $map['ReasoningContent'];
+        }
+
+        if (isset($map['Subkey'])) {
+            $model->subkey = $map['Subkey'];
         }
 
         return $model;

@@ -12,8 +12,14 @@ class EmbedTextWatermarkRequest extends Model
      * @var string
      */
     public $content;
+
+    /**
+     * @var string
+     */
+    public $subkey;
     protected $_name = [
         'content' => 'Content',
+        'subkey' => 'Subkey',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class EmbedTextWatermarkRequest extends Model
         $res = [];
         if (null !== $this->content) {
             $res['Content'] = $this->content;
+        }
+
+        if (null !== $this->subkey) {
+            $res['Subkey'] = $this->subkey;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class EmbedTextWatermarkRequest extends Model
         $model = new self();
         if (isset($map['Content'])) {
             $model->content = $map['Content'];
+        }
+
+        if (isset($map['Subkey'])) {
+            $model->subkey = $map['Subkey'];
         }
 
         return $model;

@@ -16,9 +16,15 @@ class ExtractTextWatermarkRequest extends Model
     /**
      * @var string
      */
+    public $subkey;
+
+    /**
+     * @var string
+     */
     public $text;
     protected $_name = [
         'fromStart' => 'FromStart',
+        'subkey' => 'Subkey',
         'text' => 'Text',
     ];
 
@@ -32,6 +38,10 @@ class ExtractTextWatermarkRequest extends Model
         $res = [];
         if (null !== $this->fromStart) {
             $res['FromStart'] = $this->fromStart;
+        }
+
+        if (null !== $this->subkey) {
+            $res['Subkey'] = $this->subkey;
         }
 
         if (null !== $this->text) {
@@ -51,6 +61,10 @@ class ExtractTextWatermarkRequest extends Model
         $model = new self();
         if (isset($map['FromStart'])) {
             $model->fromStart = $map['FromStart'];
+        }
+
+        if (isset($map['Subkey'])) {
+            $model->subkey = $map['Subkey'];
         }
 
         if (isset($map['Text'])) {

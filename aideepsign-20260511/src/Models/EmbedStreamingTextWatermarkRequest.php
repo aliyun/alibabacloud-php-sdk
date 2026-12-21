@@ -46,6 +46,11 @@ class EmbedStreamingTextWatermarkRequest extends Model
     /**
      * @var string
      */
+    public $subkey;
+
+    /**
+     * @var string
+     */
     public $watermarkedContent;
 
     /**
@@ -60,6 +65,7 @@ class EmbedStreamingTextWatermarkRequest extends Model
         'reasoningClosed' => 'ReasoningClosed',
         'reasoningCommittedBytes' => 'ReasoningCommittedBytes',
         'reasoningContent' => 'ReasoningContent',
+        'subkey' => 'Subkey',
         'watermarkedContent' => 'WatermarkedContent',
         'watermarkedReasoningContent' => 'WatermarkedReasoningContent',
     ];
@@ -98,6 +104,10 @@ class EmbedStreamingTextWatermarkRequest extends Model
 
         if (null !== $this->reasoningContent) {
             $res['ReasoningContent'] = $this->reasoningContent;
+        }
+
+        if (null !== $this->subkey) {
+            $res['Subkey'] = $this->subkey;
         }
 
         if (null !== $this->watermarkedContent) {
@@ -145,6 +155,10 @@ class EmbedStreamingTextWatermarkRequest extends Model
 
         if (isset($map['ReasoningContent'])) {
             $model->reasoningContent = $map['ReasoningContent'];
+        }
+
+        if (isset($map['Subkey'])) {
+            $model->subkey = $map['Subkey'];
         }
 
         if (isset($map['WatermarkedContent'])) {
