@@ -24,6 +24,11 @@ class CreateSnapshotRequest extends Model
     public $regionId;
 
     /**
+     * @var int
+     */
+    public $retentionDays;
+
+    /**
      * @var string
      */
     public $snapshotName;
@@ -36,6 +41,7 @@ class CreateSnapshotRequest extends Model
         'description' => 'Description',
         'desktopId' => 'DesktopId',
         'regionId' => 'RegionId',
+        'retentionDays' => 'RetentionDays',
         'snapshotName' => 'SnapshotName',
         'sourceDiskType' => 'SourceDiskType',
     ];
@@ -58,6 +64,10 @@ class CreateSnapshotRequest extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->retentionDays) {
+            $res['RetentionDays'] = $this->retentionDays;
         }
 
         if (null !== $this->snapshotName) {
@@ -89,6 +99,10 @@ class CreateSnapshotRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['RetentionDays'])) {
+            $model->retentionDays = $map['RetentionDays'];
         }
 
         if (isset($map['SnapshotName'])) {

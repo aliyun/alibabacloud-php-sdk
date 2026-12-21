@@ -50,6 +50,21 @@ class CreateCenterPolicyRequest extends Model
     public $appScreenshotBuckets;
 
     /**
+     * @var string
+     */
+    public $appScreenshotNoticeColor;
+
+    /**
+     * @var string
+     */
+    public $appScreenshotNoticeEn;
+
+    /**
+     * @var string
+     */
+    public $appScreenshotNoticeZh;
+
+    /**
      * @var authorizeAccessPolicyRule[]
      */
     public $authorizeAccessPolicyRule;
@@ -358,6 +373,11 @@ class CreateCenterPolicyRequest extends Model
      * @var int
      */
     public $memorySingleRateLimit;
+
+    /**
+     * @var string
+     */
+    public $mindCenterConfig;
 
     /**
      * @var string
@@ -755,6 +775,9 @@ class CreateCenterPolicyRequest extends Model
         'adminKeyboardOnWindows' => 'AdminKeyboardOnWindows',
         'appContentProtection' => 'AppContentProtection',
         'appScreenshotBuckets' => 'AppScreenshotBuckets',
+        'appScreenshotNoticeColor' => 'AppScreenshotNoticeColor',
+        'appScreenshotNoticeEn' => 'AppScreenshotNoticeEn',
+        'appScreenshotNoticeZh' => 'AppScreenshotNoticeZh',
         'authorizeAccessPolicyRule' => 'AuthorizeAccessPolicyRule',
         'authorizeSecurityPolicyRule' => 'AuthorizeSecurityPolicyRule',
         'autoReconnect' => 'AutoReconnect',
@@ -817,6 +840,7 @@ class CreateCenterPolicyRequest extends Model
         'memoryRateLimit' => 'MemoryRateLimit',
         'memorySampleDuration' => 'MemorySampleDuration',
         'memorySingleRateLimit' => 'MemorySingleRateLimit',
+        'mindCenterConfig' => 'MindCenterConfig',
         'mobileRestart' => 'MobileRestart',
         'mobileSafeMenu' => 'MobileSafeMenu',
         'mobileShutdown' => 'MobileShutdown',
@@ -988,6 +1012,18 @@ class CreateCenterPolicyRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->appScreenshotNoticeColor) {
+            $res['AppScreenshotNoticeColor'] = $this->appScreenshotNoticeColor;
+        }
+
+        if (null !== $this->appScreenshotNoticeEn) {
+            $res['AppScreenshotNoticeEn'] = $this->appScreenshotNoticeEn;
+        }
+
+        if (null !== $this->appScreenshotNoticeZh) {
+            $res['AppScreenshotNoticeZh'] = $this->appScreenshotNoticeZh;
         }
 
         if (null !== $this->authorizeAccessPolicyRule) {
@@ -1299,6 +1335,10 @@ class CreateCenterPolicyRequest extends Model
 
         if (null !== $this->memorySingleRateLimit) {
             $res['MemorySingleRateLimit'] = $this->memorySingleRateLimit;
+        }
+
+        if (null !== $this->mindCenterConfig) {
+            $res['MindCenterConfig'] = $this->mindCenterConfig;
         }
 
         if (null !== $this->mobileRestart) {
@@ -1711,6 +1751,18 @@ class CreateCenterPolicyRequest extends Model
             }
         }
 
+        if (isset($map['AppScreenshotNoticeColor'])) {
+            $model->appScreenshotNoticeColor = $map['AppScreenshotNoticeColor'];
+        }
+
+        if (isset($map['AppScreenshotNoticeEn'])) {
+            $model->appScreenshotNoticeEn = $map['AppScreenshotNoticeEn'];
+        }
+
+        if (isset($map['AppScreenshotNoticeZh'])) {
+            $model->appScreenshotNoticeZh = $map['AppScreenshotNoticeZh'];
+        }
+
         if (isset($map['AuthorizeAccessPolicyRule'])) {
             if (!empty($map['AuthorizeAccessPolicyRule'])) {
                 $model->authorizeAccessPolicyRule = [];
@@ -2020,6 +2072,10 @@ class CreateCenterPolicyRequest extends Model
 
         if (isset($map['MemorySingleRateLimit'])) {
             $model->memorySingleRateLimit = $map['MemorySingleRateLimit'];
+        }
+
+        if (isset($map['MindCenterConfig'])) {
+            $model->mindCenterConfig = $map['MindCenterConfig'];
         }
 
         if (isset($map['MobileRestart'])) {
