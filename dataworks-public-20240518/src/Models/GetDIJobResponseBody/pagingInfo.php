@@ -35,6 +35,11 @@ class pagingInfo extends Model
     public $destinationDataSourceType;
 
     /**
+     * @var string
+     */
+    public $fileSpec;
+
+    /**
      * @var int
      */
     public $id;
@@ -103,6 +108,7 @@ class pagingInfo extends Model
         'description' => 'Description',
         'destinationDataSourceSettings' => 'DestinationDataSourceSettings',
         'destinationDataSourceType' => 'DestinationDataSourceType',
+        'fileSpec' => 'FileSpec',
         'id' => 'Id',
         'jobName' => 'JobName',
         'jobSettings' => 'JobSettings',
@@ -165,6 +171,10 @@ class pagingInfo extends Model
 
         if (null !== $this->destinationDataSourceType) {
             $res['DestinationDataSourceType'] = $this->destinationDataSourceType;
+        }
+
+        if (null !== $this->fileSpec) {
+            $res['FileSpec'] = $this->fileSpec;
         }
 
         if (null !== $this->id) {
@@ -272,6 +282,10 @@ class pagingInfo extends Model
 
         if (isset($map['DestinationDataSourceType'])) {
             $model->destinationDataSourceType = $map['DestinationDataSourceType'];
+        }
+
+        if (isset($map['FileSpec'])) {
+            $model->fileSpec = $map['FileSpec'];
         }
 
         if (isset($map['Id'])) {

@@ -43,6 +43,9 @@ use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\BatchCreateMetaEntitiesShr
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\BatchDeleteMetaEntitiesRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\BatchDeleteMetaEntitiesResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\BatchDeleteMetaEntitiesShrinkRequest;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\BatchGetDataSourceTablesRequest;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\BatchGetDataSourceTablesResponse;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\BatchGetDataSourceTablesShrinkRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\BatchUpdateTasksRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\BatchUpdateTasksResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\BatchUpdateTasksShrinkRequest;
@@ -126,6 +129,8 @@ use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateDataSourceRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateDataSourceResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateDataSourceSharedRuleRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateDataSourceSharedRuleResponse;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateDataSourceTableRequest;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateDataSourceTableResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateDIAlarmRuleRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateDIAlarmRuleResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\CreateDIAlarmRuleShrinkRequest;
@@ -350,6 +355,8 @@ use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\DisableImageRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\DisableImageResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\DisableProcessDefinitionRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\DisableProcessDefinitionResponse;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\DisableProjectExtensionRequest;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\DisableProjectExtensionResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\DissociateProjectFromImageRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\DissociateProjectFromImageResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\DissociateProjectFromResourceGroupRequest;
@@ -362,6 +369,8 @@ use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\EnableImageRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\EnableImageResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\EnableProcessDefinitionRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\EnableProcessDefinitionResponse;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\EnableProjectExtensionRequest;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\EnableProjectExtensionResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\EstablishRelationTableToBusinessRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\EstablishRelationTableToBusinessResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ExecCrossCloudImportPipelineRunRequest;
@@ -460,6 +469,8 @@ use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\GetDIJobLogRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\GetDIJobLogResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\GetDIJobRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\GetDIJobResponse;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\GetExtensionRequest;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\GetExtensionResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\GetFileRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\GetFileResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\GetFileVersionRequest;
@@ -675,6 +686,8 @@ use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDataSourceSharedRulesR
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDataSourcesRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDataSourcesResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDataSourcesShrinkRequest;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDataSourceTablesRequest;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDataSourceTablesResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDeploymentPackageFilesRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDeploymentPackageFilesResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDeploymentPackageFilesShrinkRequest;
@@ -695,8 +708,12 @@ use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDownstreamTaskInstance
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDownstreamTaskInstancesResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDownstreamTasksRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListDownstreamTasksResponse;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListEnabledExtensionsForProjectRequest;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListEnabledExtensionsForProjectResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListEntitiesInMetaCollectionRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListEntitiesInMetaCollectionResponse;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListExtensionsRequest;
+use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListExtensionsResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListFilesRequest;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListFilesResponse;
 use AlibabaCloud\SDK\Dataworkspublic\V20240518\Models\ListFileVersionsRequest;
@@ -2218,10 +2235,93 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Applies incremental updates to multiple nodes.
+     * 批量查询数据源的表详情.
      *
      * @remarks
-     * This operation requires DataWorks Basic Edition or a higher edition.
+     * ## 请求说明
+     * - **Filter** 参数是必需的，且必须为 JSON 格式字符串，至少包含 `table` 字段来指定要查询的表名。
+     *
+     * @param tmpReq - BatchGetDataSourceTablesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns BatchGetDataSourceTablesResponse
+     *
+     * @param BatchGetDataSourceTablesRequest $tmpReq
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return BatchGetDataSourceTablesResponse
+     */
+    public function batchGetDataSourceTablesWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new BatchGetDataSourceTablesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->tables) {
+            $request->tablesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->tables, 'Tables', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->dataSourceId) {
+            @$body['DataSourceId'] = $request->dataSourceId;
+        }
+
+        if (null !== $request->projectId) {
+            @$body['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->resourceGroupId) {
+            @$body['ResourceGroupId'] = $request->resourceGroupId;
+        }
+
+        if (null !== $request->tablesShrink) {
+            @$body['Tables'] = $request->tablesShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'BatchGetDataSourceTables',
+            'version' => '2024-05-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return BatchGetDataSourceTablesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 批量查询数据源的表详情.
+     *
+     * @remarks
+     * ## 请求说明
+     * - **Filter** 参数是必需的，且必须为 JSON 格式字符串，至少包含 `table` 字段来指定要查询的表名。
+     *
+     * @param Request - BatchGetDataSourceTablesRequest
+     *
+     * @returns BatchGetDataSourceTablesResponse
+     *
+     * @param BatchGetDataSourceTablesRequest $request
+     *
+     * @return BatchGetDataSourceTablesResponse
+     */
+    public function batchGetDataSourceTables($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->batchGetDataSourceTablesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Applies incremental updates to multiple tasks in a batch.
+     *
+     * @remarks
+     * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
      *
      * @param tmpReq - BatchUpdateTasksRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2270,10 +2370,10 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Applies incremental updates to multiple nodes.
+     * Applies incremental updates to multiple tasks in a batch.
      *
      * @remarks
-     * This operation requires DataWorks Basic Edition or a higher edition.
+     * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
      *
      * @param Request - BatchUpdateTasksRequest
      *
@@ -5160,6 +5260,75 @@ class Dataworkspublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createDataSourceSharedRuleWithOptions($request, $runtime);
+    }
+
+    /**
+     * 指定数据源建表.
+     *
+     * @param Request - CreateDataSourceTableRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateDataSourceTableResponse
+     *
+     * @param CreateDataSourceTableRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return CreateDataSourceTableResponse
+     */
+    public function createDataSourceTableWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dataSourceId) {
+            @$body['DataSourceId'] = $request->dataSourceId;
+        }
+
+        if (null !== $request->ddl) {
+            @$body['Ddl'] = $request->ddl;
+        }
+
+        if (null !== $request->projectId) {
+            @$body['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->resourceGroupId) {
+            @$body['ResourceGroupId'] = $request->resourceGroupId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateDataSourceTable',
+            'version' => '2024-05-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateDataSourceTableResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 指定数据源建表.
+     *
+     * @param Request - CreateDataSourceTableRequest
+     *
+     * @returns CreateDataSourceTableResponse
+     *
+     * @param CreateDataSourceTableRequest $request
+     *
+     * @return CreateDataSourceTableResponse
+     */
+    public function createDataSourceTable($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createDataSourceTableWithOptions($request, $runtime);
     }
 
     /**
@@ -13004,6 +13173,89 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
+     * Dissociates a specified workspace from a workspace-level extension.
+     *
+     * @remarks
+     * Before using a custom extension, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the `dataworks:DisableProjectExtension` operation permission is also required.
+     * **Confirm the impact scope before disabling.** Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.
+     * 1. Call ListEnabledExtensionsForProject to query the target workspace and events, and record the `ExtensionCode` of the extension to be disabled.
+     * 2. Pass in `ProjectId` and `ExtensionCode`. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.
+     * 3. After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned `Extensions` no longer contains the target `ExtensionCode`. If multiple events are bound, check them separately.
+     * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
+     * **Common issues and solutions**
+     * - If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.
+     * - If the request times out, query the result by using the same workspace and event first to avoid repeated operations.
+     *
+     * @param Request - DisableProjectExtensionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DisableProjectExtensionResponse
+     *
+     * @param DisableProjectExtensionRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return DisableProjectExtensionResponse
+     */
+    public function disableProjectExtensionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->extensionCode) {
+            @$body['ExtensionCode'] = $request->extensionCode;
+        }
+
+        if (null !== $request->projectId) {
+            @$body['ProjectId'] = $request->projectId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DisableProjectExtension',
+            'version' => '2024-05-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DisableProjectExtensionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Dissociates a specified workspace from a workspace-level extension.
+     *
+     * @remarks
+     * Before using a custom extension, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the `dataworks:DisableProjectExtension` operation permission is also required.
+     * **Confirm the impact scope before disabling.** Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.
+     * 1. Call ListEnabledExtensionsForProject to query the target workspace and events, and record the `ExtensionCode` of the extension to be disabled.
+     * 2. Pass in `ProjectId` and `ExtensionCode`. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.
+     * 3. After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned `Extensions` no longer contains the target `ExtensionCode`. If multiple events are bound, check them separately.
+     * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
+     * **Common issues and solutions**
+     * - If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.
+     * - If the request times out, query the result by using the same workspace and event first to avoid repeated operations.
+     *
+     * @param Request - DisableProjectExtensionRequest
+     *
+     * @returns DisableProjectExtensionResponse
+     *
+     * @param DisableProjectExtensionRequest $request
+     *
+     * @return DisableProjectExtensionResponse
+     */
+    public function disableProjectExtension($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->disableProjectExtensionWithOptions($request, $runtime);
+    }
+
+    /**
      * Dissociates an image from a workspace.
      *
      * @remarks
@@ -13423,6 +13675,89 @@ class Dataworkspublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->enableProcessDefinitionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Enables a workspace-level extension for a specified workspace.
+     *
+     * @remarks
+     * Before you use a custom extension program, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the `dataworks:EnableProjectExtension` permission.
+     * 1. Call ListExtensions to obtain the `ExtensionCode` of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.
+     * 2. Specify `ProjectId` and `ExtensionCode`. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.
+     * 3. After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as `commit-file`. If file type restrictions are configured, also specify `FileType`. Even if the request is successful, check whether the returned `Extensions` for the event contains the target `ExtensionCode`.
+     * An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
+     * You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+     * **FAQ and troubleshooting**
+     * - If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.
+     * - If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.
+     *
+     * @param Request - EnableProjectExtensionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns EnableProjectExtensionResponse
+     *
+     * @param EnableProjectExtensionRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return EnableProjectExtensionResponse
+     */
+    public function enableProjectExtensionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->extensionCode) {
+            @$body['ExtensionCode'] = $request->extensionCode;
+        }
+
+        if (null !== $request->projectId) {
+            @$body['ProjectId'] = $request->projectId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'EnableProjectExtension',
+            'version' => '2024-05-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return EnableProjectExtensionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Enables a workspace-level extension for a specified workspace.
+     *
+     * @remarks
+     * Before you use a custom extension program, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the `dataworks:EnableProjectExtension` permission.
+     * 1. Call ListExtensions to obtain the `ExtensionCode` of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.
+     * 2. Specify `ProjectId` and `ExtensionCode`. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.
+     * 3. After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as `commit-file`. If file type restrictions are configured, also specify `FileType`. Even if the request is successful, check whether the returned `Extensions` for the event contains the target `ExtensionCode`.
+     * An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
+     * You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+     * **FAQ and troubleshooting**
+     * - If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.
+     * - If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.
+     *
+     * @param Request - EnableProjectExtensionRequest
+     *
+     * @returns EnableProjectExtensionResponse
+     *
+     * @param EnableProjectExtensionRequest $request
+     *
+     * @return EnableProjectExtensionResponse
+     */
+    public function enableProjectExtension($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->enableProjectExtensionWithOptions($request, $runtime);
     }
 
     /**
@@ -14106,7 +14441,7 @@ class Dataworkspublic extends OpenApiClient
      * Queries the active model, execution mode, and reasoning effort of a ready agent session.
      *
      * @remarks
-     * Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.
+     * Retrieves the active model, execution mode, and reasoning effort of a ready session. If a session was created asynchronously, you can query it after the initial runtime binding is complete. The query does not load history or start an instance.
      *
      * @param tmpReq - GetAgentSessionConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14162,7 +14497,7 @@ class Dataworkspublic extends OpenApiClient
      * Queries the active model, execution mode, and reasoning effort of a ready agent session.
      *
      * @remarks
-     * Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.
+     * Retrieves the active model, execution mode, and reasoning effort of a ready session. If a session was created asynchronously, you can query it after the initial runtime binding is complete. The query does not load history or start an instance.
      *
      * @param Request - GetAgentSessionConfigRequest
      *
@@ -15435,7 +15770,7 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Queries the import pipeline run for a cross-cloud deployment package.
+     * Queries the import process of a cross-cloud release package.
      *
      * @param Request - GetCrossCloudImportPipelineRunRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15478,7 +15813,7 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Queries the import pipeline run for a cross-cloud deployment package.
+     * Queries the import process of a cross-cloud release package.
      *
      * @param Request - GetCrossCloudImportPipelineRunRequest
      *
@@ -15614,10 +15949,10 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Queries a data integration task.
+     * Queries a Data Integration task.
      *
      * @remarks
-     * You must purchase DataWorks Basic Edition or higher to use this feature.
+     * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
      *
      * @param Request - GetDIJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15652,10 +15987,10 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Queries a data integration task.
+     * Queries a Data Integration task.
      *
      * @remarks
-     * You must purchase DataWorks Basic Edition or higher to use this feature.
+     * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
      *
      * @param Request - GetDIJobRequest
      *
@@ -16613,6 +16948,79 @@ class Dataworkspublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getDeploymentPackageWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.
+     *
+     * @remarks
+     * The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated.
+     * You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
+     * Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+     * **FAQ and troubleshooting**
+     * - If MissingExtensionCode is returned, check whether ExtensionCode is passed.
+     * - If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.
+     *
+     * @param Request - GetExtensionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetExtensionResponse
+     *
+     * @param GetExtensionRequest $request
+     * @param RuntimeOptions      $runtime
+     *
+     * @return GetExtensionResponse
+     */
+    public function getExtensionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->extensionCode) {
+            @$body['ExtensionCode'] = $request->extensionCode;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetExtension',
+            'version' => '2024-05-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetExtensionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.
+     *
+     * @remarks
+     * The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated.
+     * You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
+     * Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+     * **FAQ and troubleshooting**
+     * - If MissingExtensionCode is returned, check whether ExtensionCode is passed.
+     * - If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.
+     *
+     * @param Request - GetExtensionRequest
+     *
+     * @returns GetExtensionResponse
+     *
+     * @param GetExtensionRequest $request
+     *
+     * @return GetExtensionResponse
+     */
+    public function getExtension($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getExtensionWithOptions($request, $runtime);
     }
 
     /**
@@ -20512,10 +20920,10 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.
+     * Lists the agent models available to the current caller in the specified region, with their supported reasoning effort levels. The results are paginated.
      *
      * @remarks
-     * Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.
+     * Returns the available models, the platform-recommended default model, the default Fast flag from the governance directory, and reasoning capabilities for the current caller, tenant, and region. Use `NextToken` to retrieve the next page. The response omits `NextToken` on the last page.
      *
      * @param Request - ListAgentModelsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20558,10 +20966,10 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.
+     * Lists the agent models available to the current caller in the specified region, with their supported reasoning effort levels. The results are paginated.
      *
      * @remarks
-     * Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.
+     * Returns the available models, the platform-recommended default model, the default Fast flag from the governance directory, and reasoning capabilities for the current caller, tenant, and region. Use `NextToken` to retrieve the next page. The response omits `NextToken` on the last page.
      *
      * @param Request - ListAgentModelsRequest
      *
@@ -20828,7 +21236,7 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Retrieves a paginated list of custom monitoring alert rules.
+     * Queries custom monitoring alert rules by page.
      *
      * @param tmpReq - ListAlertRulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20901,7 +21309,7 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Retrieves a paginated list of custom monitoring alert rules.
+     * Queries custom monitoring alert rules by page.
      *
      * @param Request - ListAlertRulesRequest
      *
@@ -21987,7 +22395,7 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Queries the deployment items of a cross-cloud export pipeline.
+     * Queries the release items of a cross-cloud export pipeline.
      *
      * @param Request - ListCrossCloudExportPipelineRunItemsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22038,7 +22446,7 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Queries the deployment items of a cross-cloud export pipeline.
+     * Queries the release items of a cross-cloud export pipeline.
      *
      * @param Request - ListCrossCloudExportPipelineRunItemsRequest
      *
@@ -22056,7 +22464,7 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Queries the release items of a cross-cloud import pipeline.
+     * Lists the release items for a cross-cloud import pipeline run.
      *
      * @param Request - ListCrossCloudImportPipelineRunItemsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22107,7 +22515,7 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Queries the release items of a cross-cloud import pipeline.
+     * Lists the release items for a cross-cloud import pipeline run.
      *
      * @param Request - ListCrossCloudImportPipelineRunItemsRequest
      *
@@ -22924,10 +23332,10 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Queries the list of tags.
+     * Queries a list of tags.
      *
      * @remarks
-     * Requires DataWorks Enterprise Edition or later.
+     * DataWorks Enterprise Edition or later is required.
      *
      * @param Request - ListDataAssetTagsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22962,10 +23370,10 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Queries the list of tags.
+     * Queries a list of tags.
      *
      * @remarks
-     * Requires DataWorks Enterprise Edition or later.
+     * DataWorks Enterprise Edition or later is required.
      *
      * @param Request - ListDataAssetTagsRequest
      *
@@ -22983,10 +23391,10 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Lists DataWorks data assets associated with tags, with pagination.
+     * Returns a paginated list of DataWorks data assets associated with tags.
      *
      * @remarks
-     * You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+     * You must purchase DataWorks Enterprise Edition or higher to use this feature.
      *
      * @param tmpReq - ListDataAssetsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23031,10 +23439,10 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Lists DataWorks data assets associated with tags, with pagination.
+     * Returns a paginated list of DataWorks data assets associated with tags.
      *
      * @remarks
-     * You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+     * You must purchase DataWorks Enterprise Edition or higher to use this feature.
      *
      * @param Request - ListDataAssetsRequest
      *
@@ -23777,6 +24185,99 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
+     * 查询数据源的表.
+     *
+     * @remarks
+     * ## 请求说明
+     * 通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。
+     *
+     * @param Request - ListDataSourceTablesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDataSourceTablesResponse
+     *
+     * @param ListDataSourceTablesRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ListDataSourceTablesResponse
+     */
+    public function listDataSourceTablesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->dataSourceId) {
+            @$body['DataSourceId'] = $request->dataSourceId;
+        }
+
+        if (null !== $request->database) {
+            @$body['Database'] = $request->database;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$body['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->projectId) {
+            @$body['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->resourceGroupId) {
+            @$body['ResourceGroupId'] = $request->resourceGroupId;
+        }
+
+        if (null !== $request->schema) {
+            @$body['Schema'] = $request->schema;
+        }
+
+        if (null !== $request->table) {
+            @$body['Table'] = $request->table;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListDataSourceTables',
+            'version' => '2024-05-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDataSourceTablesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 查询数据源的表.
+     *
+     * @remarks
+     * ## 请求说明
+     * 通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。
+     *
+     * @param Request - ListDataSourceTablesRequest
+     *
+     * @returns ListDataSourceTablesResponse
+     *
+     * @param ListDataSourceTablesRequest $request
+     *
+     * @return ListDataSourceTablesResponse
+     */
+    public function listDataSourceTables($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listDataSourceTablesWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the data sources that match the specified business information.
      *
      * @remarks
@@ -24413,6 +24914,91 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
+     * Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.
+     *
+     * @remarks
+     * The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+     * The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.
+     * - The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.
+     * - This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.
+     * - After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+     * **FAQ and troubleshooting**
+     * - If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.
+     * - If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.
+     *
+     * @param Request - ListEnabledExtensionsForProjectRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListEnabledExtensionsForProjectResponse
+     *
+     * @param ListEnabledExtensionsForProjectRequest $request
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return ListEnabledExtensionsForProjectResponse
+     */
+    public function listEnabledExtensionsForProjectWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->eventCode) {
+            @$body['EventCode'] = $request->eventCode;
+        }
+
+        if (null !== $request->fileType) {
+            @$body['FileType'] = $request->fileType;
+        }
+
+        if (null !== $request->projectId) {
+            @$body['ProjectId'] = $request->projectId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListEnabledExtensionsForProject',
+            'version' => '2024-05-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListEnabledExtensionsForProjectResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.
+     *
+     * @remarks
+     * The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+     * The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.
+     * - The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.
+     * - This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.
+     * - After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+     * **FAQ and troubleshooting**
+     * - If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.
+     * - If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.
+     *
+     * @param Request - ListEnabledExtensionsForProjectRequest
+     *
+     * @returns ListEnabledExtensionsForProjectResponse
+     *
+     * @param ListEnabledExtensionsForProjectRequest $request
+     *
+     * @return ListEnabledExtensionsForProjectResponse
+     */
+    public function listEnabledExtensionsForProject($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listEnabledExtensionsForProjectWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries a list of entities in a collection in Data Map. Collections include categories and data albums. Entities can only be tables.
      *
      * @remarks
@@ -24469,6 +25055,87 @@ class Dataworkspublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listEntitiesInMetaCollectionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.
+     *
+     * @remarks
+     * The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+     * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.
+     * - Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.
+     * - Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.
+     * - To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+     * **FAQ and troubleshooting**
+     * - If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.
+     * - If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.
+     *
+     * @param Request - ListExtensionsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListExtensionsResponse
+     *
+     * @param ListExtensionsRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return ListExtensionsResponse
+     */
+    public function listExtensionsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->pageNumber) {
+            @$body['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListExtensions',
+            'version' => '2024-05-18',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListExtensionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.
+     *
+     * @remarks
+     * The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+     * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.
+     * - Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.
+     * - Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.
+     * - To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+     * **FAQ and troubleshooting**
+     * - If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.
+     * - If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.
+     *
+     * @param Request - ListExtensionsRequest
+     *
+     * @returns ListExtensionsResponse
+     *
+     * @param ListExtensionsRequest $request
+     *
+     * @return ListExtensionsResponse
+     */
+    public function listExtensions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listExtensionsWithOptions($request, $runtime);
     }
 
     /**
@@ -32238,7 +32905,7 @@ class Dataworkspublic extends OpenApiClient
      * Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.
      *
      * @remarks
-     * Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.
+     * Updates the runtime configuration of a ready and idle session. Specify at least one of `ModelId`, `Mode`, or `ReasoningEffort`. An empty update returns `INVALID_SESSION_INITIAL_CONFIG`. A field that is omitted or contains only whitespace does not trigger an update to that setting. This operation updates only the runtime configuration and does not save session preferences. Existing settings may be reapplied when you send a subsequent prompt or resume the session. Therefore, this operation does not return the save warnings from the legacy model-setting operation. Updates to multiple fields may not be rolled back in full. If an update fails, returns `SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN`, or times out, call `GetAgentSessionConfig` to check the actual values. Then resubmit any fields whose updates did not take effect, as needed.
      *
      * @param tmpReq - SetAgentSessionConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -32294,7 +32961,7 @@ class Dataworkspublic extends OpenApiClient
      * Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.
      *
      * @remarks
-     * Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.
+     * Updates the runtime configuration of a ready and idle session. Specify at least one of `ModelId`, `Mode`, or `ReasoningEffort`. An empty update returns `INVALID_SESSION_INITIAL_CONFIG`. A field that is omitted or contains only whitespace does not trigger an update to that setting. This operation updates only the runtime configuration and does not save session preferences. Existing settings may be reapplied when you send a subsequent prompt or resume the session. Therefore, this operation does not return the save warnings from the legacy model-setting operation. Updates to multiple fields may not be rolled back in full. If an update fails, returns `SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN`, or times out, call `GetAgentSessionConfig` to check the actual values. Then resubmit any fields whose updates did not take effect, as needed.
      *
      * @param Request - SetAgentSessionConfigRequest
      *
@@ -32315,7 +32982,7 @@ class Dataworkspublic extends OpenApiClient
      * Marks multiple task instances as successful.
      *
      * @remarks
-     * You must purchase DataWorks Basic Edition or later to use this operation.
+     * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
      *
      * @param tmpReq - SetSuccessTaskInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -32367,7 +33034,7 @@ class Dataworkspublic extends OpenApiClient
      * Marks multiple task instances as successful.
      *
      * @remarks
-     * You must purchase DataWorks Basic Edition or later to use this operation.
+     * You must purchase DataWorks Basic Edition or a higher edition to use this operation.
      *
      * @param Request - SetSuccessTaskInstancesRequest
      *
@@ -34811,10 +35478,10 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Update a Data Integration task.
+     * Updates a Data Integration task.
      *
      * @remarks
-     * This feature requires DataWorks Basic Edition or higher.
+     * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
      *
      * @param tmpReq - UpdateDIJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -34909,10 +35576,10 @@ class Dataworkspublic extends OpenApiClient
     }
 
     /**
-     * Update a Data Integration task.
+     * Updates a Data Integration task.
      *
      * @remarks
-     * This feature requires DataWorks Basic Edition or higher.
+     * You must purchase DataWorks Basic Edition or a higher edition to use this feature.
      *
      * @param Request - UpdateDIJobRequest
      *
