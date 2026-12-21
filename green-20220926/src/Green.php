@@ -192,6 +192,8 @@ use AlibabaCloud\SDK\Green\V20220926\Models\ListAppConfigsRequest;
 use AlibabaCloud\SDK\Green\V20220926\Models\ListAppConfigsResponse;
 use AlibabaCloud\SDK\Green\V20220926\Models\ListCallbackRequest;
 use AlibabaCloud\SDK\Green\V20220926\Models\ListCallbackResponse;
+use AlibabaCloud\SDK\Green\V20220926\Models\ListGuardAccessRequest;
+use AlibabaCloud\SDK\Green\V20220926\Models\ListGuardAccessResponse;
 use AlibabaCloud\SDK\Green\V20220926\Models\ListImageLibRequest;
 use AlibabaCloud\SDK\Green\V20220926\Models\ListImageLibResponse;
 use AlibabaCloud\SDK\Green\V20220926\Models\ListImagesFromLibRequest;
@@ -6798,6 +6800,71 @@ class Green extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listCallbackWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries a list of provisioning configurations without returning the config details.
+     *
+     * @param request - ListGuardAccessRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListGuardAccessResponse
+     *
+     * @param ListGuardAccessRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return ListGuardAccessResponse
+     */
+    public function listGuardAccessWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->channel) {
+            @$query['Channel'] = $request->channel;
+        }
+
+        if (null !== $request->protocol) {
+            @$query['Protocol'] = $request->protocol;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListGuardAccess',
+            'version' => '2022-09-26',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListGuardAccessResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries a list of provisioning configurations without returning the config details.
+     *
+     * @param request - ListGuardAccessRequest
+     *
+     * @returns ListGuardAccessResponse
+     *
+     * @param ListGuardAccessRequest $request
+     *
+     * @return ListGuardAccessResponse
+     */
+    public function listGuardAccess($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listGuardAccessWithOptions($request, $runtime);
     }
 
     /**

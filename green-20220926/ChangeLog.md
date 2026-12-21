@@ -1,3 +1,7 @@
+2026-12-21 Version: 1.13.0
+- Support API ListGuardAccess.
+
+
 2026-12-15 Version: 1.12.6
 - Update API ExportScanResult: add request parameters ExportMode.
 - Update API ExportScanResult: add request parameters ExportName.
