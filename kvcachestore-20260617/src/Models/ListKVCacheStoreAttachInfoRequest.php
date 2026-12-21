@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class ListKVCacheStoreAttachInfoRequest extends Model
 {
     /**
+     * @var string
+     */
+    public $instanceId;
+
+    /**
      * @var string[]
      */
     public $kvcsIds;
@@ -43,6 +48,7 @@ class ListKVCacheStoreAttachInfoRequest extends Model
      */
     public $vscId;
     protected $_name = [
+        'instanceId' => 'InstanceId',
         'kvcsIds' => 'KvcsIds',
         'maxResults' => 'MaxResults',
         'nextToken' => 'NextToken',
@@ -63,6 +69,10 @@ class ListKVCacheStoreAttachInfoRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->instanceId) {
+            $res['InstanceId'] = $this->instanceId;
+        }
+
         if (null !== $this->kvcsIds) {
             if (\is_array($this->kvcsIds)) {
                 $res['KvcsIds'] = [];
@@ -109,6 +119,10 @@ class ListKVCacheStoreAttachInfoRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['InstanceId'])) {
+            $model->instanceId = $map['InstanceId'];
+        }
+
         if (isset($map['KvcsIds'])) {
             if (!empty($map['KvcsIds'])) {
                 $model->kvcsIds = [];
