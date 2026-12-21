@@ -76,6 +76,16 @@ class items extends Model
     /**
      * @var string
      */
+    public $modelCardDefaultCurrency;
+
+    /**
+     * @var bool
+     */
+    public $modelCardDualCurrencyPricingEnabled;
+
+    /**
+     * @var string
+     */
     public $name;
 
     /**
@@ -174,6 +184,8 @@ class items extends Model
         'gatewayType' => 'gatewayType',
         'legacy' => 'legacy',
         'loadBalancers' => 'loadBalancers',
+        'modelCardDefaultCurrency' => 'modelCardDefaultCurrency',
+        'modelCardDualCurrencyPricingEnabled' => 'modelCardDualCurrencyPricingEnabled',
         'name' => 'name',
         'networkAccessConfig' => 'networkAccessConfig',
         'networkAccessMutationEnabled' => 'networkAccessMutationEnabled',
@@ -281,6 +293,14 @@ class items extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->modelCardDefaultCurrency) {
+            $res['modelCardDefaultCurrency'] = $this->modelCardDefaultCurrency;
+        }
+
+        if (null !== $this->modelCardDualCurrencyPricingEnabled) {
+            $res['modelCardDualCurrencyPricingEnabled'] = $this->modelCardDualCurrencyPricingEnabled;
         }
 
         if (null !== $this->name) {
@@ -436,6 +456,14 @@ class items extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['modelCardDefaultCurrency'])) {
+            $model->modelCardDefaultCurrency = $map['modelCardDefaultCurrency'];
+        }
+
+        if (isset($map['modelCardDualCurrencyPricingEnabled'])) {
+            $model->modelCardDualCurrencyPricingEnabled = $map['modelCardDualCurrencyPricingEnabled'];
         }
 
         if (isset($map['name'])) {

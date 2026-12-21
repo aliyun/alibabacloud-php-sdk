@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\APIG\V20240327\Models\ListModelCardsResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\APIG\V20240327\Models\DataPricingPerMillionTokensValue;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ListModelCardsResponseBody\data\availablePaths;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ListModelCardsResponseBody\data\meta;
 
@@ -36,6 +37,11 @@ class data extends Model
     public $pricing;
 
     /**
+     * @var DataPricingPerMillionTokensValue[]
+     */
+    public $pricingPerMillionTokens;
+
+    /**
      * @var string
      */
     public $provider;
@@ -55,6 +61,7 @@ class data extends Model
         'meta' => 'meta',
         'modelName' => 'modelName',
         'pricing' => 'pricing',
+        'pricingPerMillionTokens' => 'pricingPerMillionTokens',
         'provider' => 'provider',
         'snapshots' => 'snapshots',
         'source' => 'source',
@@ -73,6 +80,9 @@ class data extends Model
         }
         if (\is_array($this->pricing)) {
             Model::validateArray($this->pricing);
+        }
+        if (\is_array($this->pricingPerMillionTokens)) {
+            Model::validateArray($this->pricingPerMillionTokens);
         }
         if (\is_array($this->snapshots)) {
             Model::validateArray($this->snapshots);
@@ -116,6 +126,15 @@ class data extends Model
                 $res['pricing'] = [];
                 foreach ($this->pricing as $key1 => $value1) {
                     $res['pricing'][$key1] = $value1;
+                }
+            }
+        }
+
+        if (null !== $this->pricingPerMillionTokens) {
+            if (\is_array($this->pricingPerMillionTokens)) {
+                $res['pricingPerMillionTokens'] = [];
+                foreach ($this->pricingPerMillionTokens as $key1 => $value1) {
+                    $res['pricingPerMillionTokens'][$key1] = null !== $value1 ? $value1->toArray($noStream) : $value1;
                 }
             }
         }
@@ -188,6 +207,15 @@ class data extends Model
                 $model->pricing = [];
                 foreach ($map['pricing'] as $key1 => $value1) {
                     $model->pricing[$key1] = $value1;
+                }
+            }
+        }
+
+        if (isset($map['pricingPerMillionTokens'])) {
+            if (!empty($map['pricingPerMillionTokens'])) {
+                $model->pricingPerMillionTokens = [];
+                foreach ($map['pricingPerMillionTokens'] as $key1 => $value1) {
+                    $model->pricingPerMillionTokens[$key1] = DataPricingPerMillionTokensValue::fromMap($value1);
                 }
             }
         }

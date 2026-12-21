@@ -16,6 +16,11 @@ class GetConsumerAccessOverviewRequest extends Model
     /**
      * @var bool
      */
+    public $includeModelConcurrency;
+
+    /**
+     * @var bool
+     */
     public $includeModelRpm;
 
     /**
@@ -24,6 +29,7 @@ class GetConsumerAccessOverviewRequest extends Model
     public $includeModelTpm;
     protected $_name = [
         'gatewayId' => 'gatewayId',
+        'includeModelConcurrency' => 'includeModelConcurrency',
         'includeModelRpm' => 'includeModelRpm',
         'includeModelTpm' => 'includeModelTpm',
     ];
@@ -38,6 +44,10 @@ class GetConsumerAccessOverviewRequest extends Model
         $res = [];
         if (null !== $this->gatewayId) {
             $res['gatewayId'] = $this->gatewayId;
+        }
+
+        if (null !== $this->includeModelConcurrency) {
+            $res['includeModelConcurrency'] = $this->includeModelConcurrency;
         }
 
         if (null !== $this->includeModelRpm) {
@@ -61,6 +71,10 @@ class GetConsumerAccessOverviewRequest extends Model
         $model = new self();
         if (isset($map['gatewayId'])) {
             $model->gatewayId = $map['gatewayId'];
+        }
+
+        if (isset($map['includeModelConcurrency'])) {
+            $model->includeModelConcurrency = $map['includeModelConcurrency'];
         }
 
         if (isset($map['includeModelRpm'])) {

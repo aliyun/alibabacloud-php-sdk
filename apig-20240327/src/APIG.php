@@ -243,6 +243,8 @@ use AlibabaCloud\SDK\APIG\V20240327\Models\GetMigrationTaskRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetMigrationTaskResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelApiRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelApiResponse;
+use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelConcurrencyLimitRequest;
+use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelConcurrencyLimitResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelGroupRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelGroupResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetModelRequestRateLimitRequest;
@@ -514,6 +516,8 @@ use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateMigrationTaskRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateMigrationTaskResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelApiRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelApiResponse;
+use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelConcurrencyLimitRequest;
+use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelConcurrencyLimitResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelGroupRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelGroupResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateModelRequestRateLimitRequest;
@@ -2332,6 +2336,9 @@ class APIG extends OpenApiClient
     /**
      * Creates a consumer authorization rule.
      *
+     * @remarks
+     * *[Deprecated]** This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.
+     *
      * @deprecated OpenAPI CreateConsumerAuthorizationRule is deprecated
      *
      * @param request - CreateConsumerAuthorizationRuleRequest
@@ -2393,6 +2400,9 @@ class APIG extends OpenApiClient
     // Deprecated
     /**
      * Creates a consumer authorization rule.
+     *
+     * @remarks
+     * *[Deprecated]** This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.
      *
      * @deprecated OpenAPI CreateConsumerAuthorizationRule is deprecated
      *
@@ -7952,6 +7962,10 @@ class APIG extends OpenApiClient
             @$query['gatewayId'] = $request->gatewayId;
         }
 
+        if (null !== $request->includeModelConcurrency) {
+            @$query['includeModelConcurrency'] = $request->includeModelConcurrency;
+        }
+
         if (null !== $request->includeModelRpm) {
             @$query['includeModelRpm'] = $request->includeModelRpm;
         }
@@ -8003,7 +8017,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves consumer authorization rules.
+     * Retrieves a consumer authorization rule.
+     *
+     * @remarks
+     * *[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.
      *
      * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
      *
@@ -8041,7 +8058,10 @@ class APIG extends OpenApiClient
 
     // Deprecated
     /**
-     * Retrieves consumer authorization rules.
+     * Retrieves a consumer authorization rule.
+     *
+     * @remarks
+     * *[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.
      *
      * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
      *
@@ -8488,7 +8508,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.
+     * Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8522,7 +8542,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.
+     * Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.
      *
      * @returns GetGatewayResponse
      *
@@ -9682,6 +9702,65 @@ class APIG extends OpenApiClient
         $headers = [];
 
         return $this->getModelApiWithOptions($httpApiId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the concurrency throttling rules for a model.
+     *
+     * @param request - GetModelConcurrencyLimitRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetModelConcurrencyLimitResponse
+     *
+     * @param string                          $gatewayId
+     * @param string                          $modelId
+     * @param GetModelConcurrencyLimitRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return GetModelConcurrencyLimitResponse
+     */
+    public function getModelConcurrencyLimitWithOptions($gatewayId, $modelId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetModelConcurrencyLimit',
+            'version' => '2024-03-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/gateways/' . Url::percentEncode($gatewayId) . '/model-concurrency/' . Url::percentEncode($modelId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetModelConcurrencyLimitResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the concurrency throttling rules for a model.
+     *
+     * @param request - GetModelConcurrencyLimitRequest
+     *
+     * @returns GetModelConcurrencyLimitResponse
+     *
+     * @param string                          $gatewayId
+     * @param string                          $modelId
+     * @param GetModelConcurrencyLimitRequest $request
+     *
+     * @return GetModelConcurrencyLimitResponse
+     */
+    public function getModelConcurrencyLimit($gatewayId, $modelId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getModelConcurrencyLimitWithOptions($gatewayId, $modelId, $request, $headers, $runtime);
     }
 
     /**
@@ -11830,7 +11909,10 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of consumer authorization rules.
+     * Retrieves a list of consumer authorization rules.
+     *
+     * @remarks
+     * This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
      *
      * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
      *
@@ -11884,7 +11966,10 @@ class APIG extends OpenApiClient
 
     // Deprecated
     /**
-     * Retrieves the list of consumer authorization rules.
+     * Retrieves a list of consumer authorization rules.
+     *
+     * @remarks
+     * This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
      *
      * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
      *
@@ -19219,7 +19304,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Updates the attribute parameters of a gateway.
+     * Updates the feature parameters of a gateway.
      *
      * @param request - UpdateGatewayFeatureRequest
      * @param headers - map
@@ -19263,7 +19348,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Updates the attribute parameters of a gateway.
+     * Updates the feature parameters of a gateway.
      *
      * @param request - UpdateGatewayFeatureRequest
      *
@@ -20380,6 +20465,83 @@ class APIG extends OpenApiClient
         $headers = [];
 
         return $this->updateModelApiWithOptions($httpApiId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Modifies the concurrency throttling rules for a model.
+     *
+     * @param request - UpdateModelConcurrencyLimitRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateModelConcurrencyLimitResponse
+     *
+     * @param string                             $gatewayId
+     * @param string                             $modelId
+     * @param UpdateModelConcurrencyLimitRequest $request
+     * @param string[]                           $headers
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return UpdateModelConcurrencyLimitResponse
+     */
+    public function updateModelConcurrencyLimitWithOptions($gatewayId, $modelId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->consumerGroups) {
+            @$body['consumerGroups'] = $request->consumerGroups;
+        }
+
+        if (null !== $request->consumers) {
+            @$body['consumers'] = $request->consumers;
+        }
+
+        if (null !== $request->expectedRevision) {
+            @$body['expectedRevision'] = $request->expectedRevision;
+        }
+
+        if (null !== $request->globalConcurrency) {
+            @$body['globalConcurrency'] = $request->globalConcurrency;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateModelConcurrencyLimit',
+            'version' => '2024-03-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/gateways/' . Url::percentEncode($gatewayId) . '/model-concurrency/' . Url::percentEncode($modelId) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateModelConcurrencyLimitResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the concurrency throttling rules for a model.
+     *
+     * @param request - UpdateModelConcurrencyLimitRequest
+     *
+     * @returns UpdateModelConcurrencyLimitResponse
+     *
+     * @param string                             $gatewayId
+     * @param string                             $modelId
+     * @param UpdateModelConcurrencyLimitRequest $request
+     *
+     * @return UpdateModelConcurrencyLimitResponse
+     */
+    public function updateModelConcurrencyLimit($gatewayId, $modelId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateModelConcurrencyLimitWithOptions($gatewayId, $modelId, $request, $headers, $runtime);
     }
 
     /**

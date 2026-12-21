@@ -88,6 +88,16 @@ class data extends Model
     /**
      * @var string
      */
+    public $modelCardDefaultCurrency;
+
+    /**
+     * @var bool
+     */
+    public $modelCardDualCurrencyPricingEnabled;
+
+    /**
+     * @var string
+     */
     public $name;
 
     /**
@@ -193,6 +203,8 @@ class data extends Model
         'isp' => 'isp',
         'loadBalancers' => 'loadBalancers',
         'maintenancePeriod' => 'maintenancePeriod',
+        'modelCardDefaultCurrency' => 'modelCardDefaultCurrency',
+        'modelCardDualCurrencyPricingEnabled' => 'modelCardDualCurrencyPricingEnabled',
         'name' => 'name',
         'networkAccessConfig' => 'networkAccessConfig',
         'networkAccessMutationEnabled' => 'networkAccessMutationEnabled',
@@ -322,6 +334,14 @@ class data extends Model
 
         if (null !== $this->maintenancePeriod) {
             $res['maintenancePeriod'] = null !== $this->maintenancePeriod ? $this->maintenancePeriod->toArray($noStream) : $this->maintenancePeriod;
+        }
+
+        if (null !== $this->modelCardDefaultCurrency) {
+            $res['modelCardDefaultCurrency'] = $this->modelCardDefaultCurrency;
+        }
+
+        if (null !== $this->modelCardDualCurrencyPricingEnabled) {
+            $res['modelCardDualCurrencyPricingEnabled'] = $this->modelCardDualCurrencyPricingEnabled;
         }
 
         if (null !== $this->name) {
@@ -496,6 +516,14 @@ class data extends Model
 
         if (isset($map['maintenancePeriod'])) {
             $model->maintenancePeriod = maintenancePeriod::fromMap($map['maintenancePeriod']);
+        }
+
+        if (isset($map['modelCardDefaultCurrency'])) {
+            $model->modelCardDefaultCurrency = $map['modelCardDefaultCurrency'];
+        }
+
+        if (isset($map['modelCardDualCurrencyPricingEnabled'])) {
+            $model->modelCardDualCurrencyPricingEnabled = $map['modelCardDualCurrencyPricingEnabled'];
         }
 
         if (isset($map['name'])) {

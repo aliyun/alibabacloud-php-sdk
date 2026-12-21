@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewRespon
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\gateway;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\impacts;
+use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\modelConcurrencyLimits;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\modelRpmLimits;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\modelTpmLimits;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetConsumerAccessOverviewResponseBody\data\quotas;
@@ -35,6 +36,11 @@ class data extends Model
     public $impacts;
 
     /**
+     * @var modelConcurrencyLimits[]
+     */
+    public $modelConcurrencyLimits;
+
+    /**
      * @var modelRpmLimits[]
      */
     public $modelRpmLimits;
@@ -58,6 +64,7 @@ class data extends Model
         'gateway' => 'gateway',
         'identityDescription' => 'identityDescription',
         'impacts' => 'impacts',
+        'modelConcurrencyLimits' => 'modelConcurrencyLimits',
         'modelRpmLimits' => 'modelRpmLimits',
         'modelTpmLimits' => 'modelTpmLimits',
         'quotas' => 'quotas',
@@ -71,6 +78,9 @@ class data extends Model
         }
         if (\is_array($this->impacts)) {
             Model::validateArray($this->impacts);
+        }
+        if (\is_array($this->modelConcurrencyLimits)) {
+            Model::validateArray($this->modelConcurrencyLimits);
         }
         if (\is_array($this->modelRpmLimits)) {
             Model::validateArray($this->modelRpmLimits);
@@ -108,6 +118,17 @@ class data extends Model
                 $n1 = 0;
                 foreach ($this->impacts as $item1) {
                     $res['impacts'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->modelConcurrencyLimits) {
+            if (\is_array($this->modelConcurrencyLimits)) {
+                $res['modelConcurrencyLimits'] = [];
+                $n1 = 0;
+                foreach ($this->modelConcurrencyLimits as $item1) {
+                    $res['modelConcurrencyLimits'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
                     ++$n1;
                 }
             }
@@ -186,6 +207,17 @@ class data extends Model
                 $n1 = 0;
                 foreach ($map['impacts'] as $item1) {
                     $model->impacts[$n1] = impacts::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['modelConcurrencyLimits'])) {
+            if (!empty($map['modelConcurrencyLimits'])) {
+                $model->modelConcurrencyLimits = [];
+                $n1 = 0;
+                foreach ($map['modelConcurrencyLimits'] as $item1) {
+                    $model->modelConcurrencyLimits[$n1] = modelConcurrencyLimits::fromMap($item1);
                     ++$n1;
                 }
             }
