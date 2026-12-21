@@ -34,6 +34,11 @@ class ListResponseRulesRequest extends Model
     public $pageSize;
 
     /**
+     * @var bool
+     */
+    public $readOnly;
+
+    /**
      * @var string
      */
     public $regionId;
@@ -42,6 +47,16 @@ class ListResponseRulesRequest extends Model
      * @var string
      */
     public $responseActionType;
+
+    /**
+     * @var string
+     */
+    public $responseExecutionMode;
+
+    /**
+     * @var int
+     */
+    public $responseRuleId;
 
     /**
      * @var string
@@ -78,8 +93,11 @@ class ListResponseRulesRequest extends Model
         'nextToken' => 'NextToken',
         'pageNumber' => 'PageNumber',
         'pageSize' => 'PageSize',
+        'readOnly' => 'ReadOnly',
         'regionId' => 'RegionId',
         'responseActionType' => 'ResponseActionType',
+        'responseExecutionMode' => 'ResponseExecutionMode',
+        'responseRuleId' => 'ResponseRuleId',
         'responseRuleName' => 'ResponseRuleName',
         'responseRuleStatus' => 'ResponseRuleStatus',
         'responseRuleType' => 'ResponseRuleType',
@@ -116,12 +134,24 @@ class ListResponseRulesRequest extends Model
             $res['PageSize'] = $this->pageSize;
         }
 
+        if (null !== $this->readOnly) {
+            $res['ReadOnly'] = $this->readOnly;
+        }
+
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
         }
 
         if (null !== $this->responseActionType) {
             $res['ResponseActionType'] = $this->responseActionType;
+        }
+
+        if (null !== $this->responseExecutionMode) {
+            $res['ResponseExecutionMode'] = $this->responseExecutionMode;
+        }
+
+        if (null !== $this->responseRuleId) {
+            $res['ResponseRuleId'] = $this->responseRuleId;
         }
 
         if (null !== $this->responseRuleName) {
@@ -179,12 +209,24 @@ class ListResponseRulesRequest extends Model
             $model->pageSize = $map['PageSize'];
         }
 
+        if (isset($map['ReadOnly'])) {
+            $model->readOnly = $map['ReadOnly'];
+        }
+
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
         }
 
         if (isset($map['ResponseActionType'])) {
             $model->responseActionType = $map['ResponseActionType'];
+        }
+
+        if (isset($map['ResponseExecutionMode'])) {
+            $model->responseExecutionMode = $map['ResponseExecutionMode'];
+        }
+
+        if (isset($map['ResponseRuleId'])) {
+            $model->responseRuleId = $map['ResponseRuleId'];
         }
 
         if (isset($map['ResponseRuleName'])) {

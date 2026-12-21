@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class responseRules extends Model
 {
     /**
+     * @var string
+     */
+    public $contentHash;
+
+    /**
      * @var int
      */
     public $createTime;
@@ -27,6 +32,11 @@ class responseRules extends Model
      * @var string
      */
     public $responseExecutionCondition;
+
+    /**
+     * @var string
+     */
+    public $responseExecutionMode;
 
     /**
      * @var string
@@ -68,10 +78,12 @@ class responseRules extends Model
      */
     public $updateTime;
     protected $_name = [
+        'contentHash' => 'ContentHash',
         'createTime' => 'CreateTime',
         'responseActionConfig' => 'ResponseActionConfig',
         'responseActionType' => 'ResponseActionType',
         'responseExecutionCondition' => 'ResponseExecutionCondition',
+        'responseExecutionMode' => 'ResponseExecutionMode',
         'responseRuleId' => 'ResponseRuleId',
         'responseRuleName' => 'ResponseRuleName',
         'responseRulePriority' => 'ResponseRulePriority',
@@ -90,6 +102,10 @@ class responseRules extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->contentHash) {
+            $res['ContentHash'] = $this->contentHash;
+        }
+
         if (null !== $this->createTime) {
             $res['CreateTime'] = $this->createTime;
         }
@@ -104,6 +120,10 @@ class responseRules extends Model
 
         if (null !== $this->responseExecutionCondition) {
             $res['ResponseExecutionCondition'] = $this->responseExecutionCondition;
+        }
+
+        if (null !== $this->responseExecutionMode) {
+            $res['ResponseExecutionMode'] = $this->responseExecutionMode;
         }
 
         if (null !== $this->responseRuleId) {
@@ -149,6 +169,10 @@ class responseRules extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ContentHash'])) {
+            $model->contentHash = $map['ContentHash'];
+        }
+
         if (isset($map['CreateTime'])) {
             $model->createTime = $map['CreateTime'];
         }
@@ -163,6 +187,10 @@ class responseRules extends Model
 
         if (isset($map['ResponseExecutionCondition'])) {
             $model->responseExecutionCondition = $map['ResponseExecutionCondition'];
+        }
+
+        if (isset($map['ResponseExecutionMode'])) {
+            $model->responseExecutionMode = $map['ResponseExecutionMode'];
         }
 
         if (isset($map['ResponseRuleId'])) {

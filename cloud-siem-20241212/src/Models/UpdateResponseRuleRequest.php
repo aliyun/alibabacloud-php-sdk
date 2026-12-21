@@ -46,6 +46,11 @@ class UpdateResponseRuleRequest extends Model
     /**
      * @var string
      */
+    public $responseExecutionMode;
+
+    /**
+     * @var string
+     */
     public $responseRuleId;
 
     /**
@@ -80,6 +85,7 @@ class UpdateResponseRuleRequest extends Model
         'responseActionConfig' => 'ResponseActionConfig',
         'responseActionType' => 'ResponseActionType',
         'responseExecutionCondition' => 'ResponseExecutionCondition',
+        'responseExecutionMode' => 'ResponseExecutionMode',
         'responseRuleId' => 'ResponseRuleId',
         'responseRuleName' => 'ResponseRuleName',
         'responseRulePriority' => 'ResponseRulePriority',
@@ -122,6 +128,10 @@ class UpdateResponseRuleRequest extends Model
 
         if (null !== $this->responseExecutionCondition) {
             $res['ResponseExecutionCondition'] = $this->responseExecutionCondition;
+        }
+
+        if (null !== $this->responseExecutionMode) {
+            $res['ResponseExecutionMode'] = $this->responseExecutionMode;
         }
 
         if (null !== $this->responseRuleId) {
@@ -185,6 +195,10 @@ class UpdateResponseRuleRequest extends Model
 
         if (isset($map['ResponseExecutionCondition'])) {
             $model->responseExecutionCondition = $map['ResponseExecutionCondition'];
+        }
+
+        if (isset($map['ResponseExecutionMode'])) {
+            $model->responseExecutionMode = $map['ResponseExecutionMode'];
         }
 
         if (isset($map['ResponseRuleId'])) {
