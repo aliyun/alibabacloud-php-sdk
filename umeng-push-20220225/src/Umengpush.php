@@ -29,6 +29,7 @@ use AlibabaCloud\SDK\Umengpush\V20220225\Models\SendByFilterResponse;
 use AlibabaCloud\SDK\Umengpush\V20220225\Models\SendByFilterShrinkRequest;
 use AlibabaCloud\SDK\Umengpush\V20220225\Models\UploadDeviceRequest;
 use AlibabaCloud\SDK\Umengpush\V20220225\Models\UploadDeviceResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -39,6 +40,9 @@ class Umengpush extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'umeng-push';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('umeng-push', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);

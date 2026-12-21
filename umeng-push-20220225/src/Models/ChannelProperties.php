@@ -54,6 +54,11 @@ class ChannelProperties extends Model
     public $oppoChannelId;
 
     /**
+     * @var mixed[]
+     */
+    public $oppoMsgTemplate;
+
+    /**
      * @var string
      */
     public $oppoNotifyLevel;
@@ -97,6 +102,11 @@ class ChannelProperties extends Model
      * @var string
      */
     public $xiaomiChannelId;
+
+    /**
+     * @var mixed[]
+     */
+    public $xiaomiExtraProperties;
     protected $_name = [
         'channelActivity' => 'channelActivity',
         'channelFcm' => 'channelFcm',
@@ -107,6 +117,7 @@ class ChannelProperties extends Model
         'mainActivity' => 'mainActivity',
         'oppoCategory' => 'oppoCategory',
         'oppoChannelId' => 'oppoChannelId',
+        'oppoMsgTemplate' => 'oppoMsgTemplate',
         'oppoNotifyLevel' => 'oppoNotifyLevel',
         'useHuaweiMessage' => 'useHuaweiMessage',
         'useHuaweiPlainMessage' => 'useHuaweiPlainMessage',
@@ -116,12 +127,19 @@ class ChannelProperties extends Model
         'vivoTemplateId' => 'vivoTemplateId',
         'vivoTemplateParams' => 'vivoTemplateParams',
         'xiaomiChannelId' => 'xiaomiChannelId',
+        'xiaomiExtraProperties' => 'xiaomiExtraProperties',
     ];
 
     public function validate()
     {
+        if (\is_array($this->oppoMsgTemplate)) {
+            Model::validateArray($this->oppoMsgTemplate);
+        }
         if (\is_array($this->vivoTemplateParams)) {
             Model::validateArray($this->vivoTemplateParams);
+        }
+        if (\is_array($this->xiaomiExtraProperties)) {
+            Model::validateArray($this->xiaomiExtraProperties);
         }
         parent::validate();
     }
@@ -165,6 +183,15 @@ class ChannelProperties extends Model
             $res['oppoChannelId'] = $this->oppoChannelId;
         }
 
+        if (null !== $this->oppoMsgTemplate) {
+            if (\is_array($this->oppoMsgTemplate)) {
+                $res['oppoMsgTemplate'] = [];
+                foreach ($this->oppoMsgTemplate as $key1 => $value1) {
+                    $res['oppoMsgTemplate'][$key1] = $value1;
+                }
+            }
+        }
+
         if (null !== $this->oppoNotifyLevel) {
             $res['oppoNotifyLevel'] = $this->oppoNotifyLevel;
         }
@@ -204,6 +231,15 @@ class ChannelProperties extends Model
 
         if (null !== $this->xiaomiChannelId) {
             $res['xiaomiChannelId'] = $this->xiaomiChannelId;
+        }
+
+        if (null !== $this->xiaomiExtraProperties) {
+            if (\is_array($this->xiaomiExtraProperties)) {
+                $res['xiaomiExtraProperties'] = [];
+                foreach ($this->xiaomiExtraProperties as $key1 => $value1) {
+                    $res['xiaomiExtraProperties'][$key1] = $value1;
+                }
+            }
         }
 
         return $res;
@@ -253,6 +289,15 @@ class ChannelProperties extends Model
             $model->oppoChannelId = $map['oppoChannelId'];
         }
 
+        if (isset($map['oppoMsgTemplate'])) {
+            if (!empty($map['oppoMsgTemplate'])) {
+                $model->oppoMsgTemplate = [];
+                foreach ($map['oppoMsgTemplate'] as $key1 => $value1) {
+                    $model->oppoMsgTemplate[$key1] = $value1;
+                }
+            }
+        }
+
         if (isset($map['oppoNotifyLevel'])) {
             $model->oppoNotifyLevel = $map['oppoNotifyLevel'];
         }
@@ -292,6 +337,15 @@ class ChannelProperties extends Model
 
         if (isset($map['xiaomiChannelId'])) {
             $model->xiaomiChannelId = $map['xiaomiChannelId'];
+        }
+
+        if (isset($map['xiaomiExtraProperties'])) {
+            if (!empty($map['xiaomiExtraProperties'])) {
+                $model->xiaomiExtraProperties = [];
+                foreach ($map['xiaomiExtraProperties'] as $key1 => $value1) {
+                    $model->xiaomiExtraProperties[$key1] = $value1;
+                }
+            }
         }
 
         return $model;
