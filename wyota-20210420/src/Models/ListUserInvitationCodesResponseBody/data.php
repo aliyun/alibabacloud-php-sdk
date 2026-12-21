@@ -11,6 +11,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $adDomain;
+
+    /**
+     * @var string
+     */
     public $bindTime;
 
     /**
@@ -66,6 +71,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $userType;
+
+    /**
+     * @var string
+     */
     public $uuid;
 
     /**
@@ -73,6 +83,7 @@ class data extends Model
      */
     public $validityMinutes;
     protected $_name = [
+        'adDomain' => 'AdDomain',
         'bindTime' => 'BindTime',
         'endUserId' => 'EndUserId',
         'expireTime' => 'ExpireTime',
@@ -84,6 +95,7 @@ class data extends Model
         'terminalGroupId' => 'TerminalGroupId',
         'terminalGroupName' => 'TerminalGroupName',
         'userName' => 'UserName',
+        'userType' => 'UserType',
         'uuid' => 'Uuid',
         'validityMinutes' => 'ValidityMinutes',
     ];
@@ -96,6 +108,10 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->adDomain) {
+            $res['AdDomain'] = $this->adDomain;
+        }
+
         if (null !== $this->bindTime) {
             $res['BindTime'] = $this->bindTime;
         }
@@ -140,6 +156,10 @@ class data extends Model
             $res['UserName'] = $this->userName;
         }
 
+        if (null !== $this->userType) {
+            $res['UserType'] = $this->userType;
+        }
+
         if (null !== $this->uuid) {
             $res['Uuid'] = $this->uuid;
         }
@@ -159,6 +179,10 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AdDomain'])) {
+            $model->adDomain = $map['AdDomain'];
+        }
+
         if (isset($map['BindTime'])) {
             $model->bindTime = $map['BindTime'];
         }
@@ -201,6 +225,10 @@ class data extends Model
 
         if (isset($map['UserName'])) {
             $model->userName = $map['UserName'];
+        }
+
+        if (isset($map['UserType'])) {
+            $model->userType = $map['UserType'];
         }
 
         if (isset($map['Uuid'])) {

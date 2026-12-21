@@ -11,6 +11,11 @@ class ListUserInvitationCodesRequest extends Model
     /**
      * @var string
      */
+    public $adDomain;
+
+    /**
+     * @var string
+     */
     public $endUserId;
 
     /**
@@ -47,7 +52,13 @@ class ListUserInvitationCodesRequest extends Model
      * @var string
      */
     public $userName;
+
+    /**
+     * @var string
+     */
+    public $userType;
     protected $_name = [
+        'adDomain' => 'AdDomain',
         'endUserId' => 'EndUserId',
         'invitationCode' => 'InvitationCode',
         'pageNumber' => 'PageNumber',
@@ -56,6 +67,7 @@ class ListUserInvitationCodesRequest extends Model
         'status' => 'Status',
         'terminalGroupId' => 'TerminalGroupId',
         'userName' => 'UserName',
+        'userType' => 'UserType',
     ];
 
     public function validate()
@@ -66,6 +78,10 @@ class ListUserInvitationCodesRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->adDomain) {
+            $res['AdDomain'] = $this->adDomain;
+        }
+
         if (null !== $this->endUserId) {
             $res['EndUserId'] = $this->endUserId;
         }
@@ -98,6 +114,10 @@ class ListUserInvitationCodesRequest extends Model
             $res['UserName'] = $this->userName;
         }
 
+        if (null !== $this->userType) {
+            $res['UserType'] = $this->userType;
+        }
+
         return $res;
     }
 
@@ -109,6 +129,10 @@ class ListUserInvitationCodesRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AdDomain'])) {
+            $model->adDomain = $map['AdDomain'];
+        }
+
         if (isset($map['EndUserId'])) {
             $model->endUserId = $map['EndUserId'];
         }
@@ -139,6 +163,10 @@ class ListUserInvitationCodesRequest extends Model
 
         if (isset($map['UserName'])) {
             $model->userName = $map['UserName'];
+        }
+
+        if (isset($map['UserType'])) {
+            $model->userType = $map['UserType'];
         }
 
         return $model;

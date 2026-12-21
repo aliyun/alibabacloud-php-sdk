@@ -862,6 +862,10 @@ class Wyota extends OpenApiClient
     {
         $request->validate();
         $body = [];
+        if (null !== $request->adDomain) {
+            @$body['AdDomain'] = $request->adDomain;
+        }
+
         if (null !== $request->endUserId) {
             @$body['EndUserId'] = $request->endUserId;
         }
@@ -872,6 +876,10 @@ class Wyota extends OpenApiClient
 
         if (null !== $request->terminalGroupId) {
             @$body['TerminalGroupId'] = $request->terminalGroupId;
+        }
+
+        if (null !== $request->userType) {
+            @$body['UserType'] = $request->userType;
         }
 
         if (null !== $request->validityMinutes) {
@@ -2221,6 +2229,10 @@ class Wyota extends OpenApiClient
     {
         $request->validate();
         $body = [];
+        if (null !== $request->adDomain) {
+            @$body['AdDomain'] = $request->adDomain;
+        }
+
         if (null !== $request->endUserId) {
             @$body['EndUserId'] = $request->endUserId;
         }
@@ -2251,6 +2263,10 @@ class Wyota extends OpenApiClient
 
         if (null !== $request->userName) {
             @$body['UserName'] = $request->userName;
+        }
+
+        if (null !== $request->userType) {
+            @$body['UserType'] = $request->userType;
         }
 
         $req = new OpenApiRequest([
@@ -2366,7 +2382,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Modifies the P2P single-desktop egress mode.
+     * Modifies the egress mode of a single P2P desktop.
      *
      * @param request - ModifyP2pDesktopEgressModeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2413,7 +2429,7 @@ class Wyota extends OpenApiClient
     }
 
     /**
-     * Modifies the P2P single-desktop egress mode.
+     * Modifies the egress mode of a single P2P desktop.
      *
      * @param request - ModifyP2pDesktopEgressModeRequest
      *
