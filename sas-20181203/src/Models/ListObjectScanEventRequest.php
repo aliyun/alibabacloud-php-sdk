@@ -29,6 +29,11 @@ class ListObjectScanEventRequest extends Model
     public $currentPage;
 
     /**
+     * @var string
+     */
+    public $deepAnalyzeStatus;
+
+    /**
      * @var int
      */
     public $eventId;
@@ -92,6 +97,7 @@ class ListObjectScanEventRequest extends Model
         'batchType' => 'BatchType',
         'bucketName' => 'BucketName',
         'currentPage' => 'CurrentPage',
+        'deepAnalyzeStatus' => 'DeepAnalyzeStatus',
         'eventId' => 'EventId',
         'eventName' => 'EventName',
         'lang' => 'Lang',
@@ -128,6 +134,10 @@ class ListObjectScanEventRequest extends Model
 
         if (null !== $this->currentPage) {
             $res['CurrentPage'] = $this->currentPage;
+        }
+
+        if (null !== $this->deepAnalyzeStatus) {
+            $res['DeepAnalyzeStatus'] = $this->deepAnalyzeStatus;
         }
 
         if (null !== $this->eventId) {
@@ -203,6 +213,10 @@ class ListObjectScanEventRequest extends Model
 
         if (isset($map['CurrentPage'])) {
             $model->currentPage = $map['CurrentPage'];
+        }
+
+        if (isset($map['DeepAnalyzeStatus'])) {
+            $model->deepAnalyzeStatus = $map['DeepAnalyzeStatus'];
         }
 
         if (isset($map['EventId'])) {

@@ -20,6 +20,11 @@ class data extends Model
     public $bucketName;
 
     /**
+     * @var string
+     */
+    public $deepAnalyzeStatus;
+
+    /**
      * @var details[]
      */
     public $details;
@@ -116,6 +121,7 @@ class data extends Model
     protected $_name = [
         'aiDetect' => 'AiDetect',
         'bucketName' => 'BucketName',
+        'deepAnalyzeStatus' => 'DeepAnalyzeStatus',
         'details' => 'Details',
         'displaySandboxResult' => 'DisplaySandboxResult',
         'errorMsg' => 'ErrorMsg',
@@ -154,6 +160,10 @@ class data extends Model
 
         if (null !== $this->bucketName) {
             $res['BucketName'] = $this->bucketName;
+        }
+
+        if (null !== $this->deepAnalyzeStatus) {
+            $res['DeepAnalyzeStatus'] = $this->deepAnalyzeStatus;
         }
 
         if (null !== $this->details) {
@@ -256,6 +266,10 @@ class data extends Model
 
         if (isset($map['BucketName'])) {
             $model->bucketName = $map['BucketName'];
+        }
+
+        if (isset($map['DeepAnalyzeStatus'])) {
+            $model->deepAnalyzeStatus = $map['DeepAnalyzeStatus'];
         }
 
         if (isset($map['Details'])) {

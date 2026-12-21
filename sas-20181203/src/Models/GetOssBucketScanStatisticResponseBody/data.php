@@ -11,6 +11,11 @@ class data extends Model
     /**
      * @var int
      */
+    public $deepAnalyzeCount;
+
+    /**
+     * @var int
+     */
     public $expireTime;
 
     /**
@@ -73,6 +78,7 @@ class data extends Model
      */
     public $totalObject;
     protected $_name = [
+        'deepAnalyzeCount' => 'DeepAnalyzeCount',
         'expireTime' => 'ExpireTime',
         'highRisk' => 'HighRisk',
         'lowRisk' => 'LowRisk',
@@ -96,6 +102,10 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->deepAnalyzeCount) {
+            $res['DeepAnalyzeCount'] = $this->deepAnalyzeCount;
+        }
+
         if (null !== $this->expireTime) {
             $res['ExpireTime'] = $this->expireTime;
         }
@@ -159,6 +169,10 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DeepAnalyzeCount'])) {
+            $model->deepAnalyzeCount = $map['DeepAnalyzeCount'];
+        }
+
         if (isset($map['ExpireTime'])) {
             $model->expireTime = $map['ExpireTime'];
         }
