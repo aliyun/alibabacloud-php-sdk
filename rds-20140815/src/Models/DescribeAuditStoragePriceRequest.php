@@ -16,6 +16,11 @@ class DescribeAuditStoragePriceRequest extends Model
     /**
      * @var string
      */
+    public $commodityCode;
+
+    /**
+     * @var string
+     */
     public $DBInstanceId;
 
     /**
@@ -24,6 +29,7 @@ class DescribeAuditStoragePriceRequest extends Model
     public $estimateHours;
     protected $_name = [
         'assumedStorageGB' => 'AssumedStorageGB',
+        'commodityCode' => 'CommodityCode',
         'DBInstanceId' => 'DBInstanceId',
         'estimateHours' => 'EstimateHours',
     ];
@@ -38,6 +44,10 @@ class DescribeAuditStoragePriceRequest extends Model
         $res = [];
         if (null !== $this->assumedStorageGB) {
             $res['AssumedStorageGB'] = $this->assumedStorageGB;
+        }
+
+        if (null !== $this->commodityCode) {
+            $res['CommodityCode'] = $this->commodityCode;
         }
 
         if (null !== $this->DBInstanceId) {
@@ -61,6 +71,10 @@ class DescribeAuditStoragePriceRequest extends Model
         $model = new self();
         if (isset($map['AssumedStorageGB'])) {
             $model->assumedStorageGB = $map['AssumedStorageGB'];
+        }
+
+        if (isset($map['CommodityCode'])) {
+            $model->commodityCode = $map['CommodityCode'];
         }
 
         if (isset($map['DBInstanceId'])) {
