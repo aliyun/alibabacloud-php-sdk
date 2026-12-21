@@ -44,6 +44,11 @@ class applicationConfig extends Model
     public $customHeader;
 
     /**
+     * @var bool
+     */
+    public $dubboEnable;
+
+    /**
      * @var int
      */
     public $monitorCpuMax;
@@ -84,6 +89,11 @@ class applicationConfig extends Model
     public $ruleGroupId;
 
     /**
+     * @var int
+     */
+    public $URLCheckTimeout;
+
+    /**
      * @var bool
      */
     public $whitelistAISwitch;
@@ -95,6 +105,7 @@ class applicationConfig extends Model
         'closeWeak' => 'CloseWeak',
         'closeWeakEnable' => 'CloseWeakEnable',
         'customHeader' => 'CustomHeader',
+        'dubboEnable' => 'DubboEnable',
         'monitorCpuMax' => 'MonitorCpuMax',
         'monitorEnable' => 'MonitorEnable',
         'monitorJvmMemoryAvailableMin' => 'MonitorJvmMemoryAvailableMin',
@@ -103,6 +114,7 @@ class applicationConfig extends Model
         'protectionMode' => 'ProtectionMode',
         'protectionSwitch' => 'ProtectionSwitch',
         'ruleGroupId' => 'RuleGroupId',
+        'URLCheckTimeout' => 'URLCheckTimeout',
         'whitelistAISwitch' => 'WhitelistAISwitch',
     ];
 
@@ -152,6 +164,10 @@ class applicationConfig extends Model
             $res['CustomHeader'] = $this->customHeader;
         }
 
+        if (null !== $this->dubboEnable) {
+            $res['DubboEnable'] = $this->dubboEnable;
+        }
+
         if (null !== $this->monitorCpuMax) {
             $res['MonitorCpuMax'] = $this->monitorCpuMax;
         }
@@ -182,6 +198,10 @@ class applicationConfig extends Model
 
         if (null !== $this->ruleGroupId) {
             $res['RuleGroupId'] = $this->ruleGroupId;
+        }
+
+        if (null !== $this->URLCheckTimeout) {
+            $res['URLCheckTimeout'] = $this->URLCheckTimeout;
         }
 
         if (null !== $this->whitelistAISwitch) {
@@ -234,6 +254,10 @@ class applicationConfig extends Model
             $model->customHeader = $map['CustomHeader'];
         }
 
+        if (isset($map['DubboEnable'])) {
+            $model->dubboEnable = $map['DubboEnable'];
+        }
+
         if (isset($map['MonitorCpuMax'])) {
             $model->monitorCpuMax = $map['MonitorCpuMax'];
         }
@@ -264,6 +288,10 @@ class applicationConfig extends Model
 
         if (isset($map['RuleGroupId'])) {
             $model->ruleGroupId = $map['RuleGroupId'];
+        }
+
+        if (isset($map['URLCheckTimeout'])) {
+            $model->URLCheckTimeout = $map['URLCheckTimeout'];
         }
 
         if (isset($map['WhitelistAISwitch'])) {

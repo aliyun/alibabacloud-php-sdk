@@ -63,7 +63,7 @@ class SasRasp extends OpenApiClient
     }
 
     /**
-     * Queries the attack prevention counters.
+     * Retrieves attack prevention counts.
      *
      * @param request - DescribeAttackProtectionCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -110,7 +110,7 @@ class SasRasp extends OpenApiClient
     }
 
     /**
-     * Queries the attack prevention counters.
+     * Retrieves attack prevention counts.
      *
      * @param request - DescribeAttackProtectionCountRequest
      *
