@@ -73,6 +73,9 @@ use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\DocOcrV2Request;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\DocOcrV2Response;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\DownloadVerifyRecordIntlRequest;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\DownloadVerifyRecordIntlResponse;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\EkycMinVerifyAdvanceRequest;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\EkycMinVerifyRequest;
+use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\EkycMinVerifyResponse;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\EkycVerifyRequest;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\EkycVerifyResponse;
 use AlibabaCloud\SDK\Cloudauthintl\V20220809\Models\EkycVerifyV2AdvanceRequest;
@@ -638,10 +641,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * 地址核验.
+     * Verifies the device address.
      *
      * @remarks
-     * 基于设备相关信息判断当前设备是否位于允许的国家
+     * Determines whether the current device is located in an allowed country based on device-related information.
      *
      * @param Request - AddressVerifyProRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -688,10 +691,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * 地址核验.
+     * Verifies the device address.
      *
      * @remarks
-     * 基于设备相关信息判断当前设备是否位于允许的国家
+     * Determines whether the current device is located in an allowed country based on device-related information.
      *
      * @param Request - AddressVerifyProRequest
      *
@@ -977,7 +980,7 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Queries the detailed results of an authentication transaction. This API operation is part of the SDK integration solution and must be used in conjunction with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). After the client completes authentication, your server calls this operation by using the TransactionId to query Alibaba Cloud for the detailed results of the authentication. This operation only queries the results and does not trigger or perform verification.
+     * Queries the detailed results of an authentication transaction. This operation is part of the SDK integration solution and must be used with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). Purpose: After client-side authentication is completed, your server calls this operation by using the TransactionId to query the detailed authentication results from Alibaba Cloud. This operation only queries the results and does not trigger or perform verification.
      *
      * @param Request - CheckResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1032,7 +1035,7 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Queries the detailed results of an authentication transaction. This API operation is part of the SDK integration solution and must be used in conjunction with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). After the client completes authentication, your server calls this operation by using the TransactionId to query Alibaba Cloud for the detailed results of the authentication. This operation only queries the results and does not trigger or perform verification.
+     * Queries the detailed results of an authentication transaction. This operation is part of the SDK integration solution and must be used with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). Purpose: After client-side authentication is completed, your server calls this operation by using the TransactionId to query the detailed authentication results from Alibaba Cloud. This operation only queries the results and does not trigger or perform verification.
      *
      * @param Request - CheckResultRequest
      *
@@ -1174,10 +1177,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Uploads credential images, including utility bills and credit card statements, and uses Qwen-VL to intelligently fetch billing addresses and names through this API operation.
+     * Uploads credential images, such as utility and credit card bills, and uses Qwen-VL to intelligently fetch the billing address and name through this API operation.
      *
      * @remarks
-     * Uses AI technology to detect whether credential documents, such as electronic utility bills and credit card statements, are forged, and extracts key information from the documents.
+     * Uses AI technology to detect whether credentials, such as electronic utility and credit card bills, are forged, and extracts key information from the credentials.
      *
      * @param Request - CredentialRecognitionIntlRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1258,10 +1261,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Uploads credential images, including utility bills and credit card statements, and uses Qwen-VL to intelligently fetch billing addresses and names through this API operation.
+     * Uploads credential images, such as utility and credit card bills, and uses Qwen-VL to intelligently fetch the billing address and name through this API operation.
      *
      * @remarks
-     * Uses AI technology to detect whether credential documents, such as electronic utility bills and credit card statements, are forged, and extracts key information from the documents.
+     * Uses AI technology to detect whether credentials, such as electronic utility and credit card bills, are forged, and extracts key information from the credentials.
      *
      * @param Request - CredentialRecognitionIntlRequest
      *
@@ -1483,7 +1486,7 @@ class Cloudauthintl extends OpenApiClient
      * Submits credential recognition information.
      *
      * @remarks
-     * Initializes the credential recognition OCR process and retrieves a transaction ID.
+     * Initializes the credential recognition OCR operation to obtain a transactionId.
      *
      * @param Request - CredentialSubmitIntlRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1575,7 +1578,7 @@ class Cloudauthintl extends OpenApiClient
      * Submits credential recognition information.
      *
      * @remarks
-     * Initializes the credential recognition OCR process and retrieves a transaction ID.
+     * Initializes the credential recognition OCR operation to obtain a transactionId.
      *
      * @param Request - CredentialSubmitIntlRequest
      *
@@ -1975,10 +1978,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Provides the API for the face deepfake detection service.
+     * Detects deepfake risks in facial images.
      *
      * @remarks
-     * Accepts face images and uses algorithms to detect deepfake risks. Covers risk scenarios such as AIGC-generated faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
+     * Detects deepfake risks in facial images by using algorithms. It covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
      *
      * @param Request - DeepfakeDetectIntlRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2039,10 +2042,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Provides the API for the face deepfake detection service.
+     * Detects deepfake risks in facial images.
      *
      * @remarks
-     * Accepts face images and uses algorithms to detect deepfake risks. Covers risk scenarios such as AIGC-generated faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
+     * Detects deepfake risks in facial images by using algorithms. It covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
      *
      * @param Request - DeepfakeDetectIntlRequest
      *
@@ -2060,10 +2063,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Provides face deepfake detection capabilities for ID Verification, which can be integrated independently through API operations.
+     * Provides face deepfake detection capabilities for ID Verification, which can be independently integrated through API operations.
      *
      * @remarks
-     * Detects deepfake risks in face images by using algorithms. Covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence levels.
+     * Uploads a face image and uses algorithms to detect deepfake risks. This operation covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
      *
      * @param Request - DeepfakeDetectIntlStreamRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2126,10 +2129,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Provides face deepfake detection capabilities for ID Verification, which can be integrated independently through API operations.
+     * Provides face deepfake detection capabilities for ID Verification, which can be independently integrated through API operations.
      *
      * @remarks
-     * Detects deepfake risks in face images by using algorithms. Covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence levels.
+     * Uploads a face image and uses algorithms to detect deepfake risks. This operation covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
      *
      * @param Request - DeepfakeDetectIntlStreamRequest
      *
@@ -3164,6 +3167,248 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
+     * Performs server-side eKYC authentication.
+     *
+     * @remarks
+     * Submits the portrait-side photo of an ID document and a face photo to synchronously perform ID OCR recognition, ID quality and anti-spoofing checks, passive liveness detection, and face comparison on the server. This operation also supports optional verification against authoritative data sources and returns the authentication result in a single response. No SDK or H5 page integration is required.
+     *
+     * @param Request - EkycMinVerifyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns EkycMinVerifyResponse
+     *
+     * @param EkycMinVerifyRequest $request
+     * @param RuntimeOptions       $runtime
+     *
+     * @return EkycMinVerifyResponse
+     */
+    public function ekycMinVerifyWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->authorizationTime) {
+            @$body['AuthorizationTime'] = $request->authorizationTime;
+        }
+
+        if (null !== $request->authorize) {
+            @$body['Authorize'] = $request->authorize;
+        }
+
+        if (null !== $request->docType) {
+            @$body['DocType'] = $request->docType;
+        }
+
+        if (null !== $request->email) {
+            @$body['Email'] = $request->email;
+        }
+
+        if (null !== $request->faceAttributeCheck) {
+            @$body['FaceAttributeCheck'] = $request->faceAttributeCheck;
+        }
+
+        if (null !== $request->facePicture) {
+            @$body['FacePicture'] = $request->facePicture;
+        }
+
+        if (null !== $request->facePictureFile) {
+            @$body['FacePictureFile'] = $request->facePictureFile;
+        }
+
+        if (null !== $request->facePictureUrl) {
+            @$body['FacePictureUrl'] = $request->facePictureUrl;
+        }
+
+        if (null !== $request->faceQualityCheck) {
+            @$body['FaceQualityCheck'] = $request->faceQualityCheck;
+        }
+
+        if (null !== $request->idOcrPicture) {
+            @$body['IdOcrPicture'] = $request->idOcrPicture;
+        }
+
+        if (null !== $request->idOcrPictureFile) {
+            @$body['IdOcrPictureFile'] = $request->idOcrPictureFile;
+        }
+
+        if (null !== $request->idOcrPictureUrl) {
+            @$body['IdOcrPictureUrl'] = $request->idOcrPictureUrl;
+        }
+
+        if (null !== $request->idSpoof) {
+            @$body['IdSpoof'] = $request->idSpoof;
+        }
+
+        if (null !== $request->idThreshold) {
+            @$body['IdThreshold'] = $request->idThreshold;
+        }
+
+        if (null !== $request->merchantUserId) {
+            @$body['MerchantUserId'] = $request->merchantUserId;
+        }
+
+        if (null !== $request->mobile) {
+            @$body['Mobile'] = $request->mobile;
+        }
+
+        if (null !== $request->ocrValueStandard) {
+            @$body['OcrValueStandard'] = $request->ocrValueStandard;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'EkycMinVerify',
+            'version' => '2022-08-09',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return EkycMinVerifyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs server-side eKYC authentication.
+     *
+     * @remarks
+     * Submits the portrait-side photo of an ID document and a face photo to synchronously perform ID OCR recognition, ID quality and anti-spoofing checks, passive liveness detection, and face comparison on the server. This operation also supports optional verification against authoritative data sources and returns the authentication result in a single response. No SDK or H5 page integration is required.
+     *
+     * @param Request - EkycMinVerifyRequest
+     *
+     * @returns EkycMinVerifyResponse
+     *
+     * @param EkycMinVerifyRequest $request
+     *
+     * @return EkycMinVerifyResponse
+     */
+    public function ekycMinVerify($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->ekycMinVerifyWithOptions($request, $runtime);
+    }
+
+    /**
+     * @param EkycMinVerifyAdvanceRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return EkycMinVerifyResponse
+     */
+    public function ekycMinVerifyAdvance($request, $runtime)
+    {
+        // Step 0: init client
+        if (null === $this->_credential) {
+            throw new ClientException([
+                'code' => 'InvalidCredentials',
+                'message' => 'Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.',
+            ]);
+        }
+
+        $credentialModel = $this->_credential->getCredential();
+        $accessKeyId = $credentialModel->accessKeyId;
+        $accessKeySecret = $credentialModel->accessKeySecret;
+        $securityToken = $credentialModel->securityToken;
+        $credentialType = $credentialModel->type;
+        $openPlatformEndpoint = $this->_openPlatformEndpoint;
+        if (null === $openPlatformEndpoint || '' == $openPlatformEndpoint) {
+            $openPlatformEndpoint = 'openplatform.aliyuncs.com';
+        }
+
+        if (null === $credentialType) {
+            $credentialType = 'access_key';
+        }
+
+        $authConfig = new Config([
+            'accessKeyId' => $accessKeyId,
+            'accessKeySecret' => $accessKeySecret,
+            'securityToken' => $securityToken,
+            'type' => $credentialType,
+            'endpoint' => $openPlatformEndpoint,
+            'protocol' => $this->_protocol,
+            'regionId' => $this->_regionId,
+        ]);
+        $authClient = new OpenApiClient($authConfig);
+        $authRequest = [
+            'Product' => 'Cloudauth-intl',
+            'RegionId' => $this->_regionId,
+        ];
+        $authReq = new OpenApiRequest([
+            'query' => Utils::query($authRequest),
+        ]);
+        $authParams = new Params([
+            'action' => 'AuthorizeFileUpload',
+            'version' => '2019-12-19',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+        $authResponse = [];
+        $fileObj = new FileField([]);
+        $ossHeader = [];
+        $tmpBody = [];
+        $useAccelerate = false;
+        $authResponseBody = [];
+        $ekycMinVerifyReq = new EkycMinVerifyRequest([]);
+        Utils::convert($request, $ekycMinVerifyReq);
+        if (null !== $request->facePictureFileObject) {
+            $authResponse = $authClient->callApi($authParams, $authReq, $runtime);
+            $tmpBody = @$authResponse['body'];
+            $useAccelerate = (bool) (@$tmpBody['UseAccelerate']);
+            $authResponseBody = Utils::stringifyMapValue($tmpBody);
+            $fileObj = new FileField([
+                'filename' => @$authResponseBody['ObjectKey'],
+                'content' => $request->facePictureFileObject,
+                'contentType' => '',
+            ]);
+            $ossHeader = [
+                'host' => @$authResponseBody['Endpoint'],
+                'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
+                'policy' => @$authResponseBody['EncodedPolicy'],
+                'Signature' => @$authResponseBody['Signature'],
+                'key' => @$authResponseBody['ObjectKey'],
+                'file' => $fileObj,
+                'success_action_status' => '201',
+            ];
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
+            $ekycMinVerifyReq->facePictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
+        }
+
+        if (null !== $request->idOcrPictureFileObject) {
+            $authResponse = $authClient->callApi($authParams, $authReq, $runtime);
+            $tmpBody = @$authResponse['body'];
+            $useAccelerate = (bool) (@$tmpBody['UseAccelerate']);
+            $authResponseBody = Utils::stringifyMapValue($tmpBody);
+            $fileObj = new FileField([
+                'filename' => @$authResponseBody['ObjectKey'],
+                'content' => $request->idOcrPictureFileObject,
+                'contentType' => '',
+            ]);
+            $ossHeader = [
+                'host' => @$authResponseBody['Endpoint'],
+                'OSSAccessKeyId' => @$authResponseBody['AccessKeyId'],
+                'policy' => @$authResponseBody['EncodedPolicy'],
+                'Signature' => @$authResponseBody['Signature'],
+                'key' => @$authResponseBody['ObjectKey'],
+                'file' => $fileObj,
+                'success_action_status' => '201',
+            ];
+            $this->_uploadOSSObject(@$authResponseBody['Bucket'], $ossHeader, $useAccelerate, $runtime);
+            $ekycMinVerifyReq->idOcrPictureFile = 'http://' . @$authResponseBody['Bucket'] . '.' . @$authResponseBody['Endpoint'] . '/' . @$authResponseBody['ObjectKey'] . '';
+        }
+
+        return $this->ekycMinVerifyWithOptions($ekycMinVerifyReq, $runtime);
+    }
+
+    /**
      * Provides a server-side-only API for the eKYC solution.
      *
      * @param Request - EkycVerifyRequest
@@ -3520,7 +3765,7 @@ class Cloudauthintl extends OpenApiClient
      * Checks face attributes.
      *
      * @remarks
-     * Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
+     * Accepts a face image and returns the attribute fields of the primary face. The primary face is the one closest to the camera, with the largest facial area, and clearly visible.
      *
      * @param Request - FaceAttributeCheckRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3574,7 +3819,7 @@ class Cloudauthintl extends OpenApiClient
      * Checks face attributes.
      *
      * @remarks
-     * Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
+     * Accepts a face image and returns the attribute fields of the primary face. The primary face is the one closest to the camera, with the largest facial area, and clearly visible.
      *
      * @param Request - FaceAttributeCheckRequest
      *
@@ -3973,7 +4218,7 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Performs cross-comparison of faces.
+     * Performs a cross-comparison of faces.
      *
      * @param Request - FaceCrossCompareIntlRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4054,7 +4299,7 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Performs cross-comparison of faces.
+     * Performs a cross-comparison of faces.
      *
      * @param Request - FaceCrossCompareIntlRequest
      *
@@ -4556,10 +4801,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Checks the quality of a face.
+     * Checks the quality of a face image.
      *
      * @remarks
-     * Submits a face image and returns the quality score and qualification result.
+     * Submits a face image and returns a quality score and a pass or fail result.
      *
      * @param Request - FaceQualityCheckRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4610,10 +4855,10 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Checks the quality of a face.
+     * Checks the quality of a face image.
      *
      * @remarks
-     * Submits a face image and returns the quality score and qualification result.
+     * Submits a face image and returns a quality score and a pass or fail result.
      *
      * @param Request - FaceQualityCheckRequest
      *
@@ -4726,7 +4971,7 @@ class Cloudauthintl extends OpenApiClient
      * Searches for a face.
      *
      * @remarks
-     * Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
+     * Submits a face image to perform a 1:N search in a specified face library and checks whether the person already exists.
      *
      * @param Request - FaceSearchRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4792,7 +5037,7 @@ class Cloudauthintl extends OpenApiClient
      * Searches for a face.
      *
      * @remarks
-     * Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
+     * Submits a face image to perform a 1:N search in a specified face library and checks whether the person already exists.
      *
      * @param Request - FaceSearchRequest
      *
@@ -5882,7 +6127,7 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product editions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to launch the SDK and complete the authentication. This operation only creates the session and does not perform verification.
+     * Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product solutions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to invoke the SDK and complete the authentication. This operation only creates the session and does not perform verification.
      *
      * @param tmpReq - InitializeV2Request
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6177,7 +6422,7 @@ class Cloudauthintl extends OpenApiClient
     }
 
     /**
-     * Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product editions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to launch the SDK and complete the authentication. This operation only creates the session and does not perform verification.
+     * Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product solutions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to invoke the SDK and complete the authentication. This operation only creates the session and does not perform verification.
      *
      * @param Request - InitializeV2Request
      *
