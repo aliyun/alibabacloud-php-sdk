@@ -2,7 +2,7 @@
 
 // This file is auto-generated, don't edit it. Thanks.
 
-namespace AlibabaCloud\SDK\QwenB2BMed\V20261218\Models\MedicalAgentChatRequest;
+namespace AlibabaCloud\SDK\QwenB2BMed\V20261218\Models\MedicalAgentChatRequest\communication;
 
 use AlibabaCloud\Dara\Model;
 

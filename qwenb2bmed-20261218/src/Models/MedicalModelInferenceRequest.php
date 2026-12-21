@@ -5,80 +5,42 @@
 namespace AlibabaCloud\SDK\QwenB2BMed\V20261218\Models;
 
 use AlibabaCloud\Dara\Model;
-use AlibabaCloud\SDK\QwenB2BMed\V20261218\Models\MedicalModelInferenceRequest\messages;
-use AlibabaCloud\SDK\QwenB2BMed\V20261218\Models\MedicalModelInferenceRequest\userInfo;
+use AlibabaCloud\SDK\QwenB2BMed\V20261218\Models\MedicalModelInferenceRequest\communication;
+use AlibabaCloud\SDK\QwenB2BMed\V20261218\Models\MedicalModelInferenceRequest\data;
+use AlibabaCloud\SDK\QwenB2BMed\V20261218\Models\MedicalModelInferenceRequest\params;
 
 class MedicalModelInferenceRequest extends Model
 {
     /**
-     * @var string
+     * @var communication
      */
-    public $appId;
+    public $communication;
 
     /**
-     * @var string
+     * @var data
      */
-    public $appScene;
+    public $data;
 
     /**
-     * @var string
+     * @var params
      */
-    public $historyOwner;
-
-    /**
-     * @var string
-     */
-    public $requestId;
-
-    /**
-     * @var string
-     */
-    public $sessionId;
-
-    /**
-     * @var userInfo
-     */
-    public $userInfo;
-
-    /**
-     * @var messages[]
-     */
-    public $messages;
-
-    /**
-     * @var string
-     */
-    public $modelName;
-
-    /**
-     * @var bool
-     */
-    public $outputAudio;
-
-    /**
-     * @var bool
-     */
-    public $responseStreaming;
+    public $params;
     protected $_name = [
-        'appId' => 'appId',
-        'appScene' => 'appScene',
-        'historyOwner' => 'historyOwner',
-        'requestId' => 'requestId',
-        'sessionId' => 'sessionId',
-        'userInfo' => 'userInfo',
-        'messages' => 'messages',
-        'modelName' => 'modelName',
-        'outputAudio' => 'outputAudio',
-        'responseStreaming' => 'responseStreaming',
+        'communication' => 'communication',
+        'data' => 'data',
+        'params' => 'params',
     ];
 
     public function validate()
     {
-        if (null !== $this->userInfo) {
-            $this->userInfo->validate();
+        if (null !== $this->communication) {
+            $this->communication->validate();
         }
-        if (\is_array($this->messages)) {
-            Model::validateArray($this->messages);
+        if (null !== $this->data) {
+            $this->data->validate();
+        }
+        if (null !== $this->params) {
+            $this->params->validate();
         }
         parent::validate();
     }
@@ -86,51 +48,16 @@ class MedicalModelInferenceRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
-        if (null !== $this->appId) {
-            $res['appId'] = $this->appId;
+        if (null !== $this->communication) {
+            $res['communication'] = null !== $this->communication ? $this->communication->toArray($noStream) : $this->communication;
         }
 
-        if (null !== $this->appScene) {
-            $res['appScene'] = $this->appScene;
+        if (null !== $this->data) {
+            $res['data'] = null !== $this->data ? $this->data->toArray($noStream) : $this->data;
         }
 
-        if (null !== $this->historyOwner) {
-            $res['historyOwner'] = $this->historyOwner;
-        }
-
-        if (null !== $this->requestId) {
-            $res['requestId'] = $this->requestId;
-        }
-
-        if (null !== $this->sessionId) {
-            $res['sessionId'] = $this->sessionId;
-        }
-
-        if (null !== $this->userInfo) {
-            $res['userInfo'] = null !== $this->userInfo ? $this->userInfo->toArray($noStream) : $this->userInfo;
-        }
-
-        if (null !== $this->messages) {
-            if (\is_array($this->messages)) {
-                $res['messages'] = [];
-                $n1 = 0;
-                foreach ($this->messages as $item1) {
-                    $res['messages'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
-                    ++$n1;
-                }
-            }
-        }
-
-        if (null !== $this->modelName) {
-            $res['modelName'] = $this->modelName;
-        }
-
-        if (null !== $this->outputAudio) {
-            $res['outputAudio'] = $this->outputAudio;
-        }
-
-        if (null !== $this->responseStreaming) {
-            $res['responseStreaming'] = $this->responseStreaming;
+        if (null !== $this->params) {
+            $res['params'] = null !== $this->params ? $this->params->toArray($noStream) : $this->params;
         }
 
         return $res;
@@ -144,51 +71,16 @@ class MedicalModelInferenceRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
-        if (isset($map['appId'])) {
-            $model->appId = $map['appId'];
+        if (isset($map['communication'])) {
+            $model->communication = communication::fromMap($map['communication']);
         }
 
-        if (isset($map['appScene'])) {
-            $model->appScene = $map['appScene'];
+        if (isset($map['data'])) {
+            $model->data = data::fromMap($map['data']);
         }
 
-        if (isset($map['historyOwner'])) {
-            $model->historyOwner = $map['historyOwner'];
-        }
-
-        if (isset($map['requestId'])) {
-            $model->requestId = $map['requestId'];
-        }
-
-        if (isset($map['sessionId'])) {
-            $model->sessionId = $map['sessionId'];
-        }
-
-        if (isset($map['userInfo'])) {
-            $model->userInfo = userInfo::fromMap($map['userInfo']);
-        }
-
-        if (isset($map['messages'])) {
-            if (!empty($map['messages'])) {
-                $model->messages = [];
-                $n1 = 0;
-                foreach ($map['messages'] as $item1) {
-                    $model->messages[$n1] = messages::fromMap($item1);
-                    ++$n1;
-                }
-            }
-        }
-
-        if (isset($map['modelName'])) {
-            $model->modelName = $map['modelName'];
-        }
-
-        if (isset($map['outputAudio'])) {
-            $model->outputAudio = $map['outputAudio'];
-        }
-
-        if (isset($map['responseStreaming'])) {
-            $model->responseStreaming = $map['responseStreaming'];
+        if (isset($map['params'])) {
+            $model->params = params::fromMap($map['params']);
         }
 
         return $model;
