@@ -35,6 +35,11 @@ class results extends Model
     public $knowledgeBaseId;
 
     /**
+     * @var mixed[]
+     */
+    public $semanticContext;
+
+    /**
      * @var sources[]
      */
     public $sources;
@@ -59,6 +64,7 @@ class results extends Model
         'expressionDialect' => 'ExpressionDialect',
         'id' => 'Id',
         'knowledgeBaseId' => 'KnowledgeBaseId',
+        'semanticContext' => 'SemanticContext',
         'sources' => 'Sources',
         'summary' => 'Summary',
         'title' => 'Title',
@@ -67,6 +73,9 @@ class results extends Model
 
     public function validate()
     {
+        if (\is_array($this->semanticContext)) {
+            Model::validateArray($this->semanticContext);
+        }
         if (\is_array($this->sources)) {
             Model::validateArray($this->sources);
         }
@@ -94,6 +103,15 @@ class results extends Model
 
         if (null !== $this->knowledgeBaseId) {
             $res['KnowledgeBaseId'] = $this->knowledgeBaseId;
+        }
+
+        if (null !== $this->semanticContext) {
+            if (\is_array($this->semanticContext)) {
+                $res['SemanticContext'] = [];
+                foreach ($this->semanticContext as $key1 => $value1) {
+                    $res['SemanticContext'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->sources) {
@@ -148,6 +166,15 @@ class results extends Model
 
         if (isset($map['KnowledgeBaseId'])) {
             $model->knowledgeBaseId = $map['KnowledgeBaseId'];
+        }
+
+        if (isset($map['SemanticContext'])) {
+            if (!empty($map['SemanticContext'])) {
+                $model->semanticContext = [];
+                foreach ($map['SemanticContext'] as $key1 => $value1) {
+                    $model->semanticContext[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['Sources'])) {

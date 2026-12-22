@@ -30,6 +30,11 @@ class CreateAgentRequest extends Model
     public $displayName;
 
     /**
+     * @var string[]
+     */
+    public $envVars;
+
+    /**
      * @var expertSuites[]
      */
     public $expertSuites;
@@ -87,6 +92,7 @@ class CreateAgentRequest extends Model
         'callableAgents' => 'CallableAgents',
         'description' => 'Description',
         'displayName' => 'DisplayName',
+        'envVars' => 'EnvVars',
         'expertSuites' => 'ExpertSuites',
         'initialConfigOptions' => 'InitialConfigOptions',
         'metadata' => 'Metadata',
@@ -104,6 +110,9 @@ class CreateAgentRequest extends Model
     {
         if (\is_array($this->callableAgents)) {
             Model::validateArray($this->callableAgents);
+        }
+        if (\is_array($this->envVars)) {
+            Model::validateArray($this->envVars);
         }
         if (\is_array($this->expertSuites)) {
             Model::validateArray($this->expertSuites);
@@ -149,6 +158,15 @@ class CreateAgentRequest extends Model
 
         if (null !== $this->displayName) {
             $res['DisplayName'] = $this->displayName;
+        }
+
+        if (null !== $this->envVars) {
+            if (\is_array($this->envVars)) {
+                $res['EnvVars'] = [];
+                foreach ($this->envVars as $key1 => $value1) {
+                    $res['EnvVars'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->expertSuites) {
@@ -254,6 +272,15 @@ class CreateAgentRequest extends Model
 
         if (isset($map['DisplayName'])) {
             $model->displayName = $map['DisplayName'];
+        }
+
+        if (isset($map['EnvVars'])) {
+            if (!empty($map['EnvVars'])) {
+                $model->envVars = [];
+                foreach ($map['EnvVars'] as $key1 => $value1) {
+                    $model->envVars[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['ExpertSuites'])) {

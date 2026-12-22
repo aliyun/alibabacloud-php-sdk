@@ -24,6 +24,11 @@ class UpdateAgentShrinkRequest extends Model
     public $displayName;
 
     /**
+     * @var string
+     */
+    public $envVarsShrink;
+
+    /**
      * @var int
      */
     public $expectedVersion;
@@ -86,6 +91,7 @@ class UpdateAgentShrinkRequest extends Model
         'callableAgentsShrink' => 'CallableAgents',
         'description' => 'Description',
         'displayName' => 'DisplayName',
+        'envVarsShrink' => 'EnvVars',
         'expectedVersion' => 'ExpectedVersion',
         'expertSuitesShrink' => 'ExpertSuites',
         'initialConfigOptionsShrink' => 'InitialConfigOptions',
@@ -118,6 +124,10 @@ class UpdateAgentShrinkRequest extends Model
 
         if (null !== $this->displayName) {
             $res['DisplayName'] = $this->displayName;
+        }
+
+        if (null !== $this->envVarsShrink) {
+            $res['EnvVars'] = $this->envVarsShrink;
         }
 
         if (null !== $this->expectedVersion) {
@@ -189,6 +199,10 @@ class UpdateAgentShrinkRequest extends Model
 
         if (isset($map['DisplayName'])) {
             $model->displayName = $map['DisplayName'];
+        }
+
+        if (isset($map['EnvVars'])) {
+            $model->envVarsShrink = $map['EnvVars'];
         }
 
         if (isset($map['ExpectedVersion'])) {

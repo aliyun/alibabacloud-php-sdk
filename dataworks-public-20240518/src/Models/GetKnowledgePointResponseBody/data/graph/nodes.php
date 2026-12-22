@@ -54,6 +54,11 @@ class nodes extends Model
     public $nodeId;
 
     /**
+     * @var mixed[]
+     */
+    public $semanticContext;
+
+    /**
      * @var string
      */
     public $type;
@@ -67,6 +72,7 @@ class nodes extends Model
         'knowledgeBaseId' => 'KnowledgeBaseId',
         'name' => 'Name',
         'nodeId' => 'NodeId',
+        'semanticContext' => 'SemanticContext',
         'type' => 'Type',
     ];
 
@@ -74,6 +80,9 @@ class nodes extends Model
     {
         if (\is_array($this->aliases)) {
             Model::validateArray($this->aliases);
+        }
+        if (\is_array($this->semanticContext)) {
+            Model::validateArray($this->semanticContext);
         }
         parent::validate();
     }
@@ -122,6 +131,15 @@ class nodes extends Model
 
         if (null !== $this->nodeId) {
             $res['NodeId'] = $this->nodeId;
+        }
+
+        if (null !== $this->semanticContext) {
+            if (\is_array($this->semanticContext)) {
+                $res['SemanticContext'] = [];
+                foreach ($this->semanticContext as $key1 => $value1) {
+                    $res['SemanticContext'][$key1] = $value1;
+                }
+            }
         }
 
         if (null !== $this->type) {
@@ -180,6 +198,15 @@ class nodes extends Model
 
         if (isset($map['NodeId'])) {
             $model->nodeId = $map['NodeId'];
+        }
+
+        if (isset($map['SemanticContext'])) {
+            if (!empty($map['SemanticContext'])) {
+                $model->semanticContext = [];
+                foreach ($map['SemanticContext'] as $key1 => $value1) {
+                    $model->semanticContext[$key1] = $value1;
+                }
+            }
         }
 
         if (isset($map['Type'])) {

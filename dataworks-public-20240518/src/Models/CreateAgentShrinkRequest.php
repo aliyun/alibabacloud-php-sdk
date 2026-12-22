@@ -26,6 +26,11 @@ class CreateAgentShrinkRequest extends Model
     /**
      * @var string
      */
+    public $envVarsShrink;
+
+    /**
+     * @var string
+     */
     public $expertSuitesShrink;
 
     /**
@@ -81,6 +86,7 @@ class CreateAgentShrinkRequest extends Model
         'callableAgentsShrink' => 'CallableAgents',
         'description' => 'Description',
         'displayName' => 'DisplayName',
+        'envVarsShrink' => 'EnvVars',
         'expertSuitesShrink' => 'ExpertSuites',
         'initialConfigOptionsShrink' => 'InitialConfigOptions',
         'metadataShrink' => 'Metadata',
@@ -112,6 +118,10 @@ class CreateAgentShrinkRequest extends Model
 
         if (null !== $this->displayName) {
             $res['DisplayName'] = $this->displayName;
+        }
+
+        if (null !== $this->envVarsShrink) {
+            $res['EnvVars'] = $this->envVarsShrink;
         }
 
         if (null !== $this->expertSuitesShrink) {
@@ -179,6 +189,10 @@ class CreateAgentShrinkRequest extends Model
 
         if (isset($map['DisplayName'])) {
             $model->displayName = $map['DisplayName'];
+        }
+
+        if (isset($map['EnvVars'])) {
+            $model->envVarsShrink = $map['EnvVars'];
         }
 
         if (isset($map['ExpertSuites'])) {
