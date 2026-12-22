@@ -147,10 +147,10 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Uploads the certificate and private key for an added domain name configuration record.
+     * Uploads the certificate and private key for an added domain name.
      *
      * @remarks
-     * Updates the uploaded certificate and private key for the configuration of a specified domain name.
+     * Updates the uploaded certificate and private key for a specified domain name.
      *
      * @param request - CreateCertificateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -213,10 +213,10 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Uploads the certificate and private key for an added domain name configuration record.
+     * Uploads the certificate and private key for an added domain name.
      *
      * @remarks
-     * Updates the uploaded certificate and private key for the configuration of a specified domain name.
+     * Updates the uploaded certificate and private key for a specified domain name.
      *
      * @param request - CreateCertificateRequest
      *
@@ -234,10 +234,10 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Creates a certificate for a specified domain name based on a certificate ID.
+     * Creates a certificate for a specified domain name based on the certificate ID.
      *
      * @remarks
-     * This operation adds an SSL certificate to a specified domain name by using a certificate ID. Before calling this operation, you can call [DescribeCertificates](https://help.aliyun.com/document_detail/160783.html) to query the IDs of all SSL certificates associated with the domain name. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
+     * This operation adds an SSL certificate to a specified domain name by using the certificate ID. Before you call this operation, you can call [DescribeCertificates](https://help.aliyun.com/document_detail/160783.html) to query the IDs of all SSL certificates associated with the domain name. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Plan your API calls accordingly.
      *
      * @param request - CreateCertificateByCertificateIdRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -292,10 +292,10 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Creates a certificate for a specified domain name based on a certificate ID.
+     * Creates a certificate for a specified domain name based on the certificate ID.
      *
      * @remarks
-     * This operation adds an SSL certificate to a specified domain name by using a certificate ID. Before calling this operation, you can call [DescribeCertificates](https://help.aliyun.com/document_detail/160783.html) to query the IDs of all SSL certificates associated with the domain name. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
+     * This operation adds an SSL certificate to a specified domain name by using the certificate ID. Before you call this operation, you can call [DescribeCertificates](https://help.aliyun.com/document_detail/160783.html) to query the IDs of all SSL certificates associated with the domain name. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Plan your API calls accordingly.
      *
      * @param request - CreateCertificateByCertificateIdRequest
      *
@@ -313,7 +313,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Adds a Website Config to a WAF instance for protection.
+     * Adds a domain name to a WAF instance for protection.
      *
      * @param request - CreateDomainRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -460,7 +460,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Adds a Website Config to a WAF instance for protection.
+     * Adds a domain name to a WAF instance for protection.
      *
      * @param request - CreateDomainRequest
      *
@@ -481,8 +481,8 @@ class Wafopenapi extends OpenApiClient
      * Creates a configuration rule in a specified Web Application Firewall (WAF) protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.
      *
      * @remarks
-     * This operation creates a rule configuration in a specified WAF protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting. You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values of this parameter, see the description of the **DefenseType** request parameter.
-     * To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
+     * This operation creates a rule configuration in a specified WAF protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting. You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+     * Note: To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
      *
      * @param request - CreateProtectionModuleRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -544,8 +544,8 @@ class Wafopenapi extends OpenApiClient
      * Creates a configuration rule in a specified Web Application Firewall (WAF) protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.
      *
      * @remarks
-     * This operation creates a rule configuration in a specified WAF protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting. You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values of this parameter, see the description of the **DefenseType** request parameter.
-     * To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
+     * This operation creates a rule configuration in a specified WAF protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting. You can specify the protection module by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+     * Note: To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
      *
      * @param request - CreateProtectionModuleRuleRequest
      *
@@ -706,8 +706,7 @@ class Wafopenapi extends OpenApiClient
      * Deletes a rule configured in a specified protection module.
      *
      * @remarks
-     * Deletes a rule configured in a specified protection module.
-     * To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable frequency.
+     * This operation deletes a rule configured in a specified protection module. To ensure system stability, the queries per second (QPS) limit per user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.
      *
      * @param request - DeleteProtectionModuleRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -769,8 +768,7 @@ class Wafopenapi extends OpenApiClient
      * Deletes a rule configured in a specified protection module.
      *
      * @remarks
-     * Deletes a rule configured in a specified protection module.
-     * To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable frequency.
+     * This operation deletes a rule configured in a specified protection module. To ensure system stability, the queries per second (QPS) limit per user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.
      *
      * @param request - DeleteProtectionModuleRuleRequest
      *
@@ -1266,7 +1264,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of domain names added to a specified WAF instance.
+     * Queries the list of domain names added to a specified WAF instance.
      *
      * @param request - DescribeDomainNamesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1313,7 +1311,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of domain names added to a specified WAF instance.
+     * Queries the list of domain names added to a specified WAF instance.
      *
      * @param request - DescribeDomainNamesRequest
      *
@@ -1411,7 +1409,7 @@ class Wafopenapi extends OpenApiClient
      * Queries the details of the WAF instance within the current Alibaba Cloud account.
      *
      * @remarks
-     * This operation queries the details of the WAF instance within the current Alibaba Cloud account, such as the instance ID, edition, status, and expiration time. To ensure system stability, the queries per second (QPS) limit per user is 50. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+     * This operation queries the details of the WAF instance within the current Alibaba Cloud account, such as the instance ID, edition, status, and expiration time. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
      *
      * @param request - DescribeInstanceInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1461,7 +1459,7 @@ class Wafopenapi extends OpenApiClient
      * Queries the details of the WAF instance within the current Alibaba Cloud account.
      *
      * @remarks
-     * This operation queries the details of the WAF instance within the current Alibaba Cloud account, such as the instance ID, edition, status, and expiration time. To ensure system stability, the queries per second (QPS) limit per user is 50. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+     * This operation queries the details of the WAF instance within the current Alibaba Cloud account, such as the instance ID, edition, status, and expiration time. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
      *
      * @param request - DescribeInstanceInfoRequest
      *
@@ -2173,7 +2171,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Queries the back-to-origin IP addresses and CIDR blocks used by WAF protection clusters.
+     * Queries the CIDR blocks of back-to-origin IP addresses used by WAF protection clusters.
      *
      * @param request - DescribeWafSourceIpSegmentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2220,7 +2218,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Queries the back-to-origin IP addresses and CIDR blocks used by WAF protection clusters.
+     * Queries the CIDR blocks of back-to-origin IP addresses used by WAF protection clusters.
      *
      * @param request - DescribeWafSourceIpSegmentRequest
      *
@@ -2407,7 +2405,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Enables or disables the IPv6 security protection feature for a specified domain name configuration.
+     * Enables or disables the IPv6 security protection feature for a specified domain name.
      *
      * @param request - ModifyDomainIpv6StatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2462,7 +2460,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Enables or disables the IPv6 security protection feature for a specified domain name configuration.
+     * Enables or disables the IPv6 security protection feature for a specified domain name.
      *
      * @param request - ModifyDomainIpv6StatusRequest
      *
@@ -2483,7 +2481,7 @@ class Wafopenapi extends OpenApiClient
      * Enables or disables the log search feature for a specified domain name.
      *
      * @remarks
-     * The log search feature has been upgraded to Simple Log Service for WAF. For more information, see [WAF Log Service](https://help.aliyun.com/document_detail/100503.html). This operation is applicable only to existing users who still have the log search feature. To enable or disable Simple Log Service for WAF for a domain name, call [ModifyLogServiceStatus](https://help.aliyun.com/document_detail/162742.html).
+     * The log search feature has been upgraded to the Simple Log Service for WAF feature. For more information, see [Simple Log Service for WAF](https://help.aliyun.com/document_detail/100503.html). This operation is applicable only to existing users who have the log search feature. To enable or disable Simple Log Service for WAF for a domain name, call the [ModifyLogServiceStatus](https://help.aliyun.com/document_detail/162742.html) operation.
      *
      * @param request - ModifyLogRetrievalStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2541,7 +2539,7 @@ class Wafopenapi extends OpenApiClient
      * Enables or disables the log search feature for a specified domain name.
      *
      * @remarks
-     * The log search feature has been upgraded to Simple Log Service for WAF. For more information, see [WAF Log Service](https://help.aliyun.com/document_detail/100503.html). This operation is applicable only to existing users who still have the log search feature. To enable or disable Simple Log Service for WAF for a domain name, call [ModifyLogServiceStatus](https://help.aliyun.com/document_detail/162742.html).
+     * The log search feature has been upgraded to the Simple Log Service for WAF feature. For more information, see [Simple Log Service for WAF](https://help.aliyun.com/document_detail/100503.html). This operation is applicable only to existing users who have the log search feature. To enable or disable Simple Log Service for WAF for a domain name, call the [ModifyLogServiceStatus](https://help.aliyun.com/document_detail/162742.html) operation.
      *
      * @param request - ModifyLogRetrievalStatusRequest
      *
@@ -2559,10 +2557,10 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Enables or disables the log collection feature for a specified domain name configuration by calling the ModifyLogServiceStatus operation.
+     * Enables or disables the log collection feature for a specified domain name.
      *
      * @remarks
-     * Before you enable the log collection feature for a domain name configuration, make sure that the real-time log query and analysis feature is activated for the WAF instance and that WAF is authorized to deliver recorded logs to your dedicated Simple Log Service Logstore.
+     * Before you enable the log collection feature for a domain name, make sure that the real-time log query and analysis feature is enabled for the WAF instance and that WAF is authorized to deliver recorded logs to your dedicated Logstore in Simple Log Service.
      * For more information, see [Real-time log query and analysis](https://help.aliyun.com/document_detail/100503.html).
      *
      * @param request - ModifyLogServiceStatusRequest
@@ -2618,10 +2616,10 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Enables or disables the log collection feature for a specified domain name configuration by calling the ModifyLogServiceStatus operation.
+     * Enables or disables the log collection feature for a specified domain name.
      *
      * @remarks
-     * Before you enable the log collection feature for a domain name configuration, make sure that the real-time log query and analysis feature is activated for the WAF instance and that WAF is authorized to deliver recorded logs to your dedicated Simple Log Service Logstore.
+     * Before you enable the log collection feature for a domain name, make sure that the real-time log query and analysis feature is enabled for the WAF instance and that WAF is authorized to deliver recorded logs to your dedicated Logstore in Simple Log Service.
      * For more information, see [Real-time log query and analysis](https://help.aliyun.com/document_detail/100503.html).
      *
      * @param request - ModifyLogServiceStatusRequest
@@ -2816,12 +2814,12 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Enables or disables a specified WAF protection feature, such as web intrusion prevention, data security, advanced protection, bot management, access control, or throttling.
+     * Enables or disables specified WAF protection features, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.
      *
      * @remarks
-     * This operation enables or disables a specified WAF protection module.
-     * You can set the **DefenseType** parameter to specify the protection module to operate on. For more information about the valid values, see the description of the **DefenseType** request parameter.
-     * To ensure system stability, the China Chinese mainland per-user queries per second (QPS) limit is 20. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
+     * This operation enables or disables a specified WAF protection feature module.
+     * You can specify the protection feature module to configure by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+     * To ensure system stability, the queries per second (QPS) limit for a single user is 20. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
      *
      * @param request - ModifyProtectionModuleStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2880,12 +2878,12 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Enables or disables a specified WAF protection feature, such as web intrusion prevention, data security, advanced protection, bot management, access control, or throttling.
+     * Enables or disables specified WAF protection features, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.
      *
      * @remarks
-     * This operation enables or disables a specified WAF protection module.
-     * You can set the **DefenseType** parameter to specify the protection module to operate on. For more information about the valid values, see the description of the **DefenseType** request parameter.
-     * To ensure system stability, the China Chinese mainland per-user queries per second (QPS) limit is 20. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
+     * This operation enables or disables a specified WAF protection feature module.
+     * You can specify the protection feature module to configure by setting the **DefenseType** parameter. For more information about the valid values, see the description of the **DefenseType** request parameter.
+     * To ensure system stability, the queries per second (QPS) limit for a single user is 20. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
      *
      * @param request - ModifyProtectionModuleStatusRequest
      *
@@ -3150,13 +3148,12 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Configures the protection rule group used by the regular expression protection engine for a specified domain name. In addition to the three system default protection rule groups, you can also select a custom rule group.
+     * Configures the protection rule group used by the regular expression protection engine for specified domain names. In addition to the three default system protection rule groups, you can also select a custom rule group.
      *
      * @remarks
-     * Configures the protection rule group for the rule-based protection engine and the status of the intelligent rule hosting feature for a specified domain name.
-     * When configuring a protection rule group, you can use the built-in Normal, Strict, and Loose protection rule groups provided by WAF, or select a custom rule group. To ensure system stability, the queries per second (QPS) is limited to 10 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
-     * >Notice:  Creating custom rule groups through the API is not currently supported. You must first create a rule group and obtain the corresponding rule group ID on the **System Management** > **Protection Rule Group** page in the [Web Application Firewall console](https://yundun.console.aliyun.com/?p=wafnext) before you can call this operation to apply a custom rule group to a domain name.
-     * .
+     * This operation configures the protection rule group Settings of the rule protection DPI engine and the enablement status of the intelligent rule hosting feature for specified domain names.
+     * When configuring the Settings for the protection rule group, you can use the built-in Normal, Strict, and Loose protection rule groups of WAF, or select a custom rule group. To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded when you invoke the API, throttling is triggered, which may affect your services. Invoke this operation properly.
+     * >Notice:  You cannot create custom rule groups by invoking API operations. You must first create a rule group and obtain the corresponding rule group ID on the **Protection Rule Group** page under **system administration** in the [Web Application Firewall console](https://yundun.console.aliyun.com/?p=wafnext). Then, you can invoke this operation to apply the custom rule group to the domain name.
      *
      * @param request - SetDomainRuleGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3219,13 +3216,12 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Configures the protection rule group used by the regular expression protection engine for a specified domain name. In addition to the three system default protection rule groups, you can also select a custom rule group.
+     * Configures the protection rule group used by the regular expression protection engine for specified domain names. In addition to the three default system protection rule groups, you can also select a custom rule group.
      *
      * @remarks
-     * Configures the protection rule group for the rule-based protection engine and the status of the intelligent rule hosting feature for a specified domain name.
-     * When configuring a protection rule group, you can use the built-in Normal, Strict, and Loose protection rule groups provided by WAF, or select a custom rule group. To ensure system stability, the queries per second (QPS) is limited to 10 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
-     * >Notice:  Creating custom rule groups through the API is not currently supported. You must first create a rule group and obtain the corresponding rule group ID on the **System Management** > **Protection Rule Group** page in the [Web Application Firewall console](https://yundun.console.aliyun.com/?p=wafnext) before you can call this operation to apply a custom rule group to a domain name.
-     * .
+     * This operation configures the protection rule group Settings of the rule protection DPI engine and the enablement status of the intelligent rule hosting feature for specified domain names.
+     * When configuring the Settings for the protection rule group, you can use the built-in Normal, Strict, and Loose protection rule groups of WAF, or select a custom rule group. To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded when you invoke the API, throttling is triggered, which may affect your services. Invoke this operation properly.
+     * >Notice:  You cannot create custom rule groups by invoking API operations. You must first create a rule group and obtain the corresponding rule group ID on the **Protection Rule Group** page under **system administration** in the [Web Application Firewall console](https://yundun.console.aliyun.com/?p=wafnext). Then, you can invoke this operation to apply the custom rule group to the domain name.
      *
      * @param request - SetDomainRuleGroupRequest
      *

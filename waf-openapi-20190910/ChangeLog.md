@@ -1,3 +1,6 @@
+2026-12-22 Version: 1.2.3
+- Generated php 2019-09-10 for waf-openapi.
+
 2026-11-16 Version: 1.2.2
 - Generated php 2019-09-10 for waf-openapi.
 
