@@ -14,6 +14,21 @@ class consumer extends Model
     public $apiKey;
 
     /**
+     * @var int
+     */
+    public $budgetLimit;
+
+    /**
+     * @var int
+     */
+    public $budgetRemaining;
+
+    /**
+     * @var int
+     */
+    public $budgetUsed;
+
+    /**
      * @var string
      */
     public $consumerGroupId;
@@ -36,6 +51,11 @@ class consumer extends Model
     /**
      * @var string
      */
+    public $expireTime;
+
+    /**
+     * @var string
+     */
     public $gwClusterId;
 
     /**
@@ -54,10 +74,14 @@ class consumer extends Model
     public $status;
     protected $_name = [
         'apiKey' => 'ApiKey',
+        'budgetLimit' => 'BudgetLimit',
+        'budgetRemaining' => 'BudgetRemaining',
+        'budgetUsed' => 'BudgetUsed',
         'consumerGroupId' => 'ConsumerGroupId',
         'consumerId' => 'ConsumerId',
         'consumerTag' => 'ConsumerTag',
         'createTime' => 'CreateTime',
+        'expireTime' => 'ExpireTime',
         'gwClusterId' => 'GwClusterId',
         'modifyTime' => 'ModifyTime',
         'name' => 'Name',
@@ -76,6 +100,18 @@ class consumer extends Model
             $res['ApiKey'] = $this->apiKey;
         }
 
+        if (null !== $this->budgetLimit) {
+            $res['BudgetLimit'] = $this->budgetLimit;
+        }
+
+        if (null !== $this->budgetRemaining) {
+            $res['BudgetRemaining'] = $this->budgetRemaining;
+        }
+
+        if (null !== $this->budgetUsed) {
+            $res['BudgetUsed'] = $this->budgetUsed;
+        }
+
         if (null !== $this->consumerGroupId) {
             $res['ConsumerGroupId'] = $this->consumerGroupId;
         }
@@ -90,6 +126,10 @@ class consumer extends Model
 
         if (null !== $this->createTime) {
             $res['CreateTime'] = $this->createTime;
+        }
+
+        if (null !== $this->expireTime) {
+            $res['ExpireTime'] = $this->expireTime;
         }
 
         if (null !== $this->gwClusterId) {
@@ -123,6 +163,18 @@ class consumer extends Model
             $model->apiKey = $map['ApiKey'];
         }
 
+        if (isset($map['BudgetLimit'])) {
+            $model->budgetLimit = $map['BudgetLimit'];
+        }
+
+        if (isset($map['BudgetRemaining'])) {
+            $model->budgetRemaining = $map['BudgetRemaining'];
+        }
+
+        if (isset($map['BudgetUsed'])) {
+            $model->budgetUsed = $map['BudgetUsed'];
+        }
+
         if (isset($map['ConsumerGroupId'])) {
             $model->consumerGroupId = $map['ConsumerGroupId'];
         }
@@ -137,6 +189,10 @@ class consumer extends Model
 
         if (isset($map['CreateTime'])) {
             $model->createTime = $map['CreateTime'];
+        }
+
+        if (isset($map['ExpireTime'])) {
+            $model->expireTime = $map['ExpireTime'];
         }
 
         if (isset($map['GwClusterId'])) {
