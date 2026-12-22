@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\QwenCreate\V20261120\Models\GetGenerationTaskResponse
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\QwenCreate\V20261120\Models\GetGenerationTaskResponseBody\data\results;
+use AlibabaCloud\SDK\QwenCreate\V20261120\Models\GetGenerationTaskResponseBody\data\usage;
 
 class data extends Model
 {
@@ -48,6 +49,11 @@ class data extends Model
      * @var string
      */
     public $taskType;
+
+    /**
+     * @var usage
+     */
+    public $usage;
     protected $_name = [
         'code' => 'code',
         'endTime' => 'endTime',
@@ -57,12 +63,16 @@ class data extends Model
         'taskId' => 'taskId',
         'taskStatus' => 'taskStatus',
         'taskType' => 'taskType',
+        'usage' => 'usage',
     ];
 
     public function validate()
     {
         if (\is_array($this->results)) {
             Model::validateArray($this->results);
+        }
+        if (null !== $this->usage) {
+            $this->usage->validate();
         }
         parent::validate();
     }
@@ -107,6 +117,10 @@ class data extends Model
 
         if (null !== $this->taskType) {
             $res['taskType'] = $this->taskType;
+        }
+
+        if (null !== $this->usage) {
+            $res['usage'] = null !== $this->usage ? $this->usage->toArray($noStream) : $this->usage;
         }
 
         return $res;
@@ -157,6 +171,10 @@ class data extends Model
 
         if (isset($map['taskType'])) {
             $model->taskType = $map['taskType'];
+        }
+
+        if (isset($map['usage'])) {
+            $model->usage = usage::fromMap($map['usage']);
         }
 
         return $model;
