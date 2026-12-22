@@ -527,6 +527,8 @@ use AlibabaCloud\SDK\Aliding\V20230426\Models\GetDocContentTakIdRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\GetDocContentTakIdResponse;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\GetDocContentTakIdShrinkHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\GetDocContentTakIdShrinkRequest;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\GetDwsEventSubscriptionRequest;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\GetDwsEventSubscriptionResponse;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\GetEventHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\GetEventRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\GetEventResponse;
@@ -876,6 +878,8 @@ use AlibabaCloud\SDK\Aliding\V20230426\Models\ListDriveSpacesRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\ListDriveSpacesResponse;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\ListDriveSpacesShrinkHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\ListDriveSpacesShrinkRequest;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\ListDwsEventSubscriptionsRequest;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\ListDwsEventSubscriptionsResponse;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\ListEventsHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\ListEventsRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\ListEventsResponse;
@@ -1251,6 +1255,8 @@ use AlibabaCloud\SDK\Aliding\V20230426\Models\SubscribeCalendarHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\SubscribeCalendarRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\SubscribeCalendarResponse;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\SubscribeCalendarShrinkHeaders;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\SubscribeDwsEventRequest;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\SubscribeDwsEventResponse;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\SubscribeEventHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\SubscribeEventRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\SubscribeEventResponse;
@@ -1279,6 +1285,8 @@ use AlibabaCloud\SDK\Aliding\V20230426\Models\UnsubscribeCalendarHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\UnsubscribeCalendarRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\UnsubscribeCalendarResponse;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\UnsubscribeCalendarShrinkHeaders;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\UnsubscribeDwsEventRequest;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\UnsubscribeDwsEventResponse;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\UnsubscribeEventHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\UnsubscribeEventRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\UnsubscribeEventResponse;
@@ -12361,6 +12369,67 @@ class Aliding extends OpenApiClient
     }
 
     /**
+     * 查询DWS个人事件逻辑订阅详情.
+     *
+     * @param request - GetDwsEventSubscriptionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDwsEventSubscriptionResponse
+     *
+     * @param GetDwsEventSubscriptionRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return GetDwsEventSubscriptionResponse
+     */
+    public function getDwsEventSubscriptionWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->subscriptionId) {
+            @$body['subscriptionId'] = $request->subscriptionId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetDwsEventSubscription',
+            'version' => '2023-04-26',
+            'protocol' => 'HTTPS',
+            'pathname' => '/ai/v1/dws/event/subscription/get',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDwsEventSubscriptionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 查询DWS个人事件逻辑订阅详情.
+     *
+     * @param request - GetDwsEventSubscriptionRequest
+     *
+     * @returns GetDwsEventSubscriptionResponse
+     *
+     * @param GetDwsEventSubscriptionRequest $request
+     *
+     * @return GetDwsEventSubscriptionResponse
+     */
+    public function getDwsEventSubscription($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getDwsEventSubscriptionWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * 查询单个日程详情.
      *
      * @param request - GetEventRequest
@@ -18919,7 +18988,7 @@ class Aliding extends OpenApiClient
     }
 
     /**
-     * InvokeDesktopService2.
+     * 支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作.
      *
      * @param request - InvokeDesktopServiceRequest
      * @param headers - InvokeDesktopServiceHeaders
@@ -19003,7 +19072,7 @@ class Aliding extends OpenApiClient
     }
 
     /**
-     * InvokeDesktopService2.
+     * 支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作.
      *
      * @param request - InvokeDesktopServiceRequest
      *
@@ -19680,6 +19749,87 @@ class Aliding extends OpenApiClient
         $headers = new ListDriveSpacesHeaders([]);
 
         return $this->listDriveSpacesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 分页查询DWS个人事件逻辑订阅列表.
+     *
+     * @param request - ListDwsEventSubscriptionsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDwsEventSubscriptionsResponse
+     *
+     * @param ListDwsEventSubscriptionsRequest $request
+     * @param string[]                         $headers
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return ListDwsEventSubscriptionsResponse
+     */
+    public function listDwsEventSubscriptionsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->cursorId) {
+            @$body['cursorId'] = $request->cursorId;
+        }
+
+        if (null !== $request->eventKey) {
+            @$body['eventKey'] = $request->eventKey;
+        }
+
+        if (null !== $request->includeItems) {
+            @$body['includeItems'] = $request->includeItems;
+        }
+
+        if (null !== $request->limit) {
+            @$body['limit'] = $request->limit;
+        }
+
+        if (null !== $request->state) {
+            @$body['state'] = $request->state;
+        }
+
+        if (null !== $request->userId) {
+            @$body['userId'] = $request->userId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListDwsEventSubscriptions',
+            'version' => '2023-04-26',
+            'protocol' => 'HTTPS',
+            'pathname' => '/ai/v1/dws/event/subscription/list',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDwsEventSubscriptionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 分页查询DWS个人事件逻辑订阅列表.
+     *
+     * @param request - ListDwsEventSubscriptionsRequest
+     *
+     * @returns ListDwsEventSubscriptionsResponse
+     *
+     * @param ListDwsEventSubscriptionsRequest $request
+     *
+     * @return ListDwsEventSubscriptionsResponse
+     */
+    public function listDwsEventSubscriptions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listDwsEventSubscriptionsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -27368,6 +27518,79 @@ class Aliding extends OpenApiClient
     }
 
     /**
+     * 应用订阅DWS个人事件.
+     *
+     * @param request - SubscribeDwsEventRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SubscribeDwsEventResponse
+     *
+     * @param SubscribeDwsEventRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return SubscribeDwsEventResponse
+     */
+    public function subscribeDwsEventWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->clientToken) {
+            @$body['clientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->eventKey) {
+            @$body['eventKey'] = $request->eventKey;
+        }
+
+        if (null !== $request->filterConditions) {
+            @$body['filterConditions'] = $request->filterConditions;
+        }
+
+        if (null !== $request->userId) {
+            @$body['userId'] = $request->userId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'SubscribeDwsEvent',
+            'version' => '2023-04-26',
+            'protocol' => 'HTTPS',
+            'pathname' => '/ai/v1/dws/event/subscribe',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return SubscribeDwsEventResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 应用订阅DWS个人事件.
+     *
+     * @param request - SubscribeDwsEventRequest
+     *
+     * @returns SubscribeDwsEventResponse
+     *
+     * @param SubscribeDwsEventRequest $request
+     *
+     * @return SubscribeDwsEventResponse
+     */
+    public function subscribeDwsEvent($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->subscribeDwsEventWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * 订阅文件变更事件.
      *
      * @param tmpReq - SubscribeEventRequest
@@ -27913,6 +28136,71 @@ class Aliding extends OpenApiClient
         $headers = new UnsubscribeCalendarHeaders([]);
 
         return $this->unsubscribeCalendarWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 应用取消订阅DWS个人事件.
+     *
+     * @param request - UnsubscribeDwsEventRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UnsubscribeDwsEventResponse
+     *
+     * @param UnsubscribeDwsEventRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return UnsubscribeDwsEventResponse
+     */
+    public function unsubscribeDwsEventWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->filterConditions) {
+            @$body['filterConditions'] = $request->filterConditions;
+        }
+
+        if (null !== $request->subscriptionId) {
+            @$body['subscriptionId'] = $request->subscriptionId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UnsubscribeDwsEvent',
+            'version' => '2023-04-26',
+            'protocol' => 'HTTPS',
+            'pathname' => '/ai/v1/dws/event/unsubscribe',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UnsubscribeDwsEventResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 应用取消订阅DWS个人事件.
+     *
+     * @param request - UnsubscribeDwsEventRequest
+     *
+     * @returns UnsubscribeDwsEventResponse
+     *
+     * @param UnsubscribeDwsEventRequest $request
+     *
+     * @return UnsubscribeDwsEventResponse
+     */
+    public function unsubscribeDwsEvent($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->unsubscribeDwsEventWithOptions($request, $headers, $runtime);
     }
 
     /**
