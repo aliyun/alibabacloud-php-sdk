@@ -22,6 +22,11 @@ class RunInstancesRequest extends Model
     public $autoInstallCloudAssistant;
 
     /**
+     * @var bool
+     */
+    public $autoInstallSAS;
+
+    /**
      * @var string
      */
     public $autoReleaseTime;
@@ -248,6 +253,7 @@ class RunInstancesRequest extends Model
     protected $_name = [
         'amount' => 'Amount',
         'autoInstallCloudAssistant' => 'AutoInstallCloudAssistant',
+        'autoInstallSAS' => 'AutoInstallSAS',
         'autoReleaseTime' => 'AutoReleaseTime',
         'autoRenew' => 'AutoRenew',
         'autoUseCoupon' => 'AutoUseCoupon',
@@ -321,6 +327,10 @@ class RunInstancesRequest extends Model
 
         if (null !== $this->autoInstallCloudAssistant) {
             $res['AutoInstallCloudAssistant'] = $this->autoInstallCloudAssistant;
+        }
+
+        if (null !== $this->autoInstallSAS) {
+            $res['AutoInstallSAS'] = $this->autoInstallSAS;
         }
 
         if (null !== $this->autoReleaseTime) {
@@ -541,6 +551,10 @@ class RunInstancesRequest extends Model
 
         if (isset($map['AutoInstallCloudAssistant'])) {
             $model->autoInstallCloudAssistant = $map['AutoInstallCloudAssistant'];
+        }
+
+        if (isset($map['AutoInstallSAS'])) {
+            $model->autoInstallSAS = $map['AutoInstallSAS'];
         }
 
         if (isset($map['AutoReleaseTime'])) {

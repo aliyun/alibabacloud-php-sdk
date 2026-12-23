@@ -22303,6 +22303,10 @@ class Ens extends OpenApiClient
             @$query['AutoInstallCloudAssistant'] = $request->autoInstallCloudAssistant;
         }
 
+        if (null !== $request->autoInstallSAS) {
+            @$query['AutoInstallSAS'] = $request->autoInstallSAS;
+        }
+
         if (null !== $request->autoReleaseTime) {
             @$query['AutoReleaseTime'] = $request->autoReleaseTime;
         }
