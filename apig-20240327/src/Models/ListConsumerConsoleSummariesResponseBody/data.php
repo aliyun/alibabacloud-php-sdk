@@ -13,6 +13,11 @@ class data extends Model
     /**
      * @var bool
      */
+    public $agentIdentityImportEnabled;
+
+    /**
+     * @var bool
+     */
     public $complete;
 
     /**
@@ -40,6 +45,7 @@ class data extends Model
      */
     public $totalCount;
     protected $_name = [
+        'agentIdentityImportEnabled' => 'agentIdentityImportEnabled',
         'complete' => 'complete',
         'counts' => 'counts',
         'items' => 'items',
@@ -62,6 +68,10 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agentIdentityImportEnabled) {
+            $res['agentIdentityImportEnabled'] = $this->agentIdentityImportEnabled;
+        }
+
         if (null !== $this->complete) {
             $res['complete'] = $this->complete;
         }
@@ -104,6 +114,10 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['agentIdentityImportEnabled'])) {
+            $model->agentIdentityImportEnabled = $map['agentIdentityImportEnabled'];
+        }
+
         if (isset($map['complete'])) {
             $model->complete = $map['complete'];
         }

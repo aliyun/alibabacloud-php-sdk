@@ -21,10 +21,16 @@ class consumerConfigBindings extends Model
     /**
      * @var string
      */
+    public $subjectType;
+
+    /**
+     * @var string
+     */
     public $templateId;
     protected $_name = [
         'matchType' => 'matchType',
         'name' => 'name',
+        'subjectType' => 'subjectType',
         'templateId' => 'templateId',
     ];
 
@@ -42,6 +48,10 @@ class consumerConfigBindings extends Model
 
         if (null !== $this->name) {
             $res['name'] = $this->name;
+        }
+
+        if (null !== $this->subjectType) {
+            $res['subjectType'] = $this->subjectType;
         }
 
         if (null !== $this->templateId) {
@@ -65,6 +75,10 @@ class consumerConfigBindings extends Model
 
         if (isset($map['name'])) {
             $model->name = $map['name'];
+        }
+
+        if (isset($map['subjectType'])) {
+            $model->subjectType = $map['subjectType'];
         }
 
         if (isset($map['templateId'])) {

@@ -13805,7 +13805,7 @@ class APIG extends OpenApiClient
      * Retrieves a list of API operations.
      *
      * @remarks
-     * Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+     * Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.
      *
      * @param request - ListHttpApiOperationsRequest
      * @param headers - map
@@ -13899,7 +13899,7 @@ class APIG extends OpenApiClient
      * Retrieves a list of API operations.
      *
      * @remarks
-     * Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+     * Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.
      *
      * @param request - ListHttpApiOperationsRequest
      *
