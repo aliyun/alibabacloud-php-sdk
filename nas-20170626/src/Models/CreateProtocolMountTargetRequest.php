@@ -41,6 +41,11 @@ class CreateProtocolMountTargetRequest extends Model
     /**
      * @var string
      */
+    public $mountTargetType;
+
+    /**
+     * @var string
+     */
     public $path;
 
     /**
@@ -69,6 +74,7 @@ class CreateProtocolMountTargetRequest extends Model
         'dryRun' => 'DryRun',
         'fileSystemId' => 'FileSystemId',
         'fsetId' => 'FsetId',
+        'mountTargetType' => 'MountTargetType',
         'path' => 'Path',
         'protocolServiceId' => 'ProtocolServiceId',
         'vSwitchId' => 'VSwitchId',
@@ -109,6 +115,10 @@ class CreateProtocolMountTargetRequest extends Model
 
         if (null !== $this->fsetId) {
             $res['FsetId'] = $this->fsetId;
+        }
+
+        if (null !== $this->mountTargetType) {
+            $res['MountTargetType'] = $this->mountTargetType;
         }
 
         if (null !== $this->path) {
@@ -171,6 +181,10 @@ class CreateProtocolMountTargetRequest extends Model
 
         if (isset($map['FsetId'])) {
             $model->fsetId = $map['FsetId'];
+        }
+
+        if (isset($map['MountTargetType'])) {
+            $model->mountTargetType = $map['MountTargetType'];
         }
 
         if (isset($map['Path'])) {

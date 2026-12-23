@@ -36,6 +36,11 @@ class protocolMountTargets extends Model
     /**
      * @var string
      */
+    public $mountTargetType;
+
+    /**
+     * @var string
+     */
     public $path;
 
     /**
@@ -78,6 +83,7 @@ class protocolMountTargets extends Model
         'description' => 'Description',
         'exportId' => 'ExportId',
         'fsetId' => 'FsetId',
+        'mountTargetType' => 'MountTargetType',
         'path' => 'Path',
         'protocolMountTargetDomain' => 'ProtocolMountTargetDomain',
         'protocolServiceId' => 'ProtocolServiceId',
@@ -117,6 +123,10 @@ class protocolMountTargets extends Model
 
         if (null !== $this->fsetId) {
             $res['FsetId'] = $this->fsetId;
+        }
+
+        if (null !== $this->mountTargetType) {
+            $res['MountTargetType'] = $this->mountTargetType;
         }
 
         if (null !== $this->path) {
@@ -187,6 +197,10 @@ class protocolMountTargets extends Model
 
         if (isset($map['FsetId'])) {
             $model->fsetId = $map['FsetId'];
+        }
+
+        if (isset($map['MountTargetType'])) {
+            $model->mountTargetType = $map['MountTargetType'];
         }
 
         if (isset($map['Path'])) {
