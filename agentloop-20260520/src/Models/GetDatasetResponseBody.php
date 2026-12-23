@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\AgentLoop\V20260520\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetDatasetResponseBody\attribution;
 
 class GetDatasetResponseBody extends Model
 {
@@ -12,6 +13,11 @@ class GetDatasetResponseBody extends Model
      * @var string
      */
     public $agentSpace;
+
+    /**
+     * @var attribution
+     */
+    public $attribution;
 
     /**
      * @var string
@@ -64,6 +70,7 @@ class GetDatasetResponseBody extends Model
     public $updateTime;
     protected $_name = [
         'agentSpace' => 'agentSpace',
+        'attribution' => 'attribution',
         'createTime' => 'createTime',
         'datasetName' => 'datasetName',
         'description' => 'description',
@@ -78,6 +85,9 @@ class GetDatasetResponseBody extends Model
 
     public function validate()
     {
+        if (null !== $this->attribution) {
+            $this->attribution->validate();
+        }
         if (\is_array($this->labels)) {
             Model::validateArray($this->labels);
         }
@@ -92,6 +102,10 @@ class GetDatasetResponseBody extends Model
         $res = [];
         if (null !== $this->agentSpace) {
             $res['agentSpace'] = $this->agentSpace;
+        }
+
+        if (null !== $this->attribution) {
+            $res['attribution'] = null !== $this->attribution ? $this->attribution->toArray($noStream) : $this->attribution;
         }
 
         if (null !== $this->createTime) {
@@ -164,6 +178,10 @@ class GetDatasetResponseBody extends Model
         $model = new self();
         if (isset($map['agentSpace'])) {
             $model->agentSpace = $map['agentSpace'];
+        }
+
+        if (isset($map['attribution'])) {
+            $model->attribution = attribution::fromMap($map['attribution']);
         }
 
         if (isset($map['createTime'])) {
