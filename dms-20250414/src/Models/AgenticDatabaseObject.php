@@ -21,11 +21,6 @@ class AgenticDatabaseObject extends Model
     /**
      * @var string
      */
-    public $ddlSql;
-
-    /**
-     * @var string
-     */
     public $objectName;
 
     /**
@@ -40,7 +35,6 @@ class AgenticDatabaseObject extends Model
     protected $_name = [
         'databaseQualifiedName' => 'DatabaseQualifiedName',
         'databaseUuid' => 'DatabaseUuid',
-        'ddlSql' => 'DdlSql',
         'objectName' => 'ObjectName',
         'objectQualifiedName' => 'ObjectQualifiedName',
         'objectType' => 'ObjectType',
@@ -60,10 +54,6 @@ class AgenticDatabaseObject extends Model
 
         if (null !== $this->databaseUuid) {
             $res['DatabaseUuid'] = $this->databaseUuid;
-        }
-
-        if (null !== $this->ddlSql) {
-            $res['DdlSql'] = $this->ddlSql;
         }
 
         if (null !== $this->objectName) {
@@ -95,10 +85,6 @@ class AgenticDatabaseObject extends Model
 
         if (isset($map['DatabaseUuid'])) {
             $model->databaseUuid = $map['DatabaseUuid'];
-        }
-
-        if (isset($map['DdlSql'])) {
-            $model->ddlSql = $map['DdlSql'];
         }
 
         if (isset($map['ObjectName'])) {

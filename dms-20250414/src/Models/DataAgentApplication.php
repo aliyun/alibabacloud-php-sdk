@@ -85,9 +85,19 @@ class DataAgentApplication extends Model
     public $mainUid;
 
     /**
+     * @var string
+     */
+    public $networkMode;
+
+    /**
      * @var bool
      */
     public $observationStale;
+
+    /**
+     * @var bool
+     */
+    public $publicAccessEnabled;
 
     /**
      * @var bool
@@ -98,6 +108,11 @@ class DataAgentApplication extends Model
      * @var string
      */
     public $region;
+
+    /**
+     * @var string
+     */
+    public $securityGroupId;
 
     /**
      * @var string
@@ -139,9 +154,12 @@ class DataAgentApplication extends Model
         'gmtModified' => 'GmtModified',
         'lastRequest' => 'LastRequest',
         'mainUid' => 'MainUid',
+        'networkMode' => 'NetworkMode',
         'observationStale' => 'ObservationStale',
+        'publicAccessEnabled' => 'PublicAccessEnabled',
         'ready' => 'Ready',
         'region' => 'Region',
+        'securityGroupId' => 'SecurityGroupId',
         'sessionId' => 'SessionId',
         'status' => 'Status',
         'vSwitchId' => 'VSwitchId',
@@ -220,8 +238,16 @@ class DataAgentApplication extends Model
             $res['MainUid'] = $this->mainUid;
         }
 
+        if (null !== $this->networkMode) {
+            $res['NetworkMode'] = $this->networkMode;
+        }
+
         if (null !== $this->observationStale) {
             $res['ObservationStale'] = $this->observationStale;
+        }
+
+        if (null !== $this->publicAccessEnabled) {
+            $res['PublicAccessEnabled'] = $this->publicAccessEnabled;
         }
 
         if (null !== $this->ready) {
@@ -230,6 +256,10 @@ class DataAgentApplication extends Model
 
         if (null !== $this->region) {
             $res['Region'] = $this->region;
+        }
+
+        if (null !== $this->securityGroupId) {
+            $res['SecurityGroupId'] = $this->securityGroupId;
         }
 
         if (null !== $this->sessionId) {
@@ -323,8 +353,16 @@ class DataAgentApplication extends Model
             $model->mainUid = $map['MainUid'];
         }
 
+        if (isset($map['NetworkMode'])) {
+            $model->networkMode = $map['NetworkMode'];
+        }
+
         if (isset($map['ObservationStale'])) {
             $model->observationStale = $map['ObservationStale'];
+        }
+
+        if (isset($map['PublicAccessEnabled'])) {
+            $model->publicAccessEnabled = $map['PublicAccessEnabled'];
         }
 
         if (isset($map['Ready'])) {
@@ -333,6 +371,10 @@ class DataAgentApplication extends Model
 
         if (isset($map['Region'])) {
             $model->region = $map['Region'];
+        }
+
+        if (isset($map['SecurityGroupId'])) {
+            $model->securityGroupId = $map['SecurityGroupId'];
         }
 
         if (isset($map['SessionId'])) {

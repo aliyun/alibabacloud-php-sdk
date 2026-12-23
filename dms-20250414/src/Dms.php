@@ -95,6 +95,9 @@ use AlibabaCloud\SDK\Dms\V20250414\Models\DescribeDataAgentSkillDownloadRequest;
 use AlibabaCloud\SDK\Dms\V20250414\Models\DescribeDataAgentSkillDownloadResponse;
 use AlibabaCloud\SDK\Dms\V20250414\Models\DescribeDataAgentThemeRequest;
 use AlibabaCloud\SDK\Dms\V20250414\Models\DescribeDataAgentThemeResponse;
+use AlibabaCloud\SDK\Dms\V20250414\Models\DescribeDataAgentUserPermissionsRequest;
+use AlibabaCloud\SDK\Dms\V20250414\Models\DescribeDataAgentUserPermissionsResponse;
+use AlibabaCloud\SDK\Dms\V20250414\Models\DescribeDataAgentUserPermissionsShrinkRequest;
 use AlibabaCloud\SDK\Dms\V20250414\Models\DescribeDocumentRequest;
 use AlibabaCloud\SDK\Dms\V20250414\Models\DescribeDocumentResponse;
 use AlibabaCloud\SDK\Dms\V20250414\Models\DescribeFileUploadSignatureRequest;
@@ -3505,6 +3508,77 @@ class Dms extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeDataAgentThemeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.
+     *
+     * @param tmpReq - DescribeDataAgentUserPermissionsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeDataAgentUserPermissionsResponse
+     *
+     * @param DescribeDataAgentUserPermissionsRequest $tmpReq
+     * @param RuntimeOptions                          $runtime
+     *
+     * @return DescribeDataAgentUserPermissionsResponse
+     */
+    public function describeDataAgentUserPermissionsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new DescribeDataAgentUserPermissionsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->databaseScopes) {
+            $request->databaseScopesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->databaseScopes, 'DatabaseScopes', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->databaseScopesShrink) {
+            @$query['DatabaseScopes'] = $request->databaseScopesShrink;
+        }
+
+        if (null !== $request->userKey) {
+            @$query['UserKey'] = $request->userKey;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$query['WorkspaceId'] = $request->workspaceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeDataAgentUserPermissions',
+            'version' => '2025-04-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeDataAgentUserPermissionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.
+     *
+     * @param request - DescribeDataAgentUserPermissionsRequest
+     *
+     * @returns DescribeDataAgentUserPermissionsResponse
+     *
+     * @param DescribeDataAgentUserPermissionsRequest $request
+     *
+     * @return DescribeDataAgentUserPermissionsResponse
+     */
+    public function describeDataAgentUserPermissions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeDataAgentUserPermissionsWithOptions($request, $runtime);
     }
 
     /**
