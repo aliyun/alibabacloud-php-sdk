@@ -120,6 +120,8 @@ use AlibabaCloud\SDK\Emr\V20210320\Models\ListNodeGroupsRequest;
 use AlibabaCloud\SDK\Emr\V20210320\Models\ListNodeGroupsResponse;
 use AlibabaCloud\SDK\Emr\V20210320\Models\ListNodesRequest;
 use AlibabaCloud\SDK\Emr\V20210320\Models\ListNodesResponse;
+use AlibabaCloud\SDK\Emr\V20210320\Models\ListOperationsRequest;
+use AlibabaCloud\SDK\Emr\V20210320\Models\ListOperationsResponse;
 use AlibabaCloud\SDK\Emr\V20210320\Models\ListReleaseVersionsRequest;
 use AlibabaCloud\SDK\Emr\V20210320\Models\ListReleaseVersionsResponse;
 use AlibabaCloud\SDK\Emr\V20210320\Models\ListScriptsRequest;
@@ -160,6 +162,7 @@ use AlibabaCloud\SDK\Emr\V20210320\Models\UpdateScriptResponse;
 use AlibabaCloud\SDK\Emr\V20210320\Models\UpdateScriptShrinkRequest;
 use AlibabaCloud\SDK\Emr\V20210320\Models\UpdateUserAttributeRequest;
 use AlibabaCloud\SDK\Emr\V20210320\Models\UpdateUserAttributeResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -170,6 +173,9 @@ class Emr extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'Emr';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->_endpointMap = [
             'cn-beijing' => 'emr.aliyuncs.com',
@@ -214,21 +220,6 @@ class Emr extends OpenApiClient
             'cn-zhengzhou-nebula-1' => 'emr.aliyuncs.com',
             'eu-west-1-oxs' => 'emr.aliyuncs.com',
             'rus-west-1-pop' => 'emr.aliyuncs.com',
-            'us-east-1' => 'emr.us-east-1.aliyuncs.com',
-            'me-east-1' => 'emr.me-east-1.aliyuncs.com',
-            'me-central-1' => 'emr.me-central-1.aliyuncs.com',
-            'eu-west-1' => 'emr.eu-west-1.aliyuncs.com',
-            'eu-central-1' => 'emr.eu-central-1.aliyuncs.com',
-            'cn-zhangjiakou' => 'emr.cn-zhangjiakou.aliyuncs.com',
-            'cn-wulanchabu' => 'emr.cn-wulanchabu.aliyuncs.com',
-            'cn-qingdao' => 'emr.cn-qingdao.aliyuncs.com',
-            'cn-huhehaote' => 'emr.cn-huhehaote.aliyuncs.com',
-            'cn-hongkong' => 'emr.cn-hongkong.aliyuncs.com',
-            'cn-heyuan-acdr-1' => 'emr.cn-heyuan-acdr-1.aliyuncs.com',
-            'cn-chengdu' => 'emr.cn-chengdu.aliyuncs.com',
-            'ap-southeast-5' => 'emr.ap-southeast-5.aliyuncs.com',
-            'ap-southeast-3' => 'emr.ap-southeast-3.aliyuncs.com',
-            'ap-northeast-1' => 'emr.ap-northeast-1.aliyuncs.com',
         ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('emr', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -528,7 +519,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Creates a bootstrap script or a regular cluster script.
+     * Creates a bootstrap script or a script for common clusters.
      *
      * @param request - CreateScriptRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -583,7 +574,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Creates a bootstrap script or a regular cluster script.
+     * Creates a bootstrap script or a script for common clusters.
      *
      * @param request - CreateScriptRequest
      *
@@ -672,7 +663,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Scales in a target node group.
+     * Scales in the specified node group.
      *
      * @param request - DecreaseNodesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -735,7 +726,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Scales in a target node group.
+     * Scales in the specified node group.
      *
      * @param request - DecreaseNodesRequest
      *
@@ -883,7 +874,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Deletes a created cluster node group.
+     * Deletes a cluster node group.
      *
      * @param request - DeleteNodeGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -934,7 +925,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Deletes a created cluster node group.
+     * Deletes a cluster node group.
      *
      * @param request - DeleteNodeGroupRequest
      *
@@ -1100,7 +1091,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Exports the configurations of a specified service in a cluster.
+     * Exports the specified service configurations of a cluster.
      *
      * @param request - ExportApplicationConfigsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1167,7 +1158,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Exports the configurations of a specified service in a cluster.
+     * Exports the specified service configurations of a cluster.
      *
      * @param request - ExportApplicationConfigsRequest
      *
@@ -1185,7 +1176,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries the detailed configuration information about an API operation template.
+     * Retrieves the detailed configuration information of a specific API template.
      *
      * @param request - GetApiTemplateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1228,7 +1219,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries the detailed configuration information about an API operation template.
+     * Retrieves the detailed configuration information of a specific API template.
      *
      * @param request - GetApiTemplateRequest
      *
@@ -1317,7 +1308,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of an Auto Scaling activity.
+     * Retrieves the details of an elastic scaling activity.
      *
      * @param request - GetAutoScalingActivityRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1364,7 +1355,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of an Auto Scaling activity.
+     * Retrieves the details of an elastic scaling activity.
      *
      * @param request - GetAutoScalingActivityRequest
      *
@@ -1382,7 +1373,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a custom Auto Scaling policy.
+     * Queries the custom elastic scaling policy.
      *
      * @param request - GetAutoScalingPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1429,7 +1420,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a custom Auto Scaling policy.
+     * Queries the custom elastic scaling policy.
      *
      * @param request - GetAutoScalingPolicyRequest
      *
@@ -1447,7 +1438,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the details of a cluster.
+     * Retrieves the details of a cluster.
      *
      * @param request - GetClusterRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1490,7 +1481,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the details of a cluster.
+     * Retrieves the details of a cluster.
      *
      * @param request - GetClusterRequest
      *
@@ -1508,7 +1499,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.
+     * Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.
      *
      * @param request - GetClusterCloneMetaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1551,7 +1542,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.
+     * Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.
      *
      * @param request - GetClusterCloneMetaRequest
      *
@@ -1569,7 +1560,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains job analysis information on E-MapReduce (EMR) Doctor.
+     * Retrieves task analysis information through EMR Doctor.
      *
      * @remarks
      * get one doctor analysis app
@@ -1623,7 +1614,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains job analysis information on E-MapReduce (EMR) Doctor.
+     * Retrieves task analysis information through EMR Doctor.
      *
      * @remarks
      * get one doctor analysis app
@@ -1719,7 +1710,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the metrics of an HBase cluster.
+     * Retrieves the cluster-level metrics for an HBase cluster.
      *
      * @remarks
      * get Doctor HBaseCluster
@@ -1769,7 +1760,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the metrics of an HBase cluster.
+     * Retrieves the cluster-level metrics for an HBase cluster.
      *
      * @remarks
      * get Doctor HBaseCluster
@@ -1790,10 +1781,10 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Get HBase Region information.
+     * Retrieves HBase region information.
      *
      * @remarks
-     * List Doctor HBase Regions
+     * list Doctor HBaseRegions
      *
      * @param request - GetDoctorHBaseRegionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1844,10 +1835,10 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Get HBase Region information.
+     * Retrieves HBase region information.
      *
      * @remarks
-     * List Doctor HBase Regions
+     * list Doctor HBaseRegions
      *
      * @param request - GetDoctorHBaseRegionRequest
      *
@@ -1865,7 +1856,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the information about an HBase region server.
+     * Retrieves HBase RegionServer information.
      *
      * @remarks
      * get Doctor HBaseRegionServer
@@ -1919,7 +1910,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the information about an HBase region server.
+     * Retrieves HBase RegionServer information.
      *
      * @remarks
      * get Doctor HBaseRegionServer
@@ -1940,7 +1931,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Get HBase Table information.
+     * Retrieves HBase table information.
      *
      * @remarks
      * get Doctor HBaseTable
@@ -1994,7 +1985,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Get HBase Table information.
+     * Retrieves HBase table information.
      *
      * @remarks
      * get Doctor HBaseTable
@@ -2232,7 +2223,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the analysis results of a Hive database.
+     * Retrieves the dimension analysis results of a Hive database.
      *
      * @remarks
      * get Doctor Hive Database
@@ -2286,7 +2277,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the analysis results of a Hive database.
+     * Retrieves the dimension analysis results of a Hive database.
      *
      * @remarks
      * get Doctor Hive Database
@@ -2453,10 +2444,10 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtain the analysis result report of a specified component from EMR Doctor.
+     * Retrieves the analysis report for a specified component in EMR Doctor.
      *
      * @remarks
-     * get specify component\\"s report analysis by EMR Doctor
+     * get specify component\\"s report analysis by emr doctor
      *
      * @param request - GetDoctorReportComponentSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2507,10 +2498,10 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtain the analysis result report of a specified component from EMR Doctor.
+     * Retrieves the analysis report for a specified component in EMR Doctor.
      *
      * @remarks
-     * get specify component\\"s report analysis by EMR Doctor
+     * get specify component\\"s report analysis by emr doctor
      *
      * @param request - GetDoctorReportComponentSummaryRequest
      *
@@ -2589,10 +2580,10 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries the details of a node group.
+     * Retrieves the details of a node group.
      *
      * @remarks
-     * Queries the details of a node group.
+     * Retrieves the details of a node group.
      *
      * @param request - GetNodeGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2639,10 +2630,10 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries the details of a node group.
+     * Retrieves the details of a node group.
      *
      * @remarks
-     * Queries the details of a node group.
+     * Retrieves the details of a node group.
      *
      * @param request - GetNodeGroupRequest
      *
@@ -2660,7 +2651,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Gets the details of an asynchronous operation.
+     * Retrieves the details of an asynchronous operation.
      *
      * @param request - GetOperationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2707,7 +2698,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Gets the details of an asynchronous operation.
+     * Retrieves the details of an asynchronous operation.
      *
      * @param request - GetOperationRequest
      *
@@ -2725,7 +2716,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Scales out a target node group.
+     * Scales out the target node group.
      *
      * @param request - IncreaseNodesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2804,7 +2795,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Scales out a target node group.
+     * Scales out the target node group.
      *
      * @param request - IncreaseNodesRequest
      *
@@ -2891,7 +2882,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Lists API templates.
+     * Queries API templates.
      *
      * @param request - ListApiTemplatesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2958,7 +2949,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Lists API templates.
+     * Queries API templates.
      *
      * @param request - ListApiTemplatesRequest
      *
@@ -2976,7 +2967,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of the application.
+     * Queries the application configuration items of a specified cluster.
      *
      * @remarks
      * Queries application configurations.
@@ -3054,7 +3045,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of the application.
+     * Queries the application configuration items of a specified cluster.
      *
      * @remarks
      * Queries application configurations.
@@ -3075,7 +3066,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries a list of applications.
+     * Queries the list of applications.
      *
      * @param request - ListApplicationsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3130,7 +3121,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries a list of applications.
+     * Queries the list of applications.
      *
      * @param request - ListApplicationsRequest
      *
@@ -3148,7 +3139,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Lists Auto Scaling activities.
+     * Queries auto scaling activities.
      *
      * @param request - ListAutoScalingActivitiesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3231,7 +3222,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Lists Auto Scaling activities.
+     * Queries auto scaling activities.
      *
      * @param request - ListAutoScalingActivitiesRequest
      *
@@ -3249,7 +3240,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Lists EMR clusters.
+     * Queries EMR clusters.
      *
      * @param request - ListClustersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3324,7 +3315,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Lists EMR clusters.
+     * Queries EMR clusters.
      *
      * @param request - ListClustersRequest
      *
@@ -3435,7 +3426,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of components.
+     * Queries the list of components.
      *
      * @param request - ListComponentsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3498,7 +3489,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of components.
+     * Queries the list of components.
      *
      * @param request - ListComponentsRequest
      *
@@ -3516,7 +3507,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.
+     * Retrieves the analysis results of batch tasks from EMR Doctor.
      *
      * @remarks
      * list all doctor analysis apps
@@ -3598,7 +3589,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.
+     * Retrieves the analysis results of batch tasks from EMR Doctor.
      *
      * @remarks
      * list all doctor analysis apps
@@ -3619,7 +3610,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.
+     * Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.
      *
      * @remarks
      * list Doctor analysis result of cluster engine queue view
@@ -3689,7 +3680,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.
+     * Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.
      *
      * @remarks
      * list Doctor analysis result of cluster engine queue view
@@ -3710,7 +3701,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the information about multiple HBase RegionServers at a time.
+     * Retrieves HBase RegionServer information in batches.
      *
      * @remarks
      * list Doctor HBaseRegionServers
@@ -3780,7 +3771,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the information about multiple HBase RegionServers at a time.
+     * Retrieves HBase RegionServer information in batches.
      *
      * @remarks
      * list Doctor HBaseRegionServers
@@ -3801,7 +3792,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the information about multiple HBase tables at a time.
+     * Retrieves information about multiple HBase tables.
      *
      * @remarks
      * list Doctor HBaseTables
@@ -3871,7 +3862,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the information about multiple HBase tables at a time.
+     * Retrieves information about multiple HBase tables.
      *
      * @remarks
      * list Doctor HBaseTables
@@ -4074,7 +4065,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the analysis results of multiple Hive databases at a time.
+     * Retrieves the dimension analysis results of Hive databases in batches.
      *
      * @remarks
      * list Doctor Hive Databases
@@ -4144,7 +4135,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the analysis results of multiple Hive databases at a time.
+     * Retrieves the dimension analysis results of Hive databases in batches.
      *
      * @remarks
      * list Doctor Hive Databases
@@ -4165,7 +4156,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.
+     * Retrieves Hive table analysis results in batches by using EMR Doctor.
      *
      * @remarks
      * list Doctor Hive Tables
@@ -4235,7 +4226,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.
+     * Retrieves Hive table analysis results in batches by using EMR Doctor.
      *
      * @remarks
      * list Doctor Hive Tables
@@ -4256,7 +4247,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+     * Retrieves the basic execution information of multiple tasks by using EMR Doctor.
      *
      * @remarks
      * list realtime jobs by yarn
@@ -4342,7 +4333,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+     * Retrieves the basic execution information of multiple tasks by using EMR Doctor.
      *
      * @remarks
      * list realtime jobs by yarn
@@ -4363,7 +4354,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+     * Retrieves the basic execution summary of tasks in batches by using EMR Doctor.
      *
      * @remarks
      * list stats groupBy jobs by yarn
@@ -4437,7 +4428,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+     * Retrieves the basic execution summary of tasks in batches by using EMR Doctor.
      *
      * @remarks
      * list stats groupBy jobs by yarn
@@ -4458,7 +4449,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.
+     * Retrieves the overall analysis reports of EMR Doctor in batches.
      *
      * @remarks
      * list all reports analysis by emr doctor
@@ -4512,7 +4503,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.
+     * Retrieves the overall analysis reports of EMR Doctor in batches.
      *
      * @remarks
      * list all reports analysis by emr doctor
@@ -4719,7 +4710,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries the node list of an EMR cluster.
+     * Queries the nodes in an EMR cluster.
      *
      * @param request - ListNodesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4798,7 +4789,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries the node list of an EMR cluster.
+     * Queries the nodes in an EMR cluster.
      *
      * @param request - ListNodesRequest
      *
@@ -4813,6 +4804,119 @@ class Emr extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listNodesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the operations of a specified cluster.
+     *
+     * @param request - ListOperationsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListOperationsResponse
+     *
+     * @param ListOperationsRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return ListOperationsResponse
+     */
+    public function listOperationsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clusterId) {
+            @$query['ClusterId'] = $request->clusterId;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->operateUserId) {
+            @$query['OperateUserId'] = $request->operateUserId;
+        }
+
+        if (null !== $request->operationIds) {
+            @$query['OperationIds'] = $request->operationIds;
+        }
+
+        if (null !== $request->operationState) {
+            @$query['OperationState'] = $request->operationState;
+        }
+
+        if (null !== $request->operationStates) {
+            @$query['OperationStates'] = $request->operationStates;
+        }
+
+        if (null !== $request->operationType) {
+            @$query['OperationType'] = $request->operationType;
+        }
+
+        if (null !== $request->parentActivityId) {
+            @$query['ParentActivityId'] = $request->parentActivityId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->statusSummary) {
+            @$query['StatusSummary'] = $request->statusSummary;
+        }
+
+        if (null !== $request->tags) {
+            @$query['Tags'] = $request->tags;
+        }
+
+        if (null !== $request->targetResourceType) {
+            @$query['TargetResourceType'] = $request->targetResourceType;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListOperations',
+            'version' => '2021-03-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListOperationsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the operations of a specified cluster.
+     *
+     * @param request - ListOperationsRequest
+     *
+     * @returns ListOperationsResponse
+     *
+     * @param ListOperationsRequest $request
+     *
+     * @return ListOperationsResponse
+     */
+    public function listOperations($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listOperationsWithOptions($request, $runtime);
     }
 
     /**
@@ -4887,7 +4991,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries the bootstrap or normal scripts of an EMR cluster.
+     * Queries the bootstrap or common scripts of an EMR cluster.
      *
      * @param request - ListScriptsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4954,7 +5058,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries the bootstrap or normal scripts of an EMR cluster.
+     * Queries the bootstrap or common scripts of an EMR cluster.
      *
      * @param request - ListScriptsRequest
      *
@@ -5049,10 +5153,10 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries a user.
+     * Queries users.
      *
      * @remarks
-     * Queries a user.
+     * Queries users.
      *
      * @param request - ListUsersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5111,10 +5215,10 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Queries a user.
+     * Queries users.
      *
      * @remarks
-     * Queries a user.
+     * Queries users.
      *
      * @param request - ListUsersRequest
      *
@@ -5211,6 +5315,8 @@ class Emr extends OpenApiClient
     }
 
     /**
+     * Configures a managed elastic scaling policy.
+     *
      * @param request - PutManagedScalingPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -5256,6 +5362,8 @@ class Emr extends OpenApiClient
     }
 
     /**
+     * Configures a managed elastic scaling policy.
+     *
      * @param request - PutManagedScalingPolicyRequest
      *
      * @returns PutManagedScalingPolicyResponse
@@ -5498,7 +5606,7 @@ class Emr extends OpenApiClient
      * Creates a pay-as-you-go or subscription cluster.
      *
      * @remarks
-     * RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.
+     * RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.
      *
      * @param tmpReq - RunClusterRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5648,7 +5756,7 @@ class Emr extends OpenApiClient
      * Creates a pay-as-you-go or subscription cluster.
      *
      * @remarks
-     * RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.
+     * RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.
      *
      * @param request - RunClusterRequest
      *
@@ -5891,7 +5999,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Updates the configurations of an application.
+     * Updates the application configuration.
      *
      * @param request - UpdateApplicationConfigsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5971,7 +6079,7 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Updates the configurations of an application.
+     * Updates the application configuration.
      *
      * @param request - UpdateApplicationConfigsRequest
      *
@@ -6062,10 +6170,10 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.
+     * Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.
      *
      * @remarks
-     * Before you call this operation, make sure you understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre) of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.
+     * Make sure that you are familiar with the billing methods and [pricing](https://help.aliyun.com/document_detail/447478.html) of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.
      *
      * @param request - UpdateClusterAutoRenewRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6128,10 +6236,10 @@ class Emr extends OpenApiClient
     }
 
     /**
-     * Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.
+     * Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.
      *
      * @remarks
-     * Before you call this operation, make sure you understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre) of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.
+     * Make sure that you are familiar with the billing methods and [pricing](https://help.aliyun.com/document_detail/447478.html) of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.
      *
      * @param request - UpdateClusterAutoRenewRequest
      *
