@@ -38,6 +38,11 @@ class ModifyDefenseResourceXffRequest extends Model
     /**
      * @var string
      */
+    public $description;
+
+    /**
+     * @var string
+     */
     public $instanceId;
 
     /**
@@ -70,6 +75,7 @@ class ModifyDefenseResourceXffRequest extends Model
         'acwV3SecureStatus' => 'AcwV3SecureStatus',
         'cookieConfig' => 'CookieConfig',
         'customHeaders' => 'CustomHeaders',
+        'description' => 'Description',
         'instanceId' => 'InstanceId',
         'regionId' => 'RegionId',
         'resource' => 'Resource',
@@ -120,6 +126,10 @@ class ModifyDefenseResourceXffRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->description) {
+            $res['Description'] = $this->description;
         }
 
         if (null !== $this->instanceId) {
@@ -189,6 +199,10 @@ class ModifyDefenseResourceXffRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['Description'])) {
+            $model->description = $map['Description'];
         }
 
         if (isset($map['InstanceId'])) {

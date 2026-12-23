@@ -1148,6 +1148,10 @@ class Wafopenapi extends OpenApiClient
         }
 
         $query = [];
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
         if (null !== $request->instanceId) {
             @$query['InstanceId'] = $request->instanceId;
         }
@@ -1324,6 +1328,10 @@ class Wafopenapi extends OpenApiClient
 
         if (null !== $request->detail) {
             @$query['Detail'] = $request->detail;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->instanceId) {
@@ -1725,6 +1733,10 @@ class Wafopenapi extends OpenApiClient
 
         if (null !== $request->domain) {
             @$query['Domain'] = $request->domain;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->instanceId) {
@@ -2825,6 +2837,10 @@ class Wafopenapi extends OpenApiClient
             @$query['CloudResourceId'] = $request->cloudResourceId;
         }
 
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
         if (null !== $request->instanceId) {
             @$query['InstanceId'] = $request->instanceId;
         }
@@ -2975,6 +2991,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
         if (null !== $request->instanceId) {
             @$query['InstanceId'] = $request->instanceId;
         }
@@ -3358,6 +3378,10 @@ class Wafopenapi extends OpenApiClient
 
         if (null !== $request->domainId) {
             @$query['DomainId'] = $request->domainId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->instanceId) {
@@ -17746,6 +17770,10 @@ class Wafopenapi extends OpenApiClient
             @$query['CloudResourceId'] = $request->cloudResourceId;
         }
 
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
         if (null !== $request->instanceId) {
             @$query['InstanceId'] = $request->instanceId;
         }
@@ -18166,6 +18194,10 @@ class Wafopenapi extends OpenApiClient
 
         if (null !== $request->customHeaders) {
             @$query['CustomHeaders'] = $request->customHeaders;
+        }
+
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
         }
 
         if (null !== $request->instanceId) {
@@ -18774,6 +18806,10 @@ class Wafopenapi extends OpenApiClient
 
         if (null !== $request->domainId) {
             @$query['DomainId'] = $request->domainId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
         }
 
         if (null !== $request->instanceId) {
@@ -20021,7 +20057,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Modifies the log delivery status of a protected object in Web Application Firewall (WAF).
+     * Modifies the external log delivery status of a protected object.
      *
      * @param request - ModifyResourceLogDeliveryStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20080,7 +20116,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Modifies the log delivery status of a protected object in Web Application Firewall (WAF).
+     * Modifies the external log delivery status of a protected object.
      *
      * @param request - ModifyResourceLogDeliveryStatusRequest
      *

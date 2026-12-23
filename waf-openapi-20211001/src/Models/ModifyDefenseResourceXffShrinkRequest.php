@@ -37,6 +37,11 @@ class ModifyDefenseResourceXffShrinkRequest extends Model
     /**
      * @var string
      */
+    public $description;
+
+    /**
+     * @var string
+     */
     public $instanceId;
 
     /**
@@ -69,6 +74,7 @@ class ModifyDefenseResourceXffShrinkRequest extends Model
         'acwV3SecureStatus' => 'AcwV3SecureStatus',
         'cookieConfigShrink' => 'CookieConfig',
         'customHeaders' => 'CustomHeaders',
+        'description' => 'Description',
         'instanceId' => 'InstanceId',
         'regionId' => 'RegionId',
         'resource' => 'Resource',
@@ -116,6 +122,10 @@ class ModifyDefenseResourceXffShrinkRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->description) {
+            $res['Description'] = $this->description;
         }
 
         if (null !== $this->instanceId) {
@@ -185,6 +195,10 @@ class ModifyDefenseResourceXffShrinkRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['Description'])) {
+            $model->description = $map['Description'];
         }
 
         if (isset($map['InstanceId'])) {

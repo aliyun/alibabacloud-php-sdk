@@ -16,6 +16,11 @@ class ModifyCloudResourceRequest extends Model
     public $cloudResourceId;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $instanceId;
@@ -41,6 +46,7 @@ class ModifyCloudResourceRequest extends Model
     public $resourceManagerResourceGroupId;
     protected $_name = [
         'cloudResourceId' => 'CloudResourceId',
+        'dryRun' => 'DryRun',
         'instanceId' => 'InstanceId',
         'listen' => 'Listen',
         'redirect' => 'Redirect',
@@ -64,6 +70,10 @@ class ModifyCloudResourceRequest extends Model
         $res = [];
         if (null !== $this->cloudResourceId) {
             $res['CloudResourceId'] = $this->cloudResourceId;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->instanceId) {
@@ -99,6 +109,10 @@ class ModifyCloudResourceRequest extends Model
         $model = new self();
         if (isset($map['CloudResourceId'])) {
             $model->cloudResourceId = $map['CloudResourceId'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['InstanceId'])) {

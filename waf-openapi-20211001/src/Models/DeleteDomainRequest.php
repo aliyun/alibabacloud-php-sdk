@@ -24,6 +24,11 @@ class DeleteDomainRequest extends Model
     public $domainId;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $instanceId;
@@ -36,6 +41,7 @@ class DeleteDomainRequest extends Model
         'accessType' => 'AccessType',
         'domain' => 'Domain',
         'domainId' => 'DomainId',
+        'dryRun' => 'DryRun',
         'instanceId' => 'InstanceId',
         'regionId' => 'RegionId',
     ];
@@ -58,6 +64,10 @@ class DeleteDomainRequest extends Model
 
         if (null !== $this->domainId) {
             $res['DomainId'] = $this->domainId;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->instanceId) {
@@ -89,6 +99,10 @@ class DeleteDomainRequest extends Model
 
         if (isset($map['DomainId'])) {
             $model->domainId = $map['DomainId'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['InstanceId'])) {

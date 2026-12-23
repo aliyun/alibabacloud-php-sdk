@@ -14,6 +14,11 @@ class DeleteCloudResourceRequest extends Model
     public $cloudResourceId;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $instanceId;
@@ -44,6 +49,7 @@ class DeleteCloudResourceRequest extends Model
     public $resourceProduct;
     protected $_name = [
         'cloudResourceId' => 'CloudResourceId',
+        'dryRun' => 'DryRun',
         'instanceId' => 'InstanceId',
         'port' => 'Port',
         'regionId' => 'RegionId',
@@ -62,6 +68,10 @@ class DeleteCloudResourceRequest extends Model
         $res = [];
         if (null !== $this->cloudResourceId) {
             $res['CloudResourceId'] = $this->cloudResourceId;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->instanceId) {
@@ -101,6 +111,10 @@ class DeleteCloudResourceRequest extends Model
         $model = new self();
         if (isset($map['CloudResourceId'])) {
             $model->cloudResourceId = $map['CloudResourceId'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['InstanceId'])) {

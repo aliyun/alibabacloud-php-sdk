@@ -25,6 +25,11 @@ class CreateDefenseResourceRequest extends Model
     public $detail;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $instanceId;
@@ -82,6 +87,7 @@ class CreateDefenseResourceRequest extends Model
         'customHeaders' => 'CustomHeaders',
         'description' => 'Description',
         'detail' => 'Detail',
+        'dryRun' => 'DryRun',
         'instanceId' => 'InstanceId',
         'ownerUserId' => 'OwnerUserId',
         'pattern' => 'Pattern',
@@ -126,6 +132,10 @@ class CreateDefenseResourceRequest extends Model
 
         if (null !== $this->detail) {
             $res['Detail'] = $this->detail;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->instanceId) {
@@ -207,6 +217,10 @@ class CreateDefenseResourceRequest extends Model
 
         if (isset($map['Detail'])) {
             $model->detail = $map['Detail'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['InstanceId'])) {

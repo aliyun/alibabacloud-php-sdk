@@ -20,6 +20,11 @@ class CreateDomainShrinkRequest extends Model
     public $domain;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $instanceId;
@@ -51,6 +56,7 @@ class CreateDomainShrinkRequest extends Model
     protected $_name = [
         'accessType' => 'AccessType',
         'domain' => 'Domain',
+        'dryRun' => 'DryRun',
         'instanceId' => 'InstanceId',
         'listenShrink' => 'Listen',
         'redirectShrink' => 'Redirect',
@@ -76,6 +82,10 @@ class CreateDomainShrinkRequest extends Model
 
         if (null !== $this->domain) {
             $res['Domain'] = $this->domain;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->instanceId) {
@@ -126,6 +136,10 @@ class CreateDomainShrinkRequest extends Model
 
         if (isset($map['Domain'])) {
             $model->domain = $map['Domain'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['InstanceId'])) {
