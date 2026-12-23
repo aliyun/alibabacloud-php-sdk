@@ -34,6 +34,11 @@ class CreateFileProtectRuleRequest extends Model
     public $procPaths;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleAction;
@@ -58,6 +63,7 @@ class CreateFileProtectRuleRequest extends Model
         'filePaths' => 'FilePaths',
         'platform' => 'Platform',
         'procPaths' => 'ProcPaths',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleAction' => 'RuleAction',
         'ruleName' => 'RuleName',
         'status' => 'Status',
@@ -120,6 +126,10 @@ class CreateFileProtectRuleRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleAction) {
@@ -188,6 +198,10 @@ class CreateFileProtectRuleRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleAction'])) {

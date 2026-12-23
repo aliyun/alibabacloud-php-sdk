@@ -19,6 +19,11 @@ class DeleteBackupPolicyMachineRequest extends Model
     public $policyVersion;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuid;
@@ -30,6 +35,7 @@ class DeleteBackupPolicyMachineRequest extends Model
     protected $_name = [
         'policyId' => 'PolicyId',
         'policyVersion' => 'PolicyVersion',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuid' => 'Uuid',
         'uuidList' => 'UuidList',
     ];
@@ -51,6 +57,10 @@ class DeleteBackupPolicyMachineRequest extends Model
 
         if (null !== $this->policyVersion) {
             $res['PolicyVersion'] = $this->policyVersion;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuid) {
@@ -85,6 +95,10 @@ class DeleteBackupPolicyMachineRequest extends Model
 
         if (isset($map['PolicyVersion'])) {
             $model->policyVersion = $map['PolicyVersion'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Uuid'])) {

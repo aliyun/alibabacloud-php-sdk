@@ -31,6 +31,11 @@ class CreateBinarySecurityPolicyRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $resourceOwnerId;
 
     /**
@@ -47,6 +52,7 @@ class CreateBinarySecurityPolicyRequest extends Model
         'name' => 'Name',
         'policy' => 'Policy',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'resourceOwnerId' => 'ResourceOwnerId',
         'sourceIp' => 'SourceIp',
         'status' => 'Status',
@@ -74,6 +80,10 @@ class CreateBinarySecurityPolicyRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->resourceOwnerId) {
@@ -113,6 +123,10 @@ class CreateBinarySecurityPolicyRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ResourceOwnerId'])) {

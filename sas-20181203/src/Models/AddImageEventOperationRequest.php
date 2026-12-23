@@ -39,6 +39,11 @@ class AddImageEventOperationRequest extends Model
     public $operationCode;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $scenarios;
@@ -54,6 +59,7 @@ class AddImageEventOperationRequest extends Model
         'eventType' => 'EventType',
         'note' => 'Note',
         'operationCode' => 'OperationCode',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scenarios' => 'Scenarios',
         'source' => 'Source',
     ];
@@ -88,6 +94,10 @@ class AddImageEventOperationRequest extends Model
 
         if (null !== $this->operationCode) {
             $res['OperationCode'] = $this->operationCode;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scenarios) {
@@ -131,6 +141,10 @@ class AddImageEventOperationRequest extends Model
 
         if (isset($map['OperationCode'])) {
             $model->operationCode = $map['OperationCode'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Scenarios'])) {

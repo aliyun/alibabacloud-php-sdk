@@ -39,6 +39,11 @@ class AddInstallCodeRequest extends Model
     public $proxyCluster;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $vendorName;
@@ -49,6 +54,7 @@ class AddInstallCodeRequest extends Model
         'os' => 'Os',
         'privateLinkId' => 'PrivateLinkId',
         'proxyCluster' => 'ProxyCluster',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'vendorName' => 'VendorName',
     ];
 
@@ -82,6 +88,10 @@ class AddInstallCodeRequest extends Model
 
         if (null !== $this->proxyCluster) {
             $res['ProxyCluster'] = $this->proxyCluster;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->vendorName) {
@@ -121,6 +131,10 @@ class AddInstallCodeRequest extends Model
 
         if (isset($map['ProxyCluster'])) {
             $model->proxyCluster = $map['ProxyCluster'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['VendorName'])) {

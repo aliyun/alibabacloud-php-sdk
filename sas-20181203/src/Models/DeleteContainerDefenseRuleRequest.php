@@ -9,10 +9,16 @@ use AlibabaCloud\Dara\Model;
 class DeleteContainerDefenseRuleRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var int[]
      */
     public $ruleIds;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleIds' => 'RuleIds',
     ];
 
@@ -27,6 +33,10 @@ class DeleteContainerDefenseRuleRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->ruleIds) {
             if (\is_array($this->ruleIds)) {
                 $res['RuleIds'] = [];
@@ -49,6 +59,10 @@ class DeleteContainerDefenseRuleRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['RuleIds'])) {
             if (!empty($map['RuleIds'])) {
                 $model->ruleIds = [];

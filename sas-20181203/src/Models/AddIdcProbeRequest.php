@@ -39,6 +39,11 @@ class AddIdcProbeRequest extends Model
     public $periodUnit;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuids;
@@ -54,6 +59,7 @@ class AddIdcProbeRequest extends Model
         'ipSegments' => 'IpSegments',
         'linuxPort' => 'LinuxPort',
         'periodUnit' => 'PeriodUnit',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuids' => 'Uuids',
         'winPort' => 'WinPort',
     ];
@@ -88,6 +94,10 @@ class AddIdcProbeRequest extends Model
 
         if (null !== $this->periodUnit) {
             $res['PeriodUnit'] = $this->periodUnit;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuids) {
@@ -131,6 +141,10 @@ class AddIdcProbeRequest extends Model
 
         if (isset($map['PeriodUnit'])) {
             $model->periodUnit = $map['PeriodUnit'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Uuids'])) {

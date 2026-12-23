@@ -52,6 +52,11 @@ class CreateOpaStrategyNewShrinkRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $ruleAction;
 
     /**
@@ -92,6 +97,7 @@ class CreateOpaStrategyNewShrinkRequest extends Model
         'label' => 'Label',
         'maliciousImage' => 'MaliciousImage',
         'registryScopeShrink' => 'RegistryScope',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleAction' => 'RuleAction',
         'scopes' => 'Scopes',
         'strategyId' => 'StrategyId',
@@ -165,6 +171,10 @@ class CreateOpaStrategyNewShrinkRequest extends Model
 
         if (null !== $this->registryScopeShrink) {
             $res['RegistryScope'] = $this->registryScopeShrink;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleAction) {
@@ -264,6 +274,10 @@ class CreateOpaStrategyNewShrinkRequest extends Model
 
         if (isset($map['RegistryScope'])) {
             $model->registryScopeShrink = $map['RegistryScope'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleAction'])) {

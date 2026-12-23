@@ -13,8 +13,14 @@ class BatchCreateMaliciousNoteRequest extends Model
      * @var imageMaliciousFileList[]
      */
     public $imageMaliciousFileList;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'imageMaliciousFileList' => 'ImageMaliciousFileList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -39,6 +45,10 @@ class BatchCreateMaliciousNoteRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -59,6 +69,10 @@ class BatchCreateMaliciousNoteRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

@@ -19,6 +19,11 @@ class AddImageVulWhiteListRequest extends Model
     public $reason;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -40,6 +45,7 @@ class AddImageVulWhiteListRequest extends Model
     protected $_name = [
         'lang' => 'Lang',
         'reason' => 'Reason',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
         'target' => 'Target',
         'type' => 'Type',
@@ -60,6 +66,10 @@ class AddImageVulWhiteListRequest extends Model
 
         if (null !== $this->reason) {
             $res['Reason'] = $this->reason;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -95,6 +105,10 @@ class AddImageVulWhiteListRequest extends Model
 
         if (isset($map['Reason'])) {
             $model->reason = $map['Reason'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

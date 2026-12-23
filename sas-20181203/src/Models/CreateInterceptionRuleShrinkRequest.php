@@ -34,6 +34,11 @@ class CreateInterceptionRuleShrinkRequest extends Model
     public $orderIndex;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleName;
@@ -58,6 +63,7 @@ class CreateInterceptionRuleShrinkRequest extends Model
         'dstTargetListShrink' => 'DstTargetList',
         'interceptType' => 'InterceptType',
         'orderIndex' => 'OrderIndex',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleName' => 'RuleName',
         'ruleSwitch' => 'RuleSwitch',
         'ruleType' => 'RuleType',
@@ -90,6 +96,10 @@ class CreateInterceptionRuleShrinkRequest extends Model
 
         if (null !== $this->orderIndex) {
             $res['OrderIndex'] = $this->orderIndex;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleName) {
@@ -137,6 +147,10 @@ class CreateInterceptionRuleShrinkRequest extends Model
 
         if (isset($map['OrderIndex'])) {
             $model->orderIndex = $map['OrderIndex'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleName'])) {

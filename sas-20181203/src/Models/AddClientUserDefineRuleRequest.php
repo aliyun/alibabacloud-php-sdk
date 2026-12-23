@@ -94,6 +94,11 @@ class AddClientUserDefineRuleRequest extends Model
     public $registryKey;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $targetDefault;
@@ -120,6 +125,7 @@ class AddClientUserDefineRuleRequest extends Model
         'procPath' => 'ProcPath',
         'registryContent' => 'RegistryContent',
         'registryKey' => 'RegistryKey',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'targetDefault' => 'TargetDefault',
         'type' => 'Type',
     ];
@@ -198,6 +204,10 @@ class AddClientUserDefineRuleRequest extends Model
 
         if (null !== $this->registryKey) {
             $res['RegistryKey'] = $this->registryKey;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->targetDefault) {
@@ -285,6 +295,10 @@ class AddClientUserDefineRuleRequest extends Model
 
         if (isset($map['RegistryKey'])) {
             $model->registryKey = $map['RegistryKey'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TargetDefault'])) {

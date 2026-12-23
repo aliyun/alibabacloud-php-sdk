@@ -22,10 +22,16 @@ class CreateFileDetectUploadUrlRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $type;
     protected $_name = [
         'hashKeyContextList' => 'HashKeyContextList',
         'hashKeyList' => 'HashKeyList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'type' => 'Type',
     ];
 
@@ -65,6 +71,10 @@ class CreateFileDetectUploadUrlRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->type) {
             $res['Type'] = $this->type;
         }
@@ -100,6 +110,10 @@ class CreateFileDetectUploadUrlRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Type'])) {

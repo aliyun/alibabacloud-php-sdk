@@ -55,6 +55,11 @@ class CreateHoneypotProbeRequest extends Model
     public $proxyIp;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuid;
@@ -73,6 +78,7 @@ class CreateHoneypotProbeRequest extends Model
         'probeType' => 'ProbeType',
         'probeVersion' => 'ProbeVersion',
         'proxyIp' => 'ProxyIp',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuid' => 'Uuid',
         'vpcId' => 'VpcId',
     ];
@@ -129,6 +135,10 @@ class CreateHoneypotProbeRequest extends Model
 
         if (null !== $this->proxyIp) {
             $res['ProxyIp'] = $this->proxyIp;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuid) {
@@ -191,6 +201,10 @@ class CreateHoneypotProbeRequest extends Model
 
         if (isset($map['ProxyIp'])) {
             $model->proxyIp = $map['ProxyIp'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Uuid'])) {

@@ -14,6 +14,11 @@ class CreateRestoreJobRequest extends Model
     public $includes;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $snapshotHash;
@@ -49,6 +54,7 @@ class CreateRestoreJobRequest extends Model
     public $vaultId;
     protected $_name = [
         'includes' => 'Includes',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'snapshotHash' => 'SnapshotHash',
         'snapshotId' => 'SnapshotId',
         'snapshotVersion' => 'SnapshotVersion',
@@ -68,6 +74,10 @@ class CreateRestoreJobRequest extends Model
         $res = [];
         if (null !== $this->includes) {
             $res['Includes'] = $this->includes;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->snapshotHash) {
@@ -111,6 +121,10 @@ class CreateRestoreJobRequest extends Model
         $model = new self();
         if (isset($map['Includes'])) {
             $model->includes = $map['Includes'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SnapshotHash'])) {

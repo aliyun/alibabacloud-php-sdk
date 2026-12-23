@@ -17,9 +17,15 @@ class DeleteCloudVendorAccountAKRequest extends Model
      * @var string[]
      */
     public $authModules;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'authId' => 'AuthId',
         'authModules' => 'AuthModules',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -48,6 +54,10 @@ class DeleteCloudVendorAccountAKRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -72,6 +82,10 @@ class DeleteCloudVendorAccountAKRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

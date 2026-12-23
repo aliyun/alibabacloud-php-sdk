@@ -9,10 +9,16 @@ use AlibabaCloud\Dara\Model;
 class DeleteAutoTagRulesRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleIdList;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleIdList' => 'RuleIdList',
     ];
 
@@ -24,6 +30,10 @@ class DeleteAutoTagRulesRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->ruleIdList) {
             $res['RuleIdList'] = $this->ruleIdList;
         }
@@ -39,6 +49,10 @@ class DeleteAutoTagRulesRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['RuleIdList'])) {
             $model->ruleIdList = $map['RuleIdList'];
         }

@@ -34,6 +34,11 @@ class CreateUniRestorePlanRequest extends Model
     public $resetTime;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $restoreInfo;
@@ -48,6 +53,7 @@ class CreateUniRestorePlanRequest extends Model
         'policyId' => 'PolicyId',
         'resetScn' => 'ResetScn',
         'resetTime' => 'ResetTime',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'restoreInfo' => 'RestoreInfo',
         'timePoint' => 'TimePoint',
     ];
@@ -78,6 +84,10 @@ class CreateUniRestorePlanRequest extends Model
 
         if (null !== $this->resetTime) {
             $res['ResetTime'] = $this->resetTime;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->restoreInfo) {
@@ -117,6 +127,10 @@ class CreateUniRestorePlanRequest extends Model
 
         if (isset($map['ResetTime'])) {
             $model->resetTime = $map['ResetTime'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RestoreInfo'])) {

@@ -29,6 +29,11 @@ class CreateBackupPolicyShrinkRequest extends Model
     public $policyVersion;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $selectType;
@@ -47,6 +52,7 @@ class CreateBackupPolicyShrinkRequest extends Model
         'policyShrink' => 'Policy',
         'policyRegionId' => 'PolicyRegionId',
         'policyVersion' => 'PolicyVersion',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'selectType' => 'SelectType',
         'serverType' => 'ServerType',
         'uuidList' => 'UuidList',
@@ -77,6 +83,10 @@ class CreateBackupPolicyShrinkRequest extends Model
 
         if (null !== $this->policyVersion) {
             $res['PolicyVersion'] = $this->policyVersion;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->selectType) {
@@ -123,6 +133,10 @@ class CreateBackupPolicyShrinkRequest extends Model
 
         if (isset($map['PolicyVersion'])) {
             $model->policyVersion = $map['PolicyVersion'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SelectType'])) {

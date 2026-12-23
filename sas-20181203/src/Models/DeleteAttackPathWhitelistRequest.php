@@ -12,8 +12,14 @@ class DeleteAttackPathWhitelistRequest extends Model
      * @var string
      */
     public $attackPathWhitelistId;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'attackPathWhitelistId' => 'AttackPathWhitelistId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DeleteAttackPathWhitelistRequest extends Model
         $res = [];
         if (null !== $this->attackPathWhitelistId) {
             $res['AttackPathWhitelistId'] = $this->attackPathWhitelistId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DeleteAttackPathWhitelistRequest extends Model
         $model = new self();
         if (isset($map['AttackPathWhitelistId'])) {
             $model->attackPathWhitelistId = $map['AttackPathWhitelistId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

@@ -61,6 +61,11 @@ class AddPrivateRegistryRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $transPerHour;
 
     /**
@@ -83,6 +88,7 @@ class AddPrivateRegistryRequest extends Model
         'registryRegionId' => 'RegistryRegionId',
         'registryType' => 'RegistryType',
         'registryVersion' => 'RegistryVersion',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'transPerHour' => 'TransPerHour',
         'userName' => 'UserName',
         'vpcId' => 'VpcId',
@@ -134,6 +140,10 @@ class AddPrivateRegistryRequest extends Model
 
         if (null !== $this->registryVersion) {
             $res['RegistryVersion'] = $this->registryVersion;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->transPerHour) {
@@ -197,6 +207,10 @@ class AddPrivateRegistryRequest extends Model
 
         if (isset($map['RegistryVersion'])) {
             $model->registryVersion = $map['RegistryVersion'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TransPerHour'])) {

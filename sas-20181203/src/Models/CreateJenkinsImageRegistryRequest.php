@@ -64,6 +64,11 @@ class CreateJenkinsImageRegistryRequest extends Model
     public $registryVersion;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -99,6 +104,7 @@ class CreateJenkinsImageRegistryRequest extends Model
         'registryName' => 'RegistryName',
         'registryType' => 'RegistryType',
         'registryVersion' => 'RegistryVersion',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'transPerHour' => 'TransPerHour',
         'userName' => 'UserName',
@@ -156,6 +162,10 @@ class CreateJenkinsImageRegistryRequest extends Model
 
         if (null !== $this->registryVersion) {
             $res['RegistryVersion'] = $this->registryVersion;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -231,6 +241,10 @@ class CreateJenkinsImageRegistryRequest extends Model
 
         if (isset($map['RegistryVersion'])) {
             $model->registryVersion = $map['RegistryVersion'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

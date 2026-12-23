@@ -39,6 +39,11 @@ class CreateFileDetectRequest extends Model
     public $ossKey;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -54,6 +59,7 @@ class CreateFileDetectRequest extends Model
         'downloadUrl' => 'DownloadUrl',
         'hashKey' => 'HashKey',
         'ossKey' => 'OssKey',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'type' => 'Type',
     ];
@@ -88,6 +94,10 @@ class CreateFileDetectRequest extends Model
 
         if (null !== $this->ossKey) {
             $res['OssKey'] = $this->ossKey;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -131,6 +141,10 @@ class CreateFileDetectRequest extends Model
 
         if (isset($map['OssKey'])) {
             $model->ossKey = $map['OssKey'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

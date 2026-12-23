@@ -32,12 +32,18 @@ class CreateHoneypotRequest extends Model
      * @var string
      */
     public $nodeId;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'honeypotImageId' => 'HoneypotImageId',
         'honeypotImageName' => 'HoneypotImageName',
         'honeypotName' => 'HoneypotName',
         'meta' => 'Meta',
         'nodeId' => 'NodeId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -66,6 +72,10 @@ class CreateHoneypotRequest extends Model
 
         if (null !== $this->nodeId) {
             $res['NodeId'] = $this->nodeId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -97,6 +107,10 @@ class CreateHoneypotRequest extends Model
 
         if (isset($map['NodeId'])) {
             $model->nodeId = $map['NodeId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

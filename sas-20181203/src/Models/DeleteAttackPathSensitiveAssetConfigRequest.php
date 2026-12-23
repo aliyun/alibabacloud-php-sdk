@@ -12,8 +12,14 @@ class DeleteAttackPathSensitiveAssetConfigRequest extends Model
      * @var string
      */
     public $attackPathSensitiveAssetConfigId;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'attackPathSensitiveAssetConfigId' => 'AttackPathSensitiveAssetConfigId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DeleteAttackPathSensitiveAssetConfigRequest extends Model
         $res = [];
         if (null !== $this->attackPathSensitiveAssetConfigId) {
             $res['AttackPathSensitiveAssetConfigId'] = $this->attackPathSensitiveAssetConfigId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DeleteAttackPathSensitiveAssetConfigRequest extends Model
         $model = new self();
         if (isset($map['AttackPathSensitiveAssetConfigId'])) {
             $model->attackPathSensitiveAssetConfigId = $map['AttackPathSensitiveAssetConfigId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

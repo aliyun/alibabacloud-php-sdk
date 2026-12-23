@@ -25,6 +25,11 @@ class AddUnknownThreatDetectProcessRequest extends Model
     public $processList;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $uuidList;
@@ -32,6 +37,7 @@ class AddUnknownThreatDetectProcessRequest extends Model
         'eventIdList' => 'EventIdList',
         'handleRemark' => 'HandleRemark',
         'processList' => 'ProcessList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuidList' => 'UuidList',
     ];
 
@@ -76,6 +82,10 @@ class AddUnknownThreatDetectProcessRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuidList) {
@@ -124,6 +134,10 @@ class AddUnknownThreatDetectProcessRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UuidList'])) {

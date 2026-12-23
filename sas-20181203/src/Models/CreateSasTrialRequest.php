@@ -37,6 +37,11 @@ class CreateSasTrialRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $tryType;
 
     /**
@@ -49,6 +54,7 @@ class CreateSasTrialRequest extends Model
         'fromEcs' => 'FromEcs',
         'lang' => 'Lang',
         'requestForm' => 'RequestForm',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'tryType' => 'TryType',
         'tryVersion' => 'TryVersion',
     ];
@@ -82,6 +88,10 @@ class CreateSasTrialRequest extends Model
 
         if (null !== $this->requestForm) {
             $res['RequestForm'] = null !== $this->requestForm ? $this->requestForm->toArray($noStream) : $this->requestForm;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->tryType) {
@@ -121,6 +131,10 @@ class CreateSasTrialRequest extends Model
 
         if (isset($map['RequestForm'])) {
             $model->requestForm = requestForm::fromMap($map['RequestForm']);
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TryType'])) {

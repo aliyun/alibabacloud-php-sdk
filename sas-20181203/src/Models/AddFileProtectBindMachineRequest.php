@@ -22,10 +22,16 @@ class AddFileProtectBindMachineRequest extends Model
      * @var string[]
      */
     public $noneUuids;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'alertUuids' => 'AlertUuids',
         'blockUuids' => 'BlockUuids',
         'noneUuids' => 'NoneUuids',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -78,6 +84,10 @@ class AddFileProtectBindMachineRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -120,6 +130,10 @@ class AddFileProtectBindMachineRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

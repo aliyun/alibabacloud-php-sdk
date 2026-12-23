@@ -19,6 +19,11 @@ class CreateOrUpdateAutoTagRuleRequest extends Model
     public $expression;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleDesc;
@@ -45,6 +50,7 @@ class CreateOrUpdateAutoTagRuleRequest extends Model
     protected $_name = [
         'checkAll' => 'CheckAll',
         'expression' => 'Expression',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleDesc' => 'RuleDesc',
         'ruleId' => 'RuleId',
         'ruleName' => 'RuleName',
@@ -66,6 +72,10 @@ class CreateOrUpdateAutoTagRuleRequest extends Model
 
         if (null !== $this->expression) {
             $res['Expression'] = $this->expression;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleDesc) {
@@ -105,6 +115,10 @@ class CreateOrUpdateAutoTagRuleRequest extends Model
 
         if (isset($map['Expression'])) {
             $model->expression = $map['Expression'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleDesc'])) {

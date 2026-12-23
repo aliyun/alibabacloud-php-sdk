@@ -24,6 +24,11 @@ class AddPublishBatchRequest extends Model
     public $operationBase;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $upgradeVersion;
@@ -31,6 +36,7 @@ class AddPublishBatchRequest extends Model
         'batchName' => 'BatchName',
         'interval' => 'Interval',
         'operationBase' => 'OperationBase',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'upgradeVersion' => 'UpgradeVersion',
     ];
 
@@ -52,6 +58,10 @@ class AddPublishBatchRequest extends Model
 
         if (null !== $this->operationBase) {
             $res['OperationBase'] = $this->operationBase;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->upgradeVersion) {
@@ -79,6 +89,10 @@ class AddPublishBatchRequest extends Model
 
         if (isset($map['OperationBase'])) {
             $model->operationBase = $map['OperationBase'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UpgradeVersion'])) {

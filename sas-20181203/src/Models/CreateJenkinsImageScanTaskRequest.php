@@ -49,6 +49,11 @@ class CreateJenkinsImageScanTaskRequest extends Model
     public $repoName;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -76,6 +81,7 @@ class CreateJenkinsImageScanTaskRequest extends Model
         'jenkinsEnv' => 'JenkinsEnv',
         'namespace' => 'Namespace',
         'repoName' => 'RepoName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'tag' => 'Tag',
         'token' => 'Token',
@@ -120,6 +126,10 @@ class CreateJenkinsImageScanTaskRequest extends Model
 
         if (null !== $this->repoName) {
             $res['RepoName'] = $this->repoName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -179,6 +189,10 @@ class CreateJenkinsImageScanTaskRequest extends Model
 
         if (isset($map['RepoName'])) {
             $model->repoName = $map['RepoName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

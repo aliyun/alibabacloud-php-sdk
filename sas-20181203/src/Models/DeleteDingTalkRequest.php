@@ -12,8 +12,14 @@ class DeleteDingTalkRequest extends Model
      * @var string
      */
     public $ids;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'ids' => 'Ids',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DeleteDingTalkRequest extends Model
         $res = [];
         if (null !== $this->ids) {
             $res['Ids'] = $this->ids;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DeleteDingTalkRequest extends Model
         $model = new self();
         if (isset($map['Ids'])) {
             $model->ids = $map['Ids'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

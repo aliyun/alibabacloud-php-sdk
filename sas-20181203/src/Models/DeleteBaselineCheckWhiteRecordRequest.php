@@ -24,6 +24,11 @@ class DeleteBaselineCheckWhiteRecordRequest extends Model
     public $recordIds;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -31,6 +36,7 @@ class DeleteBaselineCheckWhiteRecordRequest extends Model
         'checkIds' => 'CheckIds',
         'lang' => 'Lang',
         'recordIds' => 'RecordIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
     ];
 
@@ -74,6 +80,10 @@ class DeleteBaselineCheckWhiteRecordRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->source) {
             $res['Source'] = $this->source;
         }
@@ -113,6 +123,10 @@ class DeleteBaselineCheckWhiteRecordRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

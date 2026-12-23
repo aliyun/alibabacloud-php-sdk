@@ -15,6 +15,11 @@ class CreateVulAutoRepairConfigRequest extends Model
     public $reason;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $type;
@@ -25,6 +30,7 @@ class CreateVulAutoRepairConfigRequest extends Model
     public $vulAutoRepairConfigList;
     protected $_name = [
         'reason' => 'Reason',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'type' => 'Type',
         'vulAutoRepairConfigList' => 'VulAutoRepairConfigList',
     ];
@@ -42,6 +48,10 @@ class CreateVulAutoRepairConfigRequest extends Model
         $res = [];
         if (null !== $this->reason) {
             $res['Reason'] = $this->reason;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->type) {
@@ -72,6 +82,10 @@ class CreateVulAutoRepairConfigRequest extends Model
         $model = new self();
         if (isset($map['Reason'])) {
             $model->reason = $map['Reason'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Type'])) {

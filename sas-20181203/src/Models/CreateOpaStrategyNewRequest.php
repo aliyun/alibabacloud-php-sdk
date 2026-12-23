@@ -54,6 +54,11 @@ class CreateOpaStrategyNewRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $ruleAction;
 
     /**
@@ -94,6 +99,7 @@ class CreateOpaStrategyNewRequest extends Model
         'label' => 'Label',
         'maliciousImage' => 'MaliciousImage',
         'registryScope' => 'RegistryScope',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleAction' => 'RuleAction',
         'scopes' => 'Scopes',
         'strategyId' => 'StrategyId',
@@ -173,6 +179,10 @@ class CreateOpaStrategyNewRequest extends Model
 
         if (null !== $this->registryScope) {
             $res['RegistryScope'] = null !== $this->registryScope ? $this->registryScope->toArray($noStream) : $this->registryScope;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleAction) {
@@ -272,6 +282,10 @@ class CreateOpaStrategyNewRequest extends Model
 
         if (isset($map['RegistryScope'])) {
             $model->registryScope = registryScope::fromMap($map['RegistryScope']);
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleAction'])) {

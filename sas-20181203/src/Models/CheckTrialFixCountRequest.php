@@ -14,6 +14,11 @@ class CheckTrialFixCountRequest extends Model
     public $info;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $type;
@@ -29,6 +34,7 @@ class CheckTrialFixCountRequest extends Model
     public $vulNames;
     protected $_name = [
         'info' => 'Info',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'type' => 'Type',
         'uuids' => 'Uuids',
         'vulNames' => 'VulNames',
@@ -50,6 +56,10 @@ class CheckTrialFixCountRequest extends Model
         $res = [];
         if (null !== $this->info) {
             $res['Info'] = $this->info;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->type) {
@@ -91,6 +101,10 @@ class CheckTrialFixCountRequest extends Model
         $model = new self();
         if (isset($map['Info'])) {
             $model->info = $map['Info'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Type'])) {

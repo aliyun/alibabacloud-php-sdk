@@ -20,12 +20,18 @@ class DeleteBackupSnapshotRequest extends Model
     public $backupSnapshotList;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var bool
      */
     public $retainLatestSnapshot;
     protected $_name = [
         'backupRegionIdList' => 'BackupRegionIdList',
         'backupSnapshotList' => 'BackupSnapshotList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'retainLatestSnapshot' => 'RetainLatestSnapshot',
     ];
 
@@ -65,6 +71,10 @@ class DeleteBackupSnapshotRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->retainLatestSnapshot) {
             $res['RetainLatestSnapshot'] = $this->retainLatestSnapshot;
         }
@@ -100,6 +110,10 @@ class DeleteBackupSnapshotRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RetainLatestSnapshot'])) {

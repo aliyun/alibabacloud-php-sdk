@@ -24,6 +24,11 @@ class CreateVirusScanOnceTaskRequest extends Model
     public $param;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $scanPath;
@@ -41,6 +46,7 @@ class CreateVirusScanOnceTaskRequest extends Model
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
         'param' => 'Param',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanPath' => 'ScanPath',
         'scanType' => 'ScanType',
         'selectionKey' => 'SelectionKey',
@@ -67,6 +73,10 @@ class CreateVirusScanOnceTaskRequest extends Model
 
         if (null !== $this->param) {
             $res['Param'] = $this->param;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanPath) {
@@ -109,6 +119,10 @@ class CreateVirusScanOnceTaskRequest extends Model
 
         if (isset($map['Param'])) {
             $model->param = $map['Param'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanPath'])) {

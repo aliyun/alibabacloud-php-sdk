@@ -12,8 +12,14 @@ class CreateMonitorAccountRequest extends Model
      * @var string
      */
     public $accountIds;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'accountIds' => 'AccountIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class CreateMonitorAccountRequest extends Model
         $res = [];
         if (null !== $this->accountIds) {
             $res['AccountIds'] = $this->accountIds;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class CreateMonitorAccountRequest extends Model
         $model = new self();
         if (isset($map['AccountIds'])) {
             $model->accountIds = $map['AccountIds'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

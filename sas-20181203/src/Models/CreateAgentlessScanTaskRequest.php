@@ -40,6 +40,11 @@ class CreateAgentlessScanTaskRequest extends Model
     public $releaseAfterScan;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $resourceRegionId;
@@ -70,6 +75,7 @@ class CreateAgentlessScanTaskRequest extends Model
         'from' => 'From',
         'regionId' => 'RegionId',
         'releaseAfterScan' => 'ReleaseAfterScan',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'resourceRegionId' => 'ResourceRegionId',
         'scanDataDisk' => 'ScanDataDisk',
         'targetType' => 'TargetType',
@@ -113,6 +119,10 @@ class CreateAgentlessScanTaskRequest extends Model
 
         if (null !== $this->releaseAfterScan) {
             $res['ReleaseAfterScan'] = $this->releaseAfterScan;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->resourceRegionId) {
@@ -182,6 +192,10 @@ class CreateAgentlessScanTaskRequest extends Model
 
         if (isset($map['ReleaseAfterScan'])) {
             $model->releaseAfterScan = $map['ReleaseAfterScan'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ResourceRegionId'])) {

@@ -34,6 +34,11 @@ class CreateInterceptionTargetRequest extends Model
     public $namespace;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $tagList;
@@ -53,6 +58,7 @@ class CreateInterceptionTargetRequest extends Model
         'clusterName' => 'ClusterName',
         'imageList' => 'ImageList',
         'namespace' => 'Namespace',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'tagList' => 'TagList',
         'targetName' => 'TargetName',
         'targetType' => 'TargetType',
@@ -97,6 +103,10 @@ class CreateInterceptionTargetRequest extends Model
 
         if (null !== $this->namespace) {
             $res['Namespace'] = $this->namespace;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->tagList) {
@@ -154,6 +164,10 @@ class CreateInterceptionTargetRequest extends Model
 
         if (isset($map['Namespace'])) {
             $model->namespace = $map['Namespace'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TagList'])) {

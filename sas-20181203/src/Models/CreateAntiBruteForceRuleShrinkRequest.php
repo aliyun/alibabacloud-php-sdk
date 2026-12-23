@@ -36,6 +36,11 @@ class CreateAntiBruteForceRuleShrinkRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $resourceOwnerId;
 
     /**
@@ -58,6 +63,7 @@ class CreateAntiBruteForceRuleShrinkRequest extends Model
         'forbiddenTime' => 'ForbiddenTime',
         'name' => 'Name',
         'protocolTypeShrink' => 'ProtocolType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'resourceOwnerId' => 'ResourceOwnerId',
         'sourceIp' => 'SourceIp',
         'span' => 'Span',
@@ -93,6 +99,10 @@ class CreateAntiBruteForceRuleShrinkRequest extends Model
 
         if (null !== $this->protocolTypeShrink) {
             $res['ProtocolType'] = $this->protocolTypeShrink;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->resourceOwnerId) {
@@ -147,6 +157,10 @@ class CreateAntiBruteForceRuleShrinkRequest extends Model
 
         if (isset($map['ProtocolType'])) {
             $model->protocolTypeShrink = $map['ProtocolType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ResourceOwnerId'])) {

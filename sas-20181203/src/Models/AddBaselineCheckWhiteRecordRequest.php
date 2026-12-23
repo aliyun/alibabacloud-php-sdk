@@ -24,6 +24,11 @@ class AddBaselineCheckWhiteRecordRequest extends Model
     public $reason;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -36,6 +41,7 @@ class AddBaselineCheckWhiteRecordRequest extends Model
         'checkId' => 'CheckId',
         'lang' => 'Lang',
         'reason' => 'Reason',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
         'targetType' => 'TargetType',
     ];
@@ -58,6 +64,10 @@ class AddBaselineCheckWhiteRecordRequest extends Model
 
         if (null !== $this->reason) {
             $res['Reason'] = $this->reason;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -89,6 +99,10 @@ class AddBaselineCheckWhiteRecordRequest extends Model
 
         if (isset($map['Reason'])) {
             $model->reason = $map['Reason'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

@@ -56,6 +56,11 @@ class CreateOssBucketScanTaskRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $scanMode;
 
     /**
@@ -72,6 +77,7 @@ class CreateOssBucketScanTaskRequest extends Model
         'keyPrefixList' => 'KeyPrefixList',
         'keySuffixList' => 'KeySuffixList',
         'lastModifiedStartTime' => 'LastModifiedStartTime',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanMode' => 'ScanMode',
         'source' => 'Source',
     ];
@@ -170,6 +176,10 @@ class CreateOssBucketScanTaskRequest extends Model
             $res['LastModifiedStartTime'] = $this->lastModifiedStartTime;
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->scanMode) {
             $res['ScanMode'] = $this->scanMode;
         }
@@ -258,6 +268,10 @@ class CreateOssBucketScanTaskRequest extends Model
 
         if (isset($map['LastModifiedStartTime'])) {
             $model->lastModifiedStartTime = $map['LastModifiedStartTime'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanMode'])) {

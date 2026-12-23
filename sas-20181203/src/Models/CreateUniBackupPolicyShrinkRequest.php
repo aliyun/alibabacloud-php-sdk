@@ -51,6 +51,11 @@ class CreateUniBackupPolicyShrinkRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $retention;
 
     /**
@@ -76,6 +81,7 @@ class CreateUniBackupPolicyShrinkRequest extends Model
         'incPlanShrink' => 'IncPlan',
         'instanceId' => 'InstanceId',
         'policyName' => 'PolicyName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'retention' => 'Retention',
         'speedLimiter' => 'SpeedLimiter',
         'uniRegionId' => 'UniRegionId',
@@ -120,6 +126,10 @@ class CreateUniBackupPolicyShrinkRequest extends Model
 
         if (null !== $this->policyName) {
             $res['PolicyName'] = $this->policyName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->retention) {
@@ -179,6 +189,10 @@ class CreateUniBackupPolicyShrinkRequest extends Model
 
         if (isset($map['PolicyName'])) {
             $model->policyName = $map['PolicyName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Retention'])) {

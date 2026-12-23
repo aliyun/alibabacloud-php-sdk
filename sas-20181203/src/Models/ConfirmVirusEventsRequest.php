@@ -22,10 +22,16 @@ class ConfirmVirusEventsRequest extends Model
      * @var string
      */
     public $operationRange;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'operationAll' => 'OperationAll',
         'operationCode' => 'OperationCode',
         'operationRange' => 'OperationRange',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -46,6 +52,10 @@ class ConfirmVirusEventsRequest extends Model
 
         if (null !== $this->operationRange) {
             $res['OperationRange'] = $this->operationRange;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -69,6 +79,10 @@ class ConfirmVirusEventsRequest extends Model
 
         if (isset($map['OperationRange'])) {
             $model->operationRange = $map['OperationRange'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

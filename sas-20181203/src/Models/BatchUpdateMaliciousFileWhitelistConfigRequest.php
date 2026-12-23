@@ -13,8 +13,14 @@ class BatchUpdateMaliciousFileWhitelistConfigRequest extends Model
      * @var configList[]
      */
     public $configList;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'configList' => 'ConfigList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -39,6 +45,10 @@ class BatchUpdateMaliciousFileWhitelistConfigRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -59,6 +69,10 @@ class BatchUpdateMaliciousFileWhitelistConfigRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

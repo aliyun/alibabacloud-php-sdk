@@ -34,6 +34,11 @@ class CreateOrUpdateDingTalkRequest extends Model
     public $intervalTime;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleActionName;
@@ -48,6 +53,7 @@ class CreateOrUpdateDingTalkRequest extends Model
         'groupIdList' => 'GroupIdList',
         'id' => 'Id',
         'intervalTime' => 'IntervalTime',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleActionName' => 'RuleActionName',
         'sendUrl' => 'SendUrl',
     ];
@@ -78,6 +84,10 @@ class CreateOrUpdateDingTalkRequest extends Model
 
         if (null !== $this->intervalTime) {
             $res['IntervalTime'] = $this->intervalTime;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleActionName) {
@@ -117,6 +127,10 @@ class CreateOrUpdateDingTalkRequest extends Model
 
         if (isset($map['IntervalTime'])) {
             $model->intervalTime = $map['IntervalTime'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleActionName'])) {

@@ -17,9 +17,15 @@ class AddProtectVpcListRequest extends Model
      * @var string
      */
     public $delVpcInstanceIdList;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'addVpcInstanceIdList' => 'AddVpcInstanceIdList',
         'delVpcInstanceIdList' => 'DelVpcInstanceIdList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class AddProtectVpcListRequest extends Model
 
         if (null !== $this->delVpcInstanceIdList) {
             $res['DelVpcInstanceIdList'] = $this->delVpcInstanceIdList;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class AddProtectVpcListRequest extends Model
 
         if (isset($map['DelVpcInstanceIdList'])) {
             $model->delVpcInstanceIdList = $map['DelVpcInstanceIdList'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

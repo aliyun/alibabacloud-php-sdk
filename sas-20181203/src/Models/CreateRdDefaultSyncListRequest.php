@@ -12,8 +12,14 @@ class CreateRdDefaultSyncListRequest extends Model
      * @var string
      */
     public $folderIds;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'folderIds' => 'FolderIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class CreateRdDefaultSyncListRequest extends Model
         $res = [];
         if (null !== $this->folderIds) {
             $res['FolderIds'] = $this->folderIds;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class CreateRdDefaultSyncListRequest extends Model
         $model = new self();
         if (isset($map['FolderIds'])) {
             $model->folderIds = $map['FolderIds'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

@@ -14,11 +14,17 @@ class BatchOperateCommonOverallConfigRequest extends Model
     public $config;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $typeList;
     protected $_name = [
         'config' => 'Config',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'typeList' => 'TypeList',
     ];
 
@@ -35,6 +41,10 @@ class BatchOperateCommonOverallConfigRequest extends Model
         $res = [];
         if (null !== $this->config) {
             $res['Config'] = $this->config;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->typeList) {
@@ -61,6 +71,10 @@ class BatchOperateCommonOverallConfigRequest extends Model
         $model = new self();
         if (isset($map['Config'])) {
             $model->config = $map['Config'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TypeList'])) {

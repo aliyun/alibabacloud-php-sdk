@@ -18,9 +18,15 @@ class CreateAttackPathSensitiveAssetConfigRequest extends Model
      * @var string
      */
     public $configType;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'attackPathAssetList' => 'AttackPathAssetList',
         'configType' => 'ConfigType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -49,6 +55,10 @@ class CreateAttackPathSensitiveAssetConfigRequest extends Model
             $res['ConfigType'] = $this->configType;
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -73,6 +83,10 @@ class CreateAttackPathSensitiveAssetConfigRequest extends Model
 
         if (isset($map['ConfigType'])) {
             $model->configType = $map['ConfigType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

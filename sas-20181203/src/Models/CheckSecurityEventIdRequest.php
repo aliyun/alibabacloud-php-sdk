@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class CheckSecurityEventIdRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $securityEventIds;
@@ -18,6 +23,7 @@ class CheckSecurityEventIdRequest extends Model
      */
     public $uuid;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'securityEventIds' => 'SecurityEventIds',
         'uuid' => 'Uuid',
     ];
@@ -33,6 +39,10 @@ class CheckSecurityEventIdRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->securityEventIds) {
             if (\is_array($this->securityEventIds)) {
                 $res['SecurityEventIds'] = [];
@@ -59,6 +69,10 @@ class CheckSecurityEventIdRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['SecurityEventIds'])) {
             if (!empty($map['SecurityEventIds'])) {
                 $model->securityEventIds = [];

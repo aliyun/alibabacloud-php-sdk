@@ -30,6 +30,11 @@ class CreateAttackPathWhitelistRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $whitelistName;
@@ -43,6 +48,7 @@ class CreateAttackPathWhitelistRequest extends Model
         'pathName' => 'PathName',
         'pathType' => 'PathType',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'whitelistName' => 'WhitelistName',
         'whitelistType' => 'WhitelistType',
     ];
@@ -79,6 +85,10 @@ class CreateAttackPathWhitelistRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->whitelistName) {
@@ -121,6 +131,10 @@ class CreateAttackPathWhitelistRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['WhitelistName'])) {

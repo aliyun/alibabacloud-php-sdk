@@ -36,6 +36,11 @@ class CreateSasTrialShrinkRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $tryType;
 
     /**
@@ -48,6 +53,7 @@ class CreateSasTrialShrinkRequest extends Model
         'fromEcs' => 'FromEcs',
         'lang' => 'Lang',
         'requestFormShrink' => 'RequestForm',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'tryType' => 'TryType',
         'tryVersion' => 'TryVersion',
     ];
@@ -78,6 +84,10 @@ class CreateSasTrialShrinkRequest extends Model
 
         if (null !== $this->requestFormShrink) {
             $res['RequestForm'] = $this->requestFormShrink;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->tryType) {
@@ -117,6 +127,10 @@ class CreateSasTrialShrinkRequest extends Model
 
         if (isset($map['RequestForm'])) {
             $model->requestFormShrink = $map['RequestForm'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TryType'])) {
