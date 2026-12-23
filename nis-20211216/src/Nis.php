@@ -5,6 +5,8 @@
 namespace AlibabaCloud\SDK\Nis\V20211216;
 
 use AlibabaCloud\Dara\Models\RuntimeOptions;
+use AlibabaCloud\SDK\Nis\V20211216\Models\AddNisTrafficAnalyzerDataMappingRequest;
+use AlibabaCloud\SDK\Nis\V20211216\Models\AddNisTrafficAnalyzerDataMappingResponse;
 use AlibabaCloud\SDK\Nis\V20211216\Models\CreateAndAnalyzeNetworkPathRequest;
 use AlibabaCloud\SDK\Nis\V20211216\Models\CreateAndAnalyzeNetworkPathResponse;
 use AlibabaCloud\SDK\Nis\V20211216\Models\CreateNetworkPathRequest;
@@ -61,6 +63,12 @@ use AlibabaCloud\SDK\Nis\V20211216\Models\ListNisInspectionTaskReportsRequest;
 use AlibabaCloud\SDK\Nis\V20211216\Models\ListNisInspectionTaskReportsResponse;
 use AlibabaCloud\SDK\Nis\V20211216\Models\ListNisInspectionTasksRequest;
 use AlibabaCloud\SDK\Nis\V20211216\Models\ListNisInspectionTasksResponse;
+use AlibabaCloud\SDK\Nis\V20211216\Models\ListNisTrafficAnalyzerDataMappingsRequest;
+use AlibabaCloud\SDK\Nis\V20211216\Models\ListNisTrafficAnalyzerDataMappingsResponse;
+use AlibabaCloud\SDK\Nis\V20211216\Models\ModifyNisTrafficAnalyzerDataMappingRequest;
+use AlibabaCloud\SDK\Nis\V20211216\Models\ModifyNisTrafficAnalyzerDataMappingResponse;
+use AlibabaCloud\SDK\Nis\V20211216\Models\RemoveNisTrafficAnalyzerDataMappingRequest;
+use AlibabaCloud\SDK\Nis\V20211216\Models\RemoveNisTrafficAnalyzerDataMappingResponse;
 use AlibabaCloud\SDK\Nis\V20211216\Models\SendNapalStreamMessageRequest;
 use AlibabaCloud\SDK\Nis\V20211216\Models\SendNapalStreamMessageResponse;
 use AlibabaCloud\SDK\Nis\V20211216\Models\SendNapalStreamMessageShrinkRequest;
@@ -116,6 +124,113 @@ class Nis extends OpenApiClient
         }
 
         return Utils::getEndpointRules($productId, $regionId, $endpointRule, $network, $suffix);
+    }
+
+    /**
+     * 将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。
+     *
+     * @remarks
+     * 调用本接口，将已有数据源关联到指定流量分析器。
+     * 调用前请确保：
+     * - 流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。
+     * - 数据源存在，类型、地域、版本和状态满足接入要求。
+     * - 数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。
+     * - 数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+     * 类型相关限制：
+     * - `TrFlowlog`：流日志版本需要不低于 3，分析器不能仅配置一元组分析。
+     * - `CbwpMetric`：分析器需要包含一元组分析配置。
+     * 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 `ListNisTrafficAnalyzerDataMappings` 核对映射。
+     * 如需预检查，将 `DryRun` 设置为 `true`。收到 `DryRunOperation` 表示预检查通过，本次未创建映射；实际创建时再提交 `DryRun=false` 的请求。若返回 `DuplicatedParam.DataSourceId`，请先查询已有映射，避免重复添加。
+     *
+     * @param request - AddNisTrafficAnalyzerDataMappingRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AddNisTrafficAnalyzerDataMappingResponse
+     *
+     * @param AddNisTrafficAnalyzerDataMappingRequest $request
+     * @param RuntimeOptions                          $runtime
+     *
+     * @return AddNisTrafficAnalyzerDataMappingResponse
+     */
+    public function addNisTrafficAnalyzerDataMappingWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dataSourceId) {
+            @$query['DataSourceId'] = $request->dataSourceId;
+        }
+
+        if (null !== $request->dataSourceOwnerId) {
+            @$query['DataSourceOwnerId'] = $request->dataSourceOwnerId;
+        }
+
+        if (null !== $request->dataSourceRegionId) {
+            @$query['DataSourceRegionId'] = $request->dataSourceRegionId;
+        }
+
+        if (null !== $request->dataSourceType) {
+            @$query['DataSourceType'] = $request->dataSourceType;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
+        if (null !== $request->mappingName) {
+            @$query['MappingName'] = $request->mappingName;
+        }
+
+        if (null !== $request->trafficAnalyzerId) {
+            @$query['TrafficAnalyzerId'] = $request->trafficAnalyzerId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'AddNisTrafficAnalyzerDataMapping',
+            'version' => '2021-12-16',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return AddNisTrafficAnalyzerDataMappingResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。
+     *
+     * @remarks
+     * 调用本接口，将已有数据源关联到指定流量分析器。
+     * 调用前请确保：
+     * - 流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。
+     * - 数据源存在，类型、地域、版本和状态满足接入要求。
+     * - 数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。
+     * - 数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+     * 类型相关限制：
+     * - `TrFlowlog`：流日志版本需要不低于 3，分析器不能仅配置一元组分析。
+     * - `CbwpMetric`：分析器需要包含一元组分析配置。
+     * 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 `ListNisTrafficAnalyzerDataMappings` 核对映射。
+     * 如需预检查，将 `DryRun` 设置为 `true`。收到 `DryRunOperation` 表示预检查通过，本次未创建映射；实际创建时再提交 `DryRun=false` 的请求。若返回 `DuplicatedParam.DataSourceId`，请先查询已有映射，避免重复添加。
+     *
+     * @param request - AddNisTrafficAnalyzerDataMappingRequest
+     *
+     * @returns AddNisTrafficAnalyzerDataMappingResponse
+     *
+     * @param AddNisTrafficAnalyzerDataMappingRequest $request
+     *
+     * @return AddNisTrafficAnalyzerDataMappingResponse
+     */
+    public function addNisTrafficAnalyzerDataMapping($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->addNisTrafficAnalyzerDataMappingWithOptions($request, $runtime);
     }
 
     /**
@@ -3198,6 +3313,253 @@ class Nis extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listNisInspectionTasksWithOptions($request, $runtime);
+    }
+
+    /**
+     * 查询数据源信息.
+     *
+     * @remarks
+     * 调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+     * `TrafficAnalyzerId` 和 `DataSourceId` 至少填写一个。即使指定了 `MappingId` 或 `MappingName`，也需要满足这一条件。
+     * 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+     * 按数据源 ID 查询时，如果该数据源没有映射，可能返回 `ResourceNotFound.DataSourceId`。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 `MappingId` 进一步筛选。
+     * 首次查询不传 `NextToken`。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。
+     *
+     * @param request - ListNisTrafficAnalyzerDataMappingsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListNisTrafficAnalyzerDataMappingsResponse
+     *
+     * @param ListNisTrafficAnalyzerDataMappingsRequest $request
+     * @param RuntimeOptions                            $runtime
+     *
+     * @return ListNisTrafficAnalyzerDataMappingsResponse
+     */
+    public function listNisTrafficAnalyzerDataMappingsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dataSourceId) {
+            @$query['DataSourceId'] = $request->dataSourceId;
+        }
+
+        if (null !== $request->dataSourceRegionId) {
+            @$query['DataSourceRegionId'] = $request->dataSourceRegionId;
+        }
+
+        if (null !== $request->dataSourceType) {
+            @$query['DataSourceType'] = $request->dataSourceType;
+        }
+
+        if (null !== $request->mappingId) {
+            @$query['MappingId'] = $request->mappingId;
+        }
+
+        if (null !== $request->mappingName) {
+            @$query['MappingName'] = $request->mappingName;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->status) {
+            @$query['Status'] = $request->status;
+        }
+
+        if (null !== $request->trafficAnalyzerId) {
+            @$query['TrafficAnalyzerId'] = $request->trafficAnalyzerId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListNisTrafficAnalyzerDataMappings',
+            'version' => '2021-12-16',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListNisTrafficAnalyzerDataMappingsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 查询数据源信息.
+     *
+     * @remarks
+     * 调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+     * `TrafficAnalyzerId` 和 `DataSourceId` 至少填写一个。即使指定了 `MappingId` 或 `MappingName`，也需要满足这一条件。
+     * 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+     * 按数据源 ID 查询时，如果该数据源没有映射，可能返回 `ResourceNotFound.DataSourceId`。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 `MappingId` 进一步筛选。
+     * 首次查询不传 `NextToken`。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。
+     *
+     * @param request - ListNisTrafficAnalyzerDataMappingsRequest
+     *
+     * @returns ListNisTrafficAnalyzerDataMappingsResponse
+     *
+     * @param ListNisTrafficAnalyzerDataMappingsRequest $request
+     *
+     * @return ListNisTrafficAnalyzerDataMappingsResponse
+     */
+    public function listNisTrafficAnalyzerDataMappings($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listNisTrafficAnalyzerDataMappingsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Modifies the name of an existing data source mapping.
+     *
+     * @remarks
+     * Modifies the name of an existing data source mapping.
+     * This operation does not change the analyzer, data source, or region associated with the mapping. If `MappingName` is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+     * After the modification, you can call `ListNisTrafficAnalyzerDataMappings` and specify the analyzer ID and mapping ID to verify the new name.
+     *
+     * @param request - ModifyNisTrafficAnalyzerDataMappingRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyNisTrafficAnalyzerDataMappingResponse
+     *
+     * @param ModifyNisTrafficAnalyzerDataMappingRequest $request
+     * @param RuntimeOptions                             $runtime
+     *
+     * @return ModifyNisTrafficAnalyzerDataMappingResponse
+     */
+    public function modifyNisTrafficAnalyzerDataMappingWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->mappingId) {
+            @$query['MappingId'] = $request->mappingId;
+        }
+
+        if (null !== $request->mappingName) {
+            @$query['MappingName'] = $request->mappingName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyNisTrafficAnalyzerDataMapping',
+            'version' => '2021-12-16',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyNisTrafficAnalyzerDataMappingResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the name of an existing data source mapping.
+     *
+     * @remarks
+     * Modifies the name of an existing data source mapping.
+     * This operation does not change the analyzer, data source, or region associated with the mapping. If `MappingName` is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+     * After the modification, you can call `ListNisTrafficAnalyzerDataMappings` and specify the analyzer ID and mapping ID to verify the new name.
+     *
+     * @param request - ModifyNisTrafficAnalyzerDataMappingRequest
+     *
+     * @returns ModifyNisTrafficAnalyzerDataMappingResponse
+     *
+     * @param ModifyNisTrafficAnalyzerDataMappingRequest $request
+     *
+     * @return ModifyNisTrafficAnalyzerDataMappingResponse
+     */
+    public function modifyNisTrafficAnalyzerDataMapping($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyNisTrafficAnalyzerDataMappingWithOptions($request, $runtime);
+    }
+
+    /**
+     * 解绑数据源信息.
+     *
+     * @remarks
+     * 调用本接口，移除数据源与流量分析器之间的映射。
+     * 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+     * 映射不存在或已被移除时，再次调用可能返回 `ResourceNotFound.MappingId`。如需确认映射是否已移除，可调用 `ListNisTrafficAnalyzerDataMappings`，传入原分析器 ID 和映射 ID，检查返回列表。
+     * 执行前可设置 `DryRun=true` 预检查。收到 `DryRunOperation` 表示预检查通过，本次未移除映射；实际移除时设置 `DryRun=false`。
+     *
+     * @param request - RemoveNisTrafficAnalyzerDataMappingRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RemoveNisTrafficAnalyzerDataMappingResponse
+     *
+     * @param RemoveNisTrafficAnalyzerDataMappingRequest $request
+     * @param RuntimeOptions                             $runtime
+     *
+     * @return RemoveNisTrafficAnalyzerDataMappingResponse
+     */
+    public function removeNisTrafficAnalyzerDataMappingWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
+        if (null !== $request->mappingId) {
+            @$query['MappingId'] = $request->mappingId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'RemoveNisTrafficAnalyzerDataMapping',
+            'version' => '2021-12-16',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return RemoveNisTrafficAnalyzerDataMappingResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 解绑数据源信息.
+     *
+     * @remarks
+     * 调用本接口，移除数据源与流量分析器之间的映射。
+     * 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+     * 映射不存在或已被移除时，再次调用可能返回 `ResourceNotFound.MappingId`。如需确认映射是否已移除，可调用 `ListNisTrafficAnalyzerDataMappings`，传入原分析器 ID 和映射 ID，检查返回列表。
+     * 执行前可设置 `DryRun=true` 预检查。收到 `DryRunOperation` 表示预检查通过，本次未移除映射；实际移除时设置 `DryRun=false`。
+     *
+     * @param request - RemoveNisTrafficAnalyzerDataMappingRequest
+     *
+     * @returns RemoveNisTrafficAnalyzerDataMappingResponse
+     *
+     * @param RemoveNisTrafficAnalyzerDataMappingRequest $request
+     *
+     * @return RemoveNisTrafficAnalyzerDataMappingResponse
+     */
+    public function removeNisTrafficAnalyzerDataMapping($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->removeNisTrafficAnalyzerDataMappingWithOptions($request, $runtime);
     }
 
     /**
