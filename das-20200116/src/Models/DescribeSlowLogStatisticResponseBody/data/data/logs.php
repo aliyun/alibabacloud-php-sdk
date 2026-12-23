@@ -17,6 +17,11 @@ class logs extends Model
     public $accountName;
 
     /**
+     * @var string
+     */
+    public $app;
+
+    /**
      * @var float
      */
     public $avgCPUTime;
@@ -517,6 +522,7 @@ class logs extends Model
     public $user;
     protected $_name = [
         'accountName' => 'AccountName',
+        'app' => 'App',
         'avgCPUTime' => 'AvgCPUTime',
         'avgCPUTimeSeconds' => 'AvgCPUTimeSeconds',
         'avgDocExamined' => 'AvgDocExamined',
@@ -638,6 +644,10 @@ class logs extends Model
         $res = [];
         if (null !== $this->accountName) {
             $res['AccountName'] = $this->accountName;
+        }
+
+        if (null !== $this->app) {
+            $res['App'] = $this->app;
         }
 
         if (null !== $this->avgCPUTime) {
@@ -1060,6 +1070,10 @@ class logs extends Model
         $model = new self();
         if (isset($map['AccountName'])) {
             $model->accountName = $map['AccountName'];
+        }
+
+        if (isset($map['App'])) {
+            $model->app = $map['App'];
         }
 
         if (isset($map['AvgCPUTime'])) {
