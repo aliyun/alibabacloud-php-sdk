@@ -5,6 +5,8 @@
 namespace AlibabaCloud\SDK\Edsaic\V20230930\Models\RunAgentTaskRequest;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Edsaic\V20230930\Models\RunAgentTaskRequest\runConfig\artifact;
+use AlibabaCloud\SDK\Edsaic\V20230930\Models\RunAgentTaskRequest\runConfig\inputFiles;
 
 class runConfig extends Model
 {
@@ -12,6 +14,16 @@ class runConfig extends Model
      * @var string
      */
     public $agentId;
+
+    /**
+     * @var artifact
+     */
+    public $artifact;
+
+    /**
+     * @var inputFiles[]
+     */
+    public $inputFiles;
 
     /**
      * @var string
@@ -24,12 +36,20 @@ class runConfig extends Model
     public $skills;
     protected $_name = [
         'agentId' => 'AgentId',
+        'artifact' => 'Artifact',
+        'inputFiles' => 'InputFiles',
         'modelId' => 'ModelId',
         'skills' => 'Skills',
     ];
 
     public function validate()
     {
+        if (null !== $this->artifact) {
+            $this->artifact->validate();
+        }
+        if (\is_array($this->inputFiles)) {
+            Model::validateArray($this->inputFiles);
+        }
         if (\is_array($this->skills)) {
             Model::validateArray($this->skills);
         }
@@ -41,6 +61,21 @@ class runConfig extends Model
         $res = [];
         if (null !== $this->agentId) {
             $res['AgentId'] = $this->agentId;
+        }
+
+        if (null !== $this->artifact) {
+            $res['Artifact'] = null !== $this->artifact ? $this->artifact->toArray($noStream) : $this->artifact;
+        }
+
+        if (null !== $this->inputFiles) {
+            if (\is_array($this->inputFiles)) {
+                $res['InputFiles'] = [];
+                $n1 = 0;
+                foreach ($this->inputFiles as $item1) {
+                    $res['InputFiles'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->modelId) {
@@ -71,6 +106,21 @@ class runConfig extends Model
         $model = new self();
         if (isset($map['AgentId'])) {
             $model->agentId = $map['AgentId'];
+        }
+
+        if (isset($map['Artifact'])) {
+            $model->artifact = artifact::fromMap($map['Artifact']);
+        }
+
+        if (isset($map['InputFiles'])) {
+            if (!empty($map['InputFiles'])) {
+                $model->inputFiles = [];
+                $n1 = 0;
+                foreach ($map['InputFiles'] as $item1) {
+                    $model->inputFiles[$n1] = inputFiles::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['ModelId'])) {

@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Edsaic\V20230930\Models\DescribeAgentTaskResponseBody
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Edsaic\V20230930\Models\DescribeAgentTaskResponseBody\tasks\artifacts;
+use AlibabaCloud\SDK\Edsaic\V20230930\Models\DescribeAgentTaskResponseBody\tasks\inputFiles;
 
 class tasks extends Model
 {
@@ -33,6 +34,16 @@ class tasks extends Model
      * @var string
      */
     public $digestSource;
+
+    /**
+     * @var string
+     */
+    public $failedReason;
+
+    /**
+     * @var inputFiles[]
+     */
+    public $inputFiles;
 
     /**
      * @var string
@@ -84,6 +95,8 @@ class tasks extends Model
         'artifacts' => 'Artifacts',
         'currentStatus' => 'CurrentStatus',
         'digestSource' => 'DigestSource',
+        'failedReason' => 'FailedReason',
+        'inputFiles' => 'InputFiles',
         'instanceId' => 'InstanceId',
         'reason' => 'Reason',
         'runningAt' => 'RunningAt',
@@ -99,6 +112,9 @@ class tasks extends Model
     {
         if (\is_array($this->artifacts)) {
             Model::validateArray($this->artifacts);
+        }
+        if (\is_array($this->inputFiles)) {
+            Model::validateArray($this->inputFiles);
         }
         parent::validate();
     }
@@ -131,6 +147,21 @@ class tasks extends Model
 
         if (null !== $this->digestSource) {
             $res['DigestSource'] = $this->digestSource;
+        }
+
+        if (null !== $this->failedReason) {
+            $res['FailedReason'] = $this->failedReason;
+        }
+
+        if (null !== $this->inputFiles) {
+            if (\is_array($this->inputFiles)) {
+                $res['InputFiles'] = [];
+                $n1 = 0;
+                foreach ($this->inputFiles as $item1) {
+                    $res['InputFiles'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->instanceId) {
@@ -205,6 +236,21 @@ class tasks extends Model
 
         if (isset($map['DigestSource'])) {
             $model->digestSource = $map['DigestSource'];
+        }
+
+        if (isset($map['FailedReason'])) {
+            $model->failedReason = $map['FailedReason'];
+        }
+
+        if (isset($map['InputFiles'])) {
+            if (!empty($map['InputFiles'])) {
+                $model->inputFiles = [];
+                $n1 = 0;
+                foreach ($map['InputFiles'] as $item1) {
+                    $model->inputFiles[$n1] = inputFiles::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['InstanceId'])) {

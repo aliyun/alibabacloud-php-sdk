@@ -31,13 +31,25 @@ class artifacts extends Model
     /**
      * @var string
      */
+    public $storageType;
+
+    /**
+     * @var string
+     */
     public $updatedTime;
+
+    /**
+     * @var string
+     */
+    public $uri;
     protected $_name = [
         'contentType' => 'ContentType',
         'downloadUrl' => 'DownloadUrl',
         'name' => 'Name',
         'size' => 'Size',
+        'storageType' => 'StorageType',
         'updatedTime' => 'UpdatedTime',
+        'uri' => 'Uri',
     ];
 
     public function validate()
@@ -64,8 +76,16 @@ class artifacts extends Model
             $res['Size'] = $this->size;
         }
 
+        if (null !== $this->storageType) {
+            $res['StorageType'] = $this->storageType;
+        }
+
         if (null !== $this->updatedTime) {
             $res['UpdatedTime'] = $this->updatedTime;
+        }
+
+        if (null !== $this->uri) {
+            $res['Uri'] = $this->uri;
         }
 
         return $res;
@@ -95,8 +115,16 @@ class artifacts extends Model
             $model->size = $map['Size'];
         }
 
+        if (isset($map['StorageType'])) {
+            $model->storageType = $map['StorageType'];
+        }
+
         if (isset($map['UpdatedTime'])) {
             $model->updatedTime = $map['UpdatedTime'];
+        }
+
+        if (isset($map['Uri'])) {
+            $model->uri = $map['Uri'];
         }
 
         return $model;
