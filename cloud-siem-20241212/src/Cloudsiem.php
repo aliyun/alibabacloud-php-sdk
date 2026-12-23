@@ -179,6 +179,8 @@ use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListProductsResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListProductsShrinkRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListQueryViewsRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListQueryViewsResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListResponseRuleExecutionLogsRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListResponseRuleExecutionLogsResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListResponseRuleFieldsRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListResponseRuleFieldsResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListResponseRulesRequest;
@@ -250,6 +252,8 @@ use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ValidateLogStoreRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ValidateLogStoreResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ValidateNormalizationRuleRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ValidateNormalizationRuleResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ValidateResponseRuleRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ValidateResponseRuleResponse;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -7798,6 +7802,125 @@ class Cloudsiem extends OpenApiClient
     }
 
     /**
+     * Queries the match status and condition details of automatic response rules within a specified time range.
+     *
+     * @remarks
+     * You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+     * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
+     *
+     * @param request - ListResponseRuleExecutionLogsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListResponseRuleExecutionLogsResponse
+     *
+     * @param ListResponseRuleExecutionLogsRequest $request
+     * @param RuntimeOptions                       $runtime
+     *
+     * @return ListResponseRuleExecutionLogsResponse
+     */
+    public function listResponseRuleExecutionLogsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        $body = [];
+        if (null !== $request->endTime) {
+            @$body['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->executionMode) {
+            @$body['ExecutionMode'] = $request->executionMode;
+        }
+
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->matchResult) {
+            @$body['MatchResult'] = $request->matchResult;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$body['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->responseRuleId) {
+            @$body['ResponseRuleId'] = $request->responseRuleId;
+        }
+
+        if (null !== $request->roleFor) {
+            @$body['RoleFor'] = $request->roleFor;
+        }
+
+        if (null !== $request->roleType) {
+            @$body['RoleType'] = $request->roleType;
+        }
+
+        if (null !== $request->sourceId) {
+            @$body['SourceId'] = $request->sourceId;
+        }
+
+        if (null !== $request->startTime) {
+            @$body['StartTime'] = $request->startTime;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListResponseRuleExecutionLogs',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListResponseRuleExecutionLogsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the match status and condition details of automatic response rules within a specified time range.
+     *
+     * @remarks
+     * You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+     * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
+     *
+     * @param request - ListResponseRuleExecutionLogsRequest
+     *
+     * @returns ListResponseRuleExecutionLogsResponse
+     *
+     * @param ListResponseRuleExecutionLogsRequest $request
+     *
+     * @return ListResponseRuleExecutionLogsResponse
+     */
+    public function listResponseRuleExecutionLogs($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listResponseRuleExecutionLogsWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves the field list of automated response rules.
      *
      * @remarks
@@ -10972,5 +11095,126 @@ class Cloudsiem extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->validateNormalizationRuleWithOptions($request, $runtime);
+    }
+
+    /**
+     * Simulates an automatic response rule using samples to check whether each sample matches.
+     *
+     * @remarks
+     * You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+     * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+     *
+     * @param request - ValidateResponseRuleRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ValidateResponseRuleResponse
+     *
+     * @param ValidateResponseRuleRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ValidateResponseRuleResponse
+     */
+    public function validateResponseRuleWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->inputMode) {
+            @$body['InputMode'] = $request->inputMode;
+        }
+
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->responseActionConfig) {
+            @$body['ResponseActionConfig'] = $request->responseActionConfig;
+        }
+
+        if (null !== $request->responseActionType) {
+            @$body['ResponseActionType'] = $request->responseActionType;
+        }
+
+        if (null !== $request->responseExecutionCondition) {
+            @$body['ResponseExecutionCondition'] = $request->responseExecutionCondition;
+        }
+
+        if (null !== $request->responseExecutionMode) {
+            @$body['ResponseExecutionMode'] = $request->responseExecutionMode;
+        }
+
+        if (null !== $request->responseRuleId) {
+            @$body['ResponseRuleId'] = $request->responseRuleId;
+        }
+
+        if (null !== $request->responseTriggerType) {
+            @$body['ResponseTriggerType'] = $request->responseTriggerType;
+        }
+
+        if (null !== $request->returnSamples) {
+            @$body['ReturnSamples'] = $request->returnSamples;
+        }
+
+        if (null !== $request->roleFor) {
+            @$body['RoleFor'] = $request->roleFor;
+        }
+
+        if (null !== $request->roleType) {
+            @$body['RoleType'] = $request->roleType;
+        }
+
+        if (null !== $request->samplesJson) {
+            @$body['SamplesJson'] = $request->samplesJson;
+        }
+
+        if (null !== $request->sourceIdsJson) {
+            @$body['SourceIdsJson'] = $request->sourceIdsJson;
+        }
+
+        if (null !== $request->sourceType) {
+            @$body['SourceType'] = $request->sourceType;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ValidateResponseRule',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ValidateResponseRuleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Simulates an automatic response rule using samples to check whether each sample matches.
+     *
+     * @remarks
+     * You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+     * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+     *
+     * @param request - ValidateResponseRuleRequest
+     *
+     * @returns ValidateResponseRuleResponse
+     *
+     * @param ValidateResponseRuleRequest $request
+     *
+     * @return ValidateResponseRuleResponse
+     */
+    public function validateResponseRule($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->validateResponseRuleWithOptions($request, $runtime);
     }
 }
