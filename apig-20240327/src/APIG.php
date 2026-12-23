@@ -30,6 +30,8 @@ use AlibabaCloud\SDK\APIG\V20240327\Models\BatchUndeployHttpApiRoutesRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\BatchUndeployHttpApiRoutesResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\BatchUpdateHttpApiOperationRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\BatchUpdateHttpApiOperationResponse;
+use AlibabaCloud\SDK\APIG\V20240327\Models\ChangeGatewayChargeTypeRequest;
+use AlibabaCloud\SDK\APIG\V20240327\Models\ChangeGatewayChargeTypeResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ChangeGatewaySpecRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ChangeGatewaySpecResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ChangeResourceGroupRequest;
@@ -1527,6 +1529,69 @@ class APIG extends OpenApiClient
         $headers = [];
 
         return $this->batchUpdateHttpApiOperationWithOptions($httpApiId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription period is fixed at one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order is accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance slot is reserved until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+     *
+     * @param request - ChangeGatewayChargeTypeRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ChangeGatewayChargeTypeResponse
+     *
+     * @param string                         $gatewayId
+     * @param ChangeGatewayChargeTypeRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ChangeGatewayChargeTypeResponse
+     */
+    public function changeGatewayChargeTypeWithOptions($gatewayId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->chargeType) {
+            @$body['chargeType'] = $request->chargeType;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ChangeGatewayChargeType',
+            'version' => '2024-03-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/gateways/' . Url::percentEncode($gatewayId) . '/charge-type',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ChangeGatewayChargeTypeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription period is fixed at one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order is accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance slot is reserved until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+     *
+     * @param request - ChangeGatewayChargeTypeRequest
+     *
+     * @returns ChangeGatewayChargeTypeResponse
+     *
+     * @param string                         $gatewayId
+     * @param ChangeGatewayChargeTypeRequest $request
+     *
+     * @return ChangeGatewayChargeTypeResponse
+     */
+    public function changeGatewayChargeType($gatewayId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->changeGatewayChargeTypeWithOptions($gatewayId, $request, $headers, $runtime);
     }
 
     /**
