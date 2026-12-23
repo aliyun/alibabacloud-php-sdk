@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\WinNexo\V20260512\Models\GetWorkItemRunSummariesResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetWorkItemRunSummariesResponseBody\items\runSummaryFile;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetWorkItemRunSummariesResponseBody\items\runSummaryTools;
 
 class items extends Model
@@ -75,6 +76,11 @@ class items extends Model
     public $runSummaryError;
 
     /**
+     * @var runSummaryFile
+     */
+    public $runSummaryFile;
+
+    /**
      * @var string
      */
     public $runSummaryGeneratedAt;
@@ -117,6 +123,7 @@ class items extends Model
         'result' => 'result',
         'runSummary' => 'runSummary',
         'runSummaryError' => 'runSummaryError',
+        'runSummaryFile' => 'runSummaryFile',
         'runSummaryGeneratedAt' => 'runSummaryGeneratedAt',
         'runSummarySources' => 'runSummarySources',
         'runSummaryStatus' => 'runSummaryStatus',
@@ -127,6 +134,9 @@ class items extends Model
 
     public function validate()
     {
+        if (null !== $this->runSummaryFile) {
+            $this->runSummaryFile->validate();
+        }
         if (\is_array($this->runSummarySources)) {
             Model::validateArray($this->runSummarySources);
         }
@@ -189,6 +199,10 @@ class items extends Model
 
         if (null !== $this->runSummaryError) {
             $res['runSummaryError'] = $this->runSummaryError;
+        }
+
+        if (null !== $this->runSummaryFile) {
+            $res['runSummaryFile'] = null !== $this->runSummaryFile ? $this->runSummaryFile->toArray($noStream) : $this->runSummaryFile;
         }
 
         if (null !== $this->runSummaryGeneratedAt) {
@@ -290,6 +304,10 @@ class items extends Model
 
         if (isset($map['runSummaryError'])) {
             $model->runSummaryError = $map['runSummaryError'];
+        }
+
+        if (isset($map['runSummaryFile'])) {
+            $model->runSummaryFile = runSummaryFile::fromMap($map['runSummaryFile']);
         }
 
         if (isset($map['runSummaryGeneratedAt'])) {

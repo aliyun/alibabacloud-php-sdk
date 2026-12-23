@@ -147,6 +147,12 @@ use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreatePersonalVoiceMeetingResponse
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateScheduledTaskRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateScheduledTaskResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateScheduledTaskShrinkRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateSessionScanMessageRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateSessionScanMessageResponse;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateSessionScanMessageShrinkRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateSessionScanTaskRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateSessionScanTaskResponse;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateSessionScanTaskShrinkRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateTenantDirectoryRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateTenantDirectoryResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\CreateTenantDirectoryShrinkRequest;
@@ -260,6 +266,12 @@ use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetScheduledTaskPushOptionsRespons
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetScheduledTaskUnderstandDetailRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetScheduledTaskUnderstandDetailResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetScheduledTaskUnderstandDetailShrinkRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetSessionScanExecutionRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetSessionScanExecutionResponse;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetSessionScanResultRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetSessionScanResultResponse;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetSessionScanTaskRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetSessionScanTaskResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetSkillRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetSkillResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\GetSkillRunRequest;
@@ -311,6 +323,8 @@ use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListActiveAnnouncementsResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAdminKnowledgeBasesRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAdminKnowledgeBasesResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAdminKnowledgeBasesShrinkRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAgentConnectionsRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAgentConnectionsResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAgentsRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAgentsResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAliDingGroupMessagesRequest;
@@ -327,6 +341,9 @@ use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAuthorizedAgentsRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAuthorizedAgentsResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAuthorizedUsersRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAuthorizedUsersResponse;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAvailableBusinessActionsRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAvailableBusinessActionsResponse;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAvailableBusinessActionsShrinkRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAvailableConfigsRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAvailableConfigsResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListBillingRequest;
@@ -376,6 +393,12 @@ use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListRolesResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListScheduledTasksRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListScheduledTasksResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListScheduledTasksShrinkRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListSessionScanExecutionsRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListSessionScanExecutionsResponse;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListSessionScanMessagesRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListSessionScanMessagesResponse;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListSessionScanTasksRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListSessionScanTasksResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListSkillsRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListSkillsResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListSkillsShrinkRequest;
@@ -519,6 +542,8 @@ use AlibabaCloud\SDK\WinNexo\V20260512\Models\RevertGraphDraftResourceResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\RevokeAgentUsersRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\RevokeAgentUsersResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\RevokeAgentUsersShrinkRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\RunSessionScanTaskRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\RunSessionScanTaskResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\RunSkillRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\RunSkillResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\RunSkillShrinkRequest;
@@ -614,6 +639,9 @@ use AlibabaCloud\SDK\WinNexo\V20260512\Models\UpdateMemoryAutoExtractionSwitchRe
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\UpdateScheduledTaskRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\UpdateScheduledTaskResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\UpdateScheduledTaskShrinkRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\UpdateSessionScanTaskRequest;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\UpdateSessionScanTaskResponse;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\UpdateSessionScanTaskShrinkRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\UpdateShareRequest;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\UpdateShareResponse;
 use AlibabaCloud\SDK\WinNexo\V20260512\Models\UpdateShareShrinkRequest;
@@ -6957,6 +6985,292 @@ class WinNexo extends OpenApiClient
     }
 
     /**
+     * Submits a follow-up question for session scan results. Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+     *
+     * @remarks
+     * Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+     *
+     * @param tmpReq - CreateSessionScanMessageRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateSessionScanMessageResponse
+     *
+     * @param CreateSessionScanMessageRequest $tmpReq
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return CreateSessionScanMessageResponse
+     */
+    public function createSessionScanMessageWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateSessionScanMessageShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->referenceFileIds) {
+            $request->referenceFileIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->referenceFileIds, 'referenceFileIds', 'json');
+        }
+
+        if (null !== $tmpReq->segments) {
+            $request->segmentsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->segments, 'segments', 'json');
+        }
+
+        if (null !== $tmpReq->skillCodes) {
+            $request->skillCodesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->skillCodes, 'skillCodes', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $body = [];
+        if (null !== $request->confirmationTurnId) {
+            @$body['confirmationTurnId'] = $request->confirmationTurnId;
+        }
+
+        if (null !== $request->content) {
+            @$body['content'] = $request->content;
+        }
+
+        if (null !== $request->referenceFileIdsShrink) {
+            @$body['referenceFileIds'] = $request->referenceFileIdsShrink;
+        }
+
+        if (null !== $request->requestKey) {
+            @$body['requestKey'] = $request->requestKey;
+        }
+
+        if (null !== $request->segmentsShrink) {
+            @$body['segments'] = $request->segmentsShrink;
+        }
+
+        if (null !== $request->skillCodesShrink) {
+            @$body['skillCodes'] = $request->skillCodesShrink;
+        }
+
+        if (null !== $request->targetSkillCode) {
+            @$body['targetSkillCode'] = $request->targetSkillCode;
+        }
+
+        if (null !== $request->taskKey) {
+            @$body['taskKey'] = $request->taskKey;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateSessionScanMessage',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/createSessionScanMessage',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateSessionScanMessageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits a follow-up question for session scan results. Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+     *
+     * @remarks
+     * Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+     *
+     * @param Request - CreateSessionScanMessageRequest
+     *
+     * @returns CreateSessionScanMessageResponse
+     *
+     * @param CreateSessionScanMessageRequest $request
+     *
+     * @return CreateSessionScanMessageResponse
+     */
+    public function createSessionScanMessage($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createSessionScanMessageWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+     *
+     * @remarks
+     * Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+     *
+     * @param tmpReq - CreateSessionScanTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateSessionScanTaskResponse
+     *
+     * @param CreateSessionScanTaskRequest $tmpReq
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return CreateSessionScanTaskResponse
+     */
+    public function createSessionScanTaskWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateSessionScanTaskShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->agents) {
+            $request->agentsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->agents, 'agents', 'json');
+        }
+
+        if (null !== $tmpReq->analysis) {
+            $request->analysisShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->analysis, 'analysis', 'json');
+        }
+
+        if (null !== $tmpReq->fixedWindow) {
+            $request->fixedWindowShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->fixedWindow, 'fixedWindow', 'json');
+        }
+
+        if (null !== $tmpReq->schedule) {
+            $request->scheduleShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->schedule, 'schedule', 'json');
+        }
+
+        if (null !== $tmpReq->scope) {
+            $request->scopeShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->scope, 'scope', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $body = [];
+        if (null !== $request->agentsShrink) {
+            @$body['agents'] = $request->agentsShrink;
+        }
+
+        if (null !== $request->allPositions) {
+            @$body['allPositions'] = $request->allPositions;
+        }
+
+        if (null !== $request->analysisShrink) {
+            @$body['analysis'] = $request->analysisShrink;
+        }
+
+        if (null !== $request->analysisType) {
+            @$body['analysisType'] = $request->analysisType;
+        }
+
+        if (null !== $request->executionMode) {
+            @$body['executionMode'] = $request->executionMode;
+        }
+
+        if (null !== $request->fixedWindowShrink) {
+            @$body['fixedWindow'] = $request->fixedWindowShrink;
+        }
+
+        if (null !== $request->graphName) {
+            @$body['graphName'] = $request->graphName;
+        }
+
+        if (null !== $request->includeCollaboration) {
+            @$body['includeCollaboration'] = $request->includeCollaboration;
+        }
+
+        if (null !== $request->maxRetryCount) {
+            @$body['maxRetryCount'] = $request->maxRetryCount;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        if (null !== $request->requestKey) {
+            @$body['requestKey'] = $request->requestKey;
+        }
+
+        if (null !== $request->scheduleShrink) {
+            @$body['schedule'] = $request->scheduleShrink;
+        }
+
+        if (null !== $request->scopeShrink) {
+            @$body['scope'] = $request->scopeShrink;
+        }
+
+        if (null !== $request->startImmediately) {
+            @$body['startImmediately'] = $request->startImmediately;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateSessionScanTask',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/createSessionScanTask',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateSessionScanTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+     *
+     * @remarks
+     * Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+     *
+     * @param Request - CreateSessionScanTaskRequest
+     *
+     * @returns CreateSessionScanTaskResponse
+     *
+     * @param CreateSessionScanTaskRequest $request
+     *
+     * @return CreateSessionScanTaskResponse
+     */
+    public function createSessionScanTask($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createSessionScanTaskWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Creates an enterprise knowledge base root directory or subdirectory in the current tenant, and configures digital employee associations and AI version summaries for standard enterprise root directories.
      *
      * @remarks
@@ -8083,10 +8397,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 删除 CodeAgent Session.
+     * Deletes the CodeAgent sandbox resources associated with the specified session. If the env parameter is not provided, the default CodeAgent environment is used. This operation does not delete session records or chat messages on the WINNEXO platform.
      *
      * @remarks
-     * 删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。
+     * Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.
      *
      * @param Request - DeleteAgentSessionRequest
      * @param headers - map
@@ -8154,10 +8468,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 删除 CodeAgent Session.
+     * Deletes the CodeAgent sandbox resources associated with the specified session. If the env parameter is not provided, the default CodeAgent environment is used. This operation does not delete session records or chat messages on the WINNEXO platform.
      *
      * @remarks
-     * 删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。
+     * Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.
      *
      * @param Request - DeleteAgentSessionRequest
      *
@@ -11864,6 +12178,267 @@ class WinNexo extends OpenApiClient
     }
 
     /**
+     * Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+     *
+     * @remarks
+     * Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+     *
+     * @param Request - GetSessionScanExecutionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSessionScanExecutionResponse
+     *
+     * @param GetSessionScanExecutionRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return GetSessionScanExecutionResponse
+     */
+    public function getSessionScanExecutionWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->taskKey) {
+            @$query['taskKey'] = $request->taskKey;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetSessionScanExecution',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/getSessionScanExecution',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSessionScanExecutionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+     *
+     * @remarks
+     * Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+     *
+     * @param Request - GetSessionScanExecutionRequest
+     *
+     * @returns GetSessionScanExecutionResponse
+     *
+     * @param GetSessionScanExecutionRequest $request
+     *
+     * @return GetSessionScanExecutionResponse
+     */
+    public function getSessionScanExecution($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getSessionScanExecutionWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+     *
+     * @remarks
+     * Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+     *
+     * @param Request - GetSessionScanResultRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSessionScanResultResponse
+     *
+     * @param GetSessionScanResultRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return GetSessionScanResultResponse
+     */
+    public function getSessionScanResultWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->generationId) {
+            @$query['generationId'] = $request->generationId;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['pageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->taskKey) {
+            @$query['taskKey'] = $request->taskKey;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetSessionScanResult',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/getSessionScanResult',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSessionScanResultResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+     *
+     * @remarks
+     * Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+     *
+     * @param Request - GetSessionScanResultRequest
+     *
+     * @returns GetSessionScanResultResponse
+     *
+     * @param GetSessionScanResultRequest $request
+     *
+     * @return GetSessionScanResultResponse
+     */
+    public function getSessionScanResult($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getSessionScanResultWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+     *
+     * @remarks
+     * Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+     *
+     * @param Request - GetSessionScanTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSessionScanTaskResponse
+     *
+     * @param GetSessionScanTaskRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return GetSessionScanTaskResponse
+     */
+    public function getSessionScanTaskWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->definitionId) {
+            @$query['definitionId'] = $request->definitionId;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetSessionScanTask',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/getSessionScanTask',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSessionScanTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+     *
+     * @remarks
+     * Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+     *
+     * @param Request - GetSessionScanTaskRequest
+     *
+     * @returns GetSessionScanTaskResponse
+     *
+     * @param GetSessionScanTaskRequest $request
+     *
+     * @return GetSessionScanTaskResponse
+     */
+    public function getSessionScanTask($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getSessionScanTaskWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Retrieves the details of a skill.
      *
      * @remarks
@@ -14162,6 +14737,107 @@ class WinNexo extends OpenApiClient
     }
 
     /**
+     * Queries the list of application connections for a digital worker.
+     *
+     * @remarks
+     * Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.
+     *
+     * @param Request - ListAgentConnectionsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAgentConnectionsResponse
+     *
+     * @param ListAgentConnectionsRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ListAgentConnectionsResponse
+     */
+    public function listAgentConnectionsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $body = [];
+        if (null !== $request->keyword) {
+            @$body['keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->operatingObjectName) {
+            @$body['operatingObjectName'] = $request->operatingObjectName;
+        }
+
+        if (null !== $request->page) {
+            @$body['page'] = $request->page;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->status) {
+            @$body['status'] = $request->status;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListAgentConnections',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/listAgentConnections',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAgentConnectionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the list of application connections for a digital worker.
+     *
+     * @remarks
+     * Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.
+     *
+     * @param Request - ListAgentConnectionsRequest
+     *
+     * @returns ListAgentConnectionsResponse
+     *
+     * @param ListAgentConnectionsRequest $request
+     *
+     * @return ListAgentConnectionsResponse
+     */
+    public function listAgentConnections($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listAgentConnectionsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Queries all digital employees of a tenant.
      *
      * @remarks
@@ -14908,6 +15584,109 @@ class WinNexo extends OpenApiClient
         $headers = [];
 
         return $this->listAuthorizedUsersWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries available business actions.
+     *
+     * @remarks
+     * Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.
+     *
+     * @param tmpReq - ListAvailableBusinessActionsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAvailableBusinessActionsResponse
+     *
+     * @param ListAvailableBusinessActionsRequest $tmpReq
+     * @param string[]                            $headers
+     * @param RuntimeOptions                      $runtime
+     *
+     * @return ListAvailableBusinessActionsResponse
+     */
+    public function listAvailableBusinessActionsWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListAvailableBusinessActionsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->employeeRefs) {
+            $request->employeeRefsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->employeeRefs, 'employeeRefs', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $body = [];
+        if (null !== $request->employeeRefsShrink) {
+            @$body['employeeRefs'] = $request->employeeRefsShrink;
+        }
+
+        if (null !== $request->page) {
+            @$body['page'] = $request->page;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->search) {
+            @$body['search'] = $request->search;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListAvailableBusinessActions',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/listAvailableBusinessActions',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAvailableBusinessActionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries available business actions.
+     *
+     * @remarks
+     * Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.
+     *
+     * @param Request - ListAvailableBusinessActionsRequest
+     *
+     * @returns ListAvailableBusinessActionsResponse
+     *
+     * @param ListAvailableBusinessActionsRequest $request
+     *
+     * @return ListAvailableBusinessActionsResponse
+     */
+    public function listAvailableBusinessActions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listAvailableBusinessActionsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -16410,10 +17189,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 分页查询可管理的数字员工.
+     * Performs a paging query of the digital employees that the current caller is authorized to manage. The caller must have view permissions. This operation supports filtering by keyword, activation status, and graph, and calculates the total count based on the authorization scope and filter conditions.
      *
      * @remarks
-     * 查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+     * Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.
      *
      * @param Request - ListManagedAgentsRequest
      * @param headers - map
@@ -16489,10 +17268,10 @@ class WinNexo extends OpenApiClient
     }
 
     /**
-     * 分页查询可管理的数字员工.
+     * Performs a paging query of the digital employees that the current caller is authorized to manage. The caller must have view permissions. This operation supports filtering by keyword, activation status, and graph, and calculates the total count based on the authorization scope and filter conditions.
      *
      * @remarks
-     * 查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+     * Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.
      *
      * @param Request - ListManagedAgentsRequest
      *
@@ -17204,6 +17983,283 @@ class WinNexo extends OpenApiClient
         $headers = [];
 
         return $this->listScheduledTasksWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+     *
+     * @remarks
+     * Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+     *
+     * @param Request - ListSessionScanExecutionsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSessionScanExecutionsResponse
+     *
+     * @param ListSessionScanExecutionsRequest $request
+     * @param string[]                         $headers
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return ListSessionScanExecutionsResponse
+     */
+    public function listSessionScanExecutionsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->definitionId) {
+            @$query['definitionId'] = $request->definitionId;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['pageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSessionScanExecutions',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/listSessionScanExecutions',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSessionScanExecutionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+     *
+     * @remarks
+     * Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+     *
+     * @param Request - ListSessionScanExecutionsRequest
+     *
+     * @returns ListSessionScanExecutionsResponse
+     *
+     * @param ListSessionScanExecutionsRequest $request
+     *
+     * @return ListSessionScanExecutionsResponse
+     */
+    public function listSessionScanExecutions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listSessionScanExecutionsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+     *
+     * @remarks
+     * Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+     *
+     * @param Request - ListSessionScanMessagesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSessionScanMessagesResponse
+     *
+     * @param ListSessionScanMessagesRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ListSessionScanMessagesResponse
+     */
+    public function listSessionScanMessagesWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->beforeFailedGenerationId) {
+            @$query['beforeFailedGenerationId'] = $request->beforeFailedGenerationId;
+        }
+
+        if (null !== $request->beforeMessageId) {
+            @$query['beforeMessageId'] = $request->beforeMessageId;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->taskKey) {
+            @$query['taskKey'] = $request->taskKey;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSessionScanMessages',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/listSessionScanMessages',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSessionScanMessagesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+     *
+     * @remarks
+     * Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+     *
+     * @param Request - ListSessionScanMessagesRequest
+     *
+     * @returns ListSessionScanMessagesResponse
+     *
+     * @param ListSessionScanMessagesRequest $request
+     *
+     * @return ListSessionScanMessagesResponse
+     */
+    public function listSessionScanMessages($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listSessionScanMessagesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+     *
+     * @remarks
+     * Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+     *
+     * @param Request - ListSessionScanTasksRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSessionScanTasksResponse
+     *
+     * @param ListSessionScanTasksRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ListSessionScanTasksResponse
+     */
+    public function listSessionScanTasksWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->executionMode) {
+            @$query['executionMode'] = $request->executionMode;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['pageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSessionScanTasks',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/listSessionScanTasks',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSessionScanTasksResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+     *
+     * @remarks
+     * Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+     *
+     * @param Request - ListSessionScanTasksRequest
+     *
+     * @returns ListSessionScanTasksResponse
+     *
+     * @param ListSessionScanTasksRequest $request
+     *
+     * @return ListSessionScanTasksResponse
+     */
+    public function listSessionScanTasks($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listSessionScanTasksWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -23569,6 +24625,99 @@ class WinNexo extends OpenApiClient
     }
 
     /**
+     * Performs an asynchronous commit for a scan with the current configuration and returns an execute ID to query the progress.
+     *
+     * @remarks
+     * Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.
+     *
+     * @param Request - RunSessionScanTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RunSessionScanTaskResponse
+     *
+     * @param RunSessionScanTaskRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return RunSessionScanTaskResponse
+     */
+    public function runSessionScanTaskWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $body = [];
+        if (null !== $request->confirmScopeChange) {
+            @$body['confirmScopeChange'] = $request->confirmScopeChange;
+        }
+
+        if (null !== $request->definitionId) {
+            @$body['definitionId'] = $request->definitionId;
+        }
+
+        if (null !== $request->requestKey) {
+            @$body['requestKey'] = $request->requestKey;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'RunSessionScanTask',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/runSessionScanTask',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return RunSessionScanTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs an asynchronous commit for a scan with the current configuration and returns an execute ID to query the progress.
+     *
+     * @remarks
+     * Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.
+     *
+     * @param Request - RunSessionScanTaskRequest
+     *
+     * @returns RunSessionScanTaskResponse
+     *
+     * @param RunSessionScanTaskRequest $request
+     *
+     * @return RunSessionScanTaskResponse
+     */
+    public function runSessionScanTask($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->runSessionScanTaskWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Triggers the asynchronous execution of a skill and immediately returns the run ID.
      *
      * @remarks
@@ -28319,6 +29468,161 @@ class WinNexo extends OpenApiClient
         $headers = [];
 
         return $this->updateScheduledTaskWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+     *
+     * @remarks
+     * Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+     *
+     * @param tmpReq - UpdateSessionScanTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateSessionScanTaskResponse
+     *
+     * @param UpdateSessionScanTaskRequest $tmpReq
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return UpdateSessionScanTaskResponse
+     */
+    public function updateSessionScanTaskWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new UpdateSessionScanTaskShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->agents) {
+            $request->agentsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->agents, 'agents', 'json');
+        }
+
+        if (null !== $tmpReq->analysis) {
+            $request->analysisShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->analysis, 'analysis', 'json');
+        }
+
+        if (null !== $tmpReq->fixedWindow) {
+            $request->fixedWindowShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->fixedWindow, 'fixedWindow', 'json');
+        }
+
+        if (null !== $tmpReq->scope) {
+            $request->scopeShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->scope, 'scope', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->appToken) {
+            @$query['appToken'] = $request->appToken;
+        }
+
+        if (null !== $request->opsUserCode) {
+            @$query['opsUserCode'] = $request->opsUserCode;
+        }
+
+        if (null !== $request->opsUserId) {
+            @$query['opsUserId'] = $request->opsUserId;
+        }
+
+        if (null !== $request->tenantId) {
+            @$query['tenantId'] = $request->tenantId;
+        }
+
+        $body = [];
+        if (null !== $request->agentsShrink) {
+            @$body['agents'] = $request->agentsShrink;
+        }
+
+        if (null !== $request->allPositions) {
+            @$body['allPositions'] = $request->allPositions;
+        }
+
+        if (null !== $request->analysisShrink) {
+            @$body['analysis'] = $request->analysisShrink;
+        }
+
+        if (null !== $request->analysisType) {
+            @$body['analysisType'] = $request->analysisType;
+        }
+
+        if (null !== $request->confirmScopeChange) {
+            @$body['confirmScopeChange'] = $request->confirmScopeChange;
+        }
+
+        if (null !== $request->definitionId) {
+            @$body['definitionId'] = $request->definitionId;
+        }
+
+        if (null !== $request->executionMode) {
+            @$body['executionMode'] = $request->executionMode;
+        }
+
+        if (null !== $request->fixedWindowShrink) {
+            @$body['fixedWindow'] = $request->fixedWindowShrink;
+        }
+
+        if (null !== $request->graphName) {
+            @$body['graphName'] = $request->graphName;
+        }
+
+        if (null !== $request->includeCollaboration) {
+            @$body['includeCollaboration'] = $request->includeCollaboration;
+        }
+
+        if (null !== $request->maxRetryCount) {
+            @$body['maxRetryCount'] = $request->maxRetryCount;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        if (null !== $request->scopeShrink) {
+            @$body['scope'] = $request->scopeShrink;
+        }
+
+        if (null !== $request->version) {
+            @$body['version'] = $request->version;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateSessionScanTask',
+            'version' => '2026-05-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/openapi/updateSessionScanTask',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateSessionScanTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+     *
+     * @remarks
+     * Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+     *
+     * @param Request - UpdateSessionScanTaskRequest
+     *
+     * @returns UpdateSessionScanTaskResponse
+     *
+     * @param UpdateSessionScanTaskRequest $request
+     *
+     * @return UpdateSessionScanTaskResponse
+     */
+    public function updateSessionScanTask($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateSessionScanTaskWithOptions($request, $headers, $runtime);
     }
 
     /**

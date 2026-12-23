@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\WinNexo\V20260512\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\WinNexo\V20260512\Models\ListAuthorizedAgentsResponseBody\items;
 
 class ListAuthorizedAgentsResponseBody extends Model
 {
@@ -19,6 +20,11 @@ class ListAuthorizedAgentsResponseBody extends Model
     public $code;
 
     /**
+     * @var items[]
+     */
+    public $items;
+
+    /**
      * @var string
      */
     public $message;
@@ -30,6 +36,7 @@ class ListAuthorizedAgentsResponseBody extends Model
     protected $_name = [
         'agentNames' => 'agentNames',
         'code' => 'code',
+        'items' => 'items',
         'message' => 'message',
         'requestId' => 'requestId',
     ];
@@ -38,6 +45,9 @@ class ListAuthorizedAgentsResponseBody extends Model
     {
         if (\is_array($this->agentNames)) {
             Model::validateArray($this->agentNames);
+        }
+        if (\is_array($this->items)) {
+            Model::validateArray($this->items);
         }
         parent::validate();
     }
@@ -58,6 +68,17 @@ class ListAuthorizedAgentsResponseBody extends Model
 
         if (null !== $this->code) {
             $res['code'] = $this->code;
+        }
+
+        if (null !== $this->items) {
+            if (\is_array($this->items)) {
+                $res['items'] = [];
+                $n1 = 0;
+                foreach ($this->items as $item1) {
+                    $res['items'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->message) {
@@ -92,6 +113,17 @@ class ListAuthorizedAgentsResponseBody extends Model
 
         if (isset($map['code'])) {
             $model->code = $map['code'];
+        }
+
+        if (isset($map['items'])) {
+            if (!empty($map['items'])) {
+                $model->items = [];
+                $n1 = 0;
+                foreach ($map['items'] as $item1) {
+                    $model->items[$n1] = items::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['message'])) {
