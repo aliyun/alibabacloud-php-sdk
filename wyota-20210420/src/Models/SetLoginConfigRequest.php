@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class SetLoginConfigRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $hideOrgIdPage;
+
+    /**
      * @var string
      */
     public $mainBizType;
@@ -23,6 +28,7 @@ class SetLoginConfigRequest extends Model
      */
     public $terminalGroupId;
     protected $_name = [
+        'hideOrgIdPage' => 'HideOrgIdPage',
         'mainBizType' => 'MainBizType',
         'officeSiteId' => 'OfficeSiteId',
         'terminalGroupId' => 'TerminalGroupId',
@@ -36,6 +42,10 @@ class SetLoginConfigRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->hideOrgIdPage) {
+            $res['HideOrgIdPage'] = $this->hideOrgIdPage;
+        }
+
         if (null !== $this->mainBizType) {
             $res['MainBizType'] = $this->mainBizType;
         }
@@ -59,6 +69,10 @@ class SetLoginConfigRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['HideOrgIdPage'])) {
+            $model->hideOrgIdPage = $map['HideOrgIdPage'];
+        }
+
         if (isset($map['MainBizType'])) {
             $model->mainBizType = $map['MainBizType'];
         }
