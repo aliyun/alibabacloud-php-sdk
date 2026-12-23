@@ -131,6 +131,8 @@ use AlibabaCloud\SDK\IaCService\V20210806\Models\GetStackExecutionResultRequest;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetStackExecutionResultResponse;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetStackRequest;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetStackResponse;
+use AlibabaCloud\SDK\IaCService\V20210806\Models\GetStackTriggerResultRequest;
+use AlibabaCloud\SDK\IaCService\V20210806\Models\GetStackTriggerResultResponse;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetTaskRequest;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetTaskResponse;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\GetTerraformStateDetectionRequest;
@@ -201,6 +203,8 @@ use AlibabaCloud\SDK\IaCService\V20210806\Models\SetEncryptionConfigRequest;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\SetEncryptionConfigResponse;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\TriggerStackExecutionRequest;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\TriggerStackExecutionResponse;
+use AlibabaCloud\SDK\IaCService\V20210806\Models\TriggerStackRequest;
+use AlibabaCloud\SDK\IaCService\V20210806\Models\TriggerStackResponse;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\UpdateDetectConfigRequest;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\UpdateDetectConfigResponse;
 use AlibabaCloud\SDK\IaCService\V20210806\Models\UpdateExplorerModuleAttributeRequest;
@@ -4623,6 +4627,73 @@ class IaCService extends OpenApiClient
     }
 
     /**
+     * Queries the status and deployment details of a trigger operation for a specified stack.
+     *
+     * @remarks
+     * Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+     * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+     *
+     * @param Request - GetStackTriggerResultRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetStackTriggerResultResponse
+     *
+     * @param string                       $stackId
+     * @param string                       $triggerId
+     * @param GetStackTriggerResultRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return GetStackTriggerResultResponse
+     */
+    public function getStackTriggerResultWithOptions($stackId, $triggerId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetStackTriggerResult',
+            'version' => '2021-08-06',
+            'protocol' => 'HTTPS',
+            'pathname' => '/stacks/' . Url::percentEncode($stackId) . '/trigger/' . Url::percentEncode($triggerId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetStackTriggerResultResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the status and deployment details of a trigger operation for a specified stack.
+     *
+     * @remarks
+     * Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+     * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+     *
+     * @param Request - GetStackTriggerResultRequest
+     *
+     * @returns GetStackTriggerResultResponse
+     *
+     * @param string                       $stackId
+     * @param string                       $triggerId
+     * @param GetStackTriggerResultRequest $request
+     *
+     * @return GetStackTriggerResultResponse
+     */
+    public function getStackTriggerResult($stackId, $triggerId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getStackTriggerResultWithOptions($stackId, $triggerId, $request, $headers, $runtime);
+    }
+
+    /**
      * Retrieves the details of a task.
      *
      * @remarks
@@ -7215,6 +7286,89 @@ class IaCService extends OpenApiClient
         $headers = [];
 
         return $this->setEncryptionConfigWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Generates a plan, confirms changes, or detects resource status for a specified stack.
+     *
+     * @remarks
+     * Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+     * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+     *
+     * @param Request - TriggerStackRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TriggerStackResponse
+     *
+     * @param string              $stackId
+     * @param TriggerStackRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return TriggerStackResponse
+     */
+    public function triggerStackWithOptions($stackId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->clientToken) {
+            @$body['clientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->codeVersionId) {
+            @$body['codeVersionId'] = $request->codeVersionId;
+        }
+
+        if (null !== $request->command) {
+            @$body['command'] = $request->command;
+        }
+
+        if (null !== $request->sourceTriggerId) {
+            @$body['sourceTriggerId'] = $request->sourceTriggerId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'TriggerStack',
+            'version' => '2021-08-06',
+            'protocol' => 'HTTPS',
+            'pathname' => '/stacks/' . Url::percentEncode($stackId) . '/trigger',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return TriggerStackResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Generates a plan, confirms changes, or detects resource status for a specified stack.
+     *
+     * @remarks
+     * Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+     * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+     *
+     * @param Request - TriggerStackRequest
+     *
+     * @returns TriggerStackResponse
+     *
+     * @param string              $stackId
+     * @param TriggerStackRequest $request
+     *
+     * @return TriggerStackResponse
+     */
+    public function triggerStack($stackId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->triggerStackWithOptions($stackId, $request, $headers, $runtime);
     }
 
     /**

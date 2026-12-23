@@ -1,3 +1,8 @@
+2026-12-23 Version: 2.13.0
+- Support API GetStackTriggerResult.
+- Support API TriggerStack.
+
+
 2026-12-02 Version: 2.12.0
 - Support API GetModuleVersionCode.
 - Update API CreateParameterSet: add request parameters body.parameters.$.description.
