@@ -34,6 +34,11 @@ class ListAgentUsageConversationsRequest extends Model
     public $month;
 
     /**
+     * @var int
+     */
+    public $pageNumber;
+
+    /**
      * @var string
      */
     public $sources;
@@ -43,6 +48,7 @@ class ListAgentUsageConversationsRequest extends Model
         'limit' => 'Limit',
         'modelIds' => 'ModelIds',
         'month' => 'Month',
+        'pageNumber' => 'PageNumber',
         'sources' => 'Sources',
     ];
 
@@ -72,6 +78,10 @@ class ListAgentUsageConversationsRequest extends Model
 
         if (null !== $this->month) {
             $res['Month'] = $this->month;
+        }
+
+        if (null !== $this->pageNumber) {
+            $res['PageNumber'] = $this->pageNumber;
         }
 
         if (null !== $this->sources) {
@@ -107,6 +117,10 @@ class ListAgentUsageConversationsRequest extends Model
 
         if (isset($map['Month'])) {
             $model->month = $map['Month'];
+        }
+
+        if (isset($map['PageNumber'])) {
+            $model->pageNumber = $map['PageNumber'];
         }
 
         if (isset($map['Sources'])) {
