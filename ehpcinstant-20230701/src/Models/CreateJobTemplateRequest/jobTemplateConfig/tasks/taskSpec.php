@@ -13,6 +13,11 @@ use AlibabaCloud\SDK\EhpcInstant\V20230701\Models\CreateJobTemplateRequest\jobTe
 class taskSpec extends Model
 {
     /**
+     * @var string[]
+     */
+    public $datasetIds;
+
+    /**
      * @var resource
      */
     public $resource;
@@ -32,6 +37,7 @@ class taskSpec extends Model
      */
     public $volumeMount;
     protected $_name = [
+        'datasetIds' => 'DatasetIds',
         'resource' => 'Resource',
         'retryPolicy' => 'RetryPolicy',
         'taskExecutor' => 'TaskExecutor',
@@ -40,6 +46,9 @@ class taskSpec extends Model
 
     public function validate()
     {
+        if (\is_array($this->datasetIds)) {
+            Model::validateArray($this->datasetIds);
+        }
         if (null !== $this->resource) {
             $this->resource->validate();
         }
@@ -58,6 +67,17 @@ class taskSpec extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->datasetIds) {
+            if (\is_array($this->datasetIds)) {
+                $res['DatasetIds'] = [];
+                $n1 = 0;
+                foreach ($this->datasetIds as $item1) {
+                    $res['DatasetIds'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->resource) {
             $res['Resource'] = null !== $this->resource ? $this->resource->toArray($noStream) : $this->resource;
         }
@@ -99,6 +119,17 @@ class taskSpec extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DatasetIds'])) {
+            if (!empty($map['DatasetIds'])) {
+                $model->datasetIds = [];
+                $n1 = 0;
+                foreach ($map['DatasetIds'] as $item1) {
+                    $model->datasetIds[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['Resource'])) {
             $model->resource = resource::fromMap($map['Resource']);
         }

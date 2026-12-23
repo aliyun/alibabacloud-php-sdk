@@ -2815,7 +2815,7 @@ class EhpcInstant extends OpenApiClient
     }
 
     /**
-     * Queries scheduling policies.
+     * Queries a list of scheduling policies.
      *
      * @param request - ListSchedulingPoliciesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2858,7 +2858,7 @@ class EhpcInstant extends OpenApiClient
     }
 
     /**
-     * Queries scheduling policies.
+     * Queries a list of scheduling policies.
      *
      * @param request - ListSchedulingPoliciesRequest
      *
@@ -2949,7 +2949,7 @@ class EhpcInstant extends OpenApiClient
     }
 
     /**
-     * Queries the list of network connections.
+     * Queries a list of network connections.
      *
      * @param tmpReq - ListVpcConnectionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3002,7 +3002,7 @@ class EhpcInstant extends OpenApiClient
     }
 
     /**
-     * Queries the list of network connections.
+     * Queries a list of network connections.
      *
      * @param request - ListVpcConnectionsRequest
      *
