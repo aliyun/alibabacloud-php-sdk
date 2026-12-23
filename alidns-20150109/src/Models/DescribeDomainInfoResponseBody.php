@@ -69,6 +69,11 @@ class DescribeDomainInfoResponseBody extends Model
     /**
      * @var string
      */
+    public $instanceEndTime;
+
+    /**
+     * @var string
+     */
     public $instanceId;
 
     /**
@@ -147,6 +152,7 @@ class DescribeDomainInfoResponseBody extends Model
         'groupName' => 'GroupName',
         'inBlackHole' => 'InBlackHole',
         'inClean' => 'InClean',
+        'instanceEndTime' => 'InstanceEndTime',
         'instanceId' => 'InstanceId',
         'lineType' => 'LineType',
         'minTtl' => 'MinTtl',
@@ -222,6 +228,10 @@ class DescribeDomainInfoResponseBody extends Model
 
         if (null !== $this->inClean) {
             $res['InClean'] = $this->inClean;
+        }
+
+        if (null !== $this->instanceEndTime) {
+            $res['InstanceEndTime'] = $this->instanceEndTime;
         }
 
         if (null !== $this->instanceId) {
@@ -333,6 +343,10 @@ class DescribeDomainInfoResponseBody extends Model
 
         if (isset($map['InClean'])) {
             $model->inClean = $map['InClean'];
+        }
+
+        if (isset($map['InstanceEndTime'])) {
+            $model->instanceEndTime = $map['InstanceEndTime'];
         }
 
         if (isset($map['InstanceId'])) {

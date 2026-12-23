@@ -538,6 +538,7 @@ use AlibabaCloud\SDK\Alidns\V20150109\Models\VerifyAtiAgentDnsRecordsRequest;
 use AlibabaCloud\SDK\Alidns\V20150109\Models\VerifyAtiAgentDnsRecordsResponse;
 use AlibabaCloud\SDK\Alidns\V20150109\Models\VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest;
 use AlibabaCloud\SDK\Alidns\V20150109\Models\VerifyAtiAgentRegisterInfoAcmeChallengeRecordResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -548,11 +549,10 @@ class Alidns extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
-        $this->_endpointRule = 'regional';
-        $this->_endpointMap = [
-            'cn-hangzhou' => 'alidns.aliyuncs.com',
-            'public' => 'alidns.aliyuncs.com',
-        ];
+        $this->_productId = 'Alidns';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
+        $this->_endpointRule = 'central';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('alidns', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
     }
@@ -582,11 +582,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a custom line for a domain name.
+     * Adds a custom line to a domain name.
      *
      * @remarks
-     * The end IP address of an IP address segment must be greater than or equal to its start IP address.
-     * The IP address ranges of segments cannot overlap across any custom lines for the domain name.
+     * The IP addresses in each IP address segment must meet the following condition: EndIp >= StartIp.
+     * The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.
      *
      * @param request - AddCustomLineRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -637,11 +637,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a custom line for a domain name.
+     * Adds a custom line to a domain name.
      *
      * @remarks
-     * The end IP address of an IP address segment must be greater than or equal to its start IP address.
-     * The IP address ranges of segments cannot overlap across any custom lines for the domain name.
+     * The IP addresses in each IP address segment must meet the following condition: EndIp >= StartIp.
+     * The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.
      *
      * @param request - AddCustomLineRequest
      *
@@ -659,7 +659,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a domain name to the DNS authoritative proxy service.
+     * Adds an authoritative DNS proxy domain name based on the specified parameters.
      *
      * @param request - AddDnsCacheDomainRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -730,7 +730,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a domain name to the DNS authoritative proxy service.
+     * Adds an authoritative DNS proxy domain name based on the specified parameters.
      *
      * @param request - AddDnsCacheDomainRequest
      *
@@ -748,7 +748,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds an access strategy.
+     * Creates an access policy.
      *
      * @param request - AddDnsGtmAccessStrategyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -851,7 +851,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds an access strategy.
+     * Creates an access policy.
      *
      * @param request - AddDnsGtmAccessStrategyRequest
      *
@@ -869,7 +869,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds an address pool.
+     * Creates an address pool.
      *
      * @param request - AddDnsGtmAddressPoolRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -956,7 +956,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds an address pool.
+     * Creates an address pool.
      *
      * @param request - AddDnsGtmAddressPoolRequest
      *
@@ -1063,10 +1063,12 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a domain name.
+     * Adds a domain name based on the specified parameters.
      *
      * @remarks
-     * For more information, see <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html)<props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
+     * For information about domain name validity, see:
+     * <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+     * <props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
      *
      * @param request - AddDomainRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1117,10 +1119,12 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a domain name.
+     * Adds a domain name based on the specified parameters.
      *
      * @remarks
-     * For more information, see <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html)<props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
+     * For information about domain name validity, see:
+     * <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+     * <props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
      *
      * @param request - AddDomainRequest
      *
@@ -1138,7 +1142,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Creates a backup for a domain based on the specified domain name and backup cycle.
+     * Creates a backup for a domain name based on the specified domain name and backup cycle.
      *
      * @param request - AddDomainBackupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1185,7 +1189,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Creates a backup for a domain based on the specified domain name and backup cycle.
+     * Creates a backup for a domain name based on the specified domain name and backup cycle.
      *
      * @param request - AddDomainBackupRequest
      *
@@ -1203,7 +1207,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Creates a domain name group.
+     * Adds a domain name group based on the specified parameters.
      *
      * @param request - AddDomainGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1246,7 +1250,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Creates a domain name group.
+     * Adds a domain name group based on the specified parameters.
      *
      * @param request - AddDomainGroupRequest
      *
@@ -1264,7 +1268,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a DNS record.
+     * Adds a DNS record based on the specified parameters.
      *
      * @param request - AddDomainRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1335,7 +1339,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a DNS record.
+     * Adds a DNS record based on the specified parameters.
      *
      * @param request - AddDomainRecordRequest
      *
@@ -1353,7 +1357,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Creates an access strategy based on the specified parameters.
+     * Creates an access policy.
      *
      * @param request - AddGtmAccessStrategyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1412,7 +1416,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Creates an access strategy based on the specified parameters.
+     * Creates an access policy.
      *
      * @param request - AddGtmAccessStrategyRequest
      *
@@ -1535,7 +1539,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a health check.
+     * Creates a health check.
      *
      * @param request - AddGtmMonitorRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1602,7 +1606,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a health check.
+     * Creates a health check.
      *
      * @param request - AddGtmMonitorRequest
      *
@@ -1620,7 +1624,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a disaster recovery plan.
+     * Creates a disaster recovery plan.
      *
      * @param request - AddGtmRecoveryPlanRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1671,7 +1675,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds a disaster recovery plan.
+     * Creates a disaster recovery plan.
      *
      * @param request - AddGtmRecoveryPlanRequest
      *
@@ -1689,13 +1693,13 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds an authoritative record for recursive resolution.
+     * Creates a built-in authoritative resolution record for recursion parse.
      *
      * @remarks
-     * - You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.
-     * - To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).
-     * - By default, the list of DNS records is sorted from newest to oldest.
-     * - You can specify a domain group ID (GroupId). The \\`All Domains\\` group includes all domain names. The \\`Default Group\\` includes domain names that are not assigned to a group.
+     * - You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.
+     * - You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.
+     * - By default, the DNS record list is sorted in descending order of the time when the records were added.
+     * - You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
      *
      * @param request - AddRecursionRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1770,13 +1774,13 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds an authoritative record for recursive resolution.
+     * Creates a built-in authoritative resolution record for recursion parse.
      *
      * @remarks
-     * - You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.
-     * - To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).
-     * - By default, the list of DNS records is sorted from newest to oldest.
-     * - You can specify a domain group ID (GroupId). The \\`All Domains\\` group includes all domain names. The \\`Default Group\\` includes domain names that are not assigned to a group.
+     * - You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.
+     * - You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.
+     * - By default, the DNS record list is sorted in descending order of the time when the records were added.
+     * - You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
      *
      * @param request - AddRecursionRecordRequest
      *
@@ -1867,11 +1871,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds the serverHold status to a specified domain name.
+     * Adds the serverHold status information for a specific domain name.
      *
      * @remarks
      * ## Request description
-     * - This API adds the serverHold property to a specified domain name.
+     * - This operation adds the serverHold attribute for a specified domain name.
      *
      * @param request - AddRspDomainServerHoldStatusForGatewayRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1918,11 +1922,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds the serverHold status to a specified domain name.
+     * Adds the serverHold status information for a specific domain name.
      *
      * @remarks
      * ## Request description
-     * - This API adds the serverHold property to a specified domain name.
+     * - This operation adds the serverHold attribute for a specified domain name.
      *
      * @param request - AddRspDomainServerHoldStatusForGatewayRequest
      *
@@ -1940,11 +1944,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds the serverHold status for a specified domain name.
+     * Adds the serverHold status information for a specific domain name.
      *
      * @remarks
-     * ## Request description
-     * - Adds the serverHold status for a specified domain name.
+     * ## Operation description
+     * - This operation adds the serverHold status information for a specified domain name.
      *
      * @param request - AddRspDomainServerHoldStatusForGatewayOteRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1991,11 +1995,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds the serverHold status for a specified domain name.
+     * Adds the serverHold status information for a specific domain name.
      *
      * @remarks
-     * ## Request description
-     * - Adds the serverHold status for a specified domain name.
+     * ## Operation description
+     * - This operation adds the serverHold status information for a specified domain name.
      *
      * @param request - AddRspDomainServerHoldStatusForGatewayOteRequest
      *
@@ -2157,11 +2161,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Changes the domain name that is attached to a Cloud DNS product.
+     * Replaces the domain name bound to an Alibaba Cloud DNS instance.
      *
      * @remarks
-     * - **You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.**
-     * - **This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.**
+     * - **Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.**
+     * - **This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.**
      *
      * @param request - ChangeDomainOfDnsProductRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2216,11 +2220,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Changes the domain name that is attached to a Cloud DNS product.
+     * Replaces the domain name bound to an Alibaba Cloud DNS instance.
      *
      * @remarks
-     * - **You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.**
-     * - **This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.**
+     * - **Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.**
+     * - **This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.**
      *
      * @param request - ChangeDomainOfDnsProductRequest
      *
@@ -2402,7 +2406,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Registers an agent - Step 2: Generates a DNS record for domain ownership verification.
+     * Generates DNS records for domain ownership verification in step 2 of agent registration.
      *
      * @param request - CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2445,7 +2449,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Registers an agent - Step 2: Generates a DNS record for domain ownership verification.
+     * Generates DNS records for domain ownership verification in step 2 of agent registration.
      *
      * @param request - CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest
      *
@@ -2463,7 +2467,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Submits a real-name registrant.
+     * Submits a registrant for real-name verification.
      *
      * @param request - CreateAtiRegistrantRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2542,7 +2546,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Submits a real-name registrant.
+     * Submits a registrant for real-name verification.
      *
      * @param request - CreateAtiRegistrantRequest
      *
@@ -2948,7 +2952,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Creates a public DNS AccessKey.
+     * Creates a Public DNS AccessKey.
      *
      * @param request - CreatePdnsAppKeyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2991,7 +2995,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Creates a public DNS AccessKey.
+     * Creates a Public DNS AccessKey.
      *
      * @param request - CreatePdnsAppKeyRequest
      *
@@ -3009,7 +3013,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Create Public DNS UDP IP Address Segment.
+     * Creates a UDP IP address range for Public DNS.
      *
      * @param request - CreatePdnsUdpIpSegmentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3060,7 +3064,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Create Public DNS UDP IP Address Segment.
+     * Creates a UDP IP address range for Public DNS.
      *
      * @param request - CreatePdnsUdpIpSegmentRequest
      *
@@ -3078,7 +3082,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Deletes Agent registration information.
+     * Deletes the agent registration information.
      *
      * @param request - DeleteAtiAgentRegisterInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3121,7 +3125,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Deletes Agent registration information.
+     * Deletes the agent registration information.
      *
      * @param request - DeleteAtiAgentRegisterInfoRequest
      *
@@ -3139,7 +3143,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Revokes a verified registrant.
+     * Revokes the real-name registration of a registrant.
      *
      * @param request - DeleteAtiRegistrantRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3182,7 +3186,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Revokes a verified registrant.
+     * Revokes the real-name registration of a registrant.
      *
      * @param request - DeleteAtiRegistrantRequest
      *
@@ -3265,7 +3269,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Deletes an address pool.
+     * Deletes an IPAM pool based on the specified parameters.
      *
      * @param request - DeleteCloudGtmAddressPoolRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3312,7 +3316,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Deletes an address pool.
+     * Deletes an IPAM pool based on the specified parameters.
      *
      * @param request - DeleteCloudGtmAddressPoolRequest
      *
@@ -4291,7 +4295,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of Agent registration information.
+     * Queries the details of an agent registration record.
      *
      * @param request - DescribeAtiAgentRegisterInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4334,7 +4338,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of Agent registration information.
+     * Queries the details of an agent registration record.
      *
      * @param request - DescribeAtiAgentRegisterInfoRequest
      *
@@ -4352,7 +4356,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries agent information from the Agent marketplace for the SDK.
+     * Queries the agent information for the SDK.
      *
      * @param request - DescribeAtiAgentRegisterInfoMarketRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4411,7 +4415,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries agent information from the Agent marketplace for the SDK.
+     * Queries the agent information for the SDK.
      *
      * @param request - DescribeAtiAgentRegisterInfoMarketRequest
      *
@@ -5016,7 +5020,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the global alert configuration for Global Traffic Manager (GTM).
+     * Retrieves the global alert configuration.
      *
      * @param request - DescribeCloudGtmGlobalAlertRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5059,7 +5063,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the global alert configuration for Global Traffic Manager (GTM).
+     * Retrieves the global alert configuration.
      *
      * @param request - DescribeCloudGtmGlobalAlertRequest
      *
@@ -5146,7 +5150,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.
+     * Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.
      *
      * @param request - DescribeCloudGtmInstanceConfigFullInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5197,7 +5201,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.
+     * Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.
      *
      * @param request - DescribeCloudGtmInstanceConfigFullInfoRequest
      *
@@ -5276,6 +5280,8 @@ class Alidns extends OpenApiClient
     }
 
     /**
+     * Retrieves the overview information of a GTM instance.
+     *
      * @param request - DescribeCloudGtmSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -5313,6 +5319,8 @@ class Alidns extends OpenApiClient
     }
 
     /**
+     * Retrieves the overview information of a GTM instance.
+     *
      * @param request - DescribeCloudGtmSummaryRequest
      *
      * @returns DescribeCloudGtmSummaryResponse
@@ -5579,7 +5587,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries authoritative proxy domain names based on the specified parameters.
+     * Queries the list of authoritative proxy domain names of a user based on a parameter query.
      *
      * @param request - DescribeDnsCacheDomainsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5630,7 +5638,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries authoritative proxy domain names based on the specified parameters.
+     * Queries the list of authoritative proxy domain names of a user based on a parameter query.
      *
      * @param request - DescribeDnsCacheDomainsRequest
      *
@@ -5648,7 +5656,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the access strategies for a Global Traffic Manager (GTM) instance.
+     * Retrieves the access policies of an instance by instance ID.
      *
      * @param request - DescribeDnsGtmAccessStrategiesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5703,7 +5711,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the access strategies for a Global Traffic Manager (GTM) instance.
+     * Retrieves the access policies of an instance by instance ID.
      *
      * @param request - DescribeDnsGtmAccessStrategiesRequest
      *
@@ -5721,7 +5729,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a specified access strategy.
+     * Retrieves the details of an access policy by using the access policy ID.
      *
      * @param request - DescribeDnsGtmAccessStrategyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5764,7 +5772,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a specified access strategy.
+     * Retrieves the details of an access policy by using the access policy ID.
      *
      * @param request - DescribeDnsGtmAccessStrategyRequest
      *
@@ -6030,7 +6038,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of an instance based on the specified instance ID.
+     * Retrieves the details of an instance by instance ID.
      *
      * @param request - DescribeDnsGtmInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6073,7 +6081,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of an instance based on the specified instance ID.
+     * Retrieves the details of an instance by instance ID.
      *
      * @param request - DescribeDnsGtmInstanceRequest
      *
@@ -6091,7 +6099,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of an address pool by its ID.
+     * Retrieves the details of an address pool by address pool ID.
      *
      * @param request - DescribeDnsGtmInstanceAddressPoolRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6134,7 +6142,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of an address pool by its ID.
+     * Retrieves the details of an address pool by address pool ID.
      *
      * @param request - DescribeDnsGtmInstanceAddressPoolRequest
      *
@@ -6152,7 +6160,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the address pools of a Global Traffic Manager (GTM) instance.
+     * Retrieves a list of address pools by GTM instance ID.
      *
      * @param request - DescribeDnsGtmInstanceAddressPoolsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6203,7 +6211,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the address pools of a Global Traffic Manager (GTM) instance.
+     * Retrieves a list of address pools by GTM instance ID.
      *
      * @param request - DescribeDnsGtmInstanceAddressPoolsRequest
      *
@@ -6416,7 +6424,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the operation logs for an instance.
+     * Retrieves a list of operation logs by instance ID.
      *
      * @param request - DescribeDnsGtmLogsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6479,7 +6487,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the operation logs for an instance.
+     * Retrieves a list of operation logs by instance ID.
      *
      * @param request - DescribeDnsGtmLogsRequest
      *
@@ -6497,7 +6505,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the available configurations for DNS health checks.
+     * Retrieves the configurable settings for DNS health checks.
      *
      * @param request - DescribeDnsGtmMonitorAvailableConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6536,7 +6544,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the available configurations for DNS health checks.
+     * Retrieves the configurable settings for DNS health checks.
      *
      * @param request - DescribeDnsGtmMonitorAvailableConfigRequest
      *
@@ -6554,7 +6562,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the health check configuration for an address pool.
+     * Retrieves the health check configuration of an address pool.
      *
      * @param request - DescribeDnsGtmMonitorConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6597,7 +6605,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the health check configuration for an address pool.
+     * Retrieves the health check configuration of an address pool.
      *
      * @param request - DescribeDnsGtmMonitorConfigRequest
      *
@@ -6615,7 +6623,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.
+     * Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.
      *
      * @param request - DescribeDnsProductInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6662,7 +6670,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.
+     * Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.
      *
      * @param request - DescribeDnsProductInstanceRequest
      *
@@ -6680,10 +6688,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of paid DNS product instances that match the specified parameters.
+     * Queries paid DNS product instances based on the specified parameters.
      *
      * @remarks
-     * > **If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.**
+     * > **If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.**
      *
      * @param request - DescribeDnsProductInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6750,10 +6758,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of paid DNS product instances that match the specified parameters.
+     * Queries paid DNS product instances based on the specified parameters.
      *
      * @remarks
-     * > **If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.**
+     * > **If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.**
      *
      * @param request - DescribeDnsProductInstancesRequest
      *
@@ -7327,10 +7335,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries information about a specified domain name.
+     * Queries the information about a specified domain name based on the parameter query.
      *
      * @remarks
-     * In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.
+     * In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.
      *
      * @param request - DescribeDomainInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7377,10 +7385,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries information about a specified domain name.
+     * Queries the information about a specified domain name based on the parameter query.
      *
      * @remarks
-     * In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.
+     * In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.
      *
      * @param request - DescribeDomainInfoRequest
      *
@@ -7398,7 +7406,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the operation logs for a domain name based on the specified parameters.
+     * Queries the operation logs of a domain name based on the specified parameters.
      *
      * @param request - DescribeDomainLogsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7465,7 +7473,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the operation logs for a domain name based on the specified parameters.
+     * Queries the operation logs of a domain name based on the specified parameters.
      *
      * @param request - DescribeDomainLogsRequest
      *
@@ -7740,7 +7748,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the request volumes for all paid domain names in your account.
+     * Queries the request volumes of all paid domain names under the account.
      *
      * @param request - DescribeDomainResolveStatisticsSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7811,7 +7819,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the request volumes for all paid domain names in your account.
+     * Queries the request volumes of all paid domain names under the account.
      *
      * @param request - DescribeDomainResolveStatisticsSummaryRequest
      *
@@ -7829,10 +7837,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the number of real-time requests for a specified primary domain name.
+     * Queries the real-time request volume data for a specified primary domain name.
      *
      * @remarks
-     * Real-time data is collected hourly.
+     * The statistical dimension for real-time data is hourly.
      *
      * @param request - DescribeDomainStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7887,10 +7895,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the number of real-time requests for a specified primary domain name.
+     * Queries the real-time request volume data for a specified primary domain name.
      *
      * @remarks
-     * Real-time data is collected hourly.
+     * The statistical dimension for real-time data is hourly.
      *
      * @param request - DescribeDomainStatisticsRequest
      *
@@ -7993,13 +8001,13 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries a list of domain names based on specified parameters.
+     * Queries the domain name list of the user based on a parameter query.
      *
      * @remarks
-     * 1. You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.
-     * 2. You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.
-     * 3. By default, domain names are sorted in descending order of their creation time.
-     * 4. You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.
+     * 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+     * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+     * 3. By default, the domain name list is sorted in descending order of the time when the domain names were added.
+     * 4. You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.
      *
      * @param request - DescribeDomainsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8066,13 +8074,13 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries a list of domain names based on specified parameters.
+     * Queries the domain name list of the user based on a parameter query.
      *
      * @remarks
-     * 1. You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.
-     * 2. You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.
-     * 3. By default, domain names are sorted in descending order of their creation time.
-     * 4. You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.
+     * 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+     * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+     * 3. By default, the domain name list is sorted in descending order of the time when the domain names were added.
+     * 4. You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.
      *
      * @param request - DescribeDomainsRequest
      *
@@ -8090,7 +8098,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the access policies for an instance.
+     * Queries the access policies of the current instance.
      *
      * @param request - DescribeGtmAccessStrategiesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8141,7 +8149,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the access policies for an instance.
+     * Queries the access policies of the current instance.
      *
      * @param request - DescribeGtmAccessStrategiesRequest
      *
@@ -8159,7 +8167,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of an access policy based on the policy ID.
+     * Retrieves the details of an access policy based on the policy ID.
      *
      * @param request - DescribeGtmAccessStrategyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8202,7 +8210,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of an access policy based on the policy ID.
+     * Retrieves the details of an access policy based on the policy ID.
      *
      * @param request - DescribeGtmAccessStrategyRequest
      *
@@ -8281,7 +8289,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.
+     * Retrieves the list of available alert groups for a GTM instance.
      *
      * @param request - DescribeGtmAvailableAlertGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8320,7 +8328,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.
+     * Retrieves the list of available alert groups for a GTM instance.
      *
      * @param request - DescribeGtmAvailableAlertGroupRequest
      *
@@ -8338,7 +8346,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of a Global Traffic Manager (GTM) instance.
+     * Retrieves the details of a GTM instance.
      *
      * @param request - DescribeGtmInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8385,7 +8393,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of a Global Traffic Manager (GTM) instance.
+     * Retrieves the details of a GTM instance.
      *
      * @param request - DescribeGtmInstanceRequest
      *
@@ -8403,7 +8411,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Describes the details of an address pool.
+     * Retrieves the details of an address pool.
      *
      * @param request - DescribeGtmInstanceAddressPoolRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8446,7 +8454,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Describes the details of an address pool.
+     * Retrieves the details of an address pool.
      *
      * @param request - DescribeGtmInstanceAddressPoolRequest
      *
@@ -8464,7 +8472,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Describes the address pools of a Global Traffic Manager (GTM) instance.
+     * Retrieves the address pools of a Global Traffic Manager (GTM) instance.
      *
      * @param request - DescribeGtmInstanceAddressPoolsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8515,7 +8523,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Describes the address pools of a Global Traffic Manager (GTM) instance.
+     * Retrieves the address pools of a Global Traffic Manager (GTM) instance.
      *
      * @param request - DescribeGtmInstanceAddressPoolsRequest
      *
@@ -8533,7 +8541,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the current status of an instance.
+     * Retrieves the current status of an instance.
      *
      * @param request - DescribeGtmInstanceStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8576,7 +8584,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the current status of an instance.
+     * Retrieves the current status of an instance.
      *
      * @param request - DescribeGtmInstanceStatusRequest
      *
@@ -8655,7 +8663,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries Global Traffic Manager (GTM) instances.
+     * Queries the list of Global Traffic Manager (GTM) instances.
      *
      * @param request - DescribeGtmInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8714,7 +8722,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries Global Traffic Manager (GTM) instances.
+     * Queries the list of Global Traffic Manager (GTM) instances.
      *
      * @param request - DescribeGtmInstancesRequest
      *
@@ -8732,7 +8740,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries a list of logs.
+     * Retrieves a list of logs.
      *
      * @param request - DescribeGtmLogsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8795,7 +8803,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries a list of logs.
+     * Retrieves a list of logs.
      *
      * @param request - DescribeGtmLogsRequest
      *
@@ -8870,7 +8878,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the health check configuration for an address pool.
+     * Retrieves the health check configuration of an address pool.
      *
      * @param request - DescribeGtmMonitorConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8913,7 +8921,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the health check configuration for an address pool.
+     * Retrieves the health check configuration of an address pool.
      *
      * @param request - DescribeGtmMonitorConfigRequest
      *
@@ -8931,7 +8939,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a disaster recovery plan.
+     * Queries the details of a disaster recovery plan.
      *
      * @param request - DescribeGtmRecoveryPlanRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8974,7 +8982,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the details of a disaster recovery plan.
+     * Queries the details of a disaster recovery plan.
      *
      * @param request - DescribeGtmRecoveryPlanRequest
      *
@@ -8992,7 +9000,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Describes the available configurations for a disaster recovery plan.
+     * Retrieves the available configurations for a disaster recovery plan.
      *
      * @param request - DescribeGtmRecoveryPlanAvailableConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9031,7 +9039,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Describes the available configurations for a disaster recovery plan.
+     * Retrieves the available configurations for a disaster recovery plan.
      *
      * @param request - DescribeGtmRecoveryPlanAvailableConfigRequest
      *
@@ -9049,7 +9057,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries a list of disaster recovery plans.
+     * Retrieves a list of disaster recovery plans.
      *
      * @param request - DescribeGtmRecoveryPlansRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9100,7 +9108,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries a list of disaster recovery plans.
+     * Retrieves a list of disaster recovery plans.
      *
      * @param request - DescribeGtmRecoveryPlansRequest
      *
@@ -9118,7 +9126,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of domain names that are attached to an instance.
+     * Retrieves the list of domain names bound to an instance.
      *
      * @param request - DescribeInstanceDomainsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9173,7 +9181,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of domain names that are attached to an instance.
+     * Retrieves the list of domain names bound to an instance.
      *
      * @param request - DescribeInstanceDomainsRequest
      *
@@ -9191,10 +9199,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a global overview of statistics for public authoritative DNS.
+     * Queries the global overview of public authoritative resolution statistics.
      *
      * @remarks
-     * Real-time data is aggregated hourly.
+     * Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.
      *
      * @param request - DescribeInterAuthStatisticsGlobalOverviewRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9245,10 +9253,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a global overview of statistics for public authoritative DNS.
+     * Queries the global overview of public authoritative resolution statistics.
      *
      * @remarks
-     * Real-time data is aggregated hourly.
+     * Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.
      *
      * @param request - DescribeInterAuthStatisticsGlobalOverviewRequest
      *
@@ -9266,10 +9274,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Historical statistics for public authoritative DNS resolution.
+     * Queries the trends of public network authoritative parse statistics.
      *
      * @remarks
-     * Real-time data statistics are aggregated hourly.
+     * - The statistical dimension for real-time data is hourly.
+     * - This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
      *
      * @param request - DescribeInterAuthStatisticsHistoryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9332,10 +9341,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Historical statistics for public authoritative DNS resolution.
+     * Queries the trends of public network authoritative parse statistics.
      *
      * @remarks
-     * Real-time data statistics are aggregated hourly.
+     * - The statistical dimension for real-time data is hourly.
+     * - This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
      *
      * @param request - DescribeInterAuthStatisticsHistoryRequest
      *
@@ -9353,10 +9363,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the summary list of public authoritative parse statistics.
+     * Queries the summary list of statistics information for public authoritative resolution.
      *
      * @remarks
-     * Real-time data is aggregated by hour.
+     * - The statistical dimension for real-time data is by hour.
+     * - This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
      *
      * @param request - DescribeInterAuthStatisticsSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9447,10 +9458,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the summary list of public authoritative parse statistics.
+     * Queries the summary list of statistics information for public authoritative resolution.
      *
      * @remarks
-     * Real-time data is aggregated by hour.
+     * - The statistical dimension for real-time data is by hour.
+     * - This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
      *
      * @param request - DescribeInterAuthStatisticsSummaryRequest
      *
@@ -9468,7 +9480,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a zone-level overview of statistics for public authoritative DNS.
+     * Retrieves the zone dimension overview of statistics information for public authoritative resolution.
+     *
+     * @remarks
+     * Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
      *
      * @param request - DescribeInterAuthStatisticsZoneOverviewRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9515,7 +9530,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a zone-level overview of statistics for public authoritative DNS.
+     * Retrieves the zone dimension overview of statistics information for public authoritative resolution.
+     *
+     * @remarks
+     * Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
      *
      * @param request - DescribeInterAuthStatisticsZoneOverviewRequest
      *
@@ -9533,7 +9551,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Query parsing logs.
+     * Queries DNS resolution logs.
      *
      * @param request - DescribeInternetDnsLogsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9612,7 +9630,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Query parsing logs.
+     * Queries DNS resolution logs.
      *
      * @param request - DescribeInternetDnsLogsRequest
      *
@@ -9630,7 +9648,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of cache refresh instances.
+     * Queries a list of cache refresh plans.
      *
      * @param request - DescribeIspFlushCacheInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9697,7 +9715,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of cache refresh instances.
+     * Queries a list of cache refresh plans.
      *
      * @param request - DescribeIspFlushCacheInstancesRequest
      *
@@ -9715,7 +9733,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the remaining number of cache refresh operations available.
+     * Retrieves the remaining cache refresh quota.
      *
      * @param request - DescribeIspFlushCacheRemainQuotaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9754,7 +9772,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the remaining number of cache refresh operations available.
+     * Retrieves the remaining cache refresh quota.
      *
      * @param request - DescribeIspFlushCacheRemainQuotaRequest
      *
@@ -9772,7 +9790,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of a cache flush task.
+     * Retrieves the details of a cache refresh task.
      *
      * @param request - DescribeIspFlushCacheTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9815,7 +9833,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of a cache flush task.
+     * Retrieves the details of a cache refresh task.
      *
      * @param request - DescribeIspFlushCacheTaskRequest
      *
@@ -9833,7 +9851,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of cache refresh tasks.
+     * Retrieves a list of cache refresh tasks.
      *
      * @param request - DescribeIspFlushCacheTasksRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9900,7 +9918,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of cache refresh tasks.
+     * Retrieves a list of cache refresh tasks.
      *
      * @param request - DescribeIspFlushCacheTasksRequest
      *
@@ -9918,7 +9936,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the overview of Public DNS user data.
+     * Retrieves an overview of Public DNS user data.
      *
      * @param request - DescribePdnsAccountSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9965,7 +9983,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the overview of Public DNS user data.
+     * Retrieves an overview of Public DNS user data.
      *
      * @param request - DescribePdnsAccountSummaryRequest
      *
@@ -9983,7 +10001,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Query the details of a public DNS AppKey.
+     * Retrieves the details of a Public DNS AppKey.
      *
      * @param request - DescribePdnsAppKeyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10030,7 +10048,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Query the details of a public DNS AppKey.
+     * Retrieves the details of a Public DNS AppKey.
      *
      * @param request - DescribePdnsAppKeyRequest
      *
@@ -10048,7 +10066,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of AppKeys of Public DNS.
+     * Retrieves the list of Public DNS AppKeys.
      *
      * @param request - DescribePdnsAppKeysRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10087,7 +10105,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of AppKeys of Public DNS.
+     * Retrieves the list of Public DNS AppKeys.
      *
      * @param request - DescribePdnsAppKeysRequest
      *
@@ -10105,7 +10123,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the operation log list of Public DNS.
+     * Queries the list of operation logs for Public DNS.
      *
      * @param request - DescribePdnsOperateLogsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10172,7 +10190,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the operation log list of Public DNS.
+     * Queries the list of operation logs for Public DNS.
      *
      * @param request - DescribePdnsOperateLogsRequest
      *
@@ -10267,7 +10285,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the request statistics for a specified subdomain.
+     * Queries the request volume statistics for a specified subdomain.
      *
      * @param request - DescribePdnsRequestStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10334,7 +10352,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the request statistics for a specified subdomain.
+     * Queries the request volume statistics for a specified subdomain.
      *
      * @param request - DescribePdnsRequestStatisticsRequest
      *
@@ -10352,7 +10370,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of Public DNS threat logs.
+     * Retrieves the list of public DNS threat logs.
      *
      * @param request - DescribePdnsThreatLogsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10423,7 +10441,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of Public DNS threat logs.
+     * Retrieves the list of public DNS threat logs.
      *
      * @param request - DescribePdnsThreatLogsRequest
      *
@@ -10441,7 +10459,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves Public DNS threat statistics.
+     * Retrieves threat statistics for Public DNS.
      *
      * @param request - DescribePdnsThreatStatisticRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10492,7 +10510,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves Public DNS threat statistics.
+     * Retrieves threat statistics for Public DNS.
      *
      * @param request - DescribePdnsThreatStatisticRequest
      *
@@ -10510,7 +10528,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the public DNS threat statistics list.
+     * Retrieves the list of Public DNS threat statistics.
      *
      * @param request - DescribePdnsThreatStatisticsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10597,7 +10615,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the public DNS threat statistics list.
+     * Retrieves the list of Public DNS threat statistics.
      *
      * @param request - DescribePdnsThreatStatisticsRequest
      *
@@ -10615,7 +10633,13 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of Public DNS UDP IP address ranges.
+     * Retrieves the list of IP address segments bound to an enterprise recursive gateway.
+     *
+     * @remarks
+     * 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+     * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+     * 3. By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.
+     * 4. You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
      *
      * @param request - DescribePdnsUdpIpSegmentsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10662,7 +10686,13 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of Public DNS UDP IP address ranges.
+     * Retrieves the list of IP address segments bound to an enterprise recursive gateway.
+     *
+     * @remarks
+     * 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+     * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+     * 3. By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.
+     * 4. You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
      *
      * @param request - DescribePdnsUdpIpSegmentsRequest
      *
@@ -10680,7 +10710,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves user information for Public DNS.
+     * Retrieves the user information of Public DNS.
      *
      * @param request - DescribePdnsUserInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10719,7 +10749,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves user information for Public DNS.
+     * Retrieves the user information of Public DNS.
      *
      * @param request - DescribePdnsUserInfoRequest
      *
@@ -10737,7 +10767,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the operation logs for the DNS records of a domain name.
+     * Retrieves the DNS record operation logs for a domain name based on the specified parameters.
      *
      * @param request - DescribeRecordLogsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10804,7 +10834,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the operation logs for the DNS records of a domain name.
+     * Retrieves the DNS record operation logs for a domain name based on the specified parameters.
      *
      * @param request - DescribeRecordLogsRequest
      *
@@ -11002,7 +11032,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries statistics on the request volume for all subdomains of a specified domain name.
+     * Queries the request volume statistics for all subdomains under a specified domain name.
      *
      * @param request - DescribeRecordStatisticsSummaryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11077,7 +11107,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries statistics on the request volume for all subdomains of a specified domain name.
+     * Queries the request volume statistics for all subdomains under a specified domain name.
      *
      * @param request - DescribeRecordStatisticsSummaryRequest
      *
@@ -11095,7 +11125,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Describes a built-in authoritative DNS record used for recursive resolution.
+     * Queries the details of built-in authoritative resolution parse records in HTTPDNS.
      *
      * @param request - DescribeRecursionRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11134,7 +11164,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Describes a built-in authoritative DNS record used for recursive resolution.
+     * Queries the details of built-in authoritative resolution parse records in HTTPDNS.
      *
      * @param request - DescribeRecursionRecordRequest
      *
@@ -11152,10 +11182,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of an authoritative zone for recursive resolution.
+     * Queries the details of a built-in authoritative zone in HTTPDNS.
      *
      * @remarks
-     * Real-time data is measured hourly.
+     * Real-time data is aggregated on an hourly basis.
      *
      * @param request - DescribeRecursionZoneRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11194,10 +11224,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the details of an authoritative zone for recursive resolution.
+     * Queries the details of a built-in authoritative zone in HTTPDNS.
      *
      * @remarks
-     * Real-time data is measured hourly.
+     * Real-time data is aggregated on an hourly basis.
      *
      * @param request - DescribeRecursionZoneRequest
      *
@@ -11215,7 +11245,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves all DNS records for a specific subdomain based on the specified parameters.
+     * Queries all DNS records for a specified subdomain based on the input parameters.
      *
      * @param request - DescribeSubDomainRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11282,7 +11312,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves all DNS records for a specific subdomain based on the specified parameters.
+     * Queries all DNS records for a specified subdomain based on the input parameters.
      *
      * @param request - DescribeSubDomainRecordsRequest
      *
@@ -11300,7 +11330,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries all lines supported by Cloud DNS.
+     * Queries all resolution lines supported by Alibaba Cloud DNS.
      *
      * @param request - DescribeSupportLinesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11347,7 +11377,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries all lines supported by Cloud DNS.
+     * Queries all resolution lines supported by Alibaba Cloud DNS.
      *
      * @param request - DescribeSupportLinesRequest
      *
@@ -11434,7 +11464,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the domain names transferred between accounts based on the specified input parameters.
+     * Queries the list of cross-account DNS transfers based on the specified parameters.
      *
      * @param request - DescribeTransferDomainsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11497,7 +11527,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the domain names transferred between accounts based on the specified input parameters.
+     * Queries the list of cross-account DNS transfers based on the specified parameters.
      *
      * @param request - DescribeTransferDomainsRequest
      *
@@ -11712,7 +11742,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of Agent registration information.
+     * Queries a list of agent registration records.
      *
      * @param request - ListAtiAgentRegisterInfosRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11787,7 +11817,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the list of Agent registration information.
+     * Queries a list of agent registration records.
      *
      * @param request - ListAtiAgentRegisterInfosRequest
      *
@@ -12242,6 +12272,8 @@ class Alidns extends OpenApiClient
     }
 
     /**
+     * Retrieves the list of alert groups available to the user.
+     *
      * @param request - ListCloudGtmAvailableAlertGroupsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -12279,6 +12311,8 @@ class Alidns extends OpenApiClient
     }
 
     /**
+     * Retrieves the list of alert groups available to the user.
+     *
      * @param request - ListCloudGtmAvailableAlertGroupsRequest
      *
      * @returns ListCloudGtmAvailableAlertGroupsResponse
@@ -12295,7 +12329,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of instance configurations that contain access domain names and address pool information.
+     * Queries the list of instance configurations, including access domain names and address pool information.
      *
      * @param request - ListCloudGtmInstanceConfigsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12366,7 +12400,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of instance configurations that contain access domain names and address pool information.
+     * Queries the list of instance configurations, including access domain names and address pool information.
      *
      * @param request - ListCloudGtmInstanceConfigsRequest
      *
@@ -12384,7 +12418,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of GTM 3.0 instances based on the specified parameters.
+     * Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.
      *
      * @param request - ListCloudGtmInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12447,7 +12481,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of GTM 3.0 instances based on the specified parameters.
+     * Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.
      *
      * @param request - ListCloudGtmInstancesRequest
      *
@@ -12465,7 +12499,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Lists the health check monitoring nodes based on the specified input parameters.
+     * Queries the list of health check probe nodes based on the specified parameters.
      *
      * @param request - ListCloudGtmMonitorNodesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12508,7 +12542,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Lists the health check monitoring nodes based on the specified input parameters.
+     * Queries the list of health check probe nodes based on the specified parameters.
      *
      * @param request - ListCloudGtmMonitorNodesRequest
      *
@@ -12526,7 +12560,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries health check templates based on the specified parameters.
+     * Queries a list of health probe templates based on the specified parameters.
      *
      * @param request - ListCloudGtmMonitorTemplatesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12585,7 +12619,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries health check templates based on the specified parameters.
+     * Queries a list of health probe templates based on the specified parameters.
      *
      * @param request - ListCloudGtmMonitorTemplatesRequest
      *
@@ -12603,7 +12637,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Lists the built-in authoritative records for recursive resolution.
+     * Queries the built-in authoritative resolution parse records of HTTPDNS.
      *
      * @param request - ListRecursionRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12686,7 +12720,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Lists the built-in authoritative records for recursive resolution.
+     * Queries the built-in authoritative resolution parse records of HTTPDNS.
      *
      * @param request - ListRecursionRecordsRequest
      *
@@ -12704,13 +12738,13 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the zones that are used for recursive resolution of built-in authoritative domain names.
+     * Queries the built-in authoritative zones of HTTPDNS.
      *
      * @remarks
-     * - Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.
-     * - Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.
-     * - If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.
-     * - If you specify multiple tag key-value pairs, the resources that match all of them are returned.
+     * - Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.
+     * - Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.
+     * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.
+     * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
      *
      * @param request - ListRecursionZonesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12769,13 +12803,13 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Queries the zones that are used for recursive resolution of built-in authoritative domain names.
+     * Queries the built-in authoritative zones of HTTPDNS.
      *
      * @remarks
-     * - Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.
-     * - Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.
-     * - If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.
-     * - If you specify multiple tag key-value pairs, the resources that match all of them are returned.
+     * - Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.
+     * - Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.
+     * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.
+     * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
      *
      * @param request - ListRecursionZonesRequest
      *
@@ -13081,10 +13115,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds or deletes domain names and DNS records in batches.
+     * Performs batch operations to add or delete domain names and DNS records.
      *
      * @remarks
-     * Use this operation for batch DNS tasks that do not require immediate execution.
+     * Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.
      *
      * @param request - OperateBatchDomainRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13131,10 +13165,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Adds or deletes domain names and DNS records in batches.
+     * Performs batch operations to add or delete domain names and DNS records.
      *
      * @remarks
-     * Use this operation for batch DNS tasks that do not require immediate execution.
+     * Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.
      *
      * @param request - OperateBatchDomainRequest
      *
@@ -13152,7 +13186,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Pause Public DNS Service.
+     * Pauses the public DNS service.
      *
      * @param request - PausePdnsServiceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13195,7 +13229,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Pause Public DNS Service.
+     * Pauses the public DNS service.
      *
      * @param request - PausePdnsServiceRequest
      *
@@ -13282,7 +13316,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Delete Public DNS AppKey.
+     * Deletes a Public DNS AppKey.
      *
      * @param request - RemovePdnsAppKeyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13325,7 +13359,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Delete Public DNS AppKey.
+     * Deletes a Public DNS AppKey.
      *
      * @param request - RemovePdnsAppKeyRequest
      *
@@ -13343,7 +13377,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Remove Public DNS UDP IP Segment.
+     * Deletes the UDP IP address CIDR block of public DNS.
      *
      * @param request - RemovePdnsUdpIpSegmentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13386,7 +13420,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Remove Public DNS UDP IP Segment.
+     * Deletes the UDP IP address CIDR block of public DNS.
      *
      * @param request - RemovePdnsUdpIpSegmentRequest
      *
@@ -13625,7 +13659,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Replaces the address pools associated with an instance.
+     * Replaces the address pools associated with an instance based on the specified parameters.
      *
      * @param tmpReq - ReplaceCloudGtmInstanceConfigAddressPoolRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13686,7 +13720,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Replaces the address pools associated with an instance.
+     * Replaces the address pools associated with an instance based on the specified parameters.
      *
      * @param request - ReplaceCloudGtmInstanceConfigAddressPoolRequest
      *
@@ -13704,7 +13738,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Resume Public DNS Service.
+     * Restores the public DNS service.
      *
      * @param request - ResumePdnsServiceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13747,7 +13781,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Resume Public DNS Service.
+     * Restores the public DNS service.
      *
      * @param request - ResumePdnsServiceRequest
      *
@@ -13832,7 +13866,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Revokes the registration information of an Agent.
+     * Revokes the registration information of an agent.
      *
      * @param request - RevokeAtiAgentRegisterInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13883,7 +13917,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Revokes the registration information of an Agent.
+     * Revokes the registration information of an agent.
      *
      * @param request - RevokeAtiAgentRegisterInfoRequest
      *
@@ -13901,7 +13935,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Revokes a real-name registrant.
+     * Revokes the real-name verification for a registrant.
      *
      * @param request - RevokeAtiRegistrantRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13944,7 +13978,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Revokes a real-name registrant.
+     * Revokes the real-name verification for a registrant.
      *
      * @param request - RevokeAtiRegistrantRequest
      *
@@ -14023,7 +14057,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Searches for agents in the Agent Marketplace.
+     * Searches for agents in the Agent Square.
      *
      * @param request - SearchAtiAgentRegisterInfoMarketRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14094,7 +14128,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Searches for agents in the Agent Marketplace.
+     * Searches for agents in the Agent Square.
      *
      * @param request - SearchAtiAgentRegisterInfoMarketRequest
      *
@@ -14314,7 +14348,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves instance configurations that match the specified parameters.
+     * Searches for instance configurations based on the specified parameters.
      *
      * @param request - SearchCloudGtmInstanceConfigsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14393,7 +14427,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Retrieves instance configurations that match the specified parameters.
+     * Searches for instance configurations based on the specified parameters.
      *
      * @param request - SearchCloudGtmInstanceConfigsRequest
      *
@@ -14411,7 +14445,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * This operation searches for instances based on specified parameters.
+     * Queries a list of instances based on the specified parameters.
      *
      * @param request - SearchCloudGtmInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14474,7 +14508,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * This operation searches for instances based on specified parameters.
+     * Queries a list of instances based on the specified parameters.
      *
      * @param request - SearchCloudGtmInstancesRequest
      *
@@ -14492,7 +14526,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Searches for health check templates.
+     * Queries the list of health check templates.
      *
      * @param request - SearchCloudGtmMonitorTemplatesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14551,7 +14585,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Searches for health check templates.
+     * Queries the list of health check templates.
      *
      * @param request - SearchCloudGtmMonitorTemplatesRequest
      *
@@ -14569,7 +14603,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Searches for built-in authoritative DNS records used for recursive resolution.
+     * Searches for the built-in authoritative resolution parse records of HTTPDNS.
      *
      * @param request - SearchRecursionRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14664,7 +14698,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Searches for built-in authoritative DNS records used for recursive resolution.
+     * Searches for the built-in authoritative resolution parse records of HTTPDNS.
      *
      * @param request - SearchRecursionRecordsRequest
      *
@@ -14682,13 +14716,13 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Searches for zones of built-in authoritative domain names used for recursive resolution.
+     * Searches for built-in authoritative domain zones in HTTPDNS.
      *
      * @remarks
-     * - To retrieve resources, you must specify at least `ResourceId.N` or `Tag.N` (`Tag.N.Key` and `Tag.N.Value`) in the request.
-     * - `Tag.N` is a resource tag that consists of a key-value pair. If you specify only `Tag.N.Key`, all tag values associated with that key are returned. If you specify only `Tag.N.Value`, an error is returned.
-     * - If you specify both `Tag.N` and `ResourceId.N`, the operation returns only the resources that are identified by `ResourceId.N` and match all the specified tag key-value pairs.
-     * - If you specify multiple tag key-value pairs, only resources that match all of them are returned.
+     * - Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.
+     * - Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.
+     * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.
+     * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
      *
      * @param tmpReq - SearchRecursionZonesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14765,13 +14799,13 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Searches for zones of built-in authoritative domain names used for recursive resolution.
+     * Searches for built-in authoritative domain zones in HTTPDNS.
      *
      * @remarks
-     * - To retrieve resources, you must specify at least `ResourceId.N` or `Tag.N` (`Tag.N.Key` and `Tag.N.Value`) in the request.
-     * - `Tag.N` is a resource tag that consists of a key-value pair. If you specify only `Tag.N.Key`, all tag values associated with that key are returned. If you specify only `Tag.N.Value`, an error is returned.
-     * - If you specify both `Tag.N` and `ResourceId.N`, the operation returns only the resources that are identified by `ResourceId.N` and match all the specified tag key-value pairs.
-     * - If you specify multiple tag key-value pairs, only resources that match all of them are returned.
+     * - Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.
+     * - Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.
+     * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.
+     * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
      *
      * @param request - SearchRecursionZonesRequest
      *
@@ -14789,7 +14823,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&M) efficiency of the GTM instance.
+     * Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&M efficiency of GTM parse.
      *
      * @param request - SetCloudGtmInstanceConfigLogSwitchRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14840,7 +14874,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&M) efficiency of the GTM instance.
+     * Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&M efficiency of GTM parse.
      *
      * @param request - SetCloudGtmInstanceConfigLogSwitchRequest
      *
@@ -15337,7 +15371,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Submits Agent registration information.
+     * Submits the agent registration information.
      *
      * @param request - SubmitAtiAgentRegisterInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15388,7 +15422,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Submits Agent registration information.
+     * Submits the agent registration information.
      *
      * @param request - SubmitAtiAgentRegisterInfoRequest
      *
@@ -15824,7 +15858,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Modify AppKey State.
+     * Modifies the status of an AppKey.
      *
      * @param request - UpdateAppKeyStateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15871,7 +15905,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Modify AppKey State.
+     * Modifies the status of an AppKey.
      *
      * @param request - UpdateAppKeyStateRequest
      *
@@ -15889,7 +15923,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates the registration information of an Agent.
+     * Updates the registration information of an agent.
      *
      * @param tmpReq - UpdateAtiAgentRegisterInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15970,7 +16004,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates the registration information of an Agent.
+     * Updates the registration information of an agent.
      *
      * @param request - UpdateAtiAgentRegisterInfoRequest
      *
@@ -15988,7 +16022,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates alert settings.
+     * Updates the alert settings.
      *
      * @param request - UpdateAtiAlertSettingsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16035,7 +16069,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates alert settings.
+     * Updates the alert settings.
      *
      * @param request - UpdateAtiAlertSettingsRequest
      *
@@ -16053,7 +16087,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Modifies a real-name registrant.
+     * Modifies the real-name registrant.
      *
      * @param request - UpdateAtiRegistrantRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16136,7 +16170,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Modifies a real-name registrant.
+     * Modifies the real-name registrant.
      *
      * @param request - UpdateAtiRegistrantRequest
      *
@@ -16545,7 +16579,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates the load balancing policy of an address pool.
+     * Modifies the load balancing policy of an address pool.
      *
      * @param request - UpdateCloudGtmAddressPoolLbStrategyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16600,7 +16634,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates the load balancing policy of an address pool.
+     * Modifies the load balancing policy of an address pool.
      *
      * @param request - UpdateCloudGtmAddressPoolLbStrategyRequest
      *
@@ -16756,7 +16790,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * 更新全局流量管理告警设置.
+     * Updates the global traffic management alert settings.
      *
      * @param tmpReq - UpdateCloudGtmGlobalAlertRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16817,7 +16851,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * 更新全局流量管理告警设置.
+     * Updates the global traffic management alert settings.
      *
      * @param request - UpdateCloudGtmGlobalAlertRequest
      *
@@ -16835,6 +16869,8 @@ class Alidns extends OpenApiClient
     }
 
     /**
+     * Updates the alert configuration of an instance.
+     *
      * @param tmpReq - UpdateCloudGtmInstanceConfigAlertRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -16906,6 +16942,8 @@ class Alidns extends OpenApiClient
     }
 
     /**
+     * Updates the alert configuration of an instance.
+     *
      * @param request - UpdateCloudGtmInstanceConfigAlertRequest
      *
      * @returns UpdateCloudGtmInstanceConfigAlertResponse
@@ -17003,11 +17041,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates the enablement status of an instance configuration based on the input parameters.
+     * Updates the enable status of an instance based on the specified parameters.
      *
      * @remarks
-     * - If a domain name is **enabled** and its health status is **Normal**, the service associated with the access domain name is **active**.
-     * - If a domain name is **disabled** or its health status is **abnormal**, the service associated with the access domain name is **unavailable**.
+     * - If the domain name is **enabled** and the health status is **Normal**, the service availability status of the accessed domain name is **Available**.
+     * - If the domain name is **disabled** or the health status is **Abnormal**, the service availability status of the accessed domain name is **Unavailable**.
      *
      * @param request - UpdateCloudGtmInstanceConfigEnableStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17062,11 +17100,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates the enablement status of an instance configuration based on the input parameters.
+     * Updates the enable status of an instance based on the specified parameters.
      *
      * @remarks
-     * - If a domain name is **enabled** and its health status is **Normal**, the service associated with the access domain name is **active**.
-     * - If a domain name is **disabled** or its health status is **abnormal**, the service associated with the access domain name is **unavailable**.
+     * - If the domain name is **enabled** and the health status is **Normal**, the service availability status of the accessed domain name is **Available**.
+     * - If the domain name is **disabled** or the health status is **Abnormal**, the service availability status of the accessed domain name is **Unavailable**.
      *
      * @param request - UpdateCloudGtmInstanceConfigEnableStatusRequest
      *
@@ -17234,6 +17272,8 @@ class Alidns extends OpenApiClient
     }
 
     /**
+     * Updates the name of an instance.
+     *
      * @param request - UpdateCloudGtmInstanceNameRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -17283,6 +17323,8 @@ class Alidns extends OpenApiClient
     }
 
     /**
+     * Updates the name of an instance.
+     *
      * @param request - UpdateCloudGtmInstanceNameRequest
      *
      * @returns UpdateCloudGtmInstanceNameResponse
@@ -17398,6 +17440,8 @@ class Alidns extends OpenApiClient
     }
 
     /**
+     * Modifies the remark of a health check template.
+     *
      * @param request - UpdateCloudGtmMonitorTemplateRemarkRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -17447,6 +17491,8 @@ class Alidns extends OpenApiClient
     }
 
     /**
+     * Modifies the remark of a health check template.
+     *
      * @param request - UpdateCloudGtmMonitorTemplateRemarkRequest
      *
      * @returns UpdateCloudGtmMonitorTemplateRemarkResponse
@@ -17540,7 +17586,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Modifies the weight of a DNS record based on the specified parameters.
+     * Updates the weight of a DNS record based on the specified parameters.
      *
      * @param request - UpdateDNSSLBWeightRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17591,7 +17637,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Modifies the weight of a DNS record based on the specified parameters.
+     * Updates the weight of a DNS record based on the specified parameters.
      *
      * @param request - UpdateDNSSLBWeightRequest
      *
@@ -18433,7 +18479,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates an access policy.
+     * Updates an access policy based on the specified parameters.
      *
      * @param request - UpdateGtmAccessStrategyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -18492,7 +18538,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates an access policy.
+     * Updates an access policy based on the specified parameters.
      *
      * @param request - UpdateGtmAccessStrategyRequest
      *
@@ -19059,7 +19105,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates the remarks for a built-in authoritative record in HTTPDNS.
+     * Modifies the remark of a built-in authoritative resolution record in HTTPDNS.
      *
      * @param request - UpdateRecursionRecordRemarkRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19106,7 +19152,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates the remarks for a built-in authoritative record in HTTPDNS.
+     * Modifies the remark of a built-in authoritative resolution record in HTTPDNS.
      *
      * @param request - UpdateRecursionRecordRemarkRequest
      *
@@ -19337,11 +19383,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Modifies the recursive proxy mode for a zone.
+     * Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.
      *
      * @remarks
-     * The end IP address of each IP segment must be greater than or equal to the start IP address.
-     * The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.
+     * The IP addresses in each IP address range must meet the following requirement: EndIp >= StartIp.
+     * The IP address ranges in all custom lines under a domain name must not overlap.
      *
      * @param request - UpdateRecursionZoneProxyPatternRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19388,11 +19434,11 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Modifies the recursive proxy mode for a zone.
+     * Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.
      *
      * @remarks
-     * The end IP address of each IP segment must be greater than or equal to the start IP address.
-     * The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.
+     * The IP addresses in each IP address range must meet the following requirement: EndIp >= StartIp.
+     * The IP address ranges in all custom lines under a domain name must not overlap.
      *
      * @param request - UpdateRecursionZoneProxyPatternRequest
      *
@@ -19560,10 +19606,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates the server-side status of a domain name.
+     * Updates the status information of a specific domain name.
      *
      * @remarks
-     * This operation updates the server-side status of a domain name.
+     * This operation updates the server status of a domain name.
      *
      * @param request - UpdateRspDomainServerProhibitStatusForGatewayOteRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19614,10 +19660,10 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Updates the server-side status of a domain name.
+     * Updates the status information of a specific domain name.
      *
      * @remarks
-     * This operation updates the server-side status of a domain name.
+     * This operation updates the server status of a domain name.
      *
      * @param request - UpdateRspDomainServerProhibitStatusForGatewayOteRequest
      *
@@ -19712,7 +19758,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Validates a UDP IP address segment for Public DNS.
+     * Validates the UDP IP address ranges of Public DNS.
      *
      * @param request - ValidatePdnsUdpIpSegmentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19759,7 +19805,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Validates a UDP IP address segment for Public DNS.
+     * Validates the UDP IP address ranges of Public DNS.
      *
      * @param request - ValidatePdnsUdpIpSegmentRequest
      *
@@ -19842,7 +19888,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Triggers an ACME pre-check.
+     * Triggers an ACME precheck.
      *
      * @param request - VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19885,7 +19931,7 @@ class Alidns extends OpenApiClient
     }
 
     /**
-     * Triggers an ACME pre-check.
+     * Triggers an ACME precheck.
      *
      * @param request - VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest
      *
