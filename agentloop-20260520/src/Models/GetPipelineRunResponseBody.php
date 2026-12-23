@@ -6,6 +6,8 @@ namespace AlibabaCloud\SDK\AgentLoop\V20260520\Models;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineRunResponseBody\asyncNodes;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineRunResponseBody\backfill;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineRunResponseBody\backfillStats;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineRunResponseBody\nodeExecutions;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetPipelineRunResponseBody\pipelineSnapshot;
 
@@ -25,6 +27,16 @@ class GetPipelineRunResponseBody extends Model
      * @var int
      */
     public $attempt;
+
+    /**
+     * @var backfill
+     */
+    public $backfill;
+
+    /**
+     * @var backfillStats
+     */
+    public $backfillStats;
 
     /**
      * @var string
@@ -129,6 +141,8 @@ class GetPipelineRunResponseBody extends Model
         'agentSpaceName' => 'agentSpaceName',
         'asyncNodes' => 'asyncNodes',
         'attempt' => 'attempt',
+        'backfill' => 'backfill',
+        'backfillStats' => 'backfillStats',
         'errorCode' => 'errorCode',
         'errorMessage' => 'errorMessage',
         'finishTime' => 'finishTime',
@@ -155,6 +169,12 @@ class GetPipelineRunResponseBody extends Model
     {
         if (\is_array($this->asyncNodes)) {
             Model::validateArray($this->asyncNodes);
+        }
+        if (null !== $this->backfill) {
+            $this->backfill->validate();
+        }
+        if (null !== $this->backfillStats) {
+            $this->backfillStats->validate();
         }
         if (\is_array($this->nodeExecutions)) {
             Model::validateArray($this->nodeExecutions);
@@ -191,6 +211,14 @@ class GetPipelineRunResponseBody extends Model
 
         if (null !== $this->attempt) {
             $res['attempt'] = $this->attempt;
+        }
+
+        if (null !== $this->backfill) {
+            $res['backfill'] = null !== $this->backfill ? $this->backfill->toArray($noStream) : $this->backfill;
+        }
+
+        if (null !== $this->backfillStats) {
+            $res['backfillStats'] = null !== $this->backfillStats ? $this->backfillStats->toArray($noStream) : $this->backfillStats;
         }
 
         if (null !== $this->errorCode) {
@@ -318,6 +346,14 @@ class GetPipelineRunResponseBody extends Model
 
         if (isset($map['attempt'])) {
             $model->attempt = $map['attempt'];
+        }
+
+        if (isset($map['backfill'])) {
+            $model->backfill = backfill::fromMap($map['backfill']);
+        }
+
+        if (isset($map['backfillStats'])) {
+            $model->backfillStats = backfillStats::fromMap($map['backfillStats']);
         }
 
         if (isset($map['errorCode'])) {

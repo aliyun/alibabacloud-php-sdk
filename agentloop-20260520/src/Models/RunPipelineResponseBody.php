@@ -32,12 +32,18 @@ class RunPipelineResponseBody extends Model
      * @var string
      */
     public $status;
+
+    /**
+     * @var string
+     */
+    public $triggerType;
     protected $_name = [
         'agentSpaceName' => 'agentSpaceName',
         'pipelineName' => 'pipelineName',
         'requestId' => 'requestId',
         'runId' => 'runId',
         'status' => 'status',
+        'triggerType' => 'triggerType',
     ];
 
     public function validate()
@@ -66,6 +72,10 @@ class RunPipelineResponseBody extends Model
 
         if (null !== $this->status) {
             $res['status'] = $this->status;
+        }
+
+        if (null !== $this->triggerType) {
+            $res['triggerType'] = $this->triggerType;
         }
 
         return $res;
@@ -97,6 +107,10 @@ class RunPipelineResponseBody extends Model
 
         if (isset($map['status'])) {
             $model->status = $map['status'];
+        }
+
+        if (isset($map['triggerType'])) {
+            $model->triggerType = $map['triggerType'];
         }
 
         return $model;

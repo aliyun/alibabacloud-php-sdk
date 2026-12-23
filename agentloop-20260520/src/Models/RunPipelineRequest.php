@@ -5,10 +5,16 @@
 namespace AlibabaCloud\SDK\AgentLoop\V20260520\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\RunPipelineRequest\backfill;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\RunPipelineRequest\output;
 
 class RunPipelineRequest extends Model
 {
+    /**
+     * @var backfill
+     */
+    public $backfill;
+
     /**
      * @var int
      */
@@ -24,6 +30,7 @@ class RunPipelineRequest extends Model
      */
     public $toTime;
     protected $_name = [
+        'backfill' => 'backfill',
         'fromTime' => 'fromTime',
         'output' => 'output',
         'toTime' => 'toTime',
@@ -31,6 +38,9 @@ class RunPipelineRequest extends Model
 
     public function validate()
     {
+        if (null !== $this->backfill) {
+            $this->backfill->validate();
+        }
         if (null !== $this->output) {
             $this->output->validate();
         }
@@ -40,6 +50,10 @@ class RunPipelineRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->backfill) {
+            $res['backfill'] = null !== $this->backfill ? $this->backfill->toArray($noStream) : $this->backfill;
+        }
+
         if (null !== $this->fromTime) {
             $res['fromTime'] = $this->fromTime;
         }
@@ -63,6 +77,10 @@ class RunPipelineRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['backfill'])) {
+            $model->backfill = backfill::fromMap($map['backfill']);
+        }
+
         if (isset($map['fromTime'])) {
             $model->fromTime = $map['fromTime'];
         }

@@ -14,6 +14,8 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CancelPipelineRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CancelPipelineRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateAgentSpaceRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateAgentSpaceResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateChatRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateChatResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateContextStoreAPIKeyRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateContextStoreAPIKeyResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateContextStoreRequest;
@@ -34,6 +36,12 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateExperimentRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateExperimentRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateGymRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateGymResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateLoopieAgentRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateLoopieAgentResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateLoopieArtifactUploadTokenRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateLoopieArtifactUploadTokenResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateLoopieThreadRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateLoopieThreadResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateMultiModalTaskRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateMultiModalTaskResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\CreateOptimizationProjectRequest;
@@ -104,6 +112,14 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetExperimentRunRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetExperimentRunResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetGymRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetGymResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetLoopieAgentRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetLoopieAgentResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetLoopieArtifactDownloadUrlRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetLoopieArtifactDownloadUrlResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetLoopieThreadDataRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetLoopieThreadDataResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetLoopieThreadRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetLoopieThreadResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizationProjectRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizationProjectResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\GetOptimizeRunRequest;
@@ -146,6 +162,10 @@ use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListExperimentRunsRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListExperimentRunsResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListGymsRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListGymsResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListLoopieArtifactsRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListLoopieArtifactsResponse;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListLoopieThreadsRequest;
+use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListLoopieThreadsResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizationProjectsRequest;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizationProjectsResponse;
 use AlibabaCloud\SDK\AgentLoop\V20260520\Models\ListOptimizeRunsRequest;
@@ -554,6 +574,174 @@ class AgentLoop extends OpenApiClient
         $headers = [];
 
         return $this->createAgentSpaceWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+     *
+     * @remarks
+     * Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+     * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+     *
+     * @param request - CreateChatRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateChatResponse
+     *
+     * @param CreateChatRequest $request
+     * @param string[]          $headers
+     * @param RuntimeOptions    $runtime
+     *
+     * @return CreateChatResponse
+     */
+    public function createChatWithSSE($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->action) {
+            @$body['action'] = $request->action;
+        }
+
+        if (null !== $request->digitalEmployeeName) {
+            @$body['digitalEmployeeName'] = $request->digitalEmployeeName;
+        }
+
+        if (null !== $request->messages) {
+            @$body['messages'] = $request->messages;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        if (null !== $request->threadId) {
+            @$body['threadId'] = $request->threadId;
+        }
+
+        if (null !== $request->variables) {
+            @$body['variables'] = $request->variables;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateChat',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/chat',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+        $sseResp = $this->callSSEApi($params, $req, $runtime);
+
+        foreach ($sseResp as $resp) {
+            if (null !== $resp->event && null !== $resp->event->data) {
+                $data = json_decode($resp->event->data, true);
+
+                yield CreateChatResponse::fromMap([
+                    'statusCode' => $resp->statusCode,
+                    'headers' => $resp->headers,
+                    'id' => $resp->event->id,
+                    'event' => $resp->event->event,
+                    'body' => $data,
+                ]);
+            }
+        }
+    }
+
+    /**
+     * Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+     *
+     * @remarks
+     * Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+     * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+     *
+     * @param request - CreateChatRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateChatResponse
+     *
+     * @param CreateChatRequest $request
+     * @param string[]          $headers
+     * @param RuntimeOptions    $runtime
+     *
+     * @return CreateChatResponse
+     */
+    public function createChatWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->action) {
+            @$body['action'] = $request->action;
+        }
+
+        if (null !== $request->digitalEmployeeName) {
+            @$body['digitalEmployeeName'] = $request->digitalEmployeeName;
+        }
+
+        if (null !== $request->messages) {
+            @$body['messages'] = $request->messages;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        if (null !== $request->threadId) {
+            @$body['threadId'] = $request->threadId;
+        }
+
+        if (null !== $request->variables) {
+            @$body['variables'] = $request->variables;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateChat',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/chat',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateChatResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+     *
+     * @remarks
+     * Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+     * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+     *
+     * @param request - CreateChatRequest
+     *
+     * @returns CreateChatResponse
+     *
+     * @param CreateChatRequest $request
+     *
+     * @return CreateChatResponse
+     */
+    public function createChat($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createChatWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -1485,6 +1673,229 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * 为当前主账号创建 Loopie 智能体。
+     *
+     * @remarks
+     * 首次使用全局助手前调用一次，将 `name` 设为 `agentloop_bot`。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 `GetLoopieAgent` 查询，或调用 `CreateLoopieThread` 创建会话。
+     *
+     * @param request - CreateLoopieAgentRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateLoopieAgentResponse
+     *
+     * @param CreateLoopieAgentRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return CreateLoopieAgentResponse
+     */
+    public function createLoopieAgentWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateLoopieAgent',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agents',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateLoopieAgentResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 为当前主账号创建 Loopie 智能体。
+     *
+     * @remarks
+     * 首次使用全局助手前调用一次，将 `name` 设为 `agentloop_bot`。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 `GetLoopieAgent` 查询，或调用 `CreateLoopieThread` 创建会话。
+     *
+     * @param request - CreateLoopieAgentRequest
+     *
+     * @returns CreateLoopieAgentResponse
+     *
+     * @param CreateLoopieAgentRequest $request
+     *
+     * @return CreateLoopieAgentResponse
+     */
+    public function createLoopieAgent($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createLoopieAgentWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.
+     *
+     * @remarks
+     * Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
+     *
+     * @param request - CreateLoopieArtifactUploadTokenRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateLoopieArtifactUploadTokenResponse
+     *
+     * @param CreateLoopieArtifactUploadTokenRequest $request
+     * @param string[]                               $headers
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return CreateLoopieArtifactUploadTokenResponse
+     */
+    public function createLoopieArtifactUploadTokenWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->artifactPath) {
+            @$body['artifactPath'] = $request->artifactPath;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateLoopieArtifactUploadToken',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/artifact/uploadToken',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateLoopieArtifactUploadTokenResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.
+     *
+     * @remarks
+     * Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
+     *
+     * @param request - CreateLoopieArtifactUploadTokenRequest
+     *
+     * @returns CreateLoopieArtifactUploadTokenResponse
+     *
+     * @param CreateLoopieArtifactUploadTokenRequest $request
+     *
+     * @return CreateLoopieArtifactUploadTokenResponse
+     */
+    public function createLoopieArtifactUploadToken($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createLoopieArtifactUploadTokenWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a Loopie session and returns the session ID for sending messages and querying history.
+     *
+     * @remarks
+     * Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.
+     *
+     * @param request - CreateLoopieThreadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateLoopieThreadResponse
+     *
+     * @param string                    $name
+     * @param CreateLoopieThreadRequest $request
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return CreateLoopieThreadResponse
+     */
+    public function createLoopieThreadWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->agentspace) {
+            @$body['agentspace'] = $request->agentspace;
+        }
+
+        if (null !== $request->attributes) {
+            @$body['attributes'] = $request->attributes;
+        }
+
+        if (null !== $request->title) {
+            @$body['title'] = $request->title;
+        }
+
+        if (null !== $request->variables) {
+            @$body['variables'] = $request->variables;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateLoopieThread',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agents/' . Url::percentEncode($name) . '/threads',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateLoopieThreadResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a Loopie session and returns the session ID for sending messages and querying history.
+     *
+     * @remarks
+     * Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.
+     *
+     * @param request - CreateLoopieThreadRequest
+     *
+     * @returns CreateLoopieThreadResponse
+     *
+     * @param string                    $name
+     * @param CreateLoopieThreadRequest $request
+     *
+     * @return CreateLoopieThreadResponse
+     */
+    public function createLoopieThread($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createLoopieThreadWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
      * Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
      *
      * @param request - CreateMultiModalTaskRequest
@@ -1573,7 +1984,7 @@ class AgentLoop extends OpenApiClient
      * Creates an optimization project.
      *
      * @remarks
-     * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+     * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
      *
      * @param request - CreateOptimizationProjectRequest
      * @param headers - map
@@ -1637,7 +2048,7 @@ class AgentLoop extends OpenApiClient
      * Creates an optimization project.
      *
      * @remarks
-     * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+     * Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
      *
      * @param request - CreateOptimizationProjectRequest
      *
@@ -2713,7 +3124,7 @@ class AgentLoop extends OpenApiClient
      * Deletes an optimization project.
      *
      * @remarks
-     * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.
+     * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
      *
      * @param request - DeleteOptimizationProjectRequest
      * @param headers - map
@@ -2760,7 +3171,7 @@ class AgentLoop extends OpenApiClient
      * Deletes an optimization project.
      *
      * @remarks
-     * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.
+     * Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
      *
      * @param request - DeleteOptimizationProjectRequest
      *
@@ -3922,10 +4333,284 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Queries the Loopie agent of the current Alibaba Cloud account by business name.
+     *
+     * @remarks
+     * Currently, the `name` parameter is fixed to `agentloop_bot`. Call `CreateLoopieAgent` to initialize the agent before the first use.
+     *
+     * @param request - GetLoopieAgentRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetLoopieAgentResponse
+     *
+     * @param string                $name
+     * @param GetLoopieAgentRequest $request
+     * @param string[]              $headers
+     * @param RuntimeOptions        $runtime
+     *
+     * @return GetLoopieAgentResponse
+     */
+    public function getLoopieAgentWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetLoopieAgent',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agents/' . Url::percentEncode($name) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetLoopieAgentResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the Loopie agent of the current Alibaba Cloud account by business name.
+     *
+     * @remarks
+     * Currently, the `name` parameter is fixed to `agentloop_bot`. Call `CreateLoopieAgent` to initialize the agent before the first use.
+     *
+     * @param request - GetLoopieAgentRequest
+     *
+     * @returns GetLoopieAgentResponse
+     *
+     * @param string                $name
+     * @param GetLoopieAgentRequest $request
+     *
+     * @return GetLoopieAgentResponse
+     */
+    public function getLoopieAgent($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getLoopieAgentWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * 为指定的 Loopie 产物文件生成临时下载地址。
+     *
+     * @remarks
+     * 请在返回的 `expire` 时间前使用下载地址。`artifactPath` 须指向具体文件（不能以 `/` 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。
+     *
+     * @param request - GetLoopieArtifactDownloadUrlRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetLoopieArtifactDownloadUrlResponse
+     *
+     * @param GetLoopieArtifactDownloadUrlRequest $request
+     * @param string[]                            $headers
+     * @param RuntimeOptions                      $runtime
+     *
+     * @return GetLoopieArtifactDownloadUrlResponse
+     */
+    public function getLoopieArtifactDownloadUrlWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->artifactPath) {
+            @$query['artifactPath'] = $request->artifactPath;
+        }
+
+        if (null !== $request->name) {
+            @$query['name'] = $request->name;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetLoopieArtifactDownloadUrl',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agent/artifact/downloadUrl',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetLoopieArtifactDownloadUrlResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 为指定的 Loopie 产物文件生成临时下载地址。
+     *
+     * @remarks
+     * 请在返回的 `expire` 时间前使用下载地址。`artifactPath` 须指向具体文件（不能以 `/` 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。
+     *
+     * @param request - GetLoopieArtifactDownloadUrlRequest
+     *
+     * @returns GetLoopieArtifactDownloadUrlResponse
+     *
+     * @param GetLoopieArtifactDownloadUrlRequest $request
+     *
+     * @return GetLoopieArtifactDownloadUrlResponse
+     */
+    public function getLoopieArtifactDownloadUrl($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getLoopieArtifactDownloadUrlWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the title, status, and context of a Loopie session by session ID.
+     *
+     * @remarks
+     * Obtain the `threadId` through `CreateLoopieThread` or `ListLoopieThreads`. To read historical messages, call `GetLoopieThreadData`.
+     *
+     * @param request - GetLoopieThreadRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetLoopieThreadResponse
+     *
+     * @param string                 $name
+     * @param string                 $threadId
+     * @param GetLoopieThreadRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetLoopieThreadResponse
+     */
+    public function getLoopieThreadWithOptions($name, $threadId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetLoopieThread',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agents/' . Url::percentEncode($name) . '/threads/' . Url::percentEncode($threadId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetLoopieThreadResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the title, status, and context of a Loopie session by session ID.
+     *
+     * @remarks
+     * Obtain the `threadId` through `CreateLoopieThread` or `ListLoopieThreads`. To read historical messages, call `GetLoopieThreadData`.
+     *
+     * @param request - GetLoopieThreadRequest
+     *
+     * @returns GetLoopieThreadResponse
+     *
+     * @param string                 $name
+     * @param string                 $threadId
+     * @param GetLoopieThreadRequest $request
+     *
+     * @return GetLoopieThreadResponse
+     */
+    public function getLoopieThread($name, $threadId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getLoopieThreadWithOptions($name, $threadId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the historical messages of a Loopie session by session ID by using paging.
+     *
+     * @remarks
+     * Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
+     *
+     * @param request - GetLoopieThreadDataRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetLoopieThreadDataResponse
+     *
+     * @param string                     $name
+     * @param string                     $threadId
+     * @param GetLoopieThreadDataRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return GetLoopieThreadDataResponse
+     */
+    public function getLoopieThreadDataWithOptions($name, $threadId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetLoopieThreadData',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agents/' . Url::percentEncode($name) . '/threads/' . Url::percentEncode($threadId) . '/data',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetLoopieThreadDataResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the historical messages of a Loopie session by session ID by using paging.
+     *
+     * @remarks
+     * Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
+     *
+     * @param request - GetLoopieThreadDataRequest
+     *
+     * @returns GetLoopieThreadDataResponse
+     *
+     * @param string                     $name
+     * @param string                     $threadId
+     * @param GetLoopieThreadDataRequest $request
+     *
+     * @return GetLoopieThreadDataResponse
+     */
+    public function getLoopieThreadData($name, $threadId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getLoopieThreadDataWithOptions($name, $threadId, $request, $headers, $runtime);
+    }
+
+    /**
      * Queries an optimization project.
      *
      * @remarks
-     * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.
+     * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.
      *
      * @param request - GetOptimizationProjectRequest
      * @param headers - map
@@ -3966,7 +4651,7 @@ class AgentLoop extends OpenApiClient
      * Queries an optimization project.
      *
      * @remarks
-     * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.
+     * Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.
      *
      * @param request - GetOptimizationProjectRequest
      *
@@ -5438,10 +6123,184 @@ class AgentLoop extends OpenApiClient
     }
 
     /**
+     * Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.
+     *
+     * @remarks
+     * The session artifact folder uses `threads/{threadId}/`, and the upload folder uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
+     *
+     * @param request - ListLoopieArtifactsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListLoopieArtifactsResponse
+     *
+     * @param string                     $name
+     * @param ListLoopieArtifactsRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return ListLoopieArtifactsResponse
+     */
+    public function listLoopieArtifactsWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->artifactPath) {
+            @$query['artifactPath'] = $request->artifactPath;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListLoopieArtifacts',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agents/' . Url::percentEncode($name) . '/artifacts',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListLoopieArtifactsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.
+     *
+     * @remarks
+     * The session artifact folder uses `threads/{threadId}/`, and the upload folder uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
+     *
+     * @param request - ListLoopieArtifactsRequest
+     *
+     * @returns ListLoopieArtifactsResponse
+     *
+     * @param string                     $name
+     * @param ListLoopieArtifactsRequest $request
+     *
+     * @return ListLoopieArtifactsResponse
+     */
+    public function listLoopieArtifacts($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listLoopieArtifactsWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.
+     *
+     * @remarks
+     * Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, keep the filter conditions unchanged and continue to paginate, even if the `threads` array on the current page is empty. When filtering for global assistant sessions, filter by `attributes.entry_type` being `global_assistant` in the returned items.
+     *
+     * @param request - ListLoopieThreadsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListLoopieThreadsResponse
+     *
+     * @param string                   $name
+     * @param ListLoopieThreadsRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return ListLoopieThreadsResponse
+     */
+    public function listLoopieThreadsWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->agentspace) {
+            @$query['agentspace'] = $request->agentspace;
+        }
+
+        if (null !== $request->includeMission) {
+            @$query['includeMission'] = $request->includeMission;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->objectId) {
+            @$query['objectId'] = $request->objectId;
+        }
+
+        if (null !== $request->objectType) {
+            @$query['objectType'] = $request->objectType;
+        }
+
+        if (null !== $request->status) {
+            @$query['status'] = $request->status;
+        }
+
+        if (null !== $request->threadId) {
+            @$query['threadId'] = $request->threadId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListLoopieThreads',
+            'version' => '2026-05-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/agents/' . Url::percentEncode($name) . '/threads',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListLoopieThreadsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.
+     *
+     * @remarks
+     * Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, keep the filter conditions unchanged and continue to paginate, even if the `threads` array on the current page is empty. When filtering for global assistant sessions, filter by `attributes.entry_type` being `global_assistant` in the returned items.
+     *
+     * @param request - ListLoopieThreadsRequest
+     *
+     * @returns ListLoopieThreadsResponse
+     *
+     * @param string                   $name
+     * @param ListLoopieThreadsRequest $request
+     *
+     * @return ListLoopieThreadsResponse
+     */
+    public function listLoopieThreads($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listLoopieThreadsWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
      * Lists optimization projects.
      *
      * @remarks
-     * Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.
+     * Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.
      *
      * @param request - ListOptimizationProjectsRequest
      * @param headers - map
@@ -5491,7 +6350,7 @@ class AgentLoop extends OpenApiClient
      * Lists optimization projects.
      *
      * @remarks
-     * Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.
+     * Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.
      *
      * @param request - ListOptimizationProjectsRequest
      *
@@ -6432,6 +7291,10 @@ class AgentLoop extends OpenApiClient
     {
         $request->validate();
         $body = [];
+        if (null !== $request->backfill) {
+            @$body['backfill'] = $request->backfill;
+        }
+
         if (null !== $request->fromTime) {
             @$body['fromTime'] = $request->fromTime;
         }
@@ -7795,7 +8658,7 @@ class AgentLoop extends OpenApiClient
      * Updates an optimization project.
      *
      * @remarks
-     * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+     * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
      *
      * @param request - UpdateOptimizationProjectRequest
      * @param headers - map
@@ -7856,7 +8719,7 @@ class AgentLoop extends OpenApiClient
      * Updates an optimization project.
      *
      * @remarks
-     * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+     * Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
      *
      * @param request - UpdateOptimizationProjectRequest
      *
