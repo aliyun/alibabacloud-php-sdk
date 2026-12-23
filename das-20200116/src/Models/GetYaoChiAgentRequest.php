@@ -19,9 +19,29 @@ class GetYaoChiAgentRequest extends Model
     public $imageKeys;
 
     /**
+     * @var int
+     */
+    public $lastEventId;
+
+    /**
+     * @var string
+     */
+    public $messages;
+
+    /**
+     * @var string
+     */
+    public $protocol;
+
+    /**
      * @var string
      */
     public $query;
+
+    /**
+     * @var string
+     */
+    public $resume;
 
     /**
      * @var string
@@ -35,7 +55,11 @@ class GetYaoChiAgentRequest extends Model
     protected $_name = [
         'extraInfo' => 'ExtraInfo',
         'imageKeys' => 'ImageKeys',
+        'lastEventId' => 'LastEventId',
+        'messages' => 'Messages',
+        'protocol' => 'Protocol',
         'query' => 'Query',
+        'resume' => 'Resume',
         'sessionId' => 'SessionId',
         'source' => 'Source',
     ];
@@ -56,8 +80,24 @@ class GetYaoChiAgentRequest extends Model
             $res['ImageKeys'] = $this->imageKeys;
         }
 
+        if (null !== $this->lastEventId) {
+            $res['LastEventId'] = $this->lastEventId;
+        }
+
+        if (null !== $this->messages) {
+            $res['Messages'] = $this->messages;
+        }
+
+        if (null !== $this->protocol) {
+            $res['Protocol'] = $this->protocol;
+        }
+
         if (null !== $this->query) {
             $res['Query'] = $this->query;
+        }
+
+        if (null !== $this->resume) {
+            $res['Resume'] = $this->resume;
         }
 
         if (null !== $this->sessionId) {
@@ -87,8 +127,24 @@ class GetYaoChiAgentRequest extends Model
             $model->imageKeys = $map['ImageKeys'];
         }
 
+        if (isset($map['LastEventId'])) {
+            $model->lastEventId = $map['LastEventId'];
+        }
+
+        if (isset($map['Messages'])) {
+            $model->messages = $map['Messages'];
+        }
+
+        if (isset($map['Protocol'])) {
+            $model->protocol = $map['Protocol'];
+        }
+
         if (isset($map['Query'])) {
             $model->query = $map['Query'];
+        }
+
+        if (isset($map['Resume'])) {
+            $model->resume = $map['Resume'];
         }
 
         if (isset($map['SessionId'])) {

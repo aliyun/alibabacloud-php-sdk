@@ -34,6 +34,11 @@ class ChatResponseBody extends Model
     public $delta;
 
     /**
+     * @var int
+     */
+    public $id;
+
+    /**
      * @var string
      */
     public $kind;
@@ -138,6 +143,7 @@ class ChatResponseBody extends Model
         'code' => 'Code',
         'content' => 'Content',
         'delta' => 'Delta',
+        'id' => 'Id',
         'kind' => 'Kind',
         'label' => 'Label',
         'message' => 'Message',
@@ -186,6 +192,10 @@ class ChatResponseBody extends Model
 
         if (null !== $this->delta) {
             $res['Delta'] = $this->delta;
+        }
+
+        if (null !== $this->id) {
+            $res['Id'] = $this->id;
         }
 
         if (null !== $this->kind) {
@@ -297,6 +307,10 @@ class ChatResponseBody extends Model
 
         if (isset($map['Delta'])) {
             $model->delta = $map['Delta'];
+        }
+
+        if (isset($map['Id'])) {
+            $model->id = $map['Id'];
         }
 
         if (isset($map['Kind'])) {

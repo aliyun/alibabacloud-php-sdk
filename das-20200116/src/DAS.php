@@ -3518,11 +3518,11 @@ class DAS extends OpenApiClient
      *
      * @remarks
      * *Before you invoke this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/156195.html) of Database Autonomy Service (DAS).**
-     * Before you invoke this operation, ensure that the following prerequisites are met:
-     * - Intelligent Alibaba Cloud Managed Services are enabled for the instance.
-     * - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
+     * This operation has the following prerequisites:
+     * - The intelligent Alibaba Cloud Managed Services is enabled for the instance.
+     * - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
      * - When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
-     * This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.
+     * This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.
      *
      * @param request - DescribeSlowLogStatisticRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3605,11 +3605,11 @@ class DAS extends OpenApiClient
      *
      * @remarks
      * *Before you invoke this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/156195.html) of Database Autonomy Service (DAS).**
-     * Before you invoke this operation, ensure that the following prerequisites are met:
-     * - Intelligent Alibaba Cloud Managed Services are enabled for the instance.
-     * - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
+     * This operation has the following prerequisites:
+     * - The intelligent Alibaba Cloud Managed Services is enabled for the instance.
+     * - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
      * - When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
-     * This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.
+     * This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.
      *
      * @param request - DescribeSlowLogStatisticRequest
      *
@@ -9614,7 +9614,7 @@ class DAS extends OpenApiClient
     }
 
     /**
-     * Invokes the ApsaraDB Agent large language model API to perform knowledge Q&A and performance diagnostics.
+     * Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&A and performance diagnostics.
      *
      * @param request - GetYaoChiAgentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9638,8 +9638,24 @@ class DAS extends OpenApiClient
             @$query['ImageKeys'] = $request->imageKeys;
         }
 
+        if (null !== $request->lastEventId) {
+            @$query['LastEventId'] = $request->lastEventId;
+        }
+
+        if (null !== $request->messages) {
+            @$query['Messages'] = $request->messages;
+        }
+
+        if (null !== $request->protocol) {
+            @$query['Protocol'] = $request->protocol;
+        }
+
         if (null !== $request->query) {
             @$query['Query'] = $request->query;
+        }
+
+        if (null !== $request->resume) {
+            @$query['Resume'] = $request->resume;
         }
 
         if (null !== $request->sessionId) {
@@ -9682,7 +9698,7 @@ class DAS extends OpenApiClient
     }
 
     /**
-     * Invokes the ApsaraDB Agent large language model API to perform knowledge Q&A and performance diagnostics.
+     * Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&A and performance diagnostics.
      *
      * @param request - GetYaoChiAgentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9706,8 +9722,24 @@ class DAS extends OpenApiClient
             @$query['ImageKeys'] = $request->imageKeys;
         }
 
+        if (null !== $request->lastEventId) {
+            @$query['LastEventId'] = $request->lastEventId;
+        }
+
+        if (null !== $request->messages) {
+            @$query['Messages'] = $request->messages;
+        }
+
+        if (null !== $request->protocol) {
+            @$query['Protocol'] = $request->protocol;
+        }
+
         if (null !== $request->query) {
             @$query['Query'] = $request->query;
+        }
+
+        if (null !== $request->resume) {
+            @$query['Resume'] = $request->resume;
         }
 
         if (null !== $request->sessionId) {
@@ -9737,7 +9769,7 @@ class DAS extends OpenApiClient
     }
 
     /**
-     * Invokes the ApsaraDB Agent large language model API to perform knowledge Q&A and performance diagnostics.
+     * Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&A and performance diagnostics.
      *
      * @param request - GetYaoChiAgentRequest
      *
