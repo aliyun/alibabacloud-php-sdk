@@ -21,6 +21,11 @@ class body extends Model
     /**
      * @var string
      */
+    public $displayName;
+
+    /**
+     * @var string
+     */
     public $skillCard;
 
     /**
@@ -35,6 +40,7 @@ class body extends Model
     protected $_name = [
         'basedOnVersion' => 'basedOnVersion',
         'commitMsg' => 'commitMsg',
+        'displayName' => 'displayName',
         'skillCard' => 'skillCard',
         'skillName' => 'skillName',
         'targetVersion' => 'targetVersion',
@@ -54,6 +60,10 @@ class body extends Model
 
         if (null !== $this->commitMsg) {
             $res['commitMsg'] = $this->commitMsg;
+        }
+
+        if (null !== $this->displayName) {
+            $res['displayName'] = $this->displayName;
         }
 
         if (null !== $this->skillCard) {
@@ -85,6 +95,10 @@ class body extends Model
 
         if (isset($map['commitMsg'])) {
             $model->commitMsg = $map['commitMsg'];
+        }
+
+        if (isset($map['displayName'])) {
+            $model->displayName = $map['displayName'];
         }
 
         if (isset($map['skillCard'])) {

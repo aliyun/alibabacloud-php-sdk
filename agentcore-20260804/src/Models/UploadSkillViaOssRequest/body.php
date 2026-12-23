@@ -16,6 +16,11 @@ class body extends Model
     /**
      * @var string
      */
+    public $displayName;
+
+    /**
+     * @var string
+     */
     public $ossObjectName;
 
     /**
@@ -29,6 +34,7 @@ class body extends Model
     public $targetVersion;
     protected $_name = [
         'commitMsg' => 'commitMsg',
+        'displayName' => 'displayName',
         'ossObjectName' => 'ossObjectName',
         'overwrite' => 'overwrite',
         'targetVersion' => 'targetVersion',
@@ -44,6 +50,10 @@ class body extends Model
         $res = [];
         if (null !== $this->commitMsg) {
             $res['commitMsg'] = $this->commitMsg;
+        }
+
+        if (null !== $this->displayName) {
+            $res['displayName'] = $this->displayName;
         }
 
         if (null !== $this->ossObjectName) {
@@ -71,6 +81,10 @@ class body extends Model
         $model = new self();
         if (isset($map['commitMsg'])) {
             $model->commitMsg = $map['commitMsg'];
+        }
+
+        if (isset($map['displayName'])) {
+            $model->displayName = $map['displayName'];
         }
 
         if (isset($map['ossObjectName'])) {

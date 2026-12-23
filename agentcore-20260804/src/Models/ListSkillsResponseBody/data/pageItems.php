@@ -19,6 +19,11 @@ class pageItems extends Model
     public $description;
 
     /**
+     * @var string
+     */
+    public $displayName;
+
+    /**
      * @var int
      */
     public $downloadCount;
@@ -95,6 +100,7 @@ class pageItems extends Model
     protected $_name = [
         'bizTags' => 'bizTags',
         'description' => 'description',
+        'displayName' => 'displayName',
         'downloadCount' => 'downloadCount',
         'draftMode' => 'draftMode',
         'editable' => 'editable',
@@ -129,6 +135,10 @@ class pageItems extends Model
 
         if (null !== $this->description) {
             $res['description'] = $this->description;
+        }
+
+        if (null !== $this->displayName) {
+            $res['displayName'] = $this->displayName;
         }
 
         if (null !== $this->downloadCount) {
@@ -213,6 +223,10 @@ class pageItems extends Model
 
         if (isset($map['description'])) {
             $model->description = $map['description'];
+        }
+
+        if (isset($map['displayName'])) {
+            $model->displayName = $map['displayName'];
         }
 
         if (isset($map['downloadCount'])) {

@@ -12,6 +12,7 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\d
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\environment;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\harness;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\hitl;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\memory;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\model_;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\network;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateManagedAgentResponseBody\data\ossMounts;
@@ -110,6 +111,11 @@ class data extends Model
     public $latestVersionStatus;
 
     /**
+     * @var memory
+     */
+    public $memory;
+
+    /**
      * @var model_
      */
     public $model;
@@ -201,6 +207,7 @@ class data extends Model
         'instruction' => 'instruction',
         'latestSpecVersion' => 'latestSpecVersion',
         'latestVersionStatus' => 'latestVersionStatus',
+        'memory' => 'memory',
         'model' => 'model',
         'name' => 'name',
         'network' => 'network',
@@ -240,6 +247,9 @@ class data extends Model
         }
         if (null !== $this->hitl) {
             $this->hitl->validate();
+        }
+        if (null !== $this->memory) {
+            $this->memory->validate();
         }
         if (null !== $this->model) {
             $this->model->validate();
@@ -357,6 +367,10 @@ class data extends Model
 
         if (null !== $this->latestVersionStatus) {
             $res['latestVersionStatus'] = $this->latestVersionStatus;
+        }
+
+        if (null !== $this->memory) {
+            $res['memory'] = null !== $this->memory ? $this->memory->toArray($noStream) : $this->memory;
         }
 
         if (null !== $this->model) {
@@ -550,6 +564,10 @@ class data extends Model
 
         if (isset($map['latestVersionStatus'])) {
             $model->latestVersionStatus = $map['latestVersionStatus'];
+        }
+
+        if (isset($map['memory'])) {
+            $model->memory = memory::fromMap($map['memory']);
         }
 
         if (isset($map['model'])) {

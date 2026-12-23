@@ -27,11 +27,23 @@ class codeConfiguration extends Model
      * @var string
      */
     public $language;
+
+    /**
+     * @var string
+     */
+    public $ossBucketName;
+
+    /**
+     * @var string
+     */
+    public $ossObjectName;
     protected $_name = [
         'codePackageToken' => 'codePackageToken',
         'codePackageUrl' => 'codePackageUrl',
         'command' => 'command',
         'language' => 'language',
+        'ossBucketName' => 'ossBucketName',
+        'ossObjectName' => 'ossObjectName',
     ];
 
     public function validate()
@@ -68,6 +80,14 @@ class codeConfiguration extends Model
             $res['language'] = $this->language;
         }
 
+        if (null !== $this->ossBucketName) {
+            $res['ossBucketName'] = $this->ossBucketName;
+        }
+
+        if (null !== $this->ossObjectName) {
+            $res['ossObjectName'] = $this->ossObjectName;
+        }
+
         return $res;
     }
 
@@ -100,6 +120,14 @@ class codeConfiguration extends Model
 
         if (isset($map['language'])) {
             $model->language = $map['language'];
+        }
+
+        if (isset($map['ossBucketName'])) {
+            $model->ossBucketName = $map['ossBucketName'];
+        }
+
+        if (isset($map['ossObjectName'])) {
+            $model->ossObjectName = $map['ossObjectName'];
         }
 
         return $model;

@@ -10,6 +10,7 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\c
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\environment;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\harness;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\hitl;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\memory;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\model_;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\network;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateManagedAgentRequest\body\ossMounts;
@@ -66,6 +67,11 @@ class body extends Model
      * @var string
      */
     public $instruction;
+
+    /**
+     * @var memory
+     */
+    public $memory;
 
     /**
      * @var model_
@@ -126,6 +132,7 @@ class body extends Model
         'harness' => 'harness',
         'hitl' => 'hitl',
         'instruction' => 'instruction',
+        'memory' => 'memory',
         'model' => 'model',
         'name' => 'name',
         'network' => 'network',
@@ -154,6 +161,9 @@ class body extends Model
         }
         if (null !== $this->hitl) {
             $this->hitl->validate();
+        }
+        if (null !== $this->memory) {
+            $this->memory->validate();
         }
         if (null !== $this->model) {
             $this->model->validate();
@@ -229,6 +239,10 @@ class body extends Model
 
         if (null !== $this->instruction) {
             $res['instruction'] = $this->instruction;
+        }
+
+        if (null !== $this->memory) {
+            $res['memory'] = null !== $this->memory ? $this->memory->toArray($noStream) : $this->memory;
         }
 
         if (null !== $this->model) {
@@ -358,6 +372,10 @@ class body extends Model
 
         if (isset($map['instruction'])) {
             $model->instruction = $map['instruction'];
+        }
+
+        if (isset($map['memory'])) {
+            $model->memory = memory::fromMap($map['memory']);
         }
 
         if (isset($map['model'])) {
