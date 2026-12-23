@@ -1108,6 +1108,11 @@ use AlibabaCloud\SDK\Aliding\V20230426\Models\QueryUserHonorsRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\QueryUserHonorsResponse;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\QueryUserHonorsShrinkHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\QueryUserHonorsShrinkRequest;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\QueryUserMinutesPermissionHeaders;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\QueryUserMinutesPermissionRequest;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\QueryUserMinutesPermissionResponse;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\QueryUserMinutesPermissionShrinkHeaders;
+use AlibabaCloud\SDK\Aliding\V20230426\Models\QueryUserMinutesPermissionShrinkRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\RecallHonorHeaders;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\RecallHonorRequest;
 use AlibabaCloud\SDK\Aliding\V20230426\Models\RecallHonorResponse;
@@ -24373,6 +24378,96 @@ class Aliding extends OpenApiClient
         $headers = new QueryUserHonorsHeaders([]);
 
         return $this->queryUserHonorsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 查询指定用户对某篇听记的权限.
+     *
+     * @param tmpReq - QueryUserMinutesPermissionRequest
+     * @param tmpHeader - QueryUserMinutesPermissionHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns QueryUserMinutesPermissionResponse
+     *
+     * @param QueryUserMinutesPermissionRequest $tmpReq
+     * @param QueryUserMinutesPermissionHeaders $tmpHeader
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return QueryUserMinutesPermissionResponse
+     */
+    public function queryUserMinutesPermissionWithOptions($tmpReq, $tmpHeader, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new QueryUserMinutesPermissionShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        $headers = new QueryUserMinutesPermissionShrinkHeaders([]);
+        Utils::convert($tmpHeader, $headers);
+        if (null !== $tmpHeader->accountContext) {
+            $headers->accountContextShrink = Utils::arrayToStringWithSpecifiedStyle($tmpHeader->accountContext, 'AccountContext', 'json');
+        }
+
+        if (null !== $tmpReq->tenantContext) {
+            $request->tenantContextShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->tenantContext, 'TenantContext', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->tenantContextShrink) {
+            @$body['TenantContext'] = $request->tenantContextShrink;
+        }
+
+        if (null !== $request->staffId) {
+            @$body['staffId'] = $request->staffId;
+        }
+
+        if (null !== $request->taskUuid) {
+            @$body['taskUuid'] = $request->taskUuid;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->accountContextShrink) {
+            @$realHeaders['AccountContext'] = json_encode($headers->accountContextShrink, \JSON_UNESCAPED_UNICODE + \JSON_UNESCAPED_SLASHES);
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'QueryUserMinutesPermission',
+            'version' => '2023-04-26',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dingtalk/v1/minutes/queryUserMinutesPermission',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryUserMinutesPermissionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 查询指定用户对某篇听记的权限.
+     *
+     * @param request - QueryUserMinutesPermissionRequest
+     *
+     * @returns QueryUserMinutesPermissionResponse
+     *
+     * @param QueryUserMinutesPermissionRequest $request
+     *
+     * @return QueryUserMinutesPermissionResponse
+     */
+    public function queryUserMinutesPermission($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new QueryUserMinutesPermissionHeaders([]);
+
+        return $this->queryUserMinutesPermissionWithOptions($request, $headers, $runtime);
     }
 
     /**
