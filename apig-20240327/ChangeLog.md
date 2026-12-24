@@ -1,3 +1,6 @@
+2026-12-24 Version: 11.17.1
+- Generated php 2024-03-27 for APIG.
+
 2026-12-23 Version: 11.17.0
 - Support API ChangeGatewayChargeType.
 
