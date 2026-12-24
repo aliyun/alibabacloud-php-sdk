@@ -57,6 +57,11 @@ class ListTranslationTasksRequest extends Model
      * @var string
      */
     public $taskId;
+
+    /**
+     * @var bool
+     */
+    public $useNewCommercialFlow;
     protected $_name = [
         'APIKey' => 'APIKey',
         'endTime' => 'EndTime',
@@ -68,6 +73,7 @@ class ListTranslationTasksRequest extends Model
         'status' => 'Status',
         'targetLanguage' => 'TargetLanguage',
         'taskId' => 'TaskId',
+        'useNewCommercialFlow' => 'UseNewCommercialFlow',
     ];
 
     public function validate()
@@ -116,6 +122,10 @@ class ListTranslationTasksRequest extends Model
 
         if (null !== $this->taskId) {
             $res['TaskId'] = $this->taskId;
+        }
+
+        if (null !== $this->useNewCommercialFlow) {
+            $res['UseNewCommercialFlow'] = $this->useNewCommercialFlow;
         }
 
         return $res;
@@ -167,6 +177,10 @@ class ListTranslationTasksRequest extends Model
 
         if (isset($map['TaskId'])) {
             $model->taskId = $map['TaskId'];
+        }
+
+        if (isset($map['UseNewCommercialFlow'])) {
+            $model->useNewCommercialFlow = $map['UseNewCommercialFlow'];
         }
 
         return $model;

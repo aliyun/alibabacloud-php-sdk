@@ -46,6 +46,11 @@ class data extends Model
     public $costTime;
 
     /**
+     * @var bool
+     */
+    public $creditsDeducted;
+
+    /**
      * @var string
      */
     public $errorMessage;
@@ -84,6 +89,11 @@ class data extends Model
      * @var string[][]
      */
     public $fonts;
+
+    /**
+     * @var bool
+     */
+    public $fullPreviewAllowed;
 
     /**
      * @var string
@@ -137,6 +147,7 @@ class data extends Model
         'config' => 'Config',
         'costCredits' => 'CostCredits',
         'costTime' => 'CostTime',
+        'creditsDeducted' => 'CreditsDeducted',
         'errorMessage' => 'ErrorMessage',
         'estimatedCostCredits' => 'EstimatedCostCredits',
         'estimatedTime' => 'EstimatedTime',
@@ -145,6 +156,7 @@ class data extends Model
         'fileName' => 'FileName',
         'finishedAt' => 'FinishedAt',
         'fonts' => 'Fonts',
+        'fullPreviewAllowed' => 'FullPreviewAllowed',
         'orgId' => 'OrgId',
         'originalFileName' => 'OriginalFileName',
         'pageCount' => 'PageCount',
@@ -201,6 +213,10 @@ class data extends Model
             $res['CostTime'] = $this->costTime;
         }
 
+        if (null !== $this->creditsDeducted) {
+            $res['CreditsDeducted'] = $this->creditsDeducted;
+        }
+
         if (null !== $this->errorMessage) {
             $res['ErrorMessage'] = $this->errorMessage;
         }
@@ -250,6 +266,10 @@ class data extends Model
                     }
                 }
             }
+        }
+
+        if (null !== $this->fullPreviewAllowed) {
+            $res['FullPreviewAllowed'] = $this->fullPreviewAllowed;
         }
 
         if (null !== $this->orgId) {
@@ -327,6 +347,10 @@ class data extends Model
             $model->costTime = $map['CostTime'];
         }
 
+        if (isset($map['CreditsDeducted'])) {
+            $model->creditsDeducted = $map['CreditsDeducted'];
+        }
+
         if (isset($map['ErrorMessage'])) {
             $model->errorMessage = $map['ErrorMessage'];
         }
@@ -376,6 +400,10 @@ class data extends Model
                     }
                 }
             }
+        }
+
+        if (isset($map['FullPreviewAllowed'])) {
+            $model->fullPreviewAllowed = $map['FullPreviewAllowed'];
         }
 
         if (isset($map['OrgId'])) {

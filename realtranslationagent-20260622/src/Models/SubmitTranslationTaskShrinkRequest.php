@@ -32,12 +32,18 @@ class SubmitTranslationTaskShrinkRequest extends Model
      * @var string
      */
     public $taskId;
+
+    /**
+     * @var bool
+     */
+    public $useNewCommercialFlow;
     protected $_name = [
         'APIKey' => 'APIKey',
         'baseTaskId' => 'BaseTaskId',
         'configShrink' => 'Config',
         'customTermsShrink' => 'CustomTerms',
         'taskId' => 'TaskId',
+        'useNewCommercialFlow' => 'UseNewCommercialFlow',
     ];
 
     public function validate()
@@ -66,6 +72,10 @@ class SubmitTranslationTaskShrinkRequest extends Model
 
         if (null !== $this->taskId) {
             $res['TaskId'] = $this->taskId;
+        }
+
+        if (null !== $this->useNewCommercialFlow) {
+            $res['UseNewCommercialFlow'] = $this->useNewCommercialFlow;
         }
 
         return $res;
@@ -97,6 +107,10 @@ class SubmitTranslationTaskShrinkRequest extends Model
 
         if (isset($map['TaskId'])) {
             $model->taskId = $map['TaskId'];
+        }
+
+        if (isset($map['UseNewCommercialFlow'])) {
+            $model->useNewCommercialFlow = $map['UseNewCommercialFlow'];
         }
 
         return $model;

@@ -22,10 +22,16 @@ class data extends Model
      * @var string
      */
     public $fileName;
+
+    /**
+     * @var bool
+     */
+    public $topUpRequired;
     protected $_name = [
         'downloadUrl' => 'DownloadUrl',
         'expireTime' => 'ExpireTime',
         'fileName' => 'FileName',
+        'topUpRequired' => 'TopUpRequired',
     ];
 
     public function validate()
@@ -46,6 +52,10 @@ class data extends Model
 
         if (null !== $this->fileName) {
             $res['FileName'] = $this->fileName;
+        }
+
+        if (null !== $this->topUpRequired) {
+            $res['TopUpRequired'] = $this->topUpRequired;
         }
 
         return $res;
@@ -69,6 +79,10 @@ class data extends Model
 
         if (isset($map['FileName'])) {
             $model->fileName = $map['FileName'];
+        }
+
+        if (isset($map['TopUpRequired'])) {
+            $model->topUpRequired = $map['TopUpRequired'];
         }
 
         return $model;

@@ -496,6 +496,10 @@ class RealTranslationAgent extends OpenApiClient
             @$query['TaskId'] = $request->taskId;
         }
 
+        if (null !== $request->useNewCommercialFlow) {
+            @$query['UseNewCommercialFlow'] = $request->useNewCommercialFlow;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -589,6 +593,10 @@ class RealTranslationAgent extends OpenApiClient
 
         if (null !== $request->taskId) {
             @$body['TaskId'] = $request->taskId;
+        }
+
+        if (null !== $request->useNewCommercialFlow) {
+            @$body['UseNewCommercialFlow'] = $request->useNewCommercialFlow;
         }
 
         $req = new OpenApiRequest([

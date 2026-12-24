@@ -5,10 +5,16 @@
 namespace AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\ListTranslationTasksResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\ListTranslationTasksResponseBody\data\concurrency;
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\ListTranslationTasksResponseBody\data\list_;
 
 class data extends Model
 {
+    /**
+     * @var concurrency
+     */
+    public $concurrency;
+
     /**
      * @var list_[]
      */
@@ -29,6 +35,7 @@ class data extends Model
      */
     public $total;
     protected $_name = [
+        'concurrency' => 'Concurrency',
         'list' => 'List',
         'maxResults' => 'MaxResults',
         'nextToken' => 'NextToken',
@@ -37,6 +44,9 @@ class data extends Model
 
     public function validate()
     {
+        if (null !== $this->concurrency) {
+            $this->concurrency->validate();
+        }
         if (\is_array($this->list)) {
             Model::validateArray($this->list);
         }
@@ -46,6 +56,10 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->concurrency) {
+            $res['Concurrency'] = null !== $this->concurrency ? $this->concurrency->toArray($noStream) : $this->concurrency;
+        }
+
         if (null !== $this->list) {
             if (\is_array($this->list)) {
                 $res['List'] = [];
@@ -80,6 +94,10 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['Concurrency'])) {
+            $model->concurrency = concurrency::fromMap($map['Concurrency']);
+        }
+
         if (isset($map['List'])) {
             if (!empty($map['List'])) {
                 $model->list = [];

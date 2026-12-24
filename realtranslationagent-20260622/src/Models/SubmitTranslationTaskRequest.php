@@ -34,12 +34,18 @@ class SubmitTranslationTaskRequest extends Model
      * @var string
      */
     public $taskId;
+
+    /**
+     * @var bool
+     */
+    public $useNewCommercialFlow;
     protected $_name = [
         'APIKey' => 'APIKey',
         'baseTaskId' => 'BaseTaskId',
         'config' => 'Config',
         'customTerms' => 'CustomTerms',
         'taskId' => 'TaskId',
+        'useNewCommercialFlow' => 'UseNewCommercialFlow',
     ];
 
     public function validate()
@@ -83,6 +89,10 @@ class SubmitTranslationTaskRequest extends Model
             $res['TaskId'] = $this->taskId;
         }
 
+        if (null !== $this->useNewCommercialFlow) {
+            $res['UseNewCommercialFlow'] = $this->useNewCommercialFlow;
+        }
+
         return $res;
     }
 
@@ -119,6 +129,10 @@ class SubmitTranslationTaskRequest extends Model
 
         if (isset($map['TaskId'])) {
             $model->taskId = $map['TaskId'];
+        }
+
+        if (isset($map['UseNewCommercialFlow'])) {
+            $model->useNewCommercialFlow = $map['UseNewCommercialFlow'];
         }
 
         return $model;
