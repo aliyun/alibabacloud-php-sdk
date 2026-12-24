@@ -34,6 +34,11 @@ class UpdateListenerAttributeRequest extends Model
     public $clientToken;
 
     /**
+     * @var int
+     */
+    public $connectTimeout;
+
+    /**
      * @var defaultActions[]
      */
     public $defaultActions;
@@ -92,6 +97,7 @@ class UpdateListenerAttributeRequest extends Model
         'caEnabled' => 'CaEnabled',
         'certificates' => 'Certificates',
         'clientToken' => 'ClientToken',
+        'connectTimeout' => 'ConnectTimeout',
         'defaultActions' => 'DefaultActions',
         'dryRun' => 'DryRun',
         'gzipEnabled' => 'GzipEnabled',
@@ -156,6 +162,10 @@ class UpdateListenerAttributeRequest extends Model
 
         if (null !== $this->clientToken) {
             $res['ClientToken'] = $this->clientToken;
+        }
+
+        if (null !== $this->connectTimeout) {
+            $res['ConnectTimeout'] = $this->connectTimeout;
         }
 
         if (null !== $this->defaultActions) {
@@ -248,6 +258,10 @@ class UpdateListenerAttributeRequest extends Model
 
         if (isset($map['ClientToken'])) {
             $model->clientToken = $map['ClientToken'];
+        }
+
+        if (isset($map['ConnectTimeout'])) {
+            $model->connectTimeout = $map['ConnectTimeout'];
         }
 
         if (isset($map['DefaultActions'])) {

@@ -35,6 +35,11 @@ class CreateListenerRequest extends Model
     public $clientToken;
 
     /**
+     * @var int
+     */
+    public $connectTimeout;
+
+    /**
      * @var defaultActions[]
      */
     public $defaultActions;
@@ -108,6 +113,7 @@ class CreateListenerRequest extends Model
         'caEnabled' => 'CaEnabled',
         'certificates' => 'Certificates',
         'clientToken' => 'ClientToken',
+        'connectTimeout' => 'ConnectTimeout',
         'defaultActions' => 'DefaultActions',
         'dryRun' => 'DryRun',
         'gzipEnabled' => 'GzipEnabled',
@@ -178,6 +184,10 @@ class CreateListenerRequest extends Model
 
         if (null !== $this->clientToken) {
             $res['ClientToken'] = $this->clientToken;
+        }
+
+        if (null !== $this->connectTimeout) {
+            $res['ConnectTimeout'] = $this->connectTimeout;
         }
 
         if (null !== $this->defaultActions) {
@@ -289,6 +299,10 @@ class CreateListenerRequest extends Model
 
         if (isset($map['ClientToken'])) {
             $model->clientToken = $map['ClientToken'];
+        }
+
+        if (isset($map['ConnectTimeout'])) {
+            $model->connectTimeout = $map['ConnectTimeout'];
         }
 
         if (isset($map['DefaultActions'])) {

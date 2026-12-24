@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Alb\V20200616\Models;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Alb\V20200616\Models\CreateServerGroupRequest\connectionDrainConfig;
+use AlibabaCloud\SDK\Alb\V20200616\Models\CreateServerGroupRequest\connectionSettings;
 use AlibabaCloud\SDK\Alb\V20200616\Models\CreateServerGroupRequest\healthCheckConfig;
 use AlibabaCloud\SDK\Alb\V20200616\Models\CreateServerGroupRequest\slowStartConfig;
 use AlibabaCloud\SDK\Alb\V20200616\Models\CreateServerGroupRequest\stickySessionConfig;
@@ -23,6 +24,11 @@ class CreateServerGroupRequest extends Model
      * @var connectionDrainConfig
      */
     public $connectionDrainConfig;
+
+    /**
+     * @var connectionSettings[]
+     */
+    public $connectionSettings;
 
     /**
      * @var bool
@@ -111,6 +117,7 @@ class CreateServerGroupRequest extends Model
     protected $_name = [
         'clientToken' => 'ClientToken',
         'connectionDrainConfig' => 'ConnectionDrainConfig',
+        'connectionSettings' => 'ConnectionSettings',
         'crossZoneEnabled' => 'CrossZoneEnabled',
         'dryRun' => 'DryRun',
         'healthCheckConfig' => 'HealthCheckConfig',
@@ -134,6 +141,9 @@ class CreateServerGroupRequest extends Model
     {
         if (null !== $this->connectionDrainConfig) {
             $this->connectionDrainConfig->validate();
+        }
+        if (\is_array($this->connectionSettings)) {
+            Model::validateArray($this->connectionSettings);
         }
         if (null !== $this->healthCheckConfig) {
             $this->healthCheckConfig->validate();
@@ -162,6 +172,17 @@ class CreateServerGroupRequest extends Model
 
         if (null !== $this->connectionDrainConfig) {
             $res['ConnectionDrainConfig'] = null !== $this->connectionDrainConfig ? $this->connectionDrainConfig->toArray($noStream) : $this->connectionDrainConfig;
+        }
+
+        if (null !== $this->connectionSettings) {
+            if (\is_array($this->connectionSettings)) {
+                $res['ConnectionSettings'] = [];
+                $n1 = 0;
+                foreach ($this->connectionSettings as $item1) {
+                    $res['ConnectionSettings'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->crossZoneEnabled) {
@@ -256,6 +277,17 @@ class CreateServerGroupRequest extends Model
 
         if (isset($map['ConnectionDrainConfig'])) {
             $model->connectionDrainConfig = connectionDrainConfig::fromMap($map['ConnectionDrainConfig']);
+        }
+
+        if (isset($map['ConnectionSettings'])) {
+            if (!empty($map['ConnectionSettings'])) {
+                $model->connectionSettings = [];
+                $n1 = 0;
+                foreach ($map['ConnectionSettings'] as $item1) {
+                    $model->connectionSettings[$n1] = connectionSettings::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['CrossZoneEnabled'])) {

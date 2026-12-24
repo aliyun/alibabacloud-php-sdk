@@ -14,6 +14,11 @@ use AlibabaCloud\SDK\Alb\V20200616\Models\ListListenersResponseBody\listeners\XF
 class listeners extends Model
 {
     /**
+     * @var int
+     */
+    public $connectTimeout;
+
+    /**
      * @var defaultActions[]
      */
     public $defaultActions;
@@ -93,6 +98,7 @@ class listeners extends Model
      */
     public $XForwardedForConfig;
     protected $_name = [
+        'connectTimeout' => 'ConnectTimeout',
         'defaultActions' => 'DefaultActions',
         'gzipEnabled' => 'GzipEnabled',
         'http2Enabled' => 'Http2Enabled',
@@ -134,6 +140,10 @@ class listeners extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->connectTimeout) {
+            $res['ConnectTimeout'] = $this->connectTimeout;
+        }
+
         if (null !== $this->defaultActions) {
             if (\is_array($this->defaultActions)) {
                 $res['DefaultActions'] = [];
@@ -223,6 +233,10 @@ class listeners extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ConnectTimeout'])) {
+            $model->connectTimeout = $map['ConnectTimeout'];
+        }
+
         if (isset($map['DefaultActions'])) {
             if (!empty($map['DefaultActions'])) {
                 $model->defaultActions = [];
