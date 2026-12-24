@@ -17,9 +17,15 @@ class CreateTokenPlanKeyRequest extends Model
      * @var string
      */
     public $description;
+
+    /**
+     * @var string
+     */
+    public $name;
     protected $_name = [
         'accountId' => 'AccountId',
         'description' => 'Description',
+        'name' => 'Name',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class CreateTokenPlanKeyRequest extends Model
 
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->name) {
+            $res['Name'] = $this->name;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class CreateTokenPlanKeyRequest extends Model
 
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['Name'])) {
+            $model->name = $map['Name'];
         }
 
         return $model;

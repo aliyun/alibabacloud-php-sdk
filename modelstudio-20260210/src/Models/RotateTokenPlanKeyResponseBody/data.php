@@ -16,7 +16,17 @@ class data extends Model
     /**
      * @var string
      */
+    public $keyType;
+
+    /**
+     * @var string
+     */
     public $maskedApiKey;
+
+    /**
+     * @var string
+     */
+    public $parentApiKeyId;
 
     /**
      * @var string
@@ -34,7 +44,9 @@ class data extends Model
     public $sourceId;
     protected $_name = [
         'apiKeyId' => 'ApiKeyId',
+        'keyType' => 'KeyType',
         'maskedApiKey' => 'MaskedApiKey',
+        'parentApiKeyId' => 'ParentApiKeyId',
         'plainApiKey' => 'PlainApiKey',
         'resetAt' => 'ResetAt',
         'sourceId' => 'SourceId',
@@ -52,8 +64,16 @@ class data extends Model
             $res['ApiKeyId'] = $this->apiKeyId;
         }
 
+        if (null !== $this->keyType) {
+            $res['KeyType'] = $this->keyType;
+        }
+
         if (null !== $this->maskedApiKey) {
             $res['MaskedApiKey'] = $this->maskedApiKey;
+        }
+
+        if (null !== $this->parentApiKeyId) {
+            $res['ParentApiKeyId'] = $this->parentApiKeyId;
         }
 
         if (null !== $this->plainApiKey) {
@@ -83,8 +103,16 @@ class data extends Model
             $model->apiKeyId = $map['ApiKeyId'];
         }
 
+        if (isset($map['KeyType'])) {
+            $model->keyType = $map['KeyType'];
+        }
+
         if (isset($map['MaskedApiKey'])) {
             $model->maskedApiKey = $map['MaskedApiKey'];
+        }
+
+        if (isset($map['ParentApiKeyId'])) {
+            $model->parentApiKeyId = $map['ParentApiKeyId'];
         }
 
         if (isset($map['PlainApiKey'])) {

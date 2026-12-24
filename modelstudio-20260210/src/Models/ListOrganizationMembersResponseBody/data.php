@@ -26,6 +26,11 @@ class data extends Model
     public $accountName;
 
     /**
+     * @var int
+     */
+    public $apiKeyCount;
+
+    /**
      * @var string
      */
     public $apiKeyId;
@@ -83,6 +88,7 @@ class data extends Model
         'accountBizId' => 'AccountBizId',
         'accountId' => 'AccountId',
         'accountName' => 'AccountName',
+        'apiKeyCount' => 'ApiKeyCount',
         'apiKeyId' => 'ApiKeyId',
         'email' => 'Email',
         'gmtCreate' => 'GmtCreate',
@@ -123,6 +129,10 @@ class data extends Model
 
         if (null !== $this->accountName) {
             $res['AccountName'] = $this->accountName;
+        }
+
+        if (null !== $this->apiKeyCount) {
+            $res['ApiKeyCount'] = $this->apiKeyCount;
         }
 
         if (null !== $this->apiKeyId) {
@@ -197,6 +207,10 @@ class data extends Model
 
         if (isset($map['AccountName'])) {
             $model->accountName = $map['AccountName'];
+        }
+
+        if (isset($map['ApiKeyCount'])) {
+            $model->apiKeyCount = $map['ApiKeyCount'];
         }
 
         if (isset($map['ApiKeyId'])) {
