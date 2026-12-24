@@ -6,8 +6,10 @@ namespace AlibabaCloud\SDK\Green\V20220302\Models\VideoModerationResultResponseB
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Green\V20220302\Models\VideoModerationResultResponseBody\data\audioResult;
+use AlibabaCloud\SDK\Green\V20220302\Models\VideoModerationResultResponseBody\data\coverResult;
 use AlibabaCloud\SDK\Green\V20220302\Models\VideoModerationResultResponseBody\data\ext;
 use AlibabaCloud\SDK\Green\V20220302\Models\VideoModerationResultResponseBody\data\frameResult;
+use AlibabaCloud\SDK\Green\V20220302\Models\VideoModerationResultResponseBody\data\titleResult;
 
 class data extends Model
 {
@@ -15,6 +17,11 @@ class data extends Model
      * @var audioResult
      */
     public $audioResult;
+
+    /**
+     * @var coverResult
+     */
+    public $coverResult;
 
     /**
      * @var string
@@ -50,8 +57,14 @@ class data extends Model
      * @var string
      */
     public $taskId;
+
+    /**
+     * @var titleResult
+     */
+    public $titleResult;
     protected $_name = [
         'audioResult' => 'AudioResult',
+        'coverResult' => 'CoverResult',
         'dataId' => 'DataId',
         'ext' => 'Ext',
         'frameResult' => 'FrameResult',
@@ -59,6 +72,7 @@ class data extends Model
         'manualTaskId' => 'ManualTaskId',
         'riskLevel' => 'RiskLevel',
         'taskId' => 'TaskId',
+        'titleResult' => 'TitleResult',
     ];
 
     public function validate()
@@ -66,11 +80,17 @@ class data extends Model
         if (null !== $this->audioResult) {
             $this->audioResult->validate();
         }
+        if (null !== $this->coverResult) {
+            $this->coverResult->validate();
+        }
         if (null !== $this->ext) {
             $this->ext->validate();
         }
         if (null !== $this->frameResult) {
             $this->frameResult->validate();
+        }
+        if (null !== $this->titleResult) {
+            $this->titleResult->validate();
         }
         parent::validate();
     }
@@ -80,6 +100,10 @@ class data extends Model
         $res = [];
         if (null !== $this->audioResult) {
             $res['AudioResult'] = null !== $this->audioResult ? $this->audioResult->toArray($noStream) : $this->audioResult;
+        }
+
+        if (null !== $this->coverResult) {
+            $res['CoverResult'] = null !== $this->coverResult ? $this->coverResult->toArray($noStream) : $this->coverResult;
         }
 
         if (null !== $this->dataId) {
@@ -110,6 +134,10 @@ class data extends Model
             $res['TaskId'] = $this->taskId;
         }
 
+        if (null !== $this->titleResult) {
+            $res['TitleResult'] = null !== $this->titleResult ? $this->titleResult->toArray($noStream) : $this->titleResult;
+        }
+
         return $res;
     }
 
@@ -123,6 +151,10 @@ class data extends Model
         $model = new self();
         if (isset($map['AudioResult'])) {
             $model->audioResult = audioResult::fromMap($map['AudioResult']);
+        }
+
+        if (isset($map['CoverResult'])) {
+            $model->coverResult = coverResult::fromMap($map['CoverResult']);
         }
 
         if (isset($map['DataId'])) {
@@ -151,6 +183,10 @@ class data extends Model
 
         if (isset($map['TaskId'])) {
             $model->taskId = $map['TaskId'];
+        }
+
+        if (isset($map['TitleResult'])) {
+            $model->titleResult = titleResult::fromMap($map['TitleResult']);
         }
 
         return $model;
