@@ -1,0 +1,62 @@
+<?php
+
+// This file is auto-generated, don't edit it. Thanks.
+
+namespace AlibabaCloud\SDK\Qualitycheck\V20190115\Models;
+
+use AlibabaCloud\Dara\Model;
+
+class RunDecisionModelShrinkRequest extends Model
+{
+    /**
+     * @var string
+     */
+    public $inputShrink;
+
+    /**
+     * @var string
+     */
+    public $modelCode;
+    protected $_name = [
+        'inputShrink' => 'Input',
+        'modelCode' => 'ModelCode',
+    ];
+
+    public function validate()
+    {
+        parent::validate();
+    }
+
+    public function toArray($noStream = false)
+    {
+        $res = [];
+        if (null !== $this->inputShrink) {
+            $res['Input'] = $this->inputShrink;
+        }
+
+        if (null !== $this->modelCode) {
+            $res['ModelCode'] = $this->modelCode;
+        }
+
+        return $res;
+    }
+
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
+    public static function fromMap($map = [])
+    {
+        $model = new self();
+        if (isset($map['Input'])) {
+            $model->inputShrink = $map['Input'];
+        }
+
+        if (isset($map['ModelCode'])) {
+            $model->modelCode = $map['ModelCode'];
+        }
+
+        return $model;
+    }
+}
