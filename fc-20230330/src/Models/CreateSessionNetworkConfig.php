@@ -24,9 +24,19 @@ class CreateSessionNetworkConfig extends Model
     public $denyOut;
 
     /**
+     * @var CreateSessionManagedIdentityConfig
+     */
+    public $managedIdentity;
+
+    /**
      * @var string
      */
     public $maskRequestHost;
+
+    /**
+     * @var SessionResourceCredentialOptions
+     */
+    public $resourceCredentialOptions;
 
     /**
      * @var SessionNetworkRule[][]
@@ -36,7 +46,9 @@ class CreateSessionNetworkConfig extends Model
         'allowOut' => 'allowOut',
         'allowPublicTraffic' => 'allowPublicTraffic',
         'denyOut' => 'denyOut',
+        'managedIdentity' => 'managedIdentity',
         'maskRequestHost' => 'maskRequestHost',
+        'resourceCredentialOptions' => 'resourceCredentialOptions',
         'rules' => 'rules',
     ];
 
@@ -47,6 +59,12 @@ class CreateSessionNetworkConfig extends Model
         }
         if (\is_array($this->denyOut)) {
             Model::validateArray($this->denyOut);
+        }
+        if (null !== $this->managedIdentity) {
+            $this->managedIdentity->validate();
+        }
+        if (null !== $this->resourceCredentialOptions) {
+            $this->resourceCredentialOptions->validate();
         }
         if (\is_array($this->rules)) {
             Model::validateArray($this->rules);
@@ -83,8 +101,16 @@ class CreateSessionNetworkConfig extends Model
             }
         }
 
+        if (null !== $this->managedIdentity) {
+            $res['managedIdentity'] = null !== $this->managedIdentity ? $this->managedIdentity->toArray($noStream) : $this->managedIdentity;
+        }
+
         if (null !== $this->maskRequestHost) {
             $res['maskRequestHost'] = $this->maskRequestHost;
+        }
+
+        if (null !== $this->resourceCredentialOptions) {
+            $res['resourceCredentialOptions'] = null !== $this->resourceCredentialOptions ? $this->resourceCredentialOptions->toArray($noStream) : $this->resourceCredentialOptions;
         }
 
         if (null !== $this->rules) {
@@ -140,8 +166,16 @@ class CreateSessionNetworkConfig extends Model
             }
         }
 
+        if (isset($map['managedIdentity'])) {
+            $model->managedIdentity = CreateSessionManagedIdentityConfig::fromMap($map['managedIdentity']);
+        }
+
         if (isset($map['maskRequestHost'])) {
             $model->maskRequestHost = $map['maskRequestHost'];
+        }
+
+        if (isset($map['resourceCredentialOptions'])) {
+            $model->resourceCredentialOptions = SessionResourceCredentialOptions::fromMap($map['resourceCredentialOptions']);
         }
 
         if (isset($map['rules'])) {

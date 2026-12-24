@@ -159,6 +159,11 @@ class CreateFunctionInput extends Model
     public $runtime;
 
     /**
+     * @var SecurityGuardConfig
+     */
+    public $securityGuardConfig;
+
+    /**
      * @var string
      */
     public $sessionAffinity;
@@ -218,6 +223,7 @@ class CreateFunctionInput extends Model
         'resourceGroupId' => 'resourceGroupId',
         'role' => 'role',
         'runtime' => 'runtime',
+        'securityGuardConfig' => 'securityGuardConfig',
         'sessionAffinity' => 'sessionAffinity',
         'sessionAffinityConfig' => 'sessionAffinityConfig',
         'tags' => 'tags',
@@ -269,6 +275,9 @@ class CreateFunctionInput extends Model
         }
         if (null !== $this->polarFsConfig) {
             $this->polarFsConfig->validate();
+        }
+        if (null !== $this->securityGuardConfig) {
+            $this->securityGuardConfig->validate();
         }
         if (\is_array($this->tags)) {
             Model::validateArray($this->tags);
@@ -415,6 +424,10 @@ class CreateFunctionInput extends Model
 
         if (null !== $this->runtime) {
             $res['runtime'] = $this->runtime;
+        }
+
+        if (null !== $this->securityGuardConfig) {
+            $res['securityGuardConfig'] = null !== $this->securityGuardConfig ? $this->securityGuardConfig->toArray($noStream) : $this->securityGuardConfig;
         }
 
         if (null !== $this->sessionAffinity) {
@@ -589,6 +602,10 @@ class CreateFunctionInput extends Model
 
         if (isset($map['runtime'])) {
             $model->runtime = $map['runtime'];
+        }
+
+        if (isset($map['securityGuardConfig'])) {
+            $model->securityGuardConfig = SecurityGuardConfig::fromMap($map['securityGuardConfig']);
         }
 
         if (isset($map['sessionAffinity'])) {

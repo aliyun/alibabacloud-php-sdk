@@ -19,12 +19,18 @@ class UpdateSessionNetworkConfig extends Model
     public $denyOut;
 
     /**
+     * @var UpdateSessionManagedIdentityConfig
+     */
+    public $managedIdentity;
+
+    /**
      * @var SessionNetworkRule[][]
      */
     public $rules;
     protected $_name = [
         'allowOut' => 'allowOut',
         'denyOut' => 'denyOut',
+        'managedIdentity' => 'managedIdentity',
         'rules' => 'rules',
     ];
 
@@ -35,6 +41,9 @@ class UpdateSessionNetworkConfig extends Model
         }
         if (\is_array($this->denyOut)) {
             Model::validateArray($this->denyOut);
+        }
+        if (null !== $this->managedIdentity) {
+            $this->managedIdentity->validate();
         }
         if (\is_array($this->rules)) {
             Model::validateArray($this->rules);
@@ -65,6 +74,10 @@ class UpdateSessionNetworkConfig extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->managedIdentity) {
+            $res['managedIdentity'] = null !== $this->managedIdentity ? $this->managedIdentity->toArray($noStream) : $this->managedIdentity;
         }
 
         if (null !== $this->rules) {
@@ -114,6 +127,10 @@ class UpdateSessionNetworkConfig extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['managedIdentity'])) {
+            $model->managedIdentity = UpdateSessionManagedIdentityConfig::fromMap($map['managedIdentity']);
         }
 
         if (isset($map['rules'])) {
