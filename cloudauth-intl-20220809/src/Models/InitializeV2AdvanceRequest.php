@@ -257,6 +257,11 @@ class InitializeV2AdvanceRequest extends Model
     /**
      * @var string
      */
+    public $sceneId;
+
+    /**
+     * @var string
+     */
     public $securityLevel;
 
     /**
@@ -373,6 +378,7 @@ class InitializeV2AdvanceRequest extends Model
         'returnUrl' => 'ReturnUrl',
         'saveFacePicture' => 'SaveFacePicture',
         'sceneCode' => 'SceneCode',
+        'sceneId' => 'SceneId',
         'securityLevel' => 'SecurityLevel',
         'showAlbumIcon' => 'ShowAlbumIcon',
         'showGuidePage' => 'ShowGuidePage',
@@ -601,6 +607,10 @@ class InitializeV2AdvanceRequest extends Model
 
         if (null !== $this->sceneCode) {
             $res['SceneCode'] = $this->sceneCode;
+        }
+
+        if (null !== $this->sceneId) {
+            $res['SceneId'] = $this->sceneId;
         }
 
         if (null !== $this->securityLevel) {
@@ -871,6 +881,10 @@ class InitializeV2AdvanceRequest extends Model
 
         if (isset($map['SceneCode'])) {
             $model->sceneCode = $map['SceneCode'];
+        }
+
+        if (isset($map['SceneId'])) {
+            $model->sceneId = $map['SceneId'];
         }
 
         if (isset($map['SecurityLevel'])) {

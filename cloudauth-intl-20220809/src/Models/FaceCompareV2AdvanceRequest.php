@@ -27,6 +27,11 @@ class FaceCompareV2AdvanceRequest extends Model
     /**
      * @var string
      */
+    public $sceneId;
+
+    /**
+     * @var string
+     */
     public $sourceFacePicture;
 
     /**
@@ -57,6 +62,7 @@ class FaceCompareV2AdvanceRequest extends Model
         'facePictureQualityCheck' => 'FacePictureQualityCheck',
         'faceQualityCheck' => 'FaceQualityCheck',
         'merchantBizId' => 'MerchantBizId',
+        'sceneId' => 'SceneId',
         'sourceFacePicture' => 'SourceFacePicture',
         'sourceFacePictureFileObject' => 'SourceFacePictureFile',
         'sourceFacePictureUrl' => 'SourceFacePictureUrl',
@@ -83,6 +89,10 @@ class FaceCompareV2AdvanceRequest extends Model
 
         if (null !== $this->merchantBizId) {
             $res['MerchantBizId'] = $this->merchantBizId;
+        }
+
+        if (null !== $this->sceneId) {
+            $res['SceneId'] = $this->sceneId;
         }
 
         if (null !== $this->sourceFacePicture) {
@@ -130,6 +140,10 @@ class FaceCompareV2AdvanceRequest extends Model
 
         if (isset($map['MerchantBizId'])) {
             $model->merchantBizId = $map['MerchantBizId'];
+        }
+
+        if (isset($map['SceneId'])) {
+            $model->sceneId = $map['SceneId'];
         }
 
         if (isset($map['SourceFacePicture'])) {

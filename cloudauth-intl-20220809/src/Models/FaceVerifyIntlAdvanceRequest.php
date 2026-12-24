@@ -57,6 +57,11 @@ class FaceVerifyIntlAdvanceRequest extends Model
     /**
      * @var string
      */
+    public $sceneId;
+
+    /**
+     * @var string
+     */
     public $sourceFacePicture;
 
     /**
@@ -103,6 +108,7 @@ class FaceVerifyIntlAdvanceRequest extends Model
         'merchantUserId' => 'MerchantUserId',
         'productCode' => 'ProductCode',
         'returnFaces' => 'ReturnFaces',
+        'sceneId' => 'SceneId',
         'sourceFacePicture' => 'SourceFacePicture',
         'sourceFacePictureFileObject' => 'SourceFacePictureFile',
         'sourceFacePictureUrl' => 'SourceFacePictureUrl',
@@ -155,6 +161,10 @@ class FaceVerifyIntlAdvanceRequest extends Model
 
         if (null !== $this->returnFaces) {
             $res['ReturnFaces'] = $this->returnFaces;
+        }
+
+        if (null !== $this->sceneId) {
+            $res['SceneId'] = $this->sceneId;
         }
 
         if (null !== $this->sourceFacePicture) {
@@ -234,6 +244,10 @@ class FaceVerifyIntlAdvanceRequest extends Model
 
         if (isset($map['ReturnFaces'])) {
             $model->returnFaces = $map['ReturnFaces'];
+        }
+
+        if (isset($map['SceneId'])) {
+            $model->sceneId = $map['SceneId'];
         }
 
         if (isset($map['SourceFacePicture'])) {

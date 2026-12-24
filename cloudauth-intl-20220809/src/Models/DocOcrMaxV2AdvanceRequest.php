@@ -78,6 +78,11 @@ class DocOcrMaxV2AdvanceRequest extends Model
      * @var string
      */
     public $sceneCode;
+
+    /**
+     * @var string
+     */
+    public $sceneId;
     protected $_name = [
         'authorize' => 'Authorize',
         'docPage' => 'DocPage',
@@ -93,6 +98,7 @@ class DocOcrMaxV2AdvanceRequest extends Model
         'ocrValueStandard' => 'OcrValueStandard',
         'productCode' => 'ProductCode',
         'sceneCode' => 'SceneCode',
+        'sceneId' => 'SceneId',
     ];
 
     public function validate()
@@ -157,6 +163,10 @@ class DocOcrMaxV2AdvanceRequest extends Model
 
         if (null !== $this->sceneCode) {
             $res['SceneCode'] = $this->sceneCode;
+        }
+
+        if (null !== $this->sceneId) {
+            $res['SceneId'] = $this->sceneId;
         }
 
         return $res;
@@ -224,6 +234,10 @@ class DocOcrMaxV2AdvanceRequest extends Model
 
         if (isset($map['SceneCode'])) {
             $model->sceneCode = $map['SceneCode'];
+        }
+
+        if (isset($map['SceneId'])) {
+            $model->sceneId = $map['SceneId'];
         }
 
         return $model;

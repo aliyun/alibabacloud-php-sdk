@@ -2769,6 +2769,10 @@ class Cloudauthintl extends OpenApiClient
             @$body['SceneCode'] = $request->sceneCode;
         }
 
+        if (null !== $request->sceneId) {
+            @$body['SceneId'] = $request->sceneId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
             'body' => Utils::parseToMap($body),
@@ -4040,6 +4044,10 @@ class Cloudauthintl extends OpenApiClient
             @$query['MerchantBizId'] = $request->merchantBizId;
         }
 
+        if (null !== $request->sceneId) {
+            @$query['SceneId'] = $request->sceneId;
+        }
+
         if (null !== $request->sourceFacePictureUrl) {
             @$query['SourceFacePictureUrl'] = $request->sourceFacePictureUrl;
         }
@@ -4386,6 +4394,10 @@ class Cloudauthintl extends OpenApiClient
             @$body['SceneCode'] = $request->sceneCode;
         }
 
+        if (null !== $request->sceneId) {
+            @$body['SceneId'] = $request->sceneId;
+        }
+
         if (null !== $request->sourceFacePicture) {
             @$body['SourceFacePicture'] = $request->sourceFacePicture;
         }
@@ -4661,6 +4673,10 @@ class Cloudauthintl extends OpenApiClient
 
         if (null !== $request->productCode) {
             @$query['ProductCode'] = $request->productCode;
+        }
+
+        if (null !== $request->sceneId) {
+            @$query['SceneId'] = $request->sceneId;
         }
 
         $body = [];
@@ -5200,6 +5216,10 @@ class Cloudauthintl extends OpenApiClient
 
         if (null !== $request->returnFaces) {
             @$query['ReturnFaces'] = $request->returnFaces;
+        }
+
+        if (null !== $request->sceneId) {
+            @$query['SceneId'] = $request->sceneId;
         }
 
         if (null !== $request->sourceFacePictureFile) {
@@ -6339,6 +6359,10 @@ class Cloudauthintl extends OpenApiClient
 
         if (null !== $request->sceneCode) {
             @$query['SceneCode'] = $request->sceneCode;
+        }
+
+        if (null !== $request->sceneId) {
+            @$query['SceneId'] = $request->sceneId;
         }
 
         if (null !== $request->securityLevel) {

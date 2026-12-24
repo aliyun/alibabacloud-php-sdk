@@ -48,6 +48,11 @@ class FaceLivenessV2AdvanceRequest extends Model
      * @var string
      */
     public $productCode;
+
+    /**
+     * @var string
+     */
+    public $sceneId;
     protected $_name = [
         'faceAttributeCheck' => 'FaceAttributeCheck',
         'facePictureBase64' => 'FacePictureBase64',
@@ -57,6 +62,7 @@ class FaceLivenessV2AdvanceRequest extends Model
         'merchantBizId' => 'MerchantBizId',
         'merchantUserId' => 'MerchantUserId',
         'productCode' => 'ProductCode',
+        'sceneId' => 'SceneId',
     ];
 
     public function validate()
@@ -97,6 +103,10 @@ class FaceLivenessV2AdvanceRequest extends Model
 
         if (null !== $this->productCode) {
             $res['ProductCode'] = $this->productCode;
+        }
+
+        if (null !== $this->sceneId) {
+            $res['SceneId'] = $this->sceneId;
         }
 
         return $res;
@@ -140,6 +150,10 @@ class FaceLivenessV2AdvanceRequest extends Model
 
         if (isset($map['ProductCode'])) {
             $model->productCode = $map['ProductCode'];
+        }
+
+        if (isset($map['SceneId'])) {
+            $model->sceneId = $map['SceneId'];
         }
 
         return $model;

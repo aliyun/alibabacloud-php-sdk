@@ -76,6 +76,11 @@ class FaceDuplicationCheckIntlRequest extends Model
     /**
      * @var string
      */
+    public $sceneId;
+
+    /**
+     * @var string
+     */
     public $sourceFacePicture;
 
     /**
@@ -116,6 +121,7 @@ class FaceDuplicationCheckIntlRequest extends Model
         'returnFaces' => 'ReturnFaces',
         'saveFacePicture' => 'SaveFacePicture',
         'sceneCode' => 'SceneCode',
+        'sceneId' => 'SceneId',
         'sourceFacePicture' => 'SourceFacePicture',
         'sourceFacePictureUrl' => 'SourceFacePictureUrl',
         'targetFacePicture' => 'TargetFacePicture',
@@ -182,6 +188,10 @@ class FaceDuplicationCheckIntlRequest extends Model
 
         if (null !== $this->sceneCode) {
             $res['SceneCode'] = $this->sceneCode;
+        }
+
+        if (null !== $this->sceneId) {
+            $res['SceneId'] = $this->sceneId;
         }
 
         if (null !== $this->sourceFacePicture) {
@@ -269,6 +279,10 @@ class FaceDuplicationCheckIntlRequest extends Model
 
         if (isset($map['SceneCode'])) {
             $model->sceneCode = $map['SceneCode'];
+        }
+
+        if (isset($map['SceneId'])) {
+            $model->sceneId = $map['SceneId'];
         }
 
         if (isset($map['SourceFacePicture'])) {
