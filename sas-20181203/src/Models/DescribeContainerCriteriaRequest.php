@@ -19,12 +19,18 @@ class DescribeContainerCriteriaRequest extends Model
     public $includeMulticloud;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $value;
     protected $_name = [
         'groupField' => 'GroupField',
         'includeMulticloud' => 'IncludeMulticloud',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'value' => 'Value',
     ];
 
@@ -42,6 +48,10 @@ class DescribeContainerCriteriaRequest extends Model
 
         if (null !== $this->includeMulticloud) {
             $res['IncludeMulticloud'] = $this->includeMulticloud;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->value) {
@@ -65,6 +75,10 @@ class DescribeContainerCriteriaRequest extends Model
 
         if (isset($map['IncludeMulticloud'])) {
             $model->includeMulticloud = $map['IncludeMulticloud'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Value'])) {

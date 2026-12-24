@@ -14,6 +14,11 @@ class DescribeClusterBasicInfoRequest extends Model
     public $clusterId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $targetType;
@@ -24,6 +29,7 @@ class DescribeClusterBasicInfoRequest extends Model
     public $type;
     protected $_name = [
         'clusterId' => 'ClusterId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'targetType' => 'TargetType',
         'type' => 'Type',
     ];
@@ -38,6 +44,10 @@ class DescribeClusterBasicInfoRequest extends Model
         $res = [];
         if (null !== $this->clusterId) {
             $res['ClusterId'] = $this->clusterId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->targetType) {
@@ -61,6 +71,10 @@ class DescribeClusterBasicInfoRequest extends Model
         $model = new self();
         if (isset($map['ClusterId'])) {
             $model->clusterId = $map['ClusterId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TargetType'])) {

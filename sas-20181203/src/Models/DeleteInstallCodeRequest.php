@@ -12,8 +12,14 @@ class DeleteInstallCodeRequest extends Model
      * @var string
      */
     public $captchaCode;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'captchaCode' => 'CaptchaCode',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DeleteInstallCodeRequest extends Model
         $res = [];
         if (null !== $this->captchaCode) {
             $res['CaptchaCode'] = $this->captchaCode;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DeleteInstallCodeRequest extends Model
         $model = new self();
         if (isset($map['CaptchaCode'])) {
             $model->captchaCode = $map['CaptchaCode'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

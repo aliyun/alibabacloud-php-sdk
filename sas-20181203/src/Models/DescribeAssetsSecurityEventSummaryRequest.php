@@ -26,6 +26,11 @@ class DescribeAssetsSecurityEventSummaryRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $resourceOwnerId;
 
     /**
@@ -36,6 +41,7 @@ class DescribeAssetsSecurityEventSummaryRequest extends Model
         'clusterId' => 'ClusterId',
         'containerFieldName' => 'ContainerFieldName',
         'containerFieldValue' => 'ContainerFieldValue',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'resourceOwnerId' => 'ResourceOwnerId',
         'sourceIp' => 'SourceIp',
     ];
@@ -58,6 +64,10 @@ class DescribeAssetsSecurityEventSummaryRequest extends Model
 
         if (null !== $this->containerFieldValue) {
             $res['ContainerFieldValue'] = $this->containerFieldValue;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->resourceOwnerId) {
@@ -89,6 +99,10 @@ class DescribeAssetsSecurityEventSummaryRequest extends Model
 
         if (isset($map['ContainerFieldValue'])) {
             $model->containerFieldValue = $map['ContainerFieldValue'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ResourceOwnerId'])) {

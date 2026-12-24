@@ -32,12 +32,18 @@ class DeleteK8sAccessInfoRequest extends Model
      * @var int
      */
     public $id;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'aliyunYundunGatewayApiName' => 'AliyunYundunGatewayApiName',
         'aliyunYundunGatewayPopName' => 'AliyunYundunGatewayPopName',
         'aliyunYundunGatewayProjectName' => 'AliyunYundunGatewayProjectName',
         'clusterId' => 'ClusterId',
         'id' => 'Id',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -66,6 +72,10 @@ class DeleteK8sAccessInfoRequest extends Model
 
         if (null !== $this->id) {
             $res['Id'] = $this->id;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -97,6 +107,10 @@ class DeleteK8sAccessInfoRequest extends Model
 
         if (isset($map['Id'])) {
             $model->id = $map['Id'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

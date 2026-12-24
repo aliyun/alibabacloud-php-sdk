@@ -16,9 +16,15 @@ class DescribeClusterNetworkRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $startTime;
     protected $_name = [
         'endTime' => 'EndTime',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'startTime' => 'StartTime',
     ];
 
@@ -32,6 +38,10 @@ class DescribeClusterNetworkRequest extends Model
         $res = [];
         if (null !== $this->endTime) {
             $res['EndTime'] = $this->endTime;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->startTime) {
@@ -51,6 +61,10 @@ class DescribeClusterNetworkRequest extends Model
         $model = new self();
         if (isset($map['EndTime'])) {
             $model->endTime = $map['EndTime'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['StartTime'])) {

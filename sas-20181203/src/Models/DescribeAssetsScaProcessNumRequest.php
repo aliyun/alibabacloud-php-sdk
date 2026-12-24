@@ -14,11 +14,17 @@ class DescribeAssetsScaProcessNumRequest extends Model
     public $bizType;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $uuidList;
     protected $_name = [
         'bizType' => 'BizType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuidList' => 'UuidList',
     ];
 
@@ -35,6 +41,10 @@ class DescribeAssetsScaProcessNumRequest extends Model
         $res = [];
         if (null !== $this->bizType) {
             $res['BizType'] = $this->bizType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuidList) {
@@ -61,6 +71,10 @@ class DescribeAssetsScaProcessNumRequest extends Model
         $model = new self();
         if (isset($map['BizType'])) {
             $model->bizType = $map['BizType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UuidList'])) {

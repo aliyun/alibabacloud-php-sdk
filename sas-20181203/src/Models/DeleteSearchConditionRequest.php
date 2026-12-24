@@ -14,6 +14,11 @@ class DeleteSearchConditionRequest extends Model
     public $name;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -24,6 +29,7 @@ class DeleteSearchConditionRequest extends Model
     public $type;
     protected $_name = [
         'name' => 'Name',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'type' => 'Type',
     ];
@@ -38,6 +44,10 @@ class DeleteSearchConditionRequest extends Model
         $res = [];
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -61,6 +71,10 @@ class DeleteSearchConditionRequest extends Model
         $model = new self();
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

@@ -17,9 +17,15 @@ class DescribeContainerGroupedFieldDetailRequest extends Model
      * @var string
      */
     public $groupField;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'criteria' => 'Criteria',
         'groupField' => 'GroupField',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class DescribeContainerGroupedFieldDetailRequest extends Model
 
         if (null !== $this->groupField) {
             $res['GroupField'] = $this->groupField;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class DescribeContainerGroupedFieldDetailRequest extends Model
 
         if (isset($map['GroupField'])) {
             $model->groupField = $map['GroupField'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

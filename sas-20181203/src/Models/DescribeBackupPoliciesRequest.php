@@ -29,6 +29,11 @@ class DescribeBackupPoliciesRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $status;
@@ -37,6 +42,7 @@ class DescribeBackupPoliciesRequest extends Model
         'machineRemark' => 'MachineRemark',
         'name' => 'Name',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
     ];
 
@@ -62,6 +68,10 @@ class DescribeBackupPoliciesRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -93,6 +103,10 @@ class DescribeBackupPoliciesRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

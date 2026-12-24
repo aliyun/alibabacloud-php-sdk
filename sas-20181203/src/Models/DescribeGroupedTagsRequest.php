@@ -12,8 +12,14 @@ class DescribeGroupedTagsRequest extends Model
      * @var string
      */
     public $machineTypes;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'machineTypes' => 'MachineTypes',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DescribeGroupedTagsRequest extends Model
         $res = [];
         if (null !== $this->machineTypes) {
             $res['MachineTypes'] = $this->machineTypes;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DescribeGroupedTagsRequest extends Model
         $model = new self();
         if (isset($map['MachineTypes'])) {
             $model->machineTypes = $map['MachineTypes'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

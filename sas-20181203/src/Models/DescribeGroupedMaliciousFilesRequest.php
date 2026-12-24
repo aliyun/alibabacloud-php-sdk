@@ -84,6 +84,11 @@ class DescribeGroupedMaliciousFilesRequest extends Model
     public $repoRegionId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $scanRange;
@@ -103,6 +108,7 @@ class DescribeGroupedMaliciousFilesRequest extends Model
         'repoName' => 'RepoName',
         'repoNamespace' => 'RepoNamespace',
         'repoRegionId' => 'RepoRegionId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanRange' => 'ScanRange',
     ];
 
@@ -175,6 +181,10 @@ class DescribeGroupedMaliciousFilesRequest extends Model
 
         if (null !== $this->repoRegionId) {
             $res['RepoRegionId'] = $this->repoRegionId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanRange) {
@@ -257,6 +267,10 @@ class DescribeGroupedMaliciousFilesRequest extends Model
 
         if (isset($map['RepoRegionId'])) {
             $model->repoRegionId = $map['RepoRegionId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanRange'])) {

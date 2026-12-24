@@ -9,10 +9,16 @@ use AlibabaCloud\Dara\Model;
 class DescribeBackupClientsRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $supportRegionId;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'supportRegionId' => 'SupportRegionId',
     ];
 
@@ -24,6 +30,10 @@ class DescribeBackupClientsRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->supportRegionId) {
             $res['SupportRegionId'] = $this->supportRegionId;
         }
@@ -39,6 +49,10 @@ class DescribeBackupClientsRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['SupportRegionId'])) {
             $model->supportRegionId = $map['SupportRegionId'];
         }

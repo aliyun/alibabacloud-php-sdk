@@ -9,10 +9,16 @@ use AlibabaCloud\Dara\Model;
 class DeleteVpcHoneyPotRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $vpcId;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'vpcId' => 'VpcId',
     ];
 
@@ -24,6 +30,10 @@ class DeleteVpcHoneyPotRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->vpcId) {
             $res['VpcId'] = $this->vpcId;
         }
@@ -39,6 +49,10 @@ class DeleteVpcHoneyPotRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['VpcId'])) {
             $model->vpcId = $map['VpcId'];
         }

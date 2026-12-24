@@ -27,11 +27,17 @@ class DescribeImageRequest extends Model
      * @var string
      */
     public $imageTag;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'imageInstanceId' => 'ImageInstanceId',
         'imageRegionId' => 'ImageRegionId',
         'imageRepoId' => 'ImageRepoId',
         'imageTag' => 'ImageTag',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class DescribeImageRequest extends Model
 
         if (null !== $this->imageTag) {
             $res['ImageTag'] = $this->imageTag;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -83,6 +93,10 @@ class DescribeImageRequest extends Model
 
         if (isset($map['ImageTag'])) {
             $model->imageTag = $map['ImageTag'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

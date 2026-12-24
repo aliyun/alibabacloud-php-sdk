@@ -12,8 +12,14 @@ class DeleteUnknownThreatDetectProcessRequest extends Model
      * @var string[]
      */
     public $processIdList;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'processIdList' => 'ProcessIdList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -38,6 +44,10 @@ class DeleteUnknownThreatDetectProcessRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -58,6 +68,10 @@ class DeleteUnknownThreatDetectProcessRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

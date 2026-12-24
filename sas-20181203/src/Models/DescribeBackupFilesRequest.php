@@ -24,6 +24,11 @@ class DescribeBackupFilesRequest extends Model
     public $path;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $snapshotHash;
@@ -36,6 +41,7 @@ class DescribeBackupFilesRequest extends Model
         'currentPage' => 'CurrentPage',
         'pageSize' => 'PageSize',
         'path' => 'Path',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'snapshotHash' => 'SnapshotHash',
         'uuid' => 'Uuid',
     ];
@@ -58,6 +64,10 @@ class DescribeBackupFilesRequest extends Model
 
         if (null !== $this->path) {
             $res['Path'] = $this->path;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->snapshotHash) {
@@ -89,6 +99,10 @@ class DescribeBackupFilesRequest extends Model
 
         if (isset($map['Path'])) {
             $model->path = $map['Path'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SnapshotHash'])) {

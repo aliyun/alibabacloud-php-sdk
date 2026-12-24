@@ -21,6 +21,11 @@ class DescribeHoneyPotSuspStatisticsRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $statisticsDays;
 
     /**
@@ -30,6 +35,7 @@ class DescribeHoneyPotSuspStatisticsRequest extends Model
     protected $_name = [
         'from' => 'From',
         'lang' => 'Lang',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'statisticsDays' => 'StatisticsDays',
         'statisticsKeyType' => 'StatisticsKeyType',
     ];
@@ -48,6 +54,10 @@ class DescribeHoneyPotSuspStatisticsRequest extends Model
 
         if (null !== $this->lang) {
             $res['Lang'] = $this->lang;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->statisticsDays) {
@@ -75,6 +85,10 @@ class DescribeHoneyPotSuspStatisticsRequest extends Model
 
         if (isset($map['Lang'])) {
             $model->lang = $map['Lang'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['StatisticsDays'])) {

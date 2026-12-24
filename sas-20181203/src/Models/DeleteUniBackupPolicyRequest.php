@@ -17,9 +17,15 @@ class DeleteUniBackupPolicyRequest extends Model
      * @var string
      */
     public $policyIds;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'policyId' => 'PolicyId',
         'policyIds' => 'PolicyIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class DeleteUniBackupPolicyRequest extends Model
 
         if (null !== $this->policyIds) {
             $res['PolicyIds'] = $this->policyIds;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class DeleteUniBackupPolicyRequest extends Model
 
         if (isset($map['PolicyIds'])) {
             $model->policyIds = $map['PolicyIds'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

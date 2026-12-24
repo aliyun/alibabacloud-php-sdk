@@ -14,11 +14,17 @@ class DescribeCloudVendorTrialConfigRequest extends Model
     public $authId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $vendor;
     protected $_name = [
         'authId' => 'AuthId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'vendor' => 'Vendor',
     ];
 
@@ -32,6 +38,10 @@ class DescribeCloudVendorTrialConfigRequest extends Model
         $res = [];
         if (null !== $this->authId) {
             $res['AuthId'] = $this->authId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->vendor) {
@@ -51,6 +61,10 @@ class DescribeCloudVendorTrialConfigRequest extends Model
         $model = new self();
         if (isset($map['AuthId'])) {
             $model->authId = $map['AuthId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Vendor'])) {

@@ -46,6 +46,11 @@ class DescribeClusterImageSecuritySummaryRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $resourceOwnerId;
 
     /**
@@ -60,6 +65,7 @@ class DescribeClusterImageSecuritySummaryRequest extends Model
         'imageRepoName' => 'ImageRepoName',
         'imageRepoNamespace' => 'ImageRepoNamespace',
         'imageTag' => 'ImageTag',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'resourceOwnerId' => 'ResourceOwnerId',
         'sourceIp' => 'SourceIp',
     ];
@@ -98,6 +104,10 @@ class DescribeClusterImageSecuritySummaryRequest extends Model
 
         if (null !== $this->imageTag) {
             $res['ImageTag'] = $this->imageTag;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->resourceOwnerId) {
@@ -145,6 +155,10 @@ class DescribeClusterImageSecuritySummaryRequest extends Model
 
         if (isset($map['ImageTag'])) {
             $model->imageTag = $map['ImageTag'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ResourceOwnerId'])) {

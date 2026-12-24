@@ -34,6 +34,11 @@ class DescribeAgentlessSensitiveFileByKeyShrinkRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $scanRangeShrink;
@@ -53,6 +58,7 @@ class DescribeAgentlessSensitiveFileByKeyShrinkRequest extends Model
         'instanceId' => 'InstanceId',
         'pageSize' => 'PageSize',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanRangeShrink' => 'ScanRange',
         'sensitiveFileKey' => 'SensitiveFileKey',
         'status' => 'Status',
@@ -84,6 +90,10 @@ class DescribeAgentlessSensitiveFileByKeyShrinkRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanRangeShrink) {
@@ -127,6 +137,10 @@ class DescribeAgentlessSensitiveFileByKeyShrinkRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanRange'])) {

@@ -24,6 +24,11 @@ class DescribeFrontVulPatchListRequest extends Model
     public $operateType;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $type;
@@ -31,6 +36,7 @@ class DescribeFrontVulPatchListRequest extends Model
         'info' => 'Info',
         'lang' => 'Lang',
         'operateType' => 'OperateType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'type' => 'Type',
     ];
 
@@ -52,6 +58,10 @@ class DescribeFrontVulPatchListRequest extends Model
 
         if (null !== $this->operateType) {
             $res['OperateType'] = $this->operateType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->type) {
@@ -79,6 +89,10 @@ class DescribeFrontVulPatchListRequest extends Model
 
         if (isset($map['OperateType'])) {
             $model->operateType = $map['OperateType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Type'])) {

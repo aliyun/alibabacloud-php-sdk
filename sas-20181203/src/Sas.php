@@ -5948,7 +5948,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates the sensitive asset configuration for attack paths.
+     * Creates the attack path sensitive asset configuration.
      *
      * @param request - CreateAttackPathSensitiveAssetConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5995,7 +5995,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates the sensitive asset configuration for attack paths.
+     * Creates the attack path sensitive asset configuration.
      *
      * @param request - CreateAttackPathSensitiveAssetConfigRequest
      *
@@ -6179,7 +6179,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates an anti-ransomware policy for servers.
+     * Creates an anti-ransomware protection policy for servers.
      *
      * @param tmpReq - CreateBackupPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6252,7 +6252,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates an anti-ransomware policy for servers.
+     * Creates an anti-ransomware protection policy for servers.
      *
      * @param request - CreateBackupPolicyRequest
      *
@@ -9414,7 +9414,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates an asset auto-tagging rule or modifies an asset auto-tagging rule that is created on the Asset Management Rule tab.
+     * Creates or updates an asset management rule.
      *
      * @param request - CreateOrUpdateAutoTagRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9481,7 +9481,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Creates an asset auto-tagging rule or modifies an asset auto-tagging rule that is created on the Asset Management Rule tab.
+     * Creates or updates an asset management rule.
      *
      * @param request - CreateOrUpdateAutoTagRuleRequest
      *
@@ -11087,7 +11087,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a specified anti-brute-force attacks rule.
+     * Deletes the specified rules against brute-force attacks.
      *
      * @param request - DeleteAntiBruteForceRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11130,7 +11130,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a specified anti-brute-force attacks rule.
+     * Deletes the specified rules against brute-force attacks.
      *
      * @param request - DeleteAntiBruteForceRuleRequest
      *
@@ -11816,7 +11816,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
+     * Deletes custom check items in Cloud Security Posture Management (CSPM).
      *
      * @param request - DeleteCheckItemRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11859,7 +11859,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
+     * Deletes custom check items in Cloud Security Posture Management (CSPM).
      *
      * @param request - DeleteCheckItemRequest
      *
@@ -13248,6 +13248,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->uuid) {
             @$query['Uuid'] = $request->uuid;
         }
@@ -13309,6 +13313,10 @@ class Sas extends OpenApiClient
             @$query['Id'] = $request->id;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -13346,7 +13354,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes image vulnerability whitelists.
+     * Deletes an image vulnerability whitelist.
      *
      * @param request - DeleteImageVulWhitelistRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13370,6 +13378,10 @@ class Sas extends OpenApiClient
             @$query['Lang'] = $request->lang;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -13389,7 +13401,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes image vulnerability whitelists.
+     * Deletes an image vulnerability whitelist.
      *
      * @param request - DeleteImageVulWhitelistRequest
      *
@@ -13425,6 +13437,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->captchaCode) {
             @$query['CaptchaCode'] = $request->captchaCode;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -13464,7 +13480,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a microsegmentation interception rule.
+     * Deletes microsegmentation interception rules.
      *
      * @param request - DeleteInterceptionRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13482,6 +13498,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->clusterId) {
             @$query['ClusterId'] = $request->clusterId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->ruleIds) {
@@ -13507,7 +13527,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a microsegmentation interception rule.
+     * Deletes microsegmentation interception rules.
      *
      * @param request - DeleteInterceptionRuleRequest
      *
@@ -13525,7 +13545,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes active network objects from the container firewall.
+     * Deletes active network objects in the container firewall.
      *
      * @param request - DeleteInterceptionTargetRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13541,6 +13561,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->targetIds) {
             @$query['TargetIds'] = $request->targetIds;
         }
@@ -13564,7 +13588,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes active network objects from the container firewall.
+     * Deletes active network objects in the container firewall.
      *
      * @param request - DeleteInterceptionTargetRequest
      *
@@ -13618,6 +13642,10 @@ class Sas extends OpenApiClient
             @$query['Id'] = $request->id;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -13655,7 +13683,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes the basic configuration information from the logon security configurations for a specific asset.
+     * Deletes the basic logon security settings for a single asset.
      *
      * @param request - DeleteLoginBaseConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13673,6 +13701,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->config) {
             @$query['Config'] = $request->config;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->target) {
@@ -13702,7 +13734,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes the basic configuration information from the logon security configurations for a specific asset.
+     * Deletes the basic logon security settings for a single asset.
      *
      * @param request - DeleteLoginBaseConfigRequest
      *
@@ -13738,6 +13770,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->configId) {
             @$query['ConfigId'] = $request->configId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -13777,7 +13813,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a note for an agentless detection alert event.
+     * Deletes the note for an agentless detection alert event.
      *
      * @param request - DeleteMaliciousNoteRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13795,6 +13831,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->noteId) {
             @$query['NoteId'] = $request->noteId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -13816,7 +13856,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a note for an agentless detection alert event.
+     * Deletes the note for an agentless detection alert event.
      *
      * @param request - DeleteMaliciousNoteRequest
      *
@@ -13855,6 +13895,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->accountId) {
             @$query['AccountId'] = $request->accountId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -13913,6 +13957,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->strategyIds) {
             @$query['StrategyIds'] = $request->strategyIds;
         }
@@ -13954,7 +14002,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes the configuration of an Object Storage Service (OSS) file detection policy.
+     * Deletes the OSS file scan policy configuration.
      *
      * @param request - DeleteOssScanConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13972,6 +14020,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->id) {
             @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -13993,7 +14045,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes the configuration of an Object Storage Service (OSS) file detection policy.
+     * Deletes the OSS file scan policy configuration.
      *
      * @param request - DeleteOssScanConfigRequest
      *
@@ -14011,7 +14063,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a private image repository by image repository ID.
+     * Deletes a private repository by image repository ID.
      *
      * @param request - DeletePrivateRegistryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14029,6 +14081,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->registryId) {
             @$query['RegistryId'] = $request->registryId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -14050,7 +14106,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a private image repository by image repository ID.
+     * Deletes a private repository by image repository ID.
      *
      * @param request - DeletePrivateRegistryRequest
      *
@@ -14084,6 +14140,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->ruleId) {
             @$query['RuleId'] = $request->ruleId;
         }
@@ -14125,7 +14185,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a saved search condition from the Assets module of Security Center.
+     * Deletes a frequently used search condition when you use the asset center and host asset features of Security Center.
      *
      * @param request - DeleteSearchConditionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14143,6 +14203,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->name) {
             @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->sourceIp) {
@@ -14172,7 +14236,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Deletes a saved search condition from the Assets module of Security Center.
+     * Deletes a frequently used search condition when you use the asset center and host asset features of Security Center.
      *
      * @param request - DeleteSearchConditionRequest
      *
@@ -14601,6 +14665,10 @@ class Sas extends OpenApiClient
             @$query['PolicyIds'] = $request->policyIds;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -14658,6 +14726,10 @@ class Sas extends OpenApiClient
             @$query['ProcessIdList'] = $request->processIdList;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -14713,6 +14785,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->idList) {
             @$query['IdList'] = $request->idList;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -14825,6 +14901,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->vpcId) {
             @$query['VpcId'] = $request->vpcId;
         }
@@ -14888,6 +14968,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->configIdList) {
             @$query['ConfigIdList'] = $request->configIdList;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->type) {
@@ -15219,6 +15303,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -15348,6 +15436,10 @@ class Sas extends OpenApiClient
             @$query['RepoRegionId'] = $request->repoRegionId;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->scanRange) {
             @$query['ScanRange'] = $request->scanRange;
         }
@@ -15458,7 +15550,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
+     * Retrieves a list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
      *
      * @remarks
      * Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation.
@@ -15502,7 +15594,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
+     * Retrieves a list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
      *
      * @remarks
      * Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation.
@@ -15885,6 +15977,10 @@ class Sas extends OpenApiClient
             @$query['Lang'] = $request->lang;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -16025,6 +16121,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->resourceOwnerId) {
@@ -16400,7 +16500,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of Java processes in an asset by using the asset fingerprints feature of Security Center.
+     * Queries the number of Java processes in assets by using the Asset Fingerprints feature of Security Center.
      *
      * @param request - DescribeAssetsScaProcessNumRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16418,6 +16518,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->bizType) {
             @$query['BizType'] = $request->bizType;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->uuidList) {
@@ -16443,7 +16547,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of Java processes in an asset by using the asset fingerprints feature of Security Center.
+     * Queries the number of Java processes in assets by using the Asset Fingerprints feature of Security Center.
      *
      * @param request - DescribeAssetsScaProcessNumRequest
      *
@@ -16487,6 +16591,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->containerFieldValue) {
             @$query['ContainerFieldValue'] = $request->containerFieldValue;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->resourceOwnerId) {
@@ -16715,6 +16823,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->resourceOwnerId) {
@@ -16989,6 +17101,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -17045,6 +17161,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->supportRegionId) {
             @$query['SupportRegionId'] = $request->supportRegionId;
         }
@@ -17120,6 +17240,10 @@ class Sas extends OpenApiClient
             @$query['Path'] = $request->path;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->snapshotHash) {
             @$query['SnapshotHash'] = $request->snapshotHash;
         }
@@ -17190,6 +17314,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->policyVersion) {
             @$query['PolicyVersion'] = $request->policyVersion;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->uuid) {
@@ -17265,6 +17393,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->status) {
             @$query['Status'] = $request->status;
         }
@@ -17306,7 +17438,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of an anti-ransomware protection policy for servers.
+     * Queries the details of the anti-ransomware protection policy for a server.
      *
      * @param request - DescribeBackupPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17324,6 +17456,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->id) {
             @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -17345,7 +17481,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of an anti-ransomware protection policy for servers.
+     * Queries the details of the anti-ransomware protection policy for a server.
      *
      * @param request - DescribeBackupPolicyRequest
      *
@@ -17452,6 +17588,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->resourceOwnerId) {
@@ -17568,7 +17708,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the IP addresses that are blocked by a defense rule against brute-force attacks.
+     * Queries the records of IP addresses blocked by the anti-brute-force policy. These records represent successful blocks based on the anti-brute-force policy configured by the user.
      *
      * @param request - DescribeBruteForceRecordsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17604,6 +17744,10 @@ class Sas extends OpenApiClient
             @$query['Remark'] = $request->remark;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->resourceOwnerId) {
             @$query['ResourceOwnerId'] = $request->resourceOwnerId;
         }
@@ -17631,7 +17775,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the IP addresses that are blocked by a defense rule against brute-force attacks.
+     * Queries the records of IP addresses blocked by the anti-brute-force policy. These records represent successful blocks based on the anti-brute-force policy configured by the user.
      *
      * @param request - DescribeBruteForceRecordsRequest
      *
@@ -17665,6 +17809,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->resourceOwnerId) {
             @$query['ResourceOwnerId'] = $request->resourceOwnerId;
         }
@@ -18110,6 +18258,10 @@ class Sas extends OpenApiClient
             @$query['ReportId'] = $request->reportId;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -18163,6 +18315,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -18226,6 +18382,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->riskId) {
@@ -18330,6 +18490,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->checkId) {
             @$query['CheckId'] = $request->checkId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->riskId) {
@@ -18597,6 +18761,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->riskName) {
@@ -19197,7 +19365,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Get the cloud product access template for vendors.
+     * Queries the product integration template configurations for cloud vendors in Agentic SOC.
      *
      * @param request - DescribeCloudVendorProductTemplateConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19215,6 +19383,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->vendor) {
@@ -19240,7 +19412,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Get the cloud product access template for vendors.
+     * Queries the product integration template configurations for cloud vendors in Agentic SOC.
      *
      * @param request - DescribeCloudVendorProductTemplateConfigRequest
      *
@@ -19311,7 +19483,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries cluster information by cluster ID.
+     * Queries cluster information based on the cluster ID.
      *
      * @param request - DescribeClusterBasicInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19329,6 +19501,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->clusterId) {
             @$query['ClusterId'] = $request->clusterId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->targetType) {
@@ -19358,7 +19534,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries cluster information by cluster ID.
+     * Queries cluster information based on the cluster ID.
      *
      * @param request - DescribeClusterBasicInfoRequest
      *
@@ -19402,6 +19578,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->containerFieldValue) {
             @$query['ContainerFieldValue'] = $request->containerFieldValue;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->resourceOwnerId) {
@@ -19497,6 +19677,10 @@ class Sas extends OpenApiClient
             @$query['ImageTag'] = $request->imageTag;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->resourceOwnerId) {
             @$query['ResourceOwnerId'] = $request->resourceOwnerId;
         }
@@ -19558,6 +19742,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->target) {
             @$query['Target'] = $request->target;
         }
@@ -19627,6 +19815,10 @@ class Sas extends OpenApiClient
             @$query['EndTime'] = $request->endTime;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->startTime) {
             @$query['StartTime'] = $request->startTime;
         }
@@ -19692,6 +19884,10 @@ class Sas extends OpenApiClient
             @$query['Lang'] = $request->lang;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->statusList) {
             @$query['StatusList'] = $request->statusList;
         }
@@ -19751,6 +19947,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->clusterId) {
             @$query['ClusterId'] = $request->clusterId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->types) {
@@ -19859,7 +20059,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of features in proactive defense.
+     * Queries the configuration of defense switches.
      *
      * @param request - DescribeCommonOverallConfigListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19875,6 +20075,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -19902,7 +20106,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the configurations of features in proactive defense.
+     * Queries the configuration of defense switches.
      *
      * @param request - DescribeCommonOverallConfigListRequest
      *
@@ -19936,6 +20140,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->type) {
             @$query['Type'] = $request->type;
         }
@@ -20131,6 +20339,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -20190,6 +20402,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->includeMulticloud) {
             @$query['IncludeMulticloud'] = $request->includeMulticloud;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->value) {
@@ -20314,6 +20530,10 @@ class Sas extends OpenApiClient
             @$query['GroupField'] = $request->groupField;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -20351,7 +20571,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of container instance information.
+     * Queries a list of container instances.
      *
      * @param request - DescribeContainerInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20383,6 +20603,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -20402,7 +20626,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Retrieves the list of container instance information.
+     * Queries a list of container instances.
      *
      * @param request - DescribeContainerInstancesRequest
      *
@@ -20438,6 +20662,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -20498,6 +20726,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->clusterId) {
             @$query['ClusterId'] = $request->clusterId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->resourceOwnerId) {
@@ -20571,6 +20803,10 @@ class Sas extends OpenApiClient
             @$query['ClusterId'] = $request->clusterId;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->resourceOwnerId) {
             @$query['ResourceOwnerId'] = $request->resourceOwnerId;
         }
@@ -20635,6 +20871,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->resourceOwnerId) {
             @$query['ResourceOwnerId'] = $request->resourceOwnerId;
         }
@@ -20701,6 +20941,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->clusterId) {
             @$query['ClusterId'] = $request->clusterId;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -20785,6 +21029,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -21007,7 +21255,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of servers on which the custom defense rule against brute-force attacks takes effect.
+     * Queries the list of servers on which custom rules against brute-force attacks take effect.
      *
      * @param request - DescribeCustomBlockInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21039,6 +21287,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->resourceOwnerId) {
             @$query['ResourceOwnerId'] = $request->resourceOwnerId;
         }
@@ -21066,7 +21318,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of servers on which the custom defense rule against brute-force attacks takes effect.
+     * Queries the list of servers on which custom rules against brute-force attacks take effect.
      *
      * @param request - DescribeCustomBlockInstancesRequest
      *
@@ -21110,6 +21362,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->resourceOwnerId) {
@@ -21323,6 +21579,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -21380,6 +21640,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -21579,6 +21843,10 @@ class Sas extends OpenApiClient
             @$query['Lang'] = $request->lang;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -21636,6 +21904,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -21758,6 +22030,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->ruleActionName) {
             @$query['RuleActionName'] = $request->ruleActionName;
         }
@@ -21815,6 +22091,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -21877,6 +22157,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->domainName) {
             @$query['DomainName'] = $request->domainName;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->sourceIp) {
@@ -21955,6 +22239,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -22020,6 +22308,10 @@ class Sas extends OpenApiClient
             @$query['Lang'] = $request->lang;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -22083,6 +22375,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->sourceIp) {
@@ -22211,6 +22507,10 @@ class Sas extends OpenApiClient
             @$query['Lang'] = $request->lang;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->sourceIp) {
             @$query['SourceIp'] = $request->sourceIp;
         }
@@ -22270,6 +22570,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->sourceIp) {
@@ -22335,6 +22639,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->sourceIp) {
@@ -22818,6 +23126,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -22916,7 +23228,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the weak password risks of a specified exposed server.
+     * Queries the weak password risks of specified exposed servers.
      *
      * @param request - DescribeExposedCheckWarningRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22934,6 +23246,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->typeName) {
@@ -22963,7 +23279,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the weak password risks of a specified exposed server.
+     * Queries the weak password risks of specified exposed servers.
      *
      * @param request - DescribeExposedCheckWarningRequest
      *
@@ -23488,7 +23804,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of prerequisite patches that must be installed for a specified Windows system vulnerability.
+     * Queries the list of prerequisite patches required for a specified Windows system vulnerability.
      *
      * @param request - DescribeFrontVulPatchListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23516,6 +23832,10 @@ class Sas extends OpenApiClient
             @$query['OperateType'] = $request->operateType;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->type) {
             @$query['Type'] = $request->type;
         }
@@ -23539,7 +23859,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of prerequisite patches that must be installed for a specified Windows system vulnerability.
+     * Queries the list of prerequisite patches required for a specified Windows system vulnerability.
      *
      * @param request - DescribeFrontVulPatchListRequest
      *
@@ -23587,6 +23907,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->namespace) {
             @$query['Namespace'] = $request->namespace;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->vertexId) {
@@ -23648,6 +23972,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -23729,6 +24057,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -23941,6 +24273,10 @@ class Sas extends OpenApiClient
             @$query['RepoRegionId'] = $request->repoRegionId;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->scanRange) {
             @$query['ScanRange'] = $request->scanRange;
         }
@@ -24000,6 +24336,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->machineTypes) {
             @$query['MachineTypes'] = $request->machineTypes;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -24188,6 +24528,10 @@ class Sas extends OpenApiClient
             @$query['ExportId'] = $request->exportId;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -24225,7 +24569,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of honeypot instance authorizations.
+     * Queries the number of authorizations for honeypot instances.
      *
      * @param request - DescribeHoneyPotAuthRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24243,6 +24587,10 @@ class Sas extends OpenApiClient
         $query = [];
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -24264,7 +24612,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of honeypot instance authorizations.
+     * Queries the number of authorizations for honeypot instances.
      *
      * @param request - DescribeHoneyPotAuthRequest
      *
@@ -24304,6 +24652,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->lang) {
             @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->statisticsDays) {
@@ -24351,7 +24703,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of proxy clusters by using paging.
+     * Queries the proxy cluster list by using paging in a paged query.
      *
      * @param request - DescribeHybridProxyClusterListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24379,6 +24731,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -24398,7 +24754,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the list of proxy clusters by using paging.
+     * Queries the proxy cluster list by using paging in a paged query.
      *
      * @param request - DescribeHybridProxyClusterListRequest
      *
@@ -24450,6 +24806,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->remark) {
             @$query['Remark'] = $request->remark;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->uuid) {
@@ -24521,6 +24881,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -24578,6 +24942,10 @@ class Sas extends OpenApiClient
             @$query['ClusterName'] = $request->clusterName;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -24631,6 +24999,10 @@ class Sas extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->status) {
             @$query['Status'] = $request->status;
         }
@@ -24702,6 +25074,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->status) {
@@ -24785,6 +25161,10 @@ class Sas extends OpenApiClient
             @$query['PageSize'] = $request->pageSize;
         }
 
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
+        }
+
         if (null !== $request->status) {
             @$query['Status'] = $request->status;
         }
@@ -24859,6 +25239,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->imageTag) {
             @$query['ImageTag'] = $request->imageTag;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         $req = new OpenApiRequest([
@@ -24939,6 +25323,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->riskLevel) {
@@ -25024,6 +25412,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->resourceDirectoryAccountId) {
+            @$query['ResourceDirectoryAccountId'] = $request->resourceDirectoryAccountId;
         }
 
         if (null !== $request->riskLevel) {
@@ -42455,7 +42847,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of a cloud platform configuration check item.
+     * Retrieves the details of a cloud platform configuration check item.
      *
      * @param request - GetCheckDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -42506,7 +42898,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the details of a cloud platform configuration check item.
+     * Retrieves the details of a cloud platform configuration check item.
      *
      * @param request - GetCheckDetailRequest
      *
@@ -44064,7 +44456,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of alerts handled by precision defense and web tamper-proofing.
+     * Queries the number of alerts handled by precise defense and web tamper-proofing.
      *
      * @param request - GetDefenceCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -44103,7 +44495,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the number of alerts handled by precision defense and web tamper-proofing.
+     * Queries the number of alerts handled by precise defense and web tamper-proofing.
      *
      * @param request - GetDefenceCountRequest
      *
@@ -52938,7 +53330,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
+     * Queries all instances under a Cloud Security Posture Management (CSPM) rule.
      *
      * @param request - ListCheckRuleInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -52973,7 +53365,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
+     * Queries all instances under a Cloud Security Posture Management (CSPM) rule.
      *
      * @param request - ListCheckRuleInstanceRequest
      *
@@ -53490,10 +53882,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Gets the list of cloud product configuration rule operators.
+     * Retrieves the list of cloud product configuration rule operators.
      *
      * @remarks
-     * Gets the list of cloud asset data operators.
+     * Get the list of cloud asset data operators.
      *
      * @param request - ListCloudAssetMatchOperatorsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -53536,10 +53928,10 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Gets the list of cloud product configuration rule operators.
+     * Retrieves the list of cloud product configuration rule operators.
      *
      * @remarks
-     * Gets the list of cloud asset data operators.
+     * Get the list of cloud asset data operators.
      *
      * @param request - ListCloudAssetMatchOperatorsRequest
      *
@@ -67119,7 +67511,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Manages the defense scope of proactive defense.
+     * Manages the protection scope of proactive defense.
      *
      * @param request - OperateSuspiciousTargetConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -67178,7 +67570,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Manages the defense scope of proactive defense.
+     * Manages the protection scope of proactive defense.
      *
      * @param request - OperateSuspiciousTargetConfigRequest
      *
@@ -69106,7 +69498,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Removes the instance-level whitelist status.
+     * Removes the instance-level allowlist status.
      *
      * @param request - RemoveCheckInstanceResultWhiteListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -69153,7 +69545,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Removes the instance-level whitelist status.
+     * Removes the instance-level allowlist status.
      *
      * @param request - RemoveCheckInstanceResultWhiteListRequest
      *
@@ -71266,7 +71658,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.
+     * Submits a repair task for risky check items in cloud service configuration checks, or rolls back an executed repair task.
      *
      * @param request - SubmitOperationTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -71329,7 +71721,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.
+     * Submits a repair task for risky check items in cloud service configuration checks, or rolls back an executed repair task.
      *
      * @param request - SubmitOperationTaskRequest
      *
@@ -72611,7 +73003,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the alert settings for a server.
+     * Modifies the alert settings for servers.
      *
      * @param request - UpdateClientAlertModeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -72658,7 +73050,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the alert settings for a server.
+     * Modifies the alert settings for servers.
      *
      * @param request - UpdateClientAlertModeRequest
      *
@@ -72676,7 +73068,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the general switch configuration.
+     * Modifies the configuration of a general switch.
      *
      * @param request - UpdateCommonSwitchConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -72723,7 +73115,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the general switch configuration.
+     * Modifies the configuration of a general switch.
      *
      * @param request - UpdateCommonSwitchConfigRequest
      *
@@ -75871,7 +76263,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
+     * Validates whether the configuration information entered by the user meets the requirements of the corresponding parameter configurations.
      *
      * @param tmpReq - VerifyCheckCustomConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -75936,7 +76328,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
+     * Validates whether the configuration information entered by the user meets the requirements of the corresponding parameter configurations.
      *
      * @param request - VerifyCheckCustomConfigRequest
      *

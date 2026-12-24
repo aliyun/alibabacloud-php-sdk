@@ -16,6 +16,11 @@ class DescribeCheckWarningCountRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $riskId;
 
     /**
@@ -24,6 +29,7 @@ class DescribeCheckWarningCountRequest extends Model
     public $status;
     protected $_name = [
         'checkId' => 'CheckId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskId' => 'RiskId',
         'status' => 'Status',
     ];
@@ -38,6 +44,10 @@ class DescribeCheckWarningCountRequest extends Model
         $res = [];
         if (null !== $this->checkId) {
             $res['CheckId'] = $this->checkId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskId) {
@@ -61,6 +71,10 @@ class DescribeCheckWarningCountRequest extends Model
         $model = new self();
         if (isset($map['CheckId'])) {
             $model->checkId = $map['CheckId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskId'])) {

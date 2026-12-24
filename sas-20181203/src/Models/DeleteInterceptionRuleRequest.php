@@ -14,11 +14,17 @@ class DeleteInterceptionRuleRequest extends Model
     public $clusterId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var int[]
      */
     public $ruleIds;
     protected $_name = [
         'clusterId' => 'ClusterId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleIds' => 'RuleIds',
     ];
 
@@ -35,6 +41,10 @@ class DeleteInterceptionRuleRequest extends Model
         $res = [];
         if (null !== $this->clusterId) {
             $res['ClusterId'] = $this->clusterId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleIds) {
@@ -61,6 +71,10 @@ class DeleteInterceptionRuleRequest extends Model
         $model = new self();
         if (isset($map['ClusterId'])) {
             $model->clusterId = $map['ClusterId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleIds'])) {

@@ -9,10 +9,16 @@ use AlibabaCloud\Dara\Model;
 class DeleteOpaStrategyNewRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var int[]
      */
     public $strategyIds;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'strategyIds' => 'StrategyIds',
     ];
 
@@ -27,6 +33,10 @@ class DeleteOpaStrategyNewRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->strategyIds) {
             if (\is_array($this->strategyIds)) {
                 $res['StrategyIds'] = [];
@@ -49,6 +59,10 @@ class DeleteOpaStrategyNewRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['StrategyIds'])) {
             if (!empty($map['StrategyIds'])) {
                 $model->strategyIds = [];

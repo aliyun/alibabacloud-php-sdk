@@ -39,6 +39,11 @@ class DescribeImageBaselineCheckResultRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $riskLevel;
@@ -54,6 +59,7 @@ class DescribeImageBaselineCheckResultRequest extends Model
         'imageUuid' => 'ImageUuid',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskLevel' => 'RiskLevel',
         'scanRange' => 'ScanRange',
     ];
@@ -91,6 +97,10 @@ class DescribeImageBaselineCheckResultRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskLevel) {
@@ -141,6 +151,10 @@ class DescribeImageBaselineCheckResultRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskLevel'])) {

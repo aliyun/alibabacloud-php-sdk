@@ -34,6 +34,11 @@ class DescribeHybridProxyLinkedClientListRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuid;
@@ -43,6 +48,7 @@ class DescribeHybridProxyLinkedClientListRequest extends Model
         'pageSize' => 'PageSize',
         'proxyUuid' => 'ProxyUuid',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuid' => 'Uuid',
     ];
 
@@ -72,6 +78,10 @@ class DescribeHybridProxyLinkedClientListRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuid) {
@@ -107,6 +117,10 @@ class DescribeHybridProxyLinkedClientListRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Uuid'])) {
