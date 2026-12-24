@@ -14,6 +14,16 @@ class CreateAppRequest extends Model
     public $bundleId;
 
     /**
+     * @var bool
+     */
+    public $complianceConfirmed;
+
+    /**
+     * @var string
+     */
+    public $dataRegion;
+
+    /**
      * @var string
      */
     public $encodedIcon;
@@ -44,6 +54,8 @@ class CreateAppRequest extends Model
     public $type;
     protected $_name = [
         'bundleId' => 'BundleId',
+        'complianceConfirmed' => 'ComplianceConfirmed',
+        'dataRegion' => 'DataRegion',
         'encodedIcon' => 'EncodedIcon',
         'industryId' => 'IndustryId',
         'name' => 'Name',
@@ -62,6 +74,14 @@ class CreateAppRequest extends Model
         $res = [];
         if (null !== $this->bundleId) {
             $res['BundleId'] = $this->bundleId;
+        }
+
+        if (null !== $this->complianceConfirmed) {
+            $res['ComplianceConfirmed'] = $this->complianceConfirmed;
+        }
+
+        if (null !== $this->dataRegion) {
+            $res['DataRegion'] = $this->dataRegion;
         }
 
         if (null !== $this->encodedIcon) {
@@ -101,6 +121,14 @@ class CreateAppRequest extends Model
         $model = new self();
         if (isset($map['BundleId'])) {
             $model->bundleId = $map['BundleId'];
+        }
+
+        if (isset($map['ComplianceConfirmed'])) {
+            $model->complianceConfirmed = $map['ComplianceConfirmed'];
+        }
+
+        if (isset($map['DataRegion'])) {
+            $model->dataRegion = $map['DataRegion'];
         }
 
         if (isset($map['EncodedIcon'])) {

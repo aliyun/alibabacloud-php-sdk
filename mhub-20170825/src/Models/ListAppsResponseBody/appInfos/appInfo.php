@@ -26,6 +26,11 @@ class appInfo extends Model
     /**
      * @var string
      */
+    public $dataRegion;
+
+    /**
+     * @var string
+     */
     public $encodedIcon;
 
     /**
@@ -56,6 +61,7 @@ class appInfo extends Model
         'appKey' => 'AppKey',
         'appName' => 'AppName',
         'bundleId' => 'BundleId',
+        'dataRegion' => 'DataRegion',
         'encodedIcon' => 'EncodedIcon',
         'industryId' => 'IndustryId',
         'name' => 'Name',
@@ -82,6 +88,10 @@ class appInfo extends Model
 
         if (null !== $this->bundleId) {
             $res['BundleId'] = $this->bundleId;
+        }
+
+        if (null !== $this->dataRegion) {
+            $res['DataRegion'] = $this->dataRegion;
         }
 
         if (null !== $this->encodedIcon) {
@@ -129,6 +139,10 @@ class appInfo extends Model
 
         if (isset($map['BundleId'])) {
             $model->bundleId = $map['BundleId'];
+        }
+
+        if (isset($map['DataRegion'])) {
+            $model->dataRegion = $map['DataRegion'];
         }
 
         if (isset($map['EncodedIcon'])) {

@@ -51,6 +51,11 @@ class appInfo extends Model
     /**
      * @var string
      */
+    public $dataRegion;
+
+    /**
+     * @var string
+     */
     public $encodedIcon;
 
     /**
@@ -91,6 +96,7 @@ class appInfo extends Model
         'certProductAvail' => 'CertProductAvail',
         'certProductExpiration' => 'CertProductExpiration',
         'createTime' => 'CreateTime',
+        'dataRegion' => 'DataRegion',
         'encodedIcon' => 'EncodedIcon',
         'industryId' => 'IndustryId',
         'packageName' => 'PackageName',
@@ -138,6 +144,10 @@ class appInfo extends Model
 
         if (null !== $this->createTime) {
             $res['CreateTime'] = $this->createTime;
+        }
+
+        if (null !== $this->dataRegion) {
+            $res['DataRegion'] = $this->dataRegion;
         }
 
         if (null !== $this->encodedIcon) {
@@ -209,6 +219,10 @@ class appInfo extends Model
 
         if (isset($map['CreateTime'])) {
             $model->createTime = $map['CreateTime'];
+        }
+
+        if (isset($map['DataRegion'])) {
+            $model->dataRegion = $map['DataRegion'];
         }
 
         if (isset($map['EncodedIcon'])) {

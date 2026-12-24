@@ -31,6 +31,7 @@ use AlibabaCloud\SDK\Mhub\V20170825\Models\QueryAppSecurityInfoRequest;
 use AlibabaCloud\SDK\Mhub\V20170825\Models\QueryAppSecurityInfoResponse;
 use AlibabaCloud\SDK\Mhub\V20170825\Models\QueryProductInfoRequest;
 use AlibabaCloud\SDK\Mhub\V20170825\Models\QueryProductInfoResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -41,6 +42,9 @@ class Mhub extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'Mhub';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('mhub', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -71,6 +75,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Creates a new application in a specified workspace.
+     *
      * @param request - CreateAppRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -87,6 +93,14 @@ class Mhub extends OpenApiClient
         $query = [];
         if (null !== $request->bundleId) {
             @$query['BundleId'] = $request->bundleId;
+        }
+
+        if (null !== $request->complianceConfirmed) {
+            @$query['ComplianceConfirmed'] = $request->complianceConfirmed;
+        }
+
+        if (null !== $request->dataRegion) {
+            @$query['DataRegion'] = $request->dataRegion;
         }
 
         if (null !== $request->encodedIcon) {
@@ -132,6 +146,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Creates a new application in a specified workspace.
+     *
      * @param request - CreateAppRequest
      *
      * @returns CreateAppResponse
@@ -148,6 +164,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Creates a workspace. A workspace is a group of applications used to manage a set of related applications.
+     *
      * @param request - CreateProductRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -189,6 +207,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Creates a workspace. A workspace is a group of applications used to manage a set of related applications.
+     *
      * @param request - CreateProductRequest
      *
      * @returns CreateProductResponse
@@ -205,6 +225,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.
+     *
      * @param request - DeleteAppRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -242,6 +264,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.
+     *
      * @param request - DeleteAppRequest
      *
      * @returns DeleteAppResponse
@@ -258,6 +282,12 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Deletes a workspace.
+     *
+     * @remarks
+     * # Before you begin
+     * Delete all applications in the workspace to ensure that the workspace is empty.
+     *
      * @param request - DeleteProductRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -295,6 +325,12 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Deletes a workspace.
+     *
+     * @remarks
+     * # Before you begin
+     * Delete all applications in the workspace to ensure that the workspace is empty.
+     *
      * @param request - DeleteProductRequest
      *
      * @returns DeleteProductResponse
@@ -311,7 +347,7 @@ class Mhub extends OpenApiClient
     }
 
     /**
-     * 获取emas dashboard.
+     * Retrieves the dashboard information of an application across various services.
      *
      * @param request - DescribeDashboardRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -378,7 +414,7 @@ class Mhub extends OpenApiClient
     }
 
     /**
-     * 获取emas dashboard.
+     * Retrieves the dashboard information of an application across various services.
      *
      * @param request - DescribeDashboardRequest
      *
@@ -396,7 +432,7 @@ class Mhub extends OpenApiClient
     }
 
     /**
-     * 展示用户应用列表.
+     * Queries the applications in a specified workspace.
      *
      * @param request - ListAppsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -447,7 +483,7 @@ class Mhub extends OpenApiClient
     }
 
     /**
-     * 展示用户应用列表.
+     * Queries the applications in a specified workspace.
      *
      * @param request - ListAppsRequest
      *
@@ -465,7 +501,7 @@ class Mhub extends OpenApiClient
     }
 
     /**
-     * 分页获取产品(在基座中表达为项目)列表.
+     * Queries a list of workspaces.
      *
      * @param request - ListProductsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -528,7 +564,7 @@ class Mhub extends OpenApiClient
     }
 
     /**
-     * 分页获取产品(在基座中表达为项目)列表.
+     * Queries a list of workspaces.
      *
      * @param request - ListProductsRequest
      *
@@ -546,6 +582,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Modifies the application information.
+     *
      * @param request - ModifyAppRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -603,6 +641,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Modifies the application information.
+     *
      * @param request - ModifyAppRequest
      *
      * @returns ModifyAppResponse
@@ -619,6 +659,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Modifies the basic information of a workspace.
+     *
      * @param request - ModifyProductRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -664,6 +706,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Modifies the basic information of a workspace.
+     *
      * @param request - ModifyProductRequest
      *
      * @returns ModifyProductResponse
@@ -680,6 +724,11 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Activates EMAS. You can use the product only after the service is activated.
+     *
+     * @remarks
+     * Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.
+     *
      * @param request - OpenEmasServiceRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -717,6 +766,11 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Activates EMAS. You can use the product only after the service is activated.
+     *
+     * @remarks
+     * Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.
+     *
      * @param request - OpenEmasServiceRequest
      *
      * @returns OpenEmasServiceResponse
@@ -733,6 +787,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Queries the details of an application.
+     *
      * @param request - QueryAppInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -770,6 +826,8 @@ class Mhub extends OpenApiClient
     }
 
     /**
+     * Queries the details of an application.
+     *
      * @param request - QueryAppInfoRequest
      *
      * @returns QueryAppInfoResponse
@@ -786,7 +844,7 @@ class Mhub extends OpenApiClient
     }
 
     /**
-     * 查询应用对应的安全字段.
+     * Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.
      *
      * @param request - QueryAppSecurityInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -825,7 +883,7 @@ class Mhub extends OpenApiClient
     }
 
     /**
-     * 查询应用对应的安全字段.
+     * Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.
      *
      * @param request - QueryAppSecurityInfoRequest
      *
@@ -843,7 +901,7 @@ class Mhub extends OpenApiClient
     }
 
     /**
-     * 查询基座的Product信息.
+     * Queries the details of a workspace.
      *
      * @param request - QueryProductInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -882,7 +940,7 @@ class Mhub extends OpenApiClient
     }
 
     /**
-     * 查询基座的Product信息.
+     * Queries the details of a workspace.
      *
      * @param request - QueryProductInfoRequest
      *

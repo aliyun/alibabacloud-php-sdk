@@ -26,6 +26,11 @@ class appInfo extends Model
     /**
      * @var string
      */
+    public $dataRegion;
+
+    /**
+     * @var string
+     */
     public $description;
 
     /**
@@ -56,6 +61,7 @@ class appInfo extends Model
         'appKey' => 'AppKey',
         'bundleId' => 'BundleId',
         'createTime' => 'CreateTime',
+        'dataRegion' => 'DataRegion',
         'description' => 'Description',
         'modifyTime' => 'ModifyTime',
         'name' => 'Name',
@@ -82,6 +88,10 @@ class appInfo extends Model
 
         if (null !== $this->createTime) {
             $res['CreateTime'] = $this->createTime;
+        }
+
+        if (null !== $this->dataRegion) {
+            $res['DataRegion'] = $this->dataRegion;
         }
 
         if (null !== $this->description) {
@@ -129,6 +139,10 @@ class appInfo extends Model
 
         if (isset($map['CreateTime'])) {
             $model->createTime = $map['CreateTime'];
+        }
+
+        if (isset($map['DataRegion'])) {
+            $model->dataRegion = $map['DataRegion'];
         }
 
         if (isset($map['Description'])) {
