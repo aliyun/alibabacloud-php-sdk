@@ -10,6 +10,16 @@ use AlibabaCloud\SDK\Eiam\V20211201\Models\ListCloudAccountsRequest\filter;
 class ListCloudAccountsRequest extends Model
 {
     /**
+     * @var string
+     */
+    public $cloudAccountHealth;
+
+    /**
+     * @var string
+     */
+    public $cloudAccountNameStartsWith;
+
+    /**
      * @var filter[]
      */
     public $filter;
@@ -28,11 +38,19 @@ class ListCloudAccountsRequest extends Model
      * @var string
      */
     public $nextToken;
+
+    /**
+     * @var string
+     */
+    public $privilegeStatus;
     protected $_name = [
+        'cloudAccountHealth' => 'CloudAccountHealth',
+        'cloudAccountNameStartsWith' => 'CloudAccountNameStartsWith',
         'filter' => 'Filter',
         'instanceId' => 'InstanceId',
         'maxResults' => 'MaxResults',
         'nextToken' => 'NextToken',
+        'privilegeStatus' => 'PrivilegeStatus',
     ];
 
     public function validate()
@@ -46,6 +64,14 @@ class ListCloudAccountsRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->cloudAccountHealth) {
+            $res['CloudAccountHealth'] = $this->cloudAccountHealth;
+        }
+
+        if (null !== $this->cloudAccountNameStartsWith) {
+            $res['CloudAccountNameStartsWith'] = $this->cloudAccountNameStartsWith;
+        }
+
         if (null !== $this->filter) {
             if (\is_array($this->filter)) {
                 $res['Filter'] = [];
@@ -69,6 +95,10 @@ class ListCloudAccountsRequest extends Model
             $res['NextToken'] = $this->nextToken;
         }
 
+        if (null !== $this->privilegeStatus) {
+            $res['PrivilegeStatus'] = $this->privilegeStatus;
+        }
+
         return $res;
     }
 
@@ -80,6 +110,14 @@ class ListCloudAccountsRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['CloudAccountHealth'])) {
+            $model->cloudAccountHealth = $map['CloudAccountHealth'];
+        }
+
+        if (isset($map['CloudAccountNameStartsWith'])) {
+            $model->cloudAccountNameStartsWith = $map['CloudAccountNameStartsWith'];
+        }
+
         if (isset($map['Filter'])) {
             if (!empty($map['Filter'])) {
                 $model->filter = [];
@@ -101,6 +139,10 @@ class ListCloudAccountsRequest extends Model
 
         if (isset($map['NextToken'])) {
             $model->nextToken = $map['NextToken'];
+        }
+
+        if (isset($map['PrivilegeStatus'])) {
+            $model->privilegeStatus = $map['PrivilegeStatus'];
         }
 
         return $model;

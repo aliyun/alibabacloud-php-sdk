@@ -11,6 +11,11 @@ class ListCloudPermissionTemplatesRequest extends Model
     /**
      * @var string
      */
+    public $approvalExemptStatus;
+
+    /**
+     * @var string
+     */
     public $cloudAccountId;
 
     /**
@@ -47,7 +52,13 @@ class ListCloudPermissionTemplatesRequest extends Model
      * @var string
      */
     public $nextToken;
+
+    /**
+     * @var string
+     */
+    public $status;
     protected $_name = [
+        'approvalExemptStatus' => 'ApprovalExemptStatus',
         'cloudAccountId' => 'CloudAccountId',
         'cloudPermissionTemplateNamePrefix' => 'CloudPermissionTemplateNamePrefix',
         'cloudPermissionTemplateSharingMode' => 'CloudPermissionTemplateSharingMode',
@@ -56,6 +67,7 @@ class ListCloudPermissionTemplatesRequest extends Model
         'instanceId' => 'InstanceId',
         'maxResults' => 'MaxResults',
         'nextToken' => 'NextToken',
+        'status' => 'Status',
     ];
 
     public function validate()
@@ -66,6 +78,10 @@ class ListCloudPermissionTemplatesRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->approvalExemptStatus) {
+            $res['ApprovalExemptStatus'] = $this->approvalExemptStatus;
+        }
+
         if (null !== $this->cloudAccountId) {
             $res['CloudAccountId'] = $this->cloudAccountId;
         }
@@ -98,6 +114,10 @@ class ListCloudPermissionTemplatesRequest extends Model
             $res['NextToken'] = $this->nextToken;
         }
 
+        if (null !== $this->status) {
+            $res['Status'] = $this->status;
+        }
+
         return $res;
     }
 
@@ -109,6 +129,10 @@ class ListCloudPermissionTemplatesRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ApprovalExemptStatus'])) {
+            $model->approvalExemptStatus = $map['ApprovalExemptStatus'];
+        }
+
         if (isset($map['CloudAccountId'])) {
             $model->cloudAccountId = $map['CloudAccountId'];
         }
@@ -139,6 +163,10 @@ class ListCloudPermissionTemplatesRequest extends Model
 
         if (isset($map['NextToken'])) {
             $model->nextToken = $map['NextToken'];
+        }
+
+        if (isset($map['Status'])) {
+            $model->status = $map['Status'];
         }
 
         return $model;

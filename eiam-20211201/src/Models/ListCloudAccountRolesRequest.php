@@ -15,6 +15,16 @@ class ListCloudAccountRolesRequest extends Model
     public $cloudAccountId;
 
     /**
+     * @var string
+     */
+    public $cloudAccountRoleHealth;
+
+    /**
+     * @var string
+     */
+    public $cloudAccountRoleNameStartsWith;
+
+    /**
      * @var filter[]
      */
     public $filter;
@@ -33,12 +43,20 @@ class ListCloudAccountRolesRequest extends Model
      * @var string
      */
     public $nextToken;
+
+    /**
+     * @var string
+     */
+    public $status;
     protected $_name = [
         'cloudAccountId' => 'CloudAccountId',
+        'cloudAccountRoleHealth' => 'CloudAccountRoleHealth',
+        'cloudAccountRoleNameStartsWith' => 'CloudAccountRoleNameStartsWith',
         'filter' => 'Filter',
         'instanceId' => 'InstanceId',
         'maxResults' => 'MaxResults',
         'nextToken' => 'NextToken',
+        'status' => 'Status',
     ];
 
     public function validate()
@@ -54,6 +72,14 @@ class ListCloudAccountRolesRequest extends Model
         $res = [];
         if (null !== $this->cloudAccountId) {
             $res['CloudAccountId'] = $this->cloudAccountId;
+        }
+
+        if (null !== $this->cloudAccountRoleHealth) {
+            $res['CloudAccountRoleHealth'] = $this->cloudAccountRoleHealth;
+        }
+
+        if (null !== $this->cloudAccountRoleNameStartsWith) {
+            $res['CloudAccountRoleNameStartsWith'] = $this->cloudAccountRoleNameStartsWith;
         }
 
         if (null !== $this->filter) {
@@ -79,6 +105,10 @@ class ListCloudAccountRolesRequest extends Model
             $res['NextToken'] = $this->nextToken;
         }
 
+        if (null !== $this->status) {
+            $res['Status'] = $this->status;
+        }
+
         return $res;
     }
 
@@ -92,6 +122,14 @@ class ListCloudAccountRolesRequest extends Model
         $model = new self();
         if (isset($map['CloudAccountId'])) {
             $model->cloudAccountId = $map['CloudAccountId'];
+        }
+
+        if (isset($map['CloudAccountRoleHealth'])) {
+            $model->cloudAccountRoleHealth = $map['CloudAccountRoleHealth'];
+        }
+
+        if (isset($map['CloudAccountRoleNameStartsWith'])) {
+            $model->cloudAccountRoleNameStartsWith = $map['CloudAccountRoleNameStartsWith'];
         }
 
         if (isset($map['Filter'])) {
@@ -115,6 +153,10 @@ class ListCloudAccountRolesRequest extends Model
 
         if (isset($map['NextToken'])) {
             $model->nextToken = $map['NextToken'];
+        }
+
+        if (isset($map['Status'])) {
+            $model->status = $map['Status'];
         }
 
         return $model;

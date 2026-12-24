@@ -13434,10 +13434,10 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the active license information for an instance.
+     * Queries the active license information of an instance.
      *
      * @remarks
-     * Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+     * Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
      *
      * @param request - GetInstanceLicenseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13476,10 +13476,10 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the active license information for an instance.
+     * Queries the active license information of an instance.
      *
      * @remarks
-     * Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+     * Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
      *
      * @param request - GetInstanceLicenseRequest
      *
@@ -15196,7 +15196,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the details of one or more EIAM applications by using paging.
+     * Queries the information of one or more EIAM applications by paging.
      *
      * @param request - ListApplicationsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15295,7 +15295,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the details of one or more EIAM applications by using paging.
+     * Queries the information of one or more EIAM applications by paging.
      *
      * @param request - ListApplicationsRequest
      *
@@ -16493,6 +16493,14 @@ class Eiam extends OpenApiClient
             @$query['CloudAccountId'] = $request->cloudAccountId;
         }
 
+        if (null !== $request->cloudAccountRoleHealth) {
+            @$query['CloudAccountRoleHealth'] = $request->cloudAccountRoleHealth;
+        }
+
+        if (null !== $request->cloudAccountRoleNameStartsWith) {
+            @$query['CloudAccountRoleNameStartsWith'] = $request->cloudAccountRoleNameStartsWith;
+        }
+
         if (null !== $request->filter) {
             @$query['Filter'] = $request->filter;
         }
@@ -16507,6 +16515,10 @@ class Eiam extends OpenApiClient
 
         if (null !== $request->nextToken) {
             @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->status) {
+            @$query['Status'] = $request->status;
         }
 
         $req = new OpenApiRequest([
@@ -16562,6 +16574,14 @@ class Eiam extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->cloudAccountHealth) {
+            @$query['CloudAccountHealth'] = $request->cloudAccountHealth;
+        }
+
+        if (null !== $request->cloudAccountNameStartsWith) {
+            @$query['CloudAccountNameStartsWith'] = $request->cloudAccountNameStartsWith;
+        }
+
         if (null !== $request->filter) {
             @$query['Filter'] = $request->filter;
         }
@@ -16576,6 +16596,10 @@ class Eiam extends OpenApiClient
 
         if (null !== $request->nextToken) {
             @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->privilegeStatus) {
+            @$query['PrivilegeStatus'] = $request->privilegeStatus;
         }
 
         $req = new OpenApiRequest([
@@ -16631,6 +16655,10 @@ class Eiam extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->approvalExemptStatus) {
+            @$query['ApprovalExemptStatus'] = $request->approvalExemptStatus;
+        }
+
         if (null !== $request->cloudAccountId) {
             @$query['CloudAccountId'] = $request->cloudAccountId;
         }
@@ -16661,6 +16689,10 @@ class Eiam extends OpenApiClient
 
         if (null !== $request->nextToken) {
             @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->status) {
+            @$query['Status'] = $request->status;
         }
 
         $req = new OpenApiRequest([
