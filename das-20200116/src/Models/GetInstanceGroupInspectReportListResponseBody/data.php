@@ -21,6 +21,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $region;
+
+    /**
+     * @var string
+     */
     public $reportDate;
 
     /**
@@ -31,7 +36,17 @@ class data extends Model
     /**
      * @var string
      */
+    public $reportLanguage;
+
+    /**
+     * @var string
+     */
     public $reportType;
+
+    /**
+     * @var string[]
+     */
+    public $sections;
 
     /**
      * @var string
@@ -45,15 +60,21 @@ class data extends Model
     protected $_name = [
         'createTime' => 'CreateTime',
         'endDate' => 'EndDate',
+        'region' => 'Region',
         'reportDate' => 'ReportDate',
         'reportId' => 'ReportId',
+        'reportLanguage' => 'ReportLanguage',
         'reportType' => 'ReportType',
+        'sections' => 'Sections',
         'startDate' => 'StartDate',
         'status' => 'Status',
     ];
 
     public function validate()
     {
+        if (\is_array($this->sections)) {
+            Model::validateArray($this->sections);
+        }
         parent::validate();
     }
 
@@ -68,6 +89,10 @@ class data extends Model
             $res['EndDate'] = $this->endDate;
         }
 
+        if (null !== $this->region) {
+            $res['Region'] = $this->region;
+        }
+
         if (null !== $this->reportDate) {
             $res['ReportDate'] = $this->reportDate;
         }
@@ -76,8 +101,23 @@ class data extends Model
             $res['ReportId'] = $this->reportId;
         }
 
+        if (null !== $this->reportLanguage) {
+            $res['ReportLanguage'] = $this->reportLanguage;
+        }
+
         if (null !== $this->reportType) {
             $res['ReportType'] = $this->reportType;
+        }
+
+        if (null !== $this->sections) {
+            if (\is_array($this->sections)) {
+                $res['Sections'] = [];
+                $n1 = 0;
+                foreach ($this->sections as $item1) {
+                    $res['Sections'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->startDate) {
@@ -107,6 +147,10 @@ class data extends Model
             $model->endDate = $map['EndDate'];
         }
 
+        if (isset($map['Region'])) {
+            $model->region = $map['Region'];
+        }
+
         if (isset($map['ReportDate'])) {
             $model->reportDate = $map['ReportDate'];
         }
@@ -115,8 +159,23 @@ class data extends Model
             $model->reportId = $map['ReportId'];
         }
 
+        if (isset($map['ReportLanguage'])) {
+            $model->reportLanguage = $map['ReportLanguage'];
+        }
+
         if (isset($map['ReportType'])) {
             $model->reportType = $map['ReportType'];
+        }
+
+        if (isset($map['Sections'])) {
+            if (!empty($map['Sections'])) {
+                $model->sections = [];
+                $n1 = 0;
+                foreach ($map['Sections'] as $item1) {
+                    $model->sections[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['StartDate'])) {
