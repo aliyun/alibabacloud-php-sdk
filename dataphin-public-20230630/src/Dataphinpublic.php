@@ -276,6 +276,8 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteRegisterLineageRespon
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteRegisterLineageShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteResourceRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteResourceResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteResourceWithEnvRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteResourceWithEnvResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteRowPermissionRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteRowPermissionResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteRowPermissionShrinkRequest;
@@ -438,6 +440,8 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDirectoryTreeRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDirectoryTreeResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetFileStorageCredentialRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetFileStorageCredentialResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetFileStorageCredentialWithEnvRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetFileStorageCredentialWithEnvResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetGranularityBySummaryIdRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetGranularityBySummaryIdResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetInstanceDownStreamRequest;
@@ -8484,6 +8488,89 @@ class Dataphinpublic extends OpenApiClient
     }
 
     /**
+     * Deletes a resource file in a specified environment.
+     *
+     * @remarks
+     * Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.
+     *
+     * @param request - DeleteResourceWithEnvRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteResourceWithEnvResponse
+     *
+     * @param DeleteResourceWithEnvRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return DeleteResourceWithEnvResponse
+     */
+    public function deleteResourceWithEnvWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->comment) {
+            @$query['Comment'] = $request->comment;
+        }
+
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteResourceWithEnv',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteResourceWithEnvResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a resource file in a specified environment.
+     *
+     * @remarks
+     * Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.
+     *
+     * @param request - DeleteResourceWithEnvRequest
+     *
+     * @returns DeleteResourceWithEnvResponse
+     *
+     * @param DeleteResourceWithEnvRequest $request
+     *
+     * @return DeleteResourceWithEnvResponse
+     */
+    public function deleteResourceWithEnv($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteResourceWithEnvWithOptions($request, $runtime);
+    }
+
+    /**
      * Deletes row-level permissions.
      *
      * @param tmpReq - DeleteRowPermissionRequest
@@ -13457,6 +13544,89 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getFileStorageCredentialWithOptions($request, $runtime);
+    }
+
+    /**
+     * Obtains temporary read and write authorization for file storage (supports specifying the environment).
+     *
+     * @remarks
+     * Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.
+     *
+     * @param request - GetFileStorageCredentialWithEnvRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetFileStorageCredentialWithEnvResponse
+     *
+     * @param GetFileStorageCredentialWithEnvRequest $request
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return GetFileStorageCredentialWithEnvResponse
+     */
+    public function getFileStorageCredentialWithEnvWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->purpose) {
+            @$query['Purpose'] = $request->purpose;
+        }
+
+        if (null !== $request->useVpcEndpoint) {
+            @$query['UseVpcEndpoint'] = $request->useVpcEndpoint;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetFileStorageCredentialWithEnv',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetFileStorageCredentialWithEnvResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Obtains temporary read and write authorization for file storage (supports specifying the environment).
+     *
+     * @remarks
+     * Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.
+     *
+     * @param request - GetFileStorageCredentialWithEnvRequest
+     *
+     * @returns GetFileStorageCredentialWithEnvResponse
+     *
+     * @param GetFileStorageCredentialWithEnvRequest $request
+     *
+     * @return GetFileStorageCredentialWithEnvResponse
+     */
+    public function getFileStorageCredentialWithEnv($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getFileStorageCredentialWithEnvWithOptions($request, $runtime);
     }
 
     /**
