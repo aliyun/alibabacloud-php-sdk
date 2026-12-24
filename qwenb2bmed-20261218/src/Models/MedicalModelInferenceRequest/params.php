@@ -19,13 +19,43 @@ class params extends Model
     public $outputAudio;
 
     /**
+     * @var float
+     */
+    public $presencePenalty;
+
+    /**
+     * @var string
+     */
+    public $reasoningEffort;
+
+    /**
+     * @var float
+     */
+    public $repetitionPenalty;
+
+    /**
      * @var bool
      */
     public $responseStreaming;
+
+    /**
+     * @var float
+     */
+    public $temperature;
+
+    /**
+     * @var float
+     */
+    public $topP;
     protected $_name = [
         'modelName' => 'modelName',
         'outputAudio' => 'outputAudio',
+        'presencePenalty' => 'presencePenalty',
+        'reasoningEffort' => 'reasoningEffort',
+        'repetitionPenalty' => 'repetitionPenalty',
         'responseStreaming' => 'responseStreaming',
+        'temperature' => 'temperature',
+        'topP' => 'topP',
     ];
 
     public function validate()
@@ -44,8 +74,28 @@ class params extends Model
             $res['outputAudio'] = $this->outputAudio;
         }
 
+        if (null !== $this->presencePenalty) {
+            $res['presencePenalty'] = $this->presencePenalty;
+        }
+
+        if (null !== $this->reasoningEffort) {
+            $res['reasoningEffort'] = $this->reasoningEffort;
+        }
+
+        if (null !== $this->repetitionPenalty) {
+            $res['repetitionPenalty'] = $this->repetitionPenalty;
+        }
+
         if (null !== $this->responseStreaming) {
             $res['responseStreaming'] = $this->responseStreaming;
+        }
+
+        if (null !== $this->temperature) {
+            $res['temperature'] = $this->temperature;
+        }
+
+        if (null !== $this->topP) {
+            $res['topP'] = $this->topP;
         }
 
         return $res;
@@ -67,8 +117,28 @@ class params extends Model
             $model->outputAudio = $map['outputAudio'];
         }
 
+        if (isset($map['presencePenalty'])) {
+            $model->presencePenalty = $map['presencePenalty'];
+        }
+
+        if (isset($map['reasoningEffort'])) {
+            $model->reasoningEffort = $map['reasoningEffort'];
+        }
+
+        if (isset($map['repetitionPenalty'])) {
+            $model->repetitionPenalty = $map['repetitionPenalty'];
+        }
+
         if (isset($map['responseStreaming'])) {
             $model->responseStreaming = $map['responseStreaming'];
+        }
+
+        if (isset($map['temperature'])) {
+            $model->temperature = $map['temperature'];
+        }
+
+        if (isset($map['topP'])) {
+            $model->topP = $map['topP'];
         }
 
         return $model;
