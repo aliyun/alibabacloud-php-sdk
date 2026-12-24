@@ -14,6 +14,16 @@ class UpdateKnowledgeSpaceShrinkRequest extends Model
     public $description;
 
     /**
+     * @var int
+     */
+    public $embeddingDimension;
+
+    /**
+     * @var string
+     */
+    public $embeddingModel;
+
+    /**
      * @var string
      */
     public $knowledgeSpaceId;
@@ -44,6 +54,8 @@ class UpdateKnowledgeSpaceShrinkRequest extends Model
     public $shardingStrategyConfigShrink;
     protected $_name = [
         'description' => 'Description',
+        'embeddingDimension' => 'EmbeddingDimension',
+        'embeddingModel' => 'EmbeddingModel',
         'knowledgeSpaceId' => 'KnowledgeSpaceId',
         'LLMModel' => 'LLMModel',
         'name' => 'Name',
@@ -62,6 +74,14 @@ class UpdateKnowledgeSpaceShrinkRequest extends Model
         $res = [];
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->embeddingDimension) {
+            $res['EmbeddingDimension'] = $this->embeddingDimension;
+        }
+
+        if (null !== $this->embeddingModel) {
+            $res['EmbeddingModel'] = $this->embeddingModel;
         }
 
         if (null !== $this->knowledgeSpaceId) {
@@ -101,6 +121,14 @@ class UpdateKnowledgeSpaceShrinkRequest extends Model
         $model = new self();
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['EmbeddingDimension'])) {
+            $model->embeddingDimension = $map['EmbeddingDimension'];
+        }
+
+        if (isset($map['EmbeddingModel'])) {
+            $model->embeddingModel = $map['EmbeddingModel'];
         }
 
         if (isset($map['KnowledgeSpaceId'])) {

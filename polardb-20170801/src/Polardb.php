@@ -164,6 +164,7 @@ use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateKBSyncLinkRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateKBSyncLinkResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateKnowledgeBaseRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateKnowledgeBaseResponse;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateKnowledgeBaseShrinkRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateKnowledgeSpaceRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateKnowledgeSpaceResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\CreateLakebaseMountParameterGroupRequest;
@@ -1139,6 +1140,7 @@ use AlibabaCloud\SDK\Polardb\V20170801\Models\UpdateKnowledgeBaseFileShardingStr
 use AlibabaCloud\SDK\Polardb\V20170801\Models\UpdateKnowledgeBaseFileShardingStrategyShrinkRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\UpdateKnowledgeBaseRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\UpdateKnowledgeBaseResponse;
+use AlibabaCloud\SDK\Polardb\V20170801\Models\UpdateKnowledgeBaseShrinkRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\UpdateKnowledgeSpaceRequest;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\UpdateKnowledgeSpaceResponse;
 use AlibabaCloud\SDK\Polardb\V20170801\Models\UpdateKnowledgeSpaceShrinkRequest;
@@ -8583,22 +8585,44 @@ class Polardb extends OpenApiClient
     /**
      * Creates a knowledge base.
      *
-     * @param request - CreateKnowledgeBaseRequest
+     * @param tmpReq - CreateKnowledgeBaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns CreateKnowledgeBaseResponse
      *
-     * @param CreateKnowledgeBaseRequest $request
+     * @param CreateKnowledgeBaseRequest $tmpReq
      * @param RuntimeOptions             $runtime
      *
      * @return CreateKnowledgeBaseResponse
      */
-    public function createKnowledgeBaseWithOptions($request, $runtime)
+    public function createKnowledgeBaseWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new CreateKnowledgeBaseShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->shardingStrategyConfig) {
+            $request->shardingStrategyConfigShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->shardingStrategyConfig, 'ShardingStrategyConfig', 'json');
+        }
+
         $query = [];
+        if (null !== $request->administrators) {
+            @$query['Administrators'] = $request->administrators;
+        }
+
         if (null !== $request->description) {
             @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->embeddingDimension) {
+            @$query['EmbeddingDimension'] = $request->embeddingDimension;
+        }
+
+        if (null !== $request->embeddingModel) {
+            @$query['EmbeddingModel'] = $request->embeddingModel;
+        }
+
+        if (null !== $request->indexMode) {
+            @$query['IndexMode'] = $request->indexMode;
         }
 
         if (null !== $request->knowledgeBaseType) {
@@ -8617,12 +8641,24 @@ class Polardb extends OpenApiClient
             @$query['RegionId'] = $request->regionId;
         }
 
+        if (null !== $request->rerankModel) {
+            @$query['RerankModel'] = $request->rerankModel;
+        }
+
         if (null !== $request->searchMode) {
             @$query['SearchMode'] = $request->searchMode;
         }
 
+        if (null !== $request->shardingStrategyConfigShrink) {
+            @$query['ShardingStrategyConfig'] = $request->shardingStrategyConfigShrink;
+        }
+
         if (null !== $request->sourceDeleteSyncEnabled) {
             @$query['SourceDeleteSyncEnabled'] = $request->sourceDeleteSyncEnabled;
+        }
+
+        if (null !== $request->stagingEnabled) {
+            @$query['StagingEnabled'] = $request->stagingEnabled;
         }
 
         $req = new OpenApiRequest([
@@ -47653,22 +47689,36 @@ class Polardb extends OpenApiClient
     /**
      * Updates a knowledge base.
      *
-     * @param request - UpdateKnowledgeBaseRequest
+     * @param tmpReq - UpdateKnowledgeBaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns UpdateKnowledgeBaseResponse
      *
-     * @param UpdateKnowledgeBaseRequest $request
+     * @param UpdateKnowledgeBaseRequest $tmpReq
      * @param RuntimeOptions             $runtime
      *
      * @return UpdateKnowledgeBaseResponse
      */
-    public function updateKnowledgeBaseWithOptions($request, $runtime)
+    public function updateKnowledgeBaseWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new UpdateKnowledgeBaseShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->shardingStrategyConfig) {
+            $request->shardingStrategyConfigShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->shardingStrategyConfig, 'ShardingStrategyConfig', 'json');
+        }
+
         $query = [];
+        if (null !== $request->administrators) {
+            @$query['Administrators'] = $request->administrators;
+        }
+
         if (null !== $request->description) {
             @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->inheritSpaceStrategy) {
+            @$query['InheritSpaceStrategy'] = $request->inheritSpaceStrategy;
         }
 
         if (null !== $request->knowledgeBaseId) {
@@ -47687,8 +47737,16 @@ class Polardb extends OpenApiClient
             @$query['SearchMode'] = $request->searchMode;
         }
 
+        if (null !== $request->shardingStrategyConfigShrink) {
+            @$query['ShardingStrategyConfig'] = $request->shardingStrategyConfigShrink;
+        }
+
         if (null !== $request->sourceDeleteSyncEnabled) {
             @$query['SourceDeleteSyncEnabled'] = $request->sourceDeleteSyncEnabled;
+        }
+
+        if (null !== $request->stagingEnabled) {
+            @$query['StagingEnabled'] = $request->stagingEnabled;
         }
 
         $req = new OpenApiRequest([
@@ -47831,6 +47889,14 @@ class Polardb extends OpenApiClient
         $query = [];
         if (null !== $request->description) {
             @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->embeddingDimension) {
+            @$query['EmbeddingDimension'] = $request->embeddingDimension;
+        }
+
+        if (null !== $request->embeddingModel) {
+            @$query['EmbeddingModel'] = $request->embeddingModel;
         }
 
         if (null !== $request->knowledgeSpaceId) {
