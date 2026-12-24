@@ -11,6 +11,11 @@ class approvals extends Model
     /**
      * @var string
      */
+    public $agentScene;
+
+    /**
+     * @var string
+     */
     public $approvalReqId;
 
     /**
@@ -63,6 +68,7 @@ class approvals extends Model
      */
     public $title;
     protected $_name = [
+        'agentScene' => 'AgentScene',
         'approvalReqId' => 'ApprovalReqId',
         'clientAgentName' => 'ClientAgentName',
         'createdAt' => 'CreatedAt',
@@ -84,6 +90,10 @@ class approvals extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agentScene) {
+            $res['AgentScene'] = $this->agentScene;
+        }
+
         if (null !== $this->approvalReqId) {
             $res['ApprovalReqId'] = $this->approvalReqId;
         }
@@ -139,6 +149,10 @@ class approvals extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AgentScene'])) {
+            $model->agentScene = $map['AgentScene'];
+        }
+
         if (isset($map['ApprovalReqId'])) {
             $model->approvalReqId = $map['ApprovalReqId'];
         }

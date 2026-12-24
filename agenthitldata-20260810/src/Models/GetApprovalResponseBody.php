@@ -17,6 +17,11 @@ class GetApprovalResponseBody extends Model
     /**
      * @var string
      */
+    public $agentScene;
+
+    /**
+     * @var string
+     */
     public $approvalReqId;
 
     /**
@@ -110,6 +115,7 @@ class GetApprovalResponseBody extends Model
     public $title;
     protected $_name = [
         'actionPlan' => 'ActionPlan',
+        'agentScene' => 'AgentScene',
         'approvalReqId' => 'ApprovalReqId',
         'approvedAt' => 'ApprovedAt',
         'approverPrincipalId' => 'ApproverPrincipalId',
@@ -144,6 +150,10 @@ class GetApprovalResponseBody extends Model
         $res = [];
         if (null !== $this->actionPlan) {
             $res['ActionPlan'] = $this->actionPlan;
+        }
+
+        if (null !== $this->agentScene) {
+            $res['AgentScene'] = $this->agentScene;
         }
 
         if (null !== $this->approvalReqId) {
@@ -235,6 +245,10 @@ class GetApprovalResponseBody extends Model
         $model = new self();
         if (isset($map['ActionPlan'])) {
             $model->actionPlan = $map['ActionPlan'];
+        }
+
+        if (isset($map['AgentScene'])) {
+            $model->agentScene = $map['AgentScene'];
         }
 
         if (isset($map['ApprovalReqId'])) {
