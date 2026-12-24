@@ -11,6 +11,11 @@ class ValidateEmailRequest extends Model
     /**
      * @var bool
      */
+    public $asyncOnRateLimit;
+
+    /**
+     * @var bool
+     */
     public $checkGraylist;
 
     /**
@@ -28,6 +33,7 @@ class ValidateEmailRequest extends Model
      */
     public $timeout;
     protected $_name = [
+        'asyncOnRateLimit' => 'AsyncOnRateLimit',
         'checkGraylist' => 'CheckGraylist',
         'email' => 'Email',
         'probeType' => 'ProbeType',
@@ -42,6 +48,10 @@ class ValidateEmailRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->asyncOnRateLimit) {
+            $res['AsyncOnRateLimit'] = $this->asyncOnRateLimit;
+        }
+
         if (null !== $this->checkGraylist) {
             $res['CheckGraylist'] = $this->checkGraylist;
         }
@@ -69,6 +79,10 @@ class ValidateEmailRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AsyncOnRateLimit'])) {
+            $model->asyncOnRateLimit = $map['AsyncOnRateLimit'];
+        }
+
         if (isset($map['CheckGraylist'])) {
             $model->checkGraylist = $map['CheckGraylist'];
         }

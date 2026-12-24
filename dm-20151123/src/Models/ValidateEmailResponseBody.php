@@ -16,6 +16,11 @@ class ValidateEmailResponseBody extends Model
     /**
      * @var bool
      */
+    public $isAsync;
+
+    /**
+     * @var bool
+     */
     public $isFreeMail;
 
     /**
@@ -44,6 +49,7 @@ class ValidateEmailResponseBody extends Model
     public $subStatus;
     protected $_name = [
         'domainPart' => 'DomainPart',
+        'isAsync' => 'IsAsync',
         'isFreeMail' => 'IsFreeMail',
         'localPart' => 'LocalPart',
         'provider' => 'Provider',
@@ -62,6 +68,10 @@ class ValidateEmailResponseBody extends Model
         $res = [];
         if (null !== $this->domainPart) {
             $res['DomainPart'] = $this->domainPart;
+        }
+
+        if (null !== $this->isAsync) {
+            $res['IsAsync'] = $this->isAsync;
         }
 
         if (null !== $this->isFreeMail) {
@@ -101,6 +111,10 @@ class ValidateEmailResponseBody extends Model
         $model = new self();
         if (isset($map['DomainPart'])) {
             $model->domainPart = $map['DomainPart'];
+        }
+
+        if (isset($map['IsAsync'])) {
+            $model->isAsync = $map['IsAsync'];
         }
 
         if (isset($map['IsFreeMail'])) {
