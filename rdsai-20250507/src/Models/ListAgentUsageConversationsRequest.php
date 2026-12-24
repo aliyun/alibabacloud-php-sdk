@@ -42,6 +42,11 @@ class ListAgentUsageConversationsRequest extends Model
      * @var string
      */
     public $sources;
+
+    /**
+     * @var string
+     */
+    public $usageTypes;
     protected $_name = [
         'channelIds' => 'ChannelIds',
         'cursor' => 'Cursor',
@@ -50,6 +55,7 @@ class ListAgentUsageConversationsRequest extends Model
         'month' => 'Month',
         'pageNumber' => 'PageNumber',
         'sources' => 'Sources',
+        'usageTypes' => 'UsageTypes',
     ];
 
     public function validate()
@@ -86,6 +92,10 @@ class ListAgentUsageConversationsRequest extends Model
 
         if (null !== $this->sources) {
             $res['Sources'] = $this->sources;
+        }
+
+        if (null !== $this->usageTypes) {
+            $res['UsageTypes'] = $this->usageTypes;
         }
 
         return $res;
@@ -125,6 +135,10 @@ class ListAgentUsageConversationsRequest extends Model
 
         if (isset($map['Sources'])) {
             $model->sources = $map['Sources'];
+        }
+
+        if (isset($map['UsageTypes'])) {
+            $model->usageTypes = $map['UsageTypes'];
         }
 
         return $model;

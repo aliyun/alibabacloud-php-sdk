@@ -6173,6 +6173,10 @@ class RdsAi extends OpenApiClient
             @$query['Sources'] = $request->sources;
         }
 
+        if (null !== $request->usageTypes) {
+            @$query['UsageTypes'] = $request->usageTypes;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
