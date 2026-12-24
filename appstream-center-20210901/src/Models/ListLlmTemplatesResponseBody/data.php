@@ -12,6 +12,11 @@ use AlibabaCloud\SDK\Appstreamcenter\V20210901\Models\ListLlmTemplatesResponseBo
 class data extends Model
 {
     /**
+     * @var string[]
+     */
+    public $capabilities;
+
+    /**
      * @var string
      */
     public $config;
@@ -91,6 +96,7 @@ class data extends Model
      */
     public $status;
     protected $_name = [
+        'capabilities' => 'Capabilities',
         'config' => 'Config',
         'creditMultiplier' => 'CreditMultiplier',
         'description' => 'Description',
@@ -111,6 +117,9 @@ class data extends Model
 
     public function validate()
     {
+        if (\is_array($this->capabilities)) {
+            Model::validateArray($this->capabilities);
+        }
         if (null !== $this->creditMultiplier) {
             $this->creditMultiplier->validate();
         }
@@ -132,6 +141,17 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->capabilities) {
+            if (\is_array($this->capabilities)) {
+                $res['Capabilities'] = [];
+                $n1 = 0;
+                foreach ($this->capabilities as $item1) {
+                    $res['Capabilities'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->config) {
             $res['Config'] = $this->config;
         }
@@ -226,6 +246,17 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['Capabilities'])) {
+            if (!empty($map['Capabilities'])) {
+                $model->capabilities = [];
+                $n1 = 0;
+                foreach ($map['Capabilities'] as $item1) {
+                    $model->capabilities[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['Config'])) {
             $model->config = $map['Config'];
         }
