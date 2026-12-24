@@ -23,6 +23,7 @@ use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateEndpointRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateEndpointResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateLangfuseInstanceRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateLangfuseInstanceResponse;
+use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateLangfuseInstanceShrinkRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateLangfuseOrgMemberRequest;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateLangfuseOrgMemberResponse;
 use AlibabaCloud\SDK\Clickhouse\V20230522\Models\CreateLangfuseOrgRequest;
@@ -843,19 +844,25 @@ class Clickhouse extends OpenApiClient
     /**
      * Creates a Langfuse instance.
      *
-     * @param request - CreateLangfuseInstanceRequest
+     * @param tmpReq - CreateLangfuseInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns CreateLangfuseInstanceResponse
      *
-     * @param CreateLangfuseInstanceRequest $request
+     * @param CreateLangfuseInstanceRequest $tmpReq
      * @param RuntimeOptions                $runtime
      *
      * @return CreateLangfuseInstanceResponse
      */
-    public function createLangfuseInstanceWithOptions($request, $runtime)
+    public function createLangfuseInstanceWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new CreateLangfuseInstanceShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->multiZone) {
+            $request->multiZoneShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->multiZone, 'MultiZone', 'json');
+        }
+
         $query = [];
         if (null !== $request->clickHouseInstanceId) {
             @$query['ClickHouseInstanceId'] = $request->clickHouseInstanceId;
@@ -867,6 +874,10 @@ class Clickhouse extends OpenApiClient
 
         if (null !== $request->clientToken) {
             @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->multiZoneShrink) {
+            @$query['MultiZone'] = $request->multiZoneShrink;
         }
 
         if (null !== $request->regionId) {
@@ -3076,7 +3087,7 @@ class Clickhouse extends OpenApiClient
     }
 
     /**
-     * Queries the SSO logon configuration of a Langfuse instance.
+     * Queries the SSO logon configuration information of a Langfuse instance.
      *
      * @param request - DescribeLangfuseSSOSettingsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3119,7 +3130,7 @@ class Clickhouse extends OpenApiClient
     }
 
     /**
-     * Queries the SSO logon configuration of a Langfuse instance.
+     * Queries the SSO logon configuration information of a Langfuse instance.
      *
      * @param request - DescribeLangfuseSSOSettingsRequest
      *
@@ -4652,7 +4663,7 @@ class Clickhouse extends OpenApiClient
     }
 
     /**
-     * Updates the logon configuration of a Langfuse instance.
+     * Modifies the logon configuration of a Langfuse instance.
      *
      * @param request - ModifyLangfuseLoginSettingsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4707,7 +4718,7 @@ class Clickhouse extends OpenApiClient
     }
 
     /**
-     * Updates the logon configuration of a Langfuse instance.
+     * Modifies the logon configuration of a Langfuse instance.
      *
      * @param request - ModifyLangfuseLoginSettingsRequest
      *
