@@ -102,6 +102,8 @@ use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetDetectionStatisticRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetDetectionStatisticResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetExportTaskRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetExportTaskResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetGlobalConfigRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetGlobalConfigResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetIncidentInvestigationRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetIncidentInvestigationResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetIncidentRequest;
@@ -114,6 +116,8 @@ use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetNormalizationRuleVersionReque
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetNormalizationRuleVersionResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetNormalizationSchemaRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetNormalizationSchemaResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetRemoteConfigRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetRemoteConfigResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetResponseRuleStatisticRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetResponseRuleStatisticResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\GetUserConfigRequest;
@@ -149,6 +153,8 @@ use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListDataSourceTemplatesShrinkReq
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListDetectionRulesRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListDetectionRulesResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListDetectionRulesShrinkRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListIncidentInvestigationsRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListIncidentInvestigationsResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListIncidentsRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListIncidentsResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ListIncidentsShrinkRequest;
@@ -237,6 +243,8 @@ use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateDataStorageTtlRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateDataStorageTtlResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateDetectionRuleRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateDetectionRuleResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateGlobalConfigRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateGlobalConfigResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateNormalizationRuleRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateNormalizationRuleResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateNormalizationRuleShrinkRequest;
@@ -246,6 +254,9 @@ use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateProductRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateProductResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateResponseRuleRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateResponseRuleResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateTagsRequest;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateTagsResponse;
+use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateTagsShrinkRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateVendorRequest;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\UpdateVendorResponse;
 use AlibabaCloud\SDK\Cloudsiem\V20241212\Models\ValidateLogStoreRequest;
@@ -4541,6 +4552,81 @@ class Cloudsiem extends OpenApiClient
     }
 
     /**
+     * Queries the global configuration values of the current account by configuration item name.
+     *
+     * @remarks
+     * To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+     *
+     * @param request - GetGlobalConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetGlobalConfigResponse
+     *
+     * @param GetGlobalConfigRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetGlobalConfigResponse
+     */
+    public function getGlobalConfigWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->globalConfigName) {
+            @$body['GlobalConfigName'] = $request->globalConfigName;
+        }
+
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->roleFor) {
+            @$body['RoleFor'] = $request->roleFor;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetGlobalConfig',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetGlobalConfigResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the global configuration values of the current account by configuration item name.
+     *
+     * @remarks
+     * To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+     *
+     * @param request - GetGlobalConfigRequest
+     *
+     * @returns GetGlobalConfigResponse
+     *
+     * @param GetGlobalConfigRequest $request
+     *
+     * @return GetGlobalConfigResponse
+     */
+    public function getGlobalConfig($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getGlobalConfigWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves the details of an event.
      *
      * @remarks
@@ -5020,6 +5106,85 @@ class Cloudsiem extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getNormalizationSchemaWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+     *
+     * @remarks
+     * For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+     *
+     * @param request - GetRemoteConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetRemoteConfigResponse
+     *
+     * @param GetRemoteConfigRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetRemoteConfigResponse
+     */
+    public function getRemoteConfigWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->remoteConfigParameter) {
+            @$body['RemoteConfigParameter'] = $request->remoteConfigParameter;
+        }
+
+        if (null !== $request->remoteConfigType) {
+            @$body['RemoteConfigType'] = $request->remoteConfigType;
+        }
+
+        if (null !== $request->roleFor) {
+            @$body['RoleFor'] = $request->roleFor;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetRemoteConfig',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetRemoteConfigResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+     *
+     * @remarks
+     * For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+     *
+     * @param request - GetRemoteConfigRequest
+     *
+     * @returns GetRemoteConfigResponse
+     *
+     * @param GetRemoteConfigRequest $request
+     *
+     * @return GetRemoteConfigResponse
+     */
+    public function getRemoteConfig($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getRemoteConfigWithOptions($request, $runtime);
     }
 
     /**
@@ -6532,6 +6697,97 @@ class Cloudsiem extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listDetectionRulesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+     *
+     * @remarks
+     * The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
+     *
+     * @param request - ListIncidentInvestigationsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListIncidentInvestigationsResponse
+     *
+     * @param ListIncidentInvestigationsRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return ListIncidentInvestigationsResponse
+     */
+    public function listIncidentInvestigationsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->incidentUuid) {
+            @$body['IncidentUuid'] = $request->incidentUuid;
+        }
+
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->maxResults) {
+            @$body['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$body['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$body['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->roleFor) {
+            @$body['RoleFor'] = $request->roleFor;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListIncidentInvestigations',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListIncidentInvestigationsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+     *
+     * @remarks
+     * The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
+     *
+     * @param request - ListIncidentInvestigationsRequest
+     *
+     * @returns ListIncidentInvestigationsResponse
+     *
+     * @param ListIncidentInvestigationsRequest $request
+     *
+     * @return ListIncidentInvestigationsResponse
+     */
+    public function listIncidentInvestigations($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listIncidentInvestigationsWithOptions($request, $runtime);
     }
 
     /**
@@ -10395,6 +10651,85 @@ class Cloudsiem extends OpenApiClient
     }
 
     /**
+     * Updates the global configuration of the current account by configuration item name.
+     *
+     * @remarks
+     * When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+     *
+     * @param request - UpdateGlobalConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateGlobalConfigResponse
+     *
+     * @param UpdateGlobalConfigRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return UpdateGlobalConfigResponse
+     */
+    public function updateGlobalConfigWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->globalConfigName) {
+            @$body['GlobalConfigName'] = $request->globalConfigName;
+        }
+
+        if (null !== $request->globalConfigValue) {
+            @$body['GlobalConfigValue'] = $request->globalConfigValue;
+        }
+
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->roleFor) {
+            @$body['RoleFor'] = $request->roleFor;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateGlobalConfig',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateGlobalConfigResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the global configuration of the current account by configuration item name.
+     *
+     * @remarks
+     * When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+     *
+     * @param request - UpdateGlobalConfigRequest
+     *
+     * @returns UpdateGlobalConfigResponse
+     *
+     * @param UpdateGlobalConfigRequest $request
+     *
+     * @return UpdateGlobalConfigResponse
+     */
+    public function updateGlobalConfig($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateGlobalConfigWithOptions($request, $runtime);
+    }
+
+    /**
      * Updates a normalization rule.
      *
      * @remarks
@@ -10822,6 +11157,107 @@ class Cloudsiem extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateResponseRuleWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the custom tags and remarks for a specified alert, incident, or entity.
+     *
+     * @remarks
+     * Pass the complete list of tags to be retained after the update. Failing to provide tags or passing an empty list may clear existing custom tags. When updating entity tags, you must also specify the associated incident through TargetRelation.
+     *
+     * @param tmpReq - UpdateTagsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateTagsResponse
+     *
+     * @param UpdateTagsRequest $tmpReq
+     * @param RuntimeOptions    $runtime
+     *
+     * @return UpdateTagsResponse
+     */
+    public function updateTagsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new UpdateTagsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->tags) {
+            $request->tagsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->tags, 'Tags', 'simple');
+        }
+
+        $body = [];
+        if (null !== $request->lang) {
+            @$body['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->remark) {
+            @$body['Remark'] = $request->remark;
+        }
+
+        if (null !== $request->roleFor) {
+            @$body['RoleFor'] = $request->roleFor;
+        }
+
+        if (null !== $request->roleType) {
+            @$body['RoleType'] = $request->roleType;
+        }
+
+        if (null !== $request->tagsShrink) {
+            @$body['Tags'] = $request->tagsShrink;
+        }
+
+        if (null !== $request->targetRelation) {
+            @$body['TargetRelation'] = $request->targetRelation;
+        }
+
+        if (null !== $request->targetType) {
+            @$body['TargetType'] = $request->targetType;
+        }
+
+        if (null !== $request->targetUuid) {
+            @$body['TargetUuid'] = $request->targetUuid;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateTags',
+            'version' => '2024-12-12',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateTagsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the custom tags and remarks for a specified alert, incident, or entity.
+     *
+     * @remarks
+     * Pass the complete list of tags to be retained after the update. Failing to provide tags or passing an empty list may clear existing custom tags. When updating entity tags, you must also specify the associated incident through TargetRelation.
+     *
+     * @param request - UpdateTagsRequest
+     *
+     * @returns UpdateTagsResponse
+     *
+     * @param UpdateTagsRequest $request
+     *
+     * @return UpdateTagsResponse
+     */
+    public function updateTags($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateTagsWithOptions($request, $runtime);
     }
 
     /**
