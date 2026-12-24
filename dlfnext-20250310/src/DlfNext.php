@@ -10,6 +10,8 @@ use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterCatalogRequest;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterCatalogResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterDatabaseRequest;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterDatabaseResponse;
+use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterPartitionStorageRequest;
+use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterPartitionStorageResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterReceiverRequest;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterReceiverResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterShareReceiversRequest;
@@ -22,6 +24,8 @@ use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterTableRequest;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterTableResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterTableSchemaRequest;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterTableSchemaResponse;
+use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterTableStorageRequest;
+use AlibabaCloud\SDK\DlfNext\V20250310\Models\AlterTableStorageResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\BatchGrantPermissionsRequest;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\BatchGrantPermissionsResponse;
 use AlibabaCloud\SDK\DlfNext\V20250310\Models\BatchRevokePermissionsRequest;
@@ -329,6 +333,95 @@ class DlfNext extends OpenApiClient
         $headers = [];
 
         return $this->alterDatabaseWithOptions($catalogId, $database, $request, $headers, $runtime);
+    }
+
+    /**
+     * Transitions the storage class of a specified partition or restores the partition.
+     *
+     * @remarks
+     * Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+     * For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+     * If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+     *
+     * @param request - AlterPartitionStorageRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AlterPartitionStorageResponse
+     *
+     * @param string                       $catalogId
+     * @param string                       $database
+     * @param string                       $table
+     * @param AlterPartitionStorageRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return AlterPartitionStorageResponse
+     */
+    public function alterPartitionStorageWithOptions($catalogId, $database, $table, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->partitionName) {
+            @$body['partitionName'] = $request->partitionName;
+        }
+
+        if (null !== $request->storageAction) {
+            @$body['storageAction'] = $request->storageAction;
+        }
+
+        if (null !== $request->storageActionParams) {
+            @$body['storageActionParams'] = $request->storageActionParams;
+        }
+
+        if (null !== $request->storageClass) {
+            @$body['storageClass'] = $request->storageClass;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'AlterPartitionStorage',
+            'version' => '2025-03-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dlf/v1/' . Url::percentEncode($catalogId) . '/databases/' . Url::percentEncode($database) . '/tables/' . Url::percentEncode($table) . '/partitions/storage',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return AlterPartitionStorageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Transitions the storage class of a specified partition or restores the partition.
+     *
+     * @remarks
+     * Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+     * For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+     * If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+     *
+     * @param request - AlterPartitionStorageRequest
+     *
+     * @returns AlterPartitionStorageResponse
+     *
+     * @param string                       $catalogId
+     * @param string                       $database
+     * @param string                       $table
+     * @param AlterPartitionStorageRequest $request
+     *
+     * @return AlterPartitionStorageResponse
+     */
+    public function alterPartitionStorage($catalogId, $database, $table, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->alterPartitionStorageWithOptions($catalogId, $database, $table, $request, $headers, $runtime);
     }
 
     /**
@@ -735,6 +828,87 @@ class DlfNext extends OpenApiClient
         $headers = [];
 
         return $this->alterTableSchemaWithOptions($catalogId, $database, $table, $request, $headers, $runtime);
+    }
+
+    /**
+     * Converts the storage class of a specified non-partitioned table or restores the table.
+     *
+     * @remarks
+     * Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+     *
+     * @param request - AlterTableStorageRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AlterTableStorageResponse
+     *
+     * @param string                   $catalogId
+     * @param string                   $database
+     * @param string                   $table
+     * @param AlterTableStorageRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return AlterTableStorageResponse
+     */
+    public function alterTableStorageWithOptions($catalogId, $database, $table, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->storageAction) {
+            @$body['storageAction'] = $request->storageAction;
+        }
+
+        if (null !== $request->storageActionParams) {
+            @$body['storageActionParams'] = $request->storageActionParams;
+        }
+
+        if (null !== $request->storageClass) {
+            @$body['storageClass'] = $request->storageClass;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'AlterTableStorage',
+            'version' => '2025-03-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/dlf/v1/' . Url::percentEncode($catalogId) . '/databases/' . Url::percentEncode($database) . '/tables/' . Url::percentEncode($table) . '/storage',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'none',
+        ]);
+
+        return AlterTableStorageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Converts the storage class of a specified non-partitioned table or restores the table.
+     *
+     * @remarks
+     * Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+     *
+     * @param request - AlterTableStorageRequest
+     *
+     * @returns AlterTableStorageResponse
+     *
+     * @param string                   $catalogId
+     * @param string                   $database
+     * @param string                   $table
+     * @param AlterTableStorageRequest $request
+     *
+     * @return AlterTableStorageResponse
+     */
+    public function alterTableStorage($catalogId, $database, $table, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->alterTableStorageWithOptions($catalogId, $database, $table, $request, $headers, $runtime);
     }
 
     /**
