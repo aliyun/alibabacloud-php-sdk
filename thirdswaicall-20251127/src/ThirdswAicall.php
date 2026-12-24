@@ -104,6 +104,10 @@ class ThirdswAicall extends OpenApiClient
             @$body['EncryptCall'] = $request->encryptCall;
         }
 
+        if (null !== $request->outBizId) {
+            @$body['OutBizId'] = $request->outBizId;
+        }
+
         if (null !== $request->promptVariables) {
             @$body['PromptVariables'] = $request->promptVariables;
         }

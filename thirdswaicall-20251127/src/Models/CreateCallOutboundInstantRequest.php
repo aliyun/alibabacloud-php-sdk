@@ -51,6 +51,11 @@ class CreateCallOutboundInstantRequest extends Model
     /**
      * @var string
      */
+    public $outBizId;
+
+    /**
+     * @var string
+     */
     public $promptVariables;
 
     /**
@@ -66,6 +71,7 @@ class CreateCallOutboundInstantRequest extends Model
         'customerLineCode' => 'CustomerLineCode',
         'customerName' => 'CustomerName',
         'encryptCall' => 'EncryptCall',
+        'outBizId' => 'OutBizId',
         'promptVariables' => 'PromptVariables',
         'taskId' => 'TaskId',
     ];
@@ -108,6 +114,10 @@ class CreateCallOutboundInstantRequest extends Model
 
         if (null !== $this->encryptCall) {
             $res['EncryptCall'] = $this->encryptCall;
+        }
+
+        if (null !== $this->outBizId) {
+            $res['OutBizId'] = $this->outBizId;
         }
 
         if (null !== $this->promptVariables) {
@@ -159,6 +169,10 @@ class CreateCallOutboundInstantRequest extends Model
 
         if (isset($map['EncryptCall'])) {
             $model->encryptCall = $map['EncryptCall'];
+        }
+
+        if (isset($map['OutBizId'])) {
+            $model->outBizId = $map['OutBizId'];
         }
 
         if (isset($map['PromptVariables'])) {

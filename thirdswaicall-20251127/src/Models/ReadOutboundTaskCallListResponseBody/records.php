@@ -126,6 +126,16 @@ class records extends Model
     public $retryCount;
 
     /**
+     * @var bool
+     */
+    public $robot;
+
+    /**
+     * @var string
+     */
+    public $robotReason;
+
+    /**
      * @var string
      */
     public $sceneId;
@@ -188,6 +198,8 @@ class records extends Model
         'recordUrl' => 'RecordUrl',
         'remark' => 'Remark',
         'retryCount' => 'RetryCount',
+        'robot' => 'Robot',
+        'robotReason' => 'RobotReason',
         'sceneId' => 'SceneId',
         'status' => 'Status',
         'structuredLabelTags' => 'StructuredLabelTags',
@@ -319,6 +331,14 @@ class records extends Model
 
         if (null !== $this->retryCount) {
             $res['RetryCount'] = $this->retryCount;
+        }
+
+        if (null !== $this->robot) {
+            $res['Robot'] = $this->robot;
+        }
+
+        if (null !== $this->robotReason) {
+            $res['RobotReason'] = $this->robotReason;
         }
 
         if (null !== $this->sceneId) {
@@ -475,6 +495,14 @@ class records extends Model
 
         if (isset($map['RetryCount'])) {
             $model->retryCount = $map['RetryCount'];
+        }
+
+        if (isset($map['Robot'])) {
+            $model->robot = $map['Robot'];
+        }
+
+        if (isset($map['RobotReason'])) {
+            $model->robotReason = $map['RobotReason'];
         }
 
         if (isset($map['SceneId'])) {
