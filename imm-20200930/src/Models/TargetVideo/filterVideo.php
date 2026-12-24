@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\Imm\V20200930\Models\TargetVideo;
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Imm\V20200930\Models\TargetVideo\filterVideo\delogos;
 use AlibabaCloud\SDK\Imm\V20200930\Models\TargetVideo\filterVideo\desensitization;
+use AlibabaCloud\SDK\Imm\V20200930\Models\TargetVideo\filterVideo\superResolution;
 use AlibabaCloud\SDK\Imm\V20200930\Models\TargetVideo\filterVideo\watermarks;
 
 class filterVideo extends Model
@@ -27,6 +28,11 @@ class filterVideo extends Model
     public $speed;
 
     /**
+     * @var superResolution
+     */
+    public $superResolution;
+
+    /**
      * @var watermarks[]
      */
     public $watermarks;
@@ -34,6 +40,7 @@ class filterVideo extends Model
         'delogos' => 'Delogos',
         'desensitization' => 'Desensitization',
         'speed' => 'Speed',
+        'superResolution' => 'SuperResolution',
         'watermarks' => 'Watermarks',
     ];
 
@@ -44,6 +51,9 @@ class filterVideo extends Model
         }
         if (null !== $this->desensitization) {
             $this->desensitization->validate();
+        }
+        if (null !== $this->superResolution) {
+            $this->superResolution->validate();
         }
         if (\is_array($this->watermarks)) {
             Model::validateArray($this->watermarks);
@@ -71,6 +81,10 @@ class filterVideo extends Model
 
         if (null !== $this->speed) {
             $res['Speed'] = $this->speed;
+        }
+
+        if (null !== $this->superResolution) {
+            $res['SuperResolution'] = null !== $this->superResolution ? $this->superResolution->toArray($noStream) : $this->superResolution;
         }
 
         if (null !== $this->watermarks) {
@@ -112,6 +126,10 @@ class filterVideo extends Model
 
         if (isset($map['Speed'])) {
             $model->speed = $map['Speed'];
+        }
+
+        if (isset($map['SuperResolution'])) {
+            $model->superResolution = superResolution::fromMap($map['SuperResolution']);
         }
 
         if (isset($map['Watermarks'])) {

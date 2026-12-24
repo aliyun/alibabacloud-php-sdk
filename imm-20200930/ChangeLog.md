@@ -1,3 +1,6 @@
+2026-12-24 Version: 5.0.4
+- Generated php 2020-09-30 for imm.
+
 2026-10-22 Version: 5.0.3
 - Update API ListBindings: add request parameters URI.
 

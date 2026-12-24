@@ -29,6 +29,11 @@ class SmartCluster extends Model
     public $description;
 
     /**
+     * @var int
+     */
+    public $metaLockVersion;
+
+    /**
      * @var string
      */
     public $name;
@@ -82,6 +87,7 @@ class SmartCluster extends Model
         'createTime' => 'CreateTime',
         'datasetName' => 'DatasetName',
         'description' => 'Description',
+        'metaLockVersion' => 'MetaLockVersion',
         'name' => 'Name',
         'objectId' => 'ObjectId',
         'objectStatus' => 'ObjectStatus',
@@ -122,6 +128,10 @@ class SmartCluster extends Model
 
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->metaLockVersion) {
+            $res['MetaLockVersion'] = $this->metaLockVersion;
         }
 
         if (null !== $this->name) {
@@ -196,6 +206,10 @@ class SmartCluster extends Model
 
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['MetaLockVersion'])) {
+            $model->metaLockVersion = $map['MetaLockVersion'];
         }
 
         if (isset($map['Name'])) {
