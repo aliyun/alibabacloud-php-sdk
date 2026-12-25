@@ -11,8 +11,14 @@ class ListModelCardsRequest extends Model
     /**
      * @var string
      */
+    public $gatewayId;
+
+    /**
+     * @var string
+     */
     public $provider;
     protected $_name = [
+        'gatewayId' => 'gatewayId',
         'provider' => 'provider',
     ];
 
@@ -24,6 +30,10 @@ class ListModelCardsRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->gatewayId) {
+            $res['gatewayId'] = $this->gatewayId;
+        }
+
         if (null !== $this->provider) {
             $res['provider'] = $this->provider;
         }
@@ -39,6 +49,10 @@ class ListModelCardsRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['gatewayId'])) {
+            $model->gatewayId = $map['gatewayId'];
+        }
+
         if (isset($map['provider'])) {
             $model->provider = $map['provider'];
         }

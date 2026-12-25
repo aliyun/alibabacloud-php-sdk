@@ -11,6 +11,11 @@ class ListConsumersRequest extends Model
     /**
      * @var string
      */
+    public $descriptionLike;
+
+    /**
+     * @var string
+     */
     public $expireStatus;
 
     /**
@@ -43,6 +48,7 @@ class ListConsumersRequest extends Model
      */
     public $status;
     protected $_name = [
+        'descriptionLike' => 'descriptionLike',
         'expireStatus' => 'expireStatus',
         'gatewayType' => 'gatewayType',
         'includeExpirationSummary' => 'includeExpirationSummary',
@@ -60,6 +66,10 @@ class ListConsumersRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->descriptionLike) {
+            $res['descriptionLike'] = $this->descriptionLike;
+        }
+
         if (null !== $this->expireStatus) {
             $res['expireStatus'] = $this->expireStatus;
         }
@@ -99,6 +109,10 @@ class ListConsumersRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['descriptionLike'])) {
+            $model->descriptionLike = $map['descriptionLike'];
+        }
+
         if (isset($map['expireStatus'])) {
             $model->expireStatus = $map['expireStatus'];
         }

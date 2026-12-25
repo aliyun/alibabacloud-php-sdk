@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayResponseBody;
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GatewayNetworkAccessOperation;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayResponseBody\data\environments;
+use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayResponseBody\data\gatewayOperation;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayResponseBody\data\loadBalancers;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayResponseBody\data\maintenancePeriod;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayResponseBody\data\networkAccessConfig;
@@ -64,6 +65,11 @@ class data extends Model
      * @var string
      */
     public $gatewayMode;
+
+    /**
+     * @var gatewayOperation
+     */
+    public $gatewayOperation;
 
     /**
      * @var string
@@ -199,6 +205,7 @@ class data extends Model
         'gatewayEdition' => 'gatewayEdition',
         'gatewayId' => 'gatewayId',
         'gatewayMode' => 'gatewayMode',
+        'gatewayOperation' => 'gatewayOperation',
         'gatewayType' => 'gatewayType',
         'isp' => 'isp',
         'loadBalancers' => 'loadBalancers',
@@ -230,6 +237,9 @@ class data extends Model
     {
         if (\is_array($this->environments)) {
             Model::validateArray($this->environments);
+        }
+        if (null !== $this->gatewayOperation) {
+            $this->gatewayOperation->validate();
         }
         if (\is_array($this->loadBalancers)) {
             Model::validateArray($this->loadBalancers);
@@ -311,6 +321,10 @@ class data extends Model
 
         if (null !== $this->gatewayMode) {
             $res['gatewayMode'] = $this->gatewayMode;
+        }
+
+        if (null !== $this->gatewayOperation) {
+            $res['gatewayOperation'] = null !== $this->gatewayOperation ? $this->gatewayOperation->toArray($noStream) : $this->gatewayOperation;
         }
 
         if (null !== $this->gatewayType) {
@@ -493,6 +507,10 @@ class data extends Model
 
         if (isset($map['gatewayMode'])) {
             $model->gatewayMode = $map['gatewayMode'];
+        }
+
+        if (isset($map['gatewayOperation'])) {
+            $model->gatewayOperation = gatewayOperation::fromMap($map['gatewayOperation']);
         }
 
         if (isset($map['gatewayType'])) {
