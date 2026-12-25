@@ -1,3 +1,10 @@
+2026-12-25 Version: 4.25.12
+- Update API DescribeImageList: add response parameters Body.Data.$.ImageSource.
+- Update API DescribeImageList: add response parameters Body.Data.$.SnapshotAssociated.
+- Update API DescribeImageList: add response parameters Body.Data.$.SnapshotId.
+- Update API DescribeImageList: add response parameters Body.Data.$.SnapshotSizeGb.
+
+
 2026-12-23 Version: 4.25.11
 - Update API DescribeAgentTask: add response parameters Body.Tasks.$.FailedReason.
 - Update API DescribeAgentTask: add response parameters Body.Tasks.$.InputFiles.

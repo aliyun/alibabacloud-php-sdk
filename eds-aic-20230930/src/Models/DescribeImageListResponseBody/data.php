@@ -58,6 +58,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $imageSource;
+
+    /**
+     * @var string
+     */
     public $imageType;
 
     /**
@@ -81,6 +86,21 @@ class data extends Model
     public $renderingType;
 
     /**
+     * @var bool
+     */
+    public $snapshotAssociated;
+
+    /**
+     * @var string
+     */
+    public $snapshotId;
+
+    /**
+     * @var int
+     */
+    public $snapshotSizeGb;
+
+    /**
      * @var string
      */
     public $status;
@@ -99,11 +119,15 @@ class data extends Model
         'imageName' => 'ImageName',
         'imageRegionDistributeMap' => 'ImageRegionDistributeMap',
         'imageRegionList' => 'ImageRegionList',
+        'imageSource' => 'ImageSource',
         'imageType' => 'ImageType',
         'imageVersion' => 'ImageVersion',
         'language' => 'Language',
         'releaseTime' => 'ReleaseTime',
         'renderingType' => 'RenderingType',
+        'snapshotAssociated' => 'SnapshotAssociated',
+        'snapshotId' => 'SnapshotId',
+        'snapshotSizeGb' => 'SnapshotSizeGb',
         'status' => 'Status',
         'systemType' => 'SystemType',
     ];
@@ -180,6 +204,10 @@ class data extends Model
             }
         }
 
+        if (null !== $this->imageSource) {
+            $res['ImageSource'] = $this->imageSource;
+        }
+
         if (null !== $this->imageType) {
             $res['ImageType'] = $this->imageType;
         }
@@ -198,6 +226,18 @@ class data extends Model
 
         if (null !== $this->renderingType) {
             $res['RenderingType'] = $this->renderingType;
+        }
+
+        if (null !== $this->snapshotAssociated) {
+            $res['SnapshotAssociated'] = $this->snapshotAssociated;
+        }
+
+        if (null !== $this->snapshotId) {
+            $res['SnapshotId'] = $this->snapshotId;
+        }
+
+        if (null !== $this->snapshotSizeGb) {
+            $res['SnapshotSizeGb'] = $this->snapshotSizeGb;
         }
 
         if (null !== $this->status) {
@@ -274,6 +314,10 @@ class data extends Model
             }
         }
 
+        if (isset($map['ImageSource'])) {
+            $model->imageSource = $map['ImageSource'];
+        }
+
         if (isset($map['ImageType'])) {
             $model->imageType = $map['ImageType'];
         }
@@ -292,6 +336,18 @@ class data extends Model
 
         if (isset($map['RenderingType'])) {
             $model->renderingType = $map['RenderingType'];
+        }
+
+        if (isset($map['SnapshotAssociated'])) {
+            $model->snapshotAssociated = $map['SnapshotAssociated'];
+        }
+
+        if (isset($map['SnapshotId'])) {
+            $model->snapshotId = $map['SnapshotId'];
+        }
+
+        if (isset($map['SnapshotSizeGb'])) {
+            $model->snapshotSizeGb = $map['SnapshotSizeGb'];
         }
 
         if (isset($map['Status'])) {

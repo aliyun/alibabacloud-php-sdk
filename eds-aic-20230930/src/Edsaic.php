@@ -4696,7 +4696,7 @@ class Edsaic extends OpenApiClient
     }
 
     /**
-     * Queries images.
+     * Queries the list of images.
      *
      * @param request - DescribeImageListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4773,7 +4773,7 @@ class Edsaic extends OpenApiClient
     }
 
     /**
-     * Queries images.
+     * Queries the list of images.
      *
      * @param request - DescribeImageListRequest
      *
