@@ -60,6 +60,11 @@ class application extends Model
     public $description;
 
     /**
+     * @var string[]
+     */
+    public $downloadControlPolicyIds;
+
+    /**
      * @var HealthCheckConfig
      */
     public $healthCheckConfig;
@@ -133,6 +138,7 @@ class application extends Model
         'connectorIds' => 'ConnectorIds',
         'createTime' => 'CreateTime',
         'description' => 'Description',
+        'downloadControlPolicyIds' => 'DownloadControlPolicyIds',
         'healthCheckConfig' => 'HealthCheckConfig',
         'healthCheckMode' => 'HealthCheckMode',
         'l7Config' => 'L7Config',
@@ -158,6 +164,9 @@ class application extends Model
         }
         if (\is_array($this->connectorIds)) {
             Model::validateArray($this->connectorIds);
+        }
+        if (\is_array($this->downloadControlPolicyIds)) {
+            Model::validateArray($this->downloadControlPolicyIds);
         }
         if (null !== $this->healthCheckConfig) {
             $this->healthCheckConfig->validate();
@@ -241,6 +250,17 @@ class application extends Model
 
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->downloadControlPolicyIds) {
+            if (\is_array($this->downloadControlPolicyIds)) {
+                $res['DownloadControlPolicyIds'] = [];
+                $n1 = 0;
+                foreach ($this->downloadControlPolicyIds as $item1) {
+                    $res['DownloadControlPolicyIds'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->healthCheckConfig) {
@@ -382,6 +402,17 @@ class application extends Model
 
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['DownloadControlPolicyIds'])) {
+            if (!empty($map['DownloadControlPolicyIds'])) {
+                $model->downloadControlPolicyIds = [];
+                $n1 = 0;
+                foreach ($map['DownloadControlPolicyIds'] as $item1) {
+                    $model->downloadControlPolicyIds[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['HealthCheckConfig'])) {
