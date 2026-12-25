@@ -53,6 +53,11 @@ class ObserveGroupDetail extends Model
     /**
      * @var string
      */
+    public $groupKind;
+
+    /**
+     * @var string
+     */
     public $groupName;
 
     /**
@@ -123,6 +128,7 @@ class ObserveGroupDetail extends Model
         'extraInfo' => 'extraInfo',
         'favorited' => 'favorited',
         'groupId' => 'groupId',
+        'groupKind' => 'groupKind',
         'groupName' => 'groupName',
         'groupType' => 'groupType',
         'modifyTime' => 'modifyTime',
@@ -205,6 +211,10 @@ class ObserveGroupDetail extends Model
 
         if (null !== $this->groupId) {
             $res['groupId'] = $this->groupId;
+        }
+
+        if (null !== $this->groupKind) {
+            $res['groupKind'] = $this->groupKind;
         }
 
         if (null !== $this->groupName) {
@@ -335,6 +345,10 @@ class ObserveGroupDetail extends Model
 
         if (isset($map['groupId'])) {
             $model->groupId = $map['groupId'];
+        }
+
+        if (isset($map['groupKind'])) {
+            $model->groupKind = $map['groupKind'];
         }
 
         if (isset($map['groupName'])) {
