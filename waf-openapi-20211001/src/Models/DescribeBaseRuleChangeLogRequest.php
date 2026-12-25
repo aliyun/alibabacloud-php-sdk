@@ -11,6 +11,11 @@ class DescribeBaseRuleChangeLogRequest extends Model
     /**
      * @var string
      */
+    public $category;
+
+    /**
+     * @var string
+     */
     public $instanceId;
 
     /**
@@ -38,6 +43,7 @@ class DescribeBaseRuleChangeLogRequest extends Model
      */
     public $resourceManagerResourceGroupId;
     protected $_name = [
+        'category' => 'Category',
         'instanceId' => 'InstanceId',
         'lang' => 'Lang',
         'pageNumber' => 'PageNumber',
@@ -54,6 +60,10 @@ class DescribeBaseRuleChangeLogRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->category) {
+            $res['Category'] = $this->category;
+        }
+
         if (null !== $this->instanceId) {
             $res['InstanceId'] = $this->instanceId;
         }
@@ -89,6 +99,10 @@ class DescribeBaseRuleChangeLogRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['Category'])) {
+            $model->category = $map['Category'];
+        }
+
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
         }

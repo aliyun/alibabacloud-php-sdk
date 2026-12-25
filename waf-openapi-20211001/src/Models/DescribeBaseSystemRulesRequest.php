@@ -11,6 +11,11 @@ class DescribeBaseSystemRulesRequest extends Model
     /**
      * @var string
      */
+    public $category;
+
+    /**
+     * @var string
+     */
     public $detectType;
 
     /**
@@ -78,6 +83,7 @@ class DescribeBaseSystemRulesRequest extends Model
      */
     public $templateId;
     protected $_name = [
+        'category' => 'Category',
         'detectType' => 'DetectType',
         'instanceId' => 'InstanceId',
         'lang' => 'Lang',
@@ -105,6 +111,10 @@ class DescribeBaseSystemRulesRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->category) {
+            $res['Category'] = $this->category;
+        }
+
         if (null !== $this->detectType) {
             $res['DetectType'] = $this->detectType;
         }
@@ -179,6 +189,10 @@ class DescribeBaseSystemRulesRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['Category'])) {
+            $model->category = $map['Category'];
+        }
+
         if (isset($map['DetectType'])) {
             $model->detectType = $map['DetectType'];
         }

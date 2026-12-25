@@ -286,6 +286,8 @@ use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\DescribeInstanceRequest;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\DescribeInstanceResponse;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\DescribeIpAbroadCountryInfosRequest;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\DescribeIpAbroadCountryInfosResponse;
+use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\DescribeLogAutoScalePolicyRequest;
+use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\DescribeLogAutoScalePolicyResponse;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\DescribeLogDeliveryConfigRequest;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\DescribeLogDeliveryConfigResponse;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\DescribeLogDeliveryConfigsRequest;
@@ -492,6 +494,8 @@ use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\ModifyHybridCloudSdkPullinStatu
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\ModifyHybridCloudSdkPullinStatusResponse;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\ModifyHybridCloudServerRequest;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\ModifyHybridCloudServerResponse;
+use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\ModifyLogAutoScalePolicyRequest;
+use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\ModifyLogAutoScalePolicyResponse;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\ModifyLogDeliveryConfigRequest;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\ModifyLogDeliveryConfigResponse;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\ModifyMajorProtectionBlackIpRequest;
@@ -6776,6 +6780,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->category) {
+            @$query['Category'] = $request->category;
+        }
+
         if (null !== $request->instanceId) {
             @$query['InstanceId'] = $request->instanceId;
         }
@@ -6853,6 +6861,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->category) {
+            @$query['Category'] = $request->category;
+        }
+
         if (null !== $request->detectType) {
             @$query['DetectType'] = $request->detectType;
         }
@@ -11751,6 +11763,77 @@ class Wafopenapi extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeIpAbroadCountryInfosWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+     *
+     * @remarks
+     * Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+     *
+     * @param request - DescribeLogAutoScalePolicyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeLogAutoScalePolicyResponse
+     *
+     * @param DescribeLogAutoScalePolicyRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return DescribeLogAutoScalePolicyResponse
+     */
+    public function describeLogAutoScalePolicyWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceManagerResourceGroupId) {
+            @$query['ResourceManagerResourceGroupId'] = $request->resourceManagerResourceGroupId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeLogAutoScalePolicy',
+            'version' => '2021-10-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeLogAutoScalePolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+     *
+     * @remarks
+     * Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+     *
+     * @param request - DescribeLogAutoScalePolicyRequest
+     *
+     * @returns DescribeLogAutoScalePolicyResponse
+     *
+     * @param DescribeLogAutoScalePolicyRequest $request
+     *
+     * @return DescribeLogAutoScalePolicyResponse
+     */
+    public function describeLogAutoScalePolicy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeLogAutoScalePolicyWithOptions($request, $runtime);
     }
 
     /**
@@ -19728,6 +19811,93 @@ class Wafopenapi extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->modifyHybridCloudServerWithOptions($request, $runtime);
+    }
+
+    /**
+     * Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+     *
+     * @remarks
+     * Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+     *
+     * @param request - ModifyLogAutoScalePolicyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyLogAutoScalePolicyResponse
+     *
+     * @param ModifyLogAutoScalePolicyRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return ModifyLogAutoScalePolicyResponse
+     */
+    public function modifyLogAutoScalePolicyWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->expandEnabled) {
+            @$query['ExpandEnabled'] = $request->expandEnabled;
+        }
+
+        if (null !== $request->expandMaxCapacityTB) {
+            @$query['ExpandMaxCapacityTB'] = $request->expandMaxCapacityTB;
+        }
+
+        if (null !== $request->expandStepTB) {
+            @$query['ExpandStepTB'] = $request->expandStepTB;
+        }
+
+        if (null !== $request->expandThresholdPercent) {
+            @$query['ExpandThresholdPercent'] = $request->expandThresholdPercent;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceManagerResourceGroupId) {
+            @$query['ResourceManagerResourceGroupId'] = $request->resourceManagerResourceGroupId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyLogAutoScalePolicy',
+            'version' => '2021-10-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyLogAutoScalePolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+     *
+     * @remarks
+     * Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+     *
+     * @param request - ModifyLogAutoScalePolicyRequest
+     *
+     * @returns ModifyLogAutoScalePolicyResponse
+     *
+     * @param ModifyLogAutoScalePolicyRequest $request
+     *
+     * @return ModifyLogAutoScalePolicyResponse
+     */
+    public function modifyLogAutoScalePolicy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyLogAutoScalePolicyWithOptions($request, $runtime);
     }
 
     /**

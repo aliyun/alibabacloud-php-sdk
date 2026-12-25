@@ -11,6 +11,11 @@ class rules extends Model
     /**
      * @var string
      */
+    public $category;
+
+    /**
+     * @var string
+     */
     public $cveId;
 
     /**
@@ -53,6 +58,7 @@ class rules extends Model
      */
     public $updateTime;
     protected $_name = [
+        'category' => 'Category',
         'cveId' => 'CveId',
         'description' => 'Description',
         'detectType' => 'DetectType',
@@ -72,6 +78,10 @@ class rules extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->category) {
+            $res['Category'] = $this->category;
+        }
+
         if (null !== $this->cveId) {
             $res['CveId'] = $this->cveId;
         }
@@ -119,6 +129,10 @@ class rules extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['Category'])) {
+            $model->category = $map['Category'];
+        }
+
         if (isset($map['CveId'])) {
             $model->cveId = $map['CveId'];
         }
