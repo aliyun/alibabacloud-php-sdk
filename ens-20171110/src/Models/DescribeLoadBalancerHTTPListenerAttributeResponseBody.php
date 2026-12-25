@@ -9,6 +9,26 @@ use AlibabaCloud\Dara\Model;
 class DescribeLoadBalancerHTTPListenerAttributeResponseBody extends Model
 {
     /**
+     * @var string[]
+     */
+    public $aclIds;
+
+    /**
+     * @var string
+     */
+    public $aclOpStatus;
+
+    /**
+     * @var string
+     */
+    public $aclStatus;
+
+    /**
+     * @var string
+     */
+    public $aclType;
+
+    /**
      * @var int
      */
     public $backendServerPort;
@@ -123,6 +143,10 @@ class DescribeLoadBalancerHTTPListenerAttributeResponseBody extends Model
      */
     public $XForwardedFor;
     protected $_name = [
+        'aclIds' => 'AclIds',
+        'aclOpStatus' => 'AclOpStatus',
+        'aclStatus' => 'AclStatus',
+        'aclType' => 'AclType',
         'backendServerPort' => 'BackendServerPort',
         'bandwidth' => 'Bandwidth',
         'description' => 'Description',
@@ -150,12 +174,38 @@ class DescribeLoadBalancerHTTPListenerAttributeResponseBody extends Model
 
     public function validate()
     {
+        if (\is_array($this->aclIds)) {
+            Model::validateArray($this->aclIds);
+        }
         parent::validate();
     }
 
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->aclIds) {
+            if (\is_array($this->aclIds)) {
+                $res['AclIds'] = [];
+                $n1 = 0;
+                foreach ($this->aclIds as $item1) {
+                    $res['AclIds'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->aclOpStatus) {
+            $res['AclOpStatus'] = $this->aclOpStatus;
+        }
+
+        if (null !== $this->aclStatus) {
+            $res['AclStatus'] = $this->aclStatus;
+        }
+
+        if (null !== $this->aclType) {
+            $res['AclType'] = $this->aclType;
+        }
+
         if (null !== $this->backendServerPort) {
             $res['BackendServerPort'] = $this->backendServerPort;
         }
@@ -259,6 +309,29 @@ class DescribeLoadBalancerHTTPListenerAttributeResponseBody extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AclIds'])) {
+            if (!empty($map['AclIds'])) {
+                $model->aclIds = [];
+                $n1 = 0;
+                foreach ($map['AclIds'] as $item1) {
+                    $model->aclIds[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['AclOpStatus'])) {
+            $model->aclOpStatus = $map['AclOpStatus'];
+        }
+
+        if (isset($map['AclStatus'])) {
+            $model->aclStatus = $map['AclStatus'];
+        }
+
+        if (isset($map['AclType'])) {
+            $model->aclType = $map['AclType'];
+        }
+
         if (isset($map['BackendServerPort'])) {
             $model->backendServerPort = $map['BackendServerPort'];
         }

@@ -101,14 +101,18 @@ use AlibabaCloud\SDK\Ens\V20171110\Models\CreateKeyPairRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateKeyPairResponse;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerHTTPListenerRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerHTTPListenerResponse;
+use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerHTTPListenerShrinkRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerHTTPSListenerRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerHTTPSListenerResponse;
+use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerHTTPSListenerShrinkRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerResponse;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerTCPListenerRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerTCPListenerResponse;
+use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerTCPListenerShrinkRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerUDPListenerRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerUDPListenerResponse;
+use AlibabaCloud\SDK\Ens\V20171110\Models\CreateLoadBalancerUDPListenerShrinkRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateMountTargetRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateMountTargetResponse;
 use AlibabaCloud\SDK\Ens\V20171110\Models\CreateNatGatewayRequest;
@@ -668,14 +672,18 @@ use AlibabaCloud\SDK\Ens\V20171110\Models\SetBackendServersResponse;
 use AlibabaCloud\SDK\Ens\V20171110\Models\SetBackendServersShrinkRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerHTTPListenerAttributeRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerHTTPListenerAttributeResponse;
+use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerHTTPListenerAttributeShrinkRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerHTTPSListenerAttributeRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerHTTPSListenerAttributeResponse;
+use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerHTTPSListenerAttributeShrinkRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerStatusRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerStatusResponse;
 use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerTCPListenerAttributeRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerTCPListenerAttributeResponse;
+use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerTCPListenerAttributeShrinkRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerUDPListenerAttributeRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerUDPListenerAttributeResponse;
+use AlibabaCloud\SDK\Ens\V20171110\Models\SetLoadBalancerUDPListenerAttributeShrinkRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\ShareAICImageRequest;
 use AlibabaCloud\SDK\Ens\V20171110\Models\ShareAICImageResponse;
 use AlibabaCloud\SDK\Ens\V20171110\Models\ShareAICImageShrinkRequest;
@@ -4046,23 +4054,41 @@ class Ens extends OpenApiClient
      * Creates an HTTP listener.
      *
      * @remarks
-     * - up to 100 times per second per account.
-     * - up to 10 times per second per user.
+     * - API call rate: 100 calls per second.
+     * - API call rate per user: 10 calls per second.
      *
-     * @param request - CreateLoadBalancerHTTPListenerRequest
+     * @param tmpReq - CreateLoadBalancerHTTPListenerRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns CreateLoadBalancerHTTPListenerResponse
      *
-     * @param CreateLoadBalancerHTTPListenerRequest $request
+     * @param CreateLoadBalancerHTTPListenerRequest $tmpReq
      * @param RuntimeOptions                        $runtime
      *
      * @return CreateLoadBalancerHTTPListenerResponse
      */
-    public function createLoadBalancerHTTPListenerWithOptions($request, $runtime)
+    public function createLoadBalancerHTTPListenerWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new CreateLoadBalancerHTTPListenerShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->aclIds) {
+            $request->aclIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->aclIds, 'AclIds', 'json');
+        }
+
         $query = [];
+        if (null !== $request->aclIdsShrink) {
+            @$query['AclIds'] = $request->aclIdsShrink;
+        }
+
+        if (null !== $request->aclStatus) {
+            @$query['AclStatus'] = $request->aclStatus;
+        }
+
+        if (null !== $request->aclType) {
+            @$query['AclType'] = $request->aclType;
+        }
+
         if (null !== $request->backendServerPort) {
             @$query['BackendServerPort'] = $request->backendServerPort;
         }
@@ -4165,8 +4191,8 @@ class Ens extends OpenApiClient
      * Creates an HTTP listener.
      *
      * @remarks
-     * - up to 100 times per second per account.
-     * - up to 10 times per second per user.
+     * - API call rate: 100 calls per second.
+     * - API call rate per user: 10 calls per second.
      *
      * @param request - CreateLoadBalancerHTTPListenerRequest
      *
@@ -4187,23 +4213,41 @@ class Ens extends OpenApiClient
      * Creates an HTTPS listener.
      *
      * @remarks
-     * - up to 100 times per second per account.
-     * - up to 10 times per second per user.
+     * - API call frequency: 100 calls per second.
+     * - Call frequency per user: 10 calls per second.
      *
-     * @param request - CreateLoadBalancerHTTPSListenerRequest
+     * @param tmpReq - CreateLoadBalancerHTTPSListenerRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns CreateLoadBalancerHTTPSListenerResponse
      *
-     * @param CreateLoadBalancerHTTPSListenerRequest $request
+     * @param CreateLoadBalancerHTTPSListenerRequest $tmpReq
      * @param RuntimeOptions                         $runtime
      *
      * @return CreateLoadBalancerHTTPSListenerResponse
      */
-    public function createLoadBalancerHTTPSListenerWithOptions($request, $runtime)
+    public function createLoadBalancerHTTPSListenerWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new CreateLoadBalancerHTTPSListenerShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->aclIds) {
+            $request->aclIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->aclIds, 'AclIds', 'json');
+        }
+
         $query = [];
+        if (null !== $request->aclIdsShrink) {
+            @$query['AclIds'] = $request->aclIdsShrink;
+        }
+
+        if (null !== $request->aclStatus) {
+            @$query['AclStatus'] = $request->aclStatus;
+        }
+
+        if (null !== $request->aclType) {
+            @$query['AclType'] = $request->aclType;
+        }
+
         if (null !== $request->backendServerPort) {
             @$query['BackendServerPort'] = $request->backendServerPort;
         }
@@ -4318,8 +4362,8 @@ class Ens extends OpenApiClient
      * Creates an HTTPS listener.
      *
      * @remarks
-     * - up to 100 times per second per account.
-     * - up to 10 times per second per user.
+     * - API call frequency: 100 calls per second.
+     * - Call frequency per user: 10 calls per second.
      *
      * @param request - CreateLoadBalancerHTTPSListenerRequest
      *
@@ -4337,26 +4381,44 @@ class Ens extends OpenApiClient
     }
 
     /**
-     * To create a TCP listener, call `CreateLoadBalancerTCPListener`.
+     * Creates a TCP listener.
      *
      * @remarks
-     * - API call rate: 100 requests per second.
-     * - Per-user call rate: 10 requests per second.
+     * - API call rate: 100 calls per second.
+     * - Call rate per user: 10 calls per second.
      *
-     * @param request - CreateLoadBalancerTCPListenerRequest
+     * @param tmpReq - CreateLoadBalancerTCPListenerRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns CreateLoadBalancerTCPListenerResponse
      *
-     * @param CreateLoadBalancerTCPListenerRequest $request
+     * @param CreateLoadBalancerTCPListenerRequest $tmpReq
      * @param RuntimeOptions                       $runtime
      *
      * @return CreateLoadBalancerTCPListenerResponse
      */
-    public function createLoadBalancerTCPListenerWithOptions($request, $runtime)
+    public function createLoadBalancerTCPListenerWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new CreateLoadBalancerTCPListenerShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->aclIds) {
+            $request->aclIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->aclIds, 'AclIds', 'json');
+        }
+
         $query = [];
+        if (null !== $request->aclIdsShrink) {
+            @$query['AclIds'] = $request->aclIdsShrink;
+        }
+
+        if (null !== $request->aclStatus) {
+            @$query['AclStatus'] = $request->aclStatus;
+        }
+
+        if (null !== $request->aclType) {
+            @$query['AclType'] = $request->aclType;
+        }
+
         if (null !== $request->backendServerPort) {
             @$query['BackendServerPort'] = $request->backendServerPort;
         }
@@ -4444,11 +4506,11 @@ class Ens extends OpenApiClient
     }
 
     /**
-     * To create a TCP listener, call `CreateLoadBalancerTCPListener`.
+     * Creates a TCP listener.
      *
      * @remarks
-     * - API call rate: 100 requests per second.
-     * - Per-user call rate: 10 requests per second.
+     * - API call rate: 100 calls per second.
+     * - Call rate per user: 10 calls per second.
      *
      * @param request - CreateLoadBalancerTCPListenerRequest
      *
@@ -4472,20 +4534,38 @@ class Ens extends OpenApiClient
      * - API call rate: 100 calls per second.
      * - Per-user call rate: 10 calls per second.
      *
-     * @param request - CreateLoadBalancerUDPListenerRequest
+     * @param tmpReq - CreateLoadBalancerUDPListenerRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns CreateLoadBalancerUDPListenerResponse
      *
-     * @param CreateLoadBalancerUDPListenerRequest $request
+     * @param CreateLoadBalancerUDPListenerRequest $tmpReq
      * @param RuntimeOptions                       $runtime
      *
      * @return CreateLoadBalancerUDPListenerResponse
      */
-    public function createLoadBalancerUDPListenerWithOptions($request, $runtime)
+    public function createLoadBalancerUDPListenerWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new CreateLoadBalancerUDPListenerShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->aclIds) {
+            $request->aclIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->aclIds, 'AclIds', 'json');
+        }
+
         $query = [];
+        if (null !== $request->aclIdsShrink) {
+            @$query['AclIds'] = $request->aclIdsShrink;
+        }
+
+        if (null !== $request->aclStatus) {
+            @$query['AclStatus'] = $request->aclStatus;
+        }
+
+        if (null !== $request->aclType) {
+            @$query['AclType'] = $request->aclType;
+        }
+
         if (null !== $request->backendServerPort) {
             @$query['BackendServerPort'] = $request->backendServerPort;
         }
@@ -13050,11 +13130,11 @@ class Ens extends OpenApiClient
     }
 
     /**
-     * Call `DescribeLoadBalancerUDPListenerAttribute` to get a UDP listener\\"s configuration.
+     * Queries the configuration of a UDP listener.
      *
      * @remarks
-     * - API rate limit: 100 requests per second (RPS).
-     * - Per-user rate limit: 10 RPS.
+     * - API call rate limit: 100 calls per second.
+     * - Rate limit per user: 10 calls per second.
      *
      * @param request - DescribeLoadBalancerUDPListenerAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13097,11 +13177,11 @@ class Ens extends OpenApiClient
     }
 
     /**
-     * Call `DescribeLoadBalancerUDPListenerAttribute` to get a UDP listener\\"s configuration.
+     * Queries the configuration of a UDP listener.
      *
      * @remarks
-     * - API rate limit: 100 requests per second (RPS).
-     * - Per-user rate limit: 10 RPS.
+     * - API call rate limit: 100 calls per second.
+     * - Rate limit per user: 10 calls per second.
      *
      * @param request - DescribeLoadBalancerUDPListenerAttributeRequest
      *
@@ -22824,20 +22904,38 @@ class Ens extends OpenApiClient
      * - API call frequency: 100 calls per second.
      * - Per-user call frequency: 10 calls per second.
      *
-     * @param request - SetLoadBalancerHTTPListenerAttributeRequest
+     * @param tmpReq - SetLoadBalancerHTTPListenerAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns SetLoadBalancerHTTPListenerAttributeResponse
      *
-     * @param SetLoadBalancerHTTPListenerAttributeRequest $request
+     * @param SetLoadBalancerHTTPListenerAttributeRequest $tmpReq
      * @param RuntimeOptions                              $runtime
      *
      * @return SetLoadBalancerHTTPListenerAttributeResponse
      */
-    public function setLoadBalancerHTTPListenerAttributeWithOptions($request, $runtime)
+    public function setLoadBalancerHTTPListenerAttributeWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new SetLoadBalancerHTTPListenerAttributeShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->aclIds) {
+            $request->aclIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->aclIds, 'AclIds', 'json');
+        }
+
         $query = [];
+        if (null !== $request->aclIdsShrink) {
+            @$query['AclIds'] = $request->aclIdsShrink;
+        }
+
+        if (null !== $request->aclStatus) {
+            @$query['AclStatus'] = $request->aclStatus;
+        }
+
+        if (null !== $request->aclType) {
+            @$query['AclType'] = $request->aclType;
+        }
+
         if (null !== $request->description) {
             @$query['Description'] = $request->description;
         }
@@ -22953,20 +23051,38 @@ class Ens extends OpenApiClient
      * - API rate limit: 100 calls per second.
      * - Rate limit per user: 10 calls per second.
      *
-     * @param request - SetLoadBalancerHTTPSListenerAttributeRequest
+     * @param tmpReq - SetLoadBalancerHTTPSListenerAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns SetLoadBalancerHTTPSListenerAttributeResponse
      *
-     * @param SetLoadBalancerHTTPSListenerAttributeRequest $request
+     * @param SetLoadBalancerHTTPSListenerAttributeRequest $tmpReq
      * @param RuntimeOptions                               $runtime
      *
      * @return SetLoadBalancerHTTPSListenerAttributeResponse
      */
-    public function setLoadBalancerHTTPSListenerAttributeWithOptions($request, $runtime)
+    public function setLoadBalancerHTTPSListenerAttributeWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new SetLoadBalancerHTTPSListenerAttributeShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->aclIds) {
+            $request->aclIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->aclIds, 'AclIds', 'json');
+        }
+
         $query = [];
+        if (null !== $request->aclIdsShrink) {
+            @$query['AclIds'] = $request->aclIdsShrink;
+        }
+
+        if (null !== $request->aclStatus) {
+            @$query['AclStatus'] = $request->aclStatus;
+        }
+
+        if (null !== $request->aclType) {
+            @$query['AclType'] = $request->aclType;
+        }
+
         if (null !== $request->description) {
             @$query['Description'] = $request->description;
         }
@@ -23151,20 +23267,38 @@ class Ens extends OpenApiClient
      * - API rate limit: 100 calls per second.
      * - Rate limit per user: 10 calls per second.
      *
-     * @param request - SetLoadBalancerTCPListenerAttributeRequest
+     * @param tmpReq - SetLoadBalancerTCPListenerAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns SetLoadBalancerTCPListenerAttributeResponse
      *
-     * @param SetLoadBalancerTCPListenerAttributeRequest $request
+     * @param SetLoadBalancerTCPListenerAttributeRequest $tmpReq
      * @param RuntimeOptions                             $runtime
      *
      * @return SetLoadBalancerTCPListenerAttributeResponse
      */
-    public function setLoadBalancerTCPListenerAttributeWithOptions($request, $runtime)
+    public function setLoadBalancerTCPListenerAttributeWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new SetLoadBalancerTCPListenerAttributeShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->aclIds) {
+            $request->aclIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->aclIds, 'AclIds', 'json');
+        }
+
         $query = [];
+        if (null !== $request->aclIdsShrink) {
+            @$query['AclIds'] = $request->aclIdsShrink;
+        }
+
+        if (null !== $request->aclStatus) {
+            @$query['AclStatus'] = $request->aclStatus;
+        }
+
+        if (null !== $request->aclType) {
+            @$query['AclType'] = $request->aclType;
+        }
+
         if (null !== $request->backendServerPort) {
             @$query['BackendServerPort'] = $request->backendServerPort;
         }
@@ -23280,20 +23414,38 @@ class Ens extends OpenApiClient
      * - API call rate: 100 calls per second.
      * - Call rate per user: 10 calls per second.
      *
-     * @param request - SetLoadBalancerUDPListenerAttributeRequest
+     * @param tmpReq - SetLoadBalancerUDPListenerAttributeRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns SetLoadBalancerUDPListenerAttributeResponse
      *
-     * @param SetLoadBalancerUDPListenerAttributeRequest $request
+     * @param SetLoadBalancerUDPListenerAttributeRequest $tmpReq
      * @param RuntimeOptions                             $runtime
      *
      * @return SetLoadBalancerUDPListenerAttributeResponse
      */
-    public function setLoadBalancerUDPListenerAttributeWithOptions($request, $runtime)
+    public function setLoadBalancerUDPListenerAttributeWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new SetLoadBalancerUDPListenerAttributeShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->aclIds) {
+            $request->aclIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->aclIds, 'AclIds', 'json');
+        }
+
         $query = [];
+        if (null !== $request->aclIdsShrink) {
+            @$query['AclIds'] = $request->aclIdsShrink;
+        }
+
+        if (null !== $request->aclStatus) {
+            @$query['AclStatus'] = $request->aclStatus;
+        }
+
+        if (null !== $request->aclType) {
+            @$query['AclType'] = $request->aclType;
+        }
+
         if (null !== $request->backendServerPort) {
             @$query['BackendServerPort'] = $request->backendServerPort;
         }

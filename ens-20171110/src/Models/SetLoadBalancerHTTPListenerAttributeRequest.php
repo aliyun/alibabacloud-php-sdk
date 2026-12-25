@@ -9,6 +9,21 @@ use AlibabaCloud\Dara\Model;
 class SetLoadBalancerHTTPListenerAttributeRequest extends Model
 {
     /**
+     * @var string[]
+     */
+    public $aclIds;
+
+    /**
+     * @var string
+     */
+    public $aclStatus;
+
+    /**
+     * @var string
+     */
+    public $aclType;
+
+    /**
      * @var string
      */
     public $description;
@@ -93,6 +108,9 @@ class SetLoadBalancerHTTPListenerAttributeRequest extends Model
      */
     public $XForwardedFor;
     protected $_name = [
+        'aclIds' => 'AclIds',
+        'aclStatus' => 'AclStatus',
+        'aclType' => 'AclType',
         'description' => 'Description',
         'healthCheck' => 'HealthCheck',
         'healthCheckConnectPort' => 'HealthCheckConnectPort',
@@ -114,12 +132,34 @@ class SetLoadBalancerHTTPListenerAttributeRequest extends Model
 
     public function validate()
     {
+        if (\is_array($this->aclIds)) {
+            Model::validateArray($this->aclIds);
+        }
         parent::validate();
     }
 
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->aclIds) {
+            if (\is_array($this->aclIds)) {
+                $res['AclIds'] = [];
+                $n1 = 0;
+                foreach ($this->aclIds as $item1) {
+                    $res['AclIds'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->aclStatus) {
+            $res['AclStatus'] = $this->aclStatus;
+        }
+
+        if (null !== $this->aclType) {
+            $res['AclType'] = $this->aclType;
+        }
+
         if (null !== $this->description) {
             $res['Description'] = $this->description;
         }
@@ -199,6 +239,25 @@ class SetLoadBalancerHTTPListenerAttributeRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AclIds'])) {
+            if (!empty($map['AclIds'])) {
+                $model->aclIds = [];
+                $n1 = 0;
+                foreach ($map['AclIds'] as $item1) {
+                    $model->aclIds[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['AclStatus'])) {
+            $model->aclStatus = $map['AclStatus'];
+        }
+
+        if (isset($map['AclType'])) {
+            $model->aclType = $map['AclType'];
+        }
+
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
         }

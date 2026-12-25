@@ -9,6 +9,21 @@ use AlibabaCloud\Dara\Model;
 class CreateLoadBalancerHTTPListenerRequest extends Model
 {
     /**
+     * @var string[]
+     */
+    public $aclIds;
+
+    /**
+     * @var string
+     */
+    public $aclStatus;
+
+    /**
+     * @var string
+     */
+    public $aclType;
+
+    /**
      * @var int
      */
     public $backendServerPort;
@@ -108,6 +123,9 @@ class CreateLoadBalancerHTTPListenerRequest extends Model
      */
     public $XForwardedFor;
     protected $_name = [
+        'aclIds' => 'AclIds',
+        'aclStatus' => 'AclStatus',
+        'aclType' => 'AclType',
         'backendServerPort' => 'BackendServerPort',
         'description' => 'Description',
         'forwardPort' => 'ForwardPort',
@@ -132,12 +150,34 @@ class CreateLoadBalancerHTTPListenerRequest extends Model
 
     public function validate()
     {
+        if (\is_array($this->aclIds)) {
+            Model::validateArray($this->aclIds);
+        }
         parent::validate();
     }
 
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->aclIds) {
+            if (\is_array($this->aclIds)) {
+                $res['AclIds'] = [];
+                $n1 = 0;
+                foreach ($this->aclIds as $item1) {
+                    $res['AclIds'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->aclStatus) {
+            $res['AclStatus'] = $this->aclStatus;
+        }
+
+        if (null !== $this->aclType) {
+            $res['AclType'] = $this->aclType;
+        }
+
         if (null !== $this->backendServerPort) {
             $res['BackendServerPort'] = $this->backendServerPort;
         }
@@ -229,6 +269,25 @@ class CreateLoadBalancerHTTPListenerRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AclIds'])) {
+            if (!empty($map['AclIds'])) {
+                $model->aclIds = [];
+                $n1 = 0;
+                foreach ($map['AclIds'] as $item1) {
+                    $model->aclIds[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['AclStatus'])) {
+            $model->aclStatus = $map['AclStatus'];
+        }
+
+        if (isset($map['AclType'])) {
+            $model->aclType = $map['AclType'];
+        }
+
         if (isset($map['BackendServerPort'])) {
             $model->backendServerPort = $map['BackendServerPort'];
         }

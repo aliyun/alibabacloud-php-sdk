@@ -5,9 +5,30 @@
 namespace AlibabaCloud\SDK\Ens\V20171110\Models\DescribeLoadBalancerListenersResponseBody\listeners;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Ens\V20171110\Models\DescribeLoadBalancerListenersResponseBody\listeners\listener\aclIds;
 
 class listener extends Model
 {
+    /**
+     * @var aclIds
+     */
+    public $aclIds;
+
+    /**
+     * @var string
+     */
+    public $aclOpStatus;
+
+    /**
+     * @var string
+     */
+    public $aclStatus;
+
+    /**
+     * @var string
+     */
+    public $aclType;
+
     /**
      * @var int
      */
@@ -53,6 +74,10 @@ class listener extends Model
      */
     public $status;
     protected $_name = [
+        'aclIds' => 'AclIds',
+        'aclOpStatus' => 'AclOpStatus',
+        'aclStatus' => 'AclStatus',
+        'aclType' => 'AclType',
         'backendServerPort' => 'BackendServerPort',
         'createTime' => 'CreateTime',
         'description' => 'Description',
@@ -66,12 +91,31 @@ class listener extends Model
 
     public function validate()
     {
+        if (null !== $this->aclIds) {
+            $this->aclIds->validate();
+        }
         parent::validate();
     }
 
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->aclIds) {
+            $res['AclIds'] = null !== $this->aclIds ? $this->aclIds->toArray($noStream) : $this->aclIds;
+        }
+
+        if (null !== $this->aclOpStatus) {
+            $res['AclOpStatus'] = $this->aclOpStatus;
+        }
+
+        if (null !== $this->aclStatus) {
+            $res['AclStatus'] = $this->aclStatus;
+        }
+
+        if (null !== $this->aclType) {
+            $res['AclType'] = $this->aclType;
+        }
+
         if (null !== $this->backendServerPort) {
             $res['BackendServerPort'] = $this->backendServerPort;
         }
@@ -119,6 +163,22 @@ class listener extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AclIds'])) {
+            $model->aclIds = aclIds::fromMap($map['AclIds']);
+        }
+
+        if (isset($map['AclOpStatus'])) {
+            $model->aclOpStatus = $map['AclOpStatus'];
+        }
+
+        if (isset($map['AclStatus'])) {
+            $model->aclStatus = $map['AclStatus'];
+        }
+
+        if (isset($map['AclType'])) {
+            $model->aclType = $map['AclType'];
+        }
+
         if (isset($map['BackendServerPort'])) {
             $model->backendServerPort = $map['BackendServerPort'];
         }
