@@ -95,6 +95,7 @@ use AlibabaCloud\SDK\Ddosbgp\V20180720\Models\TagResourcesRequest;
 use AlibabaCloud\SDK\Ddosbgp\V20180720\Models\TagResourcesResponse;
 use AlibabaCloud\SDK\Ddosbgp\V20180720\Models\UntagResourcesRequest;
 use AlibabaCloud\SDK\Ddosbgp\V20180720\Models\UntagResourcesResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -105,6 +106,9 @@ class Ddosbgp extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'ddosbgp';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->_endpointMap = [
             'cn-qingdao' => 'ddosbgp.aliyuncs.com',
@@ -261,10 +265,11 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Adds members to a resource directory.
+     * Adds member accounts.
      *
      * @remarks
-     * Only a delegated administrator account or the management account of a resource directory can be used to add members to the resource directory.
+     * Only a delegated administrator account or a management account can add member accounts.
+     * Before you begin: The Uid in MemberList must be an account that has been added to the member tree of the current resource directory. You can call the ListAccounts API of Resource Manager to query the Uids of available member accounts.
      *
      * @param tmpReq - AddRdMemberListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -309,10 +314,11 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Adds members to a resource directory.
+     * Adds member accounts.
      *
      * @remarks
-     * Only a delegated administrator account or the management account of a resource directory can be used to add members to the resource directory.
+     * Only a delegated administrator account or a management account can add member accounts.
+     * Before you begin: The Uid in MemberList must be an account that has been added to the member tree of the current resource directory. You can call the ListAccounts API of Resource Manager to query the Uids of available member accounts.
      *
      * @param request - AddRdMemberListRequest
      *
@@ -330,7 +336,7 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Associates an asset with an Anti-DDoS Origin instance of a paid edition.
+     * Associates an asset group with an Anti-DDoS Origin instance.
      *
      * @param tmpReq - AttachAssetGroupToInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -383,7 +389,7 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Associates an asset with an Anti-DDoS Origin instance of a paid edition.
+     * Associates an asset group with an Anti-DDoS Origin instance.
      *
      * @param request - AttachAssetGroupToInstanceRequest
      *
@@ -955,7 +961,7 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.
+     * Queries the association between asset groups and Anti-DDoS Origin instances.
      *
      * @param request - DescribeAssetGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -973,6 +979,14 @@ class Ddosbgp extends OpenApiClient
         $query = [];
         if (null !== $request->name) {
             @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->pageNo) {
+            @$query['PageNo'] = $request->pageNo;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
         }
 
         if (null !== $request->region) {
@@ -1006,7 +1020,7 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.
+     * Queries the association between asset groups and Anti-DDoS Origin instances.
      *
      * @param request - DescribeAssetGroupRequest
      *
@@ -1024,7 +1038,7 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.
+     * Queries the association between asset groups and Anti-DDoS Origin instances.
      *
      * @param request - DescribeAssetGroupToInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1050,6 +1064,14 @@ class Ddosbgp extends OpenApiClient
 
         if (null !== $request->name) {
             @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->pageNo) {
+            @$query['PageNo'] = $request->pageNo;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
         }
 
         if (null !== $request->region) {
@@ -1083,7 +1105,7 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.
+     * Queries the association between asset groups and Anti-DDoS Origin instances.
      *
      * @param request - DescribeAssetGroupToInstanceRequest
      *
@@ -1104,9 +1126,9 @@ class Ddosbgp extends OpenApiClient
      * Queries the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance.
      *
      * @remarks
-     * You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging result includes the start and end time of the attack, the attacked IP address, and the event status.
-     * ### QPS limits
-     * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+     * You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging feature returns details such as the start and end time of the attack, the attacked IP address, and the event status.
+     * ### QPS limit
+     * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
      *
      * @param request - DescribeDdosEventRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1176,9 +1198,9 @@ class Ddosbgp extends OpenApiClient
      * Queries the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance.
      *
      * @remarks
-     * You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging result includes the start and end time of the attack, the attacked IP address, and the event status.
-     * ### QPS limits
-     * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+     * You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging feature returns details such as the start and end time of the attack, the attacked IP address, and the event status.
+     * ### QPS limit
+     * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
      *
      * @param request - DescribeDdosEventRequest
      *
@@ -1196,10 +1218,10 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Queries the pay-as-you-go billing information of an Anti-DDoS Origin instance.
+     * Queries the pay-as-you-go billing information of Anti-DDoS Origin instances.
      *
      * @remarks
-     * This operation is used to perform a paged query of the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. The billing details include instance IDs, validity periods, and statuses. Paging is supported for this query.
+     * Queries the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging, such as the instance IDs, validity periods, and statuses.
      *
      * @param request - DescribeDdosOriginInstanceBillRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1250,10 +1272,10 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Queries the pay-as-you-go billing information of an Anti-DDoS Origin instance.
+     * Queries the pay-as-you-go billing information of Anti-DDoS Origin instances.
      *
      * @remarks
-     * This operation is used to perform a paged query of the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. The billing details include instance IDs, validity periods, and statuses. Paging is supported for this query.
+     * Queries the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging, such as the instance IDs, validity periods, and statuses.
      *
      * @param request - DescribeDdosOriginInstanceBillRequest
      *
@@ -1271,12 +1293,12 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Queries the number of assets that are assigned public IP addresses in abnormal states and the number of Anti-DDoS Origin instances that are about to expire in a specified region.
+     * Queries the number of assets that are assigned public IP addresses with abnormal status and the number of Anti-DDoS Origin instances that are about to expire in a specified region.
      *
      * @remarks
-     * This operation queries the number of abnormal IP addresses (such as those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as a cloud server ECS instance, a Server Load Balancer (SLB) instance, and an elastic IP address (EIP)) and the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days) in a specified region.
+     * This operation queries the number of abnormal IP addresses (for example, those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as cloud server ECS instances, Server Load Balancer (SLB) instances, and Elastic IP Address (EIP) instances) in a specified region, as well as the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days).
      * ### QPS limit
-     * The queries per second (QPS) limit for a single user is 10 calls per second. If you invoke the API and exceed the limit, your requests are throttled, which may affect your services. Invoke the API at a reasonable rate.
+     * The queries per second (QPS) limit on this operation is 10 invocations per second per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.
      *
      * @param request - DescribeExcpetionCountRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1319,12 +1341,12 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Queries the number of assets that are assigned public IP addresses in abnormal states and the number of Anti-DDoS Origin instances that are about to expire in a specified region.
+     * Queries the number of assets that are assigned public IP addresses with abnormal status and the number of Anti-DDoS Origin instances that are about to expire in a specified region.
      *
      * @remarks
-     * This operation queries the number of abnormal IP addresses (such as those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as a cloud server ECS instance, a Server Load Balancer (SLB) instance, and an elastic IP address (EIP)) and the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days) in a specified region.
+     * This operation queries the number of abnormal IP addresses (for example, those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as cloud server ECS instances, Server Load Balancer (SLB) instances, and Elastic IP Address (EIP) instances) in a specified region, as well as the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days).
      * ### QPS limit
-     * The queries per second (QPS) limit for a single user is 10 calls per second. If you invoke the API and exceed the limit, your requests are throttled, which may affect your services. Invoke the API at a reasonable rate.
+     * The queries per second (QPS) limit on this operation is 10 invocations per second per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.
      *
      * @param request - DescribeExcpetionCountRequest
      *
@@ -1345,9 +1367,9 @@ class Ddosbgp extends OpenApiClient
      * Queries the details of Anti-DDoS Origin instances.
      *
      * @remarks
-     * This operation is used to query the details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by paging, such as instance IDs, validity periods, and statuses.
-     * ### QPS limit
-     * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.
+     * This operation performs a paged query to retrieve the details of all Anti-DDoS Origin instances within the current Alibaba Cloud account. During paging, you can retrieve details such as the instance ID, expiration time, and status.
+     * ### QPS limits
+     * The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API requests are throttled, which may affect your services. Invoke the API at a reasonable rate.
      *
      * @param request - DescribeInstanceListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1437,9 +1459,9 @@ class Ddosbgp extends OpenApiClient
      * Queries the details of Anti-DDoS Origin instances.
      *
      * @remarks
-     * This operation is used to query the details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by paging, such as instance IDs, validity periods, and statuses.
-     * ### QPS limit
-     * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.
+     * This operation performs a paged query to retrieve the details of all Anti-DDoS Origin instances within the current Alibaba Cloud account. During paging, you can retrieve details such as the instance ID, expiration time, and status.
+     * ### QPS limits
+     * The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API requests are throttled, which may affect your services. Invoke the API at a reasonable rate.
      *
      * @param request - DescribeInstanceListRequest
      *
@@ -1522,12 +1544,12 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Queries the network-layer interception records of Anti-DDoS Origin instances.
+     * Queries the network-layer interception records of Anti-DDoS Origin.
      *
      * @remarks
-     * This operation is used to query the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging.
-     * ### QPS limit
-     * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation at an appropriate frequency.
+     * This operation performs a paged query to retrieve the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. This operation supports paging.
+     * ### Rate limit
+     * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, the system throttles your requests when you invoke the API, which may affect your services. Invoke this operation at a reasonable frequency.
      *
      * @param request - DescribeNetworkLayerInterceptsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1610,12 +1632,12 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Queries the network-layer interception records of Anti-DDoS Origin instances.
+     * Queries the network-layer interception records of Anti-DDoS Origin.
      *
      * @remarks
-     * This operation is used to query the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging.
-     * ### QPS limit
-     * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation at an appropriate frequency.
+     * This operation performs a paged query to retrieve the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. This operation supports paging.
+     * ### Rate limit
+     * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, the system throttles your requests when you invoke the API, which may affect your services. Invoke this operation at a reasonable frequency.
      *
      * @param request - DescribeNetworkLayerInterceptsRequest
      *
@@ -2930,7 +2952,12 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Migrates protected IP addresses from an Anti-DDoS Origin instance.
+     * Migrates the IP addresses of protected objects from an Anti-DDoS Origin instance.
+     *
+     * @remarks
+     * ## Before you begin
+     * Before you call this operation, make sure that you have purchased an Anti-DDoS Origin instance.
+     * If no instance is found when you call [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html), go to the [Anti-DDoS Origin 2.0 buy page](https://common-buy.aliyun.com/?commodityCode=ddos_originpre_public_cn) to purchase an instance.
      *
      * @param request - MoveIpRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2981,7 +3008,12 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Migrates protected IP addresses from an Anti-DDoS Origin instance.
+     * Migrates the IP addresses of protected objects from an Anti-DDoS Origin instance.
+     *
+     * @remarks
+     * ## Before you begin
+     * Before you call this operation, make sure that you have purchased an Anti-DDoS Origin instance.
+     * If no instance is found when you call [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html), go to the [Anti-DDoS Origin 2.0 buy page](https://common-buy.aliyun.com/?commodityCode=ddos_originpre_public_cn) to purchase an instance.
      *
      * @param request - MoveIpRequest
      *
@@ -3125,12 +3157,12 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Add tags to Anti-DDoS Origin instances.
+     * Attaches tags to specified Anti-DDoS Origin instances.
      *
      * @remarks
-     * You can call the TagResources operation to add tags to instances.
-     * ### Limit
-     * You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * This operation attaches tags to one or more Anti-DDoS Origin instances.
+     * ### QPS limits
+     * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
      *
      * @param request - TagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3185,12 +3217,12 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Add tags to Anti-DDoS Origin instances.
+     * Attaches tags to specified Anti-DDoS Origin instances.
      *
      * @remarks
-     * You can call the TagResources operation to add tags to instances.
-     * ### Limit
-     * You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+     * This operation attaches tags to one or more Anti-DDoS Origin instances.
+     * ### QPS limits
+     * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
      *
      * @param request - TagResourcesRequest
      *
@@ -3208,7 +3240,7 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Removes tags from Anti-DDoS Origin instances.
+     * Removes tags from specified resources (Anti-DDoS Origin instances). Before you call this operation, make sure that the target instance is in the normal state (the value of the Status field is not 3). You can still query the tags of released instances (Status=3) by calling ListTagResources, but you cannot modify the tags by calling UntagResources or TagResources. You can call DescribeInstanceList or DescribeDdosOriginInstanceBill to view the Status field and confirm the instance status.
      *
      * @param request - UntagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3267,7 +3299,7 @@ class Ddosbgp extends OpenApiClient
     }
 
     /**
-     * Removes tags from Anti-DDoS Origin instances.
+     * Removes tags from specified resources (Anti-DDoS Origin instances). Before you call this operation, make sure that the target instance is in the normal state (the value of the Status field is not 3). You can still query the tags of released instances (Status=3) by calling ListTagResources, but you cannot modify the tags by calling UntagResources or TagResources. You can call DescribeInstanceList or DescribeDdosOriginInstanceBill to view the Status field and confirm the instance status.
      *
      * @param request - UntagResourcesRequest
      *

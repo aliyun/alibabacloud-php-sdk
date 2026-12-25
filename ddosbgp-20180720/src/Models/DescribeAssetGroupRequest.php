@@ -14,6 +14,16 @@ class DescribeAssetGroupRequest extends Model
     public $name;
 
     /**
+     * @var int
+     */
+    public $pageNo;
+
+    /**
+     * @var int
+     */
+    public $pageSize;
+
+    /**
      * @var string
      */
     public $region;
@@ -29,6 +39,8 @@ class DescribeAssetGroupRequest extends Model
     public $type;
     protected $_name = [
         'name' => 'Name',
+        'pageNo' => 'PageNo',
+        'pageSize' => 'PageSize',
         'region' => 'Region',
         'regionId' => 'RegionId',
         'type' => 'Type',
@@ -44,6 +56,14 @@ class DescribeAssetGroupRequest extends Model
         $res = [];
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->pageNo) {
+            $res['PageNo'] = $this->pageNo;
+        }
+
+        if (null !== $this->pageSize) {
+            $res['PageSize'] = $this->pageSize;
         }
 
         if (null !== $this->region) {
@@ -71,6 +91,14 @@ class DescribeAssetGroupRequest extends Model
         $model = new self();
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['PageNo'])) {
+            $model->pageNo = $map['PageNo'];
+        }
+
+        if (isset($map['PageSize'])) {
+            $model->pageSize = $map['PageSize'];
         }
 
         if (isset($map['Region'])) {

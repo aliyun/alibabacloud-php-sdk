@@ -10,6 +10,11 @@ use AlibabaCloud\SDK\Ddosbgp\V20180720\Models\DescribeInstanceListResponseBody\i
 class instanceList extends Model
 {
     /**
+     * @var int
+     */
+    public $agenticSpec;
+
+    /**
      * @var autoProtectCondition
      */
     public $autoProtectCondition;
@@ -89,6 +94,7 @@ class instanceList extends Model
      */
     public $status;
     protected $_name = [
+        'agenticSpec' => 'AgenticSpec',
         'autoProtectCondition' => 'AutoProtectCondition',
         'autoRenewal' => 'AutoRenewal',
         'blackholdingCount' => 'BlackholdingCount',
@@ -118,6 +124,10 @@ class instanceList extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->agenticSpec) {
+            $res['AgenticSpec'] = $this->agenticSpec;
+        }
+
         if (null !== $this->autoProtectCondition) {
             $res['AutoProtectCondition'] = null !== $this->autoProtectCondition ? $this->autoProtectCondition->toArray($noStream) : $this->autoProtectCondition;
         }
@@ -193,6 +203,10 @@ class instanceList extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AgenticSpec'])) {
+            $model->agenticSpec = $map['AgenticSpec'];
+        }
+
         if (isset($map['AutoProtectCondition'])) {
             $model->autoProtectCondition = autoProtectCondition::fromMap($map['AutoProtectCondition']);
         }

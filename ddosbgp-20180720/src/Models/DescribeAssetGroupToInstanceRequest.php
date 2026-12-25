@@ -24,6 +24,16 @@ class DescribeAssetGroupToInstanceRequest extends Model
     public $name;
 
     /**
+     * @var int
+     */
+    public $pageNo;
+
+    /**
+     * @var int
+     */
+    public $pageSize;
+
+    /**
      * @var string
      */
     public $region;
@@ -41,6 +51,8 @@ class DescribeAssetGroupToInstanceRequest extends Model
         'instanceId' => 'InstanceId',
         'memberUid' => 'MemberUid',
         'name' => 'Name',
+        'pageNo' => 'PageNo',
+        'pageSize' => 'PageSize',
         'region' => 'Region',
         'regionId' => 'RegionId',
         'type' => 'Type',
@@ -64,6 +76,14 @@ class DescribeAssetGroupToInstanceRequest extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->pageNo) {
+            $res['PageNo'] = $this->pageNo;
+        }
+
+        if (null !== $this->pageSize) {
+            $res['PageSize'] = $this->pageSize;
         }
 
         if (null !== $this->region) {
@@ -99,6 +119,14 @@ class DescribeAssetGroupToInstanceRequest extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['PageNo'])) {
+            $model->pageNo = $map['PageNo'];
+        }
+
+        if (isset($map['PageSize'])) {
+            $model->pageSize = $map['PageSize'];
         }
 
         if (isset($map['Region'])) {
