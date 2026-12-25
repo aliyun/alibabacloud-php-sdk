@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Aidge\V20260428\Models\EcomVideoRecreationRequest;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Aidge\V20260428\Models\EcomVideoRecreationRequest\output\subtitles;
 
 class output extends Model
 {
@@ -22,14 +23,23 @@ class output extends Model
      * @var string
      */
     public $ratio;
+
+    /**
+     * @var subtitles
+     */
+    public $subtitles;
     protected $_name = [
         'duration' => 'Duration',
         'quality' => 'Quality',
         'ratio' => 'Ratio',
+        'subtitles' => 'Subtitles',
     ];
 
     public function validate()
     {
+        if (null !== $this->subtitles) {
+            $this->subtitles->validate();
+        }
         parent::validate();
     }
 
@@ -46,6 +56,10 @@ class output extends Model
 
         if (null !== $this->ratio) {
             $res['Ratio'] = $this->ratio;
+        }
+
+        if (null !== $this->subtitles) {
+            $res['Subtitles'] = null !== $this->subtitles ? $this->subtitles->toArray($noStream) : $this->subtitles;
         }
 
         return $res;
@@ -69,6 +83,10 @@ class output extends Model
 
         if (isset($map['Ratio'])) {
             $model->ratio = $map['Ratio'];
+        }
+
+        if (isset($map['Subtitles'])) {
+            $model->subtitles = subtitles::fromMap($map['Subtitles']);
         }
 
         return $model;

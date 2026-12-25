@@ -16,7 +16,17 @@ class MerchandisePlacementDetectionProRequest extends Model
     /**
      * @var string
      */
+    public $ragId;
+
+    /**
+     * @var string
+     */
     public $rule;
+
+    /**
+     * @var int
+     */
+    public $topK;
 
     /**
      * @var string
@@ -24,7 +34,9 @@ class MerchandisePlacementDetectionProRequest extends Model
     public $type;
     protected $_name = [
         'imageUrl' => 'ImageUrl',
+        'ragId' => 'RagId',
         'rule' => 'Rule',
+        'topK' => 'TopK',
         'type' => 'Type',
     ];
 
@@ -40,8 +52,16 @@ class MerchandisePlacementDetectionProRequest extends Model
             $res['ImageUrl'] = $this->imageUrl;
         }
 
+        if (null !== $this->ragId) {
+            $res['RagId'] = $this->ragId;
+        }
+
         if (null !== $this->rule) {
             $res['Rule'] = $this->rule;
+        }
+
+        if (null !== $this->topK) {
+            $res['TopK'] = $this->topK;
         }
 
         if (null !== $this->type) {
@@ -63,8 +83,16 @@ class MerchandisePlacementDetectionProRequest extends Model
             $model->imageUrl = $map['ImageUrl'];
         }
 
+        if (isset($map['RagId'])) {
+            $model->ragId = $map['RagId'];
+        }
+
         if (isset($map['Rule'])) {
             $model->rule = $map['Rule'];
+        }
+
+        if (isset($map['TopK'])) {
+            $model->topK = $map['TopK'];
         }
 
         if (isset($map['Type'])) {

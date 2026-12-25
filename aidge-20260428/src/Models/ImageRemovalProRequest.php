@@ -17,9 +17,21 @@ class ImageRemovalProRequest extends Model
      * @var string
      */
     public $imageUrl;
+
+    /**
+     * @var string
+     */
+    public $mode;
+
+    /**
+     * @var string
+     */
+    public $prompt;
     protected $_name = [
         'async' => 'Async',
         'imageUrl' => 'ImageUrl',
+        'mode' => 'Mode',
+        'prompt' => 'Prompt',
     ];
 
     public function validate()
@@ -36,6 +48,14 @@ class ImageRemovalProRequest extends Model
 
         if (null !== $this->imageUrl) {
             $res['ImageUrl'] = $this->imageUrl;
+        }
+
+        if (null !== $this->mode) {
+            $res['Mode'] = $this->mode;
+        }
+
+        if (null !== $this->prompt) {
+            $res['Prompt'] = $this->prompt;
         }
 
         return $res;
@@ -55,6 +75,14 @@ class ImageRemovalProRequest extends Model
 
         if (isset($map['ImageUrl'])) {
             $model->imageUrl = $map['ImageUrl'];
+        }
+
+        if (isset($map['Mode'])) {
+            $model->mode = $map['Mode'];
+        }
+
+        if (isset($map['Prompt'])) {
+            $model->prompt = $map['Prompt'];
         }
 
         return $model;

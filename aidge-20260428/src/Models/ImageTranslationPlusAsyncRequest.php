@@ -16,6 +16,11 @@ class ImageTranslationPlusAsyncRequest extends Model
     /**
      * @var string
      */
+    public $domainHint;
+
+    /**
+     * @var string
+     */
     public $glossary;
 
     /**
@@ -49,6 +54,7 @@ class ImageTranslationPlusAsyncRequest extends Model
     public $useImageEditor;
     protected $_name = [
         'bizId' => 'BizId',
+        'domainHint' => 'DomainHint',
         'glossary' => 'Glossary',
         'imageUrl' => 'ImageUrl',
         'includingProductArea' => 'IncludingProductArea',
@@ -68,6 +74,10 @@ class ImageTranslationPlusAsyncRequest extends Model
         $res = [];
         if (null !== $this->bizId) {
             $res['BizId'] = $this->bizId;
+        }
+
+        if (null !== $this->domainHint) {
+            $res['DomainHint'] = $this->domainHint;
         }
 
         if (null !== $this->glossary) {
@@ -111,6 +121,10 @@ class ImageTranslationPlusAsyncRequest extends Model
         $model = new self();
         if (isset($map['BizId'])) {
             $model->bizId = $map['BizId'];
+        }
+
+        if (isset($map['DomainHint'])) {
+            $model->domainHint = $map['DomainHint'];
         }
 
         if (isset($map['Glossary'])) {

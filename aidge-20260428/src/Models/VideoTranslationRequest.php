@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class VideoTranslationRequest extends Model
 {
     /**
+     * @var string
+     */
+    public $bizCode;
+
+    /**
      * @var string[]
      */
     public $capabilities;
@@ -16,7 +21,17 @@ class VideoTranslationRequest extends Model
     /**
      * @var bool
      */
+    public $enableLipSync;
+
+    /**
+     * @var bool
+     */
     public $enableQualityCheck;
+
+    /**
+     * @var bool
+     */
+    public $enhanceSpeechClarity;
 
     /**
      * @var bool
@@ -48,8 +63,11 @@ class VideoTranslationRequest extends Model
      */
     public $videoUrl;
     protected $_name = [
+        'bizCode' => 'BizCode',
         'capabilities' => 'Capabilities',
+        'enableLipSync' => 'EnableLipSync',
         'enableQualityCheck' => 'EnableQualityCheck',
+        'enhanceSpeechClarity' => 'EnhanceSpeechClarity',
         'eraseOnly' => 'EraseOnly',
         'removeLogo' => 'RemoveLogo',
         'sourceLanguage' => 'SourceLanguage',
@@ -69,6 +87,10 @@ class VideoTranslationRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->bizCode) {
+            $res['BizCode'] = $this->bizCode;
+        }
+
         if (null !== $this->capabilities) {
             if (\is_array($this->capabilities)) {
                 $res['Capabilities'] = [];
@@ -80,8 +102,16 @@ class VideoTranslationRequest extends Model
             }
         }
 
+        if (null !== $this->enableLipSync) {
+            $res['EnableLipSync'] = $this->enableLipSync;
+        }
+
         if (null !== $this->enableQualityCheck) {
             $res['EnableQualityCheck'] = $this->enableQualityCheck;
+        }
+
+        if (null !== $this->enhanceSpeechClarity) {
+            $res['EnhanceSpeechClarity'] = $this->enhanceSpeechClarity;
         }
 
         if (null !== $this->eraseOnly) {
@@ -119,6 +149,10 @@ class VideoTranslationRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['BizCode'])) {
+            $model->bizCode = $map['BizCode'];
+        }
+
         if (isset($map['Capabilities'])) {
             if (!empty($map['Capabilities'])) {
                 $model->capabilities = [];
@@ -130,8 +164,16 @@ class VideoTranslationRequest extends Model
             }
         }
 
+        if (isset($map['EnableLipSync'])) {
+            $model->enableLipSync = $map['EnableLipSync'];
+        }
+
         if (isset($map['EnableQualityCheck'])) {
             $model->enableQualityCheck = $map['EnableQualityCheck'];
+        }
+
+        if (isset($map['EnhanceSpeechClarity'])) {
+            $model->enhanceSpeechClarity = $map['EnhanceSpeechClarity'];
         }
 
         if (isset($map['EraseOnly'])) {

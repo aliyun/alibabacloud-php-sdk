@@ -11,6 +11,11 @@ class ImageTranslationPlusRequest extends Model
     /**
      * @var string
      */
+    public $domainHint;
+
+    /**
+     * @var string
+     */
     public $glossary;
 
     /**
@@ -43,6 +48,7 @@ class ImageTranslationPlusRequest extends Model
      */
     public $useImageEditor;
     protected $_name = [
+        'domainHint' => 'DomainHint',
         'glossary' => 'Glossary',
         'imageUrl' => 'ImageUrl',
         'includingProductArea' => 'IncludingProductArea',
@@ -60,6 +66,10 @@ class ImageTranslationPlusRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->domainHint) {
+            $res['DomainHint'] = $this->domainHint;
+        }
+
         if (null !== $this->glossary) {
             $res['Glossary'] = $this->glossary;
         }
@@ -99,6 +109,10 @@ class ImageTranslationPlusRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DomainHint'])) {
+            $model->domainHint = $map['DomainHint'];
+        }
+
         if (isset($map['Glossary'])) {
             $model->glossary = $map['Glossary'];
         }

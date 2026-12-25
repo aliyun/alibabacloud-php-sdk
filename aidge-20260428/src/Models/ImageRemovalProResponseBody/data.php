@@ -19,7 +19,7 @@ class data extends Model
     public $taskId;
 
     /**
-     * @var int[]
+     * @var mixed[]
      */
     public $usageMap;
     protected $_name = [

@@ -11,12 +11,27 @@ class VideoTranslationShrinkRequest extends Model
     /**
      * @var string
      */
+    public $bizCode;
+
+    /**
+     * @var string
+     */
     public $capabilitiesShrink;
 
     /**
      * @var bool
      */
+    public $enableLipSync;
+
+    /**
+     * @var bool
+     */
     public $enableQualityCheck;
+
+    /**
+     * @var bool
+     */
+    public $enhanceSpeechClarity;
 
     /**
      * @var bool
@@ -48,8 +63,11 @@ class VideoTranslationShrinkRequest extends Model
      */
     public $videoUrl;
     protected $_name = [
+        'bizCode' => 'BizCode',
         'capabilitiesShrink' => 'Capabilities',
+        'enableLipSync' => 'EnableLipSync',
         'enableQualityCheck' => 'EnableQualityCheck',
+        'enhanceSpeechClarity' => 'EnhanceSpeechClarity',
         'eraseOnly' => 'EraseOnly',
         'removeLogo' => 'RemoveLogo',
         'sourceLanguage' => 'SourceLanguage',
@@ -66,12 +84,24 @@ class VideoTranslationShrinkRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->bizCode) {
+            $res['BizCode'] = $this->bizCode;
+        }
+
         if (null !== $this->capabilitiesShrink) {
             $res['Capabilities'] = $this->capabilitiesShrink;
         }
 
+        if (null !== $this->enableLipSync) {
+            $res['EnableLipSync'] = $this->enableLipSync;
+        }
+
         if (null !== $this->enableQualityCheck) {
             $res['EnableQualityCheck'] = $this->enableQualityCheck;
+        }
+
+        if (null !== $this->enhanceSpeechClarity) {
+            $res['EnhanceSpeechClarity'] = $this->enhanceSpeechClarity;
         }
 
         if (null !== $this->eraseOnly) {
@@ -109,12 +139,24 @@ class VideoTranslationShrinkRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['BizCode'])) {
+            $model->bizCode = $map['BizCode'];
+        }
+
         if (isset($map['Capabilities'])) {
             $model->capabilitiesShrink = $map['Capabilities'];
         }
 
+        if (isset($map['EnableLipSync'])) {
+            $model->enableLipSync = $map['EnableLipSync'];
+        }
+
         if (isset($map['EnableQualityCheck'])) {
             $model->enableQualityCheck = $map['EnableQualityCheck'];
+        }
+
+        if (isset($map['EnhanceSpeechClarity'])) {
+            $model->enhanceSpeechClarity = $map['EnhanceSpeechClarity'];
         }
 
         if (isset($map['EraseOnly'])) {

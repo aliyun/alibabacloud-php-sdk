@@ -41,6 +41,11 @@ class AiTryOnRequest extends Model
     /**
      * @var string
      */
+    public $quality;
+
+    /**
+     * @var string
+     */
     public $ratio;
 
     /**
@@ -59,6 +64,7 @@ class AiTryOnRequest extends Model
         'modelImageUrl' => 'ModelImageUrl',
         'modelTemplateUrl' => 'ModelTemplateUrl',
         'poseTemplateUrl' => 'PoseTemplateUrl',
+        'quality' => 'Quality',
         'ratio' => 'Ratio',
         'resolution' => 'Resolution',
         'tryonType' => 'TryonType',
@@ -94,6 +100,10 @@ class AiTryOnRequest extends Model
 
         if (null !== $this->poseTemplateUrl) {
             $res['PoseTemplateUrl'] = $this->poseTemplateUrl;
+        }
+
+        if (null !== $this->quality) {
+            $res['Quality'] = $this->quality;
         }
 
         if (null !== $this->ratio) {
@@ -141,6 +151,10 @@ class AiTryOnRequest extends Model
 
         if (isset($map['PoseTemplateUrl'])) {
             $model->poseTemplateUrl = $map['PoseTemplateUrl'];
+        }
+
+        if (isset($map['Quality'])) {
+            $model->quality = $map['Quality'];
         }
 
         if (isset($map['Ratio'])) {
