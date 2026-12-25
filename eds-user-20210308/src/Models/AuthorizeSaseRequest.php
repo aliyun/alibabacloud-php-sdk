@@ -8,7 +8,12 @@ use AlibabaCloud\Dara\Model;
 
 class AuthorizeSaseRequest extends Model
 {
+    /**
+     * @var string
+     */
+    public $businessChannel;
     protected $_name = [
+        'businessChannel' => 'BusinessChannel',
     ];
 
     public function validate()
@@ -18,7 +23,12 @@ class AuthorizeSaseRequest extends Model
 
     public function toArray($noStream = false)
     {
-        return [];
+        $res = [];
+        if (null !== $this->businessChannel) {
+            $res['BusinessChannel'] = $this->businessChannel;
+        }
+
+        return $res;
     }
 
     public function toMap($noStream = false)
@@ -28,6 +38,11 @@ class AuthorizeSaseRequest extends Model
 
     public static function fromMap($map = [])
     {
-        return new self();
+        $model = new self();
+        if (isset($map['BusinessChannel'])) {
+            $model->businessChannel = $map['BusinessChannel'];
+        }
+
+        return $model;
     }
 }

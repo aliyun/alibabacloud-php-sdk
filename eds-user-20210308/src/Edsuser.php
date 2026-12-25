@@ -300,7 +300,14 @@ class Edsuser extends OpenApiClient
     public function authorizeSaseWithOptions($request, $runtime)
     {
         $request->validate();
-        $req = new OpenApiRequest([]);
+        $query = [];
+        if (null !== $request->businessChannel) {
+            @$query['BusinessChannel'] = $request->businessChannel;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
         $params = new Params([
             'action' => 'AuthorizeSase',
             'version' => '2021-03-08',
