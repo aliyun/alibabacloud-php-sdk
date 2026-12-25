@@ -186,6 +186,8 @@ use AlibabaCloud\SDK\CS\V20151215\Models\ListOperationPlansForRegionRequest;
 use AlibabaCloud\SDK\CS\V20151215\Models\ListOperationPlansForRegionResponse;
 use AlibabaCloud\SDK\CS\V20151215\Models\ListOperationPlansRequest;
 use AlibabaCloud\SDK\CS\V20151215\Models\ListOperationPlansResponse;
+use AlibabaCloud\SDK\CS\V20151215\Models\ListSessionsRequest;
+use AlibabaCloud\SDK\CS\V20151215\Models\ListSessionsResponse;
 use AlibabaCloud\SDK\CS\V20151215\Models\ListTagResourcesRequest;
 use AlibabaCloud\SDK\CS\V20151215\Models\ListTagResourcesResponse;
 use AlibabaCloud\SDK\CS\V20151215\Models\ListTagResourcesShrinkRequest;
@@ -352,7 +354,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.
+     * Adds existing ECS instances to an ACK cluster as worker nodes or re-adds removed worker node instances to a node pool.
      *
      * @remarks
      * Before calling this operation, read [Limits](https://help.aliyun.com/document_detail/86919.html) to ensure that the ECS instances to be added meet the requirements.
@@ -453,7 +455,7 @@ class CS extends OpenApiClient
 
     // Deprecated
     /**
-     * Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.
+     * Adds existing ECS instances to an ACK cluster as worker nodes or re-adds removed worker node instances to a node pool.
      *
      * @remarks
      * Before calling this operation, read [Limits](https://help.aliyun.com/document_detail/86919.html) to ensure that the ECS instances to be added meet the requirements.
@@ -478,7 +480,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Adds existing ECS instances to a node pool in an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.
+     * Attaches existing ECS instances to a node pool. You can call this operation to add existing ECS instances to an ACK cluster as worker nodes or re-add removed worker nodes to a node pool.
      *
      * @param request - AttachInstancesToNodePoolRequest
      * @param headers - map
@@ -538,7 +540,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Adds existing ECS instances to a node pool in an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.
+     * Attaches existing ECS instances to a node pool. You can call this operation to add existing ECS instances to an ACK cluster as worker nodes or re-add removed worker nodes to a node pool.
      *
      * @param request - AttachInstancesToNodePoolRequest
      *
@@ -1048,7 +1050,7 @@ class CS extends OpenApiClient
      * Creates a self-healing rule.
      *
      * @remarks
-     * >Notice: This API is not yet available. Stay tuned.
+     * >Notice: This API is not yet available. Stay tuned.</notice>
      *
      * @param request - CreateAutoRepairPolicyRequest
      * @param headers - map
@@ -1106,7 +1108,7 @@ class CS extends OpenApiClient
      * Creates a self-healing rule.
      *
      * @remarks
-     * >Notice: This API is not yet available. Stay tuned.
+     * >Notice: This API is not yet available. Stay tuned.</notice>
      *
      * @param request - CreateAutoRepairPolicyRequest
      *
@@ -2661,6 +2663,9 @@ class CS extends OpenApiClient
     /**
      * Deletes an unused node pool. When a node pool is deleted, all pods on its nodes are deleted, which may trigger rescheduling. If rescheduling fails, your services may be affected. Ensure that the cluster has sufficient resources for rescheduling.
      *
+     * @remarks
+     * 前置条件：集群需处于 running 状态（可通过 DescribeClustersV1 查询集群 state）；集群处于 initial、unavailable、failed 等非 running 状态时调用会返回 InvalidClusterStatus.Forbidden(400)。
+     *
      * @param request - DeleteClusterNodepoolRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2704,6 +2709,9 @@ class CS extends OpenApiClient
 
     /**
      * Deletes an unused node pool. When a node pool is deleted, all pods on its nodes are deleted, which may trigger rescheduling. If rescheduling fails, your services may be affected. Ensure that the cluster has sufficient resources for rescheduling.
+     *
+     * @remarks
+     * 前置条件：集群需处于 running 状态（可通过 DescribeClustersV1 查询集群 state）；集群处于 initial、unavailable、failed 等非 running 状态时调用会返回 InvalidClusterStatus.Forbidden(400)。
      *
      * @param request - DeleteClusterNodepoolRequest
      *
@@ -2873,6 +2881,9 @@ class CS extends OpenApiClient
     /**
      * Uninstalls a node component.
      *
+     * @remarks
+     * 前置条件：目标组件实例需处于 active 状态（可通过 ListNodePoolComponentInstances 查询当前状态）；处于 installing、upgrading 等中间状态时需等待状态变更为 active 后再卸载，否则返回 InvalidNodePoolStatus.Forbidden。
+     *
      * @param tmpReq - DeleteNodePoolComponentInstanceRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2939,6 +2950,9 @@ class CS extends OpenApiClient
 
     /**
      * Uninstalls a node component.
+     *
+     * @remarks
+     * 前置条件：目标组件实例需处于 active 状态（可通过 ListNodePoolComponentInstances 查询当前状态）；处于 installing、upgrading 等中间状态时需等待状态变更为 active 后再卸载，否则返回 InvalidNodePoolStatus.Forbidden。
      *
      * @param request - DeleteNodePoolComponentInstanceRequest
      *
@@ -3616,7 +3630,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the upgrade status of components by name.
+     * Queries the upgrade status of a component by name.
      *
      * @deprecated OpenAPI DescribeClusterAddonsUpgradeStatus is deprecated
      *
@@ -3668,7 +3682,7 @@ class CS extends OpenApiClient
 
     // Deprecated
     /**
-     * Queries the upgrade status of components by name.
+     * Queries the upgrade status of a component by name.
      *
      * @deprecated OpenAPI DescribeClusterAddonsUpgradeStatus is deprecated
      *
@@ -3690,7 +3704,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the details of all installed components in a cluster based on the cluster ID.
+     * Queries the details of all components installed in a cluster based on the cluster ID.
      *
      * @deprecated OpenAPI DescribeClusterAddonsVersion is deprecated
      *
@@ -3727,7 +3741,7 @@ class CS extends OpenApiClient
 
     // Deprecated
     /**
-     * Queries the details of all installed components in a cluster based on the cluster ID.
+     * Queries the details of all components installed in a cluster based on the cluster ID.
      *
      * @deprecated OpenAPI DescribeClusterAddonsVersion is deprecated
      *
@@ -3746,7 +3760,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the script for adding existing nodes to a cluster node pool. If you need to add existing ECS instances to an ACK cluster as worker nodes or re-add removed worker nodes to a node pool, you can manually add the existing nodes to a node pool. You can call this operation to obtain the script for adding existing nodes.
+     * Generates a script to add existing ECS instances to an ACK cluster as worker nodes or rejoin removed worker nodes to a node pool. You can call the DescribeClusterAttachScripts operation to obtain the script for adding existing nodes.
      *
      * @param request - DescribeClusterAttachScriptsRequest
      * @param headers - map
@@ -3821,7 +3835,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the script for adding existing nodes to a cluster node pool. If you need to add existing ECS instances to an ACK cluster as worker nodes or re-add removed worker nodes to a node pool, you can manually add the existing nodes to a node pool. You can call this operation to obtain the script for adding existing nodes.
+     * Generates a script to add existing ECS instances to an ACK cluster as worker nodes or rejoin removed worker nodes to a node pool. You can call the DescribeClusterAttachScripts operation to obtain the script for adding existing nodes.
      *
      * @param request - DescribeClusterAttachScriptsRequest
      *
@@ -4022,7 +4036,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * クラスター内の指定されたノードプールの構成を照会します。
+     * Queries the configuration of a specified node pool in a cluster by node pool ID.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4057,7 +4071,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * クラスター内の指定されたノードプールの構成を照会します。
+     * Queries the configuration of a specified node pool in a cluster by node pool ID.
      *
      * @returns DescribeClusterNodePoolDetailResponse
      *
@@ -4078,12 +4092,12 @@ class CS extends OpenApiClient
      * Queries all node pools in a cluster.
      *
      * @remarks
-     * - When removing nodes, perform standard operations through this API or the [Container Service console](https://cs.console.aliyun.com). Do not manually remove nodes by running the `kubectl delete node` command.
-     * - Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.
-     * - If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.
-     * - Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.
-     * - When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.
-     * - Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.
+     * - When removing a node, perform standard operations through this API or the [Container Service console](https://cs.console.aliyun.com). Do not manually remove nodes by running the `kubectl delete node` command.
+     * - Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.
+     * - If a desired number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the node count at the desired value.
+     * - Removing a node involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.
+     * - When a node is removed, ACK drains the node. Ensure that other nodes in the cluster have sufficient resources to prevent scheduling failures for application pods.
+     * - Check the node affinity rules and scheduling policies of the pods on the node to be removed to ensure that the pods can be scheduled to other nodes after the node is removed.
      *
      * @param request - DescribeClusterNodePoolsRequest
      * @param headers - map
@@ -4129,12 +4143,12 @@ class CS extends OpenApiClient
      * Queries all node pools in a cluster.
      *
      * @remarks
-     * - When removing nodes, perform standard operations through this API or the [Container Service console](https://cs.console.aliyun.com). Do not manually remove nodes by running the `kubectl delete node` command.
-     * - Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.
-     * - If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.
-     * - Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.
-     * - When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.
-     * - Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.
+     * - When removing a node, perform standard operations through this API or the [Container Service console](https://cs.console.aliyun.com). Do not manually remove nodes by running the `kubectl delete node` command.
+     * - Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.
+     * - If a desired number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the node count at the desired value.
+     * - Removing a node involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.
+     * - When a node is removed, ACK drains the node. Ensure that other nodes in the cluster have sufficient resources to prevent scheduling failures for application pods.
+     * - Check the node affinity rules and scheduling policies of the pods on the node to be removed to ensure that the pods can be scheduled to other nodes after the node is removed.
      *
      * @param request - DescribeClusterNodePoolsRequest
      *
@@ -4245,7 +4259,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the associated resources of a specified cluster. When you use Container Service for Kubernetes (ACK), you also use resources of other associated Alibaba Cloud services. You can call this operation to query the associated resources of a specified cluster, such as VPCs and SLB instances. To query node pools or nodes, call the DescribeClusterNodePools or DescribeClusterNodes operation.
+     * Queries the associated resources of a specified cluster. When you use Container Service for Kubernetes (ACK), you also use resources of other associated Alibaba Cloud services. You can call the DescribeClusterResources operation to query the associated resources of a specified cluster, such as VPCs and SLB instances. To query node pools or nodes, call the DescribeClusterNodePools or DescribeClusterNodes operation.
      *
      * @param request - DescribeClusterResourcesRequest
      * @param headers - map
@@ -4288,7 +4302,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the associated resources of a specified cluster. When you use Container Service for Kubernetes (ACK), you also use resources of other associated Alibaba Cloud services. You can call this operation to query the associated resources of a specified cluster, such as VPCs and SLB instances. To query node pools or nodes, call the DescribeClusterNodePools or DescribeClusterNodes operation.
+     * Queries the associated resources of a specified cluster. When you use Container Service for Kubernetes (ACK), you also use resources of other associated Alibaba Cloud services. You can call the DescribeClusterResources operation to query the associated resources of a specified cluster, such as VPCs and SLB instances. To query node pools or nodes, call the DescribeClusterNodePools or DescribeClusterNodes operation.
      *
      * @param request - DescribeClusterResourcesRequest
      *
@@ -4308,7 +4322,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries a list of tasks in a cluster.
+     * Queries the tasks in a cluster.
      *
      * @param request - DescribeClusterTasksRequest
      * @param headers - map
@@ -4363,7 +4377,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries a list of tasks in a cluster.
+     * Queries the tasks in a cluster.
      *
      * @param request - DescribeClusterTasksRequest
      *
@@ -4655,7 +4669,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries all clusters in a specified region.
+     * Queries a list of all clusters in a specified region.
      *
      * @param request - DescribeClustersForRegionRequest
      * @param headers - map
@@ -4722,7 +4736,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries all clusters in a specified region.
+     * Queries a list of all clusters in a specified region.
      *
      * @param request - DescribeClustersForRegionRequest
      *
@@ -4742,7 +4756,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Invokes the DescribeClustersV1 operation to query a list of conditional ACK clusters, such as those with a specified cluster type and cluster specifications, under the current account.
+     * Invokes the DescribeClustersV1 operation to query a list of ACK clusters that match conditional criteria, such as cluster type and cluster specifications, under the current account.
      *
      * @param request - DescribeClustersV1Request
      * @param headers - map
@@ -4812,7 +4826,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Invokes the DescribeClustersV1 operation to query a list of conditional ACK clusters, such as those with a specified cluster type and cluster specifications, under the current account.
+     * Invokes the DescribeClustersV1 operation to query a list of ACK clusters that match conditional criteria, such as cluster type and cluster specifications, under the current account.
      *
      * @param request - DescribeClustersV1Request
      *
@@ -5069,7 +5083,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the details of Kubernetes versions, including version information, release and expiration dates, compatible operating systems, and used runtimes.
+     * Queries the details of Kubernetes versions, including version information, release dates, expiration dates, compatible operating systems, and supported runtimes.
      *
      * @param request - DescribeKubernetesVersionMetadataRequest
      * @param headers - map
@@ -5139,7 +5153,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the details of Kubernetes versions, including version information, release and expiration dates, compatible operating systems, and used runtimes.
+     * Queries the details of Kubernetes versions, including version information, release dates, expiration dates, compatible operating systems, and supported runtimes.
      *
      * @param request - DescribeKubernetesVersionMetadataRequest
      *
@@ -5223,7 +5237,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the list of policy governance rule libraries for container security policies in ACK clusters. These policies provide various built-in rule libraries, including Compliance, Infra, K8s-general, and PSP, to ensure secure container operations in production environments.
+     * Provides a comprehensive set of built-in rule libraries for container security policies in ACK clusters, including Compliance, Infra, K8s-general, and PSP, to ensure the secure operation of containers in production environments. You can call the DescribePolicies operation to query the list of policy governance rule libraries.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5256,7 +5270,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the list of policy governance rule libraries for container security policies in ACK clusters. These policies provide various built-in rule libraries, including Compliance, Infra, K8s-general, and PSP, to ensure secure container operations in production environments.
+     * Provides a comprehensive set of built-in rule libraries for container security policies in ACK clusters, including Compliance, Infra, K8s-general, and PSP, to ensure the secure operation of containers in production environments. You can call the DescribePolicies operation to query the list of policy governance rule libraries.
      *
      * @returns DescribePoliciesResponse
      *
@@ -5324,6 +5338,9 @@ class CS extends OpenApiClient
     /**
      * Queries the details of policy governance in a specified ACK cluster. Container security policies for ACK clusters provide a rich built-in rule library, including Compliance, Infra, K8s-general, and PSP, to ensure the secure operation of containers in production environments. You can call this operation to obtain information such as the counts of enabled policies at different severity levels, policy governance audit logs, and interception and alerting status.
      *
+     * @remarks
+     * 前置条件：集群需已安装 gatekeeper 与 policy-template-controller 组件（或托管版 managed-gatekeeper 与 managed-policy-template-controller），否则返回 InvalidOperation.NotInstallRequiredAddon(400)。如需审计相关统计，可另安装日志组件 logtail-ds 或 loongcollector。上述组件可通过 InstallClusterAddons 安装。
+     *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -5358,6 +5375,9 @@ class CS extends OpenApiClient
     /**
      * Queries the details of policy governance in a specified ACK cluster. Container security policies for ACK clusters provide a rich built-in rule library, including Compliance, Infra, K8s-general, and PSP, to ensure the secure operation of containers in production environments. You can call this operation to obtain information such as the counts of enabled policies at different severity levels, policy governance audit logs, and interception and alerting status.
      *
+     * @remarks
+     * 前置条件：集群需已安装 gatekeeper 与 policy-template-controller 组件（或托管版 managed-gatekeeper 与 managed-policy-template-controller），否则返回 InvalidOperation.NotInstallRequiredAddon(400)。如需审计相关统计，可另安装日志组件 logtail-ds 或 loongcollector。上述组件可通过 InstallClusterAddons 安装。
+     *
      * @returns DescribePolicyGovernanceInClusterResponse
      *
      * @param string $clusterId
@@ -5373,7 +5393,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the details of specified policy rule instances in an ACK cluster, such as the policy description and governance level. You can select a security policy type, configure related enforcement actions and scopes, and create and deploy a policy instance in the cluster.
+     * Queries the details of specified policy rule instances in a cluster, such as policy descriptions and governance levels. In an ACK cluster, you can select a security policy type, configure related enforcement actions and scopes, and create and deploy a policy instance.
      *
      * @param request - DescribePolicyInstancesRequest
      * @param headers - map
@@ -5420,7 +5440,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the details of specified policy rule instances in an ACK cluster, such as the policy description and governance level. You can select a security policy type, configure related enforcement actions and scopes, and create and deploy a policy instance in the cluster.
+     * Queries the details of specified policy rule instances in a cluster, such as policy descriptions and governance levels. In an ACK cluster, you can select a security policy type, configure related enforcement actions and scopes, and create and deploy a policy instance.
      *
      * @param request - DescribePolicyInstancesRequest
      *
@@ -5491,7 +5511,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries a list of regions.
+     * Queries regions.
      *
      * @param request - DescribeRegionsRequest
      * @param headers - map
@@ -5541,7 +5561,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries a list of regions.
+     * Queries regions.
      *
      * @param request - DescribeRegionsRequest
      *
@@ -6072,7 +6092,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the quotas for ACK clusters, node pools, and nodes. To increase a quota, go to Quota Center.
+     * Queries the quotas for ACK clusters, node pools, and nodes. To increase a quota, go to Quota Center to submit an application.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6105,7 +6125,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the quotas for ACK clusters, node pools, and nodes. To increase a quota, go to Quota Center.
+     * Queries the quotas for ACK clusters, node pools, and nodes. To increase a quota, go to Quota Center to submit an application.
      *
      * @returns DescribeUserQuotaResponse
      *
@@ -6311,7 +6331,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the details of a specific check task based on the cluster ID and check task ID. The intelligent O&M platform for containers provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade checks, cluster migration checks, component installation checks, component upgrade checks, and node pool checks. The response includes information such as the check status, specific check items, and the creation and completion time of the check.
+     * Queries the details of a specific check task for a Kubernetes cluster. The intelligent O&M platform for containers provides comprehensive cluster check capabilities, including cluster upgrade, cluster migration, component installation, component upgrade, and node pool checks. You can call this operation to retrieve information such as the check status, specific check items, and the creation and completion times of the check based on the cluster ID and check task ID.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6346,7 +6366,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the details of a specific check task based on the cluster ID and check task ID. The intelligent O&M platform for containers provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade checks, cluster migration checks, component installation checks, component upgrade checks, and node pool checks. The response includes information such as the check status, specific check items, and the creation and completion time of the check.
+     * Queries the details of a specific check task for a Kubernetes cluster. The intelligent O&M platform for containers provides comprehensive cluster check capabilities, including cluster upgrade, cluster migration, component installation, component upgrade, and node pool checks. You can call this operation to retrieve information such as the check status, specific check items, and the creation and completion times of the check based on the cluster ID and check task ID.
      *
      * @returns GetClusterCheckResponse
      *
@@ -6899,7 +6919,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * To enhance Kubernetes capabilities, ACK clusters support various components, such as managed core components, and application, logging and monitoring, networking, storage, and security components. You can call the InstallClusterAddons operation to install components by specifying the component name and version.
+     * Installs components in an ACK cluster to enhance Kubernetes capabilities. ACK clusters support various components, such as managed core components, and application, logging and monitoring, networking, storage, and security components. You can call the InstallClusterAddons operation to install components by specifying the component names and versions.
      *
      * @param request - InstallClusterAddonsRequest
      * @param headers - map
@@ -6937,7 +6957,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * To enhance Kubernetes capabilities, ACK clusters support various components, such as managed core components, and application, logging and monitoring, networking, storage, and security components. You can call the InstallClusterAddons operation to install components by specifying the component name and version.
+     * Installs components in an ACK cluster to enhance Kubernetes capabilities. ACK clusters support various components, such as managed core components, and application, logging and monitoring, networking, storage, and security components. You can call the InstallClusterAddons operation to install components by specifying the component names and versions.
      *
      * @param request - InstallClusterAddonsRequest
      *
@@ -7035,10 +7055,10 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Initiates an intelligent assistant session run over the AG-UI protocol.
+     * Initiates an agent session run over the AG-UI protocol.
      *
      * @remarks
-     * The standalone native AG-UI API that returns a text/event-stream upon successful stream establishment.
+     * The standalone native AG-UI endpoint that returns text/event-stream after a stream is successfully established.
      *
      * @param request - InvokeAgentRequest
      * @param headers - map
@@ -7125,10 +7145,10 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Initiates an intelligent assistant session run over the AG-UI protocol.
+     * Initiates an agent session run over the AG-UI protocol.
      *
      * @remarks
-     * The standalone native AG-UI API that returns a text/event-stream upon successful stream establishment.
+     * The standalone native AG-UI endpoint that returns text/event-stream after a stream is successfully established.
      *
      * @param request - InvokeAgentRequest
      * @param headers - map
@@ -7202,10 +7222,10 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Initiates an intelligent assistant session run over the AG-UI protocol.
+     * Initiates an agent session run over the AG-UI protocol.
      *
      * @remarks
-     * The standalone native AG-UI API that returns a text/event-stream upon successful stream establishment.
+     * The standalone native AG-UI endpoint that returns text/event-stream after a stream is successfully established.
      *
      * @param request - InvokeAgentRequest
      *
@@ -7768,7 +7788,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the list of node component instances.
+     * Queries a list of node component instances.
      *
      * @param request - ListNodePoolComponentInstancesRequest
      * @param headers - map
@@ -7816,7 +7836,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the list of node component instances.
+     * Queries a list of node component instances.
      *
      * @param request - ListNodePoolComponentInstancesRequest
      *
@@ -7837,7 +7857,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the installable node components for a node pool.
+     * Queries the node components that can be installed in a node pool.
      *
      * @param tmpReq - ListNodePoolComponentsRequest
      * @param headers - map
@@ -7910,7 +7930,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the installable node components for a node pool.
+     * Queries the node components that can be installed in a node pool.
      *
      * @param request - ListNodePoolComponentsRequest
      *
@@ -8066,7 +8086,76 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the tag list of clusters. You can add tag key-value pairs to clusters so that developers and O&M engineers can classify and manage clusters more flexibly. This better supports requirements such as monitoring, cost analysis, and tenant isolation. You can call the ListTagResources operation to obtain the list of resource tags and query tag details, such as key-value pairs and associated clusters.
+     * Retrieves all sessions.
+     *
+     * @param request - ListSessionsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSessionsResponse
+     *
+     * @param ListSessionsRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return ListSessionsResponse
+     */
+    public function listSessionsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->filters) {
+            @$query['filters'] = $request->filters;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['max_results'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['next_token'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSessions',
+            'version' => '2015-12-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/intelligence/sessions',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSessionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves all sessions.
+     *
+     * @param request - ListSessionsRequest
+     *
+     * @returns ListSessionsResponse
+     *
+     * @param ListSessionsRequest $request
+     *
+     * @return ListSessionsResponse
+     */
+    public function listSessions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listSessionsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the tags of clusters. You can add tag key-value pairs to clusters to help developers and O&M engineers classify and manage clusters more flexibly, and better support requirements such as monitoring, cost analysis, and tenant isolation. You can call the ListTagResources operation to obtain the list of resource tags and query tag details, such as key-value pairs and associated clusters.
      *
      * @param tmpReq - ListTagResourcesRequest
      * @param headers - map
@@ -8134,7 +8223,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Queries the tag list of clusters. You can add tag key-value pairs to clusters so that developers and O&M engineers can classify and manage clusters more flexibly. This better supports requirements such as monitoring, cost analysis, and tenant isolation. You can call the ListTagResources operation to obtain the list of resource tags and query tag details, such as key-value pairs and associated clusters.
+     * Queries the tags of clusters. You can add tag key-value pairs to clusters to help developers and O&M engineers classify and manage clusters more flexibly, and better support requirements such as monitoring, cost analysis, and tenant isolation. You can call the ListTagResources operation to obtain the list of resource tags and query tag details, such as key-value pairs and associated clusters.
      *
      * @param request - ListTagResourcesRequest
      *
@@ -8302,7 +8391,7 @@ class CS extends OpenApiClient
      * Modifies a self-healing rule.
      *
      * @remarks
-     * >Notice: This API is not yet available. Stay tuned.
+     * >Notice: This API is not yet available. Stay tuned.</notice>
      *
      * @param request - ModifyAutoRepairPolicyRequest
      * @param headers - map
@@ -8353,7 +8442,7 @@ class CS extends OpenApiClient
      * Modifies a self-healing rule.
      *
      * @remarks
-     * >Notice: This API is not yet available. Stay tuned.
+     * >Notice: This API is not yet available. Stay tuned.</notice>
      *
      * @param request - ModifyAutoRepairPolicyRequest
      *
@@ -8771,10 +8860,10 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Modifies the node configurations in a node pool of a cluster, such as kubelet configurations and node rolling update configurations. Modifying node configurations updates the configurations in batches and restarts kubelet, which may affect node and workload operations. Perform this operation during off-peak hours.
+     * Modifies the node configurations in a node pool of a cluster, such as kubelet configurations and node rolling update configurations. Modifying node configurations updates the configurations in batches and restarts kubelet. This may affect the running of nodes and workloads. Perform this operation during off-peak hours.
      *
      * @remarks
-     * > ACK allows you to modify the kubelet configurations of nodes in a node pool. After the modification, the new configurations automatically take effect on the existing nodes in the node pool and are applied to newly added nodes.
+     * > Container Service for Kubernetes (ACK) allows you to modify the kubelet configurations of nodes in a node pool. After the modification, the new configurations automatically take effect on the existing nodes in the node pool. New nodes added to the node pool also use the new configurations.
      *
      * @param request - ModifyNodePoolNodeConfigRequest
      * @param headers - map
@@ -8834,10 +8923,10 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Modifies the node configurations in a node pool of a cluster, such as kubelet configurations and node rolling update configurations. Modifying node configurations updates the configurations in batches and restarts kubelet, which may affect node and workload operations. Perform this operation during off-peak hours.
+     * Modifies the node configurations in a node pool of a cluster, such as kubelet configurations and node rolling update configurations. Modifying node configurations updates the configurations in batches and restarts kubelet. This may affect the running of nodes and workloads. Perform this operation during off-peak hours.
      *
      * @remarks
-     * > ACK allows you to modify the kubelet configurations of nodes in a node pool. After the modification, the new configurations automatically take effect on the existing nodes in the node pool and are applied to newly added nodes.
+     * > Container Service for Kubernetes (ACK) allows you to modify the kubelet configurations of nodes in a node pool. After the modification, the new configurations automatically take effect on the existing nodes in the node pool. New nodes added to the node pool also use the new configurations.
      *
      * @param request - ModifyNodePoolNodeConfigRequest
      *
@@ -8858,7 +8947,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Updates a policy rule instance in a specified cluster. You can modify the governance action, such as alert or block, and the namespace scope of the policy instance.
+     * Updates a policy rule instance in a specified cluster to adjust the enforcement action (alert or block) and namespace scope of the policy instance.
      *
      * @param request - ModifyPolicyInstanceRequest
      * @param headers - map
@@ -8914,7 +9003,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Updates a policy rule instance in a specified cluster. You can modify the governance action, such as alert or block, and the namespace scope of the policy instance.
+     * Updates a policy rule instance in a specified cluster to adjust the enforcement action (alert or block) and namespace scope of the policy instance.
      *
      * @param request - ModifyPolicyInstanceRequest
      *
@@ -9063,9 +9152,9 @@ class CS extends OpenApiClient
      * Pauses a component upgrade.
      *
      * @remarks
-     * 暂停集群组件的升级任务。
-     * 请求说明：该接口为 POST 请求，请求体不可为空，至少需传入空 JSON 对象 `{}`，否则返回 400（Request body can\\"t be empty）。
-     * > 该接口已废弃，建议改用 PauseTask 暂停组件升级任务。
+     * Pauses the upgrade task for a cluster component.
+     * Request description: This operation uses the POST method. The request body cannot be empty. You must pass at least an empty JSON object `{}`. Otherwise, a 400 error (Request body can\\"t be empty) is returned.
+     * > **[Deprecated]** This operation is deprecated. Use PauseTask to pause a component upgrade task.
      *
      * @deprecated OpenAPI PauseComponentUpgrade is deprecated
      *
@@ -9106,9 +9195,9 @@ class CS extends OpenApiClient
      * Pauses a component upgrade.
      *
      * @remarks
-     * 暂停集群组件的升级任务。
-     * 请求说明：该接口为 POST 请求，请求体不可为空，至少需传入空 JSON 对象 `{}`，否则返回 400（Request body can\\"t be empty）。
-     * > 该接口已废弃，建议改用 PauseTask 暂停组件升级任务。
+     * Pauses the upgrade task for a cluster component.
+     * Request description: This operation uses the POST method. The request body cannot be empty. You must pass at least an empty JSON object `{}`. Otherwise, a 400 error (Request body can\\"t be empty) is returned.
+     * > **[Deprecated]** This operation is deprecated. Use PauseTask to pause a component upgrade task.
      *
      * @deprecated OpenAPI PauseComponentUpgrade is deprecated
      *
@@ -9366,6 +9455,9 @@ class CS extends OpenApiClient
     /**
      * Repairs a node pool in a cluster.
      *
+     * @remarks
+     * 前置条件：调用账号需已存在服务关联角色 AliyunCSDefaultRole（信任服务 cs.aliyuncs.com），否则调用会返回 EntityNotExist.Role。可在容器服务 ACK 控制台的授权页面完成一键授权，或通过 RAM CreateRole 创建该角色，信任策略中 Principal.Service 设置为 cs.aliyuncs.com；角色创建后可能需要等待短暂时间生效。
+     *
      * @param request - RepairClusterNodePoolRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9417,6 +9509,9 @@ class CS extends OpenApiClient
 
     /**
      * Repairs a node pool in a cluster.
+     *
+     * @remarks
+     * 前置条件：调用账号需已存在服务关联角色 AliyunCSDefaultRole（信任服务 cs.aliyuncs.com），否则调用会返回 EntityNotExist.Role。可在容器服务 ACK 控制台的授权页面完成一键授权，或通过 RAM CreateRole 创建该角色，信任策略中 Principal.Service 设置为 cs.aliyuncs.com；角色创建后可能需要等待短暂时间生效。
      *
      * @param request - RepairClusterNodePoolRequest
      *
@@ -9653,7 +9748,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade, cluster migration, component installation, component upgrade, and node pool checks. The container intelligent O&M platform automatically triggers checks before upgrade, migration, or installation operations. You can perform change operations only after the checks pass. You can also manually call the RunClusterCheck operation to perform cluster checks. Regularly check and maintain clusters to prevent security risks.
+     * Initiates a cluster check. The Container Intelligence Service platform provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade checks, cluster migration checks, component installation checks, component upgrade checks, and node pool checks. Before upgrade, migration, or installation operations, the platform automatically triggers checks. You can perform change operations only after the checks pass. You can also manually call the RunClusterCheck operation to run a cluster check. Regularly check and maintain your clusters to prevent security risks.
      *
      * @param request - RunClusterCheckRequest
      * @param headers - map
@@ -9704,7 +9799,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade, cluster migration, component installation, component upgrade, and node pool checks. The container intelligent O&M platform automatically triggers checks before upgrade, migration, or installation operations. You can perform change operations only after the checks pass. You can also manually call the RunClusterCheck operation to perform cluster checks. Regularly check and maintain clusters to prevent security risks.
+     * Initiates a cluster check. The Container Intelligence Service platform provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade checks, cluster migration checks, component installation checks, component upgrade checks, and node pool checks. Before upgrade, migration, or installation operations, the platform automatically triggers checks. You can perform change operations only after the checks pass. You can also manually call the RunClusterCheck operation to run a cluster check. Regularly check and maintain your clusters to prevent security risks.
      *
      * @param request - RunClusterCheckRequest
      *
@@ -10889,12 +10984,12 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Updates the encryption at rest configuration for Secrets in a specified cluster.
+     * Updates the Secret encryption at rest configuration for a specified cluster.
      *
      * @remarks
-     * Do not disable or delete the KMS key used for encryption at rest in the KMS console or by calling API operations while enabling or disabling the feature, or after the feature is enabled. Otherwise, the API server of the cluster becomes unavailable. As a result, objects such as Secrets and ServiceAccounts cannot be retrieved, which affects the normal operation of your applications. For more information, see [Use Alibaba Cloud KMS to encrypt Secrets at rest](https://help.aliyun.com/document_detail/177372.html).
-     * * The user or role that calls this API operation must be granted the required cluster RBAC permissions, such as the O&M engineer or administrator permissions. Otherwise, the "ForbiddenUpdateKMSState" error code is returned.
-     * * After this API operation is successfully called, the cluster status changes to "Updating". After the update is complete, the cluster status changes back to "Running". You must wait at least 5 minutes after an update is complete before you can call this API operation for the same cluster again. Otherwise, the "409" status code is returned.
+     * Do not use the KMS console or OpenAPI to disable or delete the KMS key used by this feature while enabling or disabling the encryption at rest feature, or after the feature is successfully enabled. Otherwise, the cluster API server becomes unavailable, which prevents you from retrieving objects such as Secrets and ServiceAccounts and affects the normal operation of your applications. For more information, see [Use Alibaba Cloud KMS to encrypt Secrets at rest](https://help.aliyun.com/document_detail/177372.html).
+     * * The user or role that calls this API must be granted the required cluster RBAC permissions (O&M engineer or administrator permissions). Otherwise, the "ForbiddenUpdateKMSState" error code is returned.
+     * * After this API is successfully called, the cluster status changes to "Updating". After the update is complete, the cluster status changes back to "Running". After an update is complete for a cluster, you must wait at least 5 minutes before calling this API again. Otherwise, the "409" status code is returned.
      *
      * @param request - UpdateKMSEncryptionRequest
      * @param headers - map
@@ -10941,12 +11036,12 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Updates the encryption at rest configuration for Secrets in a specified cluster.
+     * Updates the Secret encryption at rest configuration for a specified cluster.
      *
      * @remarks
-     * Do not disable or delete the KMS key used for encryption at rest in the KMS console or by calling API operations while enabling or disabling the feature, or after the feature is enabled. Otherwise, the API server of the cluster becomes unavailable. As a result, objects such as Secrets and ServiceAccounts cannot be retrieved, which affects the normal operation of your applications. For more information, see [Use Alibaba Cloud KMS to encrypt Secrets at rest](https://help.aliyun.com/document_detail/177372.html).
-     * * The user or role that calls this API operation must be granted the required cluster RBAC permissions, such as the O&M engineer or administrator permissions. Otherwise, the "ForbiddenUpdateKMSState" error code is returned.
-     * * After this API operation is successfully called, the cluster status changes to "Updating". After the update is complete, the cluster status changes back to "Running". You must wait at least 5 minutes after an update is complete before you can call this API operation for the same cluster again. Otherwise, the "409" status code is returned.
+     * Do not use the KMS console or OpenAPI to disable or delete the KMS key used by this feature while enabling or disabling the encryption at rest feature, or after the feature is successfully enabled. Otherwise, the cluster API server becomes unavailable, which prevents you from retrieving objects such as Secrets and ServiceAccounts and affects the normal operation of your applications. For more information, see [Use Alibaba Cloud KMS to encrypt Secrets at rest](https://help.aliyun.com/document_detail/177372.html).
+     * * The user or role that calls this API must be granted the required cluster RBAC permissions (O&M engineer or administrator permissions). Otherwise, the "ForbiddenUpdateKMSState" error code is returned.
+     * * After this API is successfully called, the cluster status changes to "Updating". After the update is complete, the cluster status changes back to "Running". After an update is complete for a cluster, you must wait at least 5 minutes before calling this API again. Otherwise, the "409" status code is returned.
      *
      * @param request - UpdateKMSEncryptionRequest
      *
@@ -11220,7 +11315,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Updates the configuration of an orchestration template. An orchestration template defines and describes a set of Kubernetes cluster resources declaratively to specify how an application should run or be configured.
+     * Updates the configuration of an orchestration template. An orchestration template defines and describes a set of Kubernetes cluster resources in a declarative manner to specify how an application should run or be configured.
      *
      * @param request - UpdateTemplateRequest
      * @param headers - map
@@ -11279,7 +11374,7 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Updates the configuration of an orchestration template. An orchestration template defines and describes a set of Kubernetes cluster resources declaratively to specify how an application should run or be configured.
+     * Updates the configuration of an orchestration template. An orchestration template defines and describes a set of Kubernetes cluster resources in a declarative manner to specify how an application should run or be configured.
      *
      * @param request - UpdateTemplateRequest
      *
@@ -11369,15 +11464,15 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Upgrades an ACK cluster to mitigate potential security and stability risks associated with outdated versions and enable new features of the latest cluster version. You can call the UpgradeCluster operation to manually upgrade the cluster.
+     * Upgrades an ACK cluster to avoid potential security and stability risks of outdated versions and use new features of the latest version. You can call this operation to manually upgrade a cluster.
      *
      * @remarks
-     * After you successfully call the UpgradeCluster operation, the API returns the task_id of the upgrade task. You can manage the task by calling the following task operations:
+     * After you successfully call the UpgradeCluster operation, the API returns the `task_id` of the upgrade task. You can manage the task by calling the following task operations:
      * - [Call DescribeTaskInfo to query task details](https://help.aliyun.com/document_detail/2667985.html)
      * - [Call PauseTask to pause a running task](https://help.aliyun.com/document_detail/2667986.html)
      * - [Call ResumeTask to resume a paused task](https://help.aliyun.com/document_detail/2667987.html)
      * - [Call CancelTask to cancel a running task](https://help.aliyun.com/document_detail/2667988.html)
-     * >Notice: Starting from July 4, 2026, the request parameters rolling_policy and rolling_policy.max_parallelism no longer take effect. Use [UpgradeClusterNodepool](https://help.aliyun.com/document_detail/2667922.html) to upgrade worker nodes. For more information about the changes, see [Announcement on changes to request and response parameters of ACK cluster management operations and operation deprecation](https://help.aliyun.com/document_detail/2932733.html).</notice>
+     * >Notice: Starting July 4, 2026, the request parameters rolling_policy and rolling_policy.max_parallelism no longer take effect. Use [UpgradeClusterNodepool](https://help.aliyun.com/document_detail/2667922.html) to upgrade worker nodes. For more information, see [Announcement on changes to request and response parameters of ACK cluster management operations and operation deprecation](https://help.aliyun.com/document_detail/2932733.html).</notice>
      *
      * @param request - UpgradeClusterRequest
      * @param headers - map
@@ -11436,15 +11531,15 @@ class CS extends OpenApiClient
     }
 
     /**
-     * Upgrades an ACK cluster to mitigate potential security and stability risks associated with outdated versions and enable new features of the latest cluster version. You can call the UpgradeCluster operation to manually upgrade the cluster.
+     * Upgrades an ACK cluster to avoid potential security and stability risks of outdated versions and use new features of the latest version. You can call this operation to manually upgrade a cluster.
      *
      * @remarks
-     * After you successfully call the UpgradeCluster operation, the API returns the task_id of the upgrade task. You can manage the task by calling the following task operations:
+     * After you successfully call the UpgradeCluster operation, the API returns the `task_id` of the upgrade task. You can manage the task by calling the following task operations:
      * - [Call DescribeTaskInfo to query task details](https://help.aliyun.com/document_detail/2667985.html)
      * - [Call PauseTask to pause a running task](https://help.aliyun.com/document_detail/2667986.html)
      * - [Call ResumeTask to resume a paused task](https://help.aliyun.com/document_detail/2667987.html)
      * - [Call CancelTask to cancel a running task](https://help.aliyun.com/document_detail/2667988.html)
-     * >Notice: Starting from July 4, 2026, the request parameters rolling_policy and rolling_policy.max_parallelism no longer take effect. Use [UpgradeClusterNodepool](https://help.aliyun.com/document_detail/2667922.html) to upgrade worker nodes. For more information about the changes, see [Announcement on changes to request and response parameters of ACK cluster management operations and operation deprecation](https://help.aliyun.com/document_detail/2932733.html).</notice>
+     * >Notice: Starting July 4, 2026, the request parameters rolling_policy and rolling_policy.max_parallelism no longer take effect. Use [UpgradeClusterNodepool](https://help.aliyun.com/document_detail/2667922.html) to upgrade worker nodes. For more information, see [Announcement on changes to request and response parameters of ACK cluster management operations and operation deprecation](https://help.aliyun.com/document_detail/2932733.html).</notice>
      *
      * @param request - UpgradeClusterRequest
      *
