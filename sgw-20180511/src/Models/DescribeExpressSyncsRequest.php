@@ -4,20 +4,16 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class DescribeExpressSyncsRequest extends Model
 {
     /**
-     * @example sgw***
-     *
      * @var string
      */
     public $bucketName;
 
     /**
-     * @example test***
-     *
      * @var string
      */
     public $bucketPrefix;
@@ -27,24 +23,27 @@ class DescribeExpressSyncsRequest extends Model
      */
     public $securityToken;
     protected $_name = [
-        'bucketName'    => 'BucketName',
-        'bucketPrefix'  => 'BucketPrefix',
+        'bucketName' => 'BucketName',
+        'bucketPrefix' => 'BucketPrefix',
         'securityToken' => 'SecurityToken',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->bucketName) {
             $res['BucketName'] = $this->bucketName;
         }
+
         if (null !== $this->bucketPrefix) {
             $res['BucketPrefix'] = $this->bucketPrefix;
         }
+
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
@@ -52,20 +51,22 @@ class DescribeExpressSyncsRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return DescribeExpressSyncsRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['BucketName'])) {
             $model->bucketName = $map['BucketName'];
         }
+
         if (isset($map['BucketPrefix'])) {
             $model->bucketPrefix = $map['BucketPrefix'];
         }
+
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }

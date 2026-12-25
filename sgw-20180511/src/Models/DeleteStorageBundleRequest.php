@@ -4,7 +4,7 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class DeleteStorageBundleRequest extends Model
 {
@@ -14,26 +14,26 @@ class DeleteStorageBundleRequest extends Model
     public $securityToken;
 
     /**
-     * @example sb-0001b2otnkdxrigeq***
-     *
      * @var string
      */
     public $storageBundleId;
     protected $_name = [
-        'securityToken'   => 'SecurityToken',
+        'securityToken' => 'SecurityToken',
         'storageBundleId' => 'StorageBundleId',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
+
         if (null !== $this->storageBundleId) {
             $res['StorageBundleId'] = $this->storageBundleId;
         }
@@ -41,17 +41,18 @@ class DeleteStorageBundleRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return DeleteStorageBundleRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }
+
         if (isset($map['StorageBundleId'])) {
             $model->storageBundleId = $map['StorageBundleId'];
         }

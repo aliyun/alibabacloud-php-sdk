@@ -4,7 +4,7 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class ModifyGatewayRequest extends Model
 {
@@ -14,15 +14,11 @@ class ModifyGatewayRequest extends Model
     public $description;
 
     /**
-     * @example gw-0001xv7je3580031y***
-     *
      * @var string
      */
     public $gatewayId;
 
     /**
-     * @example alex***
-     *
      * @var string
      */
     public $name;
@@ -32,28 +28,32 @@ class ModifyGatewayRequest extends Model
      */
     public $securityToken;
     protected $_name = [
-        'description'   => 'Description',
-        'gatewayId'     => 'GatewayId',
-        'name'          => 'Name',
+        'description' => 'Description',
+        'gatewayId' => 'GatewayId',
+        'name' => 'Name',
         'securityToken' => 'SecurityToken',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->description) {
             $res['Description'] = $this->description;
         }
+
         if (null !== $this->gatewayId) {
             $res['GatewayId'] = $this->gatewayId;
         }
+
         if (null !== $this->name) {
             $res['Name'] = $this->name;
         }
+
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
@@ -61,23 +61,26 @@ class ModifyGatewayRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return ModifyGatewayRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
         }
+
         if (isset($map['GatewayId'])) {
             $model->gatewayId = $map['GatewayId'];
         }
+
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
         }
+
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }

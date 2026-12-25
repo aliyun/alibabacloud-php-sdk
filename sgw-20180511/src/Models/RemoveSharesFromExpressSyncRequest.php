@@ -4,20 +4,16 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class RemoveSharesFromExpressSyncRequest extends Model
 {
     /**
-     * @example sync-0001xv7je357xn8tr***
-     *
      * @var string
      */
     public $expressSyncId;
 
     /**
-     * @example {"gw-000gwgp0j3jp8cb3t***":"share1,share2","gw-0001b2otnkdzte62j***":"weekly"}
-     *
      * @var string
      */
     public $gatewayShares;
@@ -34,17 +30,20 @@ class RemoveSharesFromExpressSyncRequest extends Model
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->expressSyncId) {
             $res['ExpressSyncId'] = $this->expressSyncId;
         }
+
         if (null !== $this->gatewayShares) {
             $res['GatewayShares'] = $this->gatewayShares;
         }
+
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
@@ -52,20 +51,22 @@ class RemoveSharesFromExpressSyncRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return RemoveSharesFromExpressSyncRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['ExpressSyncId'])) {
             $model->expressSyncId = $map['ExpressSyncId'];
         }
+
         if (isset($map['GatewayShares'])) {
             $model->gatewayShares = $map['GatewayShares'];
         }
+
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }

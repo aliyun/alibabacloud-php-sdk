@@ -4,7 +4,7 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaysResponseBody\gateways\gateway;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class elasticNodes extends Model
 {
@@ -18,29 +18,45 @@ class elasticNodes extends Model
 
     public function validate()
     {
+        if (\is_array($this->elasticNode)) {
+            Model::validateArray($this->elasticNode);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->elasticNode) {
-            $res['ElasticNode'] = $this->elasticNode;
+            if (\is_array($this->elasticNode)) {
+                $res['ElasticNode'] = [];
+                $n1 = 0;
+                foreach ($this->elasticNode as $item1) {
+                    $res['ElasticNode'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return elasticNodes
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['ElasticNode'])) {
             if (!empty($map['ElasticNode'])) {
-                $model->elasticNode = $map['ElasticNode'];
+                $model->elasticNode = [];
+                $n1 = 0;
+                foreach ($map['ElasticNode'] as $item1) {
+                    $model->elasticNode[$n1] = $item1;
+                    ++$n1;
+                }
             }
         }
 

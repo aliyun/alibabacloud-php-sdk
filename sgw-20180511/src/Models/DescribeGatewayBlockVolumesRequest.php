@@ -4,27 +4,21 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class DescribeGatewayBlockVolumesRequest extends Model
 {
     /**
-     * @example gw-000dt67z4ijngqvh***
-     *
      * @var string
      */
     public $gatewayId;
 
     /**
-     * @example alex-or2020010816***
-     *
      * @var string
      */
     public $indexId;
 
     /**
-     * @example true
-     *
      * @var bool
      */
     public $refresh;
@@ -34,28 +28,32 @@ class DescribeGatewayBlockVolumesRequest extends Model
      */
     public $securityToken;
     protected $_name = [
-        'gatewayId'     => 'GatewayId',
-        'indexId'       => 'IndexId',
-        'refresh'       => 'Refresh',
+        'gatewayId' => 'GatewayId',
+        'indexId' => 'IndexId',
+        'refresh' => 'Refresh',
         'securityToken' => 'SecurityToken',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->gatewayId) {
             $res['GatewayId'] = $this->gatewayId;
         }
+
         if (null !== $this->indexId) {
             $res['IndexId'] = $this->indexId;
         }
+
         if (null !== $this->refresh) {
             $res['Refresh'] = $this->refresh;
         }
+
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
@@ -63,23 +61,26 @@ class DescribeGatewayBlockVolumesRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return DescribeGatewayBlockVolumesRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['GatewayId'])) {
             $model->gatewayId = $map['GatewayId'];
         }
+
         if (isset($map['IndexId'])) {
             $model->indexId = $map['IndexId'];
         }
+
         if (isset($map['Refresh'])) {
             $model->refresh = $map['Refresh'];
         }
+
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }

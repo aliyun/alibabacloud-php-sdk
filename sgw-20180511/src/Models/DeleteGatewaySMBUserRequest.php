@@ -4,13 +4,11 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class DeleteGatewaySMBUserRequest extends Model
 {
     /**
-     * @example gw-000c6hshwukkbrypj***
-     *
      * @var string
      */
     public $gatewayId;
@@ -21,30 +19,31 @@ class DeleteGatewaySMBUserRequest extends Model
     public $securityToken;
 
     /**
-     * @example username
-     *
      * @var string
      */
     public $username;
     protected $_name = [
-        'gatewayId'     => 'GatewayId',
+        'gatewayId' => 'GatewayId',
         'securityToken' => 'SecurityToken',
-        'username'      => 'Username',
+        'username' => 'Username',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->gatewayId) {
             $res['GatewayId'] = $this->gatewayId;
         }
+
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
+
         if (null !== $this->username) {
             $res['Username'] = $this->username;
         }
@@ -52,20 +51,22 @@ class DeleteGatewaySMBUserRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return DeleteGatewaySMBUserRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['GatewayId'])) {
             $model->gatewayId = $map['GatewayId'];
         }
+
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }
+
         if (isset($map['Username'])) {
             $model->username = $map['Username'];
         }

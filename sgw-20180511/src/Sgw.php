@@ -4,34 +4,9 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511;
 
-use AlibabaCloud\Endpoint\Endpoint;
-use AlibabaCloud\OpenApiUtil\OpenApiUtilClient;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ActivateAllInOneGatewayRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ActivateAllInOneGatewayResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ActivateGatewayRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ActivateGatewayResponse;
+use AlibabaCloud\Dara\Models\RuntimeOptions;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\AddSharesToExpressSyncRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\AddSharesToExpressSyncResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\AddTagsToGatewayRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\AddTagsToGatewayResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckActivationKeyRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckActivationKeyResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckBlockVolumeNameRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckBlockVolumeNameResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckGatewayEssdSupportRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckGatewayEssdSupportResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckMnsServiceRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckMnsServiceResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckRoleRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckRoleResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckSlrRoleRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckSlrRoleResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckUpgradeVersionRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CheckUpgradeVersionResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateCacheRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateCacheResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateElasticGatewayPrivateZoneRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateElasticGatewayPrivateZoneResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateExpressSyncRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateExpressSyncResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateGatewayBlockVolumeRequest;
@@ -40,6 +15,7 @@ use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateGatewayCacheDiskRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateGatewayCacheDiskResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateGatewayFileShareRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateGatewayFileShareResponse;
+use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateGatewayFileShareShrinkRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateGatewayLoggingRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateGatewayLoggingResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateGatewayRequest;
@@ -48,11 +24,6 @@ use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateGatewaySMBUserRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateGatewaySMBUserResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateStorageBundleRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\CreateStorageBundleResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteCSGClientsRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteCSGClientsResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteCSGClientsShrinkRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteElasticGatewayPrivateZoneRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteElasticGatewayPrivateZoneResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteExpressSyncRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteExpressSyncResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteGatewayBlockVolumesRequest;
@@ -69,53 +40,24 @@ use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteGatewaySMBUserRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteGatewaySMBUserResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteStorageBundleRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DeleteStorageBundleResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DeployCacheDiskRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DeployCacheDiskResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DeployCSGClientsRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DeployCSGClientsResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DeployCSGClientsShrinkRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DeployGatewayRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DeployGatewayResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeAccountConfigRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeAccountConfigResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeBlockVolumeSnapshotsRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeBlockVolumeSnapshotsResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeCSGClientsRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeCSGClientsResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeCSGClientTasksRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeCSGClientTasksResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeDashboardRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeDashboardResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeExpireCachesRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeExpireCachesResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeExpressSyncSharesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeExpressSyncSharesResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeExpressSyncsRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeExpressSyncsResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayActionsRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayActionsResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayADInfoRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayADInfoResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayAuthInfoRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayAuthInfoResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayAutoPlansRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayAutoPlansResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayAutoUpgradeConfigurationRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayAutoUpgradeConfigurationResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayBlockVolumesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayBlockVolumesResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayBucketCachesRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayBucketCachesResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayCachesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayCachesResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayCapacityLimitRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayCapacityLimitResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayCategoriesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayCategoriesResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayClassesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayClassesResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayCredentialRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayCredentialResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayDNSRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayDNSResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayFileSharesRequest;
@@ -124,72 +66,36 @@ use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayFileStatusRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayFileStatusResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayImagesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayImagesResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayInfoRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayInfoResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayLDAPInfoRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayLDAPInfoResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayLocationsRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayLocationsResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayLoggingRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayLoggingResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayLogsRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayLogsResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayModificationClassesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayModificationClassesResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayNFSClientsRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayNFSClientsResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaysForCmsRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaysForCmsResponse;
+use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaySMBClientsRequest;
+use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaySMBClientsResponse;
+use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaySMBSecurityStrategyRequest;
+use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaySMBSecurityStrategyResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaySMBUsersRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaySMBUsersResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaysRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaysResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaysTagsRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaysTagsResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayStatisticsRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayStatisticsResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayStockRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayStockResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayTypesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayTypesResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeKmsKeyRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeKmsKeyResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeMqttConfigRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeMqttConfigResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeOssBucketInfoRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeOssBucketInfoResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeOssBucketsRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeOssBucketsResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribePayAsYouGoPriceRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribePayAsYouGoPriceResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeRegionsRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeRegionsResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeSharesBucketInfoForExpressSyncRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeSharesBucketInfoForExpressSyncResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeStorageBundleRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeStorageBundleResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeStorageBundlesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeStorageBundlesResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeSubscriptionPriceRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeSubscriptionPriceResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeTasksRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeTasksResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeUserBusinessStatusRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeUserBusinessStatusResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeVpcsRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeVpcsResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeVSwitchesRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeVSwitchesResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeZonesRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeZonesResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DisableGatewayLoggingRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DisableGatewayLoggingResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DisableGatewayNFSVersionRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\DisableGatewayNFSVersionResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\EnableGatewayIpv6Request;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\EnableGatewayIpv6Response;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\EnableGatewayLoggingRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\EnableGatewayLoggingResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ExpandCacheDiskRequest;
@@ -198,22 +104,12 @@ use AlibabaCloud\SDK\Sgw\V20180511\Models\ExpandGatewayFileShareRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ExpandGatewayFileShareResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ExpandGatewayNetworkBandwidthRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ExpandGatewayNetworkBandwidthResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\GenerateGatewayTokenRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\GenerateGatewayTokenResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\GenerateMqttTokenRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\GenerateMqttTokenResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\GenerateStsTokenRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\GenerateStsTokenResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\HandleGatewayAutoPlanRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\HandleGatewayAutoPlanResponse;
+use AlibabaCloud\SDK\Sgw\V20180511\Models\ListAlertEventsRequest;
+use AlibabaCloud\SDK\Sgw\V20180511\Models\ListAlertEventsResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ListTagResourcesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ListTagResourcesResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyGatewayBlockVolumeRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyGatewayBlockVolumeResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyGatewayClassRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyGatewayClassResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyGatewayFileShareRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyGatewayFileShareResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyGatewayFileShareWatermarkRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyGatewayFileShareWatermarkResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyGatewayRequest;
@@ -221,41 +117,16 @@ use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyGatewayResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyStorageBundleRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\ModifyStorageBundleResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\OpenSgwServiceResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\OperateGatewayRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\OperateGatewayResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ReleaseServiceRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ReleaseServiceResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\RemoveSharesFromExpressSyncRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\RemoveSharesFromExpressSyncResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\RemoveTagsFromGatewayRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\RemoveTagsFromGatewayResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ReportBlockVolumesRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ReportBlockVolumesResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ReportFileSharesRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ReportFileSharesResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ReportGatewayInfoRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ReportGatewayInfoResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ReportGatewayUsageRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ReportGatewayUsageResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ResetGatewayPasswordRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ResetGatewayPasswordResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\RestartFileSharesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\RestartFileSharesResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\SetGatewayADInfoRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\SetGatewayADInfoResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\SetGatewayAutoUpgradeConfigurationRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\SetGatewayAutoUpgradeConfigurationResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\SetGatewayDNSRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\SetGatewayDNSResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\SetGatewayLDAPInfoRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\SetGatewayLDAPInfoResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\SwitchCSGClientsReverseSyncConfigurationRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\SwitchCSGClientsReverseSyncConfigurationResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\SwitchCSGClientsReverseSyncConfigurationShrinkRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\SwitchGatewayExpirationPolicyRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\SwitchGatewayExpirationPolicyResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\SwitchToSubscriptionRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\SwitchToSubscriptionResponse;
+use AlibabaCloud\SDK\Sgw\V20180511\Models\SetGatewaySMBSecurityStrategyRequest;
+use AlibabaCloud\SDK\Sgw\V20180511\Models\SetGatewaySMBSecurityStrategyResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\TagResourcesRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\TagResourcesResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\TriggerGatewayRemoteSyncRequest;
@@ -268,36 +139,37 @@ use AlibabaCloud\SDK\Sgw\V20180511\Models\UpdateGatewayFileShareRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\UpdateGatewayFileShareResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\UpgradeGatewayRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\UpgradeGatewayResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\UploadCSGClientLogRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\UploadCSGClientLogResponse;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\UploadGatewayLogRequest;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\UploadGatewayLogResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ValidateExpressSyncConfigRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ValidateExpressSyncConfigResponse;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ValidateGatewayNameRequest;
-use AlibabaCloud\SDK\Sgw\V20180511\Models\ValidateGatewayNameResponse;
-use AlibabaCloud\Tea\Utils\Utils;
-use AlibabaCloud\Tea\Utils\Utils\RuntimeOptions;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
+use Darabonba\OpenApi\Utils;
 
 class Sgw extends OpenApiClient
 {
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'sgw';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
-        $this->_endpointMap  = [
-            'cn-qingdao'     => 'sgw.cn-shanghai.aliyuncs.com',
-            'cn-beijing'     => 'sgw.cn-shanghai.aliyuncs.com',
-            'cn-chengdu'     => 'sgw.cn-shanghai.aliyuncs.com',
+        $this->_endpointMap = [
+            'cn-qingdao' => 'sgw.cn-shanghai.aliyuncs.com',
+            'cn-beijing' => 'sgw.cn-shanghai.aliyuncs.com',
+            'cn-chengdu' => 'sgw.cn-shanghai.aliyuncs.com',
             'cn-zhangjiakou' => 'sgw.cn-shanghai.aliyuncs.com',
-            'cn-huhehaote'   => 'sgw.cn-shanghai.aliyuncs.com',
-            'cn-hangzhou'    => 'sgw.cn-shanghai.aliyuncs.com',
-            'cn-shenzhen'    => 'sgw.cn-shanghai.aliyuncs.com',
-            'cn-hongkong'    => 'sgw.cn-shanghai.aliyuncs.com',
-            'us-east-1'      => 'sgw.us-west-1.aliyuncs.com',
+            'cn-huhehaote' => 'sgw.cn-shanghai.aliyuncs.com',
+            'cn-hangzhou' => 'sgw.cn-shanghai.aliyuncs.com',
+            'cn-shenzhen' => 'sgw.cn-shanghai.aliyuncs.com',
+            'cn-hongkong' => 'sgw.cn-shanghai.aliyuncs.com',
+            'us-east-1' => 'sgw.us-west-1.aliyuncs.com',
+            'cn-guangzhou' => 'sgw.cn-shanghai.aliyuncs.com',
+            'cn-heyuan' => 'sgw.cn-shanghai.aliyuncs.com',
+            'cn-wulanchabu' => 'sgw.cn-shanghai.aliyuncs.com',
+            'cn-shenzhen-finance-1' => 'sgw.cn-shanghai-finance-1.aliyuncs.com',
         ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('sgw', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -316,136 +188,30 @@ class Sgw extends OpenApiClient
      */
     public function getEndpoint($productId, $regionId, $endpointRule, $network, $suffix, $endpointMap, $endpoint)
     {
-        if (!Utils::empty_($endpoint)) {
+        if (null !== $endpoint) {
             return $endpoint;
         }
-        if (!Utils::isUnset($endpointMap) && !Utils::empty_(@$endpointMap[$regionId])) {
+
+        if (null !== $endpointMap && null !== @$endpointMap[$regionId]) {
             return @$endpointMap[$regionId];
         }
 
-        return Endpoint::getEndpointRules($productId, $regionId, $endpointRule, $network, $suffix);
+        return Utils::getEndpointRules($productId, $regionId, $endpointRule, $network, $suffix);
     }
 
     /**
-     * @param ActivateAllInOneGatewayRequest $request
-     * @param RuntimeOptions                 $runtime
+     * Adds one or more shares to an express synchronization group.
      *
-     * @return ActivateAllInOneGatewayResponse
-     */
-    public function activateAllInOneGatewayWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->clientUUID)) {
-            $query['ClientUUID'] = $request->clientUUID;
-        }
-        if (!Utils::isUnset($request->deviceNumber)) {
-            $query['DeviceNumber'] = $request->deviceNumber;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->model)) {
-            $query['Model'] = $request->model;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->serialNumber)) {
-            $query['SerialNumber'] = $request->serialNumber;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ActivateAllInOneGateway',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ActivateAllInOneGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ActivateAllInOneGatewayRequest $request
+     * @remarks
+     * When you call this operation, note the following items:
+     * - Make sure that you have created an express synchronization group. If not, you can call CreateExpressSync to create an express synchronization group. The bucket of the synchronization group must be the same as the bucket of the share.
+     * - If the share name you specify is empty, the request is ignored.
      *
-     * @return ActivateAllInOneGatewayResponse
-     */
-    public function activateAllInOneGateway($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->activateAllInOneGatewayWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param ActivateGatewayRequest $request
-     * @param RuntimeOptions         $runtime
+     * @param request - AddSharesToExpressSyncRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return ActivateGatewayResponse
-     */
-    public function activateGatewayWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->category)) {
-            $query['Category'] = $request->category;
-        }
-        if (!Utils::isUnset($request->clientUUID)) {
-            $query['ClientUUID'] = $request->clientUUID;
-        }
-        if (!Utils::isUnset($request->model)) {
-            $query['Model'] = $request->model;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->serialNumber)) {
-            $query['SerialNumber'] = $request->serialNumber;
-        }
-        if (!Utils::isUnset($request->token)) {
-            $query['Token'] = $request->token;
-        }
-        if (!Utils::isUnset($request->type)) {
-            $query['Type'] = $request->type;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ActivateGateway',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ActivateGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ActivateGatewayRequest $request
+     * @returns AddSharesToExpressSyncResponse
      *
-     * @return ActivateGatewayResponse
-     */
-    public function activateGateway($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->activateGatewayWithOptions($request, $runtime);
-    }
-
-    /**
      * @param AddSharesToExpressSyncRequest $request
      * @param RuntimeOptions                $runtime
      *
@@ -453,36 +219,50 @@ class Sgw extends OpenApiClient
      */
     public function addSharesToExpressSyncWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->expressSyncId)) {
-            $query['ExpressSyncId'] = $request->expressSyncId;
+        if (null !== $request->expressSyncId) {
+            @$query['ExpressSyncId'] = $request->expressSyncId;
         }
-        if (!Utils::isUnset($request->gatewayShares)) {
-            $query['GatewayShares'] = $request->gatewayShares;
+
+        if (null !== $request->gatewayShares) {
+            @$query['GatewayShares'] = $request->gatewayShares;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'AddSharesToExpressSync',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'AddSharesToExpressSync',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return AddSharesToExpressSyncResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Adds one or more shares to an express synchronization group.
+     *
+     * @remarks
+     * When you call this operation, note the following items:
+     * - Make sure that you have created an express synchronization group. If not, you can call CreateExpressSync to create an express synchronization group. The bucket of the synchronization group must be the same as the bucket of the share.
+     * - If the share name you specify is empty, the request is ignored.
+     *
+     * @param request - AddSharesToExpressSyncRequest
+     *
+     * @returns AddSharesToExpressSyncResponse
+     *
      * @param AddSharesToExpressSyncRequest $request
      *
      * @return AddSharesToExpressSyncResponse
@@ -495,496 +275,25 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param AddTagsToGatewayRequest $request
-     * @param RuntimeOptions          $runtime
+     * Creates an express synchronization group.
      *
-     * @return AddTagsToGatewayResponse
-     */
-    public function addTagsToGatewayWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->tags)) {
-            $query['Tags'] = $request->tags;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'AddTagsToGateway',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return AddTagsToGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param AddTagsToGatewayRequest $request
+     * @remarks
+     * ### Operation description
+     * When you invoke this operation, take note of the following items:
+     * <props="china">- Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/mns/product-overview/pricing-1) of Simple Message Queue (formerly MNS) before you invoke this operation. The fees for Simple Message Queue (formerly MNS) consist of topic and queue fees, and are billed on a daily basis. Each express synchronization group is billed as one topic, and each share added to the synchronization group is billed as one queue.<props="intl">- Make sure that you fully understand the billing methods and pricing of Simple Message Queue (formerly MNS) before you invoke this operation. The fees for Simple Message Queue (formerly MNS) consist of topic and queue fees, and are billed on a daily basis. Each express synchronization group is billed as one topic, and each share added to the synchronization group is billed as one queue.
+     * - The express synchronization feature relies on Simple Message Queue (formerly MNS). Therefore, using express synchronization incurs fees for the corresponding service.
+     * - By using the express synchronization feature, you can add one or more shares connected to the same OSS bucket to a synchronization group. Any changes made to the data in the bucket are synchronized to the local clients of all shares in the synchronization group. This eliminates the need to perform reverse synchronization for each share individually, improving the efficiency and accuracy of data synchronization.
+     * - Currently, only standard, enhanced, and compute-optimized instance cloud storage gateways support the express synchronization feature.
+     * - Confirm that you have created a file gateway and added a cache. If not, create a file gateway and add a cache.
+     * - Confirm that you have created an OSS bucket and configured an NFS or SMB share between the file gateway and the OSS bucket.
+     * - You can invoke the DescribeSharesBucketInfoForExpressSync operation to query the information about buckets that can be added to an express synchronization group.
+     * - Confirm that you have activated Simple Message Queue (formerly MNS) and completed the authorization.
      *
-     * @return AddTagsToGatewayResponse
-     */
-    public function addTagsToGateway($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->addTagsToGatewayWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param CheckActivationKeyRequest $request
-     * @param RuntimeOptions            $runtime
+     * @param request - CreateExpressSyncRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return CheckActivationKeyResponse
-     */
-    public function checkActivationKeyWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->cryptKey)) {
-            $query['CryptKey'] = $request->cryptKey;
-        }
-        if (!Utils::isUnset($request->cryptText)) {
-            $query['CryptText'] = $request->cryptText;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->token)) {
-            $query['Token'] = $request->token;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'CheckActivationKey',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return CheckActivationKeyResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param CheckActivationKeyRequest $request
+     * @returns CreateExpressSyncResponse
      *
-     * @return CheckActivationKeyResponse
-     */
-    public function checkActivationKey($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->checkActivationKeyWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param CheckBlockVolumeNameRequest $request
-     * @param RuntimeOptions              $runtime
-     *
-     * @return CheckBlockVolumeNameResponse
-     */
-    public function checkBlockVolumeNameWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->bucketEndpoint)) {
-            $query['BucketEndpoint'] = $request->bucketEndpoint;
-        }
-        if (!Utils::isUnset($request->bucketName)) {
-            $query['BucketName'] = $request->bucketName;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->volumeName)) {
-            $query['VolumeName'] = $request->volumeName;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'CheckBlockVolumeName',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return CheckBlockVolumeNameResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param CheckBlockVolumeNameRequest $request
-     *
-     * @return CheckBlockVolumeNameResponse
-     */
-    public function checkBlockVolumeName($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->checkBlockVolumeNameWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param CheckGatewayEssdSupportRequest $request
-     * @param RuntimeOptions                 $runtime
-     *
-     * @return CheckGatewayEssdSupportResponse
-     */
-    public function checkGatewayEssdSupportWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'CheckGatewayEssdSupport',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return CheckGatewayEssdSupportResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param CheckGatewayEssdSupportRequest $request
-     *
-     * @return CheckGatewayEssdSupportResponse
-     */
-    public function checkGatewayEssdSupport($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->checkGatewayEssdSupportWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param CheckMnsServiceRequest $request
-     * @param RuntimeOptions         $runtime
-     *
-     * @return CheckMnsServiceResponse
-     */
-    public function checkMnsServiceWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'CheckMnsService',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return CheckMnsServiceResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param CheckMnsServiceRequest $request
-     *
-     * @return CheckMnsServiceResponse
-     */
-    public function checkMnsService($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->checkMnsServiceWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param CheckRoleRequest $request
-     * @param RuntimeOptions   $runtime
-     *
-     * @return CheckRoleResponse
-     */
-    public function checkRoleWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->roleType)) {
-            $query['RoleType'] = $request->roleType;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'CheckRole',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return CheckRoleResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param CheckRoleRequest $request
-     *
-     * @return CheckRoleResponse
-     */
-    public function checkRole($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->checkRoleWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param CheckSlrRoleRequest $request
-     * @param RuntimeOptions      $runtime
-     *
-     * @return CheckSlrRoleResponse
-     */
-    public function checkSlrRoleWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->createIfNotExist)) {
-            $query['CreateIfNotExist'] = $request->createIfNotExist;
-        }
-        if (!Utils::isUnset($request->roleName)) {
-            $query['RoleName'] = $request->roleName;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'CheckSlrRole',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return CheckSlrRoleResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param CheckSlrRoleRequest $request
-     *
-     * @return CheckSlrRoleResponse
-     */
-    public function checkSlrRole($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->checkSlrRoleWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param CheckUpgradeVersionRequest $request
-     * @param RuntimeOptions             $runtime
-     *
-     * @return CheckUpgradeVersionResponse
-     */
-    public function checkUpgradeVersionWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->clientUUID)) {
-            $query['ClientUUID'] = $request->clientUUID;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->gatewayVersion)) {
-            $query['GatewayVersion'] = $request->gatewayVersion;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'CheckUpgradeVersion',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return CheckUpgradeVersionResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param CheckUpgradeVersionRequest $request
-     *
-     * @return CheckUpgradeVersionResponse
-     */
-    public function checkUpgradeVersion($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->checkUpgradeVersionWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param CreateCacheRequest $request
-     * @param RuntimeOptions     $runtime
-     *
-     * @return CreateCacheResponse
-     */
-    public function createCacheWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->category)) {
-            $query['Category'] = $request->category;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->sizeInGB)) {
-            $query['SizeInGB'] = $request->sizeInGB;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'CreateCache',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return CreateCacheResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param CreateCacheRequest $request
-     *
-     * @return CreateCacheResponse
-     */
-    public function createCache($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->createCacheWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param CreateElasticGatewayPrivateZoneRequest $request
-     * @param RuntimeOptions                         $runtime
-     *
-     * @return CreateElasticGatewayPrivateZoneResponse
-     */
-    public function createElasticGatewayPrivateZoneWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'CreateElasticGatewayPrivateZone',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return CreateElasticGatewayPrivateZoneResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param CreateElasticGatewayPrivateZoneRequest $request
-     *
-     * @return CreateElasticGatewayPrivateZoneResponse
-     */
-    public function createElasticGatewayPrivateZone($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->createElasticGatewayPrivateZoneWithOptions($request, $runtime);
-    }
-
-    /**
      * @param CreateExpressSyncRequest $request
      * @param RuntimeOptions           $runtime
      *
@@ -992,45 +301,69 @@ class Sgw extends OpenApiClient
      */
     public function createExpressSyncWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->bucketName)) {
-            $query['BucketName'] = $request->bucketName;
+        if (null !== $request->bucketName) {
+            @$query['BucketName'] = $request->bucketName;
         }
-        if (!Utils::isUnset($request->bucketPrefix)) {
-            $query['BucketPrefix'] = $request->bucketPrefix;
+
+        if (null !== $request->bucketPrefix) {
+            @$query['BucketPrefix'] = $request->bucketPrefix;
         }
-        if (!Utils::isUnset($request->bucketRegion)) {
-            $query['BucketRegion'] = $request->bucketRegion;
+
+        if (null !== $request->bucketRegion) {
+            @$query['BucketRegion'] = $request->bucketRegion;
         }
-        if (!Utils::isUnset($request->description)) {
-            $query['Description'] = $request->description;
+
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
         }
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'CreateExpressSync',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'CreateExpressSync',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return CreateExpressSyncResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Creates an express synchronization group.
+     *
+     * @remarks
+     * ### Operation description
+     * When you invoke this operation, take note of the following items:
+     * <props="china">- Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/mns/product-overview/pricing-1) of Simple Message Queue (formerly MNS) before you invoke this operation. The fees for Simple Message Queue (formerly MNS) consist of topic and queue fees, and are billed on a daily basis. Each express synchronization group is billed as one topic, and each share added to the synchronization group is billed as one queue.<props="intl">- Make sure that you fully understand the billing methods and pricing of Simple Message Queue (formerly MNS) before you invoke this operation. The fees for Simple Message Queue (formerly MNS) consist of topic and queue fees, and are billed on a daily basis. Each express synchronization group is billed as one topic, and each share added to the synchronization group is billed as one queue.
+     * - The express synchronization feature relies on Simple Message Queue (formerly MNS). Therefore, using express synchronization incurs fees for the corresponding service.
+     * - By using the express synchronization feature, you can add one or more shares connected to the same OSS bucket to a synchronization group. Any changes made to the data in the bucket are synchronized to the local clients of all shares in the synchronization group. This eliminates the need to perform reverse synchronization for each share individually, improving the efficiency and accuracy of data synchronization.
+     * - Currently, only standard, enhanced, and compute-optimized instance cloud storage gateways support the express synchronization feature.
+     * - Confirm that you have created a file gateway and added a cache. If not, create a file gateway and add a cache.
+     * - Confirm that you have created an OSS bucket and configured an NFS or SMB share between the file gateway and the OSS bucket.
+     * - You can invoke the DescribeSharesBucketInfoForExpressSync operation to query the information about buckets that can be added to an express synchronization group.
+     * - Confirm that you have activated Simple Message Queue (formerly MNS) and completed the authorization.
+     *
+     * @param request - CreateExpressSyncRequest
+     *
+     * @returns CreateExpressSyncResponse
+     *
      * @param CreateExpressSyncRequest $request
      *
      * @return CreateExpressSyncResponse
@@ -1043,6 +376,24 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Creates a subscription or pay-as-you-go gateway.
+     *
+     * @remarks
+     * ### Operation description
+     * When you invoke this operation, take note of the following items:
+     * <props="china">- Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5&aly_as=C81M1m5N#/hcs_sgw/detail) of Cloud Storage Gateway before you invoke this operation.<props="intl">- Make sure that you fully understand the billing methods and pricing of Cloud Storage Gateway before you invoke this operation.
+     * - You have registered an Alibaba Cloud account and completed real-name verification.
+     * - You have activated Cloud Storage Gateway.
+     * - You have an active VPC and vSwitch in the region where you want to create a cloud gateway.
+     * - You have an active Elastic Computing Service in the region where you want to create a cloud gateway, and the server belongs to the VPC that you created.
+     * - Before you create a gateway, make sure that you have created a gateway cluster. If you have not created a gateway cluster, you can invoke the [CreateStorageBundle](https://help.aliyun.com/document_detail/170260.html) operation to create one.
+     * - If the billing method of your gateway is subscription, you must use the purchase URL returned in the response to purchase the gateway after you invoke this operation.
+     *
+     * @param request - CreateGatewayRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateGatewayResponse
+     *
      * @param CreateGatewayRequest $request
      * @param RuntimeOptions       $runtime
      *
@@ -1050,72 +401,108 @@ class Sgw extends OpenApiClient
      */
     public function createGatewayWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->description)) {
-            $query['Description'] = $request->description;
+        if (null !== $request->category) {
+            @$query['Category'] = $request->category;
         }
-        if (!Utils::isUnset($request->gatewayClass)) {
-            $query['GatewayClass'] = $request->gatewayClass;
+
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
         }
-        if (!Utils::isUnset($request->location)) {
-            $query['Location'] = $request->location;
+
+        if (null !== $request->gatewayClass) {
+            @$query['GatewayClass'] = $request->gatewayClass;
         }
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
+
+        if (null !== $request->location) {
+            @$query['Location'] = $request->location;
         }
-        if (!Utils::isUnset($request->postPaid)) {
-            $query['PostPaid'] = $request->postPaid;
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
         }
-        if (!Utils::isUnset($request->publicNetworkBandwidth)) {
-            $query['PublicNetworkBandwidth'] = $request->publicNetworkBandwidth;
+
+        if (null !== $request->postPaid) {
+            @$query['PostPaid'] = $request->postPaid;
         }
-        if (!Utils::isUnset($request->releaseAfterExpiration)) {
-            $query['ReleaseAfterExpiration'] = $request->releaseAfterExpiration;
+
+        if (null !== $request->publicNetworkBandwidth) {
+            @$query['PublicNetworkBandwidth'] = $request->publicNetworkBandwidth;
         }
-        if (!Utils::isUnset($request->resourceRegionId)) {
-            $query['ResourceRegionId'] = $request->resourceRegionId;
+
+        if (null !== $request->releaseAfterExpiration) {
+            @$query['ReleaseAfterExpiration'] = $request->releaseAfterExpiration;
         }
-        if (!Utils::isUnset($request->secondaryVSwitchId)) {
-            $query['SecondaryVSwitchId'] = $request->secondaryVSwitchId;
+
+        if (null !== $request->resourceRegionId) {
+            @$query['ResourceRegionId'] = $request->resourceRegionId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->secondaryVSwitchId) {
+            @$query['SecondaryVSwitchId'] = $request->secondaryVSwitchId;
         }
-        if (!Utils::isUnset($request->storageBundleId)) {
-            $query['StorageBundleId'] = $request->storageBundleId;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->type)) {
-            $query['Type'] = $request->type;
+
+        if (null !== $request->storageBundleId) {
+            @$query['StorageBundleId'] = $request->storageBundleId;
         }
-        if (!Utils::isUnset($request->untrustedEnvId)) {
-            $query['UntrustedEnvId'] = $request->untrustedEnvId;
+
+        if (null !== $request->type) {
+            @$query['Type'] = $request->type;
         }
-        if (!Utils::isUnset($request->untrustedEnvInstanceType)) {
-            $query['UntrustedEnvInstanceType'] = $request->untrustedEnvInstanceType;
+
+        if (null !== $request->untrustedEnvId) {
+            @$query['UntrustedEnvId'] = $request->untrustedEnvId;
         }
-        if (!Utils::isUnset($request->vSwitchId)) {
-            $query['VSwitchId'] = $request->vSwitchId;
+
+        if (null !== $request->untrustedEnvInstanceType) {
+            @$query['UntrustedEnvInstanceType'] = $request->untrustedEnvInstanceType;
         }
+
+        if (null !== $request->vSwitchId) {
+            @$query['VSwitchId'] = $request->vSwitchId;
+        }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'CreateGateway',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'CreateGateway',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return CreateGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Creates a subscription or pay-as-you-go gateway.
+     *
+     * @remarks
+     * ### Operation description
+     * When you invoke this operation, take note of the following items:
+     * <props="china">- Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5&aly_as=C81M1m5N#/hcs_sgw/detail) of Cloud Storage Gateway before you invoke this operation.<props="intl">- Make sure that you fully understand the billing methods and pricing of Cloud Storage Gateway before you invoke this operation.
+     * - You have registered an Alibaba Cloud account and completed real-name verification.
+     * - You have activated Cloud Storage Gateway.
+     * - You have an active VPC and vSwitch in the region where you want to create a cloud gateway.
+     * - You have an active Elastic Computing Service in the region where you want to create a cloud gateway, and the server belongs to the VPC that you created.
+     * - Before you create a gateway, make sure that you have created a gateway cluster. If you have not created a gateway cluster, you can invoke the [CreateStorageBundle](https://help.aliyun.com/document_detail/170260.html) operation to create one.
+     * - If the billing method of your gateway is subscription, you must use the purchase URL returned in the response to purchase the gateway after you invoke this operation.
+     *
+     * @param request - CreateGatewayRequest
+     *
+     * @returns CreateGatewayResponse
+     *
      * @param CreateGatewayRequest $request
      *
      * @return CreateGatewayResponse
@@ -1128,6 +515,18 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Creates a block volume (iSCSI) under a block gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following items:
+     * - A block gateway is created and deployed. If you use the cache mode, the gateway must have an unused cache disk. If you use the write-through mode, a cache disk is not required.
+     * - You have an Object Storage Service (OSS) bucket.
+     *
+     * @param request - CreateGatewayBlockVolumeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateGatewayBlockVolumeResponse
+     *
      * @param CreateGatewayBlockVolumeRequest $request
      * @param RuntimeOptions                  $runtime
      *
@@ -1135,72 +534,102 @@ class Sgw extends OpenApiClient
      */
     public function createGatewayBlockVolumeWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->cacheMode)) {
-            $query['CacheMode'] = $request->cacheMode;
+        if (null !== $request->cacheMode) {
+            @$query['CacheMode'] = $request->cacheMode;
         }
-        if (!Utils::isUnset($request->chapEnabled)) {
-            $query['ChapEnabled'] = $request->chapEnabled;
+
+        if (null !== $request->chapEnabled) {
+            @$query['ChapEnabled'] = $request->chapEnabled;
         }
-        if (!Utils::isUnset($request->chapInPassword)) {
-            $query['ChapInPassword'] = $request->chapInPassword;
+
+        if (null !== $request->chapInPassword) {
+            @$query['ChapInPassword'] = $request->chapInPassword;
         }
-        if (!Utils::isUnset($request->chapInUser)) {
-            $query['ChapInUser'] = $request->chapInUser;
+
+        if (null !== $request->chapInUser) {
+            @$query['ChapInUser'] = $request->chapInUser;
         }
-        if (!Utils::isUnset($request->chunkSize)) {
-            $query['ChunkSize'] = $request->chunkSize;
+
+        if (null !== $request->chunkSize) {
+            @$query['ChunkSize'] = $request->chunkSize;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->localFilePath)) {
-            $query['LocalFilePath'] = $request->localFilePath;
+
+        if (null !== $request->localFilePath) {
+            @$query['LocalFilePath'] = $request->localFilePath;
         }
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
         }
-        if (!Utils::isUnset($request->ossBucketName)) {
-            $query['OssBucketName'] = $request->ossBucketName;
+
+        if (null !== $request->ossBucketName) {
+            @$query['OssBucketName'] = $request->ossBucketName;
         }
-        if (!Utils::isUnset($request->ossBucketSsl)) {
-            $query['OssBucketSsl'] = $request->ossBucketSsl;
+
+        if (null !== $request->ossBucketRegionId) {
+            @$query['OssBucketRegionId'] = $request->ossBucketRegionId;
         }
-        if (!Utils::isUnset($request->ossEndpoint)) {
-            $query['OssEndpoint'] = $request->ossEndpoint;
+
+        if (null !== $request->ossBucketSsl) {
+            @$query['OssBucketSsl'] = $request->ossBucketSsl;
         }
-        if (!Utils::isUnset($request->recovery)) {
-            $query['Recovery'] = $request->recovery;
+
+        if (null !== $request->ossEndpoint) {
+            @$query['OssEndpoint'] = $request->ossEndpoint;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->recovery) {
+            @$query['Recovery'] = $request->recovery;
         }
-        if (!Utils::isUnset($request->size)) {
-            $query['Size'] = $request->size;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->volumeProtocol)) {
-            $query['VolumeProtocol'] = $request->volumeProtocol;
+
+        if (null !== $request->size) {
+            @$query['Size'] = $request->size;
         }
+
+        if (null !== $request->volumeProtocol) {
+            @$query['VolumeProtocol'] = $request->volumeProtocol;
+        }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'CreateGatewayBlockVolume',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'CreateGatewayBlockVolume',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return CreateGatewayBlockVolumeResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Creates a block volume (iSCSI) under a block gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following items:
+     * - A block gateway is created and deployed. If you use the cache mode, the gateway must have an unused cache disk. If you use the write-through mode, a cache disk is not required.
+     * - You have an Object Storage Service (OSS) bucket.
+     *
+     * @param request - CreateGatewayBlockVolumeRequest
+     *
+     * @returns CreateGatewayBlockVolumeResponse
+     *
      * @param CreateGatewayBlockVolumeRequest $request
      *
      * @return CreateGatewayBlockVolumeResponse
@@ -1213,6 +642,20 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Creates a cache disk for a gateway.
+     *
+     * @remarks
+     * ### Operation description
+     * When you call this operation, note the following items:
+     * - This operation is valid only for online gateways.
+     * - If the gateway uses the subscription billing method, this operation returns a buyURL. The cache disk is automatically created after you complete the payment.
+     * - If the gateway uses the pay-as-you-go billing method, this operation returns the ID of the task that creates the cache disk.
+     *
+     * @param request - CreateGatewayCacheDiskRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateGatewayCacheDiskResponse
+     *
      * @param CreateGatewayCacheDiskRequest $request
      * @param RuntimeOptions                $runtime
      *
@@ -1220,42 +663,60 @@ class Sgw extends OpenApiClient
      */
     public function createGatewayCacheDiskWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->cacheDiskCategory)) {
-            $query['CacheDiskCategory'] = $request->cacheDiskCategory;
+        if (null !== $request->cacheDiskCategory) {
+            @$query['CacheDiskCategory'] = $request->cacheDiskCategory;
         }
-        if (!Utils::isUnset($request->cacheDiskSizeInGB)) {
-            $query['CacheDiskSizeInGB'] = $request->cacheDiskSizeInGB;
+
+        if (null !== $request->cacheDiskSizeInGB) {
+            @$query['CacheDiskSizeInGB'] = $request->cacheDiskSizeInGB;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->performanceLevel)) {
-            $query['PerformanceLevel'] = $request->performanceLevel;
+
+        if (null !== $request->performanceLevel) {
+            @$query['PerformanceLevel'] = $request->performanceLevel;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'CreateGatewayCacheDisk',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'CreateGatewayCacheDisk',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return CreateGatewayCacheDiskResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Creates a cache disk for a gateway.
+     *
+     * @remarks
+     * ### Operation description
+     * When you call this operation, note the following items:
+     * - This operation is valid only for online gateways.
+     * - If the gateway uses the subscription billing method, this operation returns a buyURL. The cache disk is automatically created after you complete the payment.
+     * - If the gateway uses the pay-as-you-go billing method, this operation returns the ID of the task that creates the cache disk.
+     *
+     * @param request - CreateGatewayCacheDiskRequest
+     *
+     * @returns CreateGatewayCacheDiskResponse
+     *
      * @param CreateGatewayCacheDiskRequest $request
      *
      * @return CreateGatewayCacheDiskResponse
@@ -1268,154 +729,239 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param CreateGatewayFileShareRequest $request
+     * Creates a file share on a file gateway.
+     *
+     * @remarks
+     * When you call this operation, take note of the following items:
+     * - A file gateway is deployed and has an unused cache disk.
+     * - You have an Object Storage Service (OSS) bucket.
+     *
+     * @param tmpReq - CreateGatewayFileShareRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateGatewayFileShareResponse
+     *
+     * @param CreateGatewayFileShareRequest $tmpReq
      * @param RuntimeOptions                $runtime
      *
      * @return CreateGatewayFileShareResponse
      */
-    public function createGatewayFileShareWithOptions($request, $runtime)
+    public function createGatewayFileShareWithOptions($tmpReq, $runtime)
     {
-        Utils::validateModel($request);
+        $tmpReq->validate();
+        $request = new CreateGatewayFileShareShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->bucketInfos) {
+            $request->bucketInfosShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->bucketInfos, 'BucketInfos', 'json');
+        }
+
         $query = [];
-        if (!Utils::isUnset($request->accessBasedEnumeration)) {
-            $query['AccessBasedEnumeration'] = $request->accessBasedEnumeration;
+        if (null !== $request->accessBasedEnumeration) {
+            @$query['AccessBasedEnumeration'] = $request->accessBasedEnumeration;
         }
-        if (!Utils::isUnset($request->backendLimit)) {
-            $query['BackendLimit'] = $request->backendLimit;
+
+        if (null !== $request->backendLimit) {
+            @$query['BackendLimit'] = $request->backendLimit;
         }
-        if (!Utils::isUnset($request->browsable)) {
-            $query['Browsable'] = $request->browsable;
+
+        if (null !== $request->bindIPAddr) {
+            @$query['BindIPAddr'] = $request->bindIPAddr;
         }
-        if (!Utils::isUnset($request->bypassCacheRead)) {
-            $query['BypassCacheRead'] = $request->bypassCacheRead;
+
+        if (null !== $request->browsable) {
+            @$query['Browsable'] = $request->browsable;
         }
-        if (!Utils::isUnset($request->cacheMode)) {
-            $query['CacheMode'] = $request->cacheMode;
+
+        if (null !== $request->bucketInfosShrink) {
+            @$query['BucketInfos'] = $request->bucketInfosShrink;
         }
-        if (!Utils::isUnset($request->clientSideCmk)) {
-            $query['ClientSideCmk'] = $request->clientSideCmk;
+
+        if (null !== $request->bucketStub) {
+            @$query['BucketStub'] = $request->bucketStub;
         }
-        if (!Utils::isUnset($request->clientSideEncryption)) {
-            $query['ClientSideEncryption'] = $request->clientSideEncryption;
+
+        if (null !== $request->bypassCacheRead) {
+            @$query['BypassCacheRead'] = $request->bypassCacheRead;
         }
-        if (!Utils::isUnset($request->directIO)) {
-            $query['DirectIO'] = $request->directIO;
+
+        if (null !== $request->cacheMode) {
+            @$query['CacheMode'] = $request->cacheMode;
         }
-        if (!Utils::isUnset($request->downloadLimit)) {
-            $query['DownloadLimit'] = $request->downloadLimit;
+
+        if (null !== $request->clientSideCmk) {
+            @$query['ClientSideCmk'] = $request->clientSideCmk;
         }
-        if (!Utils::isUnset($request->fastReclaim)) {
-            $query['FastReclaim'] = $request->fastReclaim;
+
+        if (null !== $request->clientSideEncryption) {
+            @$query['ClientSideEncryption'] = $request->clientSideEncryption;
         }
-        if (!Utils::isUnset($request->frontendLimit)) {
-            $query['FrontendLimit'] = $request->frontendLimit;
+
+        if (null !== $request->directIO) {
+            @$query['DirectIO'] = $request->directIO;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->downloadLimit) {
+            @$query['DownloadLimit'] = $request->downloadLimit;
         }
-        if (!Utils::isUnset($request->ignoreDelete)) {
-            $query['IgnoreDelete'] = $request->ignoreDelete;
+
+        if (null !== $request->fastReclaim) {
+            @$query['FastReclaim'] = $request->fastReclaim;
         }
-        if (!Utils::isUnset($request->inPlace)) {
-            $query['InPlace'] = $request->inPlace;
+
+        if (null !== $request->frontendLimit) {
+            @$query['FrontendLimit'] = $request->frontendLimit;
         }
-        if (!Utils::isUnset($request->kmsRotatePeriod)) {
-            $query['KmsRotatePeriod'] = $request->kmsRotatePeriod;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->lagPeriod)) {
-            $query['LagPeriod'] = $request->lagPeriod;
+
+        if (null !== $request->ignoreDelete) {
+            @$query['IgnoreDelete'] = $request->ignoreDelete;
         }
-        if (!Utils::isUnset($request->localFilePath)) {
-            $query['LocalFilePath'] = $request->localFilePath;
+
+        if (null !== $request->inPlace) {
+            @$query['InPlace'] = $request->inPlace;
         }
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
+
+        if (null !== $request->kmsRotatePeriod) {
+            @$query['KmsRotatePeriod'] = $request->kmsRotatePeriod;
         }
-        if (!Utils::isUnset($request->nfsV4Optimization)) {
-            $query['NfsV4Optimization'] = $request->nfsV4Optimization;
+
+        if (null !== $request->lagPeriod) {
+            @$query['LagPeriod'] = $request->lagPeriod;
         }
-        if (!Utils::isUnset($request->ossBucketName)) {
-            $query['OssBucketName'] = $request->ossBucketName;
+
+        if (null !== $request->localFilePath) {
+            @$query['LocalFilePath'] = $request->localFilePath;
         }
-        if (!Utils::isUnset($request->ossBucketSsl)) {
-            $query['OssBucketSsl'] = $request->ossBucketSsl;
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
         }
-        if (!Utils::isUnset($request->ossEndpoint)) {
-            $query['OssEndpoint'] = $request->ossEndpoint;
+
+        if (null !== $request->nfsV4Optimization) {
+            @$query['NfsV4Optimization'] = $request->nfsV4Optimization;
         }
-        if (!Utils::isUnset($request->partialSyncPaths)) {
-            $query['PartialSyncPaths'] = $request->partialSyncPaths;
+
+        if (null !== $request->ossBucketName) {
+            @$query['OssBucketName'] = $request->ossBucketName;
         }
-        if (!Utils::isUnset($request->pathPrefix)) {
-            $query['PathPrefix'] = $request->pathPrefix;
+
+        if (null !== $request->ossBucketRegionId) {
+            @$query['OssBucketRegionId'] = $request->ossBucketRegionId;
         }
-        if (!Utils::isUnset($request->pollingInterval)) {
-            $query['PollingInterval'] = $request->pollingInterval;
+
+        if (null !== $request->ossBucketSsl) {
+            @$query['OssBucketSsl'] = $request->ossBucketSsl;
         }
-        if (!Utils::isUnset($request->readOnlyClientList)) {
-            $query['ReadOnlyClientList'] = $request->readOnlyClientList;
+
+        if (null !== $request->ossEndpoint) {
+            @$query['OssEndpoint'] = $request->ossEndpoint;
         }
-        if (!Utils::isUnset($request->readOnlyUserList)) {
-            $query['ReadOnlyUserList'] = $request->readOnlyUserList;
+
+        if (null !== $request->partialSyncPaths) {
+            @$query['PartialSyncPaths'] = $request->partialSyncPaths;
         }
-        if (!Utils::isUnset($request->readWriteClientList)) {
-            $query['ReadWriteClientList'] = $request->readWriteClientList;
+
+        if (null !== $request->pathPrefix) {
+            @$query['PathPrefix'] = $request->pathPrefix;
         }
-        if (!Utils::isUnset($request->readWriteUserList)) {
-            $query['ReadWriteUserList'] = $request->readWriteUserList;
+
+        if (null !== $request->pollingInterval) {
+            @$query['PollingInterval'] = $request->pollingInterval;
         }
-        if (!Utils::isUnset($request->remoteSync)) {
-            $query['RemoteSync'] = $request->remoteSync;
+
+        if (null !== $request->readOnlyClientList) {
+            @$query['ReadOnlyClientList'] = $request->readOnlyClientList;
         }
-        if (!Utils::isUnset($request->remoteSyncDownload)) {
-            $query['RemoteSyncDownload'] = $request->remoteSyncDownload;
+
+        if (null !== $request->readOnlyUserList) {
+            @$query['ReadOnlyUserList'] = $request->readOnlyUserList;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->readWriteClientList) {
+            @$query['ReadWriteClientList'] = $request->readWriteClientList;
         }
-        if (!Utils::isUnset($request->serverSideAlgorithm)) {
-            $query['ServerSideAlgorithm'] = $request->serverSideAlgorithm;
+
+        if (null !== $request->readWriteUserList) {
+            @$query['ReadWriteUserList'] = $request->readWriteUserList;
         }
-        if (!Utils::isUnset($request->serverSideCmk)) {
-            $query['ServerSideCmk'] = $request->serverSideCmk;
+
+        if (null !== $request->remoteSync) {
+            @$query['RemoteSync'] = $request->remoteSync;
         }
-        if (!Utils::isUnset($request->serverSideEncryption)) {
-            $query['ServerSideEncryption'] = $request->serverSideEncryption;
+
+        if (null !== $request->remoteSyncDownload) {
+            @$query['RemoteSyncDownload'] = $request->remoteSyncDownload;
         }
-        if (!Utils::isUnset($request->shareProtocol)) {
-            $query['ShareProtocol'] = $request->shareProtocol;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->squash)) {
-            $query['Squash'] = $request->squash;
+
+        if (null !== $request->serverSideAlgorithm) {
+            @$query['ServerSideAlgorithm'] = $request->serverSideAlgorithm;
         }
-        if (!Utils::isUnset($request->supportArchive)) {
-            $query['SupportArchive'] = $request->supportArchive;
+
+        if (null !== $request->serverSideCmk) {
+            @$query['ServerSideCmk'] = $request->serverSideCmk;
         }
-        if (!Utils::isUnset($request->transferAcceleration)) {
-            $query['TransferAcceleration'] = $request->transferAcceleration;
+
+        if (null !== $request->serverSideEncryption) {
+            @$query['ServerSideEncryption'] = $request->serverSideEncryption;
         }
-        if (!Utils::isUnset($request->windowsAcl)) {
-            $query['WindowsAcl'] = $request->windowsAcl;
+
+        if (null !== $request->shareProtocol) {
+            @$query['ShareProtocol'] = $request->shareProtocol;
         }
+
+        if (null !== $request->squash) {
+            @$query['Squash'] = $request->squash;
+        }
+
+        if (null !== $request->supportArchive) {
+            @$query['SupportArchive'] = $request->supportArchive;
+        }
+
+        if (null !== $request->transferAcceleration) {
+            @$query['TransferAcceleration'] = $request->transferAcceleration;
+        }
+
+        if (null !== $request->windowsAcl) {
+            @$query['WindowsAcl'] = $request->windowsAcl;
+        }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'CreateGatewayFileShare',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'CreateGatewayFileShare',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return CreateGatewayFileShareResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Creates a file share on a file gateway.
+     *
+     * @remarks
+     * When you call this operation, take note of the following items:
+     * - A file gateway is deployed and has an unused cache disk.
+     * - You have an Object Storage Service (OSS) bucket.
+     *
+     * @param request - CreateGatewayFileShareRequest
+     *
+     * @returns CreateGatewayFileShareResponse
+     *
      * @param CreateGatewayFileShareRequest $request
      *
      * @return CreateGatewayFileShareResponse
@@ -1428,6 +974,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Creates gateway log monitoring.
+     *
+     * @param request - CreateGatewayLoggingRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateGatewayLoggingResponse
+     *
      * @param CreateGatewayLoggingRequest $request
      * @param RuntimeOptions              $runtime
      *
@@ -1435,39 +988,49 @@ class Sgw extends OpenApiClient
      */
     public function createGatewayLoggingWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->slsLogstore)) {
-            $query['SlsLogstore'] = $request->slsLogstore;
+
+        if (null !== $request->slsLogstore) {
+            @$query['SlsLogstore'] = $request->slsLogstore;
         }
-        if (!Utils::isUnset($request->slsProject)) {
-            $query['SlsProject'] = $request->slsProject;
+
+        if (null !== $request->slsProject) {
+            @$query['SlsProject'] = $request->slsProject;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'CreateGatewayLogging',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'CreateGatewayLogging',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return CreateGatewayLoggingResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Creates gateway log monitoring.
+     *
+     * @param request - CreateGatewayLoggingRequest
+     *
+     * @returns CreateGatewayLoggingResponse
+     *
      * @param CreateGatewayLoggingRequest $request
      *
      * @return CreateGatewayLoggingResponse
@@ -1480,6 +1043,17 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Adds an SMB user to a file gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following items:
+     * - If your Cloud Storage Gateway is connected to an AD server, this operation fails. In this case, you can create an SMB user on the AD server.
+     *
+     * @param request - CreateGatewaySMBUserRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateGatewaySMBUserResponse
+     *
      * @param CreateGatewaySMBUserRequest $request
      * @param RuntimeOptions              $runtime
      *
@@ -1487,39 +1061,53 @@ class Sgw extends OpenApiClient
      */
     public function createGatewaySMBUserWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->password)) {
-            $query['Password'] = $request->password;
+
+        if (null !== $request->password) {
+            @$query['Password'] = $request->password;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->username)) {
-            $query['Username'] = $request->username;
+
+        if (null !== $request->username) {
+            @$query['Username'] = $request->username;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'CreateGatewaySMBUser',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'CreateGatewaySMBUser',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return CreateGatewaySMBUserResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Adds an SMB user to a file gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following items:
+     * - If your Cloud Storage Gateway is connected to an AD server, this operation fails. In this case, you can create an SMB user on the AD server.
+     *
+     * @param request - CreateGatewaySMBUserRequest
+     *
+     * @returns CreateGatewaySMBUserResponse
+     *
      * @param CreateGatewaySMBUserRequest $request
      *
      * @return CreateGatewaySMBUserResponse
@@ -1532,6 +1120,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Creates a gateway cluster.
+     *
+     * @param request - CreateStorageBundleRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateStorageBundleResponse
+     *
      * @param CreateStorageBundleRequest $request
      * @param RuntimeOptions             $runtime
      *
@@ -1539,39 +1134,49 @@ class Sgw extends OpenApiClient
      */
     public function createStorageBundleWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->backendBucketRegionId)) {
-            $query['BackendBucketRegionId'] = $request->backendBucketRegionId;
+        if (null !== $request->backendBucketRegionId) {
+            @$query['BackendBucketRegionId'] = $request->backendBucketRegionId;
         }
-        if (!Utils::isUnset($request->description)) {
-            $query['Description'] = $request->description;
+
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
         }
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'CreateStorageBundle',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'CreateStorageBundle',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return CreateStorageBundleResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Creates a gateway cluster.
+     *
+     * @param request - CreateStorageBundleRequest
+     *
+     * @returns CreateStorageBundleResponse
+     *
      * @param CreateStorageBundleRequest $request
      *
      * @return CreateStorageBundleResponse
@@ -1584,106 +1189,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DeleteCSGClientsRequest $tmpReq
-     * @param RuntimeOptions          $runtime
+     * Deletes a specified express synchronization group.
      *
-     * @return DeleteCSGClientsResponse
-     */
-    public function deleteCSGClientsWithOptions($tmpReq, $runtime)
-    {
-        Utils::validateModel($tmpReq);
-        $request = new DeleteCSGClientsShrinkRequest([]);
-        OpenApiUtilClient::convert($tmpReq, $request);
-        if (!Utils::isUnset($tmpReq->clientIds)) {
-            $request->clientIdsShrink = OpenApiUtilClient::arrayToStringWithSpecifiedStyle($tmpReq->clientIds, 'ClientIds', 'json');
-        }
-        $query = [];
-        if (!Utils::isUnset($request->clientIdsShrink)) {
-            $query['ClientIds'] = $request->clientIdsShrink;
-        }
-        if (!Utils::isUnset($request->clientRegionId)) {
-            $query['ClientRegionId'] = $request->clientRegionId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DeleteCSGClients',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DeleteCSGClientsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DeleteCSGClientsRequest $request
+     * @param request - DeleteExpressSyncRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DeleteCSGClientsResponse
-     */
-    public function deleteCSGClients($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->deleteCSGClientsWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DeleteElasticGatewayPrivateZoneRequest $request
-     * @param RuntimeOptions                         $runtime
+     * @returns DeleteExpressSyncResponse
      *
-     * @return DeleteElasticGatewayPrivateZoneResponse
-     */
-    public function deleteElasticGatewayPrivateZoneWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DeleteElasticGatewayPrivateZone',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DeleteElasticGatewayPrivateZoneResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DeleteElasticGatewayPrivateZoneRequest $request
-     *
-     * @return DeleteElasticGatewayPrivateZoneResponse
-     */
-    public function deleteElasticGatewayPrivateZone($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->deleteElasticGatewayPrivateZoneWithOptions($request, $runtime);
-    }
-
-    /**
      * @param DeleteExpressSyncRequest $request
      * @param RuntimeOptions           $runtime
      *
@@ -1691,33 +1203,41 @@ class Sgw extends OpenApiClient
      */
     public function deleteExpressSyncWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->expressSyncId)) {
-            $query['ExpressSyncId'] = $request->expressSyncId;
+        if (null !== $request->expressSyncId) {
+            @$query['ExpressSyncId'] = $request->expressSyncId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DeleteExpressSync',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeleteExpressSync',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeleteExpressSyncResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Deletes a specified express synchronization group.
+     *
+     * @param request - DeleteExpressSyncRequest
+     *
+     * @returns DeleteExpressSyncResponse
+     *
      * @param DeleteExpressSyncRequest $request
      *
      * @return DeleteExpressSyncResponse
@@ -1730,6 +1250,21 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Deletes a pay-as-you-go gateway from its associated cluster.
+     *
+     * @remarks
+     * ### Operation description
+     * Take note of the following when you invoke this operation:
+     * - You can delete only pay-as-you-go gateways.
+     * - You can delete only gateways that are in the initialization (Initialized), Activated, Running, Unknown, Failed, or Stopped state.
+     * - If you have deleted the instance in the Cloud Storage Gateway console but the instance is still displayed in the Resource Management console, this may be caused by cached information or synchronization delays. Wait a moment for the system to automatically update the status. If the status is not updated after a long time, try refreshing the page or wait for automatic synchronization.
+     * >Warning: Deleting a gateway causes a break in your business and data synchronization. Proceed with caution.
+     *
+     * @param request - DeleteGatewayRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteGatewayResponse
+     *
      * @param DeleteGatewayRequest $request
      * @param RuntimeOptions       $runtime
      *
@@ -1737,39 +1272,57 @@ class Sgw extends OpenApiClient
      */
     public function deleteGatewayWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->reasonDetail)) {
-            $query['ReasonDetail'] = $request->reasonDetail;
+
+        if (null !== $request->reasonDetail) {
+            @$query['ReasonDetail'] = $request->reasonDetail;
         }
-        if (!Utils::isUnset($request->reasonType)) {
-            $query['ReasonType'] = $request->reasonType;
+
+        if (null !== $request->reasonType) {
+            @$query['ReasonType'] = $request->reasonType;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DeleteGateway',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeleteGateway',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeleteGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Deletes a pay-as-you-go gateway from its associated cluster.
+     *
+     * @remarks
+     * ### Operation description
+     * Take note of the following when you invoke this operation:
+     * - You can delete only pay-as-you-go gateways.
+     * - You can delete only gateways that are in the initialization (Initialized), Activated, Running, Unknown, Failed, or Stopped state.
+     * - If you have deleted the instance in the Cloud Storage Gateway console but the instance is still displayed in the Resource Management console, this may be caused by cached information or synchronization delays. Wait a moment for the system to automatically update the status. If the status is not updated after a long time, try refreshing the page or wait for automatic synchronization.
+     * >Warning: Deleting a gateway causes a break in your business and data synchronization. Proceed with caution.
+     *
+     * @param request - DeleteGatewayRequest
+     *
+     * @returns DeleteGatewayResponse
+     *
      * @param DeleteGatewayRequest $request
      *
      * @return DeleteGatewayResponse
@@ -1782,6 +1335,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Deletes a specified block volume of a block gateway.
+     *
+     * @param request - DeleteGatewayBlockVolumesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteGatewayBlockVolumesResponse
+     *
      * @param DeleteGatewayBlockVolumesRequest $request
      * @param RuntimeOptions                   $runtime
      *
@@ -1789,39 +1349,49 @@ class Sgw extends OpenApiClient
      */
     public function deleteGatewayBlockVolumesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
+
+        if (null !== $request->indexId) {
+            @$query['IndexId'] = $request->indexId;
         }
-        if (!Utils::isUnset($request->isSourceDeletion)) {
-            $query['IsSourceDeletion'] = $request->isSourceDeletion;
+
+        if (null !== $request->isSourceDeletion) {
+            @$query['IsSourceDeletion'] = $request->isSourceDeletion;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DeleteGatewayBlockVolumes',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeleteGatewayBlockVolumes',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeleteGatewayBlockVolumesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Deletes a specified block volume of a block gateway.
+     *
+     * @param request - DeleteGatewayBlockVolumesRequest
+     *
+     * @returns DeleteGatewayBlockVolumesResponse
+     *
      * @param DeleteGatewayBlockVolumesRequest $request
      *
      * @return DeleteGatewayBlockVolumesResponse
@@ -1834,6 +1404,18 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Deletes a cache disk from a file gateway.
+     *
+     * @remarks
+     * When you call this operation, take note of the following items:
+     * - This operation is valid only for online gateways.
+     * - You can delete only pay-as-you-go cache disks.
+     *
+     * @param request - DeleteGatewayCacheDiskRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteGatewayCacheDiskResponse
+     *
      * @param DeleteGatewayCacheDiskRequest $request
      * @param RuntimeOptions                $runtime
      *
@@ -1841,39 +1423,54 @@ class Sgw extends OpenApiClient
      */
     public function deleteGatewayCacheDiskWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->cacheId)) {
-            $query['CacheId'] = $request->cacheId;
+        if (null !== $request->cacheId) {
+            @$query['CacheId'] = $request->cacheId;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->localFilePath)) {
-            $query['LocalFilePath'] = $request->localFilePath;
+
+        if (null !== $request->localFilePath) {
+            @$query['LocalFilePath'] = $request->localFilePath;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DeleteGatewayCacheDisk',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeleteGatewayCacheDisk',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeleteGatewayCacheDiskResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Deletes a cache disk from a file gateway.
+     *
+     * @remarks
+     * When you call this operation, take note of the following items:
+     * - This operation is valid only for online gateways.
+     * - You can delete only pay-as-you-go cache disks.
+     *
+     * @param request - DeleteGatewayCacheDiskRequest
+     *
+     * @returns DeleteGatewayCacheDiskResponse
+     *
      * @param DeleteGatewayCacheDiskRequest $request
      *
      * @return DeleteGatewayCacheDiskResponse
@@ -1886,6 +1483,20 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Deletes one or more file shares from a file gateway.
+     *
+     * @remarks
+     * ### Description
+     * >Warning:
+     * - Deleting a file share interrupts services and data synchronization. Use this operation with caution.
+     * - Before you delete a Network File System (NFS) share, unmount it from the client. If you delete the share or the gateway before you unmount it, the mount target cannot be unmounted. Subsequent operations on the mount directory will freeze or become unresponsive.
+     * - Deleting a file share does not stop billing for the gateway. If you no longer need the gateway, call the [DeleteGateway](https://help.aliyun.com/zh/csg/developer-reference/api-sgw-2018-05-11-deletegateway?spm=a2c4g.11186623.help-menu-53923.d_5_1_3_1_3.15947491Vl7Ja9\\&scm=20140722.H_2874297._.OR_help-T_cn~zh-V_1) operation to delete the gateway and avoid further charges.
+     *
+     * @param request - DeleteGatewayFileSharesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteGatewayFileSharesResponse
+     *
      * @param DeleteGatewayFileSharesRequest $request
      * @param RuntimeOptions                 $runtime
      *
@@ -1893,39 +1504,56 @@ class Sgw extends OpenApiClient
      */
     public function deleteGatewayFileSharesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->force)) {
-            $query['Force'] = $request->force;
+        if (null !== $request->force) {
+            @$query['Force'] = $request->force;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
+
+        if (null !== $request->indexId) {
+            @$query['IndexId'] = $request->indexId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DeleteGatewayFileShares',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeleteGatewayFileShares',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeleteGatewayFileSharesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Deletes one or more file shares from a file gateway.
+     *
+     * @remarks
+     * ### Description
+     * >Warning:
+     * - Deleting a file share interrupts services and data synchronization. Use this operation with caution.
+     * - Before you delete a Network File System (NFS) share, unmount it from the client. If you delete the share or the gateway before you unmount it, the mount target cannot be unmounted. Subsequent operations on the mount directory will freeze or become unresponsive.
+     * - Deleting a file share does not stop billing for the gateway. If you no longer need the gateway, call the [DeleteGateway](https://help.aliyun.com/zh/csg/developer-reference/api-sgw-2018-05-11-deletegateway?spm=a2c4g.11186623.help-menu-53923.d_5_1_3_1_3.15947491Vl7Ja9\\&scm=20140722.H_2874297._.OR_help-T_cn~zh-V_1) operation to delete the gateway and avoid further charges.
+     *
+     * @param request - DeleteGatewayFileSharesRequest
+     *
+     * @returns DeleteGatewayFileSharesResponse
+     *
      * @param DeleteGatewayFileSharesRequest $request
      *
      * @return DeleteGatewayFileSharesResponse
@@ -1938,6 +1566,21 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Deletes gateway log monitoring.
+     *
+     * @remarks
+     * ### Operation description
+     * Take note of the following items when you call this operation:
+     * - If you no longer need the log monitoring feature, you can call this operation to delete the specified log monitoring.
+     * - Make sure that you have created a Cloud Storage Gateway and created gateway log monitoring.
+     *  - You can delete gateway log monitoring only when its status is Enabled or Disabled.
+     *  <props="china">- You can call the [DescribeGatewayLogging](https://www.alibabacloud.com/help/en/csg/developer-reference/api-describegatewaylogging) operation to query the status of gateway log monitoring.<props="intl">- You can call the [DescribeGatewayLogging](https://www.alibabacloud.com/help/zh/csg/developer-reference/api-describegatewaylogging?spm=a2c63.p38356.0.0.19107582L1BU5t) operation to query the status of gateway log monitoring.
+     *
+     * @param request - DeleteGatewayLoggingRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteGatewayLoggingResponse
+     *
      * @param DeleteGatewayLoggingRequest $request
      * @param RuntimeOptions              $runtime
      *
@@ -1945,33 +1588,49 @@ class Sgw extends OpenApiClient
      */
     public function deleteGatewayLoggingWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DeleteGatewayLogging',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeleteGatewayLogging',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeleteGatewayLoggingResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Deletes gateway log monitoring.
+     *
+     * @remarks
+     * ### Operation description
+     * Take note of the following items when you call this operation:
+     * - If you no longer need the log monitoring feature, you can call this operation to delete the specified log monitoring.
+     * - Make sure that you have created a Cloud Storage Gateway and created gateway log monitoring.
+     *  - You can delete gateway log monitoring only when its status is Enabled or Disabled.
+     *  <props="china">- You can call the [DescribeGatewayLogging](https://www.alibabacloud.com/help/en/csg/developer-reference/api-describegatewaylogging) operation to query the status of gateway log monitoring.<props="intl">- You can call the [DescribeGatewayLogging](https://www.alibabacloud.com/help/zh/csg/developer-reference/api-describegatewaylogging?spm=a2c63.p38356.0.0.19107582L1BU5t) operation to query the status of gateway log monitoring.
+     *
+     * @param request - DeleteGatewayLoggingRequest
+     *
+     * @returns DeleteGatewayLoggingResponse
+     *
      * @param DeleteGatewayLoggingRequest $request
      *
      * @return DeleteGatewayLoggingResponse
@@ -1984,6 +1643,19 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Deletes a specified SMB user from a file gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following items:
+     * - Make sure that you have created a Cloud Storage Gateway. If you have not created one, you can call the CreateGateway operation to create a Cloud Storage Gateway.
+     *
+     * - If your Cloud Storage Gateway is connected to an AD server, this operation will fail. In this case, you can delete the SMB user on the AD server.
+     *
+     * @param request - DeleteGatewaySMBUserRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteGatewaySMBUserResponse
+     *
      * @param DeleteGatewaySMBUserRequest $request
      * @param RuntimeOptions              $runtime
      *
@@ -1991,36 +1663,51 @@ class Sgw extends OpenApiClient
      */
     public function deleteGatewaySMBUserWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->username)) {
-            $query['Username'] = $request->username;
+
+        if (null !== $request->username) {
+            @$query['Username'] = $request->username;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DeleteGatewaySMBUser',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeleteGatewaySMBUser',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeleteGatewaySMBUserResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Deletes a specified SMB user from a file gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following items:
+     * - Make sure that you have created a Cloud Storage Gateway. If you have not created one, you can call the CreateGateway operation to create a Cloud Storage Gateway.
+     *
+     * - If your Cloud Storage Gateway is connected to an AD server, this operation will fail. In this case, you can delete the SMB user on the AD server.
+     *
+     * @param request - DeleteGatewaySMBUserRequest
+     *
+     * @returns DeleteGatewaySMBUserResponse
+     *
      * @param DeleteGatewaySMBUserRequest $request
      *
      * @return DeleteGatewaySMBUserResponse
@@ -2033,6 +1720,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Deletes a specified gateway cluster. If the gateway cluster contains online or offline cloud storage gateways, delete all gateways before deleting the gateway cluster.
+     *
+     * @param request - DeleteStorageBundleRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteStorageBundleResponse
+     *
      * @param DeleteStorageBundleRequest $request
      * @param RuntimeOptions             $runtime
      *
@@ -2040,33 +1734,41 @@ class Sgw extends OpenApiClient
      */
     public function deleteStorageBundleWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->storageBundleId)) {
-            $query['StorageBundleId'] = $request->storageBundleId;
+
+        if (null !== $request->storageBundleId) {
+            @$query['StorageBundleId'] = $request->storageBundleId;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DeleteStorageBundle',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeleteStorageBundle',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeleteStorageBundleResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Deletes a specified gateway cluster. If the gateway cluster contains online or offline cloud storage gateways, delete all gateways before deleting the gateway cluster.
+     *
+     * @param request - DeleteStorageBundleRequest
+     *
+     * @returns DeleteStorageBundleResponse
+     *
      * @param DeleteStorageBundleRequest $request
      *
      * @return DeleteStorageBundleResponse
@@ -2079,118 +1781,19 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DeployCSGClientsRequest $tmpReq
-     * @param RuntimeOptions          $runtime
+     * You can call the DeployGateway operation to deploy a pay-as-you-go gateway.
      *
-     * @return DeployCSGClientsResponse
-     */
-    public function deployCSGClientsWithOptions($tmpReq, $runtime)
-    {
-        Utils::validateModel($tmpReq);
-        $request = new DeployCSGClientsShrinkRequest([]);
-        OpenApiUtilClient::convert($tmpReq, $request);
-        if (!Utils::isUnset($tmpReq->ecsInstanceIds)) {
-            $request->ecsInstanceIdsShrink = OpenApiUtilClient::arrayToStringWithSpecifiedStyle($tmpReq->ecsInstanceIds, 'EcsInstanceIds', 'json');
-        }
-        $query = [];
-        if (!Utils::isUnset($request->clientRegionId)) {
-            $query['ClientRegionId'] = $request->clientRegionId;
-        }
-        if (!Utils::isUnset($request->ecsInstanceIdsShrink)) {
-            $query['EcsInstanceIds'] = $request->ecsInstanceIdsShrink;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->vpcId)) {
-            $query['VpcId'] = $request->vpcId;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DeployCSGClients',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DeployCSGClientsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DeployCSGClientsRequest $request
+     * @remarks
+     * When you call this operation, note the following:
+     * - This operation supports only pay-as-you-go cloud-based file gateways.
+     * - You can deploy only cloud-based file gateways that are in the Initialized status.
+     * - After the gateway is deployed, you can call the DescribeGateway operation to query the status of the gateway. The gateway is successfully deployed if its status is Running.
      *
-     * @return DeployCSGClientsResponse
-     */
-    public function deployCSGClients($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->deployCSGClientsWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DeployCacheDiskRequest $request
-     * @param RuntimeOptions         $runtime
+     * @param request - DeployGatewayRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DeployCacheDiskResponse
-     */
-    public function deployCacheDiskWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->cacheConfig)) {
-            $query['CacheConfig'] = $request->cacheConfig;
-        }
-        if (!Utils::isUnset($request->diskCategory)) {
-            $query['DiskCategory'] = $request->diskCategory;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->sizeInGB)) {
-            $query['SizeInGB'] = $request->sizeInGB;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DeployCacheDisk',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DeployCacheDiskResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DeployCacheDiskRequest $request
+     * @returns DeployGatewayResponse
      *
-     * @return DeployCacheDiskResponse
-     */
-    public function deployCacheDisk($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->deployCacheDiskWithOptions($request, $runtime);
-    }
-
-    /**
      * @param DeployGatewayRequest $request
      * @param RuntimeOptions       $runtime
      *
@@ -2198,36 +1801,51 @@ class Sgw extends OpenApiClient
      */
     public function deployGatewayWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayClass)) {
-            $query['GatewayClass'] = $request->gatewayClass;
+        if (null !== $request->gatewayClass) {
+            @$query['GatewayClass'] = $request->gatewayClass;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DeployGateway',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeployGateway',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeployGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * You can call the DeployGateway operation to deploy a pay-as-you-go gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following:
+     * - This operation supports only pay-as-you-go cloud-based file gateways.
+     * - You can deploy only cloud-based file gateways that are in the Initialized status.
+     * - After the gateway is deployed, you can call the DescribeGateway operation to query the status of the gateway. The gateway is successfully deployed if its status is Running.
+     *
+     * @param request - DeployGatewayRequest
+     *
+     * @returns DeployGatewayResponse
+     *
      * @param DeployGatewayRequest $request
      *
      * @return DeployGatewayResponse
@@ -2240,6 +1858,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Queries the account configuration information.
+     *
+     * @param request - DescribeAccountConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeAccountConfigResponse
+     *
      * @param DescribeAccountConfigRequest $request
      * @param RuntimeOptions               $runtime
      *
@@ -2247,33 +1872,41 @@ class Sgw extends OpenApiClient
      */
     public function describeAccountConfigWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeAccountConfig',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeAccountConfig',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeAccountConfigResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the account configuration information.
+     *
+     * @param request - DescribeAccountConfigRequest
+     *
+     * @returns DescribeAccountConfigResponse
+     *
      * @param DescribeAccountConfigRequest $request
      *
      * @return DescribeAccountConfigResponse
@@ -2286,263 +1919,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeBlockVolumeSnapshotsRequest $request
-     * @param RuntimeOptions                      $runtime
+     * Queries for shares that are associated with an express synchronization group or can be added to the group. The returned information includes details such as the gateway name, cluster ID, and share name.
      *
-     * @return DescribeBlockVolumeSnapshotsResponse
-     */
-    public function describeBlockVolumeSnapshotsWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
-        }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
-        }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeBlockVolumeSnapshots',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeBlockVolumeSnapshotsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeBlockVolumeSnapshotsRequest $request
+     * @param request - DescribeExpressSyncSharesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DescribeBlockVolumeSnapshotsResponse
-     */
-    public function describeBlockVolumeSnapshots($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeBlockVolumeSnapshotsWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeCSGClientTasksRequest $request
-     * @param RuntimeOptions                $runtime
+     * @returns DescribeExpressSyncSharesResponse
      *
-     * @return DescribeCSGClientTasksResponse
-     */
-    public function describeCSGClientTasksWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->clientId)) {
-            $query['ClientId'] = $request->clientId;
-        }
-        if (!Utils::isUnset($request->clientRegionId)) {
-            $query['ClientRegionId'] = $request->clientRegionId;
-        }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
-        }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeCSGClientTasks',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeCSGClientTasksResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeCSGClientTasksRequest $request
-     *
-     * @return DescribeCSGClientTasksResponse
-     */
-    public function describeCSGClientTasks($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeCSGClientTasksWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeCSGClientsRequest $request
-     * @param RuntimeOptions            $runtime
-     *
-     * @return DescribeCSGClientsResponse
-     */
-    public function describeCSGClientsWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->clientRegionId)) {
-            $query['ClientRegionId'] = $request->clientRegionId;
-        }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
-        }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeCSGClients',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeCSGClientsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeCSGClientsRequest $request
-     *
-     * @return DescribeCSGClientsResponse
-     */
-    public function describeCSGClients($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeCSGClientsWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeDashboardRequest $request
-     * @param RuntimeOptions           $runtime
-     *
-     * @return DescribeDashboardResponse
-     */
-    public function describeDashboardWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->backendBucketRegionId)) {
-            $query['BackendBucketRegionId'] = $request->backendBucketRegionId;
-        }
-        if (!Utils::isUnset($request->resourceGroupId)) {
-            $query['ResourceGroupId'] = $request->resourceGroupId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeDashboard',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeDashboardResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeDashboardRequest $request
-     *
-     * @return DescribeDashboardResponse
-     */
-    public function describeDashboard($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeDashboardWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeExpireCachesRequest $request
-     * @param RuntimeOptions              $runtime
-     *
-     * @return DescribeExpireCachesResponse
-     */
-    public function describeExpireCachesWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeExpireCaches',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeExpireCachesResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeExpireCachesRequest $request
-     *
-     * @return DescribeExpireCachesResponse
-     */
-    public function describeExpireCaches($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeExpireCachesWithOptions($request, $runtime);
-    }
-
-    /**
      * @param DescribeExpressSyncSharesRequest $request
      * @param RuntimeOptions                   $runtime
      *
@@ -2550,36 +1933,45 @@ class Sgw extends OpenApiClient
      */
     public function describeExpressSyncSharesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->expressSyncIds)) {
-            $query['ExpressSyncIds'] = $request->expressSyncIds;
+        if (null !== $request->expressSyncIds) {
+            @$query['ExpressSyncIds'] = $request->expressSyncIds;
         }
-        if (!Utils::isUnset($request->isExternal)) {
-            $query['IsExternal'] = $request->isExternal;
+
+        if (null !== $request->isExternal) {
+            @$query['IsExternal'] = $request->isExternal;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeExpressSyncShares',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeExpressSyncShares',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeExpressSyncSharesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries for shares that are associated with an express synchronization group or can be added to the group. The returned information includes details such as the gateway name, cluster ID, and share name.
+     *
+     * @param request - DescribeExpressSyncSharesRequest
+     *
+     * @returns DescribeExpressSyncSharesResponse
+     *
      * @param DescribeExpressSyncSharesRequest $request
      *
      * @return DescribeExpressSyncSharesResponse
@@ -2592,6 +1984,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Queries the details of express synchronization groups, including the express synchronization group name, express synchronization group ID, and bucket name.
+     *
+     * @param request - DescribeExpressSyncsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeExpressSyncsResponse
+     *
      * @param DescribeExpressSyncsRequest $request
      * @param RuntimeOptions              $runtime
      *
@@ -2599,36 +1998,45 @@ class Sgw extends OpenApiClient
      */
     public function describeExpressSyncsWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->bucketName)) {
-            $query['BucketName'] = $request->bucketName;
+        if (null !== $request->bucketName) {
+            @$query['BucketName'] = $request->bucketName;
         }
-        if (!Utils::isUnset($request->bucketPrefix)) {
-            $query['BucketPrefix'] = $request->bucketPrefix;
+
+        if (null !== $request->bucketPrefix) {
+            @$query['BucketPrefix'] = $request->bucketPrefix;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeExpressSyncs',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeExpressSyncs',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeExpressSyncsResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the details of express synchronization groups, including the express synchronization group name, express synchronization group ID, and bucket name.
+     *
+     * @param request - DescribeExpressSyncsRequest
+     *
+     * @returns DescribeExpressSyncsResponse
+     *
      * @param DescribeExpressSyncsRequest $request
      *
      * @return DescribeExpressSyncsResponse
@@ -2641,6 +2049,20 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Queries the basic information of a specified gateway, including details such as the gateway status and type.
+     *
+     * @remarks
+     * ### Operation description
+     * Take note of the following items when you call this operation:
+     * <props="china">- Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5&aly_as=C81M1m5N#/hcs_sgw/detail) of Cloud Storage Gateway before calling this operation.
+     * <props="intl">- Make sure that you fully understand the billing methods and pricing of Cloud Storage Gateway before calling this operation.
+     * - If you need to purchase a gateway, you can use the purchase URL or renewal URL returned by this operation to purchase or renew the gateway.
+     *
+     * @param request - DescribeGatewayRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewayResponse
+     *
      * @param DescribeGatewayRequest $request
      * @param RuntimeOptions         $runtime
      *
@@ -2648,33 +2070,48 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGateway',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGateway',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the basic information of a specified gateway, including details such as the gateway status and type.
+     *
+     * @remarks
+     * ### Operation description
+     * Take note of the following items when you call this operation:
+     * <props="china">- Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5&aly_as=C81M1m5N#/hcs_sgw/detail) of Cloud Storage Gateway before calling this operation.
+     * <props="intl">- Make sure that you fully understand the billing methods and pricing of Cloud Storage Gateway before calling this operation.
+     * - If you need to purchase a gateway, you can use the purchase URL or renewal URL returned by this operation to purchase or renew the gateway.
+     *
+     * @param request - DescribeGatewayRequest
+     *
+     * @returns DescribeGatewayResponse
+     *
      * @param DescribeGatewayRequest $request
      *
      * @return DescribeGatewayResponse
@@ -2687,6 +2124,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Retrieves the AD server information configured on the gateway.
+     *
+     * @param request - DescribeGatewayADInfoRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewayADInfoResponse
+     *
      * @param DescribeGatewayADInfoRequest $request
      * @param RuntimeOptions               $runtime
      *
@@ -2694,33 +2138,41 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayADInfoWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayADInfo',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayADInfo',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayADInfoResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Retrieves the AD server information configured on the gateway.
+     *
+     * @param request - DescribeGatewayADInfoRequest
+     *
+     * @returns DescribeGatewayADInfoResponse
+     *
      * @param DescribeGatewayADInfoRequest $request
      *
      * @return DescribeGatewayADInfoResponse
@@ -2733,243 +2185,70 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeGatewayActionsRequest $request
-     * @param RuntimeOptions                $runtime
+     * Queries details about iSCSI gateway volumes, such as operation status, data transfer, address, capacity, port, CHAP, OSS Bucket SSL, LUN ID, and volume status.
      *
-     * @return DescribeGatewayActionsResponse
-     */
-    public function describeGatewayActionsWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayActions',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayActionsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayActionsRequest $request
+     * @remarks
      *
-     * @return DescribeGatewayActionsResponse
-     */
-    public function describeGatewayActions($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayActionsWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeGatewayAuthInfoRequest $request
-     * @param RuntimeOptions                 $runtime
+     * @param request - DescribeGatewayBlockVolumesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DescribeGatewayAuthInfoResponse
-     */
-    public function describeGatewayAuthInfoWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayAuthInfo',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayAuthInfoResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayAuthInfoRequest $request
+     * @returns DescribeGatewayBlockVolumesResponse
      *
-     * @return DescribeGatewayAuthInfoResponse
-     */
-    public function describeGatewayAuthInfo($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayAuthInfoWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeGatewayAutoPlansRequest $request
-     * @param RuntimeOptions                  $runtime
+     * @param DescribeGatewayBlockVolumesRequest $request
+     * @param RuntimeOptions                     $runtime
      *
-     * @return DescribeGatewayAutoPlansResponse
-     */
-    public function describeGatewayAutoPlansWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
-        }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayAutoPlans',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayAutoPlansResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayAutoPlansRequest $request
-     *
-     * @return DescribeGatewayAutoPlansResponse
-     */
-    public function describeGatewayAutoPlans($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayAutoPlansWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeGatewayAutoUpgradeConfigurationRequest $request
-     * @param RuntimeOptions                                 $runtime
-     *
-     * @return DescribeGatewayAutoUpgradeConfigurationResponse
-     */
-    public function describeGatewayAutoUpgradeConfigurationWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayAutoUpgradeConfiguration',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayAutoUpgradeConfigurationResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayAutoUpgradeConfigurationRequest $request
-     *
-     * @return DescribeGatewayAutoUpgradeConfigurationResponse
-     */
-    public function describeGatewayAutoUpgradeConfiguration($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayAutoUpgradeConfigurationWithOptions($request, $runtime);
-    }
-
-    /**
-     * ****
-     *   *
-     * @param DescribeGatewayBlockVolumesRequest $request DescribeGatewayBlockVolumesRequest
-     * @param RuntimeOptions                     $runtime runtime options for this request RuntimeOptions
-     *
-     * @return DescribeGatewayBlockVolumesResponse DescribeGatewayBlockVolumesResponse
+     * @return DescribeGatewayBlockVolumesResponse
      */
     public function describeGatewayBlockVolumesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
+
+        if (null !== $request->indexId) {
+            @$query['IndexId'] = $request->indexId;
         }
-        if (!Utils::isUnset($request->refresh)) {
-            $query['Refresh'] = $request->refresh;
+
+        if (null !== $request->refresh) {
+            @$query['Refresh'] = $request->refresh;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayBlockVolumes',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayBlockVolumes',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayBlockVolumesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * ****
-     *   *
-     * @param DescribeGatewayBlockVolumesRequest $request DescribeGatewayBlockVolumesRequest
+     * Queries details about iSCSI gateway volumes, such as operation status, data transfer, address, capacity, port, CHAP, OSS Bucket SSL, LUN ID, and volume status.
      *
-     * @return DescribeGatewayBlockVolumesResponse DescribeGatewayBlockVolumesResponse
+     * @remarks
+     *
+     * @param request - DescribeGatewayBlockVolumesRequest
+     *
+     * @returns DescribeGatewayBlockVolumesResponse
+     *
+     * @param DescribeGatewayBlockVolumesRequest $request
+     *
+     * @return DescribeGatewayBlockVolumesResponse
      */
     public function describeGatewayBlockVolumes($request)
     {
@@ -2979,58 +2258,22 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeGatewayBucketCachesRequest $request
-     * @param RuntimeOptions                     $runtime
+     * Queries information about cache disks, such as size and type.
      *
-     * @return DescribeGatewayBucketCachesResponse
-     */
-    public function describeGatewayBucketCachesWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->bucketName)) {
-            $query['BucketName'] = $request->bucketName;
-        }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
-        }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayBucketCaches',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayBucketCachesResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayBucketCachesRequest $request
+     * @remarks
+     * ### Description
+     * Before you call this operation, note the following:
+     * <props="china">
+     * - Make sure that you understand the billing methods and [prices](https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5\\&aly_as=C81M1m5N#/hcs_sgw/detail) of Cloud Storage Gateway.
+     * <props="intl">
+     * - Make sure that you understand the billing methods and prices of Cloud Storage Gateway.
+     * - You can use the renewal link that is returned by this operation to renew your gateway.
      *
-     * @return DescribeGatewayBucketCachesResponse
-     */
-    public function describeGatewayBucketCaches($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayBucketCachesWithOptions($request, $runtime);
-    }
-
-    /**
+     * @param request - DescribeGatewayCachesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewayCachesResponse
+     *
      * @param DescribeGatewayCachesRequest $request
      * @param RuntimeOptions               $runtime
      *
@@ -3038,33 +2281,50 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayCachesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayCaches',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayCaches',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayCachesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries information about cache disks, such as size and type.
+     *
+     * @remarks
+     * ### Description
+     * Before you call this operation, note the following:
+     * <props="china">
+     * - Make sure that you understand the billing methods and [prices](https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5\\&aly_as=C81M1m5N#/hcs_sgw/detail) of Cloud Storage Gateway.
+     * <props="intl">
+     * - Make sure that you understand the billing methods and prices of Cloud Storage Gateway.
+     * - You can use the renewal link that is returned by this operation to renew your gateway.
+     *
+     * @param request - DescribeGatewayCachesRequest
+     *
+     * @returns DescribeGatewayCachesResponse
+     *
      * @param DescribeGatewayCachesRequest $request
      *
      * @return DescribeGatewayCachesResponse
@@ -3077,55 +2337,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeGatewayCapacityLimitRequest $request
-     * @param RuntimeOptions                      $runtime
+     * Queries the available gateway categories.
      *
-     * @return DescribeGatewayCapacityLimitResponse
-     */
-    public function describeGatewayCapacityLimitWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->sizeInGB)) {
-            $query['SizeInGB'] = $request->sizeInGB;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayCapacityLimit',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayCapacityLimitResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayCapacityLimitRequest $request
+     * @param request - DescribeGatewayCategoriesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DescribeGatewayCapacityLimitResponse
-     */
-    public function describeGatewayCapacityLimit($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayCapacityLimitWithOptions($request, $runtime);
-    }
-
-    /**
+     * @returns DescribeGatewayCategoriesResponse
+     *
      * @param DescribeGatewayCategoriesRequest $request
      * @param RuntimeOptions                   $runtime
      *
@@ -3133,33 +2351,41 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayCategoriesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayLocation)) {
-            $query['GatewayLocation'] = $request->gatewayLocation;
+        if (null !== $request->gatewayLocation) {
+            @$query['GatewayLocation'] = $request->gatewayLocation;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayCategories',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayCategories',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayCategoriesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the available gateway categories.
+     *
+     * @param request - DescribeGatewayCategoriesRequest
+     *
+     * @returns DescribeGatewayCategoriesResponse
+     *
      * @param DescribeGatewayCategoriesRequest $request
      *
      * @return DescribeGatewayCategoriesResponse
@@ -3172,6 +2398,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Queries available gateway editions.
+     *
+     * @param request - DescribeGatewayClassesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewayClassesResponse
+     *
      * @param DescribeGatewayClassesRequest $request
      * @param RuntimeOptions                $runtime
      *
@@ -3179,30 +2412,37 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayClassesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayClasses',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayClasses',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayClassesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries available gateway editions.
+     *
+     * @param request - DescribeGatewayClassesRequest
+     *
+     * @returns DescribeGatewayClassesResponse
+     *
      * @param DescribeGatewayClassesRequest $request
      *
      * @return DescribeGatewayClassesResponse
@@ -3215,52 +2455,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeGatewayCredentialRequest $request
-     * @param RuntimeOptions                   $runtime
+     * You can call the DescribeGatewayDNS operation to query the DNS servers that are configured on a gateway.
      *
-     * @return DescribeGatewayCredentialResponse
-     */
-    public function describeGatewayCredentialWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayCredential',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayCredentialResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayCredentialRequest $request
+     * @param request - DescribeGatewayDNSRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DescribeGatewayCredentialResponse
-     */
-    public function describeGatewayCredential($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayCredentialWithOptions($request, $runtime);
-    }
-
-    /**
+     * @returns DescribeGatewayDNSResponse
+     *
      * @param DescribeGatewayDNSRequest $request
      * @param RuntimeOptions            $runtime
      *
@@ -3268,33 +2469,41 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayDNSWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayDNS',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayDNS',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayDNSResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * You can call the DescribeGatewayDNS operation to query the DNS servers that are configured on a gateway.
+     *
+     * @param request - DescribeGatewayDNSRequest
+     *
+     * @returns DescribeGatewayDNSResponse
+     *
      * @param DescribeGatewayDNSRequest $request
      *
      * @return DescribeGatewayDNSResponse
@@ -3307,6 +2516,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Retrieves the configuration information of file shares on a file gateway.
+     *
+     * @param request - DescribeGatewayFileSharesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewayFileSharesResponse
+     *
      * @param DescribeGatewayFileSharesRequest $request
      * @param RuntimeOptions                   $runtime
      *
@@ -3314,39 +2530,49 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayFileSharesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
+
+        if (null !== $request->indexId) {
+            @$query['IndexId'] = $request->indexId;
         }
-        if (!Utils::isUnset($request->refresh)) {
-            $query['Refresh'] = $request->refresh;
+
+        if (null !== $request->refresh) {
+            @$query['Refresh'] = $request->refresh;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayFileShares',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayFileShares',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayFileSharesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Retrieves the configuration information of file shares on a file gateway.
+     *
+     * @param request - DescribeGatewayFileSharesRequest
+     *
+     * @returns DescribeGatewayFileSharesResponse
+     *
      * @param DescribeGatewayFileSharesRequest $request
      *
      * @return DescribeGatewayFileSharesResponse
@@ -3359,6 +2585,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Queries the status of a single file in a file gateway\\"s file share.
+     *
+     * @param request - DescribeGatewayFileStatusRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewayFileStatusResponse
+     *
      * @param DescribeGatewayFileStatusRequest $request
      * @param RuntimeOptions                   $runtime
      *
@@ -3366,39 +2599,49 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayFileStatusWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->filePath)) {
-            $query['FilePath'] = $request->filePath;
+        if (null !== $request->filePath) {
+            @$query['FilePath'] = $request->filePath;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
+
+        if (null !== $request->indexId) {
+            @$query['IndexId'] = $request->indexId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayFileStatus',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayFileStatus',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayFileStatusResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the status of a single file in a file gateway\\"s file share.
+     *
+     * @param request - DescribeGatewayFileStatusRequest
+     *
+     * @returns DescribeGatewayFileStatusResponse
+     *
      * @param DescribeGatewayFileStatusRequest $request
      *
      * @return DescribeGatewayFileStatusResponse
@@ -3411,6 +2654,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Queries information about on-premises gateway images, including the names and descriptions of the images.
+     *
+     * @param request - DescribeGatewayImagesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewayImagesResponse
+     *
      * @param DescribeGatewayImagesRequest $request
      * @param RuntimeOptions               $runtime
      *
@@ -3418,33 +2668,41 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayImagesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->type)) {
-            $query['Type'] = $request->type;
+
+        if (null !== $request->type) {
+            @$query['Type'] = $request->type;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayImages',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayImages',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayImagesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries information about on-premises gateway images, including the names and descriptions of the images.
+     *
+     * @param request - DescribeGatewayImagesRequest
+     *
+     * @returns DescribeGatewayImagesResponse
+     *
      * @param DescribeGatewayImagesRequest $request
      *
      * @return DescribeGatewayImagesResponse
@@ -3457,98 +2715,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeGatewayInfoRequest $request
-     * @param RuntimeOptions             $runtime
+     * Queries the list of gateway locations.
      *
-     * @return DescribeGatewayInfoResponse
-     */
-    public function describeGatewayInfoWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayInfo',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayInfoResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayInfoRequest $request
+     * @param request - DescribeGatewayLocationsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DescribeGatewayInfoResponse
-     */
-    public function describeGatewayInfo($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayInfoWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeGatewayLDAPInfoRequest $request
-     * @param RuntimeOptions                 $runtime
+     * @returns DescribeGatewayLocationsResponse
      *
-     * @return DescribeGatewayLDAPInfoResponse
-     */
-    public function describeGatewayLDAPInfoWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayLDAPInfo',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayLDAPInfoResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayLDAPInfoRequest $request
-     *
-     * @return DescribeGatewayLDAPInfoResponse
-     */
-    public function describeGatewayLDAPInfo($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayLDAPInfoWithOptions($request, $runtime);
-    }
-
-    /**
      * @param DescribeGatewayLocationsRequest $request
      * @param RuntimeOptions                  $runtime
      *
@@ -3556,30 +2729,37 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayLocationsWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayLocations',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayLocations',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayLocationsResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the list of gateway locations.
+     *
+     * @param request - DescribeGatewayLocationsRequest
+     *
+     * @returns DescribeGatewayLocationsResponse
+     *
      * @param DescribeGatewayLocationsRequest $request
      *
      * @return DescribeGatewayLocationsResponse
@@ -3592,6 +2772,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Queries the logging configurations of a gateway, including the logging status, Simple Log Service (SLS) project name, and Logstore name.
+     *
+     * @param request - DescribeGatewayLoggingRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewayLoggingResponse
+     *
      * @param DescribeGatewayLoggingRequest $request
      * @param RuntimeOptions                $runtime
      *
@@ -3599,33 +2786,41 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayLoggingWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayLogging',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayLogging',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayLoggingResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the logging configurations of a gateway, including the logging status, Simple Log Service (SLS) project name, and Logstore name.
+     *
+     * @param request - DescribeGatewayLoggingRequest
+     *
+     * @returns DescribeGatewayLoggingResponse
+     *
      * @param DescribeGatewayLoggingRequest $request
      *
      * @return DescribeGatewayLoggingResponse
@@ -3638,55 +2833,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeGatewayLogsRequest $request
-     * @param RuntimeOptions             $runtime
+     * Queries the upgradable specifications of an online gateway.
      *
-     * @return DescribeGatewayLogsResponse
-     */
-    public function describeGatewayLogsWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->logFilePath)) {
-            $query['LogFilePath'] = $request->logFilePath;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayLogs',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayLogsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayLogsRequest $request
+     * @param request - DescribeGatewayModificationClassesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DescribeGatewayLogsResponse
-     */
-    public function describeGatewayLogs($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayLogsWithOptions($request, $runtime);
-    }
-
-    /**
+     * @returns DescribeGatewayModificationClassesResponse
+     *
      * @param DescribeGatewayModificationClassesRequest $request
      * @param RuntimeOptions                            $runtime
      *
@@ -3694,33 +2847,41 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayModificationClassesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayModificationClasses',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayModificationClasses',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayModificationClassesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the upgradable specifications of an online gateway.
+     *
+     * @param request - DescribeGatewayModificationClassesRequest
+     *
+     * @returns DescribeGatewayModificationClassesResponse
+     *
      * @param DescribeGatewayModificationClassesRequest $request
      *
      * @return DescribeGatewayModificationClassesResponse
@@ -3733,6 +2894,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Queries the NFS clients for a file gateway.
+     *
+     * @param request - DescribeGatewayNFSClientsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewayNFSClientsResponse
+     *
      * @param DescribeGatewayNFSClientsRequest $request
      * @param RuntimeOptions                   $runtime
      *
@@ -3740,39 +2908,49 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayNFSClientsWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
         }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayNFSClients',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayNFSClients',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayNFSClientsResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the NFS clients for a file gateway.
+     *
+     * @param request - DescribeGatewayNFSClientsRequest
+     *
+     * @returns DescribeGatewayNFSClientsResponse
+     *
      * @param DescribeGatewayNFSClientsRequest $request
      *
      * @return DescribeGatewayNFSClientsResponse
@@ -3785,6 +2963,147 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Queries the list of SMB-mounted clients in a file gateway.
+     *
+     * @param request - DescribeGatewaySMBClientsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewaySMBClientsResponse
+     *
+     * @param DescribeGatewaySMBClientsRequest $request
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return DescribeGatewaySMBClientsResponse
+     */
+    public function describeGatewaySMBClientsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeGatewaySMBClients',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeGatewaySMBClientsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the list of SMB-mounted clients in a file gateway.
+     *
+     * @param request - DescribeGatewaySMBClientsRequest
+     *
+     * @returns DescribeGatewaySMBClientsResponse
+     *
+     * @param DescribeGatewaySMBClientsRequest $request
+     *
+     * @return DescribeGatewaySMBClientsResponse
+     */
+    public function describeGatewaySMBClients($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeGatewaySMBClientsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the SMB security level configuration of a gateway.
+     *
+     * @param request - DescribeGatewaySMBSecurityStrategyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewaySMBSecurityStrategyResponse
+     *
+     * @param DescribeGatewaySMBSecurityStrategyRequest $request
+     * @param RuntimeOptions                            $runtime
+     *
+     * @return DescribeGatewaySMBSecurityStrategyResponse
+     */
+    public function describeGatewaySMBSecurityStrategyWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
+        }
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeGatewaySMBSecurityStrategy',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeGatewaySMBSecurityStrategyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the SMB security level configuration of a gateway.
+     *
+     * @param request - DescribeGatewaySMBSecurityStrategyRequest
+     *
+     * @returns DescribeGatewaySMBSecurityStrategyResponse
+     *
+     * @param DescribeGatewaySMBSecurityStrategyRequest $request
+     *
+     * @return DescribeGatewaySMBSecurityStrategyResponse
+     */
+    public function describeGatewaySMBSecurityStrategy($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeGatewaySMBSecurityStrategyWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the list of SMB usernames on a file gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following:
+     * - If you have added an Active Directory (AD) server to your Cloud Storage Gateway, this operation returns the list of SMB users on the server.
+     *
+     * @param request - DescribeGatewaySMBUsersRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewaySMBUsersResponse
+     *
      * @param DescribeGatewaySMBUsersRequest $request
      * @param RuntimeOptions                 $runtime
      *
@@ -3792,39 +3111,53 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewaySMBUsersWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
         }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewaySMBUsers',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewaySMBUsers',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewaySMBUsersResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the list of SMB usernames on a file gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following:
+     * - If you have added an Active Directory (AD) server to your Cloud Storage Gateway, this operation returns the list of SMB users on the server.
+     *
+     * @param request - DescribeGatewaySMBUsersRequest
+     *
+     * @returns DescribeGatewaySMBUsersResponse
+     *
      * @param DescribeGatewaySMBUsersRequest $request
      *
      * @return DescribeGatewaySMBUsersResponse
@@ -3837,110 +3170,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeGatewayStatisticsRequest $request
-     * @param RuntimeOptions                   $runtime
+     * Queries the available gateway types for a specified location.
      *
-     * @return DescribeGatewayStatisticsResponse
-     */
-    public function describeGatewayStatisticsWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->endTimestamp)) {
-            $query['EndTimestamp'] = $request->endTimestamp;
-        }
-        if (!Utils::isUnset($request->gatewayCategory)) {
-            $query['GatewayCategory'] = $request->gatewayCategory;
-        }
-        if (!Utils::isUnset($request->gatewayLocation)) {
-            $query['GatewayLocation'] = $request->gatewayLocation;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->startTimestamp)) {
-            $query['StartTimestamp'] = $request->startTimestamp;
-        }
-        if (!Utils::isUnset($request->targetAccountId)) {
-            $query['TargetAccountId'] = $request->targetAccountId;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayStatistics',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayStatisticsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayStatisticsRequest $request
+     * @param request - DescribeGatewayTypesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DescribeGatewayStatisticsResponse
-     */
-    public function describeGatewayStatistics($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayStatisticsWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeGatewayStockRequest $request
-     * @param RuntimeOptions              $runtime
+     * @returns DescribeGatewayTypesResponse
      *
-     * @return DescribeGatewayStockResponse
-     */
-    public function describeGatewayStockWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayRegionId)) {
-            $query['GatewayRegionId'] = $request->gatewayRegionId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewayStock',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewayStockResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewayStockRequest $request
-     *
-     * @return DescribeGatewayStockResponse
-     */
-    public function describeGatewayStock($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewayStockWithOptions($request, $runtime);
-    }
-
-    /**
      * @param DescribeGatewayTypesRequest $request
      * @param RuntimeOptions              $runtime
      *
@@ -3948,33 +3184,41 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewayTypesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayLocation)) {
-            $query['GatewayLocation'] = $request->gatewayLocation;
+        if (null !== $request->gatewayLocation) {
+            @$query['GatewayLocation'] = $request->gatewayLocation;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGatewayTypes',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGatewayTypes',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewayTypesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the available gateway types for a specified location.
+     *
+     * @param request - DescribeGatewayTypesRequest
+     *
+     * @returns DescribeGatewayTypesResponse
+     *
      * @param DescribeGatewayTypesRequest $request
      *
      * @return DescribeGatewayTypesResponse
@@ -3987,6 +3231,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Queries a list of gateways, including the gateway IDs and gateway names.
+     *
+     * @param request - DescribeGatewaysRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeGatewaysResponse
+     *
      * @param DescribeGatewaysRequest $request
      * @param RuntimeOptions          $runtime
      *
@@ -3994,39 +3245,53 @@ class Sgw extends OpenApiClient
      */
     public function describeGatewaysWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
         }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->resourceRegionId) {
+            @$query['ResourceRegionId'] = $request->resourceRegionId;
         }
-        if (!Utils::isUnset($request->storageBundleId)) {
-            $query['StorageBundleId'] = $request->storageBundleId;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
+        if (null !== $request->storageBundleId) {
+            @$query['StorageBundleId'] = $request->storageBundleId;
+        }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeGateways',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeGateways',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeGatewaysResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries a list of gateways, including the gateway IDs and gateway names.
+     *
+     * @param request - DescribeGatewaysRequest
+     *
+     * @returns DescribeGatewaysResponse
+     *
      * @param DescribeGatewaysRequest $request
      *
      * @return DescribeGatewaysResponse
@@ -4039,355 +3304,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeGatewaysForCmsRequest $request
-     * @param RuntimeOptions                $runtime
+     * You can call the DescribeRegions operation to query the valid regions for gateways.
      *
-     * @return DescribeGatewaysForCmsResponse
-     */
-    public function describeGatewaysForCmsWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayRegionId)) {
-            $query['GatewayRegionId'] = $request->gatewayRegionId;
-        }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
-        }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewaysForCms',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewaysForCmsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewaysForCmsRequest $request
+     * @param request - DescribeRegionsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DescribeGatewaysForCmsResponse
-     */
-    public function describeGatewaysForCms($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewaysForCmsWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeGatewaysTagsRequest $request
-     * @param RuntimeOptions              $runtime
+     * @returns DescribeRegionsResponse
      *
-     * @return DescribeGatewaysTagsResponse
-     */
-    public function describeGatewaysTagsWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayIds)) {
-            $query['GatewayIds'] = $request->gatewayIds;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->storageBundleId)) {
-            $query['StorageBundleId'] = $request->storageBundleId;
-        }
-        if (!Utils::isUnset($request->tagCategory)) {
-            $query['TagCategory'] = $request->tagCategory;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeGatewaysTags',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeGatewaysTagsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeGatewaysTagsRequest $request
-     *
-     * @return DescribeGatewaysTagsResponse
-     */
-    public function describeGatewaysTags($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeGatewaysTagsWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeKmsKeyRequest $request
-     * @param RuntimeOptions        $runtime
-     *
-     * @return DescribeKmsKeyResponse
-     */
-    public function describeKmsKeyWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->kmsKey)) {
-            $query['KmsKey'] = $request->kmsKey;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeKmsKey',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeKmsKeyResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeKmsKeyRequest $request
-     *
-     * @return DescribeKmsKeyResponse
-     */
-    public function describeKmsKey($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeKmsKeyWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeMqttConfigRequest $request
-     * @param RuntimeOptions            $runtime
-     *
-     * @return DescribeMqttConfigResponse
-     */
-    public function describeMqttConfigWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeMqttConfig',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeMqttConfigResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeMqttConfigRequest $request
-     *
-     * @return DescribeMqttConfigResponse
-     */
-    public function describeMqttConfig($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeMqttConfigWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeOssBucketInfoRequest $request
-     * @param RuntimeOptions               $runtime
-     *
-     * @return DescribeOssBucketInfoResponse
-     */
-    public function describeOssBucketInfoWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->bucketEndpoint)) {
-            $query['BucketEndpoint'] = $request->bucketEndpoint;
-        }
-        if (!Utils::isUnset($request->bucketName)) {
-            $query['BucketName'] = $request->bucketName;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->type)) {
-            $query['Type'] = $request->type;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeOssBucketInfo',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeOssBucketInfoResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeOssBucketInfoRequest $request
-     *
-     * @return DescribeOssBucketInfoResponse
-     */
-    public function describeOssBucketInfo($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeOssBucketInfoWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeOssBucketsRequest $request
-     * @param RuntimeOptions            $runtime
-     *
-     * @return DescribeOssBucketsResponse
-     */
-    public function describeOssBucketsWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->bucketEndpoint)) {
-            $query['BucketEndpoint'] = $request->bucketEndpoint;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeOssBuckets',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeOssBucketsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeOssBucketsRequest $request
-     *
-     * @return DescribeOssBucketsResponse
-     */
-    public function describeOssBuckets($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeOssBucketsWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribePayAsYouGoPriceRequest $request
-     * @param RuntimeOptions                 $runtime
-     *
-     * @return DescribePayAsYouGoPriceResponse
-     */
-    public function describePayAsYouGoPriceWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayClass)) {
-            $query['GatewayClass'] = $request->gatewayClass;
-        }
-        if (!Utils::isUnset($request->regionId)) {
-            $query['RegionId'] = $request->regionId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribePayAsYouGoPrice',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribePayAsYouGoPriceResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribePayAsYouGoPriceRequest $request
-     *
-     * @return DescribePayAsYouGoPriceResponse
-     */
-    public function describePayAsYouGoPrice($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describePayAsYouGoPriceWithOptions($request, $runtime);
-    }
-
-    /**
      * @param DescribeRegionsRequest $request
      * @param RuntimeOptions         $runtime
      *
@@ -4395,30 +3318,37 @@ class Sgw extends OpenApiClient
      */
     public function describeRegionsWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeRegions',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeRegions',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeRegionsResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * You can call the DescribeRegions operation to query the valid regions for gateways.
+     *
+     * @param request - DescribeRegionsRequest
+     *
+     * @returns DescribeRegionsResponse
+     *
      * @param DescribeRegionsRequest $request
      *
      * @return DescribeRegionsResponse
@@ -4431,55 +3361,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeSharesBucketInfoForExpressSyncRequest $request
-     * @param RuntimeOptions                                $runtime
+     * Queries information about a gateway cluster, including its region, timestamp, name, and description.
      *
-     * @return DescribeSharesBucketInfoForExpressSyncResponse
-     */
-    public function describeSharesBucketInfoForExpressSyncWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->bucketName)) {
-            $query['BucketName'] = $request->bucketName;
-        }
-        if (!Utils::isUnset($request->bucketRegion)) {
-            $query['BucketRegion'] = $request->bucketRegion;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeSharesBucketInfoForExpressSync',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeSharesBucketInfoForExpressSyncResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeSharesBucketInfoForExpressSyncRequest $request
+     * @param request - DescribeStorageBundleRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DescribeSharesBucketInfoForExpressSyncResponse
-     */
-    public function describeSharesBucketInfoForExpressSync($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeSharesBucketInfoForExpressSyncWithOptions($request, $runtime);
-    }
-
-    /**
+     * @returns DescribeStorageBundleResponse
+     *
      * @param DescribeStorageBundleRequest $request
      * @param RuntimeOptions               $runtime
      *
@@ -4487,33 +3375,41 @@ class Sgw extends OpenApiClient
      */
     public function describeStorageBundleWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->storageBundleId)) {
-            $query['StorageBundleId'] = $request->storageBundleId;
+
+        if (null !== $request->storageBundleId) {
+            @$query['StorageBundleId'] = $request->storageBundleId;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeStorageBundle',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeStorageBundle',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeStorageBundleResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries information about a gateway cluster, including its region, timestamp, name, and description.
+     *
+     * @param request - DescribeStorageBundleRequest
+     *
+     * @returns DescribeStorageBundleResponse
+     *
      * @param DescribeStorageBundleRequest $request
      *
      * @return DescribeStorageBundleResponse
@@ -4526,6 +3422,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Queries information about storage bundles, including their names, descriptions, and creation time.
+     *
+     * @param request - DescribeStorageBundlesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeStorageBundlesResponse
+     *
      * @param DescribeStorageBundlesRequest $request
      * @param RuntimeOptions                $runtime
      *
@@ -4533,39 +3436,49 @@ class Sgw extends OpenApiClient
      */
     public function describeStorageBundlesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->backendBucketRegionId)) {
-            $query['BackendBucketRegionId'] = $request->backendBucketRegionId;
+        if (null !== $request->backendBucketRegionId) {
+            @$query['BackendBucketRegionId'] = $request->backendBucketRegionId;
         }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
         }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeStorageBundles',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeStorageBundles',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeStorageBundlesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries information about storage bundles, including their names, descriptions, and creation time.
+     *
+     * @param request - DescribeStorageBundlesRequest
+     *
+     * @returns DescribeStorageBundlesResponse
+     *
      * @param DescribeStorageBundlesRequest $request
      *
      * @return DescribeStorageBundlesResponse
@@ -4578,70 +3491,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeSubscriptionPriceRequest $request
-     * @param RuntimeOptions                   $runtime
+     * Queries the details of a specified task, including the task progress and name.
      *
-     * @return DescribeSubscriptionPriceResponse
-     */
-    public function describeSubscriptionPriceWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->cacheCloudEfficiencySize)) {
-            $query['CacheCloudEfficiencySize'] = $request->cacheCloudEfficiencySize;
-        }
-        if (!Utils::isUnset($request->cacheESSDPl1Size)) {
-            $query['CacheESSDPl1Size'] = $request->cacheESSDPl1Size;
-        }
-        if (!Utils::isUnset($request->cacheSSDSize)) {
-            $query['CacheSSDSize'] = $request->cacheSSDSize;
-        }
-        if (!Utils::isUnset($request->gatewayClass)) {
-            $query['GatewayClass'] = $request->gatewayClass;
-        }
-        if (!Utils::isUnset($request->periodQuantity)) {
-            $query['PeriodQuantity'] = $request->periodQuantity;
-        }
-        if (!Utils::isUnset($request->periodUnit)) {
-            $query['PeriodUnit'] = $request->periodUnit;
-        }
-        if (!Utils::isUnset($request->regionId)) {
-            $query['RegionId'] = $request->regionId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeSubscriptionPrice',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeSubscriptionPriceResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeSubscriptionPriceRequest $request
+     * @param request - DescribeTasksRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DescribeSubscriptionPriceResponse
-     */
-    public function describeSubscriptionPrice($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeSubscriptionPriceWithOptions($request, $runtime);
-    }
-
-    /**
+     * @returns DescribeTasksResponse
+     *
      * @param DescribeTasksRequest $request
      * @param RuntimeOptions       $runtime
      *
@@ -4649,42 +3505,53 @@ class Sgw extends OpenApiClient
      */
     public function describeTasksWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
         }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->targetId)) {
-            $query['TargetId'] = $request->targetId;
+
+        if (null !== $request->targetId) {
+            @$query['TargetId'] = $request->targetId;
         }
-        if (!Utils::isUnset($request->taskId)) {
-            $query['TaskId'] = $request->taskId;
+
+        if (null !== $request->taskId) {
+            @$query['TaskId'] = $request->taskId;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DescribeTasks',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeTasks',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeTasksResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Queries the details of a specified task, including the task progress and name.
+     *
+     * @param request - DescribeTasksRequest
+     *
+     * @returns DescribeTasksResponse
+     *
      * @param DescribeTasksRequest $request
      *
      * @return DescribeTasksResponse
@@ -4697,220 +3564,20 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DescribeUserBusinessStatusRequest $request
-     * @param RuntimeOptions                    $runtime
+     * Disables the log monitoring feature for a gateway.
      *
-     * @return DescribeUserBusinessStatusResponse
-     */
-    public function describeUserBusinessStatusWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeUserBusinessStatus',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeUserBusinessStatusResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeUserBusinessStatusRequest $request
+     * @remarks
+     * ### Description
+     * Before you call this operation, note the following:
+     * - You can call this operation to temporarily disable the log monitoring feature for a gateway.
+     * - Make sure that you have created a Cloud Storage Gateway and enabled the log monitoring feature for it. The status of the log monitoring feature must be Enabled.
+     * - You can call the DescribeGatewayLogging operation to query the status of the log monitoring feature for a gateway.
      *
-     * @return DescribeUserBusinessStatusResponse
-     */
-    public function describeUserBusinessStatus($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeUserBusinessStatusWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeVSwitchesRequest $request
-     * @param RuntimeOptions           $runtime
+     * @param request - DisableGatewayLoggingRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return DescribeVSwitchesResponse
-     */
-    public function describeVSwitchesWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
-        }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
-        }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
-        }
-        if (!Utils::isUnset($request->resourceRegionId)) {
-            $query['ResourceRegionId'] = $request->resourceRegionId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->storageBundleId)) {
-            $query['StorageBundleId'] = $request->storageBundleId;
-        }
-        if (!Utils::isUnset($request->vSwitchId)) {
-            $query['VSwitchId'] = $request->vSwitchId;
-        }
-        if (!Utils::isUnset($request->vpcId)) {
-            $query['VpcId'] = $request->vpcId;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeVSwitches',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeVSwitchesResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeVSwitchesRequest $request
+     * @returns DisableGatewayLoggingResponse
      *
-     * @return DescribeVSwitchesResponse
-     */
-    public function describeVSwitches($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeVSwitchesWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeVpcsRequest $request
-     * @param RuntimeOptions      $runtime
-     *
-     * @return DescribeVpcsResponse
-     */
-    public function describeVpcsWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
-        }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $query['PageNumber'] = $request->pageNumber;
-        }
-        if (!Utils::isUnset($request->pageSize)) {
-            $query['PageSize'] = $request->pageSize;
-        }
-        if (!Utils::isUnset($request->resourceRegionId)) {
-            $query['ResourceRegionId'] = $request->resourceRegionId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->storageBundleId)) {
-            $query['StorageBundleId'] = $request->storageBundleId;
-        }
-        if (!Utils::isUnset($request->vpcId)) {
-            $query['VpcId'] = $request->vpcId;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeVpcs',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeVpcsResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeVpcsRequest $request
-     *
-     * @return DescribeVpcsResponse
-     */
-    public function describeVpcs($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeVpcsWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param DescribeZonesRequest $request
-     * @param RuntimeOptions       $runtime
-     *
-     * @return DescribeZonesResponse
-     */
-    public function describeZonesWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->regionId)) {
-            $query['RegionId'] = $request->regionId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DescribeZones',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DescribeZonesResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DescribeZonesRequest $request
-     *
-     * @return DescribeZonesResponse
-     */
-    public function describeZones($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->describeZonesWithOptions($request, $runtime);
-    }
-
-    /**
      * @param DisableGatewayLoggingRequest $request
      * @param RuntimeOptions               $runtime
      *
@@ -4918,33 +3585,48 @@ class Sgw extends OpenApiClient
      */
     public function disableGatewayLoggingWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'DisableGatewayLogging',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DisableGatewayLogging',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DisableGatewayLoggingResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Disables the log monitoring feature for a gateway.
+     *
+     * @remarks
+     * ### Description
+     * Before you call this operation, note the following:
+     * - You can call this operation to temporarily disable the log monitoring feature for a gateway.
+     * - Make sure that you have created a Cloud Storage Gateway and enabled the log monitoring feature for it. The status of the log monitoring feature must be Enabled.
+     * - You can call the DescribeGatewayLogging operation to query the status of the log monitoring feature for a gateway.
+     *
+     * @param request - DisableGatewayLoggingRequest
+     *
+     * @returns DisableGatewayLoggingResponse
+     *
      * @param DisableGatewayLoggingRequest $request
      *
      * @return DisableGatewayLoggingResponse
@@ -4957,101 +3639,20 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param DisableGatewayNFSVersionRequest $request
-     * @param RuntimeOptions                  $runtime
+     * Enables log monitoring for a gateway.
      *
-     * @return DisableGatewayNFSVersionResponse
-     */
-    public function disableGatewayNFSVersionWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->NFSVersion)) {
-            $query['NFSVersion'] = $request->NFSVersion;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'DisableGatewayNFSVersion',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return DisableGatewayNFSVersionResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param DisableGatewayNFSVersionRequest $request
+     * @remarks
+     * ### Description
+     * Before you call this operation, note the following:
+     * - You can call this operation to enable the log monitoring feature for a specified gateway.
+     * - Make sure that a Cloud Storage Gateway is created and that the log monitoring feature for the gateway is in the Disabled state.
+     * - You can call the DescribeGatewayLogging operation to query the status of gateway log monitoring.
      *
-     * @return DisableGatewayNFSVersionResponse
-     */
-    public function disableGatewayNFSVersion($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->disableGatewayNFSVersionWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param EnableGatewayIpv6Request $request
-     * @param RuntimeOptions           $runtime
+     * @param request - EnableGatewayLoggingRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return EnableGatewayIpv6Response
-     */
-    public function enableGatewayIpv6WithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'EnableGatewayIpv6',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return EnableGatewayIpv6Response::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param EnableGatewayIpv6Request $request
+     * @returns EnableGatewayLoggingResponse
      *
-     * @return EnableGatewayIpv6Response
-     */
-    public function enableGatewayIpv6($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->enableGatewayIpv6WithOptions($request, $runtime);
-    }
-
-    /**
      * @param EnableGatewayLoggingRequest $request
      * @param RuntimeOptions              $runtime
      *
@@ -5059,33 +3660,48 @@ class Sgw extends OpenApiClient
      */
     public function enableGatewayLoggingWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'EnableGatewayLogging',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'EnableGatewayLogging',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return EnableGatewayLoggingResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Enables log monitoring for a gateway.
+     *
+     * @remarks
+     * ### Description
+     * Before you call this operation, note the following:
+     * - You can call this operation to enable the log monitoring feature for a specified gateway.
+     * - Make sure that a Cloud Storage Gateway is created and that the log monitoring feature for the gateway is in the Disabled state.
+     * - You can call the DescribeGatewayLogging operation to query the status of gateway log monitoring.
+     *
+     * @param request - EnableGatewayLoggingRequest
+     *
+     * @returns EnableGatewayLoggingResponse
+     *
      * @param EnableGatewayLoggingRequest $request
      *
      * @return EnableGatewayLoggingResponse
@@ -5098,6 +3714,20 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Expands the cache disk of a Cloud Storage Gateway.
+     *
+     * @remarks
+     * Before you call this operation, note the following:
+     * <props="china">Before you call this operation, make sure that you are familiar with the billing and [pricing](https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5\\&aly_as=C81M1m5N#/hcs_sgw/detail) of Cloud Storage Gateway. <props="intl">Before you call this operation, make sure that you are familiar with the billing and pricing of Cloud Storage Gateway.
+     * - Make sure that a cache disk is created. You can use the purchase URL returned by this operation to complete the payment and expand the cache disk.
+     * - The maximum cache disk capacity is 4 TB for a Basic gateway, 8 TB for a Medium gateway, and 32 TB for an Enhanced or Performance gateway.
+     * - Cloud Storage Gateway lets you scale out cache disks, but you cannot scale them in.
+     *
+     * @param request - ExpandCacheDiskRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ExpandCacheDiskResponse
+     *
      * @param ExpandCacheDiskRequest $request
      * @param RuntimeOptions         $runtime
      *
@@ -5105,39 +3735,56 @@ class Sgw extends OpenApiClient
      */
     public function expandCacheDiskWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->localFilePath)) {
-            $query['LocalFilePath'] = $request->localFilePath;
+
+        if (null !== $request->localFilePath) {
+            @$query['LocalFilePath'] = $request->localFilePath;
         }
-        if (!Utils::isUnset($request->newSizeInGB)) {
-            $query['NewSizeInGB'] = $request->newSizeInGB;
+
+        if (null !== $request->newSizeInGB) {
+            @$query['NewSizeInGB'] = $request->newSizeInGB;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'ExpandCacheDisk',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ExpandCacheDisk',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ExpandCacheDiskResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Expands the cache disk of a Cloud Storage Gateway.
+     *
+     * @remarks
+     * Before you call this operation, note the following:
+     * <props="china">Before you call this operation, make sure that you are familiar with the billing and [pricing](https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5\\&aly_as=C81M1m5N#/hcs_sgw/detail) of Cloud Storage Gateway. <props="intl">Before you call this operation, make sure that you are familiar with the billing and pricing of Cloud Storage Gateway.
+     * - Make sure that a cache disk is created. You can use the purchase URL returned by this operation to complete the payment and expand the cache disk.
+     * - The maximum cache disk capacity is 4 TB for a Basic gateway, 8 TB for a Medium gateway, and 32 TB for an Enhanced or Performance gateway.
+     * - Cloud Storage Gateway lets you scale out cache disks, but you cannot scale them in.
+     *
+     * @param request - ExpandCacheDiskRequest
+     *
+     * @returns ExpandCacheDiskResponse
+     *
      * @param ExpandCacheDiskRequest $request
      *
      * @return ExpandCacheDiskResponse
@@ -5150,6 +3797,17 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Increases the capacity of a share for an on-premises gateway.
+     *
+     * @remarks
+     * Before you call this operation, take note of the following information:
+     * In the virtual environment where the on-premises gateway is installed, you must first increase the capacity of the cache disk that corresponds to the share.
+     *
+     * @param request - ExpandGatewayFileShareRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ExpandGatewayFileShareResponse
+     *
      * @param ExpandGatewayFileShareRequest $request
      * @param RuntimeOptions                $runtime
      *
@@ -5157,33 +3815,45 @@ class Sgw extends OpenApiClient
      */
     public function expandGatewayFileShareWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
+
+        if (null !== $request->indexId) {
+            @$query['IndexId'] = $request->indexId;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'ExpandGatewayFileShare',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ExpandGatewayFileShare',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ExpandGatewayFileShareResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Increases the capacity of a share for an on-premises gateway.
+     *
+     * @remarks
+     * Before you call this operation, take note of the following information:
+     * In the virtual environment where the on-premises gateway is installed, you must first increase the capacity of the cache disk that corresponds to the share.
+     *
+     * @param request - ExpandGatewayFileShareRequest
+     *
+     * @returns ExpandGatewayFileShareResponse
+     *
      * @param ExpandGatewayFileShareRequest $request
      *
      * @return ExpandGatewayFileShareResponse
@@ -5196,6 +3866,17 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Expands the public bandwidth of a gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following:
+     * If the gateway and the target OSS bucket are in different regions, you must call this operation to expand the public bandwidth for cross-region mounting.
+     *
+     * @param request - ExpandGatewayNetworkBandwidthRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ExpandGatewayNetworkBandwidthResponse
+     *
      * @param ExpandGatewayNetworkBandwidthRequest $request
      * @param RuntimeOptions                       $runtime
      *
@@ -5203,36 +3884,49 @@ class Sgw extends OpenApiClient
      */
     public function expandGatewayNetworkBandwidthWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->newNetworkBandwidth)) {
-            $query['NewNetworkBandwidth'] = $request->newNetworkBandwidth;
+
+        if (null !== $request->newNetworkBandwidth) {
+            @$query['NewNetworkBandwidth'] = $request->newNetworkBandwidth;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'ExpandGatewayNetworkBandwidth',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ExpandGatewayNetworkBandwidth',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ExpandGatewayNetworkBandwidthResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Expands the public bandwidth of a gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following:
+     * If the gateway and the target OSS bucket are in different regions, you must call this operation to expand the public bandwidth for cross-region mounting.
+     *
+     * @param request - ExpandGatewayNetworkBandwidthRequest
+     *
+     * @returns ExpandGatewayNetworkBandwidthResponse
+     *
      * @param ExpandGatewayNetworkBandwidthRequest $request
      *
      * @return ExpandGatewayNetworkBandwidthResponse
@@ -5245,208 +3939,102 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param GenerateGatewayTokenRequest $request
-     * @param RuntimeOptions              $runtime
+     * Lists gateway alert events.
      *
-     * @return GenerateGatewayTokenResponse
+     * @param request - ListAlertEventsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAlertEventsResponse
+     *
+     * @param ListAlertEventsRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return ListAlertEventsResponse
      */
-    public function generateGatewayTokenWithOptions($request, $runtime)
+    public function listAlertEventsWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->firstTriggerTimestampEndTime) {
+            @$query['FirstTriggerTimestampEndTime'] = $request->firstTriggerTimestampEndTime;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->firstTriggerTimestampStartTime) {
+            @$query['FirstTriggerTimestampStartTime'] = $request->firstTriggerTimestampStartTime;
         }
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
+        }
+
+        if (null !== $request->gatewayRegionId) {
+            @$query['GatewayRegionId'] = $request->gatewayRegionId;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
+        }
+
+        if (null !== $request->shareIndexId) {
+            @$query['ShareIndexId'] = $request->shareIndexId;
+        }
+
+        if (null !== $request->status) {
+            @$query['Status'] = $request->status;
+        }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'GenerateGatewayToken',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ListAlertEvents',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
-        return GenerateGatewayTokenResponse::fromMap($this->callApi($params, $req, $runtime));
+        return ListAlertEventsResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param GenerateGatewayTokenRequest $request
+     * Lists gateway alert events.
      *
-     * @return GenerateGatewayTokenResponse
+     * @param request - ListAlertEventsRequest
+     *
+     * @returns ListAlertEventsResponse
+     *
+     * @param ListAlertEventsRequest $request
+     *
+     * @return ListAlertEventsResponse
      */
-    public function generateGatewayToken($request)
+    public function listAlertEvents($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->generateGatewayTokenWithOptions($request, $runtime);
+        return $this->listAlertEventsWithOptions($request, $runtime);
     }
 
     /**
-     * @param GenerateMqttTokenRequest $request
-     * @param RuntimeOptions           $runtime
+     * Lists the tags attached to one or more gateways.
      *
-     * @return GenerateMqttTokenResponse
-     */
-    public function generateMqttTokenWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->clientUUID)) {
-            $query['ClientUUID'] = $request->clientUUID;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'GenerateMqttToken',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return GenerateMqttTokenResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param GenerateMqttTokenRequest $request
+     * @param request - ListTagResourcesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return GenerateMqttTokenResponse
-     */
-    public function generateMqttToken($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->generateMqttTokenWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param GenerateStsTokenRequest $request
-     * @param RuntimeOptions          $runtime
+     * @returns ListTagResourcesResponse
      *
-     * @return GenerateStsTokenResponse
-     */
-    public function generateStsTokenWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->expireInSeconds)) {
-            $query['ExpireInSeconds'] = $request->expireInSeconds;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->tokenType)) {
-            $query['TokenType'] = $request->tokenType;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'GenerateStsToken',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return GenerateStsTokenResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param GenerateStsTokenRequest $request
-     *
-     * @return GenerateStsTokenResponse
-     */
-    public function generateStsToken($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->generateStsTokenWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param HandleGatewayAutoPlanRequest $request
-     * @param RuntimeOptions               $runtime
-     *
-     * @return HandleGatewayAutoPlanResponse
-     */
-    public function handleGatewayAutoPlanWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->cancel)) {
-            $query['Cancel'] = $request->cancel;
-        }
-        if (!Utils::isUnset($request->delayHours)) {
-            $query['DelayHours'] = $request->delayHours;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->planId)) {
-            $query['PlanId'] = $request->planId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'HandleGatewayAutoPlan',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return HandleGatewayAutoPlanResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param HandleGatewayAutoPlanRequest $request
-     *
-     * @return HandleGatewayAutoPlanResponse
-     */
-    public function handleGatewayAutoPlan($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->handleGatewayAutoPlanWithOptions($request, $runtime);
-    }
-
-    /**
      * @param ListTagResourcesRequest $request
      * @param RuntimeOptions          $runtime
      *
@@ -5454,48 +4042,61 @@ class Sgw extends OpenApiClient
      */
     public function listTagResourcesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->nextToken)) {
-            $query['NextToken'] = $request->nextToken;
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
         }
-        if (!Utils::isUnset($request->regionId)) {
-            $query['RegionId'] = $request->regionId;
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
         }
-        if (!Utils::isUnset($request->resourceId)) {
-            $query['ResourceId'] = $request->resourceId;
+
+        if (null !== $request->resourceId) {
+            @$query['ResourceId'] = $request->resourceId;
         }
-        if (!Utils::isUnset($request->resourceRegionId)) {
-            $query['ResourceRegionId'] = $request->resourceRegionId;
+
+        if (null !== $request->resourceRegionId) {
+            @$query['ResourceRegionId'] = $request->resourceRegionId;
         }
-        if (!Utils::isUnset($request->resourceType)) {
-            $query['ResourceType'] = $request->resourceType;
+
+        if (null !== $request->resourceType) {
+            @$query['ResourceType'] = $request->resourceType;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->tag)) {
-            $query['Tag'] = $request->tag;
+
+        if (null !== $request->tag) {
+            @$query['Tag'] = $request->tag;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'ListTagResources',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ListTagResources',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ListTagResourcesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Lists the tags attached to one or more gateways.
+     *
+     * @param request - ListTagResourcesRequest
+     *
+     * @returns ListTagResourcesResponse
+     *
      * @param ListTagResourcesRequest $request
      *
      * @return ListTagResourcesResponse
@@ -5508,6 +4109,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Modifies a specified gateway\\"s basic information, including its name and description.
+     *
+     * @param request - ModifyGatewayRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyGatewayResponse
+     *
      * @param ModifyGatewayRequest $request
      * @param RuntimeOptions       $runtime
      *
@@ -5515,39 +4123,49 @@ class Sgw extends OpenApiClient
      */
     public function modifyGatewayWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->description)) {
-            $query['Description'] = $request->description;
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'ModifyGateway',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ModifyGateway',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ModifyGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Modifies a specified gateway\\"s basic information, including its name and description.
+     *
+     * @param request - ModifyGatewayRequest
+     *
+     * @returns ModifyGatewayResponse
+     *
      * @param ModifyGatewayRequest $request
      *
      * @return ModifyGatewayResponse
@@ -5560,58 +4178,22 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param ModifyGatewayBlockVolumeRequest $request
-     * @param RuntimeOptions                  $runtime
+     * Upgrades the specifications of an online gateway.
      *
-     * @return ModifyGatewayBlockVolumeResponse
-     */
-    public function modifyGatewayBlockVolumeWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->cacheConfig)) {
-            $query['CacheConfig'] = $request->cacheConfig;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ModifyGatewayBlockVolume',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ModifyGatewayBlockVolumeResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ModifyGatewayBlockVolumeRequest $request
+     * @remarks
+     * ### Operation description
+     * When you call this operation, note the following:
+     * <props="china">- Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5&aly_as=C81M1m5N#/hcs_sgw/detail) of Cloud Storage Gateway before you call this operation.
+     * <props="intl">- Make sure that you fully understand the billing methods of Cloud Storage Gateway before you call this operation.
+     * - If your gateway uses the subscription billing method, you must use the purchase link returned in the response to complete the purchase and upgrade the gateway specifications.
+     * - You can call the DescribeGatewayModificationClasses operation to query the specifications to which a specified online gateway can be upgraded.
+     * - You can only upgrade an online gateway to a supported higher specification. You cannot downgrade an online gateway.
      *
-     * @return ModifyGatewayBlockVolumeResponse
-     */
-    public function modifyGatewayBlockVolume($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->modifyGatewayBlockVolumeWithOptions($request, $runtime);
-    }
-
-    /**
+     * @param request - ModifyGatewayClassRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyGatewayClassResponse
+     *
      * @param ModifyGatewayClassRequest $request
      * @param RuntimeOptions            $runtime
      *
@@ -5619,36 +4201,54 @@ class Sgw extends OpenApiClient
      */
     public function modifyGatewayClassWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayClass)) {
-            $query['GatewayClass'] = $request->gatewayClass;
+        if (null !== $request->gatewayClass) {
+            @$query['GatewayClass'] = $request->gatewayClass;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'ModifyGatewayClass',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ModifyGatewayClass',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ModifyGatewayClassResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Upgrades the specifications of an online gateway.
+     *
+     * @remarks
+     * ### Operation description
+     * When you call this operation, note the following:
+     * <props="china">- Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5&aly_as=C81M1m5N#/hcs_sgw/detail) of Cloud Storage Gateway before you call this operation.
+     * <props="intl">- Make sure that you fully understand the billing methods of Cloud Storage Gateway before you call this operation.
+     * - If your gateway uses the subscription billing method, you must use the purchase link returned in the response to complete the purchase and upgrade the gateway specifications.
+     * - You can call the DescribeGatewayModificationClasses operation to query the specifications to which a specified online gateway can be upgraded.
+     * - You can only upgrade an online gateway to a supported higher specification. You cannot downgrade an online gateway.
+     *
+     * @param request - ModifyGatewayClassRequest
+     *
+     * @returns ModifyGatewayClassResponse
+     *
      * @param ModifyGatewayClassRequest $request
      *
      * @return ModifyGatewayClassResponse
@@ -5661,58 +4261,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param ModifyGatewayFileShareRequest $request
-     * @param RuntimeOptions                $runtime
+     * Modifies the watermark for a gateway file share.
      *
-     * @return ModifyGatewayFileShareResponse
-     */
-    public function modifyGatewayFileShareWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->cacheConfig)) {
-            $query['CacheConfig'] = $request->cacheConfig;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ModifyGatewayFileShare',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ModifyGatewayFileShareResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ModifyGatewayFileShareRequest $request
+     * @param request - ModifyGatewayFileShareWatermarkRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return ModifyGatewayFileShareResponse
-     */
-    public function modifyGatewayFileShare($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->modifyGatewayFileShareWithOptions($request, $runtime);
-    }
-
-    /**
+     * @returns ModifyGatewayFileShareWatermarkResponse
+     *
      * @param ModifyGatewayFileShareWatermarkRequest $request
      * @param RuntimeOptions                         $runtime
      *
@@ -5720,39 +4275,49 @@ class Sgw extends OpenApiClient
      */
     public function modifyGatewayFileShareWatermarkWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
+
+        if (null !== $request->indexId) {
+            @$query['IndexId'] = $request->indexId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->watermark)) {
-            $query['Watermark'] = $request->watermark;
+
+        if (null !== $request->watermark) {
+            @$query['Watermark'] = $request->watermark;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'ModifyGatewayFileShareWatermark',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ModifyGatewayFileShareWatermark',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ModifyGatewayFileShareWatermarkResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Modifies the watermark for a gateway file share.
+     *
+     * @param request - ModifyGatewayFileShareWatermarkRequest
+     *
+     * @returns ModifyGatewayFileShareWatermarkResponse
+     *
      * @param ModifyGatewayFileShareWatermarkRequest $request
      *
      * @return ModifyGatewayFileShareWatermarkResponse
@@ -5765,6 +4330,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Modifies the basic information of a specified gateway cluster, such as its name and description.
+     *
+     * @param request - ModifyStorageBundleRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyStorageBundleResponse
+     *
      * @param ModifyStorageBundleRequest $request
      * @param RuntimeOptions             $runtime
      *
@@ -5772,39 +4344,49 @@ class Sgw extends OpenApiClient
      */
     public function modifyStorageBundleWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->description)) {
-            $query['Description'] = $request->description;
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
         }
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->storageBundleId)) {
-            $query['StorageBundleId'] = $request->storageBundleId;
+
+        if (null !== $request->storageBundleId) {
+            @$query['StorageBundleId'] = $request->storageBundleId;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'ModifyStorageBundle',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ModifyStorageBundle',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ModifyStorageBundleResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Modifies the basic information of a specified gateway cluster, such as its name and description.
+     *
+     * @param request - ModifyStorageBundleRequest
+     *
+     * @returns ModifyStorageBundleResponse
+     *
      * @param ModifyStorageBundleRequest $request
      *
      * @return ModifyStorageBundleResponse
@@ -5817,29 +4399,39 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Activates the gateway service. The service must be activated before you can use the product.
+     *
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns OpenSgwServiceResponse
+     *
      * @param RuntimeOptions $runtime
      *
      * @return OpenSgwServiceResponse
      */
     public function openSgwServiceWithOptions($runtime)
     {
-        $req    = new OpenApiRequest([]);
+        $req = new OpenApiRequest([]);
         $params = new Params([
-            'action'      => 'OpenSgwService',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'OpenSgwService',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return OpenSgwServiceResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Activates the gateway service. The service must be activated before you can use the product.
+     *
+     * @returns OpenSgwServiceResponse
+     *
      * @return OpenSgwServiceResponse
      */
     public function openSgwService()
@@ -5850,101 +4442,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param OperateGatewayRequest $request
-     * @param RuntimeOptions        $runtime
+     * You can call the RemoveSharesFromExpressSync operation to delete multiple shares from an express synchronization group.
      *
-     * @return OperateGatewayResponse
-     */
-    public function operateGatewayWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->operateAction)) {
-            $query['OperateAction'] = $request->operateAction;
-        }
-        if (!Utils::isUnset($request->params)) {
-            $query['Params'] = $request->params;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'OperateGateway',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return OperateGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param OperateGatewayRequest $request
+     * @param request - RemoveSharesFromExpressSyncRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return OperateGatewayResponse
-     */
-    public function operateGateway($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->operateGatewayWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param ReleaseServiceRequest $request
-     * @param RuntimeOptions        $runtime
+     * @returns RemoveSharesFromExpressSyncResponse
      *
-     * @return ReleaseServiceResponse
-     */
-    public function releaseServiceWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ReleaseService',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ReleaseServiceResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ReleaseServiceRequest $request
-     *
-     * @return ReleaseServiceResponse
-     */
-    public function releaseService($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->releaseServiceWithOptions($request, $runtime);
-    }
-
-    /**
      * @param RemoveSharesFromExpressSyncRequest $request
      * @param RuntimeOptions                     $runtime
      *
@@ -5952,36 +4456,45 @@ class Sgw extends OpenApiClient
      */
     public function removeSharesFromExpressSyncWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->expressSyncId)) {
-            $query['ExpressSyncId'] = $request->expressSyncId;
+        if (null !== $request->expressSyncId) {
+            @$query['ExpressSyncId'] = $request->expressSyncId;
         }
-        if (!Utils::isUnset($request->gatewayShares)) {
-            $query['GatewayShares'] = $request->gatewayShares;
+
+        if (null !== $request->gatewayShares) {
+            @$query['GatewayShares'] = $request->gatewayShares;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'RemoveSharesFromExpressSync',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'RemoveSharesFromExpressSync',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return RemoveSharesFromExpressSyncResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * You can call the RemoveSharesFromExpressSync operation to delete multiple shares from an express synchronization group.
+     *
+     * @param request - RemoveSharesFromExpressSyncRequest
+     *
+     * @returns RemoveSharesFromExpressSyncResponse
+     *
      * @param RemoveSharesFromExpressSyncRequest $request
      *
      * @return RemoveSharesFromExpressSyncResponse
@@ -5994,321 +4507,17 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param RemoveTagsFromGatewayRequest $request
-     * @param RuntimeOptions               $runtime
+     * Invokes RestartFileShares to restart file sharing on a Cloud Storage Gateway.
      *
-     * @return RemoveTagsFromGatewayResponse
-     */
-    public function removeTagsFromGatewayWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->tags)) {
-            $query['Tags'] = $request->tags;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'RemoveTagsFromGateway',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return RemoveTagsFromGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param RemoveTagsFromGatewayRequest $request
+     * @remarks
+     * ### Operation description
+     * >Warning: Restarting a file share causes temporary service interruptions. Proceed with caution.
      *
-     * @return RemoveTagsFromGatewayResponse
-     */
-    public function removeTagsFromGateway($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->removeTagsFromGatewayWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param ReportBlockVolumesRequest $request
-     * @param RuntimeOptions            $runtime
+     * @param request - RestartFileSharesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return ReportBlockVolumesResponse
-     */
-    public function reportBlockVolumesWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->clientUUID)) {
-            $query['ClientUUID'] = $request->clientUUID;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->info)) {
-            $query['Info'] = $request->info;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ReportBlockVolumes',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ReportBlockVolumesResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ReportBlockVolumesRequest $request
+     * @returns RestartFileSharesResponse
      *
-     * @return ReportBlockVolumesResponse
-     */
-    public function reportBlockVolumes($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->reportBlockVolumesWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param ReportFileSharesRequest $request
-     * @param RuntimeOptions          $runtime
-     *
-     * @return ReportFileSharesResponse
-     */
-    public function reportFileSharesWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->clientUUID)) {
-            $query['ClientUUID'] = $request->clientUUID;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->info)) {
-            $query['Info'] = $request->info;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ReportFileShares',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ReportFileSharesResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ReportFileSharesRequest $request
-     *
-     * @return ReportFileSharesResponse
-     */
-    public function reportFileShares($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->reportFileSharesWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param ReportGatewayInfoRequest $request
-     * @param RuntimeOptions           $runtime
-     *
-     * @return ReportGatewayInfoResponse
-     */
-    public function reportGatewayInfoWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->clientUUID)) {
-            $query['ClientUUID'] = $request->clientUUID;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->gatewayStatus)) {
-            $query['GatewayStatus'] = $request->gatewayStatus;
-        }
-        if (!Utils::isUnset($request->info)) {
-            $query['Info'] = $request->info;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->time)) {
-            $query['Time'] = $request->time;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ReportGatewayInfo',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ReportGatewayInfoResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ReportGatewayInfoRequest $request
-     *
-     * @return ReportGatewayInfoResponse
-     */
-    public function reportGatewayInfo($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->reportGatewayInfoWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param ReportGatewayUsageRequest $request
-     * @param RuntimeOptions            $runtime
-     *
-     * @return ReportGatewayUsageResponse
-     */
-    public function reportGatewayUsageWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->clientUUID)) {
-            $query['ClientUUID'] = $request->clientUUID;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->usage)) {
-            $query['Usage'] = $request->usage;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ReportGatewayUsage',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ReportGatewayUsageResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ReportGatewayUsageRequest $request
-     *
-     * @return ReportGatewayUsageResponse
-     */
-    public function reportGatewayUsage($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->reportGatewayUsageWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param ResetGatewayPasswordRequest $request
-     * @param RuntimeOptions              $runtime
-     *
-     * @return ResetGatewayPasswordResponse
-     */
-    public function resetGatewayPasswordWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->password)) {
-            $query['Password'] = $request->password;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->username)) {
-            $query['Username'] = $request->username;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ResetGatewayPassword',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ResetGatewayPasswordResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ResetGatewayPasswordRequest $request
-     *
-     * @return ResetGatewayPasswordResponse
-     */
-    public function resetGatewayPassword($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->resetGatewayPasswordWithOptions($request, $runtime);
-    }
-
-    /**
      * @param RestartFileSharesRequest $request
      * @param RuntimeOptions           $runtime
      *
@@ -6316,36 +4525,49 @@ class Sgw extends OpenApiClient
      */
     public function restartFileSharesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->shareProtocol)) {
-            $query['ShareProtocol'] = $request->shareProtocol;
+
+        if (null !== $request->shareProtocol) {
+            @$query['ShareProtocol'] = $request->shareProtocol;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'RestartFileShares',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'RestartFileShares',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return RestartFileSharesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Invokes RestartFileShares to restart file sharing on a Cloud Storage Gateway.
+     *
+     * @remarks
+     * ### Operation description
+     * >Warning: Restarting a file share causes temporary service interruptions. Proceed with caution.
+     *
+     * @param request - RestartFileSharesRequest
+     *
+     * @returns RestartFileSharesResponse
+     *
      * @param RestartFileSharesRequest $request
      *
      * @return RestartFileSharesResponse
@@ -6358,6 +4580,19 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Sets or purges the AD server information for a gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following:
+     * - If you want to add an AD server, ensure that the AD server information is valid and the gateway can access the AD server using its DNS. You can call the SetGatewayDNS operation to set the DNS for the Cloud Storage Gateway.
+     * - If you add AD server information and information for another AD server already exists, the new information overwrites the existing information.
+     * - To purge the AD server information, set the IsEnabled parameter to false.
+     *
+     * @param request - SetGatewayADInfoRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SetGatewayADInfoResponse
+     *
      * @param SetGatewayADInfoRequest $request
      * @param RuntimeOptions          $runtime
      *
@@ -6365,45 +4600,63 @@ class Sgw extends OpenApiClient
      */
     public function setGatewayADInfoWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->isEnabled)) {
-            $query['IsEnabled'] = $request->isEnabled;
+
+        if (null !== $request->isEnabled) {
+            @$query['IsEnabled'] = $request->isEnabled;
         }
-        if (!Utils::isUnset($request->password)) {
-            $query['Password'] = $request->password;
+
+        if (null !== $request->password) {
+            @$query['Password'] = $request->password;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->serverIp)) {
-            $query['ServerIp'] = $request->serverIp;
+
+        if (null !== $request->serverIp) {
+            @$query['ServerIp'] = $request->serverIp;
         }
-        if (!Utils::isUnset($request->username)) {
-            $query['Username'] = $request->username;
+
+        if (null !== $request->username) {
+            @$query['Username'] = $request->username;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'SetGatewayADInfo',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'SetGatewayADInfo',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return SetGatewayADInfoResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Sets or purges the AD server information for a gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following:
+     * - If you want to add an AD server, ensure that the AD server information is valid and the gateway can access the AD server using its DNS. You can call the SetGatewayDNS operation to set the DNS for the Cloud Storage Gateway.
+     * - If you add AD server information and information for another AD server already exists, the new information overwrites the existing information.
+     * - To purge the AD server information, set the IsEnabled parameter to false.
+     *
+     * @param request - SetGatewayADInfoRequest
+     *
+     * @returns SetGatewayADInfoResponse
+     *
      * @param SetGatewayADInfoRequest $request
      *
      * @return SetGatewayADInfoResponse
@@ -6416,61 +4669,18 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param SetGatewayAutoUpgradeConfigurationRequest $request
-     * @param RuntimeOptions                            $runtime
+     * Adds DNS server information to a file gateway.
      *
-     * @return SetGatewayAutoUpgradeConfigurationResponse
-     */
-    public function setGatewayAutoUpgradeConfigurationWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->autoUpgradeEndHour)) {
-            $query['AutoUpgradeEndHour'] = $request->autoUpgradeEndHour;
-        }
-        if (!Utils::isUnset($request->autoUpgradeStartHour)) {
-            $query['AutoUpgradeStartHour'] = $request->autoUpgradeStartHour;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->isAutoUpgrade)) {
-            $query['IsAutoUpgrade'] = $request->isAutoUpgrade;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'SetGatewayAutoUpgradeConfiguration',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return SetGatewayAutoUpgradeConfigurationResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param SetGatewayAutoUpgradeConfigurationRequest $request
+     * @remarks
+     * Before you call this operation, note the following:
+     * - If the Cloud Storage Gateway has existing DNS server information, it is overwritten by the information that you specify.
+     * - Ensure that the DNS server information that you specify is valid.
      *
-     * @return SetGatewayAutoUpgradeConfigurationResponse
-     */
-    public function setGatewayAutoUpgradeConfiguration($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->setGatewayAutoUpgradeConfigurationWithOptions($request, $runtime);
-    }
-
-    /**
+     * @param request - SetGatewayDNSRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SetGatewayDNSResponse
+     *
      * @param SetGatewayDNSRequest $request
      * @param RuntimeOptions       $runtime
      *
@@ -6478,36 +4688,50 @@ class Sgw extends OpenApiClient
      */
     public function setGatewayDNSWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->dnsServer)) {
-            $query['DnsServer'] = $request->dnsServer;
+        if (null !== $request->dnsServer) {
+            @$query['DnsServer'] = $request->dnsServer;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'SetGatewayDNS',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'SetGatewayDNS',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return SetGatewayDNSResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Adds DNS server information to a file gateway.
+     *
+     * @remarks
+     * Before you call this operation, note the following:
+     * - If the Cloud Storage Gateway has existing DNS server information, it is overwritten by the information that you specify.
+     * - Ensure that the DNS server information that you specify is valid.
+     *
+     * @param request - SetGatewayDNSRequest
+     *
+     * @returns SetGatewayDNSResponse
+     *
      * @param SetGatewayDNSRequest $request
      *
      * @return SetGatewayDNSResponse
@@ -6520,222 +4744,90 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param SetGatewayLDAPInfoRequest $request
-     * @param RuntimeOptions            $runtime
+     * Configures the SMB security level.
      *
-     * @return SetGatewayLDAPInfoResponse
-     */
-    public function setGatewayLDAPInfoWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->baseDN)) {
-            $query['BaseDN'] = $request->baseDN;
-        }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->isEnabled)) {
-            $query['IsEnabled'] = $request->isEnabled;
-        }
-        if (!Utils::isUnset($request->isTls)) {
-            $query['IsTls'] = $request->isTls;
-        }
-        if (!Utils::isUnset($request->password)) {
-            $query['Password'] = $request->password;
-        }
-        if (!Utils::isUnset($request->rootDN)) {
-            $query['RootDN'] = $request->rootDN;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        if (!Utils::isUnset($request->serverIp)) {
-            $query['ServerIp'] = $request->serverIp;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'SetGatewayLDAPInfo',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return SetGatewayLDAPInfoResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param SetGatewayLDAPInfoRequest $request
+     * @param request - SetGatewaySMBSecurityStrategyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
      *
-     * @return SetGatewayLDAPInfoResponse
-     */
-    public function setGatewayLDAPInfo($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->setGatewayLDAPInfoWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param SwitchCSGClientsReverseSyncConfigurationRequest $tmpReq
-     * @param RuntimeOptions                                  $runtime
+     * @returns SetGatewaySMBSecurityStrategyResponse
      *
-     * @return SwitchCSGClientsReverseSyncConfigurationResponse
-     */
-    public function switchCSGClientsReverseSyncConfigurationWithOptions($tmpReq, $runtime)
-    {
-        Utils::validateModel($tmpReq);
-        $request = new SwitchCSGClientsReverseSyncConfigurationShrinkRequest([]);
-        OpenApiUtilClient::convert($tmpReq, $request);
-        if (!Utils::isUnset($tmpReq->clientIds)) {
-            $request->clientIdsShrink = OpenApiUtilClient::arrayToStringWithSpecifiedStyle($tmpReq->clientIds, 'ClientIds', 'simple');
-        }
-        $query = [];
-        if (!Utils::isUnset($request->clientIdsShrink)) {
-            $query['ClientIds'] = $request->clientIdsShrink;
-        }
-        if (!Utils::isUnset($request->clientRegionId)) {
-            $query['ClientRegionId'] = $request->clientRegionId;
-        }
-        if (!Utils::isUnset($request->isReverseSync)) {
-            $query['IsReverseSync'] = $request->isReverseSync;
-        }
-        if (!Utils::isUnset($request->reverseSyncInternalSecond)) {
-            $query['ReverseSyncInternalSecond'] = $request->reverseSyncInternalSecond;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'SwitchCSGClientsReverseSyncConfiguration',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return SwitchCSGClientsReverseSyncConfigurationResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param SwitchCSGClientsReverseSyncConfigurationRequest $request
-     *
-     * @return SwitchCSGClientsReverseSyncConfigurationResponse
-     */
-    public function switchCSGClientsReverseSyncConfiguration($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->switchCSGClientsReverseSyncConfigurationWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param SwitchGatewayExpirationPolicyRequest $request
+     * @param SetGatewaySMBSecurityStrategyRequest $request
      * @param RuntimeOptions                       $runtime
      *
-     * @return SwitchGatewayExpirationPolicyResponse
+     * @return SetGatewaySMBSecurityStrategyResponse
      */
-    public function switchGatewayExpirationPolicyWithOptions($request, $runtime)
+    public function setGatewaySMBSecurityStrategyWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityStrategy) {
+            @$query['SecurityStrategy'] = $request->securityStrategy;
         }
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
+        }
+
+        if (null !== $request->smbEncryptStrategy) {
+            @$query['SmbEncryptStrategy'] = $request->smbEncryptStrategy;
+        }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'SwitchGatewayExpirationPolicy',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'SetGatewaySMBSecurityStrategy',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
-        return SwitchGatewayExpirationPolicyResponse::fromMap($this->callApi($params, $req, $runtime));
+        return SetGatewaySMBSecurityStrategyResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param SwitchGatewayExpirationPolicyRequest $request
+     * Configures the SMB security level.
      *
-     * @return SwitchGatewayExpirationPolicyResponse
+     * @param request - SetGatewaySMBSecurityStrategyRequest
+     *
+     * @returns SetGatewaySMBSecurityStrategyResponse
+     *
+     * @param SetGatewaySMBSecurityStrategyRequest $request
+     *
+     * @return SetGatewaySMBSecurityStrategyResponse
      */
-    public function switchGatewayExpirationPolicy($request)
+    public function setGatewaySMBSecurityStrategy($request)
     {
         $runtime = new RuntimeOptions([]);
 
-        return $this->switchGatewayExpirationPolicyWithOptions($request, $runtime);
+        return $this->setGatewaySMBSecurityStrategyWithOptions($request, $runtime);
     }
 
     /**
-     * @param SwitchToSubscriptionRequest $request
-     * @param RuntimeOptions              $runtime
+     * Creates tags and attaches the tags to resources.
      *
-     * @return SwitchToSubscriptionResponse
-     */
-    public function switchToSubscriptionWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'SwitchToSubscription',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return SwitchToSubscriptionResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param SwitchToSubscriptionRequest $request
+     * @remarks
+     * If you have a large number of instances, you can create multiple tags and add these tags to the instances. Then, you can query instances by tag.
+     * *   A tag consists of a key and a value. Each key must be unique in a region within an Alibaba Cloud account. Different keys can be mapped to the same value.
+     * *   If you specify a tag that does not exist, the tag is automatically created and added to the specified gateway.
+     * *   If the key of the tag that you want to add to a gateway is the same as the key of an existing tag that is added to the gateway, the tag that you want to add overwrites the existing tag.
+     * *   You can attach up to 20 tags to each gateway.
+     * *   You can attach tags to up to 50 gateways in an API request.
      *
-     * @return SwitchToSubscriptionResponse
-     */
-    public function switchToSubscription($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->switchToSubscriptionWithOptions($request, $runtime);
-    }
-
-    /**
+     * @param request - TagResourcesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TagResourcesResponse
+     *
      * @param TagResourcesRequest $request
      * @param RuntimeOptions      $runtime
      *
@@ -6743,45 +4835,65 @@ class Sgw extends OpenApiClient
      */
     public function tagResourcesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->regionId)) {
-            $query['RegionId'] = $request->regionId;
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
         }
-        if (!Utils::isUnset($request->resourceId)) {
-            $query['ResourceId'] = $request->resourceId;
+
+        if (null !== $request->resourceId) {
+            @$query['ResourceId'] = $request->resourceId;
         }
-        if (!Utils::isUnset($request->resourceRegionId)) {
-            $query['ResourceRegionId'] = $request->resourceRegionId;
+
+        if (null !== $request->resourceRegionId) {
+            @$query['ResourceRegionId'] = $request->resourceRegionId;
         }
-        if (!Utils::isUnset($request->resourceType)) {
-            $query['ResourceType'] = $request->resourceType;
+
+        if (null !== $request->resourceType) {
+            @$query['ResourceType'] = $request->resourceType;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->tag)) {
-            $query['Tag'] = $request->tag;
+
+        if (null !== $request->tag) {
+            @$query['Tag'] = $request->tag;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'TagResources',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'TagResources',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return TagResourcesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Creates tags and attaches the tags to resources.
+     *
+     * @remarks
+     * If you have a large number of instances, you can create multiple tags and add these tags to the instances. Then, you can query instances by tag.
+     * *   A tag consists of a key and a value. Each key must be unique in a region within an Alibaba Cloud account. Different keys can be mapped to the same value.
+     * *   If you specify a tag that does not exist, the tag is automatically created and added to the specified gateway.
+     * *   If the key of the tag that you want to add to a gateway is the same as the key of an existing tag that is added to the gateway, the tag that you want to add overwrites the existing tag.
+     * *   You can attach up to 20 tags to each gateway.
+     * *   You can attach tags to up to 50 gateways in an API request.
+     *
+     * @param request - TagResourcesRequest
+     *
+     * @returns TagResourcesResponse
+     *
      * @param TagResourcesRequest $request
      *
      * @return TagResourcesResponse
@@ -6794,6 +4906,13 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Actively triggers a file gateway to perform a reverse synchronization on the specified path.
+     *
+     * @param request - TriggerGatewayRemoteSyncRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TriggerGatewayRemoteSyncResponse
+     *
      * @param TriggerGatewayRemoteSyncRequest $request
      * @param RuntimeOptions                  $runtime
      *
@@ -6801,39 +4920,49 @@ class Sgw extends OpenApiClient
      */
     public function triggerGatewayRemoteSyncWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
+
+        if (null !== $request->indexId) {
+            @$query['IndexId'] = $request->indexId;
         }
-        if (!Utils::isUnset($request->path)) {
-            $query['Path'] = $request->path;
+
+        if (null !== $request->path) {
+            @$query['Path'] = $request->path;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'TriggerGatewayRemoteSync',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'TriggerGatewayRemoteSync',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return TriggerGatewayRemoteSyncResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Actively triggers a file gateway to perform a reverse synchronization on the specified path.
+     *
+     * @param request - TriggerGatewayRemoteSyncRequest
+     *
+     * @returns TriggerGatewayRemoteSyncResponse
+     *
      * @param TriggerGatewayRemoteSyncRequest $request
      *
      * @return TriggerGatewayRemoteSyncResponse
@@ -6846,6 +4975,18 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Detaches tags from a specified gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following:
+     * - You can detach a maximum of 20 tags at a time.
+     * - After a tag is detached from an instance, the tag is automatically deleted if it is not attached to any other instances.
+     *
+     * @param request - UntagResourcesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UntagResourcesResponse
+     *
      * @param UntagResourcesRequest $request
      * @param RuntimeOptions        $runtime
      *
@@ -6853,48 +4994,66 @@ class Sgw extends OpenApiClient
      */
     public function untagResourcesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->all)) {
-            $query['All'] = $request->all;
+        if (null !== $request->all) {
+            @$query['All'] = $request->all;
         }
-        if (!Utils::isUnset($request->regionId)) {
-            $query['RegionId'] = $request->regionId;
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
         }
-        if (!Utils::isUnset($request->resourceId)) {
-            $query['ResourceId'] = $request->resourceId;
+
+        if (null !== $request->resourceId) {
+            @$query['ResourceId'] = $request->resourceId;
         }
-        if (!Utils::isUnset($request->resourceRegionId)) {
-            $query['ResourceRegionId'] = $request->resourceRegionId;
+
+        if (null !== $request->resourceRegionId) {
+            @$query['ResourceRegionId'] = $request->resourceRegionId;
         }
-        if (!Utils::isUnset($request->resourceType)) {
-            $query['ResourceType'] = $request->resourceType;
+
+        if (null !== $request->resourceType) {
+            @$query['ResourceType'] = $request->resourceType;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->tagKey)) {
-            $query['TagKey'] = $request->tagKey;
+
+        if (null !== $request->tagKey) {
+            @$query['TagKey'] = $request->tagKey;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'UntagResources',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'UntagResources',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return UntagResourcesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Detaches tags from a specified gateway.
+     *
+     * @remarks
+     * When you call this operation, note the following:
+     * - You can detach a maximum of 20 tags at a time.
+     * - After a tag is detached from an instance, the tag is automatically deleted if it is not attached to any other instances.
+     *
+     * @param request - UntagResourcesRequest
+     *
+     * @returns UntagResourcesResponse
+     *
      * @param UntagResourcesRequest $request
      *
      * @return UntagResourcesResponse
@@ -6907,6 +5066,18 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Updates the configuration of a block volume on an iSCSI gateway.
+     *
+     * @remarks
+     * Before you call this operation, note the following:
+     * - You have created and deployed an iSCSI gateway and configured a block volume.
+     * - This operation updates all exposed parameters of the block volume. If you do not want to update a specific parameter, you must specify its initial value in the request. Otherwise, the parameter is reset to its default value.
+     *
+     * @param request - UpdateGatewayBlockVolumeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateGatewayBlockVolumeResponse
+     *
      * @param UpdateGatewayBlockVolumeRequest $request
      * @param RuntimeOptions                  $runtime
      *
@@ -6914,48 +5085,66 @@ class Sgw extends OpenApiClient
      */
     public function updateGatewayBlockVolumeWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->chapEnabled)) {
-            $query['ChapEnabled'] = $request->chapEnabled;
+        if (null !== $request->chapEnabled) {
+            @$query['ChapEnabled'] = $request->chapEnabled;
         }
-        if (!Utils::isUnset($request->chapInPassword)) {
-            $query['ChapInPassword'] = $request->chapInPassword;
+
+        if (null !== $request->chapInPassword) {
+            @$query['ChapInPassword'] = $request->chapInPassword;
         }
-        if (!Utils::isUnset($request->chapInUser)) {
-            $query['ChapInUser'] = $request->chapInUser;
+
+        if (null !== $request->chapInUser) {
+            @$query['ChapInUser'] = $request->chapInUser;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
+
+        if (null !== $request->indexId) {
+            @$query['IndexId'] = $request->indexId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->size)) {
-            $query['Size'] = $request->size;
+
+        if (null !== $request->size) {
+            @$query['Size'] = $request->size;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'UpdateGatewayBlockVolume',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'UpdateGatewayBlockVolume',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return UpdateGatewayBlockVolumeResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Updates the configuration of a block volume on an iSCSI gateway.
+     *
+     * @remarks
+     * Before you call this operation, note the following:
+     * - You have created and deployed an iSCSI gateway and configured a block volume.
+     * - This operation updates all exposed parameters of the block volume. If you do not want to update a specific parameter, you must specify its initial value in the request. Otherwise, the parameter is reset to its default value.
+     *
+     * @param request - UpdateGatewayBlockVolumeRequest
+     *
+     * @returns UpdateGatewayBlockVolumeResponse
+     *
      * @param UpdateGatewayBlockVolumeRequest $request
      *
      * @return UpdateGatewayBlockVolumeResponse
@@ -6968,6 +5157,18 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * This operation updates the configuration of a file share for a file gateway.
+     *
+     * @remarks
+     * Before you call this operation, note the following:
+     * - You have created and deployed a file gateway, and configured a file share.
+     * - This operation updates all exposed parameters of the specified file share. If you do not want to change the value of a specific parameter, set it to its current value. Otherwise, it is reset to its default value.
+     *
+     * @param request - UpdateGatewayFileShareRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateGatewayFileShareResponse
+     *
      * @param UpdateGatewayFileShareRequest $request
      * @param RuntimeOptions                $runtime
      *
@@ -6975,123 +5176,170 @@ class Sgw extends OpenApiClient
      */
     public function updateGatewayFileShareWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->accessBasedEnumeration)) {
-            $query['AccessBasedEnumeration'] = $request->accessBasedEnumeration;
+        if (null !== $request->accessBasedEnumeration) {
+            @$query['AccessBasedEnumeration'] = $request->accessBasedEnumeration;
         }
-        if (!Utils::isUnset($request->backendLimit)) {
-            $query['BackendLimit'] = $request->backendLimit;
+
+        if (null !== $request->backendLimit) {
+            @$query['BackendLimit'] = $request->backendLimit;
         }
-        if (!Utils::isUnset($request->browsable)) {
-            $query['Browsable'] = $request->browsable;
+
+        if (null !== $request->browsable) {
+            @$query['Browsable'] = $request->browsable;
         }
-        if (!Utils::isUnset($request->bypassCacheRead)) {
-            $query['BypassCacheRead'] = $request->bypassCacheRead;
+
+        if (null !== $request->bypassCacheRead) {
+            @$query['BypassCacheRead'] = $request->bypassCacheRead;
         }
-        if (!Utils::isUnset($request->cacheMode)) {
-            $query['CacheMode'] = $request->cacheMode;
+
+        if (null !== $request->cacheMode) {
+            @$query['CacheMode'] = $request->cacheMode;
         }
-        if (!Utils::isUnset($request->clientSideCmk)) {
-            $query['ClientSideCmk'] = $request->clientSideCmk;
+
+        if (null !== $request->clientSideCmk) {
+            @$query['ClientSideCmk'] = $request->clientSideCmk;
         }
-        if (!Utils::isUnset($request->clientSideEncryption)) {
-            $query['ClientSideEncryption'] = $request->clientSideEncryption;
+
+        if (null !== $request->clientSideEncryption) {
+            @$query['ClientSideEncryption'] = $request->clientSideEncryption;
         }
-        if (!Utils::isUnset($request->directIO)) {
-            $query['DirectIO'] = $request->directIO;
+
+        if (null !== $request->directIO) {
+            @$query['DirectIO'] = $request->directIO;
         }
-        if (!Utils::isUnset($request->downloadLimit)) {
-            $query['DownloadLimit'] = $request->downloadLimit;
+
+        if (null !== $request->downloadLimit) {
+            @$query['DownloadLimit'] = $request->downloadLimit;
         }
-        if (!Utils::isUnset($request->fastReclaim)) {
-            $query['FastReclaim'] = $request->fastReclaim;
+
+        if (null !== $request->fastReclaim) {
+            @$query['FastReclaim'] = $request->fastReclaim;
         }
-        if (!Utils::isUnset($request->frontendLimit)) {
-            $query['FrontendLimit'] = $request->frontendLimit;
+
+        if (null !== $request->frontendLimit) {
+            @$query['FrontendLimit'] = $request->frontendLimit;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->ignoreDelete)) {
-            $query['IgnoreDelete'] = $request->ignoreDelete;
+
+        if (null !== $request->ignoreDelete) {
+            @$query['IgnoreDelete'] = $request->ignoreDelete;
         }
-        if (!Utils::isUnset($request->inPlace)) {
-            $query['InPlace'] = $request->inPlace;
+
+        if (null !== $request->inPlace) {
+            @$query['InPlace'] = $request->inPlace;
         }
-        if (!Utils::isUnset($request->indexId)) {
-            $query['IndexId'] = $request->indexId;
+
+        if (null !== $request->indexId) {
+            @$query['IndexId'] = $request->indexId;
         }
-        if (!Utils::isUnset($request->kmsRotatePeriod)) {
-            $query['KmsRotatePeriod'] = $request->kmsRotatePeriod;
+
+        if (null !== $request->kmsRotatePeriod) {
+            @$query['KmsRotatePeriod'] = $request->kmsRotatePeriod;
         }
-        if (!Utils::isUnset($request->lagPeriod)) {
-            $query['LagPeriod'] = $request->lagPeriod;
+
+        if (null !== $request->lagPeriod) {
+            @$query['LagPeriod'] = $request->lagPeriod;
         }
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
         }
-        if (!Utils::isUnset($request->nfsV4Optimization)) {
-            $query['NfsV4Optimization'] = $request->nfsV4Optimization;
+
+        if (null !== $request->nfsV4Optimization) {
+            @$query['NfsV4Optimization'] = $request->nfsV4Optimization;
         }
-        if (!Utils::isUnset($request->pollingInterval)) {
-            $query['PollingInterval'] = $request->pollingInterval;
+
+        if (null !== $request->pollingInterval) {
+            @$query['PollingInterval'] = $request->pollingInterval;
         }
-        if (!Utils::isUnset($request->readOnlyClientList)) {
-            $query['ReadOnlyClientList'] = $request->readOnlyClientList;
+
+        if (null !== $request->readOnlyClientList) {
+            @$query['ReadOnlyClientList'] = $request->readOnlyClientList;
         }
-        if (!Utils::isUnset($request->readOnlyUserList)) {
-            $query['ReadOnlyUserList'] = $request->readOnlyUserList;
+
+        if (null !== $request->readOnlyUserList) {
+            @$query['ReadOnlyUserList'] = $request->readOnlyUserList;
         }
-        if (!Utils::isUnset($request->readWriteClientList)) {
-            $query['ReadWriteClientList'] = $request->readWriteClientList;
+
+        if (null !== $request->readWriteClientList) {
+            @$query['ReadWriteClientList'] = $request->readWriteClientList;
         }
-        if (!Utils::isUnset($request->readWriteUserList)) {
-            $query['ReadWriteUserList'] = $request->readWriteUserList;
+
+        if (null !== $request->readWriteUserList) {
+            @$query['ReadWriteUserList'] = $request->readWriteUserList;
         }
-        if (!Utils::isUnset($request->remoteSync)) {
-            $query['RemoteSync'] = $request->remoteSync;
+
+        if (null !== $request->remoteSync) {
+            @$query['RemoteSync'] = $request->remoteSync;
         }
-        if (!Utils::isUnset($request->remoteSyncDownload)) {
-            $query['RemoteSyncDownload'] = $request->remoteSyncDownload;
+
+        if (null !== $request->remoteSyncDownload) {
+            @$query['RemoteSyncDownload'] = $request->remoteSyncDownload;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
-        if (!Utils::isUnset($request->serverSideCmk)) {
-            $query['ServerSideCmk'] = $request->serverSideCmk;
+
+        if (null !== $request->serverSideAlgorithm) {
+            @$query['ServerSideAlgorithm'] = $request->serverSideAlgorithm;
         }
-        if (!Utils::isUnset($request->serverSideEncryption)) {
-            $query['ServerSideEncryption'] = $request->serverSideEncryption;
+
+        if (null !== $request->serverSideCmk) {
+            @$query['ServerSideCmk'] = $request->serverSideCmk;
         }
-        if (!Utils::isUnset($request->squash)) {
-            $query['Squash'] = $request->squash;
+
+        if (null !== $request->serverSideEncryption) {
+            @$query['ServerSideEncryption'] = $request->serverSideEncryption;
         }
-        if (!Utils::isUnset($request->transferAcceleration)) {
-            $query['TransferAcceleration'] = $request->transferAcceleration;
+
+        if (null !== $request->squash) {
+            @$query['Squash'] = $request->squash;
         }
-        if (!Utils::isUnset($request->windowsAcl)) {
-            $query['WindowsAcl'] = $request->windowsAcl;
+
+        if (null !== $request->transferAcceleration) {
+            @$query['TransferAcceleration'] = $request->transferAcceleration;
         }
+
+        if (null !== $request->windowsAcl) {
+            @$query['WindowsAcl'] = $request->windowsAcl;
+        }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'UpdateGatewayFileShare',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'UpdateGatewayFileShare',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return UpdateGatewayFileShareResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * This operation updates the configuration of a file share for a file gateway.
+     *
+     * @remarks
+     * Before you call this operation, note the following:
+     * - You have created and deployed a file gateway, and configured a file share.
+     * - This operation updates all exposed parameters of the specified file share. If you do not want to change the value of a specific parameter, set it to its current value. Otherwise, it is reset to its default value.
+     *
+     * @param request - UpdateGatewayFileShareRequest
+     *
+     * @returns UpdateGatewayFileShareResponse
+     *
      * @param UpdateGatewayFileShareRequest $request
      *
      * @return UpdateGatewayFileShareResponse
@@ -7104,6 +5352,21 @@ class Sgw extends OpenApiClient
     }
 
     /**
+     * Updates a gateway.
+     *
+     * @remarks
+     * ### [](#)Usage notes
+     * When you call this operation, take note of the following items:
+     * *   You can update a gateway that is only in the Running or Activated state.
+     * *   During the update process, the gateway cannot respond to other requests.
+     * **
+     * **Warning** Updating gateways will cause temporary business interruptions. Exercise caution when performing this operation.
+     *
+     * @param request - UpgradeGatewayRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpgradeGatewayResponse
+     *
      * @param UpgradeGatewayRequest $request
      * @param RuntimeOptions        $runtime
      *
@@ -7111,33 +5374,49 @@ class Sgw extends OpenApiClient
      */
     public function upgradeGatewayWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
         }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'UpgradeGateway',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'UpgradeGateway',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return UpgradeGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Updates a gateway.
+     *
+     * @remarks
+     * ### [](#)Usage notes
+     * When you call this operation, take note of the following items:
+     * *   You can update a gateway that is only in the Running or Activated state.
+     * *   During the update process, the gateway cannot respond to other requests.
+     * **
+     * **Warning** Updating gateways will cause temporary business interruptions. Exercise caution when performing this operation.
+     *
+     * @param request - UpgradeGatewayRequest
+     *
+     * @returns UpgradeGatewayResponse
+     *
      * @param UpgradeGatewayRequest $request
      *
      * @return UpgradeGatewayResponse
@@ -7150,55 +5429,17 @@ class Sgw extends OpenApiClient
     }
 
     /**
-     * @param UploadCSGClientLogRequest $request
-     * @param RuntimeOptions            $runtime
+     * Uploads gateway support information.
      *
-     * @return UploadCSGClientLogResponse
-     */
-    public function uploadCSGClientLogWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->clientId)) {
-            $query['ClientId'] = $request->clientId;
-        }
-        if (!Utils::isUnset($request->clientRegionId)) {
-            $query['ClientRegionId'] = $request->clientRegionId;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'UploadCSGClientLog',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return UploadCSGClientLogResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param UploadCSGClientLogRequest $request
+     * @remarks
+     * When you call this operation, note the following items:
+     * - You can call this operation only when the gateway is in the Running or Activated state.
      *
-     * @return UploadCSGClientLogResponse
-     */
-    public function uploadCSGClientLog($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->uploadCSGClientLogWithOptions($request, $runtime);
-    }
-
-    /**
+     * @param request - UploadGatewayLogRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UploadGatewayLogResponse
+     *
      * @param UploadGatewayLogRequest $request
      * @param RuntimeOptions          $runtime
      *
@@ -7206,30 +5447,45 @@ class Sgw extends OpenApiClient
      */
     public function uploadGatewayLogWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $query = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $query['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$query['GatewayId'] = $request->gatewayId;
         }
+
+        if (null !== $request->securityToken) {
+            @$query['SecurityToken'] = $request->securityToken;
+        }
+
         $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
+            'query' => Utils::query($query),
         ]);
         $params = new Params([
-            'action'      => 'UploadGatewayLog',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'UploadGatewayLog',
+            'version' => '2018-05-11',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return UploadGatewayLogResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
+     * Uploads gateway support information.
+     *
+     * @remarks
+     * When you call this operation, note the following items:
+     * - You can call this operation only when the gateway is in the Running or Activated state.
+     *
+     * @param request - UploadGatewayLogRequest
+     *
+     * @returns UploadGatewayLogResponse
+     *
      * @param UploadGatewayLogRequest $request
      *
      * @return UploadGatewayLogResponse
@@ -7239,106 +5495,5 @@ class Sgw extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->uploadGatewayLogWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param ValidateExpressSyncConfigRequest $request
-     * @param RuntimeOptions                   $runtime
-     *
-     * @return ValidateExpressSyncConfigResponse
-     */
-    public function validateExpressSyncConfigWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->bucketName)) {
-            $query['BucketName'] = $request->bucketName;
-        }
-        if (!Utils::isUnset($request->bucketPrefix)) {
-            $query['BucketPrefix'] = $request->bucketPrefix;
-        }
-        if (!Utils::isUnset($request->bucketRegion)) {
-            $query['BucketRegion'] = $request->bucketRegion;
-        }
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
-        }
-        if (!Utils::isUnset($request->securityToken)) {
-            $query['SecurityToken'] = $request->securityToken;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ValidateExpressSyncConfig',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ValidateExpressSyncConfigResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ValidateExpressSyncConfigRequest $request
-     *
-     * @return ValidateExpressSyncConfigResponse
-     */
-    public function validateExpressSyncConfig($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->validateExpressSyncConfigWithOptions($request, $runtime);
-    }
-
-    /**
-     * @param ValidateGatewayNameRequest $request
-     * @param RuntimeOptions             $runtime
-     *
-     * @return ValidateGatewayNameResponse
-     */
-    public function validateGatewayNameWithOptions($request, $runtime)
-    {
-        Utils::validateModel($request);
-        $query = [];
-        if (!Utils::isUnset($request->name)) {
-            $query['Name'] = $request->name;
-        }
-        if (!Utils::isUnset($request->storageBundleId)) {
-            $query['StorageBundleId'] = $request->storageBundleId;
-        }
-        $req = new OpenApiRequest([
-            'query' => OpenApiUtilClient::query($query),
-        ]);
-        $params = new Params([
-            'action'      => 'ValidateGatewayName',
-            'version'     => '2018-05-11',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
-        ]);
-
-        return ValidateGatewayNameResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * @param ValidateGatewayNameRequest $request
-     *
-     * @return ValidateGatewayNameResponse
-     */
-    public function validateGatewayName($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->validateGatewayNameWithOptions($request, $runtime);
     }
 }

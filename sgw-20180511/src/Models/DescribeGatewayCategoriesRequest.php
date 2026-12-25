@@ -4,7 +4,7 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class DescribeGatewayCategoriesRequest extends Model
 {
@@ -19,19 +19,21 @@ class DescribeGatewayCategoriesRequest extends Model
     public $securityToken;
     protected $_name = [
         'gatewayLocation' => 'GatewayLocation',
-        'securityToken'   => 'SecurityToken',
+        'securityToken' => 'SecurityToken',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->gatewayLocation) {
             $res['GatewayLocation'] = $this->gatewayLocation;
         }
+
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
@@ -39,17 +41,18 @@ class DescribeGatewayCategoriesRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return DescribeGatewayCategoriesRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['GatewayLocation'])) {
             $model->gatewayLocation = $map['GatewayLocation'];
         }
+
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }

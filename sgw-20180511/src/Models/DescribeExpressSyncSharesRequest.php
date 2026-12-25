@@ -4,20 +4,16 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class DescribeExpressSyncSharesRequest extends Model
 {
     /**
-     * @example sync-0002xetjdlxne2sd***,sync-0004agfrbke1l39p***
-     *
      * @var string
      */
     public $expressSyncIds;
 
     /**
-     * @example true
-     *
      * @var bool
      */
     public $isExternal;
@@ -28,23 +24,26 @@ class DescribeExpressSyncSharesRequest extends Model
     public $securityToken;
     protected $_name = [
         'expressSyncIds' => 'ExpressSyncIds',
-        'isExternal'     => 'IsExternal',
-        'securityToken'  => 'SecurityToken',
+        'isExternal' => 'IsExternal',
+        'securityToken' => 'SecurityToken',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->expressSyncIds) {
             $res['ExpressSyncIds'] = $this->expressSyncIds;
         }
+
         if (null !== $this->isExternal) {
             $res['IsExternal'] = $this->isExternal;
         }
+
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
@@ -52,20 +51,22 @@ class DescribeExpressSyncSharesRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return DescribeExpressSyncSharesRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['ExpressSyncIds'])) {
             $model->expressSyncIds = $map['ExpressSyncIds'];
         }
+
         if (isset($map['IsExternal'])) {
             $model->isExternal = $map['IsExternal'];
         }
+
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }

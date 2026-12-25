@@ -4,8 +4,8 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayNFSClientsResponseBody;
 
+use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayNFSClientsResponseBody\clientInfoList\clientInfo;
-use AlibabaCloud\Tea\Model;
 
 class clientInfoList extends Model
 {
@@ -19,17 +19,22 @@ class clientInfoList extends Model
 
     public function validate()
     {
+        if (\is_array($this->clientInfo)) {
+            Model::validateArray($this->clientInfo);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->clientInfo) {
-            $res['ClientInfo'] = [];
-            if (null !== $this->clientInfo && \is_array($this->clientInfo)) {
-                $n = 0;
-                foreach ($this->clientInfo as $item) {
-                    $res['ClientInfo'][$n++] = null !== $item ? $item->toMap() : $item;
+            if (\is_array($this->clientInfo)) {
+                $res['ClientInfo'] = [];
+                $n1 = 0;
+                foreach ($this->clientInfo as $item1) {
+                    $res['ClientInfo'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
                 }
             }
         }
@@ -37,20 +42,21 @@ class clientInfoList extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return clientInfoList
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['ClientInfo'])) {
             if (!empty($map['ClientInfo'])) {
                 $model->clientInfo = [];
-                $n                 = 0;
-                foreach ($map['ClientInfo'] as $item) {
-                    $model->clientInfo[$n++] = null !== $item ? clientInfo::fromMap($item) : $item;
+                $n1 = 0;
+                foreach ($map['ClientInfo'] as $item1) {
+                    $model->clientInfo[$n1] = clientInfo::fromMap($item1);
+                    ++$n1;
                 }
             }
         }

@@ -4,20 +4,16 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class DeployGatewayRequest extends Model
 {
     /**
-     * @example Basic
-     *
      * @var string
      */
     public $gatewayClass;
 
     /**
-     * @example gw-0001xv7je3580031y***
-     *
      * @var string
      */
     public $gatewayId;
@@ -27,24 +23,27 @@ class DeployGatewayRequest extends Model
      */
     public $securityToken;
     protected $_name = [
-        'gatewayClass'  => 'GatewayClass',
-        'gatewayId'     => 'GatewayId',
+        'gatewayClass' => 'GatewayClass',
+        'gatewayId' => 'GatewayId',
         'securityToken' => 'SecurityToken',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->gatewayClass) {
             $res['GatewayClass'] = $this->gatewayClass;
         }
+
         if (null !== $this->gatewayId) {
             $res['GatewayId'] = $this->gatewayId;
         }
+
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
@@ -52,20 +51,22 @@ class DeployGatewayRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return DeployGatewayRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['GatewayClass'])) {
             $model->gatewayClass = $map['GatewayClass'];
         }
+
         if (isset($map['GatewayId'])) {
             $model->gatewayId = $map['GatewayId'];
         }
+
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }

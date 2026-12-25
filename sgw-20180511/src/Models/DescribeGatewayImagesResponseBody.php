@@ -4,14 +4,12 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
+use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayImagesResponseBody\images;
-use AlibabaCloud\Tea\Model;
 
 class DescribeGatewayImagesResponseBody extends Model
 {
     /**
-     * @example 200
-     *
      * @var string
      */
     public $code;
@@ -22,52 +20,54 @@ class DescribeGatewayImagesResponseBody extends Model
     public $images;
 
     /**
-     * @example successful
-     *
      * @var string
      */
     public $message;
 
     /**
-     * @example 30DFF66156-3672-4204-B708-24389F01FC77
-     *
      * @var string
      */
     public $requestId;
 
     /**
-     * @example true
-     *
      * @var bool
      */
     public $success;
     protected $_name = [
-        'code'      => 'Code',
-        'images'    => 'Images',
-        'message'   => 'Message',
+        'code' => 'Code',
+        'images' => 'Images',
+        'message' => 'Message',
         'requestId' => 'RequestId',
-        'success'   => 'Success',
+        'success' => 'Success',
     ];
 
     public function validate()
     {
+        if (null !== $this->images) {
+            $this->images->validate();
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->code) {
             $res['Code'] = $this->code;
         }
+
         if (null !== $this->images) {
-            $res['Images'] = null !== $this->images ? $this->images->toMap() : null;
+            $res['Images'] = null !== $this->images ? $this->images->toArray($noStream) : $this->images;
         }
+
         if (null !== $this->message) {
             $res['Message'] = $this->message;
         }
+
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
         }
+
         if (null !== $this->success) {
             $res['Success'] = $this->success;
         }
@@ -75,26 +75,30 @@ class DescribeGatewayImagesResponseBody extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return DescribeGatewayImagesResponseBody
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['Code'])) {
             $model->code = $map['Code'];
         }
+
         if (isset($map['Images'])) {
             $model->images = images::fromMap($map['Images']);
         }
+
         if (isset($map['Message'])) {
             $model->message = $map['Message'];
         }
+
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
         }
+
         if (isset($map['Success'])) {
             $model->success = $map['Success'];
         }

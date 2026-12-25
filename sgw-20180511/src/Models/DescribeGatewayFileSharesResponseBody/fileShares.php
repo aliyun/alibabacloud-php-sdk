@@ -4,8 +4,8 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayFileSharesResponseBody;
 
+use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayFileSharesResponseBody\fileShares\fileShare;
-use AlibabaCloud\Tea\Model;
 
 class fileShares extends Model
 {
@@ -19,17 +19,22 @@ class fileShares extends Model
 
     public function validate()
     {
+        if (\is_array($this->fileShare)) {
+            Model::validateArray($this->fileShare);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->fileShare) {
-            $res['FileShare'] = [];
-            if (null !== $this->fileShare && \is_array($this->fileShare)) {
-                $n = 0;
-                foreach ($this->fileShare as $item) {
-                    $res['FileShare'][$n++] = null !== $item ? $item->toMap() : $item;
+            if (\is_array($this->fileShare)) {
+                $res['FileShare'] = [];
+                $n1 = 0;
+                foreach ($this->fileShare as $item1) {
+                    $res['FileShare'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
                 }
             }
         }
@@ -37,20 +42,21 @@ class fileShares extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return fileShares
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['FileShare'])) {
             if (!empty($map['FileShare'])) {
                 $model->fileShare = [];
-                $n                = 0;
-                foreach ($map['FileShare'] as $item) {
-                    $model->fileShare[$n++] = null !== $item ? fileShare::fromMap($item) : $item;
+                $n1 = 0;
+                foreach ($map['FileShare'] as $item1) {
+                    $model->fileShare[$n1] = fileShare::fromMap($item1);
+                    ++$n1;
                 }
             }
         }

@@ -4,20 +4,16 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class SetGatewayDNSRequest extends Model
 {
     /**
-     * @example 100.100.XX.XX,100.100.XX.XX
-     *
      * @var string
      */
     public $dnsServer;
 
     /**
-     * @example gw-000c6hshwukkbryp****
-     *
      * @var string
      */
     public $gatewayId;
@@ -27,24 +23,27 @@ class SetGatewayDNSRequest extends Model
      */
     public $securityToken;
     protected $_name = [
-        'dnsServer'     => 'DnsServer',
-        'gatewayId'     => 'GatewayId',
+        'dnsServer' => 'DnsServer',
+        'gatewayId' => 'GatewayId',
         'securityToken' => 'SecurityToken',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->dnsServer) {
             $res['DnsServer'] = $this->dnsServer;
         }
+
         if (null !== $this->gatewayId) {
             $res['GatewayId'] = $this->gatewayId;
         }
+
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
@@ -52,20 +51,22 @@ class SetGatewayDNSRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return SetGatewayDNSRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['DnsServer'])) {
             $model->dnsServer = $map['DnsServer'];
         }
+
         if (isset($map['GatewayId'])) {
             $model->gatewayId = $map['GatewayId'];
         }
+
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }

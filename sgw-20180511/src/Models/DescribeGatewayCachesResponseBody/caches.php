@@ -4,8 +4,8 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayCachesResponseBody;
 
+use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewayCachesResponseBody\caches\cache;
-use AlibabaCloud\Tea\Model;
 
 class caches extends Model
 {
@@ -19,17 +19,22 @@ class caches extends Model
 
     public function validate()
     {
+        if (\is_array($this->cache)) {
+            Model::validateArray($this->cache);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->cache) {
-            $res['Cache'] = [];
-            if (null !== $this->cache && \is_array($this->cache)) {
-                $n = 0;
-                foreach ($this->cache as $item) {
-                    $res['Cache'][$n++] = null !== $item ? $item->toMap() : $item;
+            if (\is_array($this->cache)) {
+                $res['Cache'] = [];
+                $n1 = 0;
+                foreach ($this->cache as $item1) {
+                    $res['Cache'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
                 }
             }
         }
@@ -37,20 +42,21 @@ class caches extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return caches
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['Cache'])) {
             if (!empty($map['Cache'])) {
                 $model->cache = [];
-                $n            = 0;
-                foreach ($map['Cache'] as $item) {
-                    $model->cache[$n++] = null !== $item ? cache::fromMap($item) : $item;
+                $n1 = 0;
+                foreach ($map['Cache'] as $item1) {
+                    $model->cache[$n1] = cache::fromMap($item1);
+                    ++$n1;
                 }
             }
         }

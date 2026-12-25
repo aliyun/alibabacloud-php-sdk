@@ -4,13 +4,11 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class CreateGatewayLoggingRequest extends Model
 {
     /**
-     * @example gw-000eg44nmxbsfwbvq***
-     *
      * @var string
      */
     public $gatewayId;
@@ -21,41 +19,41 @@ class CreateGatewayLoggingRequest extends Model
     public $securityToken;
 
     /**
-     * @example logs***
-     *
      * @var string
      */
     public $slsLogstore;
 
     /**
-     * @example alex***
-     *
      * @var string
      */
     public $slsProject;
     protected $_name = [
-        'gatewayId'     => 'GatewayId',
+        'gatewayId' => 'GatewayId',
         'securityToken' => 'SecurityToken',
-        'slsLogstore'   => 'SlsLogstore',
-        'slsProject'    => 'SlsProject',
+        'slsLogstore' => 'SlsLogstore',
+        'slsProject' => 'SlsProject',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->gatewayId) {
             $res['GatewayId'] = $this->gatewayId;
         }
+
         if (null !== $this->securityToken) {
             $res['SecurityToken'] = $this->securityToken;
         }
+
         if (null !== $this->slsLogstore) {
             $res['SlsLogstore'] = $this->slsLogstore;
         }
+
         if (null !== $this->slsProject) {
             $res['SlsProject'] = $this->slsProject;
         }
@@ -63,23 +61,26 @@ class CreateGatewayLoggingRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return CreateGatewayLoggingRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['GatewayId'])) {
             $model->gatewayId = $map['GatewayId'];
         }
+
         if (isset($map['SecurityToken'])) {
             $model->securityToken = $map['SecurityToken'];
         }
+
         if (isset($map['SlsLogstore'])) {
             $model->slsLogstore = $map['SlsLogstore'];
         }
+
         if (isset($map['SlsProject'])) {
             $model->slsProject = $map['SlsProject'];
         }

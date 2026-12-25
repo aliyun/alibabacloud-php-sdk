@@ -4,8 +4,8 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeExpressSyncsResponseBody;
 
+use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeExpressSyncsResponseBody\expressSyncs\expressSync;
-use AlibabaCloud\Tea\Model;
 
 class expressSyncs extends Model
 {
@@ -19,17 +19,22 @@ class expressSyncs extends Model
 
     public function validate()
     {
+        if (\is_array($this->expressSync)) {
+            Model::validateArray($this->expressSync);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->expressSync) {
-            $res['ExpressSync'] = [];
-            if (null !== $this->expressSync && \is_array($this->expressSync)) {
-                $n = 0;
-                foreach ($this->expressSync as $item) {
-                    $res['ExpressSync'][$n++] = null !== $item ? $item->toMap() : $item;
+            if (\is_array($this->expressSync)) {
+                $res['ExpressSync'] = [];
+                $n1 = 0;
+                foreach ($this->expressSync as $item1) {
+                    $res['ExpressSync'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
                 }
             }
         }
@@ -37,20 +42,21 @@ class expressSyncs extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return expressSyncs
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['ExpressSync'])) {
             if (!empty($map['ExpressSync'])) {
                 $model->expressSync = [];
-                $n                  = 0;
-                foreach ($map['ExpressSync'] as $item) {
-                    $model->expressSync[$n++] = null !== $item ? expressSync::fromMap($item) : $item;
+                $n1 = 0;
+                foreach ($map['ExpressSync'] as $item1) {
+                    $model->expressSync[$n1] = expressSync::fromMap($item1);
+                    ++$n1;
                 }
             }
         }

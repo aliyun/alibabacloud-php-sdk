@@ -4,13 +4,11 @@
 
 namespace AlibabaCloud\SDK\Sgw\V20180511\Models\DescribeGatewaySMBUsersResponseBody\users;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class user extends Model
 {
     /**
-     * @example alex***
-     *
      * @var string
      */
     public $username;
@@ -20,9 +18,10 @@ class user extends Model
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->username) {
@@ -32,11 +31,11 @@ class user extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return user
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
