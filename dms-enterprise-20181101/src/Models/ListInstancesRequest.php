@@ -59,6 +59,11 @@ class ListInstancesRequest extends Model
     public $searchKey;
 
     /**
+     * @var bool
+     */
+    public $sellTrust;
+
+    /**
      * @var int
      */
     public $tid;
@@ -73,6 +78,7 @@ class ListInstancesRequest extends Model
         'realLoginUserUid' => 'RealLoginUserUid',
         'region' => 'Region',
         'searchKey' => 'SearchKey',
+        'sellTrust' => 'SellTrust',
         'tid' => 'Tid',
     ];
 
@@ -122,6 +128,10 @@ class ListInstancesRequest extends Model
 
         if (null !== $this->searchKey) {
             $res['SearchKey'] = $this->searchKey;
+        }
+
+        if (null !== $this->sellTrust) {
+            $res['SellTrust'] = $this->sellTrust;
         }
 
         if (null !== $this->tid) {
@@ -177,6 +187,10 @@ class ListInstancesRequest extends Model
 
         if (isset($map['SearchKey'])) {
             $model->searchKey = $map['SearchKey'];
+        }
+
+        if (isset($map['SellTrust'])) {
+            $model->sellTrust = $map['SellTrust'];
         }
 
         if (isset($map['Tid'])) {

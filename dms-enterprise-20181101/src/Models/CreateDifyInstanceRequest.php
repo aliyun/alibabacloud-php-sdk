@@ -70,9 +70,19 @@ class CreateDifyInstanceRequest extends Model
     public $dbInstancePassword;
 
     /**
+     * @var string
+     */
+    public $dbManageType;
+
+    /**
      * @var int
      */
     public $dbResourceId;
+
+    /**
+     * @var string
+     */
+    public $dbResourceQuota;
 
     /**
      * @var string
@@ -331,7 +341,9 @@ class CreateDifyInstanceRequest extends Model
         'dbInstanceCategory' => 'DbInstanceCategory',
         'dbInstanceClass' => 'DbInstanceClass',
         'dbInstancePassword' => 'DbInstancePassword',
+        'dbManageType' => 'DbManageType',
         'dbResourceId' => 'DbResourceId',
+        'dbResourceQuota' => 'DbResourceQuota',
         'dbStorageSize' => 'DbStorageSize',
         'dbStorageType' => 'DbStorageType',
         'difyInstanceName' => 'DifyInstanceName',
@@ -442,8 +454,16 @@ class CreateDifyInstanceRequest extends Model
             $res['DbInstancePassword'] = $this->dbInstancePassword;
         }
 
+        if (null !== $this->dbManageType) {
+            $res['DbManageType'] = $this->dbManageType;
+        }
+
         if (null !== $this->dbResourceId) {
             $res['DbResourceId'] = $this->dbResourceId;
+        }
+
+        if (null !== $this->dbResourceQuota) {
+            $res['DbResourceQuota'] = $this->dbResourceQuota;
         }
 
         if (null !== $this->dbStorageSize) {
@@ -708,8 +728,16 @@ class CreateDifyInstanceRequest extends Model
             $model->dbInstancePassword = $map['DbInstancePassword'];
         }
 
+        if (isset($map['DbManageType'])) {
+            $model->dbManageType = $map['DbManageType'];
+        }
+
         if (isset($map['DbResourceId'])) {
             $model->dbResourceId = $map['DbResourceId'];
+        }
+
+        if (isset($map['DbResourceQuota'])) {
+            $model->dbResourceQuota = $map['DbResourceQuota'];
         }
 
         if (isset($map['DbStorageSize'])) {

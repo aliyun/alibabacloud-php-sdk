@@ -16,6 +16,16 @@ class data extends Model
     /**
      * @var string
      */
+    public $dbManageType;
+
+    /**
+     * @var string
+     */
+    public $dbResourceQuota;
+
+    /**
+     * @var string
+     */
     public $difyInstanceId;
 
     /**
@@ -74,6 +84,8 @@ class data extends Model
     public $zoneId;
     protected $_name = [
         'appUuid' => 'AppUuid',
+        'dbManageType' => 'DbManageType',
+        'dbResourceQuota' => 'DbResourceQuota',
         'difyInstanceId' => 'DifyInstanceId',
         'difyInstanceName' => 'DifyInstanceName',
         'instanceId' => 'InstanceId',
@@ -98,6 +110,14 @@ class data extends Model
         $res = [];
         if (null !== $this->appUuid) {
             $res['AppUuid'] = $this->appUuid;
+        }
+
+        if (null !== $this->dbManageType) {
+            $res['DbManageType'] = $this->dbManageType;
+        }
+
+        if (null !== $this->dbResourceQuota) {
+            $res['DbResourceQuota'] = $this->dbResourceQuota;
         }
 
         if (null !== $this->difyInstanceId) {
@@ -161,6 +181,14 @@ class data extends Model
         $model = new self();
         if (isset($map['AppUuid'])) {
             $model->appUuid = $map['AppUuid'];
+        }
+
+        if (isset($map['DbManageType'])) {
+            $model->dbManageType = $map['DbManageType'];
+        }
+
+        if (isset($map['DbResourceQuota'])) {
+            $model->dbResourceQuota = $map['DbResourceQuota'];
         }
 
         if (isset($map['DifyInstanceId'])) {

@@ -94,6 +94,11 @@ class AddInstanceRequest extends Model
     public $instanceType;
 
     /**
+     * @var int
+     */
+    public $loginType;
+
+    /**
      * @var string
      */
     public $networkType;
@@ -175,6 +180,7 @@ class AddInstanceRequest extends Model
         'instanceAlias' => 'InstanceAlias',
         'instanceSource' => 'InstanceSource',
         'instanceType' => 'InstanceType',
+        'loginType' => 'LoginType',
         'networkType' => 'NetworkType',
         'port' => 'Port',
         'queryTimeout' => 'QueryTimeout',
@@ -264,6 +270,10 @@ class AddInstanceRequest extends Model
 
         if (null !== $this->instanceType) {
             $res['InstanceType'] = $this->instanceType;
+        }
+
+        if (null !== $this->loginType) {
+            $res['LoginType'] = $this->loginType;
         }
 
         if (null !== $this->networkType) {
@@ -395,6 +405,10 @@ class AddInstanceRequest extends Model
 
         if (isset($map['InstanceType'])) {
             $model->instanceType = $map['InstanceType'];
+        }
+
+        if (isset($map['LoginType'])) {
+            $model->loginType = $map['LoginType'];
         }
 
         if (isset($map['NetworkType'])) {

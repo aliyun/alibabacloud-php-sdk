@@ -19,6 +19,11 @@ class CreateOrderRequest extends Model
     public $comment;
 
     /**
+     * @var int
+     */
+    public $parentId;
+
+    /**
      * @var mixed[]
      */
     public $pluginParam;
@@ -45,6 +50,7 @@ class CreateOrderRequest extends Model
     protected $_name = [
         'attachmentKey' => 'AttachmentKey',
         'comment' => 'Comment',
+        'parentId' => 'ParentId',
         'pluginParam' => 'PluginParam',
         'pluginType' => 'PluginType',
         'realLoginUserUid' => 'RealLoginUserUid',
@@ -69,6 +75,10 @@ class CreateOrderRequest extends Model
 
         if (null !== $this->comment) {
             $res['Comment'] = $this->comment;
+        }
+
+        if (null !== $this->parentId) {
+            $res['ParentId'] = $this->parentId;
         }
 
         if (null !== $this->pluginParam) {
@@ -113,6 +123,10 @@ class CreateOrderRequest extends Model
 
         if (isset($map['Comment'])) {
             $model->comment = $map['Comment'];
+        }
+
+        if (isset($map['ParentId'])) {
+            $model->parentId = $map['ParentId'];
         }
 
         if (isset($map['PluginParam'])) {

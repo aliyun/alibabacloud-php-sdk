@@ -30,6 +30,12 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\AnswerSqlSyntaxByMetaAgentRe
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\AnswerSqlSyntaxByMetaAgentResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ApproveOrderRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ApproveOrderResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\AssetAnswerSSERequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\AssetAnswerSSEResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\AsyncExportInventoryAssetRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\AsyncExportInventoryAssetResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\AsyncExportInventoryKnowledgeRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\AsyncExportInventoryKnowledgeResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\BackFillRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\BackFillResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\BackFillShrinkRequest;
@@ -49,17 +55,15 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ChangeColumnSecurityLevelReq
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ChangeColumnSecurityLevelResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ChangeLhDagOwnerRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ChangeLhDagOwnerResponse;
-use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ChatWithDesensitizeRequest;
-use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ChatWithDesensitizeResponse;
-use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ChatWithDesensitizeShrinkRequest;
-use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ChatWithDesensitizeSSERequest;
-use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ChatWithDesensitizeSSEResponse;
-use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ChatWithDesensitizeSSEShrinkRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CheckBatchTableAccessPermissionRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CheckBatchTableAccessPermissionResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CheckBatchTableAccessPermissionShrinkRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CheckInventoryJobRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CheckInventoryJobResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ClearCategoryMountedTablesRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ClearCategoryMountedTablesResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CloneStandardGroupRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CloneStandardGroupResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CloseOrderRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CloseOrderResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ConfirmInventoryKnowledgeRequest;
@@ -105,6 +109,8 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateDataTrackOrderResponse
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateDataTrackOrderShrinkRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateDifyInstanceRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateDifyInstanceResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateForecastAgentRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateForecastAgentResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateFreeLockCorrectOrderRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateFreeLockCorrectOrderResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateFreeLockCorrectOrderShrinkRequest;
@@ -149,6 +155,10 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateUploadFileJobResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateUploadOSSFileJobRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateUploadOSSFileJobResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateUploadOSSFileJobShrinkRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateWorkFlowNodeRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateWorkFlowNodeResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateWorkFlowTemplateRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateWorkFlowTemplateResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateWorkspaceRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\CreateWorkspaceResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DeleteAbacAuthorizationRequest;
@@ -205,6 +215,10 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DescribeDifyEditionsRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DescribeDifyEditionsResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DescribeDifyRegionsRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DescribeDifyRegionsResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DescribeForecastAgentRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DescribeForecastAgentResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DescribeInventoryFileUploadSignatureRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DescribeInventoryFileUploadSignatureResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DisableUserRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DisableUserResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\DownloadDataTrackResultRequest;
@@ -215,6 +229,8 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\EditLogicDatabaseResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\EditLogicDatabaseShrinkRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\EditMetaKnowledgeAssetRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\EditMetaKnowledgeAssetResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\EditTableAssetInfoRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\EditTableAssetInfoResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\EnableUserRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\EnableUserResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ExecuteDataCorrectRequest;
@@ -227,6 +243,10 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ExecuteScriptRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ExecuteScriptResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ExecuteStructSyncRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ExecuteStructSyncResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ExportInventoryAssetRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ExportInventoryAssetResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ExportInventoryKnowledgeRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ExportInventoryKnowledgeResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\FixSqlByMetaAgentRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\FixSqlByMetaAgentResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GenerateSqlFromNLRequest;
@@ -299,14 +319,20 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetDBTaskSQLJobLogRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetDBTaskSQLJobLogResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetDBTopologyRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetDBTopologyResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetForecastAgentInstanceRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetForecastAgentInstanceResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetInstanceRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetInstanceResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetIntervalLimitOfSLARequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetIntervalLimitOfSLAResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetInventoryExportTaskStatusRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetInventoryExportTaskStatusResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetLhSpaceByNameRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetLhSpaceByNameResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetLogicDatabaseRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetLogicDatabaseResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetMetaAgentTrialPurchaseStatusRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetMetaAgentTrialPurchaseStatusResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetMetaTableColumnRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetMetaTableColumnResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\GetMetaTableDetailInfoRequest;
@@ -389,6 +415,8 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAbacAuthorizationsReques
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAbacAuthorizationsResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAbacPoliciesRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAbacPoliciesResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAssetCategoriesRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAssetCategoriesResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAuthorityTemplateRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAuthorityTemplateResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAuthorizedDatabasesForUserRequest;
@@ -399,6 +427,8 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAuthorizedUsersForDataba
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAuthorizedUsersForDatabaseResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAuthorizedUsersForInstanceRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListAuthorizedUsersForInstanceResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListCategoryMountedTablesRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListCategoryMountedTablesResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListClassificationTemplatesRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListClassificationTemplatesResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ListColumnsRequest;
@@ -550,6 +580,8 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ModifyDesensitizationStrateg
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ModifyDesensitizationStrategyResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ModifyInstanceRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\ModifyInstanceResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\MountTableToCategoryRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\MountTableToCategoryResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\MoveTaskFlowToScenarioRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\MoveTaskFlowToScenarioResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\OfflineTaskFlowRequest;
@@ -611,8 +643,12 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SearchTableKnowledgeRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SearchTableKnowledgeResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SearchTableRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SearchTableResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SearchTenantTableKnowledgeRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SearchTenantTableKnowledgeResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SearchWorkspaceRolesRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SearchWorkspaceRolesResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SetForecastAgentInstanceRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SetForecastAgentInstanceResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SetOwnersRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SetOwnersResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SetWorkflowExtraInfoRequest;
@@ -635,6 +671,11 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SyncDatabaseMetaRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SyncDatabaseMetaResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SyncInstanceMetaRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\SyncInstanceMetaResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\TagMetaAssetRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\TagMetaAssetResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\TagMetaAssetShrinkRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\TestInstanceConnectionRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\TestInstanceConnectionResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\TryRunTaskFlowRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\TryRunTaskFlowResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateAbacPolicyRequest;
@@ -658,6 +699,8 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateInstanceResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateMetaCategoryRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateMetaCategoryResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateMetaCategoryShrinkRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateOnlineDDLParamsRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateOnlineDDLParamsResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateScenarioRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateScenarioResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateSLARulesRequest;
@@ -701,10 +744,15 @@ use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateTaskTimeVariablesReque
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateTaskTimeVariablesResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateUserRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateUserResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateWorkFlowNodeRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateWorkFlowNodeResponse;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateWorkFlowTemplateRequest;
+use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateWorkFlowTemplateResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateWorkspaceRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateWorkspaceResponse;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateWorkspaceUserRequest;
 use AlibabaCloud\SDK\Dmsenterprise\V20181101\Models\UpdateWorkspaceUserResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -715,7 +763,30 @@ class Dmsenterprise extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'dms-enterprise';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'central';
+        $this->_endpointMap = [
+            'cn-beijing' => 'dms-enterprise.cn-beijing.aliyuncs.com',
+            'cn-qingdao' => 'dms-enterprise.cn-qingdao.aliyuncs.com',
+            'cn-shanghai' => 'dms-enterprise.cn-shanghai.aliyuncs.com',
+            'cn-hongkong' => 'dms-enterprise.cn-hongkong.aliyuncs.com',
+            'cn-zhangjiakou' => 'dms-enterprise.cn-zhangjiakou.aliyuncs.com',
+            'cn-shenzhen' => 'dms-enterprise.cn-shenzhen.aliyuncs.com',
+            'ap-northeast-2' => 'dms-enterprise.ap-northeast-2.aliyuncs.com',
+            'ap-northeast-1' => 'dms-enterprise.ap-northeast-1.aliyuncs.com',
+            'cn-chengdu' => 'dms-enterprise.cn-chengdu.aliyuncs.com',
+            'ap-southeast-1' => 'dms-enterprise.ap-southeast-1.aliyuncs.com',
+            'ap-southeast-3' => 'dms-enterprise.ap-southeast-3.aliyuncs.com',
+            'cn-huhehaote' => 'dms-enterprise.cn-huhehaote.aliyuncs.com',
+            'ap-southeast-5' => 'dms-enterprise.ap-southeast-5.aliyuncs.com',
+            'cn-hangzhou' => 'dms-enterprise.cn-hangzhou.aliyuncs.com',
+            'us-east-1' => 'dms-enterprise.us-east-1.aliyuncs.com',
+            'us-west-1' => 'dms-enterprise.us-west-1.aliyuncs.com',
+            'eu-central-1' => 'dms-enterprise.eu-central-1.aliyuncs.com',
+            'na-south-1' => 'dms-enterprise.na-south-1.aliyuncs.com',
+        ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('dms-enterprise', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
     }
@@ -745,7 +816,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adds instances, databases, and tables to the specified permission template.
+     * Adds instances, databases, and tables to a specified permission template.
      *
      * @param tmpReq - AddAuthorityTemplateItemsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -798,7 +869,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adds instances, databases, and tables to the specified permission template.
+     * Adds instances, databases, and tables to a specified permission template.
      *
      * @param request - AddAuthorityTemplateItemsRequest
      *
@@ -816,7 +887,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adds a masking rule.
+     * Adds a data masking rule.
      *
      * @param request - AddDesensitizationRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -880,7 +951,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adds a masking rule.
+     * Adds a data masking rule.
      *
      * @param request - AddDesensitizationRuleRequest
      *
@@ -898,10 +969,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adds a database instance to Data Management (DMS) and enable security hosting for the instance.
+     * Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.
      *
      * @remarks
-     * You must be a database administrator (DBA) or a DMS administrator. For more information, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+     * Your system role must be DBA or administrator. To view your system role, see [View my system role](https://help.aliyun.com/document_detail/324212.html).
      *
      * @param request - AddInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -985,6 +1056,10 @@ class Dmsenterprise extends OpenApiClient
             @$query['InstanceType'] = $request->instanceType;
         }
 
+        if (null !== $request->loginType) {
+            @$query['LoginType'] = $request->loginType;
+        }
+
         if (null !== $request->networkType) {
             @$query['NetworkType'] = $request->networkType;
         }
@@ -1056,10 +1131,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adds a database instance to Data Management (DMS) and enable security hosting for the instance.
+     * Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.
      *
      * @remarks
-     * You must be a database administrator (DBA) or a DMS administrator. For more information, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+     * Your system role must be DBA or administrator. To view your system role, see [View my system role](https://help.aliyun.com/document_detail/324212.html).
      *
      * @param request - AddInstanceRequest
      *
@@ -1077,14 +1152,14 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).
+     * Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.
      *
      * @remarks
-     * You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-     * Usage notes:
-     * *   Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.
-     * *   You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
-     * *   For more information about workspace roles and permissions, see [Manage permissions on a workspace](https://help.aliyun.com/document_detail/410893.html).
+     * Before you begin: Your user role must be administrator, DBA, or storage management administrator.
+     * Additional information:
+     * - Before adding a node flow developer, first add the user as a workspace member.
+     * - This operation does not support transferring node flow owners. Invoke the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation to transfer the node flow owner of a project workspace.
+     * - For more information about role assignments in a data warehouse development project workspace, see [Project workspace permission system](https://help.aliyun.com/document_detail/410893.html).
      *
      * @param tmpReq - AddLhMembersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1141,14 +1216,14 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).
+     * Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.
      *
      * @remarks
-     * You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-     * Usage notes:
-     * *   Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.
-     * *   You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
-     * *   For more information about workspace roles and permissions, see [Manage permissions on a workspace](https://help.aliyun.com/document_detail/410893.html).
+     * Before you begin: Your user role must be administrator, DBA, or storage management administrator.
+     * Additional information:
+     * - Before adding a node flow developer, first add the user as a workspace member.
+     * - This operation does not support transferring node flow owners. Invoke the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation to transfer the node flow owner of a project workspace.
+     * - For more information about role assignments in a data warehouse development project workspace, see [Project workspace permission system](https://help.aliyun.com/document_detail/410893.html).
      *
      * @param request - AddLhMembersRequest
      *
@@ -1166,7 +1241,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adds a routing algorithm to a logical table.
+     * Adds a routing algorithm configuration to a logical table.
      *
      * @param request - AddLogicTableRouteConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1217,7 +1292,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adds a routing algorithm to a logical table.
+     * Adds a routing algorithm configuration to a logical table.
      *
      * @param request - AddLogicTableRouteConfigRequest
      *
@@ -1235,7 +1310,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Add a table to an asset category.
+     * Adds a table to an asset category.
      *
      * @param request - AddTableToCategoryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1290,7 +1365,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Add a table to an asset category.
+     * Adds a table to an asset category.
      *
      * @param request - AddTableToCategoryRequest
      *
@@ -1308,12 +1383,13 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates directed edges for the existing task nodes of a task flow.
+     * Creates directed edges for existing nodes in a task flow.
      *
      * @remarks
-     * When you add directed edges for a task node, take note of the following limits:
-     * 1. The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.
-     * 2. After a backward edge is added, the DAG does not contain loops.
+     * ### Before you begin
+     * The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:
+     * 1. The specified edge endpoints exist in the task flow DAG specified by DagId.
+     * 2. After the directed edges are added, the DAG does not contain cycles.
      *
      * @param tmpReq - AddTaskFlowEdgesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1366,12 +1442,13 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates directed edges for the existing task nodes of a task flow.
+     * Creates directed edges for existing nodes in a task flow.
      *
      * @remarks
-     * When you add directed edges for a task node, take note of the following limits:
-     * 1. The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.
-     * 2. After a backward edge is added, the DAG does not contain loops.
+     * ### Before you begin
+     * The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:
+     * 1. The specified edge endpoints exist in the task flow DAG specified by DagId.
+     * 2. After the directed edges are added, the DAG does not contain cycles.
      *
      * @param request - AddTaskFlowEdgesRequest
      *
@@ -1389,7 +1466,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 工作空间添加用户.
+     * Adds a user to a workspace.
+     *
+     * @remarks
+     * ## Before you begin
+     * * A virtual private cloud (VPC) is created.
+     * * You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - AddWorkspaceUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1440,7 +1522,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 工作空间添加用户.
+     * Adds a user to a workspace.
+     *
+     * @remarks
+     * ## Before you begin
+     * * A virtual private cloud (VPC) is created.
+     * * You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - AddWorkspaceUserRequest
      *
@@ -1458,12 +1545,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.
+     * Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.
      *
      * @remarks
-     * The following conditions must be met before you call this API operation.
-     * *   The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.
-     * *   A database instance is managed in Security Collaboration mode. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
+     * You must meet the following requirements before you can call this API operation:
+     * - The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.
+     * - The control mode of the instance is Security Collaboration. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
      *
      * @param request - AnalyzeSQLLineageRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1510,12 +1597,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.
+     * Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.
      *
      * @remarks
-     * The following conditions must be met before you call this API operation.
-     * *   The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.
-     * *   A database instance is managed in Security Collaboration mode. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
+     * You must meet the following requirements before you can call this API operation:
+     * - The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.
+     * - The control mode of the instance is Security Collaboration. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
      *
      * @param request - AnalyzeSQLLineageRequest
      *
@@ -1533,10 +1620,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Answers the syntax questions of the corresponding engine according to the specified database ID.
+     * Answers syntax questions for the corresponding database engine based on a specified database ID.
      *
      * @remarks
-     * You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.
+     * Answers syntax questions for the corresponding database engine based on a specified database ID.
      *
      * @param request - AnswerSqlSyntaxByMetaAgentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1583,10 +1670,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Answers the syntax questions of the corresponding engine according to the specified database ID.
+     * Answers syntax questions for the corresponding database engine based on a specified database ID.
      *
      * @remarks
-     * You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.
+     * Answers syntax questions for the corresponding database engine based on a specified database ID.
      *
      * @param request - AnswerSqlSyntaxByMetaAgentRequest
      *
@@ -1604,7 +1691,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Reviews a ticket.
+     * Approves a ticket.
      *
      * @param request - ApproveOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1679,7 +1766,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Reviews a ticket.
+     * Approves a ticket.
      *
      * @param request - ApproveOrderRequest
      *
@@ -1697,10 +1784,314 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Backfills data for a task flow.
+     * Streams MetaAgent asset Q&A results over Server-Sent Events (SSE).
      *
      * @remarks
-     * During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.
+     * Streams asset Q&A results over Server-Sent Events (SSE). If DbId is specified, the Q&A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&A is performed by using the tenant_answer_agent.
+     *
+     * @param request - AssetAnswerSSERequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AssetAnswerSSEResponse
+     *
+     * @param AssetAnswerSSERequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return AssetAnswerSSEResponse
+     */
+    public function assetAnswerSSEWithSSE($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dbId) {
+            @$query['DbId'] = $request->dbId;
+        }
+
+        if (null !== $request->model) {
+            @$query['Model'] = $request->model;
+        }
+
+        if (null !== $request->query) {
+            @$query['Query'] = $request->query;
+        }
+
+        if (null !== $request->queryId) {
+            @$query['QueryId'] = $request->queryId;
+        }
+
+        if (null !== $request->sessionId) {
+            @$query['SessionId'] = $request->sessionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'AssetAnswerSSE',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+        $sseResp = $this->callSSEApi($params, $req, $runtime);
+
+        foreach ($sseResp as $resp) {
+            if (null !== $resp->event && null !== $resp->event->data) {
+                $data = json_decode($resp->event->data, true);
+
+                yield AssetAnswerSSEResponse::fromMap([
+                    'statusCode' => $resp->statusCode,
+                    'headers' => $resp->headers,
+                    'id' => $resp->event->id,
+                    'event' => $resp->event->event,
+                    'body' => $data,
+                ]);
+            }
+        }
+    }
+
+    /**
+     * Streams MetaAgent asset Q&A results over Server-Sent Events (SSE).
+     *
+     * @remarks
+     * Streams asset Q&A results over Server-Sent Events (SSE). If DbId is specified, the Q&A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&A is performed by using the tenant_answer_agent.
+     *
+     * @param request - AssetAnswerSSERequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AssetAnswerSSEResponse
+     *
+     * @param AssetAnswerSSERequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return AssetAnswerSSEResponse
+     */
+    public function assetAnswerSSEWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dbId) {
+            @$query['DbId'] = $request->dbId;
+        }
+
+        if (null !== $request->model) {
+            @$query['Model'] = $request->model;
+        }
+
+        if (null !== $request->query) {
+            @$query['Query'] = $request->query;
+        }
+
+        if (null !== $request->queryId) {
+            @$query['QueryId'] = $request->queryId;
+        }
+
+        if (null !== $request->sessionId) {
+            @$query['SessionId'] = $request->sessionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'AssetAnswerSSE',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return AssetAnswerSSEResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Streams MetaAgent asset Q&A results over Server-Sent Events (SSE).
+     *
+     * @remarks
+     * Streams asset Q&A results over Server-Sent Events (SSE). If DbId is specified, the Q&A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&A is performed by using the tenant_answer_agent.
+     *
+     * @param request - AssetAnswerSSERequest
+     *
+     * @returns AssetAnswerSSEResponse
+     *
+     * @param AssetAnswerSSERequest $request
+     *
+     * @return AssetAnswerSSEResponse
+     */
+    public function assetAnswerSSE($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->assetAnswerSSEWithOptions($request, $runtime);
+    }
+
+    /**
+     * Submits an asynchronous task to export all inventory table assets.
+     *
+     * @remarks
+     * Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.
+     *
+     * @param request - AsyncExportInventoryAssetRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AsyncExportInventoryAssetResponse
+     *
+     * @param AsyncExportInventoryAssetRequest $request
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return AsyncExportInventoryAssetResponse
+     */
+    public function asyncExportInventoryAssetWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->jobId) {
+            @$query['JobId'] = $request->jobId;
+        }
+
+        if (null !== $request->query) {
+            @$query['Query'] = $request->query;
+        }
+
+        if (null !== $request->sortBy) {
+            @$query['SortBy'] = $request->sortBy;
+        }
+
+        if (null !== $request->sortOrder) {
+            @$query['SortOrder'] = $request->sortOrder;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'AsyncExportInventoryAsset',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return AsyncExportInventoryAssetResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Submits an asynchronous task to export all inventory table assets.
+     *
+     * @remarks
+     * Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.
+     *
+     * @param request - AsyncExportInventoryAssetRequest
+     *
+     * @returns AsyncExportInventoryAssetResponse
+     *
+     * @param AsyncExportInventoryAssetRequest $request
+     *
+     * @return AsyncExportInventoryAssetResponse
+     */
+    public function asyncExportInventoryAsset($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->asyncExportInventoryAssetWithOptions($request, $runtime);
+    }
+
+    /**
+     * Asynchronously commits the full export task for inventory knowledge.
+     *
+     * @remarks
+     * Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.
+     *
+     * @param request - AsyncExportInventoryKnowledgeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AsyncExportInventoryKnowledgeResponse
+     *
+     * @param AsyncExportInventoryKnowledgeRequest $request
+     * @param RuntimeOptions                       $runtime
+     *
+     * @return AsyncExportInventoryKnowledgeResponse
+     */
+    public function asyncExportInventoryKnowledgeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->jobId) {
+            @$query['JobId'] = $request->jobId;
+        }
+
+        if (null !== $request->query) {
+            @$query['Query'] = $request->query;
+        }
+
+        if (null !== $request->showType) {
+            @$query['ShowType'] = $request->showType;
+        }
+
+        if (null !== $request->sortBy) {
+            @$query['SortBy'] = $request->sortBy;
+        }
+
+        if (null !== $request->sortOrder) {
+            @$query['SortOrder'] = $request->sortOrder;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'AsyncExportInventoryKnowledge',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return AsyncExportInventoryKnowledgeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Asynchronously commits the full export task for inventory knowledge.
+     *
+     * @remarks
+     * Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.
+     *
+     * @param request - AsyncExportInventoryKnowledgeRequest
+     *
+     * @returns AsyncExportInventoryKnowledgeResponse
+     *
+     * @param AsyncExportInventoryKnowledgeRequest $request
+     *
+     * @return AsyncExportInventoryKnowledgeResponse
+     */
+    public function asyncExportInventoryKnowledge($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->asyncExportInventoryKnowledgeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Calls the BackFill operation to backfill data for a task flow.
+     *
+     * @remarks
+     * During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.
      *
      * @param tmpReq - BackFillRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1789,10 +2180,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Backfills data for a task flow.
+     * Calls the BackFill operation to backfill data for a task flow.
      *
      * @remarks
-     * During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.
+     * During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.
      *
      * @param request - BackFillRequest
      *
@@ -1810,7 +2201,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates multiple partitions for a table in a data lakehouse at a time.
+     * Creates multiple partitions for a data lakehouse table.
      *
      * @param tmpReq - BatchCreateDataLakePartitionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1889,7 +2280,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates multiple partitions for a table in a data lakehouse at a time.
+     * Creates multiple partitions for a data lakehouse table.
      *
      * @param request - BatchCreateDataLakePartitionsRequest
      *
@@ -1907,7 +2298,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes multiple partitions of a table in a data lakehouse at a time.
+     * Deletes partitions of a lakehouse table in batches.
      *
      * @param request - BatchDeleteDataLakePartitionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1974,7 +2365,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes multiple partitions of a table in a data lakehouse at a time.
+     * Deletes partitions of a lakehouse table in batches.
      *
      * @param request - BatchDeleteDataLakePartitionsRequest
      *
@@ -1992,7 +2383,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates multiple partitions of a table in a data lakehouse at a time.
+     * Updates the partition information of a lakehouse table in batches.
      *
      * @param tmpReq - BatchUpdateDataLakePartitionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2063,7 +2454,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates multiple partitions of a table in a data lakehouse at a time.
+     * Updates the partition information of a lakehouse table in batches.
      *
      * @param request - BatchUpdateDataLakePartitionsRequest
      *
@@ -2081,7 +2472,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Purchases a pay-as-you-go Data Management (DMS) resource.
+     * Purchases a pay-as-you-go Data Management (DMS) product.
      *
      * @param request - BuyPayAsYouGoOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2132,7 +2523,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Purchases a pay-as-you-go Data Management (DMS) resource.
+     * Purchases a pay-as-you-go Data Management (DMS) product.
      *
      * @param request - BuyPayAsYouGoOrderRequest
      *
@@ -2150,7 +2541,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adjusts the sensitivity level of fields.
+     * Modifies the sensitivity level of a column.
+     *
+     * @remarks
+     * *[Deprecated]** ChangeColumnSecLevel is deprecated. Call the [ChangeColumnSecurityLevel](https://help.aliyun.com/document_detail/2536099.html) operation to modify the sensitivity level of a column.
      *
      * @param request - ChangeColumnSecLevelRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2213,7 +2607,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Adjusts the sensitivity level of fields.
+     * Modifies the sensitivity level of a column.
+     *
+     * @remarks
+     * *[Deprecated]** ChangeColumnSecLevel is deprecated. Call the [ChangeColumnSecurityLevel](https://help.aliyun.com/document_detail/2536099.html) operation to modify the sensitivity level of a column.
      *
      * @param request - ChangeColumnSecLevelRequest
      *
@@ -2312,12 +2709,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Transfers the ownership of a task flow in a workspace of Data Management (DMS).
+     * Transfers the owner of a task flow in a DMS data warehouse development workspace.
      *
      * @remarks
-     * Usage notes:
-     * *   If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.
-     * *   You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a published version of a task flow.
+     * Additional information:
+     * - After the task flow owner is transferred, the owner of the published task flow remains unchanged.
+     * - You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a historical version of the task flow.
      *
      * @param request - ChangeLhDagOwnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2364,12 +2761,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Transfers the ownership of a task flow in a workspace of Data Management (DMS).
+     * Transfers the owner of a task flow in a DMS data warehouse development workspace.
      *
      * @remarks
-     * Usage notes:
-     * *   If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.
-     * *   You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a published version of a task flow.
+     * Additional information:
+     * - After the task flow owner is transferred, the owner of the published task flow remains unchanged.
+     * - You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a historical version of the task flow.
      *
      * @param request - ChangeLhDagOwnerRequest
      *
@@ -2387,583 +2784,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Chat API with DMS Data Masking capabilities.
-     *
-     * @remarks
-     * Chat API with DMS Data Masking capabilities.
-     *
-     * @param tmpReq - ChatWithDesensitizeRequest
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns ChatWithDesensitizeResponse
-     *
-     * @param ChatWithDesensitizeRequest $tmpReq
-     * @param RuntimeOptions             $runtime
-     *
-     * @return ChatWithDesensitizeResponse
-     */
-    public function chatWithDesensitizeWithOptions($tmpReq, $runtime)
-    {
-        $tmpReq->validate();
-        $request = new ChatWithDesensitizeShrinkRequest([]);
-        Utils::convert($tmpReq, $request);
-        if (null !== $tmpReq->messages) {
-            $request->messagesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->messages, 'Messages', 'json');
-        }
-
-        if (null !== $tmpReq->modalitiesList) {
-            $request->modalitiesListShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->modalitiesList, 'ModalitiesList', 'json');
-        }
-
-        if (null !== $tmpReq->searchOptions) {
-            $request->searchOptionsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->searchOptions, 'SearchOptions', 'json');
-        }
-
-        if (null !== $tmpReq->stop) {
-            $request->stopShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->stop, 'Stop', 'json');
-        }
-
-        $query = [];
-        if (null !== $request->audioJson) {
-            @$query['AudioJson'] = $request->audioJson;
-        }
-
-        if (null !== $request->desensitizationRule) {
-            @$query['DesensitizationRule'] = $request->desensitizationRule;
-        }
-
-        if (null !== $request->enableCodeInterpreter) {
-            @$query['EnableCodeInterpreter'] = $request->enableCodeInterpreter;
-        }
-
-        if (null !== $request->enableSearch) {
-            @$query['EnableSearch'] = $request->enableSearch;
-        }
-
-        if (null !== $request->enableThinking) {
-            @$query['EnableThinking'] = $request->enableThinking;
-        }
-
-        if (null !== $request->instanceId) {
-            @$query['InstanceId'] = $request->instanceId;
-        }
-
-        if (null !== $request->logprobs) {
-            @$query['Logprobs'] = $request->logprobs;
-        }
-
-        if (null !== $request->maxTokens) {
-            @$query['MaxTokens'] = $request->maxTokens;
-        }
-
-        if (null !== $request->modalitiesListShrink) {
-            @$query['ModalitiesList'] = $request->modalitiesListShrink;
-        }
-
-        if (null !== $request->model) {
-            @$query['Model'] = $request->model;
-        }
-
-        if (null !== $request->needDesensitization) {
-            @$query['NeedDesensitization'] = $request->needDesensitization;
-        }
-
-        if (null !== $request->presencePenalty) {
-            @$query['PresencePenalty'] = $request->presencePenalty;
-        }
-
-        if (null !== $request->responseFormat) {
-            @$query['ResponseFormat'] = $request->responseFormat;
-        }
-
-        if (null !== $request->searchOptionsShrink) {
-            @$query['SearchOptions'] = $request->searchOptionsShrink;
-        }
-
-        if (null !== $request->seed) {
-            @$query['Seed'] = $request->seed;
-        }
-
-        if (null !== $request->stopShrink) {
-            @$query['Stop'] = $request->stopShrink;
-        }
-
-        if (null !== $request->temperature) {
-            @$query['Temperature'] = $request->temperature;
-        }
-
-        if (null !== $request->thinkingBudget) {
-            @$query['ThinkingBudget'] = $request->thinkingBudget;
-        }
-
-        if (null !== $request->topK) {
-            @$query['TopK'] = $request->topK;
-        }
-
-        if (null !== $request->topLogprobs) {
-            @$query['TopLogprobs'] = $request->topLogprobs;
-        }
-
-        if (null !== $request->topP) {
-            @$query['TopP'] = $request->topP;
-        }
-
-        if (null !== $request->vlHighResolutionImages) {
-            @$query['VlHighResolutionImages'] = $request->vlHighResolutionImages;
-        }
-
-        if (null !== $request->XDashScopeDataInspection) {
-            @$query['XDashScopeDataInspection'] = $request->XDashScopeDataInspection;
-        }
-
-        $body = [];
-        if (null !== $request->messagesShrink) {
-            @$body['Messages'] = $request->messagesShrink;
-        }
-
-        $req = new OpenApiRequest([
-            'query' => Utils::query($query),
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'ChatWithDesensitize',
-            'version' => '2018-11-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType' => 'json',
-        ]);
-
-        return ChatWithDesensitizeResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * Chat API with DMS Data Masking capabilities.
-     *
-     * @remarks
-     * Chat API with DMS Data Masking capabilities.
-     *
-     * @param request - ChatWithDesensitizeRequest
-     *
-     * @returns ChatWithDesensitizeResponse
-     *
-     * @param ChatWithDesensitizeRequest $request
-     *
-     * @return ChatWithDesensitizeResponse
-     */
-    public function chatWithDesensitize($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->chatWithDesensitizeWithOptions($request, $runtime);
-    }
-
-    /**
-     * Chat SSE API with DMS Data Masking capability.
-     *
-     * @remarks
-     * Chat SSE API with DMS Data Masking capability.
-     *
-     * @param tmpReq - ChatWithDesensitizeSSERequest
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns ChatWithDesensitizeSSEResponse
-     *
-     * @param ChatWithDesensitizeSSERequest $tmpReq
-     * @param RuntimeOptions                $runtime
-     *
-     * @return ChatWithDesensitizeSSEResponse
-     */
-    public function chatWithDesensitizeSSEWithSSE($tmpReq, $runtime)
-    {
-        $tmpReq->validate();
-        $request = new ChatWithDesensitizeSSEShrinkRequest([]);
-        Utils::convert($tmpReq, $request);
-        if (null !== $tmpReq->messages) {
-            $request->messagesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->messages, 'Messages', 'json');
-        }
-
-        if (null !== $tmpReq->modalitiesList) {
-            $request->modalitiesListShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->modalitiesList, 'ModalitiesList', 'json');
-        }
-
-        if (null !== $tmpReq->searchOptions) {
-            $request->searchOptionsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->searchOptions, 'SearchOptions', 'json');
-        }
-
-        if (null !== $tmpReq->stop) {
-            $request->stopShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->stop, 'Stop', 'json');
-        }
-
-        $query = [];
-        if (null !== $request->audioJson) {
-            @$query['AudioJson'] = $request->audioJson;
-        }
-
-        if (null !== $request->desensitizationRule) {
-            @$query['DesensitizationRule'] = $request->desensitizationRule;
-        }
-
-        if (null !== $request->dimensions) {
-            @$query['Dimensions'] = $request->dimensions;
-        }
-
-        if (null !== $request->enableCodeInterpreter) {
-            @$query['EnableCodeInterpreter'] = $request->enableCodeInterpreter;
-        }
-
-        if (null !== $request->enableSearch) {
-            @$query['EnableSearch'] = $request->enableSearch;
-        }
-
-        if (null !== $request->enableThinking) {
-            @$query['EnableThinking'] = $request->enableThinking;
-        }
-
-        if (null !== $request->includeUsage) {
-            @$query['IncludeUsage'] = $request->includeUsage;
-        }
-
-        if (null !== $request->input) {
-            @$query['Input'] = $request->input;
-        }
-
-        if (null !== $request->instanceId) {
-            @$query['InstanceId'] = $request->instanceId;
-        }
-
-        if (null !== $request->logprobs) {
-            @$query['Logprobs'] = $request->logprobs;
-        }
-
-        if (null !== $request->maxTokens) {
-            @$query['MaxTokens'] = $request->maxTokens;
-        }
-
-        if (null !== $request->modalitiesListShrink) {
-            @$query['ModalitiesList'] = $request->modalitiesListShrink;
-        }
-
-        if (null !== $request->model) {
-            @$query['Model'] = $request->model;
-        }
-
-        if (null !== $request->needDesensitization) {
-            @$query['NeedDesensitization'] = $request->needDesensitization;
-        }
-
-        if (null !== $request->parameters) {
-            @$query['Parameters'] = $request->parameters;
-        }
-
-        if (null !== $request->presencePenalty) {
-            @$query['PresencePenalty'] = $request->presencePenalty;
-        }
-
-        if (null !== $request->responseFormat) {
-            @$query['ResponseFormat'] = $request->responseFormat;
-        }
-
-        if (null !== $request->searchOptionsShrink) {
-            @$query['SearchOptions'] = $request->searchOptionsShrink;
-        }
-
-        if (null !== $request->seed) {
-            @$query['Seed'] = $request->seed;
-        }
-
-        if (null !== $request->stopShrink) {
-            @$query['Stop'] = $request->stopShrink;
-        }
-
-        if (null !== $request->stream) {
-            @$query['Stream'] = $request->stream;
-        }
-
-        if (null !== $request->temperature) {
-            @$query['Temperature'] = $request->temperature;
-        }
-
-        if (null !== $request->thinkingBudget) {
-            @$query['ThinkingBudget'] = $request->thinkingBudget;
-        }
-
-        if (null !== $request->toolChoice) {
-            @$query['ToolChoice'] = $request->toolChoice;
-        }
-
-        if (null !== $request->tools) {
-            @$query['Tools'] = $request->tools;
-        }
-
-        if (null !== $request->topK) {
-            @$query['TopK'] = $request->topK;
-        }
-
-        if (null !== $request->topLogprobs) {
-            @$query['TopLogprobs'] = $request->topLogprobs;
-        }
-
-        if (null !== $request->topP) {
-            @$query['TopP'] = $request->topP;
-        }
-
-        if (null !== $request->vlHighResolutionImages) {
-            @$query['VlHighResolutionImages'] = $request->vlHighResolutionImages;
-        }
-
-        if (null !== $request->XDashScopeDataInspection) {
-            @$query['XDashScopeDataInspection'] = $request->XDashScopeDataInspection;
-        }
-
-        $body = [];
-        if (null !== $request->messagesShrink) {
-            @$body['Messages'] = $request->messagesShrink;
-        }
-
-        $req = new OpenApiRequest([
-            'query' => Utils::query($query),
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'ChatWithDesensitizeSSE',
-            'version' => '2018-11-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType' => 'json',
-        ]);
-        $sseResp = $this->callSSEApi($params, $req, $runtime);
-
-        foreach ($sseResp as $resp) {
-            if (null !== $resp->event && null !== $resp->event->data) {
-                $data = json_decode($resp->event->data, true);
-
-                yield ChatWithDesensitizeSSEResponse::fromMap([
-                    'statusCode' => $resp->statusCode,
-                    'headers' => $resp->headers,
-                    'id' => $resp->event->id,
-                    'event' => $resp->event->event,
-                    'body' => $data,
-                ]);
-            }
-        }
-    }
-
-    /**
-     * Chat SSE API with DMS Data Masking capability.
-     *
-     * @remarks
-     * Chat SSE API with DMS Data Masking capability.
-     *
-     * @param tmpReq - ChatWithDesensitizeSSERequest
-     * @param runtime - runtime options for this request RuntimeOptions
-     *
-     * @returns ChatWithDesensitizeSSEResponse
-     *
-     * @param ChatWithDesensitizeSSERequest $tmpReq
-     * @param RuntimeOptions                $runtime
-     *
-     * @return ChatWithDesensitizeSSEResponse
-     */
-    public function chatWithDesensitizeSSEWithOptions($tmpReq, $runtime)
-    {
-        $tmpReq->validate();
-        $request = new ChatWithDesensitizeSSEShrinkRequest([]);
-        Utils::convert($tmpReq, $request);
-        if (null !== $tmpReq->messages) {
-            $request->messagesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->messages, 'Messages', 'json');
-        }
-
-        if (null !== $tmpReq->modalitiesList) {
-            $request->modalitiesListShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->modalitiesList, 'ModalitiesList', 'json');
-        }
-
-        if (null !== $tmpReq->searchOptions) {
-            $request->searchOptionsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->searchOptions, 'SearchOptions', 'json');
-        }
-
-        if (null !== $tmpReq->stop) {
-            $request->stopShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->stop, 'Stop', 'json');
-        }
-
-        $query = [];
-        if (null !== $request->audioJson) {
-            @$query['AudioJson'] = $request->audioJson;
-        }
-
-        if (null !== $request->desensitizationRule) {
-            @$query['DesensitizationRule'] = $request->desensitizationRule;
-        }
-
-        if (null !== $request->dimensions) {
-            @$query['Dimensions'] = $request->dimensions;
-        }
-
-        if (null !== $request->enableCodeInterpreter) {
-            @$query['EnableCodeInterpreter'] = $request->enableCodeInterpreter;
-        }
-
-        if (null !== $request->enableSearch) {
-            @$query['EnableSearch'] = $request->enableSearch;
-        }
-
-        if (null !== $request->enableThinking) {
-            @$query['EnableThinking'] = $request->enableThinking;
-        }
-
-        if (null !== $request->includeUsage) {
-            @$query['IncludeUsage'] = $request->includeUsage;
-        }
-
-        if (null !== $request->input) {
-            @$query['Input'] = $request->input;
-        }
-
-        if (null !== $request->instanceId) {
-            @$query['InstanceId'] = $request->instanceId;
-        }
-
-        if (null !== $request->logprobs) {
-            @$query['Logprobs'] = $request->logprobs;
-        }
-
-        if (null !== $request->maxTokens) {
-            @$query['MaxTokens'] = $request->maxTokens;
-        }
-
-        if (null !== $request->modalitiesListShrink) {
-            @$query['ModalitiesList'] = $request->modalitiesListShrink;
-        }
-
-        if (null !== $request->model) {
-            @$query['Model'] = $request->model;
-        }
-
-        if (null !== $request->needDesensitization) {
-            @$query['NeedDesensitization'] = $request->needDesensitization;
-        }
-
-        if (null !== $request->parameters) {
-            @$query['Parameters'] = $request->parameters;
-        }
-
-        if (null !== $request->presencePenalty) {
-            @$query['PresencePenalty'] = $request->presencePenalty;
-        }
-
-        if (null !== $request->responseFormat) {
-            @$query['ResponseFormat'] = $request->responseFormat;
-        }
-
-        if (null !== $request->searchOptionsShrink) {
-            @$query['SearchOptions'] = $request->searchOptionsShrink;
-        }
-
-        if (null !== $request->seed) {
-            @$query['Seed'] = $request->seed;
-        }
-
-        if (null !== $request->stopShrink) {
-            @$query['Stop'] = $request->stopShrink;
-        }
-
-        if (null !== $request->stream) {
-            @$query['Stream'] = $request->stream;
-        }
-
-        if (null !== $request->temperature) {
-            @$query['Temperature'] = $request->temperature;
-        }
-
-        if (null !== $request->thinkingBudget) {
-            @$query['ThinkingBudget'] = $request->thinkingBudget;
-        }
-
-        if (null !== $request->toolChoice) {
-            @$query['ToolChoice'] = $request->toolChoice;
-        }
-
-        if (null !== $request->tools) {
-            @$query['Tools'] = $request->tools;
-        }
-
-        if (null !== $request->topK) {
-            @$query['TopK'] = $request->topK;
-        }
-
-        if (null !== $request->topLogprobs) {
-            @$query['TopLogprobs'] = $request->topLogprobs;
-        }
-
-        if (null !== $request->topP) {
-            @$query['TopP'] = $request->topP;
-        }
-
-        if (null !== $request->vlHighResolutionImages) {
-            @$query['VlHighResolutionImages'] = $request->vlHighResolutionImages;
-        }
-
-        if (null !== $request->XDashScopeDataInspection) {
-            @$query['XDashScopeDataInspection'] = $request->XDashScopeDataInspection;
-        }
-
-        $body = [];
-        if (null !== $request->messagesShrink) {
-            @$body['Messages'] = $request->messagesShrink;
-        }
-
-        $req = new OpenApiRequest([
-            'query' => Utils::query($query),
-            'body' => Utils::parseToMap($body),
-        ]);
-        $params = new Params([
-            'action' => 'ChatWithDesensitizeSSE',
-            'version' => '2018-11-01',
-            'protocol' => 'HTTPS',
-            'pathname' => '/',
-            'method' => 'POST',
-            'authType' => 'AK',
-            'style' => 'RPC',
-            'reqBodyType' => 'formData',
-            'bodyType' => 'json',
-        ]);
-
-        return ChatWithDesensitizeSSEResponse::fromMap($this->callApi($params, $req, $runtime));
-    }
-
-    /**
-     * Chat SSE API with DMS Data Masking capability.
-     *
-     * @remarks
-     * Chat SSE API with DMS Data Masking capability.
-     *
-     * @param request - ChatWithDesensitizeSSERequest
-     *
-     * @returns ChatWithDesensitizeSSEResponse
-     *
-     * @param ChatWithDesensitizeSSERequest $request
-     *
-     * @return ChatWithDesensitizeSSEResponse
-     */
-    public function chatWithDesensitizeSSE($request)
-    {
-        $runtime = new RuntimeOptions([]);
-
-        return $this->chatWithDesensitizeSSEWithOptions($request, $runtime);
-    }
-
-    /**
-     * Batch verify table permissions.
-     *
-     * @remarks
-     * Verify the permissions on multiple tables at a time.
+     * Checks the permissions of data tables in batches.
      *
      * @param tmpReq - CheckBatchTableAccessPermissionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3024,10 +2845,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Batch verify table permissions.
-     *
-     * @remarks
-     * Verify the permissions on multiple tables at a time.
+     * Checks the permissions of data tables in batches.
      *
      * @param request - CheckBatchTableAccessPermissionRequest
      *
@@ -3045,10 +2863,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 查询资产盘点任务的执行状态与进度信息.
+     * Queries the execution status and progress information of an asset inventory task.
      *
      * @remarks
-     * 查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等
+     * Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.
      *
      * @param request - CheckInventoryJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3087,10 +2905,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 查询资产盘点任务的执行状态与进度信息.
+     * Queries the execution status and progress information of an asset inventory task.
      *
      * @remarks
-     * 查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等
+     * Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.
      *
      * @param request - CheckInventoryJobRequest
      *
@@ -3105,6 +2923,138 @@ class Dmsenterprise extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->checkInventoryJobWithOptions($request, $runtime);
+    }
+
+    /**
+     * Clears all tables mounted under a specified level-1 business category.
+     *
+     * @remarks
+     * Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.
+     *
+     * @param request - ClearCategoryMountedTablesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ClearCategoryMountedTablesResponse
+     *
+     * @param ClearCategoryMountedTablesRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return ClearCategoryMountedTablesResponse
+     */
+    public function clearCategoryMountedTablesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->categoryId) {
+            @$query['CategoryId'] = $request->categoryId;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ClearCategoryMountedTables',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ClearCategoryMountedTablesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Clears all tables mounted under a specified level-1 business category.
+     *
+     * @remarks
+     * Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.
+     *
+     * @param request - ClearCategoryMountedTablesRequest
+     *
+     * @returns ClearCategoryMountedTablesResponse
+     *
+     * @param ClearCategoryMountedTablesRequest $request
+     *
+     * @return ClearCategoryMountedTablesResponse
+     */
+    public function clearCategoryMountedTables($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->clearCategoryMountedTablesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Clones a security rule set.
+     *
+     * @param request - CloneStandardGroupRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CloneStandardGroupResponse
+     *
+     * @param CloneStandardGroupRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return CloneStandardGroupResponse
+     */
+    public function cloneStandardGroupWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->groupName) {
+            @$query['GroupName'] = $request->groupName;
+        }
+
+        if (null !== $request->sourceGroupId) {
+            @$query['SourceGroupId'] = $request->sourceGroupId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CloneStandardGroup',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CloneStandardGroupResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Clones a security rule set.
+     *
+     * @param request - CloneStandardGroupRequest
+     *
+     * @returns CloneStandardGroupResponse
+     *
+     * @param CloneStandardGroupRequest $request
+     *
+     * @return CloneStandardGroupResponse
+     */
+    public function cloneStandardGroup($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->cloneStandardGroupWithOptions($request, $runtime);
     }
 
     /**
@@ -3173,10 +3123,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 确认盘点任务中的单条知识，将其标记为已认证
+     * Confirms a single knowledge entry in an inventory task and marks it as certified.
      *
      * @remarks
-     * 确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）
+     * Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).
      *
      * @param request - ConfirmInventoryKnowledgeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3223,10 +3173,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 确认盘点任务中的单条知识，将其标记为已认证
+     * Confirms a single knowledge entry in an inventory task and marks it as certified.
      *
      * @remarks
-     * 确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）
+     * Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).
      *
      * @param request - ConfirmInventoryKnowledgeRequest
      *
@@ -3649,11 +3599,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a ticket for clearing historical data.
+     * Create a Historical Data Cleanup ticket.
      *
      * @remarks
-     * For more information about the historical data cleaning, see [Clear historical data](https://help.aliyun.com/document_detail/162507.html).
-     * This operation can be used only for MySQL databases.
+     * This API currently supports only MySQL instances under Security Collaboration control mode.
+     * For more information about this feature, see [Historical Data Cleanup](https://help.aliyun.com/document_detail/162507.html).
      *
      * @param tmpReq - CreateDataCronClearOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3718,11 +3668,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a ticket for clearing historical data.
+     * Create a Historical Data Cleanup ticket.
      *
      * @remarks
-     * For more information about the historical data cleaning, see [Clear historical data](https://help.aliyun.com/document_detail/162507.html).
-     * This operation can be used only for MySQL databases.
+     * This API currently supports only MySQL instances under Security Collaboration control mode.
+     * For more information about this feature, see [Historical Data Cleanup](https://help.aliyun.com/document_detail/162507.html).
      *
      * @param request - CreateDataCronClearOrderRequest
      *
@@ -3741,6 +3691,9 @@ class Dmsenterprise extends OpenApiClient
 
     /**
      * Creates a ticket to export an SQL result set.
+     *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
      *
      * @param tmpReq - CreateDataExportOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3815,6 +3768,9 @@ class Dmsenterprise extends OpenApiClient
     /**
      * Creates a ticket to export an SQL result set.
      *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
+     *
      * @param request - CreateDataExportOrderRequest
      *
      * @returns CreateDataExportOrderResponse
@@ -3831,10 +3787,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a ticket for importing data to Data Management (DMS).
+     * Creates a data import ticket.
      *
      * @remarks
-     * For more information about the Large Data Import feature, see [Import data](https://help.aliyun.com/document_detail/161439.html).
+     * Only database instances whose control mode is set to Security Collaboration can call this API operation.
+     * For more information about this feature, see [Data import](https://help.aliyun.com/document_detail/161439.html).
      *
      * @param tmpReq - CreateDataImportOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3903,10 +3860,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a ticket for importing data to Data Management (DMS).
+     * Creates a data import ticket.
      *
      * @remarks
-     * For more information about the Large Data Import feature, see [Import data](https://help.aliyun.com/document_detail/161439.html).
+     * Only database instances whose control mode is set to Security Collaboration can call this API operation.
+     * For more information about this feature, see [Data import](https://help.aliyun.com/document_detail/161439.html).
      *
      * @param request - CreateDataImportOrderRequest
      *
@@ -3924,7 +3882,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a database in a data lakehouse.
+     * Creates a data lakehouse database.
      *
      * @param tmpReq - CreateDataLakeDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3997,7 +3955,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a database in a data lakehouse.
+     * Creates a data lakehouse database.
      *
      * @param request - CreateDataLakeDatabaseRequest
      *
@@ -4015,7 +3973,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a custom function in a data lakehouse.
+     * Creates a custom function for the data lakehouse.
      *
      * @param tmpReq - CreateDataLakeFunctionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4082,7 +4040,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a custom function in a data lakehouse.
+     * Creates a custom function for the data lakehouse.
      *
      * @param request - CreateDataLakeFunctionRequest
      *
@@ -4100,7 +4058,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a partition for a table in a data lakehouse.
+     * Creates a partition for a data lakehouse table.
      *
      * @param tmpReq - CreateDataLakePartitionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4179,7 +4137,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a partition for a table in a data lakehouse.
+     * Creates a partition for a data lakehouse table.
      *
      * @param request - CreateDataLakePartitionRequest
      *
@@ -4197,7 +4155,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a table in a data lakehouse.
+     * Creates a lakehouse table.
      *
      * @param tmpReq - CreateDataLakeTableRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4264,7 +4222,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a table in a data lakehouse.
+     * Creates a lakehouse table.
      *
      * @param request - CreateDataLakeTableRequest
      *
@@ -4369,6 +4327,9 @@ class Dmsenterprise extends OpenApiClient
     /**
      * Creates a database export ticket.
      *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
+     *
      * @param tmpReq - CreateDatabaseExportOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -4437,6 +4398,9 @@ class Dmsenterprise extends OpenApiClient
 
     /**
      * Creates a database export ticket.
+     *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
      *
      * @param request - CreateDatabaseExportOrderRequest
      *
@@ -4528,8 +4492,16 @@ class Dmsenterprise extends OpenApiClient
             @$query['DbInstancePassword'] = $request->dbInstancePassword;
         }
 
+        if (null !== $request->dbManageType) {
+            @$query['DbManageType'] = $request->dbManageType;
+        }
+
         if (null !== $request->dbResourceId) {
             @$query['DbResourceId'] = $request->dbResourceId;
+        }
+
+        if (null !== $request->dbResourceQuota) {
+            @$query['DbResourceQuota'] = $request->dbResourceQuota;
         }
 
         if (null !== $request->dbStorageSize) {
@@ -4775,11 +4747,78 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a lock-free change ticket.
+     * Creates a forecast agent instance.
      *
      * @remarks
-     * For more information about the lock-free change feature, see [Overview](https://help.aliyun.com/document_detail/207847.html).
-     * This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see [Change data without the need to lock tables](https://help.aliyun.com/document_detail/96145.html) and [Change schemas without locking tables](https://help.aliyun.com/document_detail/98373.html).
+     * Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.
+     *
+     * @param request - CreateForecastAgentRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateForecastAgentResponse
+     *
+     * @param CreateForecastAgentRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return CreateForecastAgentResponse
+     */
+    public function createForecastAgentWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dataRegion) {
+            @$query['DataRegion'] = $request->dataRegion;
+        }
+
+        if (null !== $request->dryRun) {
+            @$query['DryRun'] = $request->dryRun;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateForecastAgent',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateForecastAgentResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a forecast agent instance.
+     *
+     * @remarks
+     * Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.
+     *
+     * @param request - CreateForecastAgentRequest
+     *
+     * @returns CreateForecastAgentResponse
+     *
+     * @param CreateForecastAgentRequest $request
+     *
+     * @return CreateForecastAgentResponse
+     */
+    public function createForecastAgent($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createForecastAgentWithOptions($request, $runtime);
+    }
+
+    /**
+     * Create a lockless change ticket.
+     *
+     * @remarks
+     * - This API supports only instances whose control mode is Security Collaboration. For more information, see [Lockless Data Change](https://help.aliyun.com/document_detail/96145.html) and [Lockless Schema Evolution](https://help.aliyun.com/document_detail/98373.html).
+     * - After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the [SubmitOrderApproval](https://help.aliyun.com/document_detail/465869.html) API to submit the ticket for approval, the [ApproveOrder](https://help.aliyun.com/document_detail/465870.html) API to approve the ticket, and the [ExecuteDataCorrect](https://help.aliyun.com/document_detail/466296.html) API to execute the data change.
      *
      * @param tmpReq - CreateFreeLockCorrectOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4848,11 +4887,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a lock-free change ticket.
+     * Create a lockless change ticket.
      *
      * @remarks
-     * For more information about the lock-free change feature, see [Overview](https://help.aliyun.com/document_detail/207847.html).
-     * This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see [Change data without the need to lock tables](https://help.aliyun.com/document_detail/96145.html) and [Change schemas without locking tables](https://help.aliyun.com/document_detail/98373.html).
+     * - This API supports only instances whose control mode is Security Collaboration. For more information, see [Lockless Data Change](https://help.aliyun.com/document_detail/96145.html) and [Lockless Schema Evolution](https://help.aliyun.com/document_detail/98373.html).
+     * - After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the [SubmitOrderApproval](https://help.aliyun.com/document_detail/465869.html) API to submit the ticket for approval, the [ApproveOrder](https://help.aliyun.com/document_detail/465870.html) API to approve the ticket, and the [ExecuteDataCorrect](https://help.aliyun.com/document_detail/466296.html) API to execute the data change.
      *
      * @param request - CreateFreeLockCorrectOrderRequest
      *
@@ -4870,10 +4909,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 创建资产盘点任务，对指定实例/数据库/表进行知识盘点.
+     * Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.
      *
      * @remarks
-     * 创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID
+     * Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.
      *
      * @param request - CreateInventoryJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4912,10 +4951,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 创建资产盘点任务，对指定实例/数据库/表进行知识盘点.
+     * Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.
      *
      * @remarks
-     * 创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID
+     * Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.
      *
      * @param request - CreateInventoryJobRequest
      *
@@ -4936,8 +4975,8 @@ class Dmsenterprise extends OpenApiClient
      * Creates a workspace for data warehouse development in Data Management (DMS).
      *
      * @remarks
-     *   The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
-     * *   You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
+     * - The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
+     * - You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
      *
      * @param request - CreateLakeHouseSpaceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5007,8 +5046,8 @@ class Dmsenterprise extends OpenApiClient
      * Creates a workspace for data warehouse development in Data Management (DMS).
      *
      * @remarks
-     *   The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
-     * *   You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
+     * - The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
+     * - You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
      *
      * @param request - CreateLakeHouseSpaceRequest
      *
@@ -5026,7 +5065,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a logical database in Data Management (DMS).
+     * Create a DMS logical database.
      *
      * @param tmpReq - CreateLogicDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5079,7 +5118,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a logical database in Data Management (DMS).
+     * Create a DMS logical database.
      *
      * @param request - CreateLogicDatabaseRequest
      *
@@ -5097,7 +5136,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Create Asset Category.
+     * Creates an asset category.
      *
      * @param tmpReq - CreateMetaCategoryRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5162,7 +5201,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Create Asset Category.
+     * Creates an asset category.
      *
      * @param request - CreateMetaCategoryRequest
      *
@@ -5183,11 +5222,11 @@ class Dmsenterprise extends OpenApiClient
      * Creates a ticket.
      *
      * @remarks
-     * To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:
-     * *   [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html): creates a regular data change ticket.
-     * *   [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html): creates a ticket to clear historical data.
-     * *   [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html): creates a data import ticket.
-     * *   [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html): creates a lock-free change ticket.
+     * To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:
+     * - Common data change ticket: Call the [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html) operation.
+     * - Historical data cleanup ticket: Call the [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html) operation.
+     * - Data import ticket: Call the [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html) operation.
+     * - Lock-free change ticket: Call the [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html) operation.
      *
      * @param tmpReq - CreateOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5215,6 +5254,10 @@ class Dmsenterprise extends OpenApiClient
 
         if (null !== $request->comment) {
             @$query['Comment'] = $request->comment;
+        }
+
+        if (null !== $request->parentId) {
+            @$query['ParentId'] = $request->parentId;
         }
 
         if (null !== $request->pluginType) {
@@ -5261,11 +5304,11 @@ class Dmsenterprise extends OpenApiClient
      * Creates a ticket.
      *
      * @remarks
-     * To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:
-     * *   [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html): creates a regular data change ticket.
-     * *   [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html): creates a ticket to clear historical data.
-     * *   [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html): creates a data import ticket.
-     * *   [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html): creates a lock-free change ticket.
+     * To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:
+     * - Common data change ticket: Call the [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html) operation.
+     * - Historical data cleanup ticket: Call the [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html) operation.
+     * - Data import ticket: Call the [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html) operation.
+     * - Lock-free change ticket: Call the [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html) operation.
      *
      * @param request - CreateOrderRequest
      *
@@ -5372,12 +5415,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Enables the secure access proxy feature for a database instance.
+     * Invokes the CreateProxy operation to enable the data security access feature for an instance.
      *
      * @remarks
-     * - The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.
-     * - The database instance resides in the China (Hangzhou) or China (Beijing) region.
-     * - You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.
+     * - The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.
+     * - The database instance is deployed in the China (Hangzhou) or China (Beijing) region.
+     * - Your user role is Administrator, DBA, or the owner of the target instance.
      *
      * @param request - CreateProxyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5428,12 +5471,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Enables the secure access proxy feature for a database instance.
+     * Invokes the CreateProxy operation to enable the data security access feature for an instance.
      *
      * @remarks
-     * - The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.
-     * - The database instance resides in the China (Hangzhou) or China (Beijing) region.
-     * - You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.
+     * - The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.
+     * - The database instance is deployed in the China (Hangzhou) or China (Beijing) region.
+     * - Your user role is Administrator, DBA, or the owner of the target instance.
      *
      * @param request - CreateProxyRequest
      *
@@ -5534,6 +5577,9 @@ class Dmsenterprise extends OpenApiClient
     /**
      * Executes a schema design ticket.
      *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
+     *
      * @param request - CreatePublishGroupTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -5592,6 +5638,9 @@ class Dmsenterprise extends OpenApiClient
 
     /**
      * Executes a schema design ticket.
+     *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
      *
      * @param request - CreatePublishGroupTaskRequest
      *
@@ -5832,6 +5881,9 @@ class Dmsenterprise extends OpenApiClient
     /**
      * Creates a schema synchronization ticket.
      *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
+     *
      * @param tmpReq - CreateStructSyncOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -5896,6 +5948,9 @@ class Dmsenterprise extends OpenApiClient
 
     /**
      * Creates a schema synchronization ticket.
+     *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
      *
      * @param request - CreateStructSyncOrderRequest
      *
@@ -6067,7 +6122,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a task to upload an attachment file.
+     * Creates a file upload task.
      *
      * @param request - CreateUploadFileJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6118,7 +6173,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a task to upload an attachment file.
+     * Creates a file upload task.
      *
      * @param request - CreateUploadFileJobRequest
      *
@@ -6136,7 +6191,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.
+     * Creates an Object Storage Service (OSS) file upload task.
      *
      * @param tmpReq - CreateUploadOSSFileJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6193,7 +6248,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.
+     * Creates an Object Storage Service (OSS) file upload task.
      *
      * @param request - CreateUploadOSSFileJobRequest
      *
@@ -6211,12 +6266,142 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
+     * Creates an approval node.
+     *
+     * @param request - CreateWorkFlowNodeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateWorkFlowNodeResponse
+     *
+     * @param CreateWorkFlowNodeRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return CreateWorkFlowNodeResponse
+     */
+    public function createWorkFlowNodeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->comment) {
+            @$query['Comment'] = $request->comment;
+        }
+
+        if (null !== $request->nodeName) {
+            @$query['NodeName'] = $request->nodeName;
+        }
+
+        if (null !== $request->userIdList) {
+            @$query['UserIdList'] = $request->userIdList;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateWorkFlowNode',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateWorkFlowNodeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an approval node.
+     *
+     * @param request - CreateWorkFlowNodeRequest
+     *
+     * @returns CreateWorkFlowNodeResponse
+     *
+     * @param CreateWorkFlowNodeRequest $request
+     *
+     * @return CreateWorkFlowNodeResponse
+     */
+    public function createWorkFlowNode($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createWorkFlowNodeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates an approval template.
+     *
+     * @param request - CreateWorkFlowTemplateRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateWorkFlowTemplateResponse
+     *
+     * @param CreateWorkFlowTemplateRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return CreateWorkFlowTemplateResponse
+     */
+    public function createWorkFlowTemplateWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->comment) {
+            @$query['Comment'] = $request->comment;
+        }
+
+        if (null !== $request->nodeIdList) {
+            @$query['NodeIdList'] = $request->nodeIdList;
+        }
+
+        if (null !== $request->templateName) {
+            @$query['TemplateName'] = $request->templateName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateWorkFlowTemplate',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateWorkFlowTemplateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an approval template.
+     *
+     * @param request - CreateWorkFlowTemplateRequest
+     *
+     * @returns CreateWorkFlowTemplateResponse
+     *
+     * @param CreateWorkFlowTemplateRequest $request
+     *
+     * @return CreateWorkFlowTemplateResponse
+     */
+    public function createWorkFlowTemplate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createWorkFlowTemplateWithOptions($request, $runtime);
+    }
+
+    /**
      * Creates a workspace.
      *
      * @remarks
-     * ## [](#)Prerequisites
-     * *   A virtual private cloud (VPC) is created.
-     * *   Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
+     * ## Before you begin
+     * * A VPC is created.
+     * * Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - CreateWorkspaceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6276,9 +6461,9 @@ class Dmsenterprise extends OpenApiClient
      * Creates a workspace.
      *
      * @remarks
-     * ## [](#)Prerequisites
-     * *   A virtual private cloud (VPC) is created.
-     * *   Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
+     * ## Before you begin
+     * * A VPC is created.
+     * * Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - CreateWorkspaceRequest
      *
@@ -6483,7 +6668,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes a database from a data lakehouse.
+     * Deletes a lakehouse database.
      *
      * @param request - DeleteDataLakeDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6538,7 +6723,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes a database from a data lakehouse.
+     * Deletes a lakehouse database.
      *
      * @param request - DeleteDataLakeDatabaseRequest
      *
@@ -6556,7 +6741,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes a user-defined function in a data lakehouse.
+     * Deletes a custom function in the data lakehouse.
      *
      * @param request - DeleteDataLakeFunctionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6615,7 +6800,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes a user-defined function in a data lakehouse.
+     * Deletes a custom function in the data lakehouse.
      *
      * @param request - DeleteDataLakeFunctionRequest
      *
@@ -6633,7 +6818,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes a partition from a table in a data lakehouse.
+     * Deletes a partition of a data lakehouse table.
      *
      * @param tmpReq - DeleteDataLakePartitionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6706,7 +6891,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes a partition from a table in a data lakehouse.
+     * Deletes a partition of a data lakehouse table.
      *
      * @param request - DeleteDataLakePartitionRequest
      *
@@ -6724,7 +6909,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes a table from a data lakehouse.
+     * Deletes a lakehouse table.
      *
      * @param request - DeleteDataLakeTableRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6783,7 +6968,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes a table from a data lakehouse.
+     * Deletes a lakehouse table.
      *
      * @param request - DeleteDataLakeTableRequest
      *
@@ -6876,7 +7061,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes a workspace.
+     * Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.
      *
      * @param request - DeleteLakeHouseSpaceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6919,7 +7104,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes a workspace.
+     * Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.
      *
      * @param request - DeleteLakeHouseSpaceRequest
      *
@@ -6937,11 +7122,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Removes a workspace member or a task flow developer in Data Management (DMS).
+     * Deletes members or task flow developers from a DMS data warehouse development project workspace.
      *
      * @remarks
-     * You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-     * You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
+     * Before you begin: Your user role must be administrator, DBA, or project administrator.
+     * Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
      *
      * @param tmpReq - DeleteLhMembersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6998,11 +7183,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Removes a workspace member or a task flow developer in Data Management (DMS).
+     * Deletes members or task flow developers from a DMS data warehouse development project workspace.
      *
      * @remarks
-     * You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-     * You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
+     * Before you begin: Your user role must be administrator, DBA, or project administrator.
+     * Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
      *
      * @param request - DeleteLhMembersRequest
      *
@@ -7670,11 +7855,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes an Alibaba Cloud account that is no longer used.
+     * Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).
      *
      * @remarks
-     * The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management > User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.
-     * >  This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.
+     * - Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see [Manage DMS users](https://help.aliyun.com/document_detail/60376.html).
+     * - After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.
+     * > The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.
      *
      * @param request - DeleteUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7717,11 +7903,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Deletes an Alibaba Cloud account that is no longer used.
+     * Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).
      *
      * @remarks
-     * The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management > User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.
-     * >  This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.
+     * - Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see [Manage DMS users](https://help.aliyun.com/document_detail/60376.html).
+     * - After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.
+     * > The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.
      *
      * @param request - DeleteUserRequest
      *
@@ -7796,7 +7983,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.
+     * 用于创建DIFY实例及相关资源，支持自定义配置。
      *
      * @remarks
      * ## 请求说明
@@ -7857,7 +8044,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.
+     * 用于创建DIFY实例及相关资源，支持自定义配置。
      *
      * @remarks
      * ## 请求说明
@@ -8132,6 +8319,136 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
+     * Retrieves the details of a forecast agent instance.
+     *
+     * @remarks
+     * Only database instances whose control mode is Security Collaboration can call this API.
+     *
+     * @param request - DescribeForecastAgentRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeForecastAgentResponse
+     *
+     * @param DescribeForecastAgentRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return DescribeForecastAgentResponse
+     */
+    public function describeForecastAgentWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dataRegion) {
+            @$query['DataRegion'] = $request->dataRegion;
+        }
+
+        if (null !== $request->instanceUuid) {
+            @$query['InstanceUuid'] = $request->instanceUuid;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeForecastAgent',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeForecastAgentResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the details of a forecast agent instance.
+     *
+     * @remarks
+     * Only database instances whose control mode is Security Collaboration can call this API.
+     *
+     * @param request - DescribeForecastAgentRequest
+     *
+     * @returns DescribeForecastAgentResponse
+     *
+     * @param DescribeForecastAgentRequest $request
+     *
+     * @return DescribeForecastAgentResponse
+     */
+    public function describeForecastAgent($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeForecastAgentWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves OSS direct upload credentials for asset inventory files.
+     *
+     * @remarks
+     * Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.
+     *
+     * @param request - DescribeInventoryFileUploadSignatureRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeInventoryFileUploadSignatureResponse
+     *
+     * @param DescribeInventoryFileUploadSignatureRequest $request
+     * @param RuntimeOptions                              $runtime
+     *
+     * @return DescribeInventoryFileUploadSignatureResponse
+     */
+    public function describeInventoryFileUploadSignatureWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->jobToken) {
+            @$query['JobToken'] = $request->jobToken;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeInventoryFileUploadSignature',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeInventoryFileUploadSignatureResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves OSS direct upload credentials for asset inventory files.
+     *
+     * @remarks
+     * Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.
+     *
+     * @param request - DescribeInventoryFileUploadSignatureRequest
+     *
+     * @returns DescribeInventoryFileUploadSignatureResponse
+     *
+     * @param DescribeInventoryFileUploadSignatureRequest $request
+     *
+     * @return DescribeInventoryFileUploadSignatureResponse
+     */
+    public function describeInventoryFileUploadSignature($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeInventoryFileUploadSignatureWithOptions($request, $runtime);
+    }
+
+    /**
      * Disables a user that is temporarily not used in Data Management (DMS).
      *
      * @remarks
@@ -8202,6 +8519,9 @@ class Dmsenterprise extends OpenApiClient
 
     /**
      * Downloads the parsing result of a data tracking task.
+     *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
      *
      * @param tmpReq - DownloadDataTrackResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8292,6 +8612,9 @@ class Dmsenterprise extends OpenApiClient
     /**
      * Downloads the parsing result of a data tracking task.
      *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
+     *
      * @param request - DownloadDataTrackResultRequest
      *
      * @returns DownloadDataTrackResultResponse
@@ -8308,7 +8631,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Edits the information about a logical database.
+     * Updates the information of a logical database.
      *
      * @param tmpReq - EditLogicDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8365,7 +8688,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Edits the information about a logical database.
+     * Updates the information of a logical database.
      *
      * @param request - EditLogicDatabaseRequest
      *
@@ -8383,7 +8706,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Edits the metadata business knowledge for specified GUIDs.
+     * Edits the business knowledge of the metadata specified by the GUID.
      *
      * @remarks
      * Edits the business knowledge of the metadata represented by the specified GUID.
@@ -8441,7 +8764,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Edits the metadata business knowledge for specified GUIDs.
+     * Edits the business knowledge of the metadata specified by the GUID.
      *
      * @remarks
      * Edits the business knowledge of the metadata represented by the specified GUID.
@@ -8459,6 +8782,89 @@ class Dmsenterprise extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->editMetaKnowledgeAssetWithOptions($request, $runtime);
+    }
+
+    /**
+     * Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+     *
+     * @remarks
+     * Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+     *
+     * @param request - EditTableAssetInfoRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns EditTableAssetInfoResponse
+     *
+     * @param EditTableAssetInfoRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return EditTableAssetInfoResponse
+     */
+    public function editTableAssetInfoWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->assetDescription) {
+            @$query['AssetDescription'] = $request->assetDescription;
+        }
+
+        if (null !== $request->dbId) {
+            @$query['DbId'] = $request->dbId;
+        }
+
+        if (null !== $request->summary) {
+            @$query['Summary'] = $request->summary;
+        }
+
+        if (null !== $request->tableName) {
+            @$query['TableName'] = $request->tableName;
+        }
+
+        if (null !== $request->tid) {
+            @$query['Tid'] = $request->tid;
+        }
+
+        if (null !== $request->title) {
+            @$query['Title'] = $request->title;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'EditTableAssetInfo',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return EditTableAssetInfoResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+     *
+     * @remarks
+     * Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+     *
+     * @param request - EditTableAssetInfoRequest
+     *
+     * @returns EditTableAssetInfoResponse
+     *
+     * @param EditTableAssetInfoRequest $request
+     *
+     * @return EditTableAssetInfoResponse
+     */
+    public function editTableAssetInfo($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->editTableAssetInfoWithOptions($request, $runtime);
     }
 
     /**
@@ -8531,7 +8937,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Submits a ticket for data change.
+     * Execute a data change ticket.
+     *
+     * @remarks
+     * Only database instances in Security Collaboration control mode support this API.
      *
      * @param tmpReq - ExecuteDataCorrectRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8588,7 +8997,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Submits a ticket for data change.
+     * Execute a data change ticket.
+     *
+     * @remarks
+     * Only database instances in Security Collaboration control mode support this API.
      *
      * @param request - ExecuteDataCorrectRequest
      *
@@ -8607,6 +9019,9 @@ class Dmsenterprise extends OpenApiClient
 
     /**
      * Executes a data export ticket.
+     *
+     * @remarks
+     * Only database instances whose control mode is set to Security Collaboration can call this API.
      *
      * @param tmpReq - ExecuteDataExportRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8665,6 +9080,9 @@ class Dmsenterprise extends OpenApiClient
     /**
      * Executes a data export ticket.
      *
+     * @remarks
+     * Only database instances whose control mode is set to Security Collaboration can call this API.
+     *
      * @param request - ExecuteDataExportRequest
      *
      * @returns ExecuteDataExportResponse
@@ -8681,10 +9099,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Executes SQL statements.
+     * Executes an SQL script.
      *
      * @remarks
-     * You can call this operation only for instances that are managed in Security Collaboration mode.
+     * - Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see [Security hosting](https://help.aliyun.com/document_detail/2637012.html).
+     * - This API operation does not support NoSQL databases.
      *
      * @param request - ExecuteScriptRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8739,10 +9158,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Executes SQL statements.
+     * Executes an SQL script.
      *
      * @remarks
-     * You can call this operation only for instances that are managed in Security Collaboration mode.
+     * - Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see [Security hosting](https://help.aliyun.com/document_detail/2637012.html).
+     * - This API operation does not support NoSQL databases.
      *
      * @param request - ExecuteScriptRequest
      *
@@ -8829,10 +9249,164 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.
+     * Exports the full list of table assets in an inventory task to an XLSX file.
      *
      * @remarks
-     * You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.
+     * Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+     *
+     * @param request - ExportInventoryAssetRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ExportInventoryAssetResponse
+     *
+     * @param ExportInventoryAssetRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ExportInventoryAssetResponse
+     */
+    public function exportInventoryAssetWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->jobId) {
+            @$query['JobId'] = $request->jobId;
+        }
+
+        if (null !== $request->query) {
+            @$query['Query'] = $request->query;
+        }
+
+        if (null !== $request->sortBy) {
+            @$query['SortBy'] = $request->sortBy;
+        }
+
+        if (null !== $request->sortOrder) {
+            @$query['SortOrder'] = $request->sortOrder;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ExportInventoryAsset',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ExportInventoryAssetResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Exports the full list of table assets in an inventory task to an XLSX file.
+     *
+     * @remarks
+     * Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+     *
+     * @param request - ExportInventoryAssetRequest
+     *
+     * @returns ExportInventoryAssetResponse
+     *
+     * @param ExportInventoryAssetRequest $request
+     *
+     * @return ExportInventoryAssetResponse
+     */
+    public function exportInventoryAsset($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->exportInventoryAssetWithOptions($request, $runtime);
+    }
+
+    /**
+     * Exports the full list of knowledge generated by an inventory task to an XLSX file.
+     *
+     * @remarks
+     * Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+     *
+     * @param request - ExportInventoryKnowledgeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ExportInventoryKnowledgeResponse
+     *
+     * @param ExportInventoryKnowledgeRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return ExportInventoryKnowledgeResponse
+     */
+    public function exportInventoryKnowledgeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->jobId) {
+            @$query['JobId'] = $request->jobId;
+        }
+
+        if (null !== $request->query) {
+            @$query['Query'] = $request->query;
+        }
+
+        if (null !== $request->showType) {
+            @$query['ShowType'] = $request->showType;
+        }
+
+        if (null !== $request->sortBy) {
+            @$query['SortBy'] = $request->sortBy;
+        }
+
+        if (null !== $request->sortOrder) {
+            @$query['SortOrder'] = $request->sortOrder;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ExportInventoryKnowledge',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ExportInventoryKnowledgeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Exports the full list of knowledge generated by an inventory task to an XLSX file.
+     *
+     * @remarks
+     * Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+     *
+     * @param request - ExportInventoryKnowledgeRequest
+     *
+     * @returns ExportInventoryKnowledgeResponse
+     *
+     * @param ExportInventoryKnowledgeRequest $request
+     *
+     * @return ExportInventoryKnowledgeResponse
+     */
+    public function exportInventoryKnowledge($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->exportInventoryKnowledgeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
+     *
+     * @remarks
+     * Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
      *
      * @param request - FixSqlByMetaAgentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8887,10 +9461,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.
+     * Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
      *
      * @remarks
-     * You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.
+     * Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
      *
      * @param request - FixSqlByMetaAgentRequest
      *
@@ -8908,7 +9482,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Database knowledge base data supplementation interface.
+     * 数据库知识库补数据接口.
      *
      * @param request - GenMetaKnowledgeAssetRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8947,7 +9521,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Database knowledge base data supplementation interface.
+     * 数据库知识库补数据接口.
      *
      * @param request - GenMetaKnowledgeAssetRequest
      *
@@ -8965,16 +9539,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.
+     * This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.
      *
      * @remarks
-     * ## 请求说明
-     * - 该API用于将用户的自然语言问题转换为可执行的SQL查询语句。
-     * - 用户需要提供数据库ID (`dbId`) 和实例ID (`instanceId`)，以及想要查询的问题描述 (`question`)。
-     * - 可选参数包括业务知识 (`knowledge`)、数据库方言 (`dialect`)、历史消息 (`history`)、算法级别 (`level`) 和指定模型名称 (`model`)。
-     * - `dialect` 默认值为 "SQL"，表示生成标准SQL语句；`level` 默认值为 "base"，代表基础级别的处理。
-     * - 如果请求中包含多个表且这些表不属于同一个数据库，则返回的 `dbId` 将为0，表明这是一个跨库查询。
-     * - 返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。
+     * In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.
      *
      * @param request - GenerateSqlFromNLRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9041,16 +9609,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.
+     * This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.
      *
      * @remarks
-     * ## 请求说明
-     * - 该API用于将用户的自然语言问题转换为可执行的SQL查询语句。
-     * - 用户需要提供数据库ID (`dbId`) 和实例ID (`instanceId`)，以及想要查询的问题描述 (`question`)。
-     * - 可选参数包括业务知识 (`knowledge`)、数据库方言 (`dialect`)、历史消息 (`history`)、算法级别 (`level`) 和指定模型名称 (`model`)。
-     * - `dialect` 默认值为 "SQL"，表示生成标准SQL语句；`level` 默认值为 "base"，代表基础级别的处理。
-     * - 如果请求中包含多个表且这些表不属于同一个数据库，则返回的 `dbId` 将为0，表明这是一个跨库查询。
-     * - 返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。
+     * In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.
      *
      * @param request - GenerateSqlFromNLRequest
      *
@@ -9068,7 +9630,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 获取大模型工单审批建议.
+     * Retrieves ticket approval suggestions generated by a large language model.
+     *
+     * @remarks
+     * You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+     * The OrderId parameter is required.
+     * > You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.
      *
      * @param request - GetAIOrderApprovalCommentSSERequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9124,7 +9691,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 获取大模型工单审批建议.
+     * Retrieves ticket approval suggestions generated by a large language model.
+     *
+     * @remarks
+     * You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+     * The OrderId parameter is required.
+     * > You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.
      *
      * @param request - GetAIOrderApprovalCommentSSERequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9167,7 +9739,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 获取大模型工单审批建议.
+     * Retrieves ticket approval suggestions generated by a large language model.
+     *
+     * @remarks
+     * You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+     * The OrderId parameter is required.
+     * > You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.
      *
      * @param request - GetAIOrderApprovalCommentSSERequest
      *
@@ -9311,10 +9888,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about a permission template.
+     * Retrieves the details of a permission template.
      *
      * @remarks
-     * You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+     * Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
      *
      * @param request - GetAuthorityTemplateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9357,10 +9934,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about a permission template.
+     * Retrieves the details of a permission template.
      *
      * @remarks
-     * You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+     * Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
      *
      * @param request - GetAuthorityTemplateRequest
      *
@@ -9758,7 +10335,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Obtains the download URL of the backup file for the specified ticket.
+     * Retrieves the download URL for the backup file of a data change ticket.
      *
      * @param tmpReq - GetDataCorrectBackupFilesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9811,7 +10388,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Obtains the download URL of the backup file for the specified ticket.
+     * Retrieves the download URL for the backup file of a data change ticket.
      *
      * @param request - GetDataCorrectBackupFilesRequest
      *
@@ -10018,7 +10595,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about a data change, lock-free data change, or data import task.
+     * Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.
      *
      * @param request - GetDataCorrectTaskDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10061,7 +10638,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about a data change, lock-free data change, or data import task.
+     * Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.
      *
      * @param request - GetDataCorrectTaskDetailRequest
      *
@@ -10398,10 +10975,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the SQL statements used for data import in a ticket.
+     * Retrieves the SQL statements for data import.
      *
      * @remarks
-     * You can call this operation only if the data is imported in security mode in your data import ticket.
+     * This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.
      *
      * @param request - GetDataImportSQLRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10448,10 +11025,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the SQL statements used for data import in a ticket.
+     * Retrieves the SQL statements for data import.
      *
      * @remarks
-     * You can call this operation only if the data is imported in security mode in your data import ticket.
+     * This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.
      *
      * @param request - GetDataImportSQLRequest
      *
@@ -10469,7 +11046,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the data catalog of the data lake.
+     * Retrieves the data catalog of a data lake.
      *
      * @param request - GetDataLakeCatalogRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10520,7 +11097,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the data catalog of the data lake.
+     * Retrieves the data catalog of a data lake.
      *
      * @param request - GetDataLakeCatalogRequest
      *
@@ -10538,7 +11115,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about the database in the data lake.
+     * Retrieves database information from a data lake.
      *
      * @param request - GetDataLakeDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10593,7 +11170,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about the database in the data lake.
+     * Retrieves database information from a data lake.
      *
      * @param request - GetDataLakeDatabaseRequest
      *
@@ -10611,7 +11188,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Obtains the details about a user-defined function in a data lakehouse.
+     * Call this API to retrieve the details of a data lake user-defined function.
      *
      * @param request - GetDataLakeFunctionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10670,7 +11247,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Obtains the details about a user-defined function in a data lakehouse.
+     * Call this API to retrieve the details of a data lake user-defined function.
      *
      * @param request - GetDataLakeFunctionRequest
      *
@@ -10688,7 +11265,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about a partition of a table in a data lakehouse.
+     * Call this API to retrieve details of a lake house table partition.
      *
      * @param tmpReq - GetDataLakePartitionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10757,7 +11334,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about a partition of a table in a data lakehouse.
+     * Call this API to retrieve details of a lake house table partition.
      *
      * @param request - GetDataLakePartitionRequest
      *
@@ -10775,7 +11352,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Invokes this API to obtain table info in the data lake.
+     * Retrieves table information from a data lake.
      *
      * @param request - GetDataLakeTableRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10834,7 +11411,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Invokes this API to obtain table info in the data lake.
+     * Retrieves table information from a data lake.
      *
      * @param request - GetDataLakeTableRequest
      *
@@ -10852,7 +11429,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the progress of a data tracking task.
+     * Retrieves the progress of a data tracking task.
      *
      * @param request - GetDataTrackJobDegreeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10895,7 +11472,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the progress of a data tracking task.
+     * Retrieves the progress of a data tracking task.
      *
      * @param request - GetDataTrackJobDegreeRequest
      *
@@ -10913,7 +11490,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the metadata of tables involved in a data tracking task.
+     * Retrieves the metadata of a data tracking table.
      *
      * @param request - GetDataTrackJobTableMetaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10956,7 +11533,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the metadata of tables involved in a data tracking task.
+     * Retrieves the metadata of a data tracking table.
      *
      * @param request - GetDataTrackJobTableMetaRequest
      *
@@ -11035,7 +11612,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries details of a specific database.
+     * Retrieves the details of a specific database.
      *
      * @param request - GetDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11094,7 +11671,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries details of a specific database.
+     * Retrieves the details of a specific database.
      *
      * @param request - GetDatabaseRequest
      *
@@ -11236,7 +11813,70 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of a database instance.
+     * Retrieves the list of forecast agents.
+     *
+     * @remarks
+     * Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.
+     *
+     * @param request - GetForecastAgentInstanceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetForecastAgentInstanceResponse
+     *
+     * @param GetForecastAgentInstanceRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return GetForecastAgentInstanceResponse
+     */
+    public function getForecastAgentInstanceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dataRegion) {
+            @$query['DataRegion'] = $request->dataRegion;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetForecastAgentInstance',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetForecastAgentInstanceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the list of forecast agents.
+     *
+     * @remarks
+     * Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.
+     *
+     * @param request - GetForecastAgentInstanceRequest
+     *
+     * @returns GetForecastAgentInstanceResponse
+     *
+     * @param GetForecastAgentInstanceRequest $request
+     *
+     * @return GetForecastAgentInstanceResponse
+     */
+    public function getForecastAgentInstance($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getForecastAgentInstanceWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves the details of an instance.
      *
      * @param request - GetInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11291,7 +11931,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of a database instance.
+     * Retrieves the details of an instance.
      *
      * @param request - GetInstanceRequest
      *
@@ -11376,10 +12016,73 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about a workspace based on the workspace name in Data Management (DMS).
+     * Queries the status of an asynchronous export task for inventory results.
      *
      * @remarks
-     * You are a DMS administrator or a database administrator (DBA).
+     * Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.
+     *
+     * @param request - GetInventoryExportTaskStatusRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetInventoryExportTaskStatusResponse
+     *
+     * @param GetInventoryExportTaskStatusRequest $request
+     * @param RuntimeOptions                      $runtime
+     *
+     * @return GetInventoryExportTaskStatusResponse
+     */
+    public function getInventoryExportTaskStatusWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->exportTaskId) {
+            @$query['ExportTaskId'] = $request->exportTaskId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetInventoryExportTaskStatus',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetInventoryExportTaskStatusResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the status of an asynchronous export task for inventory results.
+     *
+     * @remarks
+     * Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.
+     *
+     * @param request - GetInventoryExportTaskStatusRequest
+     *
+     * @returns GetInventoryExportTaskStatusResponse
+     *
+     * @param GetInventoryExportTaskStatusRequest $request
+     *
+     * @return GetInventoryExportTaskStatusResponse
+     */
+    public function getInventoryExportTaskStatus($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getInventoryExportTaskStatusWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the information about a DMS data warehouse development project workspace by workspace name.
+     *
+     * @remarks
+     * The user role must be administrator or DBA.
      *
      * @param request - GetLhSpaceByNameRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11422,10 +12125,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about a workspace based on the workspace name in Data Management (DMS).
+     * Queries the information about a DMS data warehouse development project workspace by workspace name.
      *
      * @remarks
-     * You are a DMS administrator or a database administrator (DBA).
+     * The user role must be administrator or DBA.
      *
      * @param request - GetLhSpaceByNameRequest
      *
@@ -11504,6 +12207,62 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
+     * Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.
+     *
+     * @remarks
+     * Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.
+     *
+     * @param request - GetMetaAgentTrialPurchaseStatusRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetMetaAgentTrialPurchaseStatusResponse
+     *
+     * @param GetMetaAgentTrialPurchaseStatusRequest $request
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return GetMetaAgentTrialPurchaseStatusResponse
+     */
+    public function getMetaAgentTrialPurchaseStatusWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([]);
+        $params = new Params([
+            'action' => 'GetMetaAgentTrialPurchaseStatus',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetMetaAgentTrialPurchaseStatusResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.
+     *
+     * @remarks
+     * Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.
+     *
+     * @param request - GetMetaAgentTrialPurchaseStatusRequest
+     *
+     * @returns GetMetaAgentTrialPurchaseStatusResponse
+     *
+     * @param GetMetaAgentTrialPurchaseStatusRequest $request
+     *
+     * @return GetMetaAgentTrialPurchaseStatusResponse
+     */
+    public function getMetaAgentTrialPurchaseStatus($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getMetaAgentTrialPurchaseStatusWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the details of columns in a table.
      *
      * @remarks
@@ -11571,10 +12330,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of columns and indexes in a table.
+     * Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.
      *
      * @remarks
-     * You can call this operation only for database instances whose control mode is Security Collaboration.
+     * Only database instances in the Security Collaboration control mode can call this API.
      *
      * @param request - GetMetaTableDetailInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11621,10 +12380,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of columns and indexes in a table.
+     * Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.
      *
      * @remarks
-     * You can call this operation only for database instances whose control mode is Security Collaboration.
+     * Only database instances in the Security Collaboration control mode can call this API.
      *
      * @param request - GetMetaTableDetailInfoRequest
      *
@@ -11796,6 +12555,9 @@ class Dmsenterprise extends OpenApiClient
     /**
      * Queries the download URL of the attachment of a ticket.
      *
+     * @remarks
+     * You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. > You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/465868.html) operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.
+     *
      * @param request - GetOrderAttachmentFileRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -11838,6 +12600,9 @@ class Dmsenterprise extends OpenApiClient
 
     /**
      * Queries the download URL of the attachment of a ticket.
+     *
+     * @remarks
+     * You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. > You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/465868.html) operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.
      *
      * @param request - GetOrderAttachmentFileRequest
      *
@@ -12030,10 +12795,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of a ticket that applies for permissions.
+     * Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.
      *
      * @remarks
-     * You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.
+     * This API is applicable for obtaining permissions for: **database-permission**, **table-permission**, and **sensitive column-permission**.
      *
      * @param request - GetPermApplyOrderDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12076,10 +12841,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of a ticket that applies for permissions.
+     * Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.
      *
      * @remarks
-     * You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.
+     * This API is applicable for obtaining permissions for: **database-permission**, **table-permission**, and **sensitive column-permission**.
      *
      * @param request - GetPermApplyOrderDetailRequest
      *
@@ -12605,7 +13370,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the analysis result of a schema synchronization task.
+     * Retrieves the analysis results of a schema synchronization task.
      *
      * @param request - GetStructSyncJobAnalyzeResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12660,7 +13425,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the analysis result of a schema synchronization task.
+     * Retrieves the analysis results of a schema synchronization task.
      *
      * @param request - GetStructSyncJobAnalyzeResultRequest
      *
@@ -12800,10 +13565,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 查询表的字段知识列表，包含字段元信息、业务描述、安全信息等.
+     * Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.
      *
      * @remarks
-     * 查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息
+     * Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.
      *
      * @param request - GetTableColumnListRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12846,10 +13611,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 查询表的字段知识列表，包含字段元信息、业务描述、安全信息等.
+     * Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.
      *
      * @remarks
-     * 查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息
+     * Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.
      *
      * @param request - GetTableColumnListRequest
      *
@@ -12989,7 +13754,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.
+     * Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.
      *
      * @param request - GetTableDesignProjectInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13032,7 +13797,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.
+     * Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.
      *
      * @param request - GetTableDesignProjectInfoRequest
      *
@@ -13050,10 +13815,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 查询表的业务知识/使用说明（业务描述、摘要、关联资产）.
+     * Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.
      *
      * @remarks
-     * 查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明
+     * Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.
      *
      * @param request - GetTableInstructionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13096,10 +13861,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 查询表的业务知识/使用说明（业务描述、摘要、关联资产）.
+     * Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.
      *
      * @remarks
-     * 查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明
+     * Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.
      *
      * @param request - GetTableInstructionsRequest
      *
@@ -13117,10 +13882,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 查询表的资产知识详情，包含表元信息、业务描述、字段列表等.
+     * Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.
      *
      * @remarks
-     * 查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表
+     * Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.
      *
      * @param request - GetTableKnowledgeDetailsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13163,10 +13928,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 查询表的资产知识详情，包含表元信息、业务描述、字段列表等.
+     * Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.
      *
      * @remarks
-     * 查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表
+     * Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.
      *
      * @param request - GetTableKnowledgeDetailsRequest
      *
@@ -13184,10 +13949,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Gets metadata knowledge for a specified GUID.
+     * Retrieves metadata knowledge for a specified GUID.
      *
      * @remarks
-     * This API can be called only for database instances that are enabled for security hosting.
+     * You can call this API only for database instances that have security hosting enabled.
      *
      * @param request - GetTableKnowledgeInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13234,10 +13999,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Gets metadata knowledge for a specified GUID.
+     * Retrieves metadata knowledge for a specified GUID.
      *
      * @remarks
-     * This API can be called only for database instances that are enabled for security hosting.
+     * You can call this API only for database instances that have security hosting enabled.
      *
      * @param request - GetTableKnowledgeInfoRequest
      *
@@ -13564,7 +14329,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about a user.
+     * Retrieves the information of a specific user.
      *
      * @param request - GetUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13611,7 +14376,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about a user.
+     * Retrieves the information of a specific user.
      *
      * @param request - GetUserRequest
      *
@@ -13686,7 +14451,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Obtains the information of a file upload task.
+     * Retrieves the task information for an uploaded attachment.
      *
      * @param request - GetUserUploadFileJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13729,7 +14494,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Obtains the information of a file upload task.
+     * Retrieves the task information for an uploaded attachment.
      *
      * @param request - GetUserUploadFileJobRequest
      *
@@ -13747,7 +14512,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of a workspace.
+     * Retrieves the details of a workspace.
      *
      * @param request - GetWorkspaceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13786,7 +14551,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of a workspace.
+     * Retrieves the details of a workspace.
      *
      * @param request - GetWorkspaceRequest
      *
@@ -13804,10 +14569,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Grants permissions on resources to users by using a permission template.
+     * Grants the resource permissions in a permission template to users.
      *
      * @remarks
-     * You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+     * Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
      *
      * @param request - GrantTemplateAuthorityRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13862,10 +14627,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Grants permissions on resources to users by using a permission template.
+     * Grants the resource permissions in a permission template to users.
      *
      * @remarks
-     * You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+     * Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
      *
      * @param request - GrantTemplateAuthorityRequest
      *
@@ -14179,6 +14944,73 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
+     * Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+     *
+     * @remarks
+     * Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+     *
+     * @param request - ListAssetCategoriesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAssetCategoriesResponse
+     *
+     * @param ListAssetCategoriesRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return ListAssetCategoriesResponse
+     */
+    public function listAssetCategoriesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->parentCategoryId) {
+            @$query['ParentCategoryId'] = $request->parentCategoryId;
+        }
+
+        if (null !== $request->tid) {
+            @$query['Tid'] = $request->tid;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAssetCategories',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAssetCategoriesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+     *
+     * @remarks
+     * Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+     *
+     * @param request - ListAssetCategoriesRequest
+     *
+     * @returns ListAssetCategoriesResponse
+     *
+     * @param ListAssetCategoriesRequest $request
+     *
+     * @return ListAssetCategoriesResponse
+     */
+    public function listAssetCategories($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listAssetCategoriesWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the information about permission templates, including the template creator, template name, and total number of templates.
      *
      * @param request - ListAuthorityTemplateRequest
@@ -14333,7 +15165,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the instances on which the specified user has permissions.
+     * Queries the list of instances accessible to a specified user.
      *
      * @param request - ListAuthorizedInstancesForUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14396,7 +15228,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the instances on which the specified user has permissions.
+     * Queries the list of instances accessible to a specified user.
      *
      * @param request - ListAuthorizedInstancesForUserRequest
      *
@@ -14414,7 +15246,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of users that have permissions on the specified database.
+     * Queries the list of users who have permissions on a specified database.
      *
      * @param request - ListAuthorizedUsersForDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14473,7 +15305,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of users that have permissions on the specified database.
+     * Queries the list of users who have permissions on a specified database.
      *
      * @param request - ListAuthorizedUsersForDatabaseRequest
      *
@@ -14491,7 +15323,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of users that have permissions on the specified instance.
+     * Retrieves the list of users who have permissions on a specified instance.
      *
      * @param request - ListAuthorizedUsersForInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14546,7 +15378,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of users that have permissions on the specified instance.
+     * Retrieves the list of users who have permissions on a specified instance.
      *
      * @param request - ListAuthorizedUsersForInstanceRequest
      *
@@ -14561,6 +15393,85 @@ class Dmsenterprise extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listAuthorizedUsersForInstanceWithOptions($request, $runtime);
+    }
+
+    /**
+     * Lists the mounted table assets and the current directory mount path under a specified category.
+     *
+     * @remarks
+     * Lists the mounted table assets and the current directory mount path under a specified category.
+     *
+     * @param request - ListCategoryMountedTablesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListCategoryMountedTablesResponse
+     *
+     * @param ListCategoryMountedTablesRequest $request
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return ListCategoryMountedTablesResponse
+     */
+    public function listCategoryMountedTablesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->categoryId) {
+            @$query['CategoryId'] = $request->categoryId;
+        }
+
+        if (null !== $request->dbId) {
+            @$query['DbId'] = $request->dbId;
+        }
+
+        if (null !== $request->offset) {
+            @$query['Offset'] = $request->offset;
+        }
+
+        if (null !== $request->size) {
+            @$query['Size'] = $request->size;
+        }
+
+        if (null !== $request->tid) {
+            @$query['Tid'] = $request->tid;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListCategoryMountedTables',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListCategoryMountedTablesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the mounted table assets and the current directory mount path under a specified category.
+     *
+     * @remarks
+     * Lists the mounted table assets and the current directory mount path under a specified category.
+     *
+     * @param request - ListCategoryMountedTablesRequest
+     *
+     * @returns ListCategoryMountedTablesResponse
+     *
+     * @param ListCategoryMountedTablesRequest $request
+     *
+     * @return ListCategoryMountedTablesResponse
+     */
+    public function listCategoryMountedTables($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listCategoryMountedTablesWithOptions($request, $runtime);
     }
 
     /**
@@ -14830,7 +15741,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of an SQL task.
+     * Retrieves a list of SQL task details.
      *
      * @param request - ListDBTaskSQLJobDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -14881,7 +15792,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of an SQL task.
+     * Retrieves a list of SQL task details.
      *
      * @param request - ListDBTaskSQLJobDetailRequest
      *
@@ -14960,10 +15871,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the databases that are involved in the precheck of a data change ticket.
+     * Queries the list of databases in the precheck phase of a data change ticket.
      *
      * @remarks
-     * For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+     * For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
      *
      * @param request - ListDataCorrectPreCheckDBRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15014,10 +15925,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the databases that are involved in the precheck of a data change ticket.
+     * Queries the list of databases in the precheck phase of a data change ticket.
      *
      * @remarks
-     * For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+     * For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
      *
      * @param request - ListDataCorrectPreCheckDBRequest
      *
@@ -15035,10 +15946,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about SQL statements that are involved in the precheck of a data change ticket.
+     * Retrieves the list of SQL statements in the precheck phase of a data change ticket.
      *
      * @remarks
-     * For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+     * For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
      *
      * @param request - ListDataCorrectPreCheckSQLRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15093,10 +16004,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about SQL statements that are involved in the precheck of a data change ticket.
+     * Retrieves the list of SQL statements in the precheck phase of a data change ticket.
      *
      * @remarks
-     * For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+     * For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
      *
      * @param request - ListDataCorrectPreCheckSQLRequest
      *
@@ -15114,10 +16025,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the precheck information of SQL statements used for data import in a ticket.
+     * Retrieves the details of pre-check SQL statements for data import.
      *
      * @remarks
-     * You can call this operation only if the data is imported in security mode in your data import ticket.
+     * This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.
      *
      * @param request - ListDataImportSQLPreCheckDetailRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15176,10 +16087,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the precheck information of SQL statements used for data import in a ticket.
+     * Retrieves the details of pre-check SQL statements for data import.
      *
      * @remarks
-     * You can call this operation only if the data is imported in security mode in your data import ticket.
+     * This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.
      *
      * @param request - ListDataImportSQLPreCheckDetailRequest
      *
@@ -15197,10 +16108,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the types of SQL statements used for data import in a ticket.
+     * Retrieves the SQL types for data import.
      *
      * @remarks
-     * You can call this operation only if the data is imported in security mode in your data import ticket.
+     * This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.
      *
      * @param request - ListDataImportSQLTypeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15243,10 +16154,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the types of SQL statements used for data import in a ticket.
+     * Retrieves the SQL types for data import.
      *
      * @remarks
-     * You can call this operation only if the data is imported in security mode in your data import ticket.
+     * This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.
      *
      * @param request - ListDataImportSQLTypeRequest
      *
@@ -15333,7 +16244,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the list of databases in the data lake.
+     * Retrieves the list of databases in a data lake.
      *
      * @param request - ListDataLakeDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15396,7 +16307,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the list of databases in the data lake.
+     * Retrieves the list of databases in a data lake.
      *
      * @param request - ListDataLakeDatabaseRequest
      *
@@ -15414,7 +16325,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of functions in a data lake.
+     * Queries data lake functions.
      *
      * @param request - ListDataLakeFunctionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15481,7 +16392,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of functions in a data lake.
+     * Queries data lake functions.
      *
      * @param request - ListDataLakeFunctionRequest
      *
@@ -15584,7 +16495,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of partitions of a table in a data lake.
+     * Retrieves the list of partitions for a data lake table.
      *
      * @param tmpReq - ListDataLakePartitionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15663,7 +16574,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of partitions of a table in a data lake.
+     * Retrieves the list of partitions for a data lake table.
      *
      * @param request - ListDataLakePartitionRequest
      *
@@ -15681,7 +16592,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of partitions of a table in a data lake based on filter conditions.
+     * Retrieves a list of partitions for a data lake table based on filter conditions.
      *
      * @param request - ListDataLakePartitionByFilterRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15754,7 +16665,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of partitions of a table in a data lake based on filter conditions.
+     * Retrieves a list of partitions for a data lake table based on filter conditions.
      *
      * @param request - ListDataLakePartitionByFilterRequest
      *
@@ -15772,7 +16683,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of partition names of a table in a data lake.
+     * Retrieves a list of partition names for a data lake table.
      *
      * @param request - ListDataLakePartitionNameRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15839,7 +16750,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of partition names of a table in a data lake.
+     * Retrieves a list of partition names for a data lake table.
      *
      * @param request - ListDataLakePartitionNameRequest
      *
@@ -15857,7 +16768,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of tables in a data lake.
+     * Retrieves a list of data lake tables.
      *
      * @param request - ListDataLakeTableRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15928,7 +16839,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of tables in a data lake.
+     * Retrieves a list of data lake tables.
      *
      * @param request - ListDataLakeTableRequest
      *
@@ -16035,7 +16946,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries basic information about tables in the data lake.
+     * Retrieves the basic information of tables in a data lake.
      *
      * @param request - ListDataLakeTablebaseInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16102,7 +17013,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries basic information about tables in the data lake.
+     * Retrieves the basic information of tables in a data lake.
      *
      * @param request - ListDataLakeTablebaseInfoRequest
      *
@@ -16120,7 +17031,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the permissions of users on a database.
+     * Queries the details of user permissions for a specified database.
      *
      * @param request - ListDatabaseUserPermssionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16183,7 +17094,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the permissions of users on a database.
+     * Queries the details of user permissions for a specified database.
      *
      * @param request - ListDatabaseUserPermssionsRequest
      *
@@ -16201,7 +17112,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the databases in a database instance.
+     * Queries the details of the databases in an instance.
      *
      * @param request - ListDatabasesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16256,7 +17167,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the databases in a database instance.
+     * Queries the details of the databases in an instance.
      *
      * @param request - ListDatabasesRequest
      *
@@ -16562,7 +17473,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the indexes of a table.
+     * Retrieves the index information of a table.
+     *
+     * @remarks
+     * Only database instances in the Secure Collaboration control mode can call this API.
      *
      * @param request - ListIndexesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16609,7 +17523,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the indexes of a table.
+     * Retrieves the index information of a table.
+     *
+     * @remarks
+     * Only database instances in the Secure Collaboration control mode can call this API.
      *
      * @param request - ListIndexesRequest
      *
@@ -16708,7 +17625,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the permissions of a user on an instance.
+     * Queries the user permissions for an instance.
      *
      * @param request - ListInstanceUserPermissionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16763,7 +17680,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the permissions of a user on an instance.
+     * Queries the user permissions for an instance.
      *
      * @param request - ListInstanceUserPermissionsRequest
      *
@@ -16781,7 +17698,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about database instances.
+     * Retrieves a list of instances.
      *
      * @param request - ListInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16837,6 +17754,10 @@ class Dmsenterprise extends OpenApiClient
             @$query['SearchKey'] = $request->searchKey;
         }
 
+        if (null !== $request->sellTrust) {
+            @$query['SellTrust'] = $request->sellTrust;
+        }
+
         if (null !== $request->tid) {
             @$query['Tid'] = $request->tid;
         }
@@ -16860,7 +17781,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about database instances.
+     * Retrieves a list of instances.
      *
      * @param request - ListInstancesRequest
      *
@@ -16878,10 +17799,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 分页查询资产盘点任务历史列表.
+     * Performs a paging query on the historical list of asset inventory tasks.
      *
      * @remarks
-     * 对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选
+     * Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.
      *
      * @param request - ListInventoryJobsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16940,10 +17861,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 分页查询资产盘点任务历史列表.
+     * Performs a paging query on the historical list of asset inventory tasks.
      *
      * @remarks
-     * 对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选
+     * Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.
      *
      * @param request - ListInventoryJobsRequest
      *
@@ -16961,11 +17882,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).
+     * Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.
      *
      * @remarks
-     *   Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) operation can be called to add a workspace member.
-     * *   If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.
+     * - Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) to add you as a member of the target project workspace.
+     * - Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.
      *
      * @param request - ListLhTaskFlowAndScenarioRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17012,11 +17933,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).
+     * Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.
      *
      * @remarks
-     *   Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) operation can be called to add a workspace member.
-     * *   If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.
+     * - Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) to add you as a member of the target project workspace.
+     * - Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.
      *
      * @param request - ListLhTaskFlowAndScenarioRequest
      *
@@ -17306,7 +18227,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries tickets.
+     * Queries a list of tickets.
      *
      * @param request - ListOrdersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17381,7 +18302,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries tickets.
+     * Queries a list of tickets.
      *
      * @param request - ListOrdersRequest
      *
@@ -17667,7 +18588,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the audit logs of SQL statements that are executed in Data Management (DMS).
+     * Queries the list of audit logs for SQL operations performed in Data Management (DMS).
+     *
+     * @remarks
+     * To query the execution history of the SQL window, call the [GetSqlConsoleOperationLog](https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog) operation.
      *
      * @param request - ListSQLExecAuditLogRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -17738,7 +18662,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the audit logs of SQL statements that are executed in Data Management (DMS).
+     * Queries the list of audit logs for SQL operations performed in Data Management (DMS).
+     *
+     * @remarks
+     * To query the execution history of the SQL window, call the [GetSqlConsoleOperationLog](https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog) operation.
      *
      * @param request - ListSQLExecAuditLogRequest
      *
@@ -17756,7 +18683,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of the SQL statements that are involved in an SQL review ticket.
+     * Retrieves the SQL details of an SQL review ticket.
      *
      * @remarks
      * For more information about the SQL review feature, see [SQL review](https://help.aliyun.com/document_detail/60374.html).
@@ -17812,7 +18739,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of the SQL statements that are involved in an SQL review ticket.
+     * Retrieves the SQL details of an SQL review ticket.
      *
      * @remarks
      * For more information about the SQL review feature, see [SQL review](https://help.aliyun.com/document_detail/60374.html).
@@ -17973,6 +18900,9 @@ class Dmsenterprise extends OpenApiClient
     /**
      * Queries sensitive fields in a table of a database.
      *
+     * @remarks
+     * This API is deprecated and no longer maintained. We recommend that you call the [ListSensitiveColumnInfo](https://help.aliyun.com/document_detail/2539519.html) operation to obtain information about the desensitization algorithms of sensitive columns.
+     *
      * @param request - ListSensitiveColumnsRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -18043,6 +18973,9 @@ class Dmsenterprise extends OpenApiClient
 
     /**
      * Queries sensitive fields in a table of a database.
+     *
+     * @remarks
+     * This API is deprecated and no longer maintained. We recommend that you call the [ListSensitiveColumnInfo](https://help.aliyun.com/document_detail/2539519.html) operation to obtain information about the desensitization algorithms of sensitive columns.
      *
      * @param request - ListSensitiveColumnsRequest
      *
@@ -18340,7 +19273,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details about fields in a table.
+     * Retrieves table column information.
      *
      * @param request - ListTableColumnsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -18391,7 +19324,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details about fields in a table.
+     * Retrieves table column information.
      *
      * @param request - ListTableColumnsRequest
      *
@@ -18409,10 +19342,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the tables in a database.
+     * Lists the details of all tables in a database.
      *
      * @remarks
-     * You can call this operation only for database instances whose control mode is Security Collaboration.
+     * This API can only be used for database instances where the control mode is set to secure collaboration.
      *
      * @param request - ListTablesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -18475,10 +19408,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the tables in a database.
+     * Lists the details of all tables in a database.
      *
      * @remarks
-     * You can call this operation only for database instances whose control mode is Security Collaboration.
+     * This API can only be used for database instances where the control mode is set to secure collaboration.
      *
      * @param request - ListTablesRequest
      *
@@ -18565,7 +19498,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 查询绑定特定标签的资产列表.
+     * Retrieves the database and table information added to the data center of a DataAgent workspace.
      *
      * @param request - ListTagMetaAssetRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -18628,7 +19561,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 查询绑定特定标签的资产列表.
+     * Retrieves the database and table information added to the data center of a DataAgent workspace.
      *
      * @param request - ListTagMetaAssetRequest
      *
@@ -18993,7 +19926,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the time variables for a task flow.
+     * Lists the time variables for a task flow.
      *
      * @param request - ListTaskFlowTimeVariablesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19036,7 +19969,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the time variables for a task flow.
+     * Lists the time variables for a task flow.
      *
      * @param request - ListTaskFlowTimeVariablesRequest
      *
@@ -19198,7 +20131,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Obtains.
+     * Queries the list of resources owned by a user.
      *
      * @param request - ListUserOwnedResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19269,7 +20202,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Obtains.
+     * Queries the list of resources owned by a user.
      *
      * @param request - ListUserOwnedResourcesRequest
      *
@@ -19516,6 +20449,9 @@ class Dmsenterprise extends OpenApiClient
     /**
      * Queries approval nodes.
      *
+     * @remarks
+     * Only users with the system role of administrator or DBA can call this API.
+     *
      * @param request - ListWorkFlowNodesRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
@@ -19558,6 +20494,9 @@ class Dmsenterprise extends OpenApiClient
 
     /**
      * Queries approval nodes.
+     *
+     * @remarks
+     * Only users with the system role of administrator or DBA can call this API.
      *
      * @param request - ListWorkFlowNodesRequest
      *
@@ -19636,7 +20575,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 列出工作空间内的用户.
+     * Lists the users in a workspace.
+     *
+     * @remarks
+     * ## Before you begin
+     * * A VPC is created.
+     * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - ListWorkspaceUsersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19687,7 +20631,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 列出工作空间内的用户.
+     * Lists the users in a workspace.
+     *
+     * @remarks
+     * ## Before you begin
+     * * A VPC is created.
+     * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - ListWorkspaceUsersRequest
      *
@@ -19705,7 +20654,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of workspaces of the tenant.
+     * Retrieves a list of workspaces under a tenant.
      *
      * @param request - ListWorkspacesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19776,7 +20725,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries a list of workspaces of the tenant.
+     * Retrieves a list of workspaces under a tenant.
      *
      * @param request - ListWorkspacesRequest
      *
@@ -19794,7 +20743,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Sets the status of a task flow to "Successful".
+     * Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.
      *
      * @param request - MakeTaskFlowInstanceSuccessRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19841,7 +20790,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Sets the status of a task flow to "Successful".
+     * Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.
      *
      * @param request - MakeTaskFlowInstanceSuccessRequest
      *
@@ -19859,7 +20808,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Modifies the SQL script that is submitted by using a data change ticket.
+     * Modify the SQL script submitted in a data change ticket.
+     *
+     * @remarks
+     * This API can be invoked only for database instances whose control mode is Security Collaboration.
      *
      * @param request - ModifyDataCorrectExecSQLRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19910,7 +20862,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Modifies the SQL script that is submitted by using a data change ticket.
+     * Modify the SQL script submitted in a data change ticket.
+     *
+     * @remarks
+     * This API can be invoked only for database instances whose control mode is Security Collaboration.
      *
      * @param request - ModifyDataCorrectExecSQLRequest
      *
@@ -20017,7 +20972,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.
+     * Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.
      *
      * @param request - ModifyInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20172,7 +21127,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.
+     * Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.
      *
      * @param request - ModifyInstanceRequest
      *
@@ -20190,7 +21145,94 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Migrates a task flow to a specified business scenario.
+     * Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.
+     *
+     * @remarks
+     * Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.
+     *
+     * @param request - MountTableToCategoryRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns MountTableToCategoryResponse
+     *
+     * @param MountTableToCategoryRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return MountTableToCategoryResponse
+     */
+    public function mountTableToCategoryWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->categoryId) {
+            @$query['CategoryId'] = $request->categoryId;
+        }
+
+        if (null !== $request->categoryPath) {
+            @$query['CategoryPath'] = $request->categoryPath;
+        }
+
+        if (null !== $request->createMissingCategory) {
+            @$query['CreateMissingCategory'] = $request->createMissingCategory;
+        }
+
+        if (null !== $request->dbId) {
+            @$query['DbId'] = $request->dbId;
+        }
+
+        if (null !== $request->parentCategoryId) {
+            @$query['ParentCategoryId'] = $request->parentCategoryId;
+        }
+
+        if (null !== $request->tableName) {
+            @$query['TableName'] = $request->tableName;
+        }
+
+        if (null !== $request->tid) {
+            @$query['Tid'] = $request->tid;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'MountTableToCategory',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return MountTableToCategoryResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.
+     *
+     * @remarks
+     * Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.
+     *
+     * @param request - MountTableToCategoryRequest
+     *
+     * @returns MountTableToCategoryResponse
+     *
+     * @param MountTableToCategoryRequest $request
+     *
+     * @return MountTableToCategoryResponse
+     */
+    public function mountTableToCategory($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->mountTableToCategoryWithOptions($request, $runtime);
+    }
+
+    /**
+     * Moves a task flow to a specified business scenario.
      *
      * @param request - MoveTaskFlowToScenarioRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20237,7 +21279,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Migrates a task flow to a specified business scenario.
+     * Moves a task flow to a specified business scenario.
      *
      * @param request - MoveTaskFlowToScenarioRequest
      *
@@ -20466,7 +21508,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Terminates a SQL result set export task.
+     * Stops an SQL result set export task.
      *
      * @param request - PauseDataExportJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20513,7 +21555,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Terminates a SQL result set export task.
+     * Stops an SQL result set export task.
      *
      * @param request - PauseDataExportJobRequest
      *
@@ -20592,7 +21634,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Publishes and deploys a task flow.
+     * Publishes and deploys a specified task flow.
      *
      * @param request - PublishAndDeployTaskFlowRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20639,7 +21681,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Publishes and deploys a task flow.
+     * Publishes and deploys a specified task flow.
      *
      * @param request - PublishAndDeployTaskFlowRequest
      *
@@ -20657,7 +21699,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the download and parsing progress of data tracking logs.
+     * Queries the download progress of data tracking log parsing results.
      *
      * @param request - QueryDataTrackResultDownloadStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20704,7 +21746,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the download and parsing progress of data tracking logs.
+     * Queries the download progress of data tracking log parsing results.
      *
      * @param request - QueryDataTrackResultDownloadStatusRequest
      *
@@ -20787,7 +21829,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Reruns a task flow instance.
+     * Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.
      *
      * @param request - ReRunTaskFlowInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20838,7 +21880,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Reruns a task flow instance.
+     * Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.
      *
      * @param request - ReRunTaskFlowInstanceRequest
      *
@@ -20945,7 +21987,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Unsubscribes from a pay-as-you-go Data Management (DMS) resource.
+     * Unsubscribes from a purchased DMS pay-as-you-go service.
      *
      * @param request - RefundPayAsYouGoOrderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20992,7 +22034,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Unsubscribes from a pay-as-you-go Data Management (DMS) resource.
+     * Unsubscribes from a purchased DMS pay-as-you-go service.
      *
      * @param request - RefundPayAsYouGoOrderRequest
      *
@@ -21010,10 +22052,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Registers a database instance in Data Management (DMS).
+     * Registers a new database instance in DMS.
      *
      * @remarks
-     * Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to query your user role from the RoleIdList parameter that is returned.
+     * Before you begin:
+     * Your user role must be Administrator or DBA. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain the RoleIdList of the user role.
      *
      * @param request - RegisterInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21156,10 +22199,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Registers a database instance in Data Management (DMS).
+     * Registers a new database instance in DMS.
      *
      * @remarks
-     * Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to query your user role from the RoleIdList parameter that is returned.
+     * Before you begin:
+     * Your user role must be Administrator or DBA. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain the RoleIdList of the user role.
      *
      * @param request - RegisterInstanceRequest
      *
@@ -21394,7 +22438,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 工作空间添加用户.
+     * Removes a user from a workspace.
+     *
+     * @remarks
+     * ## Prerequisites
+     * - A VPC has been created.
+     * - Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - RemoveWorkspaceUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21437,7 +22486,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 工作空间添加用户.
+     * Removes a user from a workspace.
+     *
+     * @remarks
+     * ## Prerequisites
+     * - A VPC has been created.
+     * - Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - RemoveWorkspaceUserRequest
      *
@@ -21455,7 +22509,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Reruns a failed SQL task for data change.
+     * Retry a data change SQL job that has already failed to execute.
+     *
+     * @remarks
+     * This API can be invoked only for database instances whose control mode is Security Collaboration.
      *
      * @param request - RestartDataCorrectSQLJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21510,7 +22567,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Reruns a failed SQL task for data change.
+     * Retry a data change SQL job that has already failed to execute.
+     *
+     * @remarks
+     * This API can be invoked only for database instances whose control mode is Security Collaboration.
      *
      * @param request - RestartDataCorrectSQLJobRequest
      *
@@ -21528,7 +22588,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Restarts a SQL result set export task.
+     * Restarts an SQL result set export task.
      *
      * @param request - RestartDataExportJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21575,7 +22635,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Restarts a SQL result set export task.
+     * Restarts an SQL result set export task.
      *
      * @param request - RestartDataExportJobRequest
      *
@@ -21593,10 +22653,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Resumes a suspended task flow instance.
+     * Resumes a paused task flow instance.
      *
      * @remarks
-     * You can call this operation only for task flows that are suspended.
+     * This operation is applicable only to task flow instances that are paused.
      *
      * @param request - ResumeTaskFlowInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21647,10 +22707,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Resumes a suspended task flow instance.
+     * Resumes a paused task flow instance.
      *
      * @remarks
-     * You can call this operation only for task flows that are suspended.
+     * This operation is applicable only to task flow instances that are paused.
      *
      * @param request - ResumeTaskFlowInstanceRequest
      *
@@ -21668,7 +22728,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Reruns the precheck for a data change ticket.
+     * Re-execute the precheck step of a data change ticket.
+     *
+     * @remarks
+     * This API can be invoked only for database instances whose control mode is Security Collaboration.
      *
      * @param request - RetryDataCorrectPreCheckRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21715,7 +22778,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Reruns the precheck for a data change ticket.
+     * Re-execute the precheck step of a data change ticket.
+     *
+     * @remarks
+     * This API can be invoked only for database instances whose control mode is Security Collaboration.
      *
      * @param request - RetryDataCorrectPreCheckRequest
      *
@@ -21992,7 +23058,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of the databases.
+     * Queries the details of search databases.
      *
      * @param request - SearchDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22063,7 +23129,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Queries the details of the databases.
+     * Queries the details of search databases.
      *
      * @param request - SearchDatabaseRequest
      *
@@ -22081,10 +23147,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 分页查询盘点任务下的表资产列表.
+     * Queries the list of table assets under an inventory task by using paging.
      *
      * @remarks
-     * 对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序
+     * Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.
      *
      * @param request - SearchInventoryAssetRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22143,10 +23209,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 分页查询盘点任务下的表资产列表.
+     * Queries the list of table assets under an inventory task by using paging.
      *
      * @remarks
-     * 对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序
+     * Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.
      *
      * @param request - SearchInventoryAssetRequest
      *
@@ -22164,10 +23230,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选.
+     * Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.
      *
      * @remarks
-     * 分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选
+     * Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.
      *
      * @param request - SearchInventoryKnowledgeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22230,10 +23296,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选.
+     * Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.
      *
      * @remarks
-     * 分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选
+     * Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.
      *
      * @param request - SearchInventoryKnowledgeRequest
      *
@@ -22346,10 +23412,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）.
+     * Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.
      *
      * @remarks
-     * 分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果
+     * Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.
      *
      * @param request - SearchTableAssetKnowledgeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22408,10 +23474,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）.
+     * Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.
      *
      * @remarks
-     * 分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果
+     * Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.
      *
      * @param request - SearchTableAssetKnowledgeRequest
      *
@@ -22429,10 +23495,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 根据用户提供的问题，智能搜索获取表知识.
+     * Retrieves table knowledge through intelligent search based on user-provided questions.
      *
      * @remarks
-     * 根据用户提供的问题，智能搜索获取表知识
+     * Retrieves table knowledge through intelligent search based on user-provided questions.
      *
      * @param request - SearchTableKnowledgeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22479,10 +23545,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 根据用户提供的问题，智能搜索获取表知识.
+     * Retrieves table knowledge through intelligent search based on user-provided questions.
      *
      * @remarks
-     * 根据用户提供的问题，智能搜索获取表知识
+     * Retrieves table knowledge through intelligent search based on user-provided questions.
      *
      * @param request - SearchTableKnowledgeRequest
      *
@@ -22500,7 +23566,91 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 搜索工作空间内的角色.
+     * Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.
+     *
+     * @remarks
+     * Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.
+     *
+     * @param request - SearchTenantTableKnowledgeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SearchTenantTableKnowledgeResponse
+     *
+     * @param SearchTenantTableKnowledgeRequest $request
+     * @param RuntimeOptions                    $runtime
+     *
+     * @return SearchTenantTableKnowledgeResponse
+     */
+    public function searchTenantTableKnowledgeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dbId) {
+            @$query['DbId'] = $request->dbId;
+        }
+
+        if (null !== $request->limit) {
+            @$query['Limit'] = $request->limit;
+        }
+
+        if (null !== $request->model) {
+            @$query['Model'] = $request->model;
+        }
+
+        if (null !== $request->query) {
+            @$query['Query'] = $request->query;
+        }
+
+        if (null !== $request->sessionId) {
+            @$query['SessionId'] = $request->sessionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SearchTenantTableKnowledge',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SearchTenantTableKnowledgeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.
+     *
+     * @remarks
+     * Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.
+     *
+     * @param request - SearchTenantTableKnowledgeRequest
+     *
+     * @returns SearchTenantTableKnowledgeResponse
+     *
+     * @param SearchTenantTableKnowledgeRequest $request
+     *
+     * @return SearchTenantTableKnowledgeResponse
+     */
+    public function searchTenantTableKnowledge($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->searchTenantTableKnowledgeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries roles in a workspace.
+     *
+     * @remarks
+     * ## Before you begin
+     * * A VPC is created.
+     * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - SearchWorkspaceRolesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22557,7 +23707,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 搜索工作空间内的角色.
+     * Queries roles in a workspace.
+     *
+     * @remarks
+     * ## Before you begin
+     * * A VPC is created.
+     * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - SearchWorkspaceRolesRequest
      *
@@ -22575,7 +23730,74 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Configures the owner of an instance, a database, or a table.
+     * Sets the authentication information for an instance.
+     *
+     * @remarks
+     * Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.
+     *
+     * @param request - SetForecastAgentInstanceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SetForecastAgentInstanceResponse
+     *
+     * @param SetForecastAgentInstanceRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return SetForecastAgentInstanceResponse
+     */
+    public function setForecastAgentInstanceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->dataRegion) {
+            @$query['DataRegion'] = $request->dataRegion;
+        }
+
+        if (null !== $request->instanceUuid) {
+            @$query['InstanceUuid'] = $request->instanceUuid;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SetForecastAgentInstance',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SetForecastAgentInstanceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Sets the authentication information for an instance.
+     *
+     * @remarks
+     * Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.
+     *
+     * @param request - SetForecastAgentInstanceRequest
+     *
+     * @returns SetForecastAgentInstanceResponse
+     *
+     * @param SetForecastAgentInstanceRequest $request
+     *
+     * @return SetForecastAgentInstanceResponse
+     */
+    public function setForecastAgentInstance($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->setForecastAgentInstanceWithOptions($request, $runtime);
+    }
+
+    /**
+     * Sets the owner of an instance, database, or table.
      *
      * @param request - SetOwnersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22626,7 +23848,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Configures the owner of an instance, a database, or a table.
+     * Sets the owner of an instance, database, or table.
      *
      * @param request - SetOwnersRequest
      *
@@ -22644,7 +23866,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.
+     * Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.
      *
      * @param request - SetWorkflowExtraInfoRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22715,7 +23937,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.
+     * Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.
      *
      * @param request - SetWorkflowExtraInfoRequest
      *
@@ -22733,7 +23955,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.
+     * Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.
+     *
+     * @remarks
+     * Your system role must be DBA or administrator. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
      *
      * @param request - SimplyAddInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22796,7 +24021,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.
+     * Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.
+     *
+     * @remarks
+     * Your system role must be DBA or administrator. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
      *
      * @param request - SimplyAddInstanceRequest
      *
@@ -22814,7 +24042,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Skips the verification on the number of rows in the precheck for data change.
+     * Skip the row count validation in the data change precheck.
      *
      * @param request - SkipDataCorrectRowCheckRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22865,7 +24093,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Skips the verification on the number of rows in the precheck for data change.
+     * Skip the row count validation in the data change precheck.
      *
      * @param request - SkipDataCorrectRowCheckRequest
      *
@@ -22883,7 +24111,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Stops a task flow instance.
+     * Stops a running task flow instance.
      *
      * @param request - StopTaskFlowInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22930,7 +24158,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Stops a task flow instance.
+     * Stops a running task flow instance.
      *
      * @param request - StopTaskFlowInstanceRequest
      *
@@ -23013,7 +24241,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Submits a schema synchronization ticket for approval.
+     * Submits a schema synchronization ticket to the approval workflow.
      *
      * @param request - SubmitStructSyncOrderApprovalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23056,7 +24284,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Submits a schema synchronization ticket for approval.
+     * Submits a schema synchronization ticket to the approval workflow.
      *
      * @param request - SubmitStructSyncOrderApprovalRequest
      *
@@ -23139,7 +24367,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Suspends a task flow instance.
+     * Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.
      *
      * @param request - SuspendTaskFlowInstanceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23186,7 +24414,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Suspends a task flow instance.
+     * Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.
      *
      * @param request - SuspendTaskFlowInstanceRequest
      *
@@ -23205,6 +24433,9 @@ class Dmsenterprise extends OpenApiClient
 
     /**
      * Synchronizes the metadata of a database.
+     *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
      *
      * @param request - SyncDatabaseMetaRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23252,6 +24483,9 @@ class Dmsenterprise extends OpenApiClient
 
     /**
      * Synchronizes the metadata of a database.
+     *
+     * @remarks
+     * Only database instances in the Security Collaboration management mode can call this API.
      *
      * @param request - SyncDatabaseMetaRequest
      *
@@ -23340,13 +24574,195 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Tests the task flow of task orchestration.
+     * Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * An edge can be created only when the following conditions are met:
-     * 1.  The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.
-     * 2.  After the edge is created, the DAG does not contain loops.
+     * Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+     * The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+     * After the table is added, you can call [ListTagMetaAsset](https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset) to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.
+     *
+     * @param tmpReq - TagMetaAssetRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TagMetaAssetResponse
+     *
+     * @param TagMetaAssetRequest $tmpReq
+     * @param RuntimeOptions      $runtime
+     *
+     * @return TagMetaAssetResponse
+     */
+    public function tagMetaAssetWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new TagMetaAssetShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->metaItems) {
+            $request->metaItemsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->metaItems, 'MetaItems', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->createTagIfNotExists) {
+            @$query['CreateTagIfNotExists'] = $request->createTagIfNotExists;
+        }
+
+        if (null !== $request->metaItemsShrink) {
+            @$query['MetaItems'] = $request->metaItemsShrink;
+        }
+
+        if (null !== $request->metaType) {
+            @$query['MetaType'] = $request->metaType;
+        }
+
+        if (null !== $request->tagName) {
+            @$query['TagName'] = $request->tagName;
+        }
+
+        if (null !== $request->tagSpread) {
+            @$query['TagSpread'] = $request->tagSpread;
+        }
+
+        if (null !== $request->tid) {
+            @$query['Tid'] = $request->tid;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'TagMetaAsset',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TagMetaAssetResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.
+     *
+     * @remarks
+     * Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+     * The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+     * After the table is added, you can call [ListTagMetaAsset](https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset) to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.
+     *
+     * @param request - TagMetaAssetRequest
+     *
+     * @returns TagMetaAssetResponse
+     *
+     * @param TagMetaAssetRequest $request
+     *
+     * @return TagMetaAssetResponse
+     */
+    public function tagMetaAsset($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->tagMetaAssetWithOptions($request, $runtime);
+    }
+
+    /**
+     * Tests the connection to an instance.
+     *
+     * @param request - TestInstanceConnectionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TestInstanceConnectionResponse
+     *
+     * @param TestInstanceConnectionRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return TestInstanceConnectionResponse
+     */
+    public function testInstanceConnectionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->account) {
+            @$query['Account'] = $request->account;
+        }
+
+        if (null !== $request->dbType) {
+            @$query['DbType'] = $request->dbType;
+        }
+
+        if (null !== $request->host) {
+            @$query['Host'] = $request->host;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->instanceResourceId) {
+            @$query['InstanceResourceId'] = $request->instanceResourceId;
+        }
+
+        if (null !== $request->instanceSource) {
+            @$query['InstanceSource'] = $request->instanceSource;
+        }
+
+        if (null !== $request->password) {
+            @$query['Password'] = $request->password;
+        }
+
+        if (null !== $request->port) {
+            @$query['Port'] = $request->port;
+        }
+
+        if (null !== $request->region) {
+            @$query['Region'] = $request->region;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'TestInstanceConnection',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TestInstanceConnectionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Tests the connection to an instance.
+     *
+     * @param request - TestInstanceConnectionRequest
+     *
+     * @returns TestInstanceConnectionResponse
+     *
+     * @param TestInstanceConnectionRequest $request
+     *
+     * @return TestInstanceConnectionResponse
+     */
+    public function testInstanceConnection($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->testInstanceConnectionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs a dry run of a task flow in a task orchestration.
+     *
+     * @remarks
+     * ### Before you begin
+     * The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:
+     * 1. The specified edge endpoints exist in the task flow DAG specified by DagId.
+     * 2. After the directed edges are added, no cycles exist in the DAG.
      *
      * @param request - TryRunTaskFlowRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23385,13 +24801,13 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Tests the task flow of task orchestration.
+     * Performs a dry run of a task flow in a task orchestration.
      *
      * @remarks
-     * ### [](#)Usage notes
-     * An edge can be created only when the following conditions are met:
-     * 1.  The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.
-     * 2.  After the edge is created, the DAG does not contain loops.
+     * ### Before you begin
+     * The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:
+     * 1. The specified edge endpoints exist in the task flow DAG specified by DagId.
+     * 2. After the directed edges are added, no cycles exist in the DAG.
      *
      * @param request - TryRunTaskFlowRequest
      *
@@ -23409,7 +24825,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the name, description, or content of a policy.
+     * Updates the name, description, and content of a specified access policy.
      *
      * @param request - UpdateAbacPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23464,7 +24880,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the name, description, or content of a policy.
+     * Updates the name, description, and content of a specified access policy.
      *
      * @param request - UpdateAbacPolicyRequest
      *
@@ -23557,7 +24973,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the information about a database in a data lakehouse.
+     * Updates the information of a lakehouse database.
      *
      * @param tmpReq - UpdateDataLakeDatabaseRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23630,7 +25046,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the information about a database in a data lakehouse.
+     * Updates the information of a lakehouse database.
      *
      * @param request - UpdateDataLakeDatabaseRequest
      *
@@ -23648,7 +25064,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates a user-defined function in a data lakehouse.
+     * Updates a custom function in the data lakehouse.
      *
      * @param tmpReq - UpdateDataLakeFunctionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23719,7 +25135,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates a user-defined function in a data lakehouse.
+     * Updates a custom function in the data lakehouse.
      *
      * @param request - UpdateDataLakeFunctionRequest
      *
@@ -23737,7 +25153,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the partition information of a table in a data lakehouse.
+     * Updates the partition information of a lakehouse table.
      *
      * @param tmpReq - UpdateDataLakePartitionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23808,7 +25224,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the partition information of a table in a data lakehouse.
+     * Updates the partition information of a lakehouse table.
      *
      * @param request - UpdateDataLakePartitionRequest
      *
@@ -23826,7 +25242,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the information about a table in a data lakehouse.
+     * Updates the information of a lakehouse table.
      *
      * @param tmpReq - UpdateDataLakeTableRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -23897,7 +25313,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the information about a table in a data lakehouse.
+     * Updates the information of a lakehouse table.
      *
      * @param request - UpdateDataLakeTableRequest
      *
@@ -24157,10 +25573,113 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.
+     * Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.
      *
      * @remarks
-     * SLA rules take effect after task flows are deployed and published.
+     * Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+     * Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+     * Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+     * A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+     * Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.
+     *
+     * @param request - UpdateOnlineDDLParamsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateOnlineDDLParamsResponse
+     *
+     * @param UpdateOnlineDDLParamsRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return UpdateOnlineDDLParamsResponse
+     */
+    public function updateOnlineDDLParamsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->cleanStrategy) {
+            @$query['CleanStrategy'] = $request->cleanStrategy;
+        }
+
+        if (null !== $request->copyChunkMode) {
+            @$query['CopyChunkMode'] = $request->copyChunkMode;
+        }
+
+        if (null !== $request->copyChunkSize) {
+            @$query['CopyChunkSize'] = $request->copyChunkSize;
+        }
+
+        if (null !== $request->cutoverFailRetryTimes) {
+            @$query['CutoverFailRetryTimes'] = $request->cutoverFailRetryTimes;
+        }
+
+        if (null !== $request->cutoverLockTimeSeconds) {
+            @$query['CutoverLockTimeSeconds'] = $request->cutoverLockTimeSeconds;
+        }
+
+        if (null !== $request->cutoverWindowEndTime) {
+            @$query['CutoverWindowEndTime'] = $request->cutoverWindowEndTime;
+        }
+
+        if (null !== $request->cutoverWindowStartTime) {
+            @$query['CutoverWindowStartTime'] = $request->cutoverWindowStartTime;
+        }
+
+        if (null !== $request->jobDetailId) {
+            @$query['JobDetailId'] = $request->jobDetailId;
+        }
+
+        if (null !== $request->tid) {
+            @$query['Tid'] = $request->tid;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateOnlineDDLParams',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateOnlineDDLParamsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.
+     *
+     * @remarks
+     * Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+     * Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+     * Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+     * A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+     * Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.
+     *
+     * @param request - UpdateOnlineDDLParamsRequest
+     *
+     * @returns UpdateOnlineDDLParamsResponse
+     *
+     * @param UpdateOnlineDDLParamsRequest $request
+     *
+     * @return UpdateOnlineDDLParamsResponse
+     */
+    public function updateOnlineDDLParams($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateOnlineDDLParamsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the SLA timeout alert for a task flow.
+     *
+     * @remarks
+     * SLA rules take effect when the task flow is deployed and published.
      *
      * @param tmpReq - UpdateSLARulesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24213,10 +25732,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.
+     * Updates the SLA timeout alert for a task flow.
      *
      * @remarks
-     * SLA rules take effect after task flows are deployed and published.
+     * SLA rules take effect when the task flow is deployed and published.
      *
      * @param request - UpdateSLARulesRequest
      *
@@ -24234,7 +25753,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the name and description of the business scenario for a specified task flow.
+     * Calls the UpdateScenario operation to update the name and description of a task flow business scenario.
      *
      * @param request - UpdateScenarioRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24285,7 +25804,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the name and description of the business scenario for a specified task flow.
+     * Calls the UpdateScenario operation to update the name and description of a task flow business scenario.
      *
      * @param request - UpdateScenarioRequest
      *
@@ -24303,7 +25822,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Modifies the name and description of a specific security rule set.
+     * Modifies the name and description of a specified security rule set.
      *
      * @param request - UpdateStandardGroupRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24354,7 +25873,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Modifies the name and description of a specific security rule set.
+     * Modifies the name and description of a specified security rule set.
      *
      * @param request - UpdateStandardGroupRequest
      *
@@ -24372,10 +25891,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the advanced configuration of a task node.
+     * Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.
      *
      * @remarks
-     * You can call this operation to configure a failed task or rerun a task.
+     * You can also call this operation to configure failed nodes and rerun nodes.
      *
      * @param request - UpdateTaskConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24422,10 +25941,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the advanced configuration of a task node.
+     * Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.
      *
      * @remarks
-     * You can call this operation to configure a failed task or rerun a task.
+     * You can also call this operation to configure failed nodes and rerun nodes.
      *
      * @param request - UpdateTaskConfigRequest
      *
@@ -24443,10 +25962,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates tasks in a task flow.
+     * Updates a node in a task flow by calling the UpdateTaskContent operation.
      *
      * @remarks
-     * You can call this operation to modify node configurations.
+     * This operation can be used to update node content.
      *
      * @param request - UpdateTaskContentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24493,10 +26012,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates tasks in a task flow.
+     * Updates a node in a task flow by calling the UpdateTaskContent operation.
      *
      * @remarks
-     * You can call this operation to modify node configurations.
+     * This operation can be used to update node content.
      *
      * @param request - UpdateTaskContentRequest
      *
@@ -24514,10 +26033,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the node content in large SQL files.
+     * Updates the node content by accepting large SQL files.
      *
      * @remarks
-     * You can call this operation to modify node configurations.
+     * This API operation modifies the configuration content of a node.
      *
      * @param request - UpdateTaskContentV2Request
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24562,10 +26081,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the node content in large SQL files.
+     * Updates the node content by accepting large SQL files.
      *
      * @remarks
-     * You can call this operation to modify node configurations.
+     * This API operation modifies the configuration content of a node.
      *
      * @param request - UpdateTaskContentV2Request
      *
@@ -24583,7 +26102,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the constants for a specified task flow.
+     * Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.
      *
      * @param tmpReq - UpdateTaskFlowConstantsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24636,7 +26155,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the constants for a specified task flow.
+     * Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.
      *
      * @param request - UpdateTaskFlowConstantsRequest
      *
@@ -24654,7 +26173,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the IDs of the users that are involved in a task flow.
+     * Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.
      *
      * @param tmpReq - UpdateTaskFlowCooperatorsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24707,7 +26226,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the IDs of the users that are involved in a task flow.
+     * Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.
      *
      * @param request - UpdateTaskFlowCooperatorsRequest
      *
@@ -24725,14 +26244,14 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the start node and end node of multiple edges at a time for a task flow.
+     * Batch updates the start node and end node of specified edges in a specified task flow.
      *
      * @remarks
-     * ###
-     * The edges can be updated only when the following conditions are met:
-     * 1.  The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.
-     * 2.  The specified edge nodes exist in the DAG of the task flow specified by DagId.
-     * 3.  After the update, rings do not exist in the DAG.
+     * ### Before you begin
+     * The edges to be updated must meet the following requirements. Otherwise, the update fails:
+     * 1. The specified edge exists in the task flow DAG specified by DagId.
+     * 2. The specified edge endpoints exist in the task flow DAG specified by DagId.
+     * 3. No cycle exists in the DAG after the update.
      *
      * @param tmpReq - UpdateTaskFlowEdgesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24785,14 +26304,14 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the start node and end node of multiple edges at a time for a task flow.
+     * Batch updates the start node and end node of specified edges in a specified task flow.
      *
      * @remarks
-     * ###
-     * The edges can be updated only when the following conditions are met:
-     * 1.  The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.
-     * 2.  The specified edge nodes exist in the DAG of the task flow specified by DagId.
-     * 3.  After the update, rings do not exist in the DAG.
+     * ### Before you begin
+     * The edges to be updated must meet the following requirements. Otherwise, the update fails:
+     * 1. The specified edge exists in the task flow DAG specified by DagId.
+     * 2. The specified edge endpoints exist in the task flow DAG specified by DagId.
+     * 3. No cycle exists in the DAG after the update.
      *
      * @param request - UpdateTaskFlowEdgesRequest
      *
@@ -24810,7 +26329,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the name and description of a task flow.
+     * Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.
      *
      * @param request - UpdateTaskFlowNameAndDescRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24861,7 +26380,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the name and description of a task flow.
+     * Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.
      *
      * @param request - UpdateTaskFlowNameAndDescRequest
      *
@@ -24879,7 +26398,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the notification settings for a task flow.
+     * Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.
      *
      * @param request - UpdateTaskFlowNotificationRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -24934,7 +26453,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the notification settings for a task flow.
+     * Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.
      *
      * @param request - UpdateTaskFlowNotificationRequest
      *
@@ -24952,10 +26471,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Changes the owner of a task flow.
+     * Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.
      *
      * @remarks
-     * Note: The new owner of the task flow must belong to the same tenant as the previous owner.
+     * Transfer restriction: The new task flow owner must be under the same tenant.
      *
      * @param request - UpdateTaskFlowOwnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25002,10 +26521,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Changes the owner of a task flow.
+     * Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.
      *
      * @remarks
-     * Note: The new owner of the task flow must belong to the same tenant as the previous owner.
+     * Transfer restriction: The new task flow owner must be under the same tenant.
      *
      * @param request - UpdateTaskFlowOwnerRequest
      *
@@ -25023,10 +26542,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Fully updates the edges of a task flow.
+     * Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.
      *
      * @remarks
-     * You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.
+     * This is a full update operation. To make incremental changes, refer to [AddTaskFlowEdges](https://help.aliyun.com/document_detail/466023.html), [UpdateTaskFlowEdges](https://help.aliyun.com/document_detail/466026.html), and [DeleteTaskFlowEdgesByCondition](https://help.aliyun.com/document_detail/466021.html).
      *
      * @param tmpReq - UpdateTaskFlowRelationsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25079,10 +26598,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Fully updates the edges of a task flow.
+     * Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.
      *
      * @remarks
-     * You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.
+     * This is a full update operation. To make incremental changes, refer to [AddTaskFlowEdges](https://help.aliyun.com/document_detail/466023.html), [UpdateTaskFlowEdges](https://help.aliyun.com/document_detail/466026.html), and [DeleteTaskFlowEdgesByCondition](https://help.aliyun.com/document_detail/466021.html).
      *
      * @param request - UpdateTaskFlowRelationsRequest
      *
@@ -25100,11 +26619,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the scheduling properties for a task flow.
+     * Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.
      *
      * @remarks
-     * You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a **timed scheduling** task flow or an **event scheduling** task flow. When you configure a **timed scheduling** task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an **event scheduling** task flow, you can subscribe to task flows or task flow nodes.****\\
-     * After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.
+     * This operation updates the scheduling settings of a task flow in edit mode. You can configure **timed scheduling**, **periodic scheduling**, and **event scheduling**. **Timed scheduling** supports one-time or periodic scheduling. **Event scheduling** supports subscriptions to task flows and task flow nodes.
+     * After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.
      *
      * @param request - UpdateTaskFlowScheduleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25179,11 +26698,11 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the scheduling properties for a task flow.
+     * Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.
      *
      * @remarks
-     * You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a **timed scheduling** task flow or an **event scheduling** task flow. When you configure a **timed scheduling** task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an **event scheduling** task flow, you can subscribe to task flows or task flow nodes.****\\
-     * After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.
+     * This operation updates the scheduling settings of a task flow in edit mode. You can configure **timed scheduling**, **periodic scheduling**, and **event scheduling**. **Timed scheduling** supports one-time or periodic scheduling. **Event scheduling** supports subscriptions to task flows and task flow nodes.
+     * After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.
      *
      * @param request - UpdateTaskFlowScheduleRequest
      *
@@ -25201,7 +26720,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the time variables for a task flow.
+     * Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.
      *
      * @param request - UpdateTaskFlowTimeVariablesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25248,7 +26767,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the time variables for a task flow.
+     * Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.
      *
      * @param request - UpdateTaskFlowTimeVariablesRequest
      *
@@ -25266,7 +26785,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the name of a specified task.
+     * Updates the name of a node by calling the UpdateTaskName operation.
      *
      * @param request - UpdateTaskNameRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25313,7 +26832,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the name of a specified task.
+     * Updates the name of a node by calling the UpdateTaskName operation.
      *
      * @param request - UpdateTaskNameRequest
      *
@@ -25331,10 +26850,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the output variables for a task node.
+     * Calls the UpdateTaskOutput operation to update the output variables of a node.
      *
      * @remarks
-     * Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.
+     * Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.
      *
      * @param request - UpdateTaskOutputRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25381,10 +26900,10 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the output variables for a task node.
+     * Calls the UpdateTaskOutput operation to update the output variables of a node.
      *
      * @remarks
-     * Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.
+     * Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.
      *
      * @param request - UpdateTaskOutputRequest
      *
@@ -25402,7 +26921,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates time variables for a task.
+     * Updates the time variables of a node.
      *
      * @param request - UpdateTaskTimeVariablesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25449,7 +26968,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates time variables for a task.
+     * Updates the time variables of a node.
      *
      * @param request - UpdateTaskTimeVariablesRequest
      *
@@ -25552,7 +27071,145 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the information about a workspace.
+     * Updates the list of approval nodes.
+     *
+     * @param request - UpdateWorkFlowNodeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateWorkFlowNodeResponse
+     *
+     * @param UpdateWorkFlowNodeRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return UpdateWorkFlowNodeResponse
+     */
+    public function updateWorkFlowNodeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->comment) {
+            @$query['Comment'] = $request->comment;
+        }
+
+        if (null !== $request->nodeId) {
+            @$query['NodeId'] = $request->nodeId;
+        }
+
+        if (null !== $request->nodeName) {
+            @$query['NodeName'] = $request->nodeName;
+        }
+
+        if (null !== $request->userIdList) {
+            @$query['UserIdList'] = $request->userIdList;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateWorkFlowNode',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateWorkFlowNodeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the list of approval nodes.
+     *
+     * @param request - UpdateWorkFlowNodeRequest
+     *
+     * @returns UpdateWorkFlowNodeResponse
+     *
+     * @param UpdateWorkFlowNodeRequest $request
+     *
+     * @return UpdateWorkFlowNodeResponse
+     */
+    public function updateWorkFlowNode($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateWorkFlowNodeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates an approval template.
+     *
+     * @param request - UpdateWorkFlowTemplateRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateWorkFlowTemplateResponse
+     *
+     * @param UpdateWorkFlowTemplateRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return UpdateWorkFlowTemplateResponse
+     */
+    public function updateWorkFlowTemplateWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->comment) {
+            @$query['Comment'] = $request->comment;
+        }
+
+        if (null !== $request->nodeIdList) {
+            @$query['NodeIdList'] = $request->nodeIdList;
+        }
+
+        if (null !== $request->templateId) {
+            @$query['TemplateId'] = $request->templateId;
+        }
+
+        if (null !== $request->templateName) {
+            @$query['TemplateName'] = $request->templateName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateWorkFlowTemplate',
+            'version' => '2018-11-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateWorkFlowTemplateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates an approval template.
+     *
+     * @param request - UpdateWorkFlowTemplateRequest
+     *
+     * @returns UpdateWorkFlowTemplateResponse
+     *
+     * @param UpdateWorkFlowTemplateRequest $request
+     *
+     * @return UpdateWorkFlowTemplateResponse
+     */
+    public function updateWorkFlowTemplate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateWorkFlowTemplateWithOptions($request, $runtime);
+    }
+
+    /**
+     * Updates the information of a workspace.
      *
      * @param request - UpdateWorkspaceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25605,7 +27262,7 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * Updates the information about a workspace.
+     * Updates the information of a workspace.
      *
      * @param request - UpdateWorkspaceRequest
      *
@@ -25623,7 +27280,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 修改工作空间的用户权限等信息.
+     * Updates user permissions and other information for a workspace.
+     *
+     * @remarks
+     * ## Before you begin
+     * * A VPC is created.
+     * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - UpdateWorkspaceUserRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25670,7 +27332,12 @@ class Dmsenterprise extends OpenApiClient
     }
 
     /**
-     * 修改工作空间的用户权限等信息.
+     * Updates user permissions and other information for a workspace.
+     *
+     * @remarks
+     * ## Before you begin
+     * * A VPC is created.
+     * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
      *
      * @param request - UpdateWorkspaceUserRequest
      *

@@ -142,6 +142,11 @@ class instance extends Model
     public $useDsql;
 
     /**
+     * @var int
+     */
+    public $useSsl;
+
+    /**
      * @var string
      */
     public $vpcId;
@@ -172,6 +177,7 @@ class instance extends Model
         'standardGroup' => 'StandardGroup',
         'state' => 'State',
         'useDsql' => 'UseDsql',
+        'useSsl' => 'UseSsl',
         'vpcId' => 'VpcId',
     ];
 
@@ -296,6 +302,10 @@ class instance extends Model
             $res['UseDsql'] = $this->useDsql;
         }
 
+        if (null !== $this->useSsl) {
+            $res['UseSsl'] = $this->useSsl;
+        }
+
         if (null !== $this->vpcId) {
             $res['VpcId'] = $this->vpcId;
         }
@@ -413,6 +423,10 @@ class instance extends Model
 
         if (isset($map['UseDsql'])) {
             $model->useDsql = $map['UseDsql'];
+        }
+
+        if (isset($map['UseSsl'])) {
+            $model->useSsl = $map['UseSsl'];
         }
 
         if (isset($map['VpcId'])) {

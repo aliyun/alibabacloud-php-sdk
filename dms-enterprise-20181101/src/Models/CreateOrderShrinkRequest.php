@@ -19,6 +19,11 @@ class CreateOrderShrinkRequest extends Model
     public $comment;
 
     /**
+     * @var int
+     */
+    public $parentId;
+
+    /**
      * @var string
      */
     public $pluginParamShrink;
@@ -45,6 +50,7 @@ class CreateOrderShrinkRequest extends Model
     protected $_name = [
         'attachmentKey' => 'AttachmentKey',
         'comment' => 'Comment',
+        'parentId' => 'ParentId',
         'pluginParamShrink' => 'PluginParam',
         'pluginType' => 'PluginType',
         'realLoginUserUid' => 'RealLoginUserUid',
@@ -66,6 +72,10 @@ class CreateOrderShrinkRequest extends Model
 
         if (null !== $this->comment) {
             $res['Comment'] = $this->comment;
+        }
+
+        if (null !== $this->parentId) {
+            $res['ParentId'] = $this->parentId;
         }
 
         if (null !== $this->pluginParamShrink) {
@@ -105,6 +115,10 @@ class CreateOrderShrinkRequest extends Model
 
         if (isset($map['Comment'])) {
             $model->comment = $map['Comment'];
+        }
+
+        if (isset($map['ParentId'])) {
+            $model->parentId = $map['ParentId'];
         }
 
         if (isset($map['PluginParam'])) {
