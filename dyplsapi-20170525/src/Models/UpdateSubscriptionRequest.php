@@ -29,9 +29,19 @@ class UpdateSubscriptionRequest extends Model
     public $callRestrict;
 
     /**
+     * @var int
+     */
+    public $callTimeout;
+
+    /**
      * @var string
      */
     public $expiration;
+
+    /**
+     * @var string
+     */
+    public $extend;
 
     /**
      * @var string
@@ -107,7 +117,9 @@ class UpdateSubscriptionRequest extends Model
         'ASRStatus' => 'ASRStatus',
         'callDisplayType' => 'CallDisplayType',
         'callRestrict' => 'CallRestrict',
+        'callTimeout' => 'CallTimeout',
         'expiration' => 'Expiration',
+        'extend' => 'Extend',
         'groupId' => 'GroupId',
         'isRecordingEnabled' => 'IsRecordingEnabled',
         'operateType' => 'OperateType',
@@ -148,8 +160,16 @@ class UpdateSubscriptionRequest extends Model
             $res['CallRestrict'] = $this->callRestrict;
         }
 
+        if (null !== $this->callTimeout) {
+            $res['CallTimeout'] = $this->callTimeout;
+        }
+
         if (null !== $this->expiration) {
             $res['Expiration'] = $this->expiration;
+        }
+
+        if (null !== $this->extend) {
+            $res['Extend'] = $this->extend;
         }
 
         if (null !== $this->groupId) {
@@ -235,8 +255,16 @@ class UpdateSubscriptionRequest extends Model
             $model->callRestrict = $map['CallRestrict'];
         }
 
+        if (isset($map['CallTimeout'])) {
+            $model->callTimeout = $map['CallTimeout'];
+        }
+
         if (isset($map['Expiration'])) {
             $model->expiration = $map['Expiration'];
+        }
+
+        if (isset($map['Extend'])) {
+            $model->extend = $map['Extend'];
         }
 
         if (isset($map['GroupId'])) {
