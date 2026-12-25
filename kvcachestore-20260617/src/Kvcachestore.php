@@ -5,12 +5,22 @@
 namespace AlibabaCloud\SDK\Kvcachestore\V20260617;
 
 use AlibabaCloud\Dara\Models\RuntimeOptions;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\AddPoolEndpointServiceWhitelistUidsRequest;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\AddPoolEndpointServiceWhitelistUidsResponse;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\AttachKVCacheStoreRequest;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\AttachKVCacheStoreResponse;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\CreateEndpointRequest;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\CreateEndpointResponse;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\CreateKVCacheStoreRequest;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\CreateKVCacheStoreResponse;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\CreatePoolRequest;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\CreatePoolResponse;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\DeleteEndpointRequest;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\DeleteEndpointResponse;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\DeleteKVCacheStoreRequest;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\DeleteKVCacheStoreResponse;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\DeletePoolRequest;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\DeletePoolResponse;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\DescribeRegionsRequest;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\DescribeRegionsResponse;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\DescribeZonesRequest;
@@ -19,6 +29,10 @@ use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\DetachKVCacheStoreRequest;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\DetachKVCacheStoreResponse;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\GetKVCacheStoreRequest;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\GetKVCacheStoreResponse;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\GetObservabilityConfigRequest;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\GetObservabilityConfigResponse;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\GetPoolRequest;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\GetPoolResponse;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\ListKVCacheStoreAttachInfoRequest;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\ListKVCacheStoreAttachInfoResponse;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\ListKVCacheStoreAvailableHpnZonesRequest;
@@ -27,8 +41,12 @@ use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\ListKVCacheStoreAvailableVscs
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\ListKVCacheStoreAvailableVscsResponse;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\ListKVCacheStoresRequest;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\ListKVCacheStoresResponse;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\ListPoolsRequest;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\ListPoolsResponse;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\UpdateKVCacheStoreRequest;
 use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\UpdateKVCacheStoreResponse;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\UpdatePoolRequest;
+use AlibabaCloud\SDK\Kvcachestore\V20260617\Models\UpdatePoolResponse;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -70,6 +88,71 @@ class Kvcachestore extends OpenApiClient
         }
 
         return Utils::getEndpointRules($productId, $regionId, $endpointRule, $network, $suffix);
+    }
+
+    /**
+     * Adds user accounts to the endpoint whitelist of a pool.
+     *
+     * @param request - AddPoolEndpointServiceWhitelistUidsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AddPoolEndpointServiceWhitelistUidsResponse
+     *
+     * @param AddPoolEndpointServiceWhitelistUidsRequest $request
+     * @param RuntimeOptions                             $runtime
+     *
+     * @return AddPoolEndpointServiceWhitelistUidsResponse
+     */
+    public function addPoolEndpointServiceWhitelistUidsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->endpointServiceWhitelistUids) {
+            @$query['EndpointServiceWhitelistUids'] = $request->endpointServiceWhitelistUids;
+        }
+
+        if (null !== $request->poolId) {
+            @$query['PoolId'] = $request->poolId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'AddPoolEndpointServiceWhitelistUids',
+            'version' => '2026-06-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return AddPoolEndpointServiceWhitelistUidsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Adds user accounts to the endpoint whitelist of a pool.
+     *
+     * @param request - AddPoolEndpointServiceWhitelistUidsRequest
+     *
+     * @returns AddPoolEndpointServiceWhitelistUidsResponse
+     *
+     * @param AddPoolEndpointServiceWhitelistUidsRequest $request
+     *
+     * @return AddPoolEndpointServiceWhitelistUidsResponse
+     */
+    public function addPoolEndpointServiceWhitelistUids($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->addPoolEndpointServiceWhitelistUidsWithOptions($request, $runtime);
     }
 
     /**
@@ -151,6 +234,87 @@ class Kvcachestore extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->attachKVCacheStoreWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a G3 pool access point.
+     *
+     * @param request - CreateEndpointRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateEndpointResponse
+     *
+     * @param CreateEndpointRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return CreateEndpointResponse
+     */
+    public function createEndpointWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->arns) {
+            @$query['Arns'] = $request->arns;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->poolId) {
+            @$query['PoolId'] = $request->poolId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->securityGroupIds) {
+            @$query['SecurityGroupIds'] = $request->securityGroupIds;
+        }
+
+        if (null !== $request->vSwitchId) {
+            @$query['VSwitchId'] = $request->vSwitchId;
+        }
+
+        if (null !== $request->vpcId) {
+            @$query['VpcId'] = $request->vpcId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateEndpoint',
+            'version' => '2026-06-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateEndpointResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a G3 pool access point.
+     *
+     * @param request - CreateEndpointRequest
+     *
+     * @returns CreateEndpointResponse
+     *
+     * @param CreateEndpointRequest $request
+     *
+     * @return CreateEndpointResponse
+     */
+    public function createEndpoint($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createEndpointWithOptions($request, $runtime);
     }
 
     /**
@@ -257,6 +421,156 @@ class Kvcachestore extends OpenApiClient
     }
 
     /**
+     * Creates a G3 distributed cache pool.
+     *
+     * @param request - CreatePoolRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreatePoolResponse
+     *
+     * @param CreatePoolRequest $request
+     * @param RuntimeOptions    $runtime
+     *
+     * @return CreatePoolResponse
+     */
+    public function createPoolWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->endpointServiceWhitelistUids) {
+            @$query['EndpointServiceWhitelistUids'] = $request->endpointServiceWhitelistUids;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceGroupId) {
+            @$query['ResourceGroupId'] = $request->resourceGroupId;
+        }
+
+        if (null !== $request->tag) {
+            @$query['Tag'] = $request->tag;
+        }
+
+        if (null !== $request->zoneId) {
+            @$query['ZoneId'] = $request->zoneId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreatePool',
+            'version' => '2026-06-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreatePoolResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a G3 distributed cache pool.
+     *
+     * @param request - CreatePoolRequest
+     *
+     * @returns CreatePoolResponse
+     *
+     * @param CreatePoolRequest $request
+     *
+     * @return CreatePoolResponse
+     */
+    public function createPool($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createPoolWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes a G3 pool endpoint.
+     *
+     * @param request - DeleteEndpointRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteEndpointResponse
+     *
+     * @param DeleteEndpointRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return DeleteEndpointResponse
+     */
+    public function deleteEndpointWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->poolId) {
+            @$query['PoolId'] = $request->poolId;
+        }
+
+        if (null !== $request->privatelinkEndpointId) {
+            @$query['PrivatelinkEndpointId'] = $request->privatelinkEndpointId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteEndpoint',
+            'version' => '2026-06-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteEndpointResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a G3 pool endpoint.
+     *
+     * @param request - DeleteEndpointRequest
+     *
+     * @returns DeleteEndpointResponse
+     *
+     * @param DeleteEndpointRequest $request
+     *
+     * @return DeleteEndpointResponse
+     */
+    public function deleteEndpoint($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteEndpointWithOptions($request, $runtime);
+    }
+
+    /**
      * Deletes a KVCacheInstance instance.
      *
      * @remarks
@@ -327,6 +641,67 @@ class Kvcachestore extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteKVCacheStoreWithOptions($request, $runtime);
+    }
+
+    /**
+     * Delete G3 Pool.
+     *
+     * @param request - DeletePoolRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeletePoolResponse
+     *
+     * @param DeletePoolRequest $request
+     * @param RuntimeOptions    $runtime
+     *
+     * @return DeletePoolResponse
+     */
+    public function deletePoolWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->poolId) {
+            @$query['PoolId'] = $request->poolId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeletePool',
+            'version' => '2026-06-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeletePoolResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Delete G3 Pool.
+     *
+     * @param request - DeletePoolRequest
+     *
+     * @returns DeletePoolResponse
+     *
+     * @param DeletePoolRequest $request
+     *
+     * @return DeletePoolResponse
+     */
+    public function deletePool($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deletePoolWithOptions($request, $runtime);
     }
 
     /**
@@ -581,6 +956,128 @@ class Kvcachestore extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getKVCacheStoreWithOptions($request, $runtime);
+    }
+
+    /**
+     * 查询用户的可观测配置.
+     *
+     * @param request - GetObservabilityConfigRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetObservabilityConfigResponse
+     *
+     * @param GetObservabilityConfigRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return GetObservabilityConfigResponse
+     */
+    public function getObservabilityConfigWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetObservabilityConfig',
+            'version' => '2026-06-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetObservabilityConfigResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 查询用户的可观测配置.
+     *
+     * @param request - GetObservabilityConfigRequest
+     *
+     * @returns GetObservabilityConfigResponse
+     *
+     * @param GetObservabilityConfigRequest $request
+     *
+     * @return GetObservabilityConfigResponse
+     */
+    public function getObservabilityConfig($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getObservabilityConfigWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the details of a G3 pool.
+     *
+     * @param request - GetPoolRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetPoolResponse
+     *
+     * @param GetPoolRequest $request
+     * @param RuntimeOptions $runtime
+     *
+     * @return GetPoolResponse
+     */
+    public function getPoolWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->poolId) {
+            @$query['PoolId'] = $request->poolId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetPool',
+            'version' => '2026-06-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetPoolResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a G3 pool.
+     *
+     * @param request - GetPoolRequest
+     *
+     * @returns GetPoolResponse
+     *
+     * @param GetPoolRequest $request
+     *
+     * @return GetPoolResponse
+     */
+    public function getPool($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getPoolWithOptions($request, $runtime);
     }
 
     /**
@@ -916,6 +1413,87 @@ class Kvcachestore extends OpenApiClient
     }
 
     /**
+     * Queries the list of G3 pools.
+     *
+     * @param request - ListPoolsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListPoolsResponse
+     *
+     * @param ListPoolsRequest $request
+     * @param RuntimeOptions   $runtime
+     *
+     * @return ListPoolsResponse
+     */
+    public function listPoolsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        if (null !== $request->status) {
+            @$query['Status'] = $request->status;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListPools',
+            'version' => '2026-06-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListPoolsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the list of G3 pools.
+     *
+     * @param request - ListPoolsRequest
+     *
+     * @returns ListPoolsResponse
+     *
+     * @param ListPoolsRequest $request
+     *
+     * @return ListPoolsResponse
+     */
+    public function listPools($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listPoolsWithOptions($request, $runtime);
+    }
+
+    /**
      * Modifies the attributes of a KVCacheStore.
      *
      * @remarks
@@ -1002,5 +1580,74 @@ class Kvcachestore extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateKVCacheStoreWithOptions($request, $runtime);
+    }
+
+    /**
+     * Modifies the attributes of a G3 pool.
+     *
+     * @param request - UpdatePoolRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdatePoolResponse
+     *
+     * @param UpdatePoolRequest $request
+     * @param RuntimeOptions    $runtime
+     *
+     * @return UpdatePoolResponse
+     */
+    public function updatePoolWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->description) {
+            @$query['Description'] = $request->description;
+        }
+
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->poolId) {
+            @$query['PoolId'] = $request->poolId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdatePool',
+            'version' => '2026-06-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdatePoolResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the attributes of a G3 pool.
+     *
+     * @param request - UpdatePoolRequest
+     *
+     * @returns UpdatePoolResponse
+     *
+     * @param UpdatePoolRequest $request
+     *
+     * @return UpdatePoolResponse
+     */
+    public function updatePool($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updatePoolWithOptions($request, $runtime);
     }
 }
