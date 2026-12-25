@@ -3123,6 +3123,14 @@ class Eiam extends OpenApiClient
             @$query['InstanceId'] = $request->instanceId;
         }
 
+        if (null !== $request->roleMaxSessionDurationSeconds) {
+            @$query['RoleMaxSessionDurationSeconds'] = $request->roleMaxSessionDurationSeconds;
+        }
+
+        if (null !== $request->stsTokenDefaultDurationSeconds) {
+            @$query['StsTokenDefaultDurationSeconds'] = $request->stsTokenDefaultDurationSeconds;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -16639,7 +16647,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the information of one or more permission templates by using paging.
+     * Queries the information of one or more permission templates by using a paged query. This operation supports paging.
      *
      * @param request - ListCloudPermissionTemplatesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16714,7 +16722,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the information of one or more permission templates by using paging.
+     * Queries the information of one or more permission templates by using a paged query. This operation supports paging.
      *
      * @param request - ListCloudPermissionTemplatesRequest
      *
@@ -24734,6 +24742,14 @@ class Eiam extends OpenApiClient
 
         if (null !== $request->instanceId) {
             @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->roleMaxSessionDurationSeconds) {
+            @$query['RoleMaxSessionDurationSeconds'] = $request->roleMaxSessionDurationSeconds;
+        }
+
+        if (null !== $request->stsTokenDefaultDurationSeconds) {
+            @$query['StsTokenDefaultDurationSeconds'] = $request->stsTokenDefaultDurationSeconds;
         }
 
         $req = new OpenApiRequest([

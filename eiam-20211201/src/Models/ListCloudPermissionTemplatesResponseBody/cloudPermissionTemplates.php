@@ -102,9 +102,19 @@ class cloudPermissionTemplates extends Model
     public $permissionEntityType;
 
     /**
+     * @var int
+     */
+    public $roleMaxSessionDurationSeconds;
+
+    /**
      * @var string
      */
     public $status;
+
+    /**
+     * @var int
+     */
+    public $stsTokenDefaultDurationSeconds;
 
     /**
      * @var int
@@ -129,7 +139,9 @@ class cloudPermissionTemplates extends Model
         'permissionEntityExternalId' => 'PermissionEntityExternalId',
         'permissionEntityId' => 'PermissionEntityId',
         'permissionEntityType' => 'PermissionEntityType',
+        'roleMaxSessionDurationSeconds' => 'RoleMaxSessionDurationSeconds',
         'status' => 'Status',
+        'stsTokenDefaultDurationSeconds' => 'StsTokenDefaultDurationSeconds',
         'updateTime' => 'UpdateTime',
     ];
 
@@ -222,8 +234,16 @@ class cloudPermissionTemplates extends Model
             $res['PermissionEntityType'] = $this->permissionEntityType;
         }
 
+        if (null !== $this->roleMaxSessionDurationSeconds) {
+            $res['RoleMaxSessionDurationSeconds'] = $this->roleMaxSessionDurationSeconds;
+        }
+
         if (null !== $this->status) {
             $res['Status'] = $this->status;
+        }
+
+        if (null !== $this->stsTokenDefaultDurationSeconds) {
+            $res['StsTokenDefaultDurationSeconds'] = $this->stsTokenDefaultDurationSeconds;
         }
 
         if (null !== $this->updateTime) {
@@ -313,8 +333,16 @@ class cloudPermissionTemplates extends Model
             $model->permissionEntityType = $map['PermissionEntityType'];
         }
 
+        if (isset($map['RoleMaxSessionDurationSeconds'])) {
+            $model->roleMaxSessionDurationSeconds = $map['RoleMaxSessionDurationSeconds'];
+        }
+
         if (isset($map['Status'])) {
             $model->status = $map['Status'];
+        }
+
+        if (isset($map['StsTokenDefaultDurationSeconds'])) {
+            $model->stsTokenDefaultDurationSeconds = $map['StsTokenDefaultDurationSeconds'];
         }
 
         if (isset($map['UpdateTime'])) {

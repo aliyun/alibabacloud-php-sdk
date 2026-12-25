@@ -59,6 +59,16 @@ class UpdateCloudPermissionTemplateRequest extends Model
      * @var string
      */
     public $instanceId;
+
+    /**
+     * @var int
+     */
+    public $roleMaxSessionDurationSeconds;
+
+    /**
+     * @var int
+     */
+    public $stsTokenDefaultDurationSeconds;
     protected $_name = [
         'allowRequest' => 'AllowRequest',
         'applicableScope' => 'ApplicableScope',
@@ -70,6 +80,8 @@ class UpdateCloudPermissionTemplateRequest extends Model
         'cloudPermissionTemplateName' => 'CloudPermissionTemplateName',
         'description' => 'Description',
         'instanceId' => 'InstanceId',
+        'roleMaxSessionDurationSeconds' => 'RoleMaxSessionDurationSeconds',
+        'stsTokenDefaultDurationSeconds' => 'StsTokenDefaultDurationSeconds',
     ];
 
     public function validate()
@@ -133,6 +145,14 @@ class UpdateCloudPermissionTemplateRequest extends Model
             $res['InstanceId'] = $this->instanceId;
         }
 
+        if (null !== $this->roleMaxSessionDurationSeconds) {
+            $res['RoleMaxSessionDurationSeconds'] = $this->roleMaxSessionDurationSeconds;
+        }
+
+        if (null !== $this->stsTokenDefaultDurationSeconds) {
+            $res['StsTokenDefaultDurationSeconds'] = $this->stsTokenDefaultDurationSeconds;
+        }
+
         return $res;
     }
 
@@ -189,6 +209,14 @@ class UpdateCloudPermissionTemplateRequest extends Model
 
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
+        }
+
+        if (isset($map['RoleMaxSessionDurationSeconds'])) {
+            $model->roleMaxSessionDurationSeconds = $map['RoleMaxSessionDurationSeconds'];
+        }
+
+        if (isset($map['StsTokenDefaultDurationSeconds'])) {
+            $model->stsTokenDefaultDurationSeconds = $map['StsTokenDefaultDurationSeconds'];
         }
 
         return $model;
