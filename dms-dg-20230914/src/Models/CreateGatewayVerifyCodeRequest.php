@@ -4,15 +4,11 @@
 
 namespace AlibabaCloud\SDK\Dmsdg\V20230914\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class CreateGatewayVerifyCodeRequest extends Model
 {
     /**
-     * @description This parameter is required.
-     *
-     * @example dg-8e0j08630s08****
-     *
      * @var string
      */
     public $gatewayId;
@@ -22,9 +18,10 @@ class CreateGatewayVerifyCodeRequest extends Model
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->gatewayId) {
@@ -34,11 +31,11 @@ class CreateGatewayVerifyCodeRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return CreateGatewayVerifyCodeRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();

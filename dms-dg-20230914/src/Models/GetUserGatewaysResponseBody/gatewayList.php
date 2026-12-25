@@ -4,8 +4,8 @@
 
 namespace AlibabaCloud\SDK\Dmsdg\V20230914\Models\GetUserGatewaysResponseBody;
 
+use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Dmsdg\V20230914\Models\GetUserGatewaysResponseBody\gatewayList\gateway;
-use AlibabaCloud\Tea\Model;
 
 class gatewayList extends Model
 {
@@ -19,17 +19,22 @@ class gatewayList extends Model
 
     public function validate()
     {
+        if (\is_array($this->gateway)) {
+            Model::validateArray($this->gateway);
+        }
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->gateway) {
-            $res['Gateway'] = [];
-            if (null !== $this->gateway && \is_array($this->gateway)) {
-                $n = 0;
-                foreach ($this->gateway as $item) {
-                    $res['Gateway'][$n++] = null !== $item ? $item->toMap() : $item;
+            if (\is_array($this->gateway)) {
+                $res['Gateway'] = [];
+                $n1 = 0;
+                foreach ($this->gateway as $item1) {
+                    $res['Gateway'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
                 }
             }
         }
@@ -37,20 +42,21 @@ class gatewayList extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return gatewayList
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['Gateway'])) {
             if (!empty($map['Gateway'])) {
                 $model->gateway = [];
-                $n              = 0;
-                foreach ($map['Gateway'] as $item) {
-                    $model->gateway[$n++] = null !== $item ? gateway::fromMap($item) : $item;
+                $n1 = 0;
+                foreach ($map['Gateway'] as $item1) {
+                    $model->gateway[$n1] = gateway::fromMap($item1);
+                    ++$n1;
                 }
             }
         }

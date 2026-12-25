@@ -4,40 +4,36 @@
 
 namespace AlibabaCloud\SDK\Dmsdg\V20230914\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class AddDatabaseListRequest extends Model
 {
     /**
-     * @example ETnLKlblzczshOTUbOCzxxxx
-     *
      * @var string
      */
     public $clientToken;
 
     /**
-     * @description This parameter is required.
-     *
-     * @example [{"host":"127.0.0.1","port":"3306","gatewayId":"dg-xsdasdasdas****"}]
-     *
      * @var string
      */
     public $databaseString;
     protected $_name = [
-        'clientToken'    => 'ClientToken',
+        'clientToken' => 'ClientToken',
         'databaseString' => 'DatabaseString',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->clientToken) {
             $res['ClientToken'] = $this->clientToken;
         }
+
         if (null !== $this->databaseString) {
             $res['DatabaseString'] = $this->databaseString;
         }
@@ -45,17 +41,18 @@ class AddDatabaseListRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return AddDatabaseListRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['ClientToken'])) {
             $model->clientToken = $map['ClientToken'];
         }
+
         if (isset($map['DatabaseString'])) {
             $model->databaseString = $map['DatabaseString'];
         }

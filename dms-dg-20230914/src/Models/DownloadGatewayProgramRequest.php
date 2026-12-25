@@ -4,38 +4,36 @@
 
 namespace AlibabaCloud\SDK\Dmsdg\V20230914\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class DownloadGatewayProgramRequest extends Model
 {
     /**
-     * @example 3.0
-     *
      * @var string
      */
     public $dgVersion;
 
     /**
-     * @example LINUX
-     *
      * @var string
      */
     public $userOS;
     protected $_name = [
         'dgVersion' => 'DgVersion',
-        'userOS'    => 'UserOS',
+        'userOS' => 'UserOS',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->dgVersion) {
             $res['DgVersion'] = $this->dgVersion;
         }
+
         if (null !== $this->userOS) {
             $res['UserOS'] = $this->userOS;
         }
@@ -43,17 +41,18 @@ class DownloadGatewayProgramRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return DownloadGatewayProgramRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['DgVersion'])) {
             $model->dgVersion = $map['DgVersion'];
         }
+
         if (isset($map['UserOS'])) {
             $model->userOS = $map['UserOS'];
         }

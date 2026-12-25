@@ -4,15 +4,11 @@
 
 namespace AlibabaCloud\SDK\Dmsdg\V20230914\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class DeleteGatewayRequest extends Model
 {
     /**
-     * @description This parameter is required.
-     *
-     * @example dg-nmz841r7b681****
-     *
      * @var string
      */
     public $gatewayId;
@@ -22,9 +18,10 @@ class DeleteGatewayRequest extends Model
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->gatewayId) {
@@ -34,11 +31,11 @@ class DeleteGatewayRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return DeleteGatewayRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();

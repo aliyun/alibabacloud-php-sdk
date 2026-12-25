@@ -4,7 +4,7 @@
 
 namespace AlibabaCloud\SDK\Dmsdg\V20230914\Models;
 
-use AlibabaCloud\Tea\Model;
+use AlibabaCloud\Dara\Model;
 
 class CreateGatewayRequest extends Model
 {
@@ -14,37 +14,36 @@ class CreateGatewayRequest extends Model
     public $gatewayDesc;
 
     /**
-     * @description This parameter is required.
-     *
      * @var string
      */
     public $gatewayName;
 
     /**
-     * @example cn-hangzhou
-     *
      * @var string
      */
     public $regionId;
     protected $_name = [
         'gatewayDesc' => 'GatewayDesc',
         'gatewayName' => 'GatewayName',
-        'regionId'    => 'RegionId',
+        'regionId' => 'RegionId',
     ];
 
     public function validate()
     {
+        parent::validate();
     }
 
-    public function toMap()
+    public function toArray($noStream = false)
     {
         $res = [];
         if (null !== $this->gatewayDesc) {
             $res['GatewayDesc'] = $this->gatewayDesc;
         }
+
         if (null !== $this->gatewayName) {
             $res['GatewayName'] = $this->gatewayName;
         }
+
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
         }
@@ -52,20 +51,22 @@ class CreateGatewayRequest extends Model
         return $res;
     }
 
-    /**
-     * @param array $map
-     *
-     * @return CreateGatewayRequest
-     */
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
     public static function fromMap($map = [])
     {
         $model = new self();
         if (isset($map['GatewayDesc'])) {
             $model->gatewayDesc = $map['GatewayDesc'];
         }
+
         if (isset($map['GatewayName'])) {
             $model->gatewayName = $map['GatewayName'];
         }
+
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
         }

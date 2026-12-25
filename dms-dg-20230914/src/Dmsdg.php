@@ -4,8 +4,7 @@
 
 namespace AlibabaCloud\SDK\Dmsdg\V20230914;
 
-use AlibabaCloud\Endpoint\Endpoint;
-use AlibabaCloud\OpenApiUtil\OpenApiUtilClient;
+use AlibabaCloud\Dara\Models\RuntimeOptions;
 use AlibabaCloud\SDK\Dmsdg\V20230914\Models\AddDatabaseListRequest;
 use AlibabaCloud\SDK\Dmsdg\V20230914\Models\AddDatabaseListResponse;
 use AlibabaCloud\SDK\Dmsdg\V20230914\Models\AddDatabaseRequest;
@@ -45,18 +44,21 @@ use AlibabaCloud\SDK\Dmsdg\V20230914\Models\RetryDatabaseRequest;
 use AlibabaCloud\SDK\Dmsdg\V20230914\Models\RetryDatabaseResponse;
 use AlibabaCloud\SDK\Dmsdg\V20230914\Models\StopGatewayRequest;
 use AlibabaCloud\SDK\Dmsdg\V20230914\Models\StopGatewayResponse;
-use AlibabaCloud\Tea\Utils\Utils;
-use AlibabaCloud\Tea\Utils\Utils\RuntimeOptions;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
+use Darabonba\OpenApi\Utils;
 
 class Dmsdg extends OpenApiClient
 {
     public function __construct($config)
     {
         parent::__construct($config);
-        $this->_endpointRule = '';
+        $this->_productId = 'dms-dg';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
+        $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('dms-dg', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
     }
@@ -74,78 +76,102 @@ class Dmsdg extends OpenApiClient
      */
     public function getEndpoint($productId, $regionId, $endpointRule, $network, $suffix, $endpointMap, $endpoint)
     {
-        if (!Utils::empty_($endpoint)) {
+        if (null !== $endpoint) {
             return $endpoint;
         }
-        if (!Utils::isUnset($endpointMap) && !Utils::empty_(@$endpointMap[$regionId])) {
+
+        if (null !== $endpointMap && null !== @$endpointMap[$regionId]) {
             return @$endpointMap[$regionId];
         }
 
-        return Endpoint::getEndpointRules($productId, $regionId, $endpointRule, $network, $suffix);
+        return Utils::getEndpointRules($productId, $regionId, $endpointRule, $network, $suffix);
     }
 
     /**
-     * @param AddDatabaseRequest $request AddDatabaseRequest
-     * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
+     * Connects databases from other cloud providers or on-premises environments to Alibaba Cloud.
      *
-     * @return AddDatabaseResponse AddDatabaseResponse
+     * @param request - AddDatabaseRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AddDatabaseResponse
+     *
+     * @param AddDatabaseRequest $request
+     * @param RuntimeOptions     $runtime
+     *
+     * @return AddDatabaseResponse
      */
     public function addDatabaseWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->clientToken)) {
-            $body['ClientToken'] = $request->clientToken;
+        if (null !== $request->clientToken) {
+            @$body['ClientToken'] = $request->clientToken;
         }
-        if (!Utils::isUnset($request->dbDescription)) {
-            $body['DbDescription'] = $request->dbDescription;
+
+        if (null !== $request->dbDescription) {
+            @$body['DbDescription'] = $request->dbDescription;
         }
-        if (!Utils::isUnset($request->dbName)) {
-            $body['DbName'] = $request->dbName;
+
+        if (null !== $request->dbName) {
+            @$body['DbName'] = $request->dbName;
         }
-        if (!Utils::isUnset($request->dbPassword)) {
-            $body['DbPassword'] = $request->dbPassword;
+
+        if (null !== $request->dbPassword) {
+            @$body['DbPassword'] = $request->dbPassword;
         }
-        if (!Utils::isUnset($request->dbType)) {
-            $body['DbType'] = $request->dbType;
+
+        if (null !== $request->dbType) {
+            @$body['DbType'] = $request->dbType;
         }
-        if (!Utils::isUnset($request->dbUserName)) {
-            $body['DbUserName'] = $request->dbUserName;
+
+        if (null !== $request->dbUserName) {
+            @$body['DbUserName'] = $request->dbUserName;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->host)) {
-            $body['Host'] = $request->host;
+
+        if (null !== $request->host) {
+            @$body['Host'] = $request->host;
         }
-        if (!Utils::isUnset($request->port)) {
-            $body['Port'] = $request->port;
+
+        if (null !== $request->port) {
+            @$body['Port'] = $request->port;
         }
-        if (!Utils::isUnset($request->regionId)) {
-            $body['RegionId'] = $request->regionId;
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'AddDatabase',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'AddDatabase',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return AddDatabaseResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param AddDatabaseRequest $request AddDatabaseRequest
+     * Connects databases from other cloud providers or on-premises environments to Alibaba Cloud.
      *
-     * @return AddDatabaseResponse AddDatabaseResponse
+     * @param request - AddDatabaseRequest
+     *
+     * @returns AddDatabaseResponse
+     *
+     * @param AddDatabaseRequest $request
+     *
+     * @return AddDatabaseResponse
      */
     public function addDatabase($request)
     {
@@ -155,43 +181,58 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param AddDatabaseListRequest $request AddDatabaseListRequest
-     * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
+     * Adds multiple databases to a database gateway.
      *
-     * @return AddDatabaseListResponse AddDatabaseListResponse
+     * @param request - AddDatabaseListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns AddDatabaseListResponse
+     *
+     * @param AddDatabaseListRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return AddDatabaseListResponse
      */
     public function addDatabaseListWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->clientToken)) {
-            $body['ClientToken'] = $request->clientToken;
+        if (null !== $request->clientToken) {
+            @$body['ClientToken'] = $request->clientToken;
         }
-        if (!Utils::isUnset($request->databaseString)) {
-            $body['DatabaseString'] = $request->databaseString;
+
+        if (null !== $request->databaseString) {
+            @$body['DatabaseString'] = $request->databaseString;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'AddDatabaseList',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'AddDatabaseList',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return AddDatabaseListResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param AddDatabaseListRequest $request AddDatabaseListRequest
+     * Adds multiple databases to a database gateway.
      *
-     * @return AddDatabaseListResponse AddDatabaseListResponse
+     * @param request - AddDatabaseListRequest
+     *
+     * @returns AddDatabaseListResponse
+     *
+     * @param AddDatabaseListRequest $request
+     *
+     * @return AddDatabaseListResponse
      */
     public function addDatabaseList($request)
     {
@@ -201,30 +242,40 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param RuntimeOptions $runtime runtime options for this request RuntimeOptions
+     * Checks whether the current user has activated Database Gateway.
      *
-     * @return CheckDGEnabledResponse CheckDGEnabledResponse
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CheckDGEnabledResponse
+     *
+     * @param RuntimeOptions $runtime
+     *
+     * @return CheckDGEnabledResponse
      */
     public function checkDGEnabledWithOptions($runtime)
     {
-        $req    = new OpenApiRequest([]);
+        $req = new OpenApiRequest([]);
         $params = new Params([
-            'action'      => 'CheckDGEnabled',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'CheckDGEnabled',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return CheckDGEnabledResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @return CheckDGEnabledResponse CheckDGEnabledResponse
+     * Checks whether the current user has activated Database Gateway.
+     *
+     * @returns CheckDGEnabledResponse
+     *
+     * @return CheckDGEnabledResponse
      */
     public function checkDGEnabled()
     {
@@ -234,58 +285,78 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param ConnectDatabaseRequest $request ConnectDatabaseRequest
-     * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
+     * Tests database connectivity.
      *
-     * @return ConnectDatabaseResponse ConnectDatabaseResponse
+     * @param request - ConnectDatabaseRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ConnectDatabaseResponse
+     *
+     * @param ConnectDatabaseRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return ConnectDatabaseResponse
      */
     public function connectDatabaseWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->dbName)) {
-            $body['DbName'] = $request->dbName;
+        if (null !== $request->dbName) {
+            @$body['DbName'] = $request->dbName;
         }
-        if (!Utils::isUnset($request->dbPassword)) {
-            $body['DbPassword'] = $request->dbPassword;
+
+        if (null !== $request->dbPassword) {
+            @$body['DbPassword'] = $request->dbPassword;
         }
-        if (!Utils::isUnset($request->dbType)) {
-            $body['DbType'] = $request->dbType;
+
+        if (null !== $request->dbType) {
+            @$body['DbType'] = $request->dbType;
         }
-        if (!Utils::isUnset($request->dbUserName)) {
-            $body['DbUserName'] = $request->dbUserName;
+
+        if (null !== $request->dbUserName) {
+            @$body['DbUserName'] = $request->dbUserName;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->host)) {
-            $body['Host'] = $request->host;
+
+        if (null !== $request->host) {
+            @$body['Host'] = $request->host;
         }
-        if (!Utils::isUnset($request->port)) {
-            $body['Port'] = $request->port;
+
+        if (null !== $request->port) {
+            @$body['Port'] = $request->port;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'ConnectDatabase',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ConnectDatabase',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ConnectDatabaseResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param ConnectDatabaseRequest $request ConnectDatabaseRequest
+     * Tests database connectivity.
      *
-     * @return ConnectDatabaseResponse ConnectDatabaseResponse
+     * @param request - ConnectDatabaseRequest
+     *
+     * @returns ConnectDatabaseResponse
+     *
+     * @param ConnectDatabaseRequest $request
+     *
+     * @return ConnectDatabaseResponse
      */
     public function connectDatabase($request)
     {
@@ -295,50 +366,62 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @summary 创建网关
-     *  *
-     * @param CreateGatewayRequest $request CreateGatewayRequest
-     * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
+     * Creates a database gateway.
      *
-     * @return CreateGatewayResponse CreateGatewayResponse
+     * @param request - CreateGatewayRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateGatewayResponse
+     *
+     * @param CreateGatewayRequest $request
+     * @param RuntimeOptions       $runtime
+     *
+     * @return CreateGatewayResponse
      */
     public function createGatewayWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->gatewayDesc)) {
-            $body['GatewayDesc'] = $request->gatewayDesc;
+        if (null !== $request->gatewayDesc) {
+            @$body['GatewayDesc'] = $request->gatewayDesc;
         }
-        if (!Utils::isUnset($request->gatewayName)) {
-            $body['GatewayName'] = $request->gatewayName;
+
+        if (null !== $request->gatewayName) {
+            @$body['GatewayName'] = $request->gatewayName;
         }
-        if (!Utils::isUnset($request->regionId)) {
-            $body['RegionId'] = $request->regionId;
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'CreateGateway',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'CreateGateway',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return CreateGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @summary 创建网关
-     *  *
-     * @param CreateGatewayRequest $request CreateGatewayRequest
+     * Creates a database gateway.
      *
-     * @return CreateGatewayResponse CreateGatewayResponse
+     * @param request - CreateGatewayRequest
+     *
+     * @returns CreateGatewayResponse
+     *
+     * @param CreateGatewayRequest $request
+     *
+     * @return CreateGatewayResponse
      */
     public function createGateway($request)
     {
@@ -348,44 +431,54 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @summary 创建网关的随机验证码
-     *  *
-     * @param CreateGatewayVerifyCodeRequest $request CreateGatewayVerifyCodeRequest
-     * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
+     * Generates the verification code required for on-premises gateway installation. This verification code corresponds to the gateway created in the cloud.
      *
-     * @return CreateGatewayVerifyCodeResponse CreateGatewayVerifyCodeResponse
+     * @param request - CreateGatewayVerifyCodeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateGatewayVerifyCodeResponse
+     *
+     * @param CreateGatewayVerifyCodeRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return CreateGatewayVerifyCodeResponse
      */
     public function createGatewayVerifyCodeWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'CreateGatewayVerifyCode',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'CreateGatewayVerifyCode',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return CreateGatewayVerifyCodeResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @summary 创建网关的随机验证码
-     *  *
-     * @param CreateGatewayVerifyCodeRequest $request CreateGatewayVerifyCodeRequest
+     * Generates the verification code required for on-premises gateway installation. This verification code corresponds to the gateway created in the cloud.
      *
-     * @return CreateGatewayVerifyCodeResponse CreateGatewayVerifyCodeResponse
+     * @param request - CreateGatewayVerifyCodeRequest
+     *
+     * @returns CreateGatewayVerifyCodeResponse
+     *
+     * @param CreateGatewayVerifyCodeRequest $request
+     *
+     * @return CreateGatewayVerifyCodeResponse
      */
     public function createGatewayVerifyCode($request)
     {
@@ -395,40 +488,54 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param DeleteDatabaseRequest $request DeleteDatabaseRequest
-     * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
+     * Deletes a database added to a Database Gateway.
      *
-     * @return DeleteDatabaseResponse DeleteDatabaseResponse
+     * @param request - DeleteDatabaseRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteDatabaseResponse
+     *
+     * @param DeleteDatabaseRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return DeleteDatabaseResponse
      */
     public function deleteDatabaseWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->instanceId)) {
-            $body['InstanceId'] = $request->instanceId;
+        if (null !== $request->instanceId) {
+            @$body['InstanceId'] = $request->instanceId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'DeleteDatabase',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeleteDatabase',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeleteDatabaseResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param DeleteDatabaseRequest $request DeleteDatabaseRequest
+     * Deletes a database added to a Database Gateway.
      *
-     * @return DeleteDatabaseResponse DeleteDatabaseResponse
+     * @param request - DeleteDatabaseRequest
+     *
+     * @returns DeleteDatabaseResponse
+     *
+     * @param DeleteDatabaseRequest $request
+     *
+     * @return DeleteDatabaseResponse
      */
     public function deleteDatabase($request)
     {
@@ -438,44 +545,54 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @summary 删除网关
-     *  *
-     * @param DeleteGatewayRequest $request DeleteGatewayRequest
-     * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
+     * Deletes a specified gateway.
      *
-     * @return DeleteGatewayResponse DeleteGatewayResponse
+     * @param request - DeleteGatewayRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteGatewayResponse
+     *
+     * @param DeleteGatewayRequest $request
+     * @param RuntimeOptions       $runtime
+     *
+     * @return DeleteGatewayResponse
      */
     public function deleteGatewayWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'DeleteGateway',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeleteGateway',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeleteGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @summary 删除网关
-     *  *
-     * @param DeleteGatewayRequest $request DeleteGatewayRequest
+     * Deletes a specified gateway.
      *
-     * @return DeleteGatewayResponse DeleteGatewayResponse
+     * @param request - DeleteGatewayRequest
+     *
+     * @returns DeleteGatewayResponse
+     *
+     * @param DeleteGatewayRequest $request
+     *
+     * @return DeleteGatewayResponse
      */
     public function deleteGateway($request)
     {
@@ -485,46 +602,62 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param DeleteGatewayInstanceRequest $request DeleteGatewayInstanceRequest
-     * @param RuntimeOptions               $runtime runtime options for this request RuntimeOptions
+     * Deletes a specified database gateway node.
      *
-     * @return DeleteGatewayInstanceResponse DeleteGatewayInstanceResponse
+     * @param request - DeleteGatewayInstanceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteGatewayInstanceResponse
+     *
+     * @param DeleteGatewayInstanceRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return DeleteGatewayInstanceResponse
      */
     public function deleteGatewayInstanceWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->gatewayInstanceId)) {
-            $body['GatewayInstanceId'] = $request->gatewayInstanceId;
+
+        if (null !== $request->gatewayInstanceId) {
+            @$body['GatewayInstanceId'] = $request->gatewayInstanceId;
         }
-        if (!Utils::isUnset($request->regionId)) {
-            $body['RegionId'] = $request->regionId;
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'DeleteGatewayInstance',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DeleteGatewayInstance',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DeleteGatewayInstanceResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param DeleteGatewayInstanceRequest $request DeleteGatewayInstanceRequest
+     * Deletes a specified database gateway node.
      *
-     * @return DeleteGatewayInstanceResponse DeleteGatewayInstanceResponse
+     * @param request - DeleteGatewayInstanceRequest
+     *
+     * @returns DeleteGatewayInstanceResponse
+     *
+     * @param DeleteGatewayInstanceRequest $request
+     *
+     * @return DeleteGatewayInstanceResponse
      */
     public function deleteGatewayInstance($request)
     {
@@ -534,40 +667,54 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param DescribeRegionsRequest $request DescribeRegionsRequest
-     * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
+     * Retrieves the regions where Database Gateway can be created.
      *
-     * @return DescribeRegionsResponse DescribeRegionsResponse
+     * @param request - DescribeRegionsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeRegionsResponse
+     *
+     * @param DescribeRegionsRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return DescribeRegionsResponse
      */
     public function describeRegionsWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->regionId)) {
-            $body['RegionId'] = $request->regionId;
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'DescribeRegions',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DescribeRegions',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DescribeRegionsResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param DescribeRegionsRequest $request DescribeRegionsRequest
+     * Retrieves the regions where Database Gateway can be created.
      *
-     * @return DescribeRegionsResponse DescribeRegionsResponse
+     * @param request - DescribeRegionsRequest
+     *
+     * @returns DescribeRegionsResponse
+     *
+     * @param DescribeRegionsRequest $request
+     *
+     * @return DescribeRegionsResponse
      */
     public function describeRegions($request)
     {
@@ -577,43 +724,58 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param DownloadGatewayProgramRequest $request DownloadGatewayProgramRequest
-     * @param RuntimeOptions                $runtime runtime options for this request RuntimeOptions
+     * Retrieves the download URL of the gateway program. Any Alibaba Cloud user can download the program without authentication.
      *
-     * @return DownloadGatewayProgramResponse DownloadGatewayProgramResponse
+     * @param request - DownloadGatewayProgramRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DownloadGatewayProgramResponse
+     *
+     * @param DownloadGatewayProgramRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return DownloadGatewayProgramResponse
      */
     public function downloadGatewayProgramWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->dgVersion)) {
-            $body['DgVersion'] = $request->dgVersion;
+        if (null !== $request->dgVersion) {
+            @$body['DgVersion'] = $request->dgVersion;
         }
-        if (!Utils::isUnset($request->userOS)) {
-            $body['UserOS'] = $request->userOS;
+
+        if (null !== $request->userOS) {
+            @$body['UserOS'] = $request->userOS;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'DownloadGatewayProgram',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'DownloadGatewayProgram',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return DownloadGatewayProgramResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param DownloadGatewayProgramRequest $request DownloadGatewayProgramRequest
+     * Retrieves the download URL of the gateway program. Any Alibaba Cloud user can download the program without authentication.
      *
-     * @return DownloadGatewayProgramResponse DownloadGatewayProgramResponse
+     * @param request - DownloadGatewayProgramRequest
+     *
+     * @returns DownloadGatewayProgramResponse
+     *
+     * @param DownloadGatewayProgramRequest $request
+     *
+     * @return DownloadGatewayProgramResponse
      */
     public function downloadGatewayProgram($request)
     {
@@ -623,44 +785,54 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @summary 根据GatewayId查找网关详情
-     *  *
-     * @param FindUserGatewayByIdRequest $request FindUserGatewayByIdRequest
-     * @param RuntimeOptions             $runtime runtime options for this request RuntimeOptions
+     * Retrieves the details of a gateway, including the creator of the gateway and the number of running gateway nodes.
      *
-     * @return FindUserGatewayByIdResponse FindUserGatewayByIdResponse
+     * @param request - FindUserGatewayByIdRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns FindUserGatewayByIdResponse
+     *
+     * @param FindUserGatewayByIdRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return FindUserGatewayByIdResponse
      */
     public function findUserGatewayByIdWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'FindUserGatewayById',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'FindUserGatewayById',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return FindUserGatewayByIdResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @summary 根据GatewayId查找网关详情
-     *  *
-     * @param FindUserGatewayByIdRequest $request FindUserGatewayByIdRequest
+     * Retrieves the details of a gateway, including the creator of the gateway and the number of running gateway nodes.
      *
-     * @return FindUserGatewayByIdResponse FindUserGatewayByIdResponse
+     * @param request - FindUserGatewayByIdRequest
+     *
+     * @returns FindUserGatewayByIdResponse
+     *
+     * @param FindUserGatewayByIdRequest $request
+     *
+     * @return FindUserGatewayByIdResponse
      */
     public function findUserGatewayById($request)
     {
@@ -670,64 +842,86 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param GetUserDatabasesRequest $request GetUserDatabasesRequest
-     * @param RuntimeOptions          $runtime runtime options for this request RuntimeOptions
+     * Queries the list of databases added to a specified gateway.
      *
-     * @return GetUserDatabasesResponse GetUserDatabasesResponse
+     * @param request - GetUserDatabasesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetUserDatabasesResponse
+     *
+     * @param GetUserDatabasesRequest $request
+     * @param RuntimeOptions          $runtime
+     *
+     * @return GetUserDatabasesResponse
      */
     public function getUserDatabasesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->dbType)) {
-            $body['DbType'] = $request->dbType;
+        if (null !== $request->dbType) {
+            @$body['DbType'] = $request->dbType;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->host)) {
-            $body['Host'] = $request->host;
+
+        if (null !== $request->host) {
+            @$body['Host'] = $request->host;
         }
-        if (!Utils::isUnset($request->instanceId)) {
-            $body['InstanceId'] = $request->instanceId;
+
+        if (null !== $request->instanceId) {
+            @$body['InstanceId'] = $request->instanceId;
         }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $body['PageNumber'] = $request->pageNumber;
+
+        if (null !== $request->pageNumber) {
+            @$body['PageNumber'] = $request->pageNumber;
         }
-        if (!Utils::isUnset($request->pageSize)) {
-            $body['PageSize'] = $request->pageSize;
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
         }
-        if (!Utils::isUnset($request->port)) {
-            $body['Port'] = $request->port;
+
+        if (null !== $request->port) {
+            @$body['Port'] = $request->port;
         }
-        if (!Utils::isUnset($request->regionId)) {
-            $body['RegionId'] = $request->regionId;
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
         }
-        if (!Utils::isUnset($request->searchKey)) {
-            $body['SearchKey'] = $request->searchKey;
+
+        if (null !== $request->searchKey) {
+            @$body['SearchKey'] = $request->searchKey;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'GetUserDatabases',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'GetUserDatabases',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return GetUserDatabasesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param GetUserDatabasesRequest $request GetUserDatabasesRequest
+     * Queries the list of databases added to a specified gateway.
      *
-     * @return GetUserDatabasesResponse GetUserDatabasesResponse
+     * @param request - GetUserDatabasesRequest
+     *
+     * @returns GetUserDatabasesResponse
+     *
+     * @param GetUserDatabasesRequest $request
+     *
+     * @return GetUserDatabasesResponse
      */
     public function getUserDatabases($request)
     {
@@ -737,40 +931,54 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param GetUserGatewayInstancesRequest $request GetUserGatewayInstancesRequest
-     * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
+     * Retrieves the details of a gateway node.
      *
-     * @return GetUserGatewayInstancesResponse GetUserGatewayInstancesResponse
+     * @param request - GetUserGatewayInstancesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetUserGatewayInstancesResponse
+     *
+     * @param GetUserGatewayInstancesRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return GetUserGatewayInstancesResponse
      */
     public function getUserGatewayInstancesWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'GetUserGatewayInstances',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'GetUserGatewayInstances',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return GetUserGatewayInstancesResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param GetUserGatewayInstancesRequest $request GetUserGatewayInstancesRequest
+     * Retrieves the details of a gateway node.
      *
-     * @return GetUserGatewayInstancesResponse GetUserGatewayInstancesResponse
+     * @param request - GetUserGatewayInstancesRequest
+     *
+     * @returns GetUserGatewayInstancesResponse
+     *
+     * @param GetUserGatewayInstancesRequest $request
+     *
+     * @return GetUserGatewayInstancesResponse
      */
     public function getUserGatewayInstances($request)
     {
@@ -780,53 +988,66 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @summary 获取用户DG网关列表
-     *  *
-     * @param GetUserGatewaysRequest $request GetUserGatewaysRequest
-     * @param RuntimeOptions         $runtime runtime options for this request RuntimeOptions
+     * Retrieves the list of DG gateways created by the user.
      *
-     * @return GetUserGatewaysResponse GetUserGatewaysResponse
+     * @param request - GetUserGatewaysRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetUserGatewaysResponse
+     *
+     * @param GetUserGatewaysRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetUserGatewaysResponse
      */
     public function getUserGatewaysWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->pageNumber)) {
-            $body['PageNumber'] = $request->pageNumber;
+        if (null !== $request->pageNumber) {
+            @$body['PageNumber'] = $request->pageNumber;
         }
-        if (!Utils::isUnset($request->pageSize)) {
-            $body['PageSize'] = $request->pageSize;
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
         }
-        if (!Utils::isUnset($request->regionId)) {
-            $body['RegionId'] = $request->regionId;
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
         }
-        if (!Utils::isUnset($request->searchKey)) {
-            $body['SearchKey'] = $request->searchKey;
+
+        if (null !== $request->searchKey) {
+            @$body['SearchKey'] = $request->searchKey;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'GetUserGateways',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'GetUserGateways',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return GetUserGatewaysResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @summary 获取用户DG网关列表
-     *  *
-     * @param GetUserGatewaysRequest $request GetUserGatewaysRequest
+     * Retrieves the list of DG gateways created by the user.
      *
-     * @return GetUserGatewaysResponse GetUserGatewaysResponse
+     * @param request - GetUserGatewaysRequest
+     *
+     * @returns GetUserGatewaysResponse
+     *
+     * @param GetUserGatewaysRequest $request
+     *
+     * @return GetUserGatewaysResponse
      */
     public function getUserGateways($request)
     {
@@ -836,64 +1057,86 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param ListDatabaseAccessPointRequest $request ListDatabaseAccessPointRequest
-     * @param RuntimeOptions                 $runtime runtime options for this request RuntimeOptions
+     * Retrieves a list of database access points.
      *
-     * @return ListDatabaseAccessPointResponse ListDatabaseAccessPointResponse
+     * @param request - ListDatabaseAccessPointRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDatabaseAccessPointResponse
+     *
+     * @param ListDatabaseAccessPointRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ListDatabaseAccessPointResponse
      */
     public function listDatabaseAccessPointWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->dbInstanceId)) {
-            $body['DbInstanceId'] = $request->dbInstanceId;
+        if (null !== $request->dbInstanceId) {
+            @$body['DbInstanceId'] = $request->dbInstanceId;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->host)) {
-            $body['Host'] = $request->host;
+
+        if (null !== $request->host) {
+            @$body['Host'] = $request->host;
         }
-        if (!Utils::isUnset($request->pageNumber)) {
-            $body['PageNumber'] = $request->pageNumber;
+
+        if (null !== $request->pageNumber) {
+            @$body['PageNumber'] = $request->pageNumber;
         }
-        if (!Utils::isUnset($request->pageSize)) {
-            $body['PageSize'] = $request->pageSize;
+
+        if (null !== $request->pageSize) {
+            @$body['PageSize'] = $request->pageSize;
         }
-        if (!Utils::isUnset($request->port)) {
-            $body['Port'] = $request->port;
+
+        if (null !== $request->port) {
+            @$body['Port'] = $request->port;
         }
-        if (!Utils::isUnset($request->regionId)) {
-            $body['RegionId'] = $request->regionId;
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
         }
-        if (!Utils::isUnset($request->searchKey)) {
-            $body['SearchKey'] = $request->searchKey;
+
+        if (null !== $request->searchKey) {
+            @$body['SearchKey'] = $request->searchKey;
         }
-        if (!Utils::isUnset($request->vpcId)) {
-            $body['VpcId'] = $request->vpcId;
+
+        if (null !== $request->vpcId) {
+            @$body['VpcId'] = $request->vpcId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'ListDatabaseAccessPoint',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ListDatabaseAccessPoint',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ListDatabaseAccessPointResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param ListDatabaseAccessPointRequest $request ListDatabaseAccessPointRequest
+     * Retrieves a list of database access points.
      *
-     * @return ListDatabaseAccessPointResponse ListDatabaseAccessPointResponse
+     * @param request - ListDatabaseAccessPointRequest
+     *
+     * @returns ListDatabaseAccessPointResponse
+     *
+     * @param ListDatabaseAccessPointRequest $request
+     *
+     * @return ListDatabaseAccessPointResponse
      */
     public function listDatabaseAccessPoint($request)
     {
@@ -903,61 +1146,82 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param ModifyDatabaseRequest $request ModifyDatabaseRequest
-     * @param RuntimeOptions        $runtime runtime options for this request RuntimeOptions
+     * Modifies the description and other information of a database.
      *
-     * @return ModifyDatabaseResponse ModifyDatabaseResponse
+     * @param request - ModifyDatabaseRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyDatabaseResponse
+     *
+     * @param ModifyDatabaseRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return ModifyDatabaseResponse
      */
     public function modifyDatabaseWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->dbDescription)) {
-            $body['DbDescription'] = $request->dbDescription;
+        if (null !== $request->dbDescription) {
+            @$body['DbDescription'] = $request->dbDescription;
         }
-        if (!Utils::isUnset($request->dbName)) {
-            $body['DbName'] = $request->dbName;
+
+        if (null !== $request->dbName) {
+            @$body['DbName'] = $request->dbName;
         }
-        if (!Utils::isUnset($request->dbPassword)) {
-            $body['DbPassword'] = $request->dbPassword;
+
+        if (null !== $request->dbPassword) {
+            @$body['DbPassword'] = $request->dbPassword;
         }
-        if (!Utils::isUnset($request->dbType)) {
-            $body['DbType'] = $request->dbType;
+
+        if (null !== $request->dbType) {
+            @$body['DbType'] = $request->dbType;
         }
-        if (!Utils::isUnset($request->dbUserName)) {
-            $body['DbUserName'] = $request->dbUserName;
+
+        if (null !== $request->dbUserName) {
+            @$body['DbUserName'] = $request->dbUserName;
         }
-        if (!Utils::isUnset($request->host)) {
-            $body['Host'] = $request->host;
+
+        if (null !== $request->host) {
+            @$body['Host'] = $request->host;
         }
-        if (!Utils::isUnset($request->instanceId)) {
-            $body['InstanceId'] = $request->instanceId;
+
+        if (null !== $request->instanceId) {
+            @$body['InstanceId'] = $request->instanceId;
         }
-        if (!Utils::isUnset($request->port)) {
-            $body['Port'] = $request->port;
+
+        if (null !== $request->port) {
+            @$body['Port'] = $request->port;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'ModifyDatabase',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ModifyDatabase',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ModifyDatabaseResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param ModifyDatabaseRequest $request ModifyDatabaseRequest
+     * Modifies the description and other information of a database.
      *
-     * @return ModifyDatabaseResponse ModifyDatabaseResponse
+     * @param request - ModifyDatabaseRequest
+     *
+     * @returns ModifyDatabaseResponse
+     *
+     * @param ModifyDatabaseRequest $request
+     *
+     * @return ModifyDatabaseResponse
      */
     public function modifyDatabase($request)
     {
@@ -967,50 +1231,62 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @summary 修改网关信息
-     *  *
-     * @param ModifyGatewayRequest $request ModifyGatewayRequest
-     * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
+     * Call this API to modify the basic information of a gateway, including the gateway name and gateway description.
      *
-     * @return ModifyGatewayResponse ModifyGatewayResponse
+     * @param request - ModifyGatewayRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyGatewayResponse
+     *
+     * @param ModifyGatewayRequest $request
+     * @param RuntimeOptions       $runtime
+     *
+     * @return ModifyGatewayResponse
      */
     public function modifyGatewayWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->gatewayDesc)) {
-            $body['GatewayDesc'] = $request->gatewayDesc;
+        if (null !== $request->gatewayDesc) {
+            @$body['GatewayDesc'] = $request->gatewayDesc;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->gatewayName)) {
-            $body['GatewayName'] = $request->gatewayName;
+
+        if (null !== $request->gatewayName) {
+            @$body['GatewayName'] = $request->gatewayName;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'ModifyGateway',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'ModifyGateway',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return ModifyGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @summary 修改网关信息
-     *  *
-     * @param ModifyGatewayRequest $request ModifyGatewayRequest
+     * Call this API to modify the basic information of a gateway, including the gateway name and gateway description.
      *
-     * @return ModifyGatewayResponse ModifyGatewayResponse
+     * @param request - ModifyGatewayRequest
+     *
+     * @returns ModifyGatewayResponse
+     *
+     * @param ModifyGatewayRequest $request
+     *
+     * @return ModifyGatewayResponse
      */
     public function modifyGateway($request)
     {
@@ -1020,67 +1296,90 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @param RetryDatabaseRequest $request RetryDatabaseRequest
-     * @param RuntimeOptions       $runtime runtime options for this request RuntimeOptions
+     * Call this API operation to reconnect a database gateway to a database.
      *
-     * @return RetryDatabaseResponse RetryDatabaseResponse
+     * @param request - RetryDatabaseRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RetryDatabaseResponse
+     *
+     * @param RetryDatabaseRequest $request
+     * @param RuntimeOptions       $runtime
+     *
+     * @return RetryDatabaseResponse
      */
     public function retryDatabaseWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->clientToken)) {
-            $body['ClientToken'] = $request->clientToken;
+        if (null !== $request->clientToken) {
+            @$body['ClientToken'] = $request->clientToken;
         }
-        if (!Utils::isUnset($request->dbDescription)) {
-            $body['DbDescription'] = $request->dbDescription;
+
+        if (null !== $request->dbDescription) {
+            @$body['DbDescription'] = $request->dbDescription;
         }
-        if (!Utils::isUnset($request->dbName)) {
-            $body['DbName'] = $request->dbName;
+
+        if (null !== $request->dbName) {
+            @$body['DbName'] = $request->dbName;
         }
-        if (!Utils::isUnset($request->dbPassword)) {
-            $body['DbPassword'] = $request->dbPassword;
+
+        if (null !== $request->dbPassword) {
+            @$body['DbPassword'] = $request->dbPassword;
         }
-        if (!Utils::isUnset($request->dbType)) {
-            $body['DbType'] = $request->dbType;
+
+        if (null !== $request->dbType) {
+            @$body['DbType'] = $request->dbType;
         }
-        if (!Utils::isUnset($request->dbUserName)) {
-            $body['DbUserName'] = $request->dbUserName;
+
+        if (null !== $request->dbUserName) {
+            @$body['DbUserName'] = $request->dbUserName;
         }
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->host)) {
-            $body['Host'] = $request->host;
+
+        if (null !== $request->host) {
+            @$body['Host'] = $request->host;
         }
-        if (!Utils::isUnset($request->port)) {
-            $body['Port'] = $request->port;
+
+        if (null !== $request->port) {
+            @$body['Port'] = $request->port;
         }
-        if (!Utils::isUnset($request->regionId)) {
-            $body['RegionId'] = $request->regionId;
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'RetryDatabase',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'RetryDatabase',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return RetryDatabaseResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @param RetryDatabaseRequest $request RetryDatabaseRequest
+     * Call this API operation to reconnect a database gateway to a database.
      *
-     * @return RetryDatabaseResponse RetryDatabaseResponse
+     * @param request - RetryDatabaseRequest
+     *
+     * @returns RetryDatabaseResponse
+     *
+     * @param RetryDatabaseRequest $request
+     *
+     * @return RetryDatabaseResponse
      */
     public function retryDatabase($request)
     {
@@ -1090,47 +1389,58 @@ class Dmsdg extends OpenApiClient
     }
 
     /**
-     * @summary 停止网关实例
-     *  *
-     * @param StopGatewayRequest $request StopGatewayRequest
-     * @param RuntimeOptions     $runtime runtime options for this request RuntimeOptions
+     * Stops a gateway.
      *
-     * @return StopGatewayResponse StopGatewayResponse
+     * @param request - StopGatewayRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns StopGatewayResponse
+     *
+     * @param StopGatewayRequest $request
+     * @param RuntimeOptions     $runtime
+     *
+     * @return StopGatewayResponse
      */
     public function stopGatewayWithOptions($request, $runtime)
     {
-        Utils::validateModel($request);
+        $request->validate();
         $body = [];
-        if (!Utils::isUnset($request->gatewayId)) {
-            $body['GatewayId'] = $request->gatewayId;
+        if (null !== $request->gatewayId) {
+            @$body['GatewayId'] = $request->gatewayId;
         }
-        if (!Utils::isUnset($request->gatewayInstanceId)) {
-            $body['GatewayInstanceId'] = $request->gatewayInstanceId;
+
+        if (null !== $request->gatewayInstanceId) {
+            @$body['GatewayInstanceId'] = $request->gatewayInstanceId;
         }
+
         $req = new OpenApiRequest([
-            'body' => OpenApiUtilClient::parseToMap($body),
+            'body' => Utils::parseToMap($body),
         ]);
         $params = new Params([
-            'action'      => 'StopGateway',
-            'version'     => '2023-09-14',
-            'protocol'    => 'HTTPS',
-            'pathname'    => '/',
-            'method'      => 'POST',
-            'authType'    => 'AK',
-            'style'       => 'RPC',
+            'action' => 'StopGateway',
+            'version' => '2023-09-14',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
             'reqBodyType' => 'formData',
-            'bodyType'    => 'json',
+            'bodyType' => 'json',
         ]);
 
         return StopGatewayResponse::fromMap($this->callApi($params, $req, $runtime));
     }
 
     /**
-     * @summary 停止网关实例
-     *  *
-     * @param StopGatewayRequest $request StopGatewayRequest
+     * Stops a gateway.
      *
-     * @return StopGatewayResponse StopGatewayResponse
+     * @param request - StopGatewayRequest
+     *
+     * @returns StopGatewayResponse
+     *
+     * @param StopGatewayRequest $request
+     *
+     * @return StopGatewayResponse
      */
     public function stopGateway($request)
     {
