@@ -41,6 +41,11 @@ class ExperimentRecord extends Model
     /**
      * @var string
      */
+    public $datasetVersion;
+
+    /**
+     * @var string
+     */
     public $errorMessage;
 
     /**
@@ -129,6 +134,7 @@ class ExperimentRecord extends Model
         'dataSourceType' => 'dataSourceType',
         'datasetId' => 'datasetId',
         'datasetProject' => 'datasetProject',
+        'datasetVersion' => 'datasetVersion',
         'errorMessage' => 'errorMessage',
         'evaluationTaskId' => 'evaluationTaskId',
         'evaluators' => 'evaluators',
@@ -201,6 +207,10 @@ class ExperimentRecord extends Model
 
         if (null !== $this->datasetProject) {
             $res['datasetProject'] = $this->datasetProject;
+        }
+
+        if (null !== $this->datasetVersion) {
+            $res['datasetVersion'] = $this->datasetVersion;
         }
 
         if (null !== $this->errorMessage) {
@@ -342,6 +352,10 @@ class ExperimentRecord extends Model
 
         if (isset($map['datasetProject'])) {
             $model->datasetProject = $map['datasetProject'];
+        }
+
+        if (isset($map['datasetVersion'])) {
+            $model->datasetVersion = $map['datasetVersion'];
         }
 
         if (isset($map['errorMessage'])) {

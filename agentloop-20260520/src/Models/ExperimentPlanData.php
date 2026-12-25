@@ -26,6 +26,11 @@ class ExperimentPlanData extends Model
     /**
      * @var string
      */
+    public $datasetVersion;
+
+    /**
+     * @var string
+     */
     public $description;
 
     /**
@@ -71,6 +76,7 @@ class ExperimentPlanData extends Model
         'config' => 'config',
         'createdAt' => 'createdAt',
         'datasetId' => 'datasetId',
+        'datasetVersion' => 'datasetVersion',
         'description' => 'description',
         'experimentCount' => 'experimentCount',
         'experimentType' => 'experimentType',
@@ -108,6 +114,10 @@ class ExperimentPlanData extends Model
 
         if (null !== $this->datasetId) {
             $res['datasetId'] = $this->datasetId;
+        }
+
+        if (null !== $this->datasetVersion) {
+            $res['datasetVersion'] = $this->datasetVersion;
         }
 
         if (null !== $this->description) {
@@ -172,6 +182,10 @@ class ExperimentPlanData extends Model
 
         if (isset($map['datasetId'])) {
             $model->datasetId = $map['datasetId'];
+        }
+
+        if (isset($map['datasetVersion'])) {
+            $model->datasetVersion = $map['datasetVersion'];
         }
 
         if (isset($map['description'])) {

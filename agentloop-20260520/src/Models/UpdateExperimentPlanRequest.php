@@ -26,6 +26,11 @@ class UpdateExperimentPlanRequest extends Model
     /**
      * @var string
      */
+    public $datasetVersion;
+
+    /**
+     * @var string
+     */
     public $description;
 
     /**
@@ -71,6 +76,7 @@ class UpdateExperimentPlanRequest extends Model
         'config' => 'config',
         'datasetId' => 'datasetId',
         'datasetProject' => 'datasetProject',
+        'datasetVersion' => 'datasetVersion',
         'description' => 'description',
         'evaluators' => 'evaluators',
         'experimentType' => 'experimentType',
@@ -120,6 +126,10 @@ class UpdateExperimentPlanRequest extends Model
 
         if (null !== $this->datasetProject) {
             $res['datasetProject'] = $this->datasetProject;
+        }
+
+        if (null !== $this->datasetVersion) {
+            $res['datasetVersion'] = $this->datasetVersion;
         }
 
         if (null !== $this->description) {
@@ -210,6 +220,10 @@ class UpdateExperimentPlanRequest extends Model
 
         if (isset($map['datasetProject'])) {
             $model->datasetProject = $map['datasetProject'];
+        }
+
+        if (isset($map['datasetVersion'])) {
+            $model->datasetVersion = $map['datasetVersion'];
         }
 
         if (isset($map['description'])) {
