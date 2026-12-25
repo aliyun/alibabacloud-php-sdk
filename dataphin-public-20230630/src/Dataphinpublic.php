@@ -360,6 +360,10 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetAssetMappingRelationsRes
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetAssetMappingRelationsShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetAssetTypeAttributeCodesRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetAssetTypeAttributeCodesResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetAtomicIndexRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetAtomicIndexResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetAtomicIndexVersionRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetAtomicIndexVersionResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBatchTaskInfoByVersionRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBatchTaskInfoByVersionResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBatchTaskInfoRequest;
@@ -373,6 +377,10 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBatchTemplateVersionsRes
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBelongAssetMappingRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBelongAssetMappingResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBelongAssetMappingShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBizConditionRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBizConditionResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBizConditionVersionRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBizConditionVersionResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBizEntityInfoByVersionRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBizEntityInfoByVersionResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetBizEntityInfoRequest;
@@ -434,16 +442,28 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDataSourceDependenciesRe
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDataSourceDependenciesResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDerivedIndexOptionsRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDerivedIndexOptionsResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDerivedIndexRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDerivedIndexResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDerivedIndexVersionRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDerivedIndexVersionResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDevObjectDependencyRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDevObjectDependencyResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDimTableRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDimTableResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDirectoryTreeRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetDirectoryTreeResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetFactTableRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetFactTableResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetFileStorageCredentialRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetFileStorageCredentialResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetFileStorageCredentialWithEnvRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetFileStorageCredentialWithEnvResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetGranularityBySummaryIdRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetGranularityBySummaryIdResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetHomoAtomicIndexRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetHomoAtomicIndexResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetHomoBizConditionRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetHomoBizConditionResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetInstanceDownStreamRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetInstanceDownStreamResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetInstanceDownStreamShrinkRequest;
@@ -478,6 +498,8 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetMyTenantsShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetNodeUpDownStreamRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetNodeUpDownStreamResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetNodeUpDownStreamShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetObjectVersionsRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetObjectVersionsResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetOperationRecordByIdRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetOperationRecordByIdResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetOperationRecordByIdShrinkRequest;
@@ -658,6 +680,9 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListAssetDirectoriesShrinkR
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListAssetTopicsRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListAssetTopicsResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListAssetTopicsShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListAtomicIndexRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListAtomicIndexResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListAtomicIndexShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListAuthorizedDataServiceApiDetailsRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListAuthorizedDataServiceApiDetailsResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListAuthorizedDataServiceApiDetailsShrinkRequest;
@@ -667,6 +692,9 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListBatchTasksShrinkRequest
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListBatchTemplatesRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListBatchTemplatesResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListBatchTemplatesShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListBizConditionRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListBizConditionResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListBizConditionShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListBizEntitiesRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListBizEntitiesResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListBizEntitiesShrinkRequest;
@@ -714,6 +742,9 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListDatasetsShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListDataSourceWithConfigRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListDataSourceWithConfigResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListDataSourceWithConfigShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListDerivedIndexRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListDerivedIndexResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListDerivedIndexShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListFilesRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListFilesResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListFilesShrinkRequest;
@@ -10885,6 +10916,172 @@ class Dataphinpublic extends OpenApiClient
     }
 
     /**
+     * Retrieves the details of an atomic metric.
+     *
+     * @remarks
+     * Queries an atomic metric by using the object ID returned by ListAtomicIndex. Set QueryDraft to true to query a newly created and unsubmitted metric. If this parameter is omitted, the submitted content in the current environment is queried. Use AtomIndexType to distinguish between common and derived atomic metrics, and view the calculation logic for each period based on AtomicIndexLogics. To query historical versions, first call GetObjectVersions to obtain the version number, and then call GetAtomicIndexVersion.
+     *
+     * @param request - GetAtomicIndexRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAtomicIndexResponse
+     *
+     * @param GetAtomicIndexRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return GetAtomicIndexResponse
+     */
+    public function getAtomicIndexWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->queryDraft) {
+            @$query['QueryDraft'] = $request->queryDraft;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAtomicIndex',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAtomicIndexResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the details of an atomic metric.
+     *
+     * @remarks
+     * Queries an atomic metric by using the object ID returned by ListAtomicIndex. Set QueryDraft to true to query a newly created and unsubmitted metric. If this parameter is omitted, the submitted content in the current environment is queried. Use AtomIndexType to distinguish between common and derived atomic metrics, and view the calculation logic for each period based on AtomicIndexLogics. To query historical versions, first call GetObjectVersions to obtain the version number, and then call GetAtomicIndexVersion.
+     *
+     * @param request - GetAtomicIndexRequest
+     *
+     * @returns GetAtomicIndexResponse
+     *
+     * @param GetAtomicIndexRequest $request
+     *
+     * @return GetAtomicIndexResponse
+     */
+    public function getAtomicIndex($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getAtomicIndexWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+     *
+     * @remarks
+     * Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+     *
+     * @param request - GetAtomicIndexVersionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAtomicIndexVersionResponse
+     *
+     * @param GetAtomicIndexVersionRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return GetAtomicIndexVersionResponse
+     */
+    public function getAtomicIndexVersionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->modelVersion) {
+            @$query['ModelVersion'] = $request->modelVersion;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAtomicIndexVersion',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAtomicIndexVersionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+     *
+     * @remarks
+     * Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+     *
+     * @param request - GetAtomicIndexVersionRequest
+     *
+     * @returns GetAtomicIndexVersionResponse
+     *
+     * @param GetAtomicIndexVersionRequest $request
+     *
+     * @return GetAtomicIndexVersionResponse
+     */
+    public function getAtomicIndexVersion($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getAtomicIndexVersionWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves the details of an offline computing task.
      *
      * @param request - GetBatchTaskInfoRequest
@@ -11316,6 +11513,172 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getBelongAssetMappingWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries a business filter by using the object ID returned by ListBizCondition.
+     *
+     * @remarks
+     * Queries a business filter by using the object ID returned by ListBizCondition. Set QueryDraft to true to query an object that is created but not submitted. If this parameter is omitted, the submitted content in the current environment is queried. Use BizConditionType to distinguish between basic and composite filters, and view filter expressions or composite relationships in BizConditionLogics. To query a historical version, call GetObjectVersions to obtain the version number, and then call GetBizConditionVersion.
+     *
+     * @param request - GetBizConditionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetBizConditionResponse
+     *
+     * @param GetBizConditionRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetBizConditionResponse
+     */
+    public function getBizConditionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->queryDraft) {
+            @$query['QueryDraft'] = $request->queryDraft;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetBizCondition',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetBizConditionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries a business filter by using the object ID returned by ListBizCondition.
+     *
+     * @remarks
+     * Queries a business filter by using the object ID returned by ListBizCondition. Set QueryDraft to true to query an object that is created but not submitted. If this parameter is omitted, the submitted content in the current environment is queried. Use BizConditionType to distinguish between basic and composite filters, and view filter expressions or composite relationships in BizConditionLogics. To query a historical version, call GetObjectVersions to obtain the version number, and then call GetBizConditionVersion.
+     *
+     * @param request - GetBizConditionRequest
+     *
+     * @returns GetBizConditionResponse
+     *
+     * @param GetBizConditionRequest $request
+     *
+     * @return GetBizConditionResponse
+     */
+    public function getBizCondition($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getBizConditionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves the snapshot of a business condition saved in a commit.
+     *
+     * @remarks
+     * Retrieves the snapshot of a business condition saved in a commit. First, call GetObjectVersions with Type=BIZ_CONDITION. After selecting a record, set Id and ModelVersion to the values of ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetBizCondition and pass QueryDraft=true instead.
+     *
+     * @param request - GetBizConditionVersionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetBizConditionVersionResponse
+     *
+     * @param GetBizConditionVersionRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return GetBizConditionVersionResponse
+     */
+    public function getBizConditionVersionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->modelVersion) {
+            @$query['ModelVersion'] = $request->modelVersion;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetBizConditionVersion',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetBizConditionVersionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the snapshot of a business condition saved in a commit.
+     *
+     * @remarks
+     * Retrieves the snapshot of a business condition saved in a commit. First, call GetObjectVersions with Type=BIZ_CONDITION. After selecting a record, set Id and ModelVersion to the values of ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetBizCondition and pass QueryDraft=true instead.
+     *
+     * @param request - GetBizConditionVersionRequest
+     *
+     * @returns GetBizConditionVersionResponse
+     *
+     * @param GetBizConditionVersionRequest $request
+     *
+     * @return GetBizConditionVersionResponse
+     */
+    public function getBizConditionVersion($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getBizConditionVersionWithOptions($request, $runtime);
     }
 
     /**
@@ -13249,6 +13612,89 @@ class Dataphinpublic extends OpenApiClient
     }
 
     /**
+     * Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+     *
+     * @remarks
+     * Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+     *
+     * @param request - GetDerivedIndexRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDerivedIndexResponse
+     *
+     * @param GetDerivedIndexRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetDerivedIndexResponse
+     */
+    public function getDerivedIndexWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->queryDraft) {
+            @$query['QueryDraft'] = $request->queryDraft;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetDerivedIndex',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDerivedIndexResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+     *
+     * @remarks
+     * Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+     *
+     * @param request - GetDerivedIndexRequest
+     *
+     * @returns GetDerivedIndexResponse
+     *
+     * @param GetDerivedIndexRequest $request
+     *
+     * @return GetDerivedIndexResponse
+     */
+    public function getDerivedIndex($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getDerivedIndexWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the optional configurations for a derived metric. Release version: v6.5.0.
      *
      * @remarks
@@ -13325,6 +13771,89 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getDerivedIndexOptionsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+     *
+     * @remarks
+     * Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+     *
+     * @param request - GetDerivedIndexVersionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDerivedIndexVersionResponse
+     *
+     * @param GetDerivedIndexVersionRequest $request
+     * @param RuntimeOptions                $runtime
+     *
+     * @return GetDerivedIndexVersionResponse
+     */
+    public function getDerivedIndexVersionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->modelVersion) {
+            @$query['ModelVersion'] = $request->modelVersion;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetDerivedIndexVersion',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDerivedIndexVersionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+     *
+     * @remarks
+     * Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+     *
+     * @param request - GetDerivedIndexVersionRequest
+     *
+     * @returns GetDerivedIndexVersionResponse
+     *
+     * @param GetDerivedIndexVersionRequest $request
+     *
+     * @return GetDerivedIndexVersionResponse
+     */
+    public function getDerivedIndexVersion($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getDerivedIndexVersionWithOptions($request, $runtime);
     }
 
     /**
@@ -13405,6 +13934,89 @@ class Dataphinpublic extends OpenApiClient
     }
 
     /**
+     * Retrieves the ModelId from CreateDimTable or ListLogicalTables. Checks the dimension type and primary key in DimDTO, and refers to EnumDimensionValueList for enum values. Specifies QueryDraft=true for a newly created but unsubmitted table. Retains the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specifies RefMainSourceFieldName for each source instead of directly returning the entire details.
+     *
+     * @remarks
+     * Obtain the ModelId from CreateDimTable or ListLogicalTables. Check the dimension type and primary key in DimDTO. For enum values, see EnumDimensionValueList. Specify QueryDraft=true when querying a newly created but unsubmitted table. Retain the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specify RefMainSourceFieldName for each source instead of directly passing back the entire details.
+     *
+     * @param request - GetDimTableRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetDimTableResponse
+     *
+     * @param GetDimTableRequest $request
+     * @param RuntimeOptions     $runtime
+     *
+     * @return GetDimTableResponse
+     */
+    public function getDimTableWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->modelId) {
+            @$query['ModelId'] = $request->modelId;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->queryDraft) {
+            @$query['QueryDraft'] = $request->queryDraft;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetDimTable',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetDimTableResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the ModelId from CreateDimTable or ListLogicalTables. Checks the dimension type and primary key in DimDTO, and refers to EnumDimensionValueList for enum values. Specifies QueryDraft=true for a newly created but unsubmitted table. Retains the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specifies RefMainSourceFieldName for each source instead of directly returning the entire details.
+     *
+     * @remarks
+     * Obtain the ModelId from CreateDimTable or ListLogicalTables. Check the dimension type and primary key in DimDTO. For enum values, see EnumDimensionValueList. Specify QueryDraft=true when querying a newly created but unsubmitted table. Retain the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specify RefMainSourceFieldName for each source instead of directly passing back the entire details.
+     *
+     * @param request - GetDimTableRequest
+     *
+     * @returns GetDimTableResponse
+     *
+     * @param GetDimTableRequest $request
+     *
+     * @return GetDimTableResponse
+     */
+    public function getDimTable($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getDimTableWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves the folder directory tree.
      *
      * @param request - GetDirectoryTreeRequest
@@ -13471,6 +14083,89 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getDirectoryTreeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the details of a fact table.
+     *
+     * @remarks
+     * Obtain the ModelId from CreateFactTable or ListLogicalTables. Check the business activity, main table, and primary key in FactTableDTO. Set QueryDraft to true when querying an unsubmitted newly created table. When calling UpdateFactTable to save the full structure, retain the existing field IDs in AttributeList. For tables with a primary key, you must also specify RefMainSourceFieldName for each source, and you cannot directly pass back the entire details.
+     *
+     * @param request - GetFactTableRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetFactTableResponse
+     *
+     * @param GetFactTableRequest $request
+     * @param RuntimeOptions      $runtime
+     *
+     * @return GetFactTableResponse
+     */
+    public function getFactTableWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->modelId) {
+            @$query['ModelId'] = $request->modelId;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->queryDraft) {
+            @$query['QueryDraft'] = $request->queryDraft;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetFactTable',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetFactTableResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of a fact table.
+     *
+     * @remarks
+     * Obtain the ModelId from CreateFactTable or ListLogicalTables. Check the business activity, main table, and primary key in FactTableDTO. Set QueryDraft to true when querying an unsubmitted newly created table. When calling UpdateFactTable to save the full structure, retain the existing field IDs in AttributeList. For tables with a primary key, you must also specify RefMainSourceFieldName for each source, and you cannot directly pass back the entire details.
+     *
+     * @param request - GetFactTableRequest
+     *
+     * @returns GetFactTableResponse
+     *
+     * @param GetFactTableRequest $request
+     *
+     * @return GetFactTableResponse
+     */
+    public function getFactTable($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getFactTableWithOptions($request, $runtime);
     }
 
     /**
@@ -13710,6 +14405,172 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getGranularityBySummaryIdWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+     *
+     * @remarks
+     * Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+     *
+     * @param request - GetHomoAtomicIndexRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetHomoAtomicIndexResponse
+     *
+     * @param GetHomoAtomicIndexRequest $request
+     * @param RuntimeOptions            $runtime
+     *
+     * @return GetHomoAtomicIndexResponse
+     */
+    public function getHomoAtomicIndexWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->queryDraft) {
+            @$query['QueryDraft'] = $request->queryDraft;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetHomoAtomicIndex',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetHomoAtomicIndexResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+     *
+     * @remarks
+     * Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+     *
+     * @param request - GetHomoAtomicIndexRequest
+     *
+     * @returns GetHomoAtomicIndexResponse
+     *
+     * @param GetHomoAtomicIndexRequest $request
+     *
+     * @return GetHomoAtomicIndexResponse
+     */
+    public function getHomoAtomicIndex($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getHomoAtomicIndexWithOptions($request, $runtime);
+    }
+
+    /**
+     * Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+     *
+     * @remarks
+     * Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+     *
+     * @param request - GetHomoBizConditionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetHomoBizConditionResponse
+     *
+     * @param GetHomoBizConditionRequest $request
+     * @param RuntimeOptions             $runtime
+     *
+     * @return GetHomoBizConditionResponse
+     */
+    public function getHomoBizConditionWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->queryDraft) {
+            @$query['QueryDraft'] = $request->queryDraft;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetHomoBizCondition',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetHomoBizConditionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+     *
+     * @remarks
+     * Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+     *
+     * @param request - GetHomoBizConditionRequest
+     *
+     * @returns GetHomoBizConditionResponse
+     *
+     * @param GetHomoBizConditionRequest $request
+     *
+     * @return GetHomoBizConditionResponse
+     */
+    public function getHomoBizCondition($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getHomoBizConditionWithOptions($request, $runtime);
     }
 
     /**
@@ -14742,6 +15603,89 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getNodeUpDownStreamWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+     *
+     * @remarks
+     * Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+     *
+     * @param request - GetObjectVersionsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetObjectVersionsResponse
+     *
+     * @param GetObjectVersionsRequest $request
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetObjectVersionsResponse
+     */
+    public function getObjectVersionsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->id) {
+            @$query['Id'] = $request->id;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        if (null !== $request->type) {
+            @$query['Type'] = $request->type;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetObjectVersions',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetObjectVersionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+     *
+     * @remarks
+     * Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+     *
+     * @param request - GetObjectVersionsRequest
+     *
+     * @returns GetObjectVersionsResponse
+     *
+     * @param GetObjectVersionsRequest $request
+     *
+     * @return GetObjectVersionsResponse
+     */
+    public function getObjectVersions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getObjectVersionsWithOptions($request, $runtime);
     }
 
     /**
@@ -20190,6 +21134,113 @@ class Dataphinpublic extends OpenApiClient
     }
 
     /**
+     * Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @remarks
+     * Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @param tmpReq - ListAtomicIndexRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAtomicIndexResponse
+     *
+     * @param ListAtomicIndexRequest $tmpReq
+     * @param RuntimeOptions         $runtime
+     *
+     * @return ListAtomicIndexResponse
+     */
+    public function listAtomicIndexWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListAtomicIndexShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->atomicIndexFilterCriteria) {
+            $request->atomicIndexFilterCriteriaShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->atomicIndexFilterCriteria, 'AtomicIndexFilterCriteria', 'json');
+        }
+
+        if (null !== $tmpReq->paginationCriteria) {
+            $request->paginationCriteriaShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->paginationCriteria, 'PaginationCriteria', 'json');
+        }
+
+        if (null !== $tmpReq->searchCriteria) {
+            $request->searchCriteriaShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->searchCriteria, 'SearchCriteria', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizUnitId) {
+            @$query['BizUnitId'] = $request->bizUnitId;
+        }
+
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        $body = [];
+        if (null !== $request->atomicIndexFilterCriteriaShrink) {
+            @$body['AtomicIndexFilterCriteria'] = $request->atomicIndexFilterCriteriaShrink;
+        }
+
+        if (null !== $request->paginationCriteriaShrink) {
+            @$body['PaginationCriteria'] = $request->paginationCriteriaShrink;
+        }
+
+        if (null !== $request->searchCriteriaShrink) {
+            @$body['SearchCriteria'] = $request->searchCriteriaShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListAtomicIndex',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAtomicIndexResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @remarks
+     * Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @param request - ListAtomicIndexRequest
+     *
+     * @returns ListAtomicIndexResponse
+     *
+     * @param ListAtomicIndexRequest $request
+     *
+     * @return ListAtomicIndexResponse
+     */
+    public function listAtomicIndex($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listAtomicIndexWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the specific field list of APIs applied for by an application.
      *
      * @remarks
@@ -20422,6 +21473,113 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listBatchTemplatesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @remarks
+     * Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @param tmpReq - ListBizConditionRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListBizConditionResponse
+     *
+     * @param ListBizConditionRequest $tmpReq
+     * @param RuntimeOptions          $runtime
+     *
+     * @return ListBizConditionResponse
+     */
+    public function listBizConditionWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListBizConditionShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->bizConditionFilterCriteria) {
+            $request->bizConditionFilterCriteriaShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->bizConditionFilterCriteria, 'BizConditionFilterCriteria', 'json');
+        }
+
+        if (null !== $tmpReq->paginationCriteria) {
+            $request->paginationCriteriaShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->paginationCriteria, 'PaginationCriteria', 'json');
+        }
+
+        if (null !== $tmpReq->searchCriteria) {
+            $request->searchCriteriaShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->searchCriteria, 'SearchCriteria', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizUnitId) {
+            @$query['BizUnitId'] = $request->bizUnitId;
+        }
+
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        $body = [];
+        if (null !== $request->bizConditionFilterCriteriaShrink) {
+            @$body['BizConditionFilterCriteria'] = $request->bizConditionFilterCriteriaShrink;
+        }
+
+        if (null !== $request->paginationCriteriaShrink) {
+            @$body['PaginationCriteria'] = $request->paginationCriteriaShrink;
+        }
+
+        if (null !== $request->searchCriteriaShrink) {
+            @$body['SearchCriteria'] = $request->searchCriteriaShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListBizCondition',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListBizConditionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @remarks
+     * Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @param request - ListBizConditionRequest
+     *
+     * @returns ListBizConditionResponse
+     *
+     * @param ListBizConditionRequest $request
+     *
+     * @return ListBizConditionResponse
+     */
+    public function listBizCondition($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listBizConditionWithOptions($request, $runtime);
     }
 
     /**
@@ -21628,6 +22786,113 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listDatasetsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @remarks
+     * Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @param tmpReq - ListDerivedIndexRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDerivedIndexResponse
+     *
+     * @param ListDerivedIndexRequest $tmpReq
+     * @param RuntimeOptions          $runtime
+     *
+     * @return ListDerivedIndexResponse
+     */
+    public function listDerivedIndexWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListDerivedIndexShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->derivedIndexFilterCriteria) {
+            $request->derivedIndexFilterCriteriaShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->derivedIndexFilterCriteria, 'DerivedIndexFilterCriteria', 'json');
+        }
+
+        if (null !== $tmpReq->paginationCriteria) {
+            $request->paginationCriteriaShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->paginationCriteria, 'PaginationCriteria', 'json');
+        }
+
+        if (null !== $tmpReq->searchCriteria) {
+            $request->searchCriteriaShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->searchCriteria, 'SearchCriteria', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bizUnitId) {
+            @$query['BizUnitId'] = $request->bizUnitId;
+        }
+
+        if (null !== $request->env) {
+            @$query['Env'] = $request->env;
+        }
+
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        $body = [];
+        if (null !== $request->derivedIndexFilterCriteriaShrink) {
+            @$body['DerivedIndexFilterCriteria'] = $request->derivedIndexFilterCriteriaShrink;
+        }
+
+        if (null !== $request->paginationCriteriaShrink) {
+            @$body['PaginationCriteria'] = $request->paginationCriteriaShrink;
+        }
+
+        if (null !== $request->searchCriteriaShrink) {
+            @$body['SearchCriteria'] = $request->searchCriteriaShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListDerivedIndex',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDerivedIndexResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @remarks
+     * Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+     *
+     * @param request - ListDerivedIndexRequest
+     *
+     * @returns ListDerivedIndexResponse
+     *
+     * @param ListDerivedIndexRequest $request
+     *
+     * @return ListDerivedIndexResponse
+     */
+    public function listDerivedIndex($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listDerivedIndexWithOptions($request, $runtime);
     }
 
     /**
@@ -25679,10 +26944,10 @@ class Dataphinpublic extends OpenApiClient
     }
 
     /**
-     * 下线事实表.
+     * Takes a fact table offline. Available since v6.5.0.
      *
      * @remarks
-     * 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+     * Takes a submitted fact table offline. A fact table cannot be taken offline if it only has a draft. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult by using the same tenant, operation user, and ProjectId. If the status is RUNNING, query the result later. Do not initiate the operation repeatedly.
      *
      * @param request - OfflineFactTableRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -25737,10 +27002,10 @@ class Dataphinpublic extends OpenApiClient
     }
 
     /**
-     * 下线事实表.
+     * Takes a fact table offline. Available since v6.5.0.
      *
      * @remarks
-     * 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+     * Takes a submitted fact table offline. A fact table cannot be taken offline if it only has a draft. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult by using the same tenant, operation user, and ProjectId. If the status is RUNNING, query the result later. Do not initiate the operation repeatedly.
      *
      * @param request - OfflineFactTableRequest
      *
