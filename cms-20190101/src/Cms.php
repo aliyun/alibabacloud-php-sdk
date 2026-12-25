@@ -50,6 +50,8 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\CreateMonitoringAgentProcessRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\CreateMonitoringAgentProcessResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\CreateSiteMonitorRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\CreateSiteMonitorResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\CreateUserCloudAccessRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\CreateUserCloudAccessResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\CursorRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\CursorResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\CursorShrinkRequest;
@@ -101,8 +103,12 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteMonitorGroupRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteMonitorGroupResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteMonitoringAgentProcessRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteMonitoringAgentProcessResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteResourceReportTaskRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteResourceReportTaskResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteSiteMonitorsRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteSiteMonitorsResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteUserCloudAccessRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteUserCloudAccessResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeActiveMetricRuleListRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeActiveMetricRuleListResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeAlertHistoryListRequest;
@@ -217,6 +223,8 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeSiteMonitorAttributeRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeSiteMonitorAttributeResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeSiteMonitorDataRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeSiteMonitorDataResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeSiteMonitorExecutionPackageRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeSiteMonitorExecutionPackageResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeSiteMonitorISPCityListRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeSiteMonitorISPCityListResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeSiteMonitorListRequest;
@@ -265,6 +273,8 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\EnableMetricRulesRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\EnableMetricRulesResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\EnableSiteMonitorsRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\EnableSiteMonitorsResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\GetSyntheticFileUploadURLRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\GetSyntheticFileUploadURLResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\InstallMonitoringAgentRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\InstallMonitoringAgentResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\ModifyGroupMonitoringAgentProcessRequest;
@@ -289,6 +299,8 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\ModifyMonitorGroupRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\ModifyMonitorGroupResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\ModifySiteMonitorRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\ModifySiteMonitorResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\OpenCmsServiceRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\OpenCmsServiceResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\PutContactGroupRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\PutContactGroupResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\PutContactRequest;
@@ -328,6 +340,8 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\PutResourceMetricRulesRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\PutResourceMetricRulesResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\RemoveTagsRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\RemoveTagsResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\ReportSyntheticFileUploadedRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\ReportSyntheticFileUploadedResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\SendDryRunSystemEventRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\SendDryRunSystemEventResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\UninstallMonitoringAgentRequest;
@@ -2229,6 +2243,87 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * 用户在云监控注册其他云的AK信息.
+     *
+     * @param request - CreateUserCloudAccessRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateUserCloudAccessResponse
+     *
+     * @param CreateUserCloudAccessRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return CreateUserCloudAccessResponse
+     */
+    public function createUserCloudAccessWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->cloudAccessDesc) {
+            @$query['CloudAccessDesc'] = $request->cloudAccessDesc;
+        }
+
+        if (null !== $request->cloudAccessKey) {
+            @$query['CloudAccessKey'] = $request->cloudAccessKey;
+        }
+
+        if (null !== $request->cloudAccessSecret) {
+            @$query['CloudAccessSecret'] = $request->cloudAccessSecret;
+        }
+
+        if (null !== $request->cloudType) {
+            @$query['CloudType'] = $request->cloudType;
+        }
+
+        if (null !== $request->cloudUserId) {
+            @$query['CloudUserId'] = $request->cloudUserId;
+        }
+
+        if (null !== $request->kmsKeyRegion) {
+            @$query['KmsKeyRegion'] = $request->kmsKeyRegion;
+        }
+
+        if (null !== $request->kmsMainKeyId) {
+            @$query['KmsMainKeyId'] = $request->kmsMainKeyId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateUserCloudAccess',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateUserCloudAccessResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 用户在云监控注册其他云的AK信息.
+     *
+     * @param request - CreateUserCloudAccessRequest
+     *
+     * @returns CreateUserCloudAccessResponse
+     *
+     * @param CreateUserCloudAccessRequest $request
+     *
+     * @return CreateUserCloudAccessResponse
+     */
+    public function createUserCloudAccess($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createUserCloudAccessWithOptions($request, $runtime);
+    }
+
+    /**
      * Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.
      *
      * @remarks
@@ -2752,7 +2847,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Invokes the DeleteExporterRule API operation to delete export rules.
+     * Invokes the DeleteExporterRule operation to delete data export rules.
      *
      * @deprecated OpenAPI DeleteExporterRule is deprecated
      *
@@ -2794,7 +2889,7 @@ class Cms extends OpenApiClient
 
     // Deprecated
     /**
-     * Invokes the DeleteExporterRule API operation to delete export rules.
+     * Invokes the DeleteExporterRule operation to delete data export rules.
      *
      * @deprecated OpenAPI DeleteExporterRule is deprecated
      *
@@ -3820,6 +3915,63 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+     *
+     * @param request - DeleteResourceReportTaskRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteResourceReportTaskResponse
+     *
+     * @param DeleteResourceReportTaskRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return DeleteResourceReportTaskResponse
+     */
+    public function deleteResourceReportTaskWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->reportTaskUuid) {
+            @$query['ReportTaskUuid'] = $request->reportTaskUuid;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteResourceReportTask',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteResourceReportTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+     *
+     * @param request - DeleteResourceReportTaskRequest
+     *
+     * @returns DeleteResourceReportTaskResponse
+     *
+     * @param DeleteResourceReportTaskRequest $request
+     *
+     * @return DeleteResourceReportTaskResponse
+     */
+    public function deleteResourceReportTask($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteResourceReportTaskWithOptions($request, $runtime);
+    }
+
+    /**
      * Deletes site monitoring tasks.
      *
      * @remarks
@@ -3884,6 +4036,63 @@ class Cms extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteSiteMonitorsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.
+     *
+     * @param request - DeleteUserCloudAccessRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteUserCloudAccessResponse
+     *
+     * @param DeleteUserCloudAccessRequest $request
+     * @param RuntimeOptions               $runtime
+     *
+     * @return DeleteUserCloudAccessResponse
+     */
+    public function deleteUserCloudAccessWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->cloudAccessId) {
+            @$query['CloudAccessId'] = $request->cloudAccessId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteUserCloudAccess',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteUserCloudAccessResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.
+     *
+     * @param request - DeleteUserCloudAccessRequest
+     *
+     * @returns DeleteUserCloudAccessResponse
+     *
+     * @param DeleteUserCloudAccessRequest $request
+     *
+     * @return DeleteUserCloudAccessResponse
+     */
+    public function deleteUserCloudAccess($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteUserCloudAccessWithOptions($request, $runtime);
     }
 
     /**
@@ -8348,6 +8557,79 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Retrieves the packet capture data generated during the execution of a site monitoring task.
+     *
+     * @param request - DescribeSiteMonitorExecutionPackageRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeSiteMonitorExecutionPackageResponse
+     *
+     * @param DescribeSiteMonitorExecutionPackageRequest $request
+     * @param RuntimeOptions                             $runtime
+     *
+     * @return DescribeSiteMonitorExecutionPackageResponse
+     */
+    public function describeSiteMonitorExecutionPackageWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->endTime) {
+            @$query['EndTime'] = $request->endTime;
+        }
+
+        if (null !== $request->probeIp) {
+            @$query['ProbeIp'] = $request->probeIp;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['StartTime'] = $request->startTime;
+        }
+
+        if (null !== $request->taskId) {
+            @$query['TaskId'] = $request->taskId;
+        }
+
+        if (null !== $request->transactionId) {
+            @$query['TransactionId'] = $request->transactionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeSiteMonitorExecutionPackage',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeSiteMonitorExecutionPackageResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the packet capture data generated during the execution of a site monitoring task.
+     *
+     * @param request - DescribeSiteMonitorExecutionPackageRequest
+     *
+     * @returns DescribeSiteMonitorExecutionPackageResponse
+     *
+     * @param DescribeSiteMonitorExecutionPackageRequest $request
+     *
+     * @return DescribeSiteMonitorExecutionPackageResponse
+     */
+    public function describeSiteMonitorExecutionPackage($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeSiteMonitorExecutionPackageWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the details of all carrier detection points by calling the DescribeSiteMonitorISPCityList operation.
      *
      * @remarks
@@ -10026,6 +10308,67 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * 获取拨测使用的文件的上传URL.
+     *
+     * @param request - GetSyntheticFileUploadURLRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSyntheticFileUploadURLResponse
+     *
+     * @param GetSyntheticFileUploadURLRequest $request
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return GetSyntheticFileUploadURLResponse
+     */
+    public function getSyntheticFileUploadURLWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->fileName) {
+            @$query['FileName'] = $request->fileName;
+        }
+
+        if (null !== $request->fileType) {
+            @$query['FileType'] = $request->fileType;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetSyntheticFileUploadURL',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSyntheticFileUploadURLResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 获取拨测使用的文件的上传URL.
+     *
+     * @param request - GetSyntheticFileUploadURLRequest
+     *
+     * @returns GetSyntheticFileUploadURLResponse
+     *
+     * @param GetSyntheticFileUploadURLRequest $request
+     *
+     * @return GetSyntheticFileUploadURLResponse
+     */
+    public function getSyntheticFileUploadURL($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getSyntheticFileUploadURLWithOptions($request, $runtime);
+    }
+
+    /**
      * Installs the CloudMonitor agent on a specified Alibaba Cloud host.
      *
      * @remarks
@@ -10972,6 +11315,61 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.
+     *
+     * @deprecated OpenAPI OpenCmsService is deprecated
+     *
+     * @param request - OpenCmsServiceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns OpenCmsServiceResponse
+     *
+     * @param OpenCmsServiceRequest $request
+     * @param RuntimeOptions        $runtime
+     *
+     * @return OpenCmsServiceResponse
+     */
+    public function openCmsServiceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([]);
+        $params = new Params([
+            'action' => 'OpenCmsService',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return OpenCmsServiceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    // Deprecated
+    /**
+     * Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.
+     *
+     * @deprecated OpenAPI OpenCmsService is deprecated
+     *
+     * @param request - OpenCmsServiceRequest
+     *
+     * @returns OpenCmsServiceResponse
+     *
+     * @param OpenCmsServiceRequest $request
+     *
+     * @return OpenCmsServiceResponse
+     */
+    public function openCmsService($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->openCmsServiceWithOptions($request, $runtime);
+    }
+
+    /**
      * Creates or modifies an alert contact.
      *
      * @param request - PutContactRequest
@@ -11637,7 +12035,7 @@ class Cms extends OpenApiClient
      * Creates or modifies a monitoring data export configuration.
      *
      * @remarks
-     * > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
+     * > Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.
      *
      * @deprecated OpenAPI PutExporterOutput is deprecated
      *
@@ -11694,7 +12092,7 @@ class Cms extends OpenApiClient
      * Creates or modifies a monitoring data export configuration.
      *
      * @remarks
-     * > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
+     * > Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.
      *
      * @deprecated OpenAPI PutExporterOutput is deprecated
      *
@@ -12634,6 +13032,67 @@ class Cms extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->removeTagsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+     *
+     * @param request - ReportSyntheticFileUploadedRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ReportSyntheticFileUploadedResponse
+     *
+     * @param ReportSyntheticFileUploadedRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return ReportSyntheticFileUploadedResponse
+     */
+    public function reportSyntheticFileUploadedWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->fileName) {
+            @$query['FileName'] = $request->fileName;
+        }
+
+        if (null !== $request->fileType) {
+            @$query['FileType'] = $request->fileType;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ReportSyntheticFileUploaded',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ReportSyntheticFileUploadedResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+     *
+     * @param request - ReportSyntheticFileUploadedRequest
+     *
+     * @returns ReportSyntheticFileUploadedResponse
+     *
+     * @param ReportSyntheticFileUploadedRequest $request
+     *
+     * @return ReportSyntheticFileUploadedResponse
+     */
+    public function reportSyntheticFileUploaded($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->reportSyntheticFileUploadedWithOptions($request, $runtime);
     }
 
     /**

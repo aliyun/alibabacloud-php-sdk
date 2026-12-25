@@ -1,3 +1,13 @@
+2026-12-25 Version: 9.2.0
+- Support API CreateUserCloudAccess.
+- Support API DeleteResourceReportTask.
+- Support API DeleteUserCloudAccess.
+- Support API DescribeSiteMonitorExecutionPackage.
+- Support API GetSyntheticFileUploadURL.
+- Support API OpenCmsService.
+- Support API ReportSyntheticFileUploaded.
+
+
 2026-12-24 Version: 9.1.1
 - Generated php 2019-01-01 for Cms.
 
