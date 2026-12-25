@@ -14,9 +14,19 @@ class ProductVideoGenerationRequest extends Model
     public $aspectRatio;
 
     /**
+     * @var string
+     */
+    public $audioMode;
+
+    /**
      * @var int
      */
     public $duration;
+
+    /**
+     * @var string
+     */
+    public $model;
 
     /**
      * @var string[]
@@ -39,7 +49,9 @@ class ProductVideoGenerationRequest extends Model
     public $script;
     protected $_name = [
         'aspectRatio' => 'aspect_ratio',
+        'audioMode' => 'audio_mode',
         'duration' => 'duration',
+        'model' => 'model',
         'productImages' => 'product_images',
         'productTitle' => 'product_title',
         'resolution' => 'resolution',
@@ -61,8 +73,16 @@ class ProductVideoGenerationRequest extends Model
             $res['aspect_ratio'] = $this->aspectRatio;
         }
 
+        if (null !== $this->audioMode) {
+            $res['audio_mode'] = $this->audioMode;
+        }
+
         if (null !== $this->duration) {
             $res['duration'] = $this->duration;
+        }
+
+        if (null !== $this->model) {
+            $res['model'] = $this->model;
         }
 
         if (null !== $this->productImages) {
@@ -103,8 +123,16 @@ class ProductVideoGenerationRequest extends Model
             $model->aspectRatio = $map['aspect_ratio'];
         }
 
+        if (isset($map['audio_mode'])) {
+            $model->audioMode = $map['audio_mode'];
+        }
+
         if (isset($map['duration'])) {
             $model->duration = $map['duration'];
+        }
+
+        if (isset($map['model'])) {
+            $model->model = $map['model'];
         }
 
         if (isset($map['product_images'])) {

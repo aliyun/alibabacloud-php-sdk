@@ -6132,8 +6132,16 @@ class Aidge extends OpenApiClient
             @$query['aspect_ratio'] = $request->aspectRatio;
         }
 
+        if (null !== $request->audioMode) {
+            @$query['audio_mode'] = $request->audioMode;
+        }
+
         if (null !== $request->duration) {
             @$query['duration'] = $request->duration;
+        }
+
+        if (null !== $request->model) {
+            @$query['model'] = $request->model;
         }
 
         if (null !== $request->productImagesShrink) {
