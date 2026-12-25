@@ -11,11 +11,6 @@ class data extends Model
     /**
      * @var string
      */
-    public $callSummary;
-
-    /**
-     * @var string
-     */
     public $feedbackInfo;
 
     /**
@@ -53,7 +48,6 @@ class data extends Model
      */
     public $statusBefore;
     protected $_name = [
-        'callSummary' => 'CallSummary',
         'feedbackInfo' => 'FeedbackInfo',
         'gmtCreate' => 'GmtCreate',
         'noIntentionReason' => 'NoIntentionReason',
@@ -72,10 +66,6 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
-        if (null !== $this->callSummary) {
-            $res['CallSummary'] = $this->callSummary;
-        }
-
         if (null !== $this->feedbackInfo) {
             $res['FeedbackInfo'] = $this->feedbackInfo;
         }
@@ -119,10 +109,6 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
-        if (isset($map['CallSummary'])) {
-            $model->callSummary = $map['CallSummary'];
-        }
-
         if (isset($map['FeedbackInfo'])) {
             $model->feedbackInfo = $map['FeedbackInfo'];
         }

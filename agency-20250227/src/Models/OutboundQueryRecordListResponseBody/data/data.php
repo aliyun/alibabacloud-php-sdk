@@ -9,16 +9,6 @@ use AlibabaCloud\Dara\Model;
 class data extends Model
 {
     /**
-     * @var string
-     */
-    public $asrText;
-
-    /**
-     * @var string
-     */
-    public $asrTextShow;
-
-    /**
      * @var int
      */
     public $callDuration;
@@ -84,32 +74,10 @@ class data extends Model
     public $gmtCreate;
 
     /**
-     * @var bool
-     */
-    public $hasAsrText;
-
-    /**
-     * @var bool
-     */
-    public $hasRecording;
-
-    /**
      * @var string
      */
     public $leadName;
-
-    /**
-     * @var string
-     */
-    public $recordingUrl;
-
-    /**
-     * @var string
-     */
-    public $summary;
     protected $_name = [
-        'asrText' => 'AsrText',
-        'asrTextShow' => 'AsrTextShow',
         'callDuration' => 'CallDuration',
         'callEndTime' => 'CallEndTime',
         'callStartTime' => 'CallStartTime',
@@ -123,11 +91,7 @@ class data extends Model
         'customerName' => 'CustomerName',
         'customerUid' => 'CustomerUid',
         'gmtCreate' => 'GmtCreate',
-        'hasAsrText' => 'HasAsrText',
-        'hasRecording' => 'HasRecording',
         'leadName' => 'LeadName',
-        'recordingUrl' => 'RecordingUrl',
-        'summary' => 'Summary',
     ];
 
     public function validate()
@@ -138,14 +102,6 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
-        if (null !== $this->asrText) {
-            $res['AsrText'] = $this->asrText;
-        }
-
-        if (null !== $this->asrTextShow) {
-            $res['AsrTextShow'] = $this->asrTextShow;
-        }
-
         if (null !== $this->callDuration) {
             $res['CallDuration'] = $this->callDuration;
         }
@@ -198,24 +154,8 @@ class data extends Model
             $res['GmtCreate'] = $this->gmtCreate;
         }
 
-        if (null !== $this->hasAsrText) {
-            $res['HasAsrText'] = $this->hasAsrText;
-        }
-
-        if (null !== $this->hasRecording) {
-            $res['HasRecording'] = $this->hasRecording;
-        }
-
         if (null !== $this->leadName) {
             $res['LeadName'] = $this->leadName;
-        }
-
-        if (null !== $this->recordingUrl) {
-            $res['RecordingUrl'] = $this->recordingUrl;
-        }
-
-        if (null !== $this->summary) {
-            $res['Summary'] = $this->summary;
         }
 
         return $res;
@@ -229,14 +169,6 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
-        if (isset($map['AsrText'])) {
-            $model->asrText = $map['AsrText'];
-        }
-
-        if (isset($map['AsrTextShow'])) {
-            $model->asrTextShow = $map['AsrTextShow'];
-        }
-
         if (isset($map['CallDuration'])) {
             $model->callDuration = $map['CallDuration'];
         }
@@ -289,24 +221,8 @@ class data extends Model
             $model->gmtCreate = $map['GmtCreate'];
         }
 
-        if (isset($map['HasAsrText'])) {
-            $model->hasAsrText = $map['HasAsrText'];
-        }
-
-        if (isset($map['HasRecording'])) {
-            $model->hasRecording = $map['HasRecording'];
-        }
-
         if (isset($map['LeadName'])) {
             $model->leadName = $map['LeadName'];
-        }
-
-        if (isset($map['RecordingUrl'])) {
-            $model->recordingUrl = $map['RecordingUrl'];
-        }
-
-        if (isset($map['Summary'])) {
-            $model->summary = $map['Summary'];
         }
 
         return $model;
