@@ -1778,6 +1778,10 @@ class WebsiteBuild extends OpenApiClient
     {
         $request->validate();
         $body = [];
+        if (null !== $request->knowledgeBaseId) {
+            @$body['KnowledgeBaseId'] = $request->knowledgeBaseId;
+        }
+
         if (null !== $request->text) {
             @$body['Text'] = $request->text;
         }
@@ -1996,6 +2000,10 @@ class WebsiteBuild extends OpenApiClient
             @$body['Messages'] = $request->messages;
         }
 
+        if (null !== $request->metaData) {
+            @$body['MetaData'] = $request->metaData;
+        }
+
         if (null !== $request->siteId) {
             @$body['SiteId'] = $request->siteId;
         }
@@ -2062,6 +2070,10 @@ class WebsiteBuild extends OpenApiClient
 
         if (null !== $request->messages) {
             @$body['Messages'] = $request->messages;
+        }
+
+        if (null !== $request->metaData) {
+            @$body['MetaData'] = $request->metaData;
         }
 
         if (null !== $request->siteId) {
@@ -2828,6 +2840,18 @@ class WebsiteBuild extends OpenApiClient
 
         if (null !== $request->channelsShrink) {
             @$query['Channels'] = $request->channelsShrink;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        if (null !== $request->expectedWebsiteDraftVersion) {
+            @$query['ExpectedWebsiteDraftVersion'] = $request->expectedWebsiteDraftVersion;
+        }
+
+        if (null !== $request->takeOverWebsite) {
+            @$query['TakeOverWebsite'] = $request->takeOverWebsite;
         }
 
         if (null !== $request->websiteId) {
@@ -13403,6 +13427,14 @@ class WebsiteBuild extends OpenApiClient
             @$query['DraftId'] = $request->draftId;
         }
 
+        if (null !== $request->expectedWebsiteDraftVersion) {
+            @$query['ExpectedWebsiteDraftVersion'] = $request->expectedWebsiteDraftVersion;
+        }
+
+        if (null !== $request->websiteId) {
+            @$query['WebsiteId'] = $request->websiteId;
+        }
+
         $req = new OpenApiRequest([
             'query' => Utils::query($query),
         ]);
@@ -13533,8 +13565,16 @@ class WebsiteBuild extends OpenApiClient
             @$query['DraftId'] = $request->draftId;
         }
 
+        if (null !== $request->expectedWebsiteDraftVersion) {
+            @$query['ExpectedWebsiteDraftVersion'] = $request->expectedWebsiteDraftVersion;
+        }
+
         if (null !== $request->userRequirement) {
             @$query['UserRequirement'] = $request->userRequirement;
+        }
+
+        if (null !== $request->websiteId) {
+            @$query['WebsiteId'] = $request->websiteId;
         }
 
         $req = new OpenApiRequest([
@@ -14064,12 +14104,24 @@ class WebsiteBuild extends OpenApiClient
             @$query['ChannelAccountName'] = $request->channelAccountName;
         }
 
+        if (null !== $request->clearCoverImages) {
+            @$query['ClearCoverImages'] = $request->clearCoverImages;
+        }
+
         if (null !== $request->coverImagesShrink) {
             @$query['CoverImages'] = $request->coverImagesShrink;
         }
 
         if (null !== $request->draftId) {
             @$query['DraftId'] = $request->draftId;
+        }
+
+        if (null !== $request->expectedWebsiteDraftVersion) {
+            @$query['ExpectedWebsiteDraftVersion'] = $request->expectedWebsiteDraftVersion;
+        }
+
+        if (null !== $request->websiteId) {
+            @$query['WebsiteId'] = $request->websiteId;
         }
 
         if (null !== $request->websiteNavName) {
@@ -14872,6 +14924,14 @@ class WebsiteBuild extends OpenApiClient
         $query = [];
         if (null !== $request->draftId) {
             @$query['DraftId'] = $request->draftId;
+        }
+
+        if (null !== $request->expectedWebsiteDraftVersion) {
+            @$query['ExpectedWebsiteDraftVersion'] = $request->expectedWebsiteDraftVersion;
+        }
+
+        if (null !== $request->websiteId) {
+            @$query['WebsiteId'] = $request->websiteId;
         }
 
         $req = new OpenApiRequest([
@@ -15786,7 +15846,7 @@ class WebsiteBuild extends OpenApiClient
      * Updates the intelligent translation configuration for an application.
      *
      * @remarks
-     * Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+     * Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.
      *
      * @param tmpReq - UpdateAppTranslateConfigRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -15858,7 +15918,7 @@ class WebsiteBuild extends OpenApiClient
      * Updates the intelligent translation configuration for an application.
      *
      * @remarks
-     * Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+     * Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.
      *
      * @param request - UpdateAppTranslateConfigRequest
      *

@@ -11,8 +11,14 @@ class CreateAIStaffConversationRequest extends Model
     /**
      * @var string
      */
+    public $knowledgeBaseId;
+
+    /**
+     * @var string
+     */
     public $text;
     protected $_name = [
+        'knowledgeBaseId' => 'KnowledgeBaseId',
         'text' => 'Text',
     ];
 
@@ -24,6 +30,10 @@ class CreateAIStaffConversationRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->knowledgeBaseId) {
+            $res['KnowledgeBaseId'] = $this->knowledgeBaseId;
+        }
+
         if (null !== $this->text) {
             $res['Text'] = $this->text;
         }
@@ -39,6 +49,10 @@ class CreateAIStaffConversationRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['KnowledgeBaseId'])) {
+            $model->knowledgeBaseId = $map['KnowledgeBaseId'];
+        }
+
         if (isset($map['Text'])) {
             $model->text = $map['Text'];
         }

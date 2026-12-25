@@ -21,10 +21,28 @@ class CreateDistributionShrinkRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var int
+     */
+    public $expectedWebsiteDraftVersion;
+
+    /**
+     * @var bool
+     */
+    public $takeOverWebsite;
+
+    /**
+     * @var string
+     */
     public $websiteId;
     protected $_name = [
         'articleId' => 'ArticleId',
         'channelsShrink' => 'Channels',
+        'clientToken' => 'ClientToken',
+        'expectedWebsiteDraftVersion' => 'ExpectedWebsiteDraftVersion',
+        'takeOverWebsite' => 'TakeOverWebsite',
         'websiteId' => 'WebsiteId',
     ];
 
@@ -42,6 +60,18 @@ class CreateDistributionShrinkRequest extends Model
 
         if (null !== $this->channelsShrink) {
             $res['Channels'] = $this->channelsShrink;
+        }
+
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
+        if (null !== $this->expectedWebsiteDraftVersion) {
+            $res['ExpectedWebsiteDraftVersion'] = $this->expectedWebsiteDraftVersion;
+        }
+
+        if (null !== $this->takeOverWebsite) {
+            $res['TakeOverWebsite'] = $this->takeOverWebsite;
         }
 
         if (null !== $this->websiteId) {
@@ -65,6 +95,18 @@ class CreateDistributionShrinkRequest extends Model
 
         if (isset($map['Channels'])) {
             $model->channelsShrink = $map['Channels'];
+        }
+
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
+        if (isset($map['ExpectedWebsiteDraftVersion'])) {
+            $model->expectedWebsiteDraftVersion = $map['ExpectedWebsiteDraftVersion'];
+        }
+
+        if (isset($map['TakeOverWebsite'])) {
+            $model->takeOverWebsite = $map['TakeOverWebsite'];
         }
 
         if (isset($map['WebsiteId'])) {

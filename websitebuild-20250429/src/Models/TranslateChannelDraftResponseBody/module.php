@@ -60,6 +60,11 @@ class module extends Model
     public $draftId;
 
     /**
+     * @var int
+     */
+    public $draftVersion;
+
+    /**
      * @var string
      */
     public $externalId;
@@ -99,6 +104,7 @@ class module extends Model
         'channelType' => 'ChannelType',
         'coverImages' => 'CoverImages',
         'draftId' => 'DraftId',
+        'draftVersion' => 'DraftVersion',
         'externalId' => 'ExternalId',
         'externalUrl' => 'ExternalUrl',
         'failReason' => 'FailReason',
@@ -163,6 +169,10 @@ class module extends Model
 
         if (null !== $this->draftId) {
             $res['DraftId'] = $this->draftId;
+        }
+
+        if (null !== $this->draftVersion) {
+            $res['DraftVersion'] = $this->draftVersion;
         }
 
         if (null !== $this->externalId) {
@@ -245,6 +255,10 @@ class module extends Model
 
         if (isset($map['DraftId'])) {
             $model->draftId = $map['DraftId'];
+        }
+
+        if (isset($map['DraftVersion'])) {
+            $model->draftVersion = $map['DraftVersion'];
         }
 
         if (isset($map['ExternalId'])) {

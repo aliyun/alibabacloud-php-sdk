@@ -24,6 +24,11 @@ class SaveChannelDraftShrinkRequest extends Model
     public $channelAccountName;
 
     /**
+     * @var bool
+     */
+    public $clearCoverImages;
+
+    /**
      * @var string
      */
     public $coverImagesShrink;
@@ -34,6 +39,16 @@ class SaveChannelDraftShrinkRequest extends Model
     public $draftId;
 
     /**
+     * @var int
+     */
+    public $expectedWebsiteDraftVersion;
+
+    /**
+     * @var string
+     */
+    public $websiteId;
+
+    /**
      * @var string
      */
     public $websiteNavName;
@@ -41,8 +56,11 @@ class SaveChannelDraftShrinkRequest extends Model
         'adaptedContent' => 'AdaptedContent',
         'adaptedTitle' => 'AdaptedTitle',
         'channelAccountName' => 'ChannelAccountName',
+        'clearCoverImages' => 'ClearCoverImages',
         'coverImagesShrink' => 'CoverImages',
         'draftId' => 'DraftId',
+        'expectedWebsiteDraftVersion' => 'ExpectedWebsiteDraftVersion',
+        'websiteId' => 'WebsiteId',
         'websiteNavName' => 'WebsiteNavName',
     ];
 
@@ -66,12 +84,24 @@ class SaveChannelDraftShrinkRequest extends Model
             $res['ChannelAccountName'] = $this->channelAccountName;
         }
 
+        if (null !== $this->clearCoverImages) {
+            $res['ClearCoverImages'] = $this->clearCoverImages;
+        }
+
         if (null !== $this->coverImagesShrink) {
             $res['CoverImages'] = $this->coverImagesShrink;
         }
 
         if (null !== $this->draftId) {
             $res['DraftId'] = $this->draftId;
+        }
+
+        if (null !== $this->expectedWebsiteDraftVersion) {
+            $res['ExpectedWebsiteDraftVersion'] = $this->expectedWebsiteDraftVersion;
+        }
+
+        if (null !== $this->websiteId) {
+            $res['WebsiteId'] = $this->websiteId;
         }
 
         if (null !== $this->websiteNavName) {
@@ -101,12 +131,24 @@ class SaveChannelDraftShrinkRequest extends Model
             $model->channelAccountName = $map['ChannelAccountName'];
         }
 
+        if (isset($map['ClearCoverImages'])) {
+            $model->clearCoverImages = $map['ClearCoverImages'];
+        }
+
         if (isset($map['CoverImages'])) {
             $model->coverImagesShrink = $map['CoverImages'];
         }
 
         if (isset($map['DraftId'])) {
             $model->draftId = $map['DraftId'];
+        }
+
+        if (isset($map['ExpectedWebsiteDraftVersion'])) {
+            $model->expectedWebsiteDraftVersion = $map['ExpectedWebsiteDraftVersion'];
+        }
+
+        if (isset($map['WebsiteId'])) {
+            $model->websiteId = $map['WebsiteId'];
         }
 
         if (isset($map['WebsiteNavName'])) {

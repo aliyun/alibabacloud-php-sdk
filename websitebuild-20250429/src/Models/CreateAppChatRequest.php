@@ -31,12 +31,18 @@ class CreateAppChatRequest extends Model
     /**
      * @var string
      */
+    public $metaData;
+
+    /**
+     * @var string
+     */
     public $siteId;
     protected $_name = [
         'botId' => 'BotId',
         'chatId' => 'ChatId',
         'conversationId' => 'ConversationId',
         'messages' => 'Messages',
+        'metaData' => 'MetaData',
         'siteId' => 'SiteId',
     ];
 
@@ -62,6 +68,10 @@ class CreateAppChatRequest extends Model
 
         if (null !== $this->messages) {
             $res['Messages'] = $this->messages;
+        }
+
+        if (null !== $this->metaData) {
+            $res['MetaData'] = $this->metaData;
         }
 
         if (null !== $this->siteId) {
@@ -93,6 +103,10 @@ class CreateAppChatRequest extends Model
 
         if (isset($map['Messages'])) {
             $model->messages = $map['Messages'];
+        }
+
+        if (isset($map['MetaData'])) {
+            $model->metaData = $map['MetaData'];
         }
 
         if (isset($map['SiteId'])) {

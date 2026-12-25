@@ -25,6 +25,11 @@ class SaveChannelDraftRequest extends Model
     public $channelAccountName;
 
     /**
+     * @var bool
+     */
+    public $clearCoverImages;
+
+    /**
      * @var coverImages[]
      */
     public $coverImages;
@@ -35,6 +40,16 @@ class SaveChannelDraftRequest extends Model
     public $draftId;
 
     /**
+     * @var int
+     */
+    public $expectedWebsiteDraftVersion;
+
+    /**
+     * @var string
+     */
+    public $websiteId;
+
+    /**
      * @var string
      */
     public $websiteNavName;
@@ -42,8 +57,11 @@ class SaveChannelDraftRequest extends Model
         'adaptedContent' => 'AdaptedContent',
         'adaptedTitle' => 'AdaptedTitle',
         'channelAccountName' => 'ChannelAccountName',
+        'clearCoverImages' => 'ClearCoverImages',
         'coverImages' => 'CoverImages',
         'draftId' => 'DraftId',
+        'expectedWebsiteDraftVersion' => 'ExpectedWebsiteDraftVersion',
+        'websiteId' => 'WebsiteId',
         'websiteNavName' => 'WebsiteNavName',
     ];
 
@@ -70,6 +88,10 @@ class SaveChannelDraftRequest extends Model
             $res['ChannelAccountName'] = $this->channelAccountName;
         }
 
+        if (null !== $this->clearCoverImages) {
+            $res['ClearCoverImages'] = $this->clearCoverImages;
+        }
+
         if (null !== $this->coverImages) {
             if (\is_array($this->coverImages)) {
                 $res['CoverImages'] = [];
@@ -83,6 +105,14 @@ class SaveChannelDraftRequest extends Model
 
         if (null !== $this->draftId) {
             $res['DraftId'] = $this->draftId;
+        }
+
+        if (null !== $this->expectedWebsiteDraftVersion) {
+            $res['ExpectedWebsiteDraftVersion'] = $this->expectedWebsiteDraftVersion;
+        }
+
+        if (null !== $this->websiteId) {
+            $res['WebsiteId'] = $this->websiteId;
         }
 
         if (null !== $this->websiteNavName) {
@@ -112,6 +142,10 @@ class SaveChannelDraftRequest extends Model
             $model->channelAccountName = $map['ChannelAccountName'];
         }
 
+        if (isset($map['ClearCoverImages'])) {
+            $model->clearCoverImages = $map['ClearCoverImages'];
+        }
+
         if (isset($map['CoverImages'])) {
             if (!empty($map['CoverImages'])) {
                 $model->coverImages = [];
@@ -125,6 +159,14 @@ class SaveChannelDraftRequest extends Model
 
         if (isset($map['DraftId'])) {
             $model->draftId = $map['DraftId'];
+        }
+
+        if (isset($map['ExpectedWebsiteDraftVersion'])) {
+            $model->expectedWebsiteDraftVersion = $map['ExpectedWebsiteDraftVersion'];
+        }
+
+        if (isset($map['WebsiteId'])) {
+            $model->websiteId = $map['WebsiteId'];
         }
 
         if (isset($map['WebsiteNavName'])) {

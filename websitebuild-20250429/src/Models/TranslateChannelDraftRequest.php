@@ -12,8 +12,20 @@ class TranslateChannelDraftRequest extends Model
      * @var string
      */
     public $draftId;
+
+    /**
+     * @var int
+     */
+    public $expectedWebsiteDraftVersion;
+
+    /**
+     * @var string
+     */
+    public $websiteId;
     protected $_name = [
         'draftId' => 'DraftId',
+        'expectedWebsiteDraftVersion' => 'ExpectedWebsiteDraftVersion',
+        'websiteId' => 'WebsiteId',
     ];
 
     public function validate()
@@ -26,6 +38,14 @@ class TranslateChannelDraftRequest extends Model
         $res = [];
         if (null !== $this->draftId) {
             $res['DraftId'] = $this->draftId;
+        }
+
+        if (null !== $this->expectedWebsiteDraftVersion) {
+            $res['ExpectedWebsiteDraftVersion'] = $this->expectedWebsiteDraftVersion;
+        }
+
+        if (null !== $this->websiteId) {
+            $res['WebsiteId'] = $this->websiteId;
         }
 
         return $res;
@@ -41,6 +61,14 @@ class TranslateChannelDraftRequest extends Model
         $model = new self();
         if (isset($map['DraftId'])) {
             $model->draftId = $map['DraftId'];
+        }
+
+        if (isset($map['ExpectedWebsiteDraftVersion'])) {
+            $model->expectedWebsiteDraftVersion = $map['ExpectedWebsiteDraftVersion'];
+        }
+
+        if (isset($map['WebsiteId'])) {
+            $model->websiteId = $map['WebsiteId'];
         }
 
         return $model;

@@ -61,6 +61,11 @@ class ContentPlanTopic extends Model
     /**
      * @var string
      */
+    public $plannedWebsiteId;
+
+    /**
+     * @var string
+     */
     public $projectId;
 
     /**
@@ -109,6 +114,11 @@ class ContentPlanTopic extends Model
     public $websiteDraftId;
 
     /**
+     * @var int
+     */
+    public $websiteDraftVersion;
+
+    /**
      * @var string
      */
     public $websiteId;
@@ -133,6 +143,7 @@ class ContentPlanTopic extends Model
         'needsAttention' => 'NeedsAttention',
         'originType' => 'OriginType',
         'planId' => 'PlanId',
+        'plannedWebsiteId' => 'PlannedWebsiteId',
         'projectId' => 'ProjectId',
         'rationale' => 'Rationale',
         'recommendedChannels' => 'RecommendedChannels',
@@ -143,6 +154,7 @@ class ContentPlanTopic extends Model
         'title' => 'Title',
         'topicId' => 'TopicId',
         'websiteDraftId' => 'WebsiteDraftId',
+        'websiteDraftVersion' => 'WebsiteDraftVersion',
         'websiteId' => 'WebsiteId',
         'websiteStatus' => 'WebsiteStatus',
         'writingDirection' => 'WritingDirection',
@@ -209,6 +221,10 @@ class ContentPlanTopic extends Model
             $res['PlanId'] = $this->planId;
         }
 
+        if (null !== $this->plannedWebsiteId) {
+            $res['PlannedWebsiteId'] = $this->plannedWebsiteId;
+        }
+
         if (null !== $this->projectId) {
             $res['ProjectId'] = $this->projectId;
         }
@@ -254,6 +270,10 @@ class ContentPlanTopic extends Model
 
         if (null !== $this->websiteDraftId) {
             $res['WebsiteDraftId'] = $this->websiteDraftId;
+        }
+
+        if (null !== $this->websiteDraftVersion) {
+            $res['WebsiteDraftVersion'] = $this->websiteDraftVersion;
         }
 
         if (null !== $this->websiteId) {
@@ -326,6 +346,10 @@ class ContentPlanTopic extends Model
             $model->planId = $map['PlanId'];
         }
 
+        if (isset($map['PlannedWebsiteId'])) {
+            $model->plannedWebsiteId = $map['PlannedWebsiteId'];
+        }
+
         if (isset($map['ProjectId'])) {
             $model->projectId = $map['ProjectId'];
         }
@@ -371,6 +395,10 @@ class ContentPlanTopic extends Model
 
         if (isset($map['WebsiteDraftId'])) {
             $model->websiteDraftId = $map['WebsiteDraftId'];
+        }
+
+        if (isset($map['WebsiteDraftVersion'])) {
+            $model->websiteDraftVersion = $map['WebsiteDraftVersion'];
         }
 
         if (isset($map['WebsiteId'])) {

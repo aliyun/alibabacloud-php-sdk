@@ -14,12 +14,24 @@ class RewriteChannelTitleRequest extends Model
     public $draftId;
 
     /**
+     * @var int
+     */
+    public $expectedWebsiteDraftVersion;
+
+    /**
      * @var string
      */
     public $userRequirement;
+
+    /**
+     * @var string
+     */
+    public $websiteId;
     protected $_name = [
         'draftId' => 'DraftId',
+        'expectedWebsiteDraftVersion' => 'ExpectedWebsiteDraftVersion',
         'userRequirement' => 'UserRequirement',
+        'websiteId' => 'WebsiteId',
     ];
 
     public function validate()
@@ -34,8 +46,16 @@ class RewriteChannelTitleRequest extends Model
             $res['DraftId'] = $this->draftId;
         }
 
+        if (null !== $this->expectedWebsiteDraftVersion) {
+            $res['ExpectedWebsiteDraftVersion'] = $this->expectedWebsiteDraftVersion;
+        }
+
         if (null !== $this->userRequirement) {
             $res['UserRequirement'] = $this->userRequirement;
+        }
+
+        if (null !== $this->websiteId) {
+            $res['WebsiteId'] = $this->websiteId;
         }
 
         return $res;
@@ -53,8 +73,16 @@ class RewriteChannelTitleRequest extends Model
             $model->draftId = $map['DraftId'];
         }
 
+        if (isset($map['ExpectedWebsiteDraftVersion'])) {
+            $model->expectedWebsiteDraftVersion = $map['ExpectedWebsiteDraftVersion'];
+        }
+
         if (isset($map['UserRequirement'])) {
             $model->userRequirement = $map['UserRequirement'];
+        }
+
+        if (isset($map['WebsiteId'])) {
+            $model->websiteId = $map['WebsiteId'];
         }
 
         return $model;
