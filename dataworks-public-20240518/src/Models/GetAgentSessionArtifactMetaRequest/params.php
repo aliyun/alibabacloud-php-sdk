@@ -14,11 +14,23 @@ class params extends Model
     public $artifactPath;
 
     /**
+     * @var bool
+     */
+    public $includeContent;
+
+    /**
+     * @var bool
+     */
+    public $includeDownloadUrl;
+
+    /**
      * @var string
      */
     public $sessionId;
     protected $_name = [
         'artifactPath' => 'ArtifactPath',
+        'includeContent' => 'IncludeContent',
+        'includeDownloadUrl' => 'IncludeDownloadUrl',
         'sessionId' => 'SessionId',
     ];
 
@@ -32,6 +44,14 @@ class params extends Model
         $res = [];
         if (null !== $this->artifactPath) {
             $res['ArtifactPath'] = $this->artifactPath;
+        }
+
+        if (null !== $this->includeContent) {
+            $res['IncludeContent'] = $this->includeContent;
+        }
+
+        if (null !== $this->includeDownloadUrl) {
+            $res['IncludeDownloadUrl'] = $this->includeDownloadUrl;
         }
 
         if (null !== $this->sessionId) {
@@ -51,6 +71,14 @@ class params extends Model
         $model = new self();
         if (isset($map['ArtifactPath'])) {
             $model->artifactPath = $map['ArtifactPath'];
+        }
+
+        if (isset($map['IncludeContent'])) {
+            $model->includeContent = $map['IncludeContent'];
+        }
+
+        if (isset($map['IncludeDownloadUrl'])) {
+            $model->includeDownloadUrl = $map['IncludeDownloadUrl'];
         }
 
         if (isset($map['SessionId'])) {

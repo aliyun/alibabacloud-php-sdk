@@ -16,9 +16,15 @@ class meta extends Model
     /**
      * @var bool
      */
+    public $includePendingInteractions;
+
+    /**
+     * @var bool
+     */
     public $isReload;
     protected $_name = [
         'beginLogOffset' => 'BeginLogOffset',
+        'includePendingInteractions' => 'IncludePendingInteractions',
         'isReload' => 'IsReload',
     ];
 
@@ -32,6 +38,10 @@ class meta extends Model
         $res = [];
         if (null !== $this->beginLogOffset) {
             $res['BeginLogOffset'] = $this->beginLogOffset;
+        }
+
+        if (null !== $this->includePendingInteractions) {
+            $res['IncludePendingInteractions'] = $this->includePendingInteractions;
         }
 
         if (null !== $this->isReload) {
@@ -51,6 +61,10 @@ class meta extends Model
         $model = new self();
         if (isset($map['BeginLogOffset'])) {
             $model->beginLogOffset = $map['BeginLogOffset'];
+        }
+
+        if (isset($map['IncludePendingInteractions'])) {
+            $model->includePendingInteractions = $map['IncludePendingInteractions'];
         }
 
         if (isset($map['IsReload'])) {

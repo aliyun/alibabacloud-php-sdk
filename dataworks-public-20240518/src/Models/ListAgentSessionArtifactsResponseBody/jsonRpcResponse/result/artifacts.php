@@ -11,6 +11,11 @@ class artifacts extends Model
     /**
      * @var string
      */
+    public $artifactId;
+
+    /**
+     * @var string
+     */
     public $artifactName;
 
     /**
@@ -22,10 +27,17 @@ class artifacts extends Model
      * @var string
      */
     public $artifactType;
+
+    /**
+     * @var int
+     */
+    public $fileSize;
     protected $_name = [
+        'artifactId' => 'ArtifactId',
         'artifactName' => 'ArtifactName',
         'artifactPath' => 'ArtifactPath',
         'artifactType' => 'ArtifactType',
+        'fileSize' => 'FileSize',
     ];
 
     public function validate()
@@ -36,6 +48,10 @@ class artifacts extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->artifactId) {
+            $res['ArtifactId'] = $this->artifactId;
+        }
+
         if (null !== $this->artifactName) {
             $res['ArtifactName'] = $this->artifactName;
         }
@@ -46,6 +62,10 @@ class artifacts extends Model
 
         if (null !== $this->artifactType) {
             $res['ArtifactType'] = $this->artifactType;
+        }
+
+        if (null !== $this->fileSize) {
+            $res['FileSize'] = $this->fileSize;
         }
 
         return $res;
@@ -59,6 +79,10 @@ class artifacts extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ArtifactId'])) {
+            $model->artifactId = $map['ArtifactId'];
+        }
+
         if (isset($map['ArtifactName'])) {
             $model->artifactName = $map['ArtifactName'];
         }
@@ -69,6 +93,10 @@ class artifacts extends Model
 
         if (isset($map['ArtifactType'])) {
             $model->artifactType = $map['ArtifactType'];
+        }
+
+        if (isset($map['FileSize'])) {
+            $model->fileSize = $map['FileSize'];
         }
 
         return $model;
