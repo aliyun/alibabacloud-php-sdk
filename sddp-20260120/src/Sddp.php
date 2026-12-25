@@ -20,6 +20,8 @@ use AlibabaCloud\SDK\Sddp\V20260120\Models\CreateRevisionsResponse;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\DeleteDataMaskingRuleRequest;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\DeleteDataMaskingRuleResponse;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\DeleteDataMaskingRuleShrinkRequest;
+use AlibabaCloud\SDK\Sddp\V20260120\Models\DetectOssObjectRequest;
+use AlibabaCloud\SDK\Sddp\V20260120\Models\DetectOssObjectResponse;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\GetDataMaskingAccountCountRequest;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\GetDataMaskingAccountCountResponse;
 use AlibabaCloud\SDK\Sddp\V20260120\Models\GetDataMaskingColumnCountRequest;
@@ -689,6 +691,137 @@ class Sddp extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteDataMaskingRuleWithOptions($request, $runtime);
+    }
+
+    /**
+     * Asynchronously detects an OSS object by using a specified detection template, or queries the task status, rule hits, and sensitive data samples by using a result ID.
+     *
+     * @remarks
+     * ### Submit a detection task
+     * Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+     * The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.
+     * ```text
+     * BucketRegionId=cn-zhangjiakou
+     * BucketName=example-bucket
+     * ObjectKey=examples/devices.csv
+     * TemplateId=10
+     * ```
+     * ### Query detection results
+     * Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+     * The following is an example of query parameters. Replace ResultId with the value returned during submission.
+     * ```text
+     * BucketRegionId=cn-zhangjiakou
+     * BucketName=example-bucket
+     * ObjectKey=examples/devices.csv
+     * ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+     * ```
+     * - PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.
+     * - SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.
+     * - FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+     * The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.
+     * ### Interpret matched results
+     * For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+     * Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.
+     *
+     * @param request - DetectOssObjectRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DetectOssObjectResponse
+     *
+     * @param DetectOssObjectRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return DetectOssObjectResponse
+     */
+    public function detectOssObjectWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->bucketName) {
+            @$query['BucketName'] = $request->bucketName;
+        }
+
+        if (null !== $request->bucketRegionId) {
+            @$query['BucketRegionId'] = $request->bucketRegionId;
+        }
+
+        if (null !== $request->lang) {
+            @$query['Lang'] = $request->lang;
+        }
+
+        if (null !== $request->objectKey) {
+            @$query['ObjectKey'] = $request->objectKey;
+        }
+
+        if (null !== $request->resultId) {
+            @$query['ResultId'] = $request->resultId;
+        }
+
+        if (null !== $request->templateId) {
+            @$query['TemplateId'] = $request->templateId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DetectOssObject',
+            'version' => '2026-01-20',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DetectOssObjectResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Asynchronously detects an OSS object by using a specified detection template, or queries the task status, rule hits, and sensitive data samples by using a result ID.
+     *
+     * @remarks
+     * ### Submit a detection task
+     * Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+     * The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.
+     * ```text
+     * BucketRegionId=cn-zhangjiakou
+     * BucketName=example-bucket
+     * ObjectKey=examples/devices.csv
+     * TemplateId=10
+     * ```
+     * ### Query detection results
+     * Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+     * The following is an example of query parameters. Replace ResultId with the value returned during submission.
+     * ```text
+     * BucketRegionId=cn-zhangjiakou
+     * BucketName=example-bucket
+     * ObjectKey=examples/devices.csv
+     * ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+     * ```
+     * - PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.
+     * - SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.
+     * - FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+     * The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.
+     * ### Interpret matched results
+     * For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+     * Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.
+     *
+     * @param request - DetectOssObjectRequest
+     *
+     * @returns DetectOssObjectResponse
+     *
+     * @param DetectOssObjectRequest $request
+     *
+     * @return DetectOssObjectResponse
+     */
+    public function detectOssObject($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->detectOssObjectWithOptions($request, $runtime);
     }
 
     /**
