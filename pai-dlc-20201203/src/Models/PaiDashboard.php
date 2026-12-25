@@ -11,6 +11,16 @@ class PaiDashboard extends Model
     /**
      * @var string
      */
+    public $creationTime;
+
+    /**
+     * @var string
+     */
+    public $creatorId;
+
+    /**
+     * @var string
+     */
     public $dashboardId;
 
     /**
@@ -52,6 +62,11 @@ class PaiDashboard extends Model
      * @var string
      */
     public $importStatus;
+
+    /**
+     * @var string
+     */
+    public $modifiedTime;
 
     /**
      * @var string
@@ -193,6 +208,8 @@ class PaiDashboard extends Model
      */
     public $workspaceId;
     protected $_name = [
+        'creationTime' => 'CreationTime',
+        'creatorId' => 'CreatorId',
         'dashboardId' => 'DashboardId',
         'displayName' => 'DisplayName',
         'enablePublicIngest' => 'EnablePublicIngest',
@@ -202,6 +219,7 @@ class PaiDashboard extends Model
         'importMountSummary' => 'ImportMountSummary',
         'importMounts' => 'ImportMounts',
         'importStatus' => 'ImportStatus',
+        'modifiedTime' => 'ModifiedTime',
         'nasDataSourceId' => 'NasDataSourceId',
         'nasPath' => 'NasPath',
         'nasUri' => 'NasUri',
@@ -252,6 +270,14 @@ class PaiDashboard extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->creationTime) {
+            $res['CreationTime'] = $this->creationTime;
+        }
+
+        if (null !== $this->creatorId) {
+            $res['CreatorId'] = $this->creatorId;
+        }
+
         if (null !== $this->dashboardId) {
             $res['DashboardId'] = $this->dashboardId;
         }
@@ -300,6 +326,10 @@ class PaiDashboard extends Model
 
         if (null !== $this->importStatus) {
             $res['ImportStatus'] = $this->importStatus;
+        }
+
+        if (null !== $this->modifiedTime) {
+            $res['ModifiedTime'] = $this->modifiedTime;
         }
 
         if (null !== $this->nasDataSourceId) {
@@ -425,6 +455,14 @@ class PaiDashboard extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['CreationTime'])) {
+            $model->creationTime = $map['CreationTime'];
+        }
+
+        if (isset($map['CreatorId'])) {
+            $model->creatorId = $map['CreatorId'];
+        }
+
         if (isset($map['DashboardId'])) {
             $model->dashboardId = $map['DashboardId'];
         }
@@ -473,6 +511,10 @@ class PaiDashboard extends Model
 
         if (isset($map['ImportStatus'])) {
             $model->importStatus = $map['ImportStatus'];
+        }
+
+        if (isset($map['ModifiedTime'])) {
+            $model->modifiedTime = $map['ModifiedTime'];
         }
 
         if (isset($map['NasDataSourceId'])) {

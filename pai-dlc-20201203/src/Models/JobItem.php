@@ -217,6 +217,11 @@ class JobItem extends Model
     public $retryCount;
 
     /**
+     * @var float
+     */
+    public $runningDuration;
+
+    /**
      * @var string
      */
     public $schedulingStrategy;
@@ -367,6 +372,7 @@ class JobItem extends Model
         'resourceType' => 'ResourceType',
         'restartTimes' => 'RestartTimes',
         'retryCount' => 'RetryCount',
+        'runningDuration' => 'RunningDuration',
         'schedulingStrategy' => 'SchedulingStrategy',
         'settings' => 'Settings',
         'status' => 'Status',
@@ -643,6 +649,10 @@ class JobItem extends Model
 
         if (null !== $this->retryCount) {
             $res['RetryCount'] = $this->retryCount;
+        }
+
+        if (null !== $this->runningDuration) {
+            $res['RunningDuration'] = $this->runningDuration;
         }
 
         if (null !== $this->schedulingStrategy) {
@@ -965,6 +975,10 @@ class JobItem extends Model
 
         if (isset($map['RetryCount'])) {
             $model->retryCount = $map['RetryCount'];
+        }
+
+        if (isset($map['RunningDuration'])) {
+            $model->runningDuration = $map['RunningDuration'];
         }
 
         if (isset($map['SchedulingStrategy'])) {
