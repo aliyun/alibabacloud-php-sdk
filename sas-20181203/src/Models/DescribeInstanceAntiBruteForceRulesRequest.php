@@ -21,6 +21,11 @@ class DescribeInstanceAntiBruteForceRulesRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $resourceOwnerId;
 
     /**
@@ -35,6 +40,7 @@ class DescribeInstanceAntiBruteForceRulesRequest extends Model
     protected $_name = [
         'currentPage' => 'CurrentPage',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'resourceOwnerId' => 'ResourceOwnerId',
         'sourceIp' => 'SourceIp',
         'uuidList' => 'UuidList',
@@ -57,6 +63,10 @@ class DescribeInstanceAntiBruteForceRulesRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->resourceOwnerId) {
@@ -95,6 +105,10 @@ class DescribeInstanceAntiBruteForceRulesRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ResourceOwnerId'])) {

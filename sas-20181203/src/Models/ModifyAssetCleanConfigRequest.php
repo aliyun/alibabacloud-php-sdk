@@ -13,8 +13,14 @@ class ModifyAssetCleanConfigRequest extends Model
      * @var assetCleanConfigs[]
      */
     public $assetCleanConfigs;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'assetCleanConfigs' => 'AssetCleanConfigs',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -39,6 +45,10 @@ class ModifyAssetCleanConfigRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -59,6 +69,10 @@ class ModifyAssetCleanConfigRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

@@ -34,6 +34,11 @@ class ListSystemClientRulesRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleName;
@@ -53,6 +58,7 @@ class ListSystemClientRulesRequest extends Model
         'isContainer' => 'IsContainer',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleName' => 'RuleName',
         'ruleTypes' => 'RuleTypes',
         'systemType' => 'SystemType',
@@ -97,6 +103,10 @@ class ListSystemClientRulesRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleName) {
@@ -154,6 +164,10 @@ class ListSystemClientRulesRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleName'])) {

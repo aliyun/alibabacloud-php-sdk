@@ -17,9 +17,15 @@ class GetModuleTrialAuthInfoRequest extends Model
      * @var string
      */
     public $moduleCode;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'lang' => 'Lang',
         'moduleCode' => 'ModuleCode',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class GetModuleTrialAuthInfoRequest extends Model
 
         if (null !== $this->moduleCode) {
             $res['ModuleCode'] = $this->moduleCode;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class GetModuleTrialAuthInfoRequest extends Model
 
         if (isset($map['ModuleCode'])) {
             $model->moduleCode = $map['ModuleCode'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

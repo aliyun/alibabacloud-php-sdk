@@ -14,11 +14,17 @@ class DescribeUuidVulNumClassifyStatisticRequest extends Model
     public $imageVul;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuids;
     protected $_name = [
         'imageVul' => 'ImageVul',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuids' => 'Uuids',
     ];
 
@@ -32,6 +38,10 @@ class DescribeUuidVulNumClassifyStatisticRequest extends Model
         $res = [];
         if (null !== $this->imageVul) {
             $res['ImageVul'] = $this->imageVul;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuids) {
@@ -51,6 +61,10 @@ class DescribeUuidVulNumClassifyStatisticRequest extends Model
         $model = new self();
         if (isset($map['ImageVul'])) {
             $model->imageVul = $map['ImageVul'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Uuids'])) {

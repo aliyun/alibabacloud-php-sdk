@@ -22,10 +22,16 @@ class DescribeUniBackupPoliciesRequest extends Model
      * @var string
      */
     public $policyName;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'currentPage' => 'CurrentPage',
         'pageSize' => 'PageSize',
         'policyName' => 'PolicyName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -46,6 +52,10 @@ class DescribeUniBackupPoliciesRequest extends Model
 
         if (null !== $this->policyName) {
             $res['PolicyName'] = $this->policyName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -69,6 +79,10 @@ class DescribeUniBackupPoliciesRequest extends Model
 
         if (isset($map['PolicyName'])) {
             $model->policyName = $map['PolicyName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

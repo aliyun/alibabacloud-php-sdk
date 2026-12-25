@@ -44,6 +44,11 @@ class DescribeWhiteListProcessRequest extends Model
     public $processType;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -60,6 +65,7 @@ class DescribeWhiteListProcessRequest extends Model
         'pageSize' => 'PageSize',
         'processName' => 'ProcessName',
         'processType' => 'ProcessType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'strategyId' => 'StrategyId',
     ];
@@ -98,6 +104,10 @@ class DescribeWhiteListProcessRequest extends Model
 
         if (null !== $this->processType) {
             $res['ProcessType'] = $this->processType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -145,6 +155,10 @@ class DescribeWhiteListProcessRequest extends Model
 
         if (isset($map['ProcessType'])) {
             $model->processType = $map['ProcessType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

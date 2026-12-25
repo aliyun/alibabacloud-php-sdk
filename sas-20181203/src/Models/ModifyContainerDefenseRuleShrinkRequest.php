@@ -17,6 +17,11 @@ class ModifyContainerDefenseRuleShrinkRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $ruleAction;
 
     /**
@@ -50,6 +55,7 @@ class ModifyContainerDefenseRuleShrinkRequest extends Model
     public $whitelistShrink;
     protected $_name = [
         'description' => 'Description',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleAction' => 'RuleAction',
         'ruleId' => 'RuleId',
         'ruleName' => 'RuleName',
@@ -72,6 +78,10 @@ class ModifyContainerDefenseRuleShrinkRequest extends Model
         $res = [];
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleAction) {
@@ -122,6 +132,10 @@ class ModifyContainerDefenseRuleShrinkRequest extends Model
         $model = new self();
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleAction'])) {

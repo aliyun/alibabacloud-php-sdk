@@ -12,8 +12,14 @@ class GetAgentlessTaskUsedSizeEstimateRequest extends Model
      * @var string
      */
     public $assetSelectionType;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'assetSelectionType' => 'AssetSelectionType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class GetAgentlessTaskUsedSizeEstimateRequest extends Model
         $res = [];
         if (null !== $this->assetSelectionType) {
             $res['AssetSelectionType'] = $this->assetSelectionType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class GetAgentlessTaskUsedSizeEstimateRequest extends Model
         $model = new self();
         if (isset($map['AssetSelectionType'])) {
             $model->assetSelectionType = $map['AssetSelectionType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

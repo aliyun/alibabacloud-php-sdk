@@ -34,6 +34,11 @@ class ListFileProtectClientRuleRequest extends Model
     public $platform;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleAction;
@@ -48,6 +53,7 @@ class ListFileProtectClientRuleRequest extends Model
         'fileName' => 'FileName',
         'pageSize' => 'PageSize',
         'platform' => 'Platform',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleAction' => 'RuleAction',
         'ruleName' => 'RuleName',
     ];
@@ -78,6 +84,10 @@ class ListFileProtectClientRuleRequest extends Model
 
         if (null !== $this->platform) {
             $res['Platform'] = $this->platform;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleAction) {
@@ -117,6 +127,10 @@ class ListFileProtectClientRuleRequest extends Model
 
         if (isset($map['Platform'])) {
             $model->platform = $map['Platform'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleAction'])) {

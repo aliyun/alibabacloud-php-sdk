@@ -27,11 +27,17 @@ class DescribePropertyPortItemRequest extends Model
      * @var string
      */
     public $port;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'currentPage' => 'CurrentPage',
         'forceFlush' => 'ForceFlush',
         'pageSize' => 'PageSize',
         'port' => 'Port',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class DescribePropertyPortItemRequest extends Model
 
         if (null !== $this->port) {
             $res['Port'] = $this->port;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -83,6 +93,10 @@ class DescribePropertyPortItemRequest extends Model
 
         if (isset($map['Port'])) {
             $model->port = $map['Port'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

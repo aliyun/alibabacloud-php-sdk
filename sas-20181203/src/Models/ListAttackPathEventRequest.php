@@ -45,6 +45,11 @@ class ListAttackPathEventRequest extends Model
     public $pathType;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $riskLevelList;
@@ -61,6 +66,7 @@ class ListAttackPathEventRequest extends Model
         'pageSize' => 'PageSize',
         'pathNameDesc' => 'PathNameDesc',
         'pathType' => 'PathType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskLevelList' => 'RiskLevelList',
         'startTime' => 'StartTime',
     ];
@@ -112,6 +118,10 @@ class ListAttackPathEventRequest extends Model
 
         if (null !== $this->pathType) {
             $res['PathType'] = $this->pathType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskLevelList) {
@@ -173,6 +183,10 @@ class ListAttackPathEventRequest extends Model
 
         if (isset($map['PathType'])) {
             $model->pathType = $map['PathType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskLevelList'])) {

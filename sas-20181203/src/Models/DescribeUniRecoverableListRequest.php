@@ -27,11 +27,17 @@ class DescribeUniRecoverableListRequest extends Model
      * @var int
      */
     public $policyId;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'currentPage' => 'CurrentPage',
         'database' => 'Database',
         'pageSize' => 'PageSize',
         'policyId' => 'PolicyId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class DescribeUniRecoverableListRequest extends Model
 
         if (null !== $this->policyId) {
             $res['PolicyId'] = $this->policyId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -83,6 +93,10 @@ class DescribeUniRecoverableListRequest extends Model
 
         if (isset($map['PolicyId'])) {
             $model->policyId = $map['PolicyId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

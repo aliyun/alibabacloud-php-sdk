@@ -12,8 +12,14 @@ class GetImageScanNumInPeriodRequest extends Model
      * @var string
      */
     public $pastDay;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'pastDay' => 'PastDay',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class GetImageScanNumInPeriodRequest extends Model
         $res = [];
         if (null !== $this->pastDay) {
             $res['PastDay'] = $this->pastDay;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class GetImageScanNumInPeriodRequest extends Model
         $model = new self();
         if (isset($map['PastDay'])) {
             $model->pastDay = $map['PastDay'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

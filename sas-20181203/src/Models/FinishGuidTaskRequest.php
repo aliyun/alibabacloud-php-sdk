@@ -9,10 +9,16 @@ use AlibabaCloud\Dara\Model;
 class FinishGuidTaskRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $taskTypeName;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'taskTypeName' => 'TaskTypeName',
     ];
 
@@ -24,6 +30,10 @@ class FinishGuidTaskRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->taskTypeName) {
             $res['TaskTypeName'] = $this->taskTypeName;
         }
@@ -39,6 +49,10 @@ class FinishGuidTaskRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['TaskTypeName'])) {
             $model->taskTypeName = $map['TaskTypeName'];
         }

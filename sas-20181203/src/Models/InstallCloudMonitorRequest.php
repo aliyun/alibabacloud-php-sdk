@@ -29,6 +29,11 @@ class InstallCloudMonitorRequest extends Model
     public $instanceIdList;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $uuidList;
@@ -37,6 +42,7 @@ class InstallCloudMonitorRequest extends Model
         'agentSecretKey' => 'AgentSecretKey',
         'argusVersion' => 'ArgusVersion',
         'instanceIdList' => 'InstanceIdList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuidList' => 'UuidList',
     ];
 
@@ -75,6 +81,10 @@ class InstallCloudMonitorRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuidList) {
@@ -120,6 +130,10 @@ class InstallCloudMonitorRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UuidList'])) {

@@ -101,6 +101,11 @@ class ModifyClientUserDefineRuleRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $type;
     protected $_name = [
         'actionType' => 'ActionType',
@@ -121,6 +126,7 @@ class ModifyClientUserDefineRuleRequest extends Model
         'procPath' => 'ProcPath',
         'registryContent' => 'RegistryContent',
         'registryKey' => 'RegistryKey',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'type' => 'Type',
     ];
 
@@ -202,6 +208,10 @@ class ModifyClientUserDefineRuleRequest extends Model
 
         if (null !== $this->registryKey) {
             $res['RegistryKey'] = $this->registryKey;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->type) {
@@ -289,6 +299,10 @@ class ModifyClientUserDefineRuleRequest extends Model
 
         if (isset($map['RegistryKey'])) {
             $model->registryKey = $map['RegistryKey'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Type'])) {

@@ -39,6 +39,11 @@ class ListBaselineCheckWhiteRecordShrinkRequest extends Model
     public $recordIdsShrink;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -49,6 +54,7 @@ class ListBaselineCheckWhiteRecordShrinkRequest extends Model
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
         'recordIdsShrink' => 'RecordIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
     ];
 
@@ -82,6 +88,10 @@ class ListBaselineCheckWhiteRecordShrinkRequest extends Model
 
         if (null !== $this->recordIdsShrink) {
             $res['RecordIds'] = $this->recordIdsShrink;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -121,6 +131,10 @@ class ListBaselineCheckWhiteRecordShrinkRequest extends Model
 
         if (isset($map['RecordIds'])) {
             $model->recordIdsShrink = $map['RecordIds'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

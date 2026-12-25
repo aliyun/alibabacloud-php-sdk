@@ -69,6 +69,11 @@ class ListObjectScanEventRequest extends Model
     public $parentEventId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $riskLevel;
@@ -105,6 +110,7 @@ class ListObjectScanEventRequest extends Model
         'ossKey' => 'OssKey',
         'pageSize' => 'PageSize',
         'parentEventId' => 'ParentEventId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskLevel' => 'RiskLevel',
         'source' => 'Source',
         'status' => 'Status',
@@ -166,6 +172,10 @@ class ListObjectScanEventRequest extends Model
 
         if (null !== $this->parentEventId) {
             $res['ParentEventId'] = $this->parentEventId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskLevel) {
@@ -245,6 +255,10 @@ class ListObjectScanEventRequest extends Model
 
         if (isset($map['ParentEventId'])) {
             $model->parentEventId = $map['ParentEventId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskLevel'])) {

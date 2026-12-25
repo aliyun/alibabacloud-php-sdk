@@ -12,8 +12,14 @@ class GetMaliciousFileWhitelistConfigRequest extends Model
      * @var int
      */
     public $configId;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'configId' => 'ConfigId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class GetMaliciousFileWhitelistConfigRequest extends Model
         $res = [];
         if (null !== $this->configId) {
             $res['ConfigId'] = $this->configId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class GetMaliciousFileWhitelistConfigRequest extends Model
         $model = new self();
         if (isset($map['ConfigId'])) {
             $model->configId = $map['ConfigId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

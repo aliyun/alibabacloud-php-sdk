@@ -39,6 +39,11 @@ class DescribeImageSensitiveFileListRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $riskLevel;
@@ -59,6 +64,7 @@ class DescribeImageSensitiveFileListRequest extends Model
         'imageUuid' => 'ImageUuid',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskLevel' => 'RiskLevel',
         'scanRange' => 'ScanRange',
         'sensitiveKeyList' => 'SensitiveKeyList',
@@ -100,6 +106,10 @@ class DescribeImageSensitiveFileListRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskLevel) {
@@ -161,6 +171,10 @@ class DescribeImageSensitiveFileListRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskLevel'])) {

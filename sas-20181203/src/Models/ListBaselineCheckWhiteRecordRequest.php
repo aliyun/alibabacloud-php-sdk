@@ -39,6 +39,11 @@ class ListBaselineCheckWhiteRecordRequest extends Model
     public $recordIds;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -49,6 +54,7 @@ class ListBaselineCheckWhiteRecordRequest extends Model
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
         'recordIds' => 'RecordIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
     ];
 
@@ -104,6 +110,10 @@ class ListBaselineCheckWhiteRecordRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->source) {
             $res['Source'] = $this->source;
         }
@@ -155,6 +165,10 @@ class ListBaselineCheckWhiteRecordRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

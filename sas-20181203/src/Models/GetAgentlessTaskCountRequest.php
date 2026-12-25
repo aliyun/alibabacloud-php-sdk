@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class GetAgentlessTaskCountRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $target;
@@ -18,6 +23,7 @@ class GetAgentlessTaskCountRequest extends Model
      */
     public $targetType;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'target' => 'Target',
         'targetType' => 'TargetType',
     ];
@@ -30,6 +36,10 @@ class GetAgentlessTaskCountRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->target) {
             $res['Target'] = $this->target;
         }
@@ -49,6 +59,10 @@ class GetAgentlessTaskCountRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['Target'])) {
             $model->target = $map['Target'];
         }

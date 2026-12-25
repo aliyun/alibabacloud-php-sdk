@@ -12,8 +12,14 @@ class DescribeImageLatestScanTaskRequest extends Model
      * @var string
      */
     public $digest;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'digest' => 'Digest',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DescribeImageLatestScanTaskRequest extends Model
         $res = [];
         if (null !== $this->digest) {
             $res['Digest'] = $this->digest;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DescribeImageLatestScanTaskRequest extends Model
         $model = new self();
         if (isset($map['Digest'])) {
             $model->digest = $map['Digest'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

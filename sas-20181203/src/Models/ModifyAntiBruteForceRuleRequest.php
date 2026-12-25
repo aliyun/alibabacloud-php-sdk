@@ -42,6 +42,11 @@ class ModifyAntiBruteForceRuleRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $resourceOwnerId;
 
     /**
@@ -65,6 +70,7 @@ class ModifyAntiBruteForceRuleRequest extends Model
         'id' => 'Id',
         'name' => 'Name',
         'protocolType' => 'ProtocolType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'resourceOwnerId' => 'ResourceOwnerId',
         'sourceIp' => 'SourceIp',
         'span' => 'Span',
@@ -107,6 +113,10 @@ class ModifyAntiBruteForceRuleRequest extends Model
 
         if (null !== $this->protocolType) {
             $res['ProtocolType'] = null !== $this->protocolType ? $this->protocolType->toArray($noStream) : $this->protocolType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->resourceOwnerId) {
@@ -165,6 +175,10 @@ class ModifyAntiBruteForceRuleRequest extends Model
 
         if (isset($map['ProtocolType'])) {
             $model->protocolType = protocolType::fromMap($map['ProtocolType']);
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ResourceOwnerId'])) {

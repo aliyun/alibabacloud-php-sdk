@@ -36,6 +36,11 @@ class ListHoneypotEventFlowsRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $securityEventId;
     protected $_name = [
         'currentPage' => 'CurrentPage',
@@ -43,6 +48,7 @@ class ListHoneypotEventFlowsRequest extends Model
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
         'requestId' => 'RequestId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'securityEventId' => 'SecurityEventId',
     ];
 
@@ -72,6 +78,10 @@ class ListHoneypotEventFlowsRequest extends Model
 
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->securityEventId) {
@@ -107,6 +117,10 @@ class ListHoneypotEventFlowsRequest extends Model
 
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SecurityEventId'])) {

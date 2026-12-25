@@ -51,6 +51,11 @@ class ListUnknownThreatDetectEventRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $status;
 
     /**
@@ -66,6 +71,7 @@ class ListUnknownThreatDetectEventRequest extends Model
         'parentProcessPath' => 'ParentProcessPath',
         'processPath' => 'ProcessPath',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
         'uuid' => 'Uuid',
     ];
@@ -108,6 +114,10 @@ class ListUnknownThreatDetectEventRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -159,6 +169,10 @@ class ListUnknownThreatDetectEventRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

@@ -29,6 +29,11 @@ class DescribeOnceTaskLeafRecordPageRequest extends Model
     public $relateInfo;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -57,6 +62,7 @@ class DescribeOnceTaskLeafRecordPageRequest extends Model
         'endTime' => 'EndTime',
         'pageSize' => 'PageSize',
         'relateInfo' => 'RelateInfo',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
         'startTime' => 'StartTime',
         'statusList' => 'StatusList',
@@ -89,6 +95,10 @@ class DescribeOnceTaskLeafRecordPageRequest extends Model
 
         if (null !== $this->relateInfo) {
             $res['RelateInfo'] = $this->relateInfo;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -143,6 +153,10 @@ class DescribeOnceTaskLeafRecordPageRequest extends Model
 
         if (isset($map['RelateInfo'])) {
             $model->relateInfo = $map['RelateInfo'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

@@ -19,12 +19,18 @@ class DescribeReportRecipientStatusRequest extends Model
     public $recipients;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
     protected $_name = [
         'lang' => 'Lang',
         'recipients' => 'Recipients',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
     ];
 
@@ -42,6 +48,10 @@ class DescribeReportRecipientStatusRequest extends Model
 
         if (null !== $this->recipients) {
             $res['Recipients'] = $this->recipients;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -65,6 +75,10 @@ class DescribeReportRecipientStatusRequest extends Model
 
         if (isset($map['Recipients'])) {
             $model->recipients = $map['Recipients'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

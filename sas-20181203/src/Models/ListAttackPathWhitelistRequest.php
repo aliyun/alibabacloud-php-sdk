@@ -34,6 +34,11 @@ class ListAttackPathWhitelistRequest extends Model
     public $pathType;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $whitelistName;
@@ -43,6 +48,7 @@ class ListAttackPathWhitelistRequest extends Model
         'pageSize' => 'PageSize',
         'pathNameDesc' => 'PathNameDesc',
         'pathType' => 'PathType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'whitelistName' => 'WhitelistName',
     ];
 
@@ -72,6 +78,10 @@ class ListAttackPathWhitelistRequest extends Model
 
         if (null !== $this->pathType) {
             $res['PathType'] = $this->pathType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->whitelistName) {
@@ -107,6 +117,10 @@ class ListAttackPathWhitelistRequest extends Model
 
         if (isset($map['PathType'])) {
             $model->pathType = $map['PathType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['WhitelistName'])) {

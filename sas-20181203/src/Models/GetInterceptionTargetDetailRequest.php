@@ -11,8 +11,14 @@ class GetInterceptionTargetDetailRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $targetId;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'targetId' => 'TargetId',
     ];
 
@@ -24,6 +30,10 @@ class GetInterceptionTargetDetailRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->targetId) {
             $res['TargetId'] = $this->targetId;
         }
@@ -39,6 +49,10 @@ class GetInterceptionTargetDetailRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['TargetId'])) {
             $model->targetId = $map['TargetId'];
         }

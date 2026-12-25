@@ -24,6 +24,11 @@ class DescribeRestorePlansRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $status;
@@ -31,6 +36,7 @@ class DescribeRestorePlansRequest extends Model
         'currentPage' => 'CurrentPage',
         'instanceName' => 'InstanceName',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
     ];
 
@@ -52,6 +58,10 @@ class DescribeRestorePlansRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -79,6 +89,10 @@ class DescribeRestorePlansRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

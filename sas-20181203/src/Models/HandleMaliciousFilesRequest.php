@@ -17,9 +17,15 @@ class HandleMaliciousFilesRequest extends Model
      * @var string
      */
     public $operation;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'fileIdList' => 'FileIdList',
         'operation' => 'Operation',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -48,6 +54,10 @@ class HandleMaliciousFilesRequest extends Model
             $res['Operation'] = $this->operation;
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -72,6 +82,10 @@ class HandleMaliciousFilesRequest extends Model
 
         if (isset($map['Operation'])) {
             $model->operation = $map['Operation'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

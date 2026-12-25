@@ -14,6 +14,11 @@ class GetFileDetectResultRequest extends Model
     public $hashKeyList;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -24,6 +29,7 @@ class GetFileDetectResultRequest extends Model
     public $type;
     protected $_name = [
         'hashKeyList' => 'HashKeyList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'type' => 'Type',
     ];
@@ -48,6 +54,10 @@ class GetFileDetectResultRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -78,6 +88,10 @@ class GetFileDetectResultRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

@@ -21,10 +21,16 @@ class HandleUnknownThreatDetectEventRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $status;
     protected $_name = [
         'eventIdList' => 'EventIdList',
         'handleRemark' => 'HandleRemark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
     ];
 
@@ -52,6 +58,10 @@ class HandleUnknownThreatDetectEventRequest extends Model
 
         if (null !== $this->handleRemark) {
             $res['HandleRemark'] = $this->handleRemark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -82,6 +92,10 @@ class HandleUnknownThreatDetectEventRequest extends Model
 
         if (isset($map['HandleRemark'])) {
             $model->handleRemark = $map['HandleRemark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

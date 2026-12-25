@@ -49,6 +49,11 @@ class ListAgentlessRiskUuidRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var bool
      */
     public $risk;
@@ -71,6 +76,7 @@ class ListAgentlessRiskUuidRequest extends Model
         'lang' => 'Lang',
         'machineName' => 'MachineName',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'risk' => 'Risk',
         'targetName' => 'TargetName',
         'targetType' => 'TargetType',
@@ -114,6 +120,10 @@ class ListAgentlessRiskUuidRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->risk) {
@@ -169,6 +179,10 @@ class ListAgentlessRiskUuidRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Risk'])) {

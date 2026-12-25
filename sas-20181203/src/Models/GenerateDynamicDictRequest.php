@@ -24,6 +24,11 @@ class GenerateDynamicDictRequest extends Model
     public $names;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -31,6 +36,7 @@ class GenerateDynamicDictRequest extends Model
         'argKeywords' => 'ArgKeywords',
         'domains' => 'Domains',
         'names' => 'Names',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
     ];
 
@@ -52,6 +58,10 @@ class GenerateDynamicDictRequest extends Model
 
         if (null !== $this->names) {
             $res['Names'] = $this->names;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -79,6 +89,10 @@ class GenerateDynamicDictRequest extends Model
 
         if (isset($map['Names'])) {
             $model->names = $map['Names'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

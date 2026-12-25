@@ -24,6 +24,11 @@ class DescribePropertyUserItemRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $user;
@@ -31,6 +36,7 @@ class DescribePropertyUserItemRequest extends Model
         'currentPage' => 'CurrentPage',
         'forceFlush' => 'ForceFlush',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'user' => 'User',
     ];
 
@@ -52,6 +58,10 @@ class DescribePropertyUserItemRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->user) {
@@ -79,6 +89,10 @@ class DescribePropertyUserItemRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['User'])) {

@@ -64,6 +64,11 @@ class ListFileProtectClientEventRequest extends Model
     public $procPath;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleName;
@@ -94,6 +99,7 @@ class ListFileProtectClientEventRequest extends Model
         'operation' => 'Operation',
         'pageSize' => 'PageSize',
         'procPath' => 'ProcPath',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleName' => 'RuleName',
         'startTime' => 'StartTime',
         'status' => 'Status',
@@ -160,6 +166,10 @@ class ListFileProtectClientEventRequest extends Model
 
         if (null !== $this->procPath) {
             $res['ProcPath'] = $this->procPath;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleName) {
@@ -238,6 +248,10 @@ class ListFileProtectClientEventRequest extends Model
 
         if (isset($map['ProcPath'])) {
             $model->procPath = $map['ProcPath'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleName'])) {

@@ -12,8 +12,14 @@ class ListPrivateRegistryListRequest extends Model
      * @var string
      */
     public $registryType;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'registryType' => 'RegistryType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class ListPrivateRegistryListRequest extends Model
         $res = [];
         if (null !== $this->registryType) {
             $res['RegistryType'] = $this->registryType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class ListPrivateRegistryListRequest extends Model
         $model = new self();
         if (isset($map['RegistryType'])) {
             $model->registryType = $map['RegistryType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

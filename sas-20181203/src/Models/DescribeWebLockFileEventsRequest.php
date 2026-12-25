@@ -36,6 +36,11 @@ class DescribeWebLockFileEventsRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $tsBegin;
 
     /**
@@ -48,6 +53,7 @@ class DescribeWebLockFileEventsRequest extends Model
         'pageSize' => 'PageSize',
         'processName' => 'ProcessName',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'tsBegin' => 'TsBegin',
         'tsEnd' => 'TsEnd',
     ];
@@ -78,6 +84,10 @@ class DescribeWebLockFileEventsRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->tsBegin) {
@@ -117,6 +127,10 @@ class DescribeWebLockFileEventsRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TsBegin'])) {

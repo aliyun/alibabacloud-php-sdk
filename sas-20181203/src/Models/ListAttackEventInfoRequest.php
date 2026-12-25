@@ -44,6 +44,11 @@ class ListAttackEventInfoRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $srcIp;
@@ -60,6 +65,7 @@ class ListAttackEventInfoRequest extends Model
         'endTime' => 'EndTime',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'srcIp' => 'SrcIp',
         'startTime' => 'StartTime',
     ];
@@ -98,6 +104,10 @@ class ListAttackEventInfoRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->srcIp) {
@@ -145,6 +155,10 @@ class ListAttackEventInfoRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SrcIp'])) {

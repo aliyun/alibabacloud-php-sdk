@@ -26,6 +26,11 @@ class ModifyCustomBlockRecordRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $resourceOwnerId;
 
     /**
@@ -36,6 +41,7 @@ class ModifyCustomBlockRecordRequest extends Model
         'blockIp' => 'BlockIp',
         'bound' => 'Bound',
         'expireTime' => 'ExpireTime',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'resourceOwnerId' => 'ResourceOwnerId',
         'uuids' => 'Uuids',
     ];
@@ -58,6 +64,10 @@ class ModifyCustomBlockRecordRequest extends Model
 
         if (null !== $this->expireTime) {
             $res['ExpireTime'] = $this->expireTime;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->resourceOwnerId) {
@@ -89,6 +99,10 @@ class ModifyCustomBlockRecordRequest extends Model
 
         if (isset($map['ExpireTime'])) {
             $model->expireTime = $map['ExpireTime'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ResourceOwnerId'])) {

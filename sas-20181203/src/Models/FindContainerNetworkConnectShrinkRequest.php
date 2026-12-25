@@ -34,6 +34,11 @@ class FindContainerNetworkConnectShrinkRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $srcNodeShrink;
@@ -48,6 +53,7 @@ class FindContainerNetworkConnectShrinkRequest extends Model
         'dstNodeShrink' => 'DstNode',
         'endTime' => 'EndTime',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'srcNodeShrink' => 'SrcNode',
         'startTime' => 'StartTime',
     ];
@@ -78,6 +84,10 @@ class FindContainerNetworkConnectShrinkRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->srcNodeShrink) {
@@ -117,6 +127,10 @@ class FindContainerNetworkConnectShrinkRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SrcNode'])) {

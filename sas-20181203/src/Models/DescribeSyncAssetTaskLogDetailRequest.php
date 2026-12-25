@@ -24,6 +24,11 @@ class DescribeSyncAssetTaskLogDetailRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $rootTaskId;
@@ -41,6 +46,7 @@ class DescribeSyncAssetTaskLogDetailRequest extends Model
         'currentPage' => 'CurrentPage',
         'endTime' => 'EndTime',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'rootTaskId' => 'RootTaskId',
         'startTime' => 'StartTime',
         'taskName' => 'TaskName',
@@ -64,6 +70,10 @@ class DescribeSyncAssetTaskLogDetailRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->rootTaskId) {
@@ -99,6 +109,10 @@ class DescribeSyncAssetTaskLogDetailRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RootTaskId'])) {

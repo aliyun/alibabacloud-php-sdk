@@ -46,6 +46,11 @@ class ListInterceptionHistoryRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $startTime;
     protected $_name = [
         'clusterId' => 'ClusterId',
@@ -55,6 +60,7 @@ class ListInterceptionHistoryRequest extends Model
         'interceptionTypes' => 'InterceptionTypes',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'startTime' => 'StartTime',
     ];
 
@@ -102,6 +108,10 @@ class ListInterceptionHistoryRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->startTime) {
@@ -152,6 +162,10 @@ class ListInterceptionHistoryRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['StartTime'])) {

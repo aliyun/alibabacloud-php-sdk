@@ -37,6 +37,11 @@ class ListHoneypotProbeRequest extends Model
      * @var string
      */
     public $probeType;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'currentPage' => 'CurrentPage',
         'displayName' => 'DisplayName',
@@ -44,6 +49,7 @@ class ListHoneypotProbeRequest extends Model
         'pageSize' => 'PageSize',
         'probeStatus' => 'ProbeStatus',
         'probeType' => 'ProbeType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -76,6 +82,10 @@ class ListHoneypotProbeRequest extends Model
 
         if (null !== $this->probeType) {
             $res['ProbeType'] = $this->probeType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -111,6 +121,10 @@ class ListHoneypotProbeRequest extends Model
 
         if (isset($map['ProbeType'])) {
             $model->probeType = $map['ProbeType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

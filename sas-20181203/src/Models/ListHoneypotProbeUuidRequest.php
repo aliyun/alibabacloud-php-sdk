@@ -22,10 +22,16 @@ class ListHoneypotProbeUuidRequest extends Model
      * @var string
      */
     public $probeType;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'controlNodeId' => 'ControlNodeId',
         'lang' => 'Lang',
         'probeType' => 'ProbeType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -46,6 +52,10 @@ class ListHoneypotProbeUuidRequest extends Model
 
         if (null !== $this->probeType) {
             $res['ProbeType'] = $this->probeType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -69,6 +79,10 @@ class ListHoneypotProbeUuidRequest extends Model
 
         if (isset($map['ProbeType'])) {
             $model->probeType = $map['ProbeType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

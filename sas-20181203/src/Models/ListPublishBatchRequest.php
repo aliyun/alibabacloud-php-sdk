@@ -24,6 +24,11 @@ class ListPublishBatchRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $upgradeVersion;
@@ -31,6 +36,7 @@ class ListPublishBatchRequest extends Model
         'batchName' => 'BatchName',
         'currentPage' => 'CurrentPage',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'upgradeVersion' => 'UpgradeVersion',
     ];
 
@@ -52,6 +58,10 @@ class ListPublishBatchRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->upgradeVersion) {
@@ -79,6 +89,10 @@ class ListPublishBatchRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UpgradeVersion'])) {

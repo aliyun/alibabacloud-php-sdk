@@ -17,9 +17,15 @@ class ModifyHybridProxyPolicyRequest extends Model
      * @var string
      */
     public $policyInfo;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'clusterName' => 'ClusterName',
         'policyInfo' => 'PolicyInfo',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class ModifyHybridProxyPolicyRequest extends Model
 
         if (null !== $this->policyInfo) {
             $res['PolicyInfo'] = $this->policyInfo;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class ModifyHybridProxyPolicyRequest extends Model
 
         if (isset($map['PolicyInfo'])) {
             $model->policyInfo = $map['PolicyInfo'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

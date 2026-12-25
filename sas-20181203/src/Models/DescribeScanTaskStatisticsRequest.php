@@ -12,8 +12,14 @@ class DescribeScanTaskStatisticsRequest extends Model
      * @var string
      */
     public $levels;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'levels' => 'Levels',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DescribeScanTaskStatisticsRequest extends Model
         $res = [];
         if (null !== $this->levels) {
             $res['Levels'] = $this->levels;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DescribeScanTaskStatisticsRequest extends Model
         $model = new self();
         if (isset($map['Levels'])) {
             $model->levels = $map['Levels'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

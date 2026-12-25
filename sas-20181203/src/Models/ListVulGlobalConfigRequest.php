@@ -12,8 +12,14 @@ class ListVulGlobalConfigRequest extends Model
      * @var string
      */
     public $configKey;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'configKey' => 'ConfigKey',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class ListVulGlobalConfigRequest extends Model
         $res = [];
         if (null !== $this->configKey) {
             $res['ConfigKey'] = $this->configKey;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class ListVulGlobalConfigRequest extends Model
         $model = new self();
         if (isset($map['ConfigKey'])) {
             $model->configKey = $map['ConfigKey'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

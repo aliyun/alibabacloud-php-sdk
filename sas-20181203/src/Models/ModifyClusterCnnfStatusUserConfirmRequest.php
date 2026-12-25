@@ -14,11 +14,17 @@ class ModifyClusterCnnfStatusUserConfirmRequest extends Model
     public $clusterIds;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var bool
      */
     public $userConfirm;
     protected $_name = [
         'clusterIds' => 'ClusterIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'userConfirm' => 'UserConfirm',
     ];
 
@@ -42,6 +48,10 @@ class ModifyClusterCnnfStatusUserConfirmRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->userConfirm) {
@@ -68,6 +78,10 @@ class ModifyClusterCnnfStatusUserConfirmRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UserConfirm'])) {

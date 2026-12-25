@@ -26,11 +26,17 @@ class GetFileProtectClientEventDashboardRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $startTime;
     protected $_name = [
         'currentPage' => 'CurrentPage',
         'endTime' => 'EndTime',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'startTime' => 'StartTime',
     ];
 
@@ -52,6 +58,10 @@ class GetFileProtectClientEventDashboardRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->startTime) {
@@ -79,6 +89,10 @@ class GetFileProtectClientEventDashboardRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['StartTime'])) {

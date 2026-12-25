@@ -44,6 +44,11 @@ class ListAgentlessAssetRequest extends Model
     public $platform;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $scanRegionId;
@@ -60,6 +65,7 @@ class ListAgentlessAssetRequest extends Model
         'instanceName' => 'InstanceName',
         'pageSize' => 'PageSize',
         'platform' => 'Platform',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanRegionId' => 'ScanRegionId',
         'targetType' => 'TargetType',
     ];
@@ -108,6 +114,10 @@ class ListAgentlessAssetRequest extends Model
 
         if (null !== $this->platform) {
             $res['Platform'] = $this->platform;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanRegionId) {
@@ -162,6 +172,10 @@ class ListAgentlessAssetRequest extends Model
 
         if (isset($map['Platform'])) {
             $model->platform = $map['Platform'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanRegionId'])) {

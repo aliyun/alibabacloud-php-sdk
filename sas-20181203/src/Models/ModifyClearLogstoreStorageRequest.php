@@ -19,6 +19,11 @@ class ModifyClearLogstoreStorageRequest extends Model
     public $lang;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $userLogStore;
@@ -30,6 +35,7 @@ class ModifyClearLogstoreStorageRequest extends Model
     protected $_name = [
         'from' => 'From',
         'lang' => 'Lang',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'userLogStore' => 'UserLogStore',
         'userProject' => 'UserProject',
     ];
@@ -48,6 +54,10 @@ class ModifyClearLogstoreStorageRequest extends Model
 
         if (null !== $this->lang) {
             $res['Lang'] = $this->lang;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->userLogStore) {
@@ -75,6 +85,10 @@ class ModifyClearLogstoreStorageRequest extends Model
 
         if (isset($map['Lang'])) {
             $model->lang = $map['Lang'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UserLogStore'])) {

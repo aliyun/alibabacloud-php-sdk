@@ -17,9 +17,15 @@ class DescribePluginSummaryRequest extends Model
      * @var string
      */
     public $pluginName;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'lang' => 'Lang',
         'pluginName' => 'PluginName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class DescribePluginSummaryRequest extends Model
 
         if (null !== $this->pluginName) {
             $res['PluginName'] = $this->pluginName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class DescribePluginSummaryRequest extends Model
 
         if (isset($map['PluginName'])) {
             $model->pluginName = $map['PluginName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

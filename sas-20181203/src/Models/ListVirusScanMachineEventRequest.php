@@ -29,6 +29,11 @@ class ListVirusScanMachineEventRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuid;
@@ -37,6 +42,7 @@ class ListVirusScanMachineEventRequest extends Model
         'lang' => 'Lang',
         'operateTaskId' => 'OperateTaskId',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuid' => 'Uuid',
     ];
 
@@ -62,6 +68,10 @@ class ListVirusScanMachineEventRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuid) {
@@ -93,6 +103,10 @@ class ListVirusScanMachineEventRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Uuid'])) {

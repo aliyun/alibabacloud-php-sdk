@@ -44,6 +44,11 @@ class DescribeImageListBySensitiveFileRequest extends Model
     public $repoNamespace;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $riskLevel;
@@ -70,6 +75,7 @@ class DescribeImageListBySensitiveFileRequest extends Model
         'repoInstanceId' => 'RepoInstanceId',
         'repoName' => 'RepoName',
         'repoNamespace' => 'RepoNamespace',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskLevel' => 'RiskLevel',
         'scanRange' => 'ScanRange',
         'sensitiveFileKey' => 'SensitiveFileKey',
@@ -113,6 +119,10 @@ class DescribeImageListBySensitiveFileRequest extends Model
 
         if (null !== $this->repoNamespace) {
             $res['RepoNamespace'] = $this->repoNamespace;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskLevel) {
@@ -175,6 +185,10 @@ class DescribeImageListBySensitiveFileRequest extends Model
 
         if (isset($map['RepoNamespace'])) {
             $model->repoNamespace = $map['RepoNamespace'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskLevel'])) {

@@ -21,6 +21,11 @@ class ModifyContainerPluginRuleRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $ruleId;
 
     /**
@@ -45,6 +50,7 @@ class ModifyContainerPluginRuleRequest extends Model
     protected $_name = [
         'lang' => 'Lang',
         'mode' => 'Mode',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleId' => 'RuleId',
         'ruleName' => 'RuleName',
         'ruleType' => 'RuleType',
@@ -72,6 +78,10 @@ class ModifyContainerPluginRuleRequest extends Model
 
         if (null !== $this->mode) {
             $res['Mode'] = $this->mode;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleId) {
@@ -125,6 +135,10 @@ class ModifyContainerPluginRuleRequest extends Model
 
         if (isset($map['Mode'])) {
             $model->mode = $map['Mode'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleId'])) {

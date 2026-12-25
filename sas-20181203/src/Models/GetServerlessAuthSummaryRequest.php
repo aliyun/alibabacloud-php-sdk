@@ -19,12 +19,18 @@ class GetServerlessAuthSummaryRequest extends Model
     public $machineType;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $vendorType;
     protected $_name = [
         'appRegionId' => 'AppRegionId',
         'machineType' => 'MachineType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'vendorType' => 'VendorType',
     ];
 
@@ -42,6 +48,10 @@ class GetServerlessAuthSummaryRequest extends Model
 
         if (null !== $this->machineType) {
             $res['MachineType'] = $this->machineType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->vendorType) {
@@ -65,6 +75,10 @@ class GetServerlessAuthSummaryRequest extends Model
 
         if (isset($map['MachineType'])) {
             $model->machineType = $map['MachineType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['VendorType'])) {

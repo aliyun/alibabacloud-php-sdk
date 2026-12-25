@@ -12,8 +12,14 @@ class DescribeTaskErrorLogRequest extends Model
      * @var string
      */
     public $buildTaskId;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'buildTaskId' => 'BuildTaskId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class DescribeTaskErrorLogRequest extends Model
         $res = [];
         if (null !== $this->buildTaskId) {
             $res['BuildTaskId'] = $this->buildTaskId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class DescribeTaskErrorLogRequest extends Model
         $model = new self();
         if (isset($map['BuildTaskId'])) {
             $model->buildTaskId = $map['BuildTaskId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

@@ -26,11 +26,17 @@ class DescribeWebLockProcessListRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $status;
     protected $_name = [
         'currentPage' => 'CurrentPage',
         'pageSize' => 'PageSize',
         'processName' => 'ProcessName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
     ];
 
@@ -52,6 +58,10 @@ class DescribeWebLockProcessListRequest extends Model
 
         if (null !== $this->processName) {
             $res['ProcessName'] = $this->processName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -79,6 +89,10 @@ class DescribeWebLockProcessListRequest extends Model
 
         if (isset($map['ProcessName'])) {
             $model->processName = $map['ProcessName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

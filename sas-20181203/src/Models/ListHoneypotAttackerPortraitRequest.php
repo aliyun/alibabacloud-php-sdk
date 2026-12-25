@@ -29,6 +29,11 @@ class ListHoneypotAttackerPortraitRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $srcIp;
@@ -42,6 +47,7 @@ class ListHoneypotAttackerPortraitRequest extends Model
         'endTimeStamp' => 'EndTimeStamp',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'srcIp' => 'SrcIp',
         'startTimeStamp' => 'StartTimeStamp',
     ];
@@ -68,6 +74,10 @@ class ListHoneypotAttackerPortraitRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->srcIp) {
@@ -103,6 +113,10 @@ class ListHoneypotAttackerPortraitRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SrcIp'])) {

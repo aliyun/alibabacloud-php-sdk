@@ -37,6 +37,11 @@ class ListContainerDefenseRuleRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $ruleType;
     protected $_name = [
         'conditions' => 'Conditions',
@@ -44,6 +49,7 @@ class ListContainerDefenseRuleRequest extends Model
         'isDefaultRule' => 'IsDefaultRule',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleType' => 'RuleType',
     ];
 
@@ -83,6 +89,10 @@ class ListContainerDefenseRuleRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleType) {
@@ -125,6 +135,10 @@ class ListContainerDefenseRuleRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleType'])) {

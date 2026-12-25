@@ -12,8 +12,14 @@ class ListUserVpcRequest extends Model
      * @var string
      */
     public $k8sRegionId;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'k8sRegionId' => 'K8sRegionId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class ListUserVpcRequest extends Model
         $res = [];
         if (null !== $this->k8sRegionId) {
             $res['K8sRegionId'] = $this->k8sRegionId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class ListUserVpcRequest extends Model
         $model = new self();
         if (isset($map['K8sRegionId'])) {
             $model->k8sRegionId = $map['K8sRegionId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

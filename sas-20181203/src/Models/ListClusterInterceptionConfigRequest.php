@@ -37,6 +37,11 @@ class ListClusterInterceptionConfigRequest extends Model
      * @var int
      */
     public $pageSize;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'clusterCNNFStatus' => 'ClusterCNNFStatus',
         'clusterId' => 'ClusterId',
@@ -44,6 +49,7 @@ class ListClusterInterceptionConfigRequest extends Model
         'currentPage' => 'CurrentPage',
         'excludeClusterTypes' => 'ExcludeClusterTypes',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -88,6 +94,10 @@ class ListClusterInterceptionConfigRequest extends Model
             $res['PageSize'] = $this->pageSize;
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -128,6 +138,10 @@ class ListClusterInterceptionConfigRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

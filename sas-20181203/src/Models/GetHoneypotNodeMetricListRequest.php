@@ -44,6 +44,11 @@ class GetHoneypotNodeMetricListRequest extends Model
     public $period;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $startTime;
@@ -55,6 +60,7 @@ class GetHoneypotNodeMetricListRequest extends Model
         'namespace' => 'Namespace',
         'nodeId' => 'NodeId',
         'period' => 'Period',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'startTime' => 'StartTime',
     ];
 
@@ -92,6 +98,10 @@ class GetHoneypotNodeMetricListRequest extends Model
 
         if (null !== $this->period) {
             $res['Period'] = $this->period;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->startTime) {
@@ -135,6 +145,10 @@ class GetHoneypotNodeMetricListRequest extends Model
 
         if (isset($map['Period'])) {
             $model->period = $map['Period'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['StartTime'])) {

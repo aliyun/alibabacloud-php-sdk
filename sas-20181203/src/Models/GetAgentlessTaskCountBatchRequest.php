@@ -11,6 +11,11 @@ class GetAgentlessTaskCountBatchRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $targetType;
 
     /**
@@ -18,6 +23,7 @@ class GetAgentlessTaskCountBatchRequest extends Model
      */
     public $uuidList;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'targetType' => 'TargetType',
         'uuidList' => 'UuidList',
     ];
@@ -33,6 +39,10 @@ class GetAgentlessTaskCountBatchRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->targetType) {
             $res['TargetType'] = $this->targetType;
         }
@@ -59,6 +69,10 @@ class GetAgentlessTaskCountBatchRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['TargetType'])) {
             $model->targetType = $map['TargetType'];
         }

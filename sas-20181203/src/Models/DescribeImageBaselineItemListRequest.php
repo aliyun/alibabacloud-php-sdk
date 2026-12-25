@@ -39,6 +39,11 @@ class DescribeImageBaselineItemListRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $scanRange;
@@ -59,6 +64,7 @@ class DescribeImageBaselineItemListRequest extends Model
         'imageUuid' => 'ImageUuid',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanRange' => 'ScanRange',
         'status' => 'Status',
         'uuids' => 'Uuids',
@@ -100,6 +106,10 @@ class DescribeImageBaselineItemListRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanRange) {
@@ -161,6 +171,10 @@ class DescribeImageBaselineItemListRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanRange'])) {

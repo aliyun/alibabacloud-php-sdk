@@ -44,6 +44,11 @@ class ModifyCloudVendorAccountAKRequest extends Model
     public $regions;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $secretId;
@@ -85,6 +90,7 @@ class ModifyCloudVendorAccountAKRequest extends Model
         'extendInfo' => 'ExtendInfo',
         'lang' => 'Lang',
         'regions' => 'Regions',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'secretId' => 'SecretId',
         'secretKey' => 'SecretKey',
         'status' => 'Status',
@@ -151,6 +157,10 @@ class ModifyCloudVendorAccountAKRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->secretId) {
@@ -239,6 +249,10 @@ class ModifyCloudVendorAccountAKRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SecretId'])) {

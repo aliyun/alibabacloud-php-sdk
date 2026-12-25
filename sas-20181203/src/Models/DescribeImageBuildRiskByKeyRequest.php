@@ -29,6 +29,11 @@ class DescribeImageBuildRiskByKeyRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $riskKey;
@@ -42,6 +47,7 @@ class DescribeImageBuildRiskByKeyRequest extends Model
         'imageUuid' => 'ImageUuid',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskKey' => 'RiskKey',
         'status' => 'Status',
     ];
@@ -68,6 +74,10 @@ class DescribeImageBuildRiskByKeyRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskKey) {
@@ -103,6 +113,10 @@ class DescribeImageBuildRiskByKeyRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskKey'])) {

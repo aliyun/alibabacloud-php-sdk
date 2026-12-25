@@ -29,6 +29,11 @@ class ListUnknownThreatDetectStrategyRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $studyMode;
@@ -37,6 +42,7 @@ class ListUnknownThreatDetectStrategyRequest extends Model
         'id' => 'Id',
         'name' => 'Name',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'studyMode' => 'StudyMode',
     ];
 
@@ -62,6 +68,10 @@ class ListUnknownThreatDetectStrategyRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->studyMode) {
@@ -93,6 +103,10 @@ class ListUnknownThreatDetectStrategyRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['StudyMode'])) {

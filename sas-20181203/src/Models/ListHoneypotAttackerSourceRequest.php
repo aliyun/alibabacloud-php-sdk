@@ -29,6 +29,11 @@ class ListHoneypotAttackerSourceRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $riskLevelList;
@@ -47,6 +52,7 @@ class ListHoneypotAttackerSourceRequest extends Model
         'endTimeStamp' => 'EndTimeStamp',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskLevelList' => 'RiskLevelList',
         'srcIp' => 'SrcIp',
         'startTimeStamp' => 'StartTimeStamp',
@@ -77,6 +83,10 @@ class ListHoneypotAttackerSourceRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskLevelList) {
@@ -123,6 +133,10 @@ class ListHoneypotAttackerSourceRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskLevelList'])) {

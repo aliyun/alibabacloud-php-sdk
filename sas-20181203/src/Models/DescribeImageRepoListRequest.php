@@ -46,6 +46,11 @@ class DescribeImageRepoListRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $selected;
 
     /**
@@ -65,6 +70,7 @@ class DescribeImageRepoListRequest extends Model
         'pageSize' => 'PageSize',
         'repoName' => 'RepoName',
         'repoNamespace' => 'RepoNamespace',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'selected' => 'Selected',
         'targetType' => 'TargetType',
         'type' => 'Type',
@@ -104,6 +110,10 @@ class DescribeImageRepoListRequest extends Model
 
         if (null !== $this->repoNamespace) {
             $res['RepoNamespace'] = $this->repoNamespace;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->selected) {
@@ -155,6 +165,10 @@ class DescribeImageRepoListRequest extends Model
 
         if (isset($map['RepoNamespace'])) {
             $model->repoNamespace = $map['RepoNamespace'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Selected'])) {

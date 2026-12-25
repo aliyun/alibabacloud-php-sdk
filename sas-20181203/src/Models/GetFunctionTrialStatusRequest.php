@@ -12,8 +12,14 @@ class GetFunctionTrialStatusRequest extends Model
      * @var string
      */
     public $functionName;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'functionName' => 'FunctionName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class GetFunctionTrialStatusRequest extends Model
         $res = [];
         if (null !== $this->functionName) {
             $res['FunctionName'] = $this->functionName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class GetFunctionTrialStatusRequest extends Model
         $model = new self();
         if (isset($map['FunctionName'])) {
             $model->functionName = $map['FunctionName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

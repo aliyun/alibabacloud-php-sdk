@@ -44,6 +44,11 @@ class ListVirusScanTaskRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var bool
      */
     public $rootTask;
@@ -85,6 +90,7 @@ class ListVirusScanTaskRequest extends Model
         'lang' => 'Lang',
         'machineName' => 'MachineName',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'rootTask' => 'RootTask',
         'rootTaskId' => 'RootTaskId',
         'scanType' => 'ScanType',
@@ -131,6 +137,10 @@ class ListVirusScanTaskRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->rootTask) {
@@ -205,6 +215,10 @@ class ListVirusScanTaskRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RootTask'])) {

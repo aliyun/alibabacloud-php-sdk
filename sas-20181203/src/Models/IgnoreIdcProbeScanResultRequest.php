@@ -14,11 +14,17 @@ class IgnoreIdcProbeScanResultRequest extends Model
     public $ignoreAction;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $scanResultIds;
     protected $_name = [
         'ignoreAction' => 'IgnoreAction',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanResultIds' => 'ScanResultIds',
     ];
 
@@ -32,6 +38,10 @@ class IgnoreIdcProbeScanResultRequest extends Model
         $res = [];
         if (null !== $this->ignoreAction) {
             $res['IgnoreAction'] = $this->ignoreAction;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanResultIds) {
@@ -51,6 +61,10 @@ class IgnoreIdcProbeScanResultRequest extends Model
         $model = new self();
         if (isset($map['IgnoreAction'])) {
             $model->ignoreAction = $map['IgnoreAction'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanResultIds'])) {

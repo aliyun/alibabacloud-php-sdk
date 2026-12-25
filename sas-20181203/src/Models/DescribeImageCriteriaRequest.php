@@ -14,11 +14,17 @@ class DescribeImageCriteriaRequest extends Model
     public $criteriaScene;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $value;
     protected $_name = [
         'criteriaScene' => 'CriteriaScene',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'value' => 'Value',
     ];
 
@@ -32,6 +38,10 @@ class DescribeImageCriteriaRequest extends Model
         $res = [];
         if (null !== $this->criteriaScene) {
             $res['CriteriaScene'] = $this->criteriaScene;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->value) {
@@ -51,6 +61,10 @@ class DescribeImageCriteriaRequest extends Model
         $model = new self();
         if (isset($map['CriteriaScene'])) {
             $model->criteriaScene = $map['CriteriaScene'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Value'])) {

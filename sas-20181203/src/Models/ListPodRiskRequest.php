@@ -37,6 +37,11 @@ class ListPodRiskRequest extends Model
      * @var string
      */
     public $podName;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'appName' => 'AppName',
         'clusterId' => 'ClusterId',
@@ -44,6 +49,7 @@ class ListPodRiskRequest extends Model
         'namespace' => 'Namespace',
         'pageSize' => 'PageSize',
         'podName' => 'PodName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -76,6 +82,10 @@ class ListPodRiskRequest extends Model
 
         if (null !== $this->podName) {
             $res['PodName'] = $this->podName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -111,6 +121,10 @@ class ListPodRiskRequest extends Model
 
         if (isset($map['PodName'])) {
             $model->podName = $map['PodName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

@@ -38,6 +38,11 @@ class ListKspmInstancesRequest extends Model
      * @var string
      */
     public $regionId;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'cloudAssetTypes' => 'CloudAssetTypes',
         'criteria' => 'Criteria',
@@ -45,6 +50,7 @@ class ListKspmInstancesRequest extends Model
         'logicalExp' => 'LogicalExp',
         'pageSize' => 'PageSize',
         'regionId' => 'RegionId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -89,6 +95,10 @@ class ListKspmInstancesRequest extends Model
             $res['RegionId'] = $this->regionId;
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -129,6 +139,10 @@ class ListKspmInstancesRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

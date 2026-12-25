@@ -44,6 +44,11 @@ class ListAgentlessTaskShrinkRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var bool
      */
     public $rootTask;
@@ -95,6 +100,7 @@ class ListAgentlessTaskShrinkRequest extends Model
         'lang' => 'Lang',
         'machineName' => 'MachineName',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'rootTask' => 'RootTask',
         'rootTaskId' => 'RootTaskId',
         'startTime' => 'StartTime',
@@ -140,6 +146,10 @@ class ListAgentlessTaskShrinkRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->rootTask) {
@@ -215,6 +225,10 @@ class ListAgentlessTaskShrinkRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RootTask'])) {

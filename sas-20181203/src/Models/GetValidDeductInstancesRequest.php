@@ -21,10 +21,16 @@ class GetValidDeductInstancesRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $status;
     protected $_name = [
         'instanceId' => 'InstanceId',
         'modules' => 'Modules',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
     ];
 
@@ -42,6 +48,10 @@ class GetValidDeductInstancesRequest extends Model
 
         if (null !== $this->modules) {
             $res['Modules'] = $this->modules;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -65,6 +75,10 @@ class GetValidDeductInstancesRequest extends Model
 
         if (isset($map['Modules'])) {
             $model->modules = $map['Modules'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

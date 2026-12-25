@@ -12,8 +12,14 @@ class ModifyGroupPropertyRequest extends Model
      * @var string
      */
     public $data;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'data' => 'Data',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class ModifyGroupPropertyRequest extends Model
         $res = [];
         if (null !== $this->data) {
             $res['Data'] = $this->data;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class ModifyGroupPropertyRequest extends Model
         $model = new self();
         if (isset($map['Data'])) {
             $model->data = $map['Data'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

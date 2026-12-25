@@ -9,10 +9,16 @@ use AlibabaCloud\Dara\Model;
 class InstallAegisForLingjunShrinkRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuidsShrink;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuidsShrink' => 'Uuids',
     ];
 
@@ -24,6 +30,10 @@ class InstallAegisForLingjunShrinkRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->uuidsShrink) {
             $res['Uuids'] = $this->uuidsShrink;
         }
@@ -39,6 +49,10 @@ class InstallAegisForLingjunShrinkRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['Uuids'])) {
             $model->uuidsShrink = $map['Uuids'];
         }

@@ -21,10 +21,16 @@ class EnableCustomBlockRecordRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $resourceOwnerId;
     protected $_name = [
         'blockIp' => 'BlockIp',
         'bound' => 'Bound',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'resourceOwnerId' => 'ResourceOwnerId',
     ];
 
@@ -42,6 +48,10 @@ class EnableCustomBlockRecordRequest extends Model
 
         if (null !== $this->bound) {
             $res['Bound'] = $this->bound;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->resourceOwnerId) {
@@ -65,6 +75,10 @@ class EnableCustomBlockRecordRequest extends Model
 
         if (isset($map['Bound'])) {
             $model->bound = $map['Bound'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ResourceOwnerId'])) {

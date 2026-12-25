@@ -74,6 +74,11 @@ class GenerateK8sAccessInfoRequest extends Model
     public $installPolicyVersion;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $vendor;
@@ -91,6 +96,7 @@ class GenerateK8sAccessInfoRequest extends Model
         'expireDate' => 'ExpireDate',
         'groupId' => 'GroupId',
         'installPolicyVersion' => 'InstallPolicyVersion',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'vendor' => 'Vendor',
     ];
 
@@ -162,6 +168,10 @@ class GenerateK8sAccessInfoRequest extends Model
 
         if (null !== $this->installPolicyVersion) {
             $res['InstallPolicyVersion'] = $this->installPolicyVersion;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->vendor) {
@@ -236,6 +246,10 @@ class GenerateK8sAccessInfoRequest extends Model
 
         if (isset($map['InstallPolicyVersion'])) {
             $model->installPolicyVersion = $map['InstallPolicyVersion'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Vendor'])) {

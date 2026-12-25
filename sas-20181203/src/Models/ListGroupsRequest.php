@@ -29,6 +29,11 @@ class ListGroupsRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var bool
      */
     public $useNextToken;
@@ -37,6 +42,7 @@ class ListGroupsRequest extends Model
         'lang' => 'Lang',
         'nextToken' => 'NextToken',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'useNextToken' => 'UseNextToken',
     ];
 
@@ -62,6 +68,10 @@ class ListGroupsRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->useNextToken) {
@@ -93,6 +103,10 @@ class ListGroupsRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UseNextToken'])) {

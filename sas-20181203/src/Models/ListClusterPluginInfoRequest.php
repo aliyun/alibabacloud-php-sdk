@@ -22,10 +22,16 @@ class ListClusterPluginInfoRequest extends Model
      * @var string
      */
     public $pluginName;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'clusterIds' => 'ClusterIds',
         'lang' => 'Lang',
         'pluginName' => 'PluginName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -58,6 +64,10 @@ class ListClusterPluginInfoRequest extends Model
             $res['PluginName'] = $this->pluginName;
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -86,6 +96,10 @@ class ListClusterPluginInfoRequest extends Model
 
         if (isset($map['PluginName'])) {
             $model->pluginName = $map['PluginName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

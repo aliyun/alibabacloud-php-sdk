@@ -24,6 +24,11 @@ class ModifyCloudVendorTrialConfigRequest extends Model
     public $deleteTrail;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $vendor;
@@ -31,6 +36,7 @@ class ModifyCloudVendorTrialConfigRequest extends Model
         'authId' => 'AuthId',
         'authInfo' => 'AuthInfo',
         'deleteTrail' => 'DeleteTrail',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'vendor' => 'Vendor',
     ];
 
@@ -52,6 +58,10 @@ class ModifyCloudVendorTrialConfigRequest extends Model
 
         if (null !== $this->deleteTrail) {
             $res['DeleteTrail'] = $this->deleteTrail;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->vendor) {
@@ -79,6 +89,10 @@ class ModifyCloudVendorTrialConfigRequest extends Model
 
         if (isset($map['DeleteTrail'])) {
             $model->deleteTrail = $map['DeleteTrail'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Vendor'])) {

@@ -16,9 +16,15 @@ class GenerateClusterScannerWebhookYamlRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $webhookOpen;
     protected $_name = [
         'clusterId' => 'ClusterId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'webhookOpen' => 'WebhookOpen',
     ];
 
@@ -32,6 +38,10 @@ class GenerateClusterScannerWebhookYamlRequest extends Model
         $res = [];
         if (null !== $this->clusterId) {
             $res['ClusterId'] = $this->clusterId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->webhookOpen) {
@@ -51,6 +61,10 @@ class GenerateClusterScannerWebhookYamlRequest extends Model
         $model = new self();
         if (isset($map['ClusterId'])) {
             $model->clusterId = $map['ClusterId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['WebhookOpen'])) {

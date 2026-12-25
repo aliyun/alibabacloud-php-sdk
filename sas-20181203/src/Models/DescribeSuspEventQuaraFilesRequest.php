@@ -39,6 +39,11 @@ class DescribeSuspEventQuaraFilesRequest extends Model
     public $quaraTag;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -54,6 +59,7 @@ class DescribeSuspEventQuaraFilesRequest extends Model
         'groupingId' => 'GroupingId',
         'pageSize' => 'PageSize',
         'quaraTag' => 'QuaraTag',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'status' => 'Status',
     ];
@@ -88,6 +94,10 @@ class DescribeSuspEventQuaraFilesRequest extends Model
 
         if (null !== $this->quaraTag) {
             $res['QuaraTag'] = $this->quaraTag;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -131,6 +141,10 @@ class DescribeSuspEventQuaraFilesRequest extends Model
 
         if (isset($map['QuaraTag'])) {
             $model->quaraTag = $map['QuaraTag'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

@@ -49,6 +49,11 @@ class DescribeImageSecurityScanCountRequest extends Model
     public $repoRegionId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $scanRange;
@@ -66,6 +71,7 @@ class DescribeImageSecurityScanCountRequest extends Model
         'repoId' => 'RepoId',
         'repoInstanceId' => 'RepoInstanceId',
         'repoRegionId' => 'RepoRegionId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanRange' => 'ScanRange',
         'uuids' => 'Uuids',
     ];
@@ -114,6 +120,10 @@ class DescribeImageSecurityScanCountRequest extends Model
 
         if (null !== $this->repoRegionId) {
             $res['RepoRegionId'] = $this->repoRegionId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanRange) {
@@ -179,6 +189,10 @@ class DescribeImageSecurityScanCountRequest extends Model
 
         if (isset($map['RepoRegionId'])) {
             $model->repoRegionId = $map['RepoRegionId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanRange'])) {

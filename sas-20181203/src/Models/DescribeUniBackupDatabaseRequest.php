@@ -34,6 +34,11 @@ class DescribeUniBackupDatabaseRequest extends Model
     public $queryType;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uniRegionId;
@@ -43,6 +48,7 @@ class DescribeUniBackupDatabaseRequest extends Model
         'instanceName' => 'InstanceName',
         'pageSize' => 'PageSize',
         'queryType' => 'QueryType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uniRegionId' => 'UniRegionId',
     ];
 
@@ -72,6 +78,10 @@ class DescribeUniBackupDatabaseRequest extends Model
 
         if (null !== $this->queryType) {
             $res['QueryType'] = $this->queryType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uniRegionId) {
@@ -107,6 +117,10 @@ class DescribeUniBackupDatabaseRequest extends Model
 
         if (isset($map['QueryType'])) {
             $model->queryType = $map['QueryType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UniRegionId'])) {

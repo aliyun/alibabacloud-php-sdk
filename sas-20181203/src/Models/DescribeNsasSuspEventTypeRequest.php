@@ -44,6 +44,11 @@ class DescribeNsasSuspEventTypeRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -65,6 +70,7 @@ class DescribeNsasSuspEventTypeRequest extends Model
         'multiAccountActionType' => 'MultiAccountActionType',
         'name' => 'Name',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'supportOperateCodeList' => 'SupportOperateCodeList',
         'uuids' => 'Uuids',
@@ -107,6 +113,10 @@ class DescribeNsasSuspEventTypeRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -165,6 +175,10 @@ class DescribeNsasSuspEventTypeRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

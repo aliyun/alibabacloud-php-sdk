@@ -44,6 +44,11 @@ class DescribeSnapshotsRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $statusList;
@@ -60,6 +65,7 @@ class DescribeSnapshotsRequest extends Model
         'machineRemark' => 'MachineRemark',
         'nextToken' => 'NextToken',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'statusList' => 'StatusList',
         'uuid' => 'Uuid',
     ];
@@ -98,6 +104,10 @@ class DescribeSnapshotsRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->statusList) {
@@ -145,6 +155,10 @@ class DescribeSnapshotsRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['StatusList'])) {

@@ -29,6 +29,11 @@ class DescribeImageInstancesRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var bool
      */
     public $scanned;
@@ -47,6 +52,7 @@ class DescribeImageInstancesRequest extends Model
         'currentPage' => 'CurrentPage',
         'logicalExp' => 'LogicalExp',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanned' => 'Scanned',
         'sortField' => 'SortField',
         'sortOrder' => 'SortOrder',
@@ -74,6 +80,10 @@ class DescribeImageInstancesRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanned) {
@@ -113,6 +123,10 @@ class DescribeImageInstancesRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Scanned'])) {

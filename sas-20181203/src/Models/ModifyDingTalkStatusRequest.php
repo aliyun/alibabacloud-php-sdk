@@ -16,9 +16,15 @@ class ModifyDingTalkStatusRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $status;
     protected $_name = [
         'ids' => 'Ids',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
     ];
 
@@ -32,6 +38,10 @@ class ModifyDingTalkStatusRequest extends Model
         $res = [];
         if (null !== $this->ids) {
             $res['Ids'] = $this->ids;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -51,6 +61,10 @@ class ModifyDingTalkStatusRequest extends Model
         $model = new self();
         if (isset($map['Ids'])) {
             $model->ids = $map['Ids'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

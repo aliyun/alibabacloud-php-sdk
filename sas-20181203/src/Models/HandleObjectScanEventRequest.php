@@ -35,6 +35,11 @@ class HandleObjectScanEventRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var ruleConditionList[]
      */
     public $ruleConditionList;
@@ -49,6 +54,7 @@ class HandleObjectScanEventRequest extends Model
         'eventIdList' => 'EventIdList',
         'lang' => 'Lang',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleConditionList' => 'RuleConditionList',
         'status' => 'Status',
     ];
@@ -92,6 +98,10 @@ class HandleObjectScanEventRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleConditionList) {
@@ -145,6 +155,10 @@ class HandleObjectScanEventRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleConditionList'])) {

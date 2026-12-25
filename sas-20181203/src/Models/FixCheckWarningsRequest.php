@@ -21,6 +21,11 @@ class FixCheckWarningsRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $retentionDays;
 
     /**
@@ -45,6 +50,7 @@ class FixCheckWarningsRequest extends Model
     protected $_name = [
         'checkParams' => 'CheckParams',
         'lang' => 'Lang',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'retentionDays' => 'RetentionDays',
         'riskId' => 'RiskId',
         'snapshotName' => 'SnapshotName',
@@ -66,6 +72,10 @@ class FixCheckWarningsRequest extends Model
 
         if (null !== $this->lang) {
             $res['Lang'] = $this->lang;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->retentionDays) {
@@ -105,6 +115,10 @@ class FixCheckWarningsRequest extends Model
 
         if (isset($map['Lang'])) {
             $model->lang = $map['Lang'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RetentionDays'])) {

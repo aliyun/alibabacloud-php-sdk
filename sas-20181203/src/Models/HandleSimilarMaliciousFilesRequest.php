@@ -24,6 +24,11 @@ class HandleSimilarMaliciousFilesRequest extends Model
     public $operation;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $scanRange;
@@ -36,6 +41,7 @@ class HandleSimilarMaliciousFilesRequest extends Model
         'eventId' => 'EventId',
         'lang' => 'Lang',
         'operation' => 'Operation',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanRange' => 'ScanRange',
         'scenario' => 'Scenario',
     ];
@@ -58,6 +64,10 @@ class HandleSimilarMaliciousFilesRequest extends Model
 
         if (null !== $this->operation) {
             $res['Operation'] = $this->operation;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanRange) {
@@ -89,6 +99,10 @@ class HandleSimilarMaliciousFilesRequest extends Model
 
         if (isset($map['Operation'])) {
             $model->operation = $map['Operation'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanRange'])) {

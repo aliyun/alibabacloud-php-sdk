@@ -14,11 +14,17 @@ class JoinWebLockProcessWhiteListRequest extends Model
     public $processPaths;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuids;
     protected $_name = [
         'processPaths' => 'ProcessPaths',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuids' => 'Uuids',
     ];
 
@@ -42,6 +48,10 @@ class JoinWebLockProcessWhiteListRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuids) {
@@ -68,6 +78,10 @@ class JoinWebLockProcessWhiteListRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Uuids'])) {

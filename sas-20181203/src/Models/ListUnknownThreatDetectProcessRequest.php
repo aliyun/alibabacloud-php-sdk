@@ -54,6 +54,11 @@ class ListUnknownThreatDetectProcessRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sha256;
@@ -77,6 +82,7 @@ class ListUnknownThreatDetectProcessRequest extends Model
         'path' => 'Path',
         'processPath' => 'ProcessPath',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sha256' => 'Sha256',
         'tag' => 'Tag',
         'uuid' => 'Uuid',
@@ -124,6 +130,10 @@ class ListUnknownThreatDetectProcessRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sha256) {
@@ -183,6 +193,10 @@ class ListUnknownThreatDetectProcessRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Sha256'])) {

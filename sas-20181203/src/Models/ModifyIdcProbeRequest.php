@@ -41,6 +41,11 @@ class ModifyIdcProbeRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $status;
 
     /**
@@ -59,6 +64,7 @@ class ModifyIdcProbeRequest extends Model
         'ipSegments' => 'IpSegments',
         'linuxPort' => 'LinuxPort',
         'periodUnit' => 'PeriodUnit',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
         'uuids' => 'Uuids',
         'winPort' => 'WinPort',
@@ -94,6 +100,10 @@ class ModifyIdcProbeRequest extends Model
 
         if (null !== $this->periodUnit) {
             $res['PeriodUnit'] = $this->periodUnit;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -141,6 +151,10 @@ class ModifyIdcProbeRequest extends Model
 
         if (isset($map['PeriodUnit'])) {
             $model->periodUnit = $map['PeriodUnit'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

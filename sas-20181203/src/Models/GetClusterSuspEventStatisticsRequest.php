@@ -17,9 +17,15 @@ class GetClusterSuspEventStatisticsRequest extends Model
      * @var string
      */
     public $from;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'clusterId' => 'ClusterId',
         'from' => 'From',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class GetClusterSuspEventStatisticsRequest extends Model
 
         if (null !== $this->from) {
             $res['From'] = $this->from;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class GetClusterSuspEventStatisticsRequest extends Model
 
         if (isset($map['From'])) {
             $model->from = $map['From'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

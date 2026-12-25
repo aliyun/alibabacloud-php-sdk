@@ -12,8 +12,14 @@ class GetModuleConfigStatusShrinkRequest extends Model
      * @var string
      */
     public $moduleNamesShrink;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'moduleNamesShrink' => 'ModuleNames',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class GetModuleConfigStatusShrinkRequest extends Model
         $res = [];
         if (null !== $this->moduleNamesShrink) {
             $res['ModuleNames'] = $this->moduleNamesShrink;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class GetModuleConfigStatusShrinkRequest extends Model
         $model = new self();
         if (isset($map['ModuleNames'])) {
             $model->moduleNamesShrink = $map['ModuleNames'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

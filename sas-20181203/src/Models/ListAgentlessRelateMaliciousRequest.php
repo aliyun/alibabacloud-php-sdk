@@ -29,6 +29,11 @@ class ListAgentlessRelateMaliciousRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $scenario;
@@ -37,6 +42,7 @@ class ListAgentlessRelateMaliciousRequest extends Model
         'eventId' => 'EventId',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scenario' => 'Scenario',
     ];
 
@@ -62,6 +68,10 @@ class ListAgentlessRelateMaliciousRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scenario) {
@@ -93,6 +103,10 @@ class ListAgentlessRelateMaliciousRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Scenario'])) {

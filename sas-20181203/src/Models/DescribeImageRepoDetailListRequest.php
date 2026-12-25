@@ -29,6 +29,11 @@ class DescribeImageRepoDetailListRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sortField;
@@ -42,6 +47,7 @@ class DescribeImageRepoDetailListRequest extends Model
         'currentPage' => 'CurrentPage',
         'logicalExp' => 'LogicalExp',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sortField' => 'SortField',
         'sortOrder' => 'SortOrder',
     ];
@@ -68,6 +74,10 @@ class DescribeImageRepoDetailListRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sortField) {
@@ -103,6 +113,10 @@ class DescribeImageRepoDetailListRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SortField'])) {

@@ -19,6 +19,11 @@ class GetHoneypotEventTrendRequest extends Model
     public $lang;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $riskLevelList;
@@ -35,6 +40,7 @@ class GetHoneypotEventTrendRequest extends Model
     protected $_name = [
         'endTimeStamp' => 'EndTimeStamp',
         'lang' => 'Lang',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskLevelList' => 'RiskLevelList',
         'srcIp' => 'SrcIp',
         'startTimeStamp' => 'StartTimeStamp',
@@ -57,6 +63,10 @@ class GetHoneypotEventTrendRequest extends Model
 
         if (null !== $this->lang) {
             $res['Lang'] = $this->lang;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskLevelList) {
@@ -95,6 +105,10 @@ class GetHoneypotEventTrendRequest extends Model
 
         if (isset($map['Lang'])) {
             $model->lang = $map['Lang'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskLevelList'])) {

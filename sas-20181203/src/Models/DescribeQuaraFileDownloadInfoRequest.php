@@ -17,9 +17,15 @@ class DescribeQuaraFileDownloadInfoRequest extends Model
      * @var int
      */
     public $quaraFileId;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'from' => 'From',
         'quaraFileId' => 'QuaraFileId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class DescribeQuaraFileDownloadInfoRequest extends Model
 
         if (null !== $this->quaraFileId) {
             $res['QuaraFileId'] = $this->quaraFileId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class DescribeQuaraFileDownloadInfoRequest extends Model
 
         if (isset($map['QuaraFileId'])) {
             $model->quaraFileId = $map['QuaraFileId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

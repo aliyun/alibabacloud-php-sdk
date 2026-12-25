@@ -29,6 +29,11 @@ class ListUniBackupRecordRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $state;
@@ -37,6 +42,7 @@ class ListUniBackupRecordRequest extends Model
         'currentPage' => 'CurrentPage',
         'machineRemark' => 'MachineRemark',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'state' => 'State',
     ];
 
@@ -62,6 +68,10 @@ class ListUniBackupRecordRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->state) {
@@ -93,6 +103,10 @@ class ListUniBackupRecordRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['State'])) {

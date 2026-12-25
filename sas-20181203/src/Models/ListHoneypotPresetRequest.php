@@ -42,6 +42,11 @@ class ListHoneypotPresetRequest extends Model
      * @var string
      */
     public $presetName;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'currentPage' => 'CurrentPage',
         'honeypotImageName' => 'HoneypotImageName',
@@ -50,6 +55,7 @@ class ListHoneypotPresetRequest extends Model
         'nodeName' => 'NodeName',
         'pageSize' => 'PageSize',
         'presetName' => 'PresetName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -86,6 +92,10 @@ class ListHoneypotPresetRequest extends Model
 
         if (null !== $this->presetName) {
             $res['PresetName'] = $this->presetName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -125,6 +135,10 @@ class ListHoneypotPresetRequest extends Model
 
         if (isset($map['PresetName'])) {
             $model->presetName = $map['PresetName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

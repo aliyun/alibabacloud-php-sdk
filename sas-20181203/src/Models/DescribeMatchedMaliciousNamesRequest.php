@@ -17,9 +17,15 @@ class DescribeMatchedMaliciousNamesRequest extends Model
      * @var string
      */
     public $levels;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'lang' => 'Lang',
         'levels' => 'Levels',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class DescribeMatchedMaliciousNamesRequest extends Model
 
         if (null !== $this->levels) {
             $res['Levels'] = $this->levels;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class DescribeMatchedMaliciousNamesRequest extends Model
 
         if (isset($map['Levels'])) {
             $model->levels = $map['Levels'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

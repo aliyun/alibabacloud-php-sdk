@@ -54,6 +54,11 @@ class ListHoneypotEventsRequest extends Model
     public $requestId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $riskLevelList;
@@ -72,6 +77,7 @@ class ListHoneypotEventsRequest extends Model
         'pageSize' => 'PageSize',
         'portraitId' => 'PortraitId',
         'requestId' => 'RequestId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskLevelList' => 'RiskLevelList',
         'srcIp' => 'SrcIp',
     ];
@@ -141,6 +147,10 @@ class ListHoneypotEventsRequest extends Model
 
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskLevelList) {
@@ -217,6 +227,10 @@ class ListHoneypotEventsRequest extends Model
 
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskLevelList'])) {

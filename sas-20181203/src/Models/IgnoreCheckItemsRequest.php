@@ -36,6 +36,11 @@ class IgnoreCheckItemsRequest extends Model
     public $reason;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -55,6 +60,7 @@ class IgnoreCheckItemsRequest extends Model
         'containerItems' => 'ContainerItems',
         'lang' => 'Lang',
         'reason' => 'Reason',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
         'type' => 'Type',
         'uuidList' => 'UuidList',
@@ -119,6 +125,10 @@ class IgnoreCheckItemsRequest extends Model
 
         if (null !== $this->reason) {
             $res['Reason'] = $this->reason;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -190,6 +200,10 @@ class IgnoreCheckItemsRequest extends Model
 
         if (isset($map['Reason'])) {
             $model->reason = $map['Reason'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

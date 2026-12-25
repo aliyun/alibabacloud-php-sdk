@@ -89,6 +89,11 @@ class DescribeImageListWithBaselineNameRequest extends Model
     public $repoNamespace;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $scanRange;
@@ -109,6 +114,7 @@ class DescribeImageListWithBaselineNameRequest extends Model
         'repoInstanceId' => 'RepoInstanceId',
         'repoName' => 'RepoName',
         'repoNamespace' => 'RepoNamespace',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanRange' => 'ScanRange',
     ];
 
@@ -185,6 +191,10 @@ class DescribeImageListWithBaselineNameRequest extends Model
 
         if (null !== $this->repoNamespace) {
             $res['RepoNamespace'] = $this->repoNamespace;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanRange) {
@@ -271,6 +281,10 @@ class DescribeImageListWithBaselineNameRequest extends Model
 
         if (isset($map['RepoNamespace'])) {
             $model->repoNamespace = $map['RepoNamespace'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanRange'])) {

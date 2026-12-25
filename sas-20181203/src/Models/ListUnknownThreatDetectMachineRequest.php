@@ -29,6 +29,11 @@ class ListUnknownThreatDetectMachineRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $status;
@@ -57,6 +62,7 @@ class ListUnknownThreatDetectMachineRequest extends Model
         'eventStatus' => 'EventStatus',
         'pageSize' => 'PageSize',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
         'studyMode' => 'StudyMode',
         'studyTimeEnd' => 'StudyTimeEnd',
@@ -86,6 +92,10 @@ class ListUnknownThreatDetectMachineRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -133,6 +143,10 @@ class ListUnknownThreatDetectMachineRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

@@ -56,6 +56,11 @@ class DescribeWarningMachinesRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $riskId;
 
     /**
@@ -87,6 +92,7 @@ class DescribeWarningMachinesRequest extends Model
         'lang' => 'Lang',
         'machineName' => 'MachineName',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskId' => 'RiskId',
         'sourceIp' => 'SourceIp',
         'strategyId' => 'StrategyId',
@@ -136,6 +142,10 @@ class DescribeWarningMachinesRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskId) {
@@ -203,6 +213,10 @@ class DescribeWarningMachinesRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskId'])) {
