@@ -27,6 +27,11 @@ class data extends Model
     public $credit;
 
     /**
+     * @var int
+     */
+    public $endpointSchemaVersion;
+
+    /**
      * @var mixed[]
      */
     public $features;
@@ -99,6 +104,7 @@ class data extends Model
         'availablePaths' => 'availablePaths',
         'callName' => 'callName',
         'credit' => 'credit',
+        'endpointSchemaVersion' => 'endpointSchemaVersion',
         'features' => 'features',
         'gatewayId' => 'gatewayId',
         'meta' => 'meta',
@@ -152,6 +158,10 @@ class data extends Model
 
         if (null !== $this->credit) {
             $res['credit'] = null !== $this->credit ? $this->credit->toArray($noStream) : $this->credit;
+        }
+
+        if (null !== $this->endpointSchemaVersion) {
+            $res['endpointSchemaVersion'] = $this->endpointSchemaVersion;
         }
 
         if (null !== $this->features) {
@@ -243,6 +253,10 @@ class data extends Model
 
         if (isset($map['credit'])) {
             $model->credit = credit::fromMap($map['credit']);
+        }
+
+        if (isset($map['endpointSchemaVersion'])) {
+            $model->endpointSchemaVersion = $map['endpointSchemaVersion'];
         }
 
         if (isset($map['features'])) {

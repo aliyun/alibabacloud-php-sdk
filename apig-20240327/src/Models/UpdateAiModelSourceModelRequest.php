@@ -24,6 +24,16 @@ class UpdateAiModelSourceModelRequest extends Model
     /**
      * @var int
      */
+    public $endpointSchemaVersion;
+
+    /**
+     * @var string
+     */
+    public $expectedEndpointBasis;
+
+    /**
+     * @var int
+     */
     public $expectedVersion;
 
     /**
@@ -43,6 +53,8 @@ class UpdateAiModelSourceModelRequest extends Model
     protected $_name = [
         'availablePaths' => 'availablePaths',
         'credit' => 'credit',
+        'endpointSchemaVersion' => 'endpointSchemaVersion',
+        'expectedEndpointBasis' => 'expectedEndpointBasis',
         'expectedVersion' => 'expectedVersion',
         'features' => 'features',
         'meta' => 'meta',
@@ -82,6 +94,14 @@ class UpdateAiModelSourceModelRequest extends Model
 
         if (null !== $this->credit) {
             $res['credit'] = null !== $this->credit ? $this->credit->toArray($noStream) : $this->credit;
+        }
+
+        if (null !== $this->endpointSchemaVersion) {
+            $res['endpointSchemaVersion'] = $this->endpointSchemaVersion;
+        }
+
+        if (null !== $this->expectedEndpointBasis) {
+            $res['expectedEndpointBasis'] = $this->expectedEndpointBasis;
         }
 
         if (null !== $this->expectedVersion) {
@@ -129,6 +149,14 @@ class UpdateAiModelSourceModelRequest extends Model
 
         if (isset($map['credit'])) {
             $model->credit = credit::fromMap($map['credit']);
+        }
+
+        if (isset($map['endpointSchemaVersion'])) {
+            $model->endpointSchemaVersion = $map['endpointSchemaVersion'];
+        }
+
+        if (isset($map['expectedEndpointBasis'])) {
+            $model->expectedEndpointBasis = $map['expectedEndpointBasis'];
         }
 
         if (isset($map['expectedVersion'])) {

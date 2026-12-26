@@ -11,6 +11,11 @@ class availablePaths extends Model
     /**
      * @var string
      */
+    public $convertTo;
+
+    /**
+     * @var string
+     */
     public $path;
 
     /**
@@ -18,6 +23,7 @@ class availablePaths extends Model
      */
     public $type;
     protected $_name = [
+        'convertTo' => 'convertTo',
         'path' => 'path',
         'type' => 'type',
     ];
@@ -30,6 +36,10 @@ class availablePaths extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->convertTo) {
+            $res['convertTo'] = $this->convertTo;
+        }
+
         if (null !== $this->path) {
             $res['path'] = $this->path;
         }
@@ -49,6 +59,10 @@ class availablePaths extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['convertTo'])) {
+            $model->convertTo = $map['convertTo'];
+        }
+
         if (isset($map['path'])) {
             $model->path = $map['path'];
         }

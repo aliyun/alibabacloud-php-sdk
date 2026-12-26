@@ -17,6 +17,11 @@ class data extends Model
     public $availablePaths;
 
     /**
+     * @var int
+     */
+    public $endpointSchemaVersion;
+
+    /**
      * @var mixed[]
      */
     public $features;
@@ -57,6 +62,7 @@ class data extends Model
     public $source;
     protected $_name = [
         'availablePaths' => 'availablePaths',
+        'endpointSchemaVersion' => 'endpointSchemaVersion',
         'features' => 'features',
         'meta' => 'meta',
         'modelName' => 'modelName',
@@ -102,6 +108,10 @@ class data extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->endpointSchemaVersion) {
+            $res['endpointSchemaVersion'] = $this->endpointSchemaVersion;
         }
 
         if (null !== $this->features) {
@@ -183,6 +193,10 @@ class data extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['endpointSchemaVersion'])) {
+            $model->endpointSchemaVersion = $map['endpointSchemaVersion'];
         }
 
         if (isset($map['features'])) {

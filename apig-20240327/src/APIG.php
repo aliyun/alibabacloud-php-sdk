@@ -429,6 +429,8 @@ use AlibabaCloud\SDK\APIG\V20240327\Models\LoginDeveloperRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\LoginDeveloperResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\LogoutDeveloperRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\LogoutDeveloperResponse;
+use AlibabaCloud\SDK\APIG\V20240327\Models\PreviewAiModelSourceModelEndpointsRequest;
+use AlibabaCloud\SDK\APIG\V20240327\Models\PreviewAiModelSourceModelEndpointsResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\PreviewLogicalModelUpdateRequest;
 use AlibabaCloud\SDK\APIG\V20240327\Models\PreviewLogicalModelUpdateResponse;
 use AlibabaCloud\SDK\APIG\V20240327\Models\PublishProductRequest;
@@ -2051,7 +2053,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Creates an AI model in a source.
+     * Creates an AI model in a model source.
      *
      * @param request - CreateAiModelSourceModelRequest
      * @param headers - map
@@ -2080,6 +2082,14 @@ class APIG extends OpenApiClient
 
         if (null !== $request->credit) {
             @$body['credit'] = $request->credit;
+        }
+
+        if (null !== $request->endpointSchemaVersion) {
+            @$body['endpointSchemaVersion'] = $request->endpointSchemaVersion;
+        }
+
+        if (null !== $request->expectedEndpointBasis) {
+            @$body['expectedEndpointBasis'] = $request->expectedEndpointBasis;
         }
 
         if (null !== $request->features) {
@@ -2119,7 +2129,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Creates an AI model in a source.
+     * Creates an AI model in a model source.
      *
      * @param request - CreateAiModelSourceModelRequest
      *
@@ -7647,7 +7657,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries an AI model in a model source.
+     * Queries AI models in a model source.
      *
      * @param request - GetAiModelSourceModelRequest
      * @param headers - map
@@ -7684,7 +7694,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries an AI model in a model source.
+     * Queries AI models in a model source.
      *
      * @param request - GetAiModelSourceModelRequest
      *
@@ -14366,7 +14376,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
+     * Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
      *
      * @param request - ListLogicalModelsRequest
      * @param headers - map
@@ -14420,7 +14430,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
+     * Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
      *
      * @param request - ListLogicalModelsRequest
      *
@@ -14737,7 +14747,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
+     * Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
      *
      * @param request - ListModelCardsRequest
      * @param headers - map
@@ -14783,7 +14793,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
+     * Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
      *
      * @param request - ListModelCardsRequest
      *
@@ -16934,6 +16944,91 @@ class APIG extends OpenApiClient
     }
 
     /**
+     * Previews the available endpoints and invocation methods for models in a model source.
+     *
+     * @param request - PreviewAiModelSourceModelEndpointsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns PreviewAiModelSourceModelEndpointsResponse
+     *
+     * @param PreviewAiModelSourceModelEndpointsRequest $request
+     * @param string[]                                  $headers
+     * @param RuntimeOptions                            $runtime
+     *
+     * @return PreviewAiModelSourceModelEndpointsResponse
+     */
+    public function previewAiModelSourceModelEndpointsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->address) {
+            @$body['address'] = $request->address;
+        }
+
+        if (null !== $request->gatewayId) {
+            @$body['gatewayId'] = $request->gatewayId;
+        }
+
+        if (null !== $request->modelCardIds) {
+            @$body['modelCardIds'] = $request->modelCardIds;
+        }
+
+        if (null !== $request->modelNames) {
+            @$body['modelNames'] = $request->modelNames;
+        }
+
+        if (null !== $request->modelSourceId) {
+            @$body['modelSourceId'] = $request->modelSourceId;
+        }
+
+        if (null !== $request->provider) {
+            @$body['provider'] = $request->provider;
+        }
+
+        if (null !== $request->serviceId) {
+            @$body['serviceId'] = $request->serviceId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'PreviewAiModelSourceModelEndpoints',
+            'version' => '2024-03-27',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v1/ai-model-source-models/preview-endpoints',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return PreviewAiModelSourceModelEndpointsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Previews the available endpoints and invocation methods for models in a model source.
+     *
+     * @param request - PreviewAiModelSourceModelEndpointsRequest
+     *
+     * @returns PreviewAiModelSourceModelEndpointsResponse
+     *
+     * @param PreviewAiModelSourceModelEndpointsRequest $request
+     *
+     * @return PreviewAiModelSourceModelEndpointsResponse
+     */
+    public function previewAiModelSourceModelEndpoints($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->previewAiModelSourceModelEndpointsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Previews the impact of modifying a logical model.
      *
      * @param request - PreviewLogicalModelUpdateRequest
@@ -18535,6 +18630,14 @@ class APIG extends OpenApiClient
 
         if (null !== $request->credit) {
             @$body['credit'] = $request->credit;
+        }
+
+        if (null !== $request->endpointSchemaVersion) {
+            @$body['endpointSchemaVersion'] = $request->endpointSchemaVersion;
+        }
+
+        if (null !== $request->expectedEndpointBasis) {
+            @$body['expectedEndpointBasis'] = $request->expectedEndpointBasis;
         }
 
         if (null !== $request->expectedVersion) {
