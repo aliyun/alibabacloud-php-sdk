@@ -11,6 +11,16 @@ class agenticFsMounts extends Model
     /**
      * @var string
      */
+    public $accessPointId;
+
+    /**
+     * @var string
+     */
+    public $fileSystemId;
+
+    /**
+     * @var string
+     */
     public $mountPath;
 
     /**
@@ -28,6 +38,8 @@ class agenticFsMounts extends Model
      */
     public $server;
     protected $_name = [
+        'accessPointId' => 'accessPointId',
+        'fileSystemId' => 'fileSystemId',
         'mountPath' => 'mountPath',
         'path' => 'path',
         'readOnly' => 'readOnly',
@@ -42,6 +54,14 @@ class agenticFsMounts extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->accessPointId) {
+            $res['accessPointId'] = $this->accessPointId;
+        }
+
+        if (null !== $this->fileSystemId) {
+            $res['fileSystemId'] = $this->fileSystemId;
+        }
+
         if (null !== $this->mountPath) {
             $res['mountPath'] = $this->mountPath;
         }
@@ -69,6 +89,14 @@ class agenticFsMounts extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['accessPointId'])) {
+            $model->accessPointId = $map['accessPointId'];
+        }
+
+        if (isset($map['fileSystemId'])) {
+            $model->fileSystemId = $map['fileSystemId'];
+        }
+
         if (isset($map['mountPath'])) {
             $model->mountPath = $map['mountPath'];
         }

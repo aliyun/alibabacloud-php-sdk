@@ -54,6 +54,11 @@ class body extends Model
      * @var string
      */
     public $sourceUri;
+
+    /**
+     * @var string[]
+     */
+    public $tags;
     protected $_name = [
         'assetId' => 'assetId',
         'chunkConfiguration' => 'chunkConfiguration',
@@ -64,6 +69,7 @@ class body extends Model
         'sourceETag' => 'sourceETag',
         'sourceModifiedTime' => 'sourceModifiedTime',
         'sourceUri' => 'sourceUri',
+        'tags' => 'tags',
     ];
 
     public function validate()
@@ -73,6 +79,9 @@ class body extends Model
         }
         if (\is_array($this->metadata)) {
             Model::validateArray($this->metadata);
+        }
+        if (\is_array($this->tags)) {
+            Model::validateArray($this->tags);
         }
         parent::validate();
     }
@@ -121,6 +130,17 @@ class body extends Model
 
         if (null !== $this->sourceUri) {
             $res['sourceUri'] = $this->sourceUri;
+        }
+
+        if (null !== $this->tags) {
+            if (\is_array($this->tags)) {
+                $res['tags'] = [];
+                $n1 = 0;
+                foreach ($this->tags as $item1) {
+                    $res['tags'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         return $res;
@@ -175,6 +195,17 @@ class body extends Model
 
         if (isset($map['sourceUri'])) {
             $model->sourceUri = $map['sourceUri'];
+        }
+
+        if (isset($map['tags'])) {
+            if (!empty($map['tags'])) {
+                $model->tags = [];
+                $n1 = 0;
+                foreach ($map['tags'] as $item1) {
+                    $model->tags[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         return $model;

@@ -27,11 +27,17 @@ class scores extends Model
      * @var float
      */
     public $vector;
+
+    /**
+     * @var float
+     */
+    public $visual;
     protected $_name = [
         'fusion' => 'fusion',
         'keyword' => 'keyword',
         'rerank' => 'rerank',
         'vector' => 'vector',
+        'visual' => 'visual',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class scores extends Model
 
         if (null !== $this->vector) {
             $res['vector'] = $this->vector;
+        }
+
+        if (null !== $this->visual) {
+            $res['visual'] = $this->visual;
         }
 
         return $res;
@@ -83,6 +93,10 @@ class scores extends Model
 
         if (isset($map['vector'])) {
             $model->vector = $map['vector'];
+        }
+
+        if (isset($map['visual'])) {
+            $model->visual = $map['visual'];
         }
 
         return $model;

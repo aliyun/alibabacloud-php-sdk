@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateKnowledgeBaseRequest
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateKnowledgeBaseRequest\body\chunkConfiguration;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateKnowledgeBaseRequest\body\multimodal;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateKnowledgeBaseRequest\body\searchConfiguration;
 
 class body extends Model
@@ -21,6 +22,11 @@ class body extends Model
     public $description;
 
     /**
+     * @var multimodal
+     */
+    public $multimodal;
+
+    /**
      * @var string
      */
     public $name;
@@ -32,6 +38,7 @@ class body extends Model
     protected $_name = [
         'chunkConfiguration' => 'chunkConfiguration',
         'description' => 'description',
+        'multimodal' => 'multimodal',
         'name' => 'name',
         'searchConfiguration' => 'searchConfiguration',
     ];
@@ -40,6 +47,9 @@ class body extends Model
     {
         if (null !== $this->chunkConfiguration) {
             $this->chunkConfiguration->validate();
+        }
+        if (null !== $this->multimodal) {
+            $this->multimodal->validate();
         }
         if (null !== $this->searchConfiguration) {
             $this->searchConfiguration->validate();
@@ -56,6 +66,10 @@ class body extends Model
 
         if (null !== $this->description) {
             $res['description'] = $this->description;
+        }
+
+        if (null !== $this->multimodal) {
+            $res['multimodal'] = null !== $this->multimodal ? $this->multimodal->toArray($noStream) : $this->multimodal;
         }
 
         if (null !== $this->name) {
@@ -83,6 +97,10 @@ class body extends Model
 
         if (isset($map['description'])) {
             $model->description = $map['description'];
+        }
+
+        if (isset($map['multimodal'])) {
+            $model->multimodal = multimodal::fromMap($map['multimodal']);
         }
 
         if (isset($map['name'])) {

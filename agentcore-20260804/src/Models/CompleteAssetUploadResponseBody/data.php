@@ -17,6 +17,11 @@ class data extends Model
     public $assetId;
 
     /**
+     * @var int
+     */
+    public $audioChunkCount;
+
+    /**
      * @var chunkConfiguration
      */
     public $chunkConfiguration;
@@ -37,6 +42,11 @@ class data extends Model
     public $createdAt;
 
     /**
+     * @var int
+     */
+    public $durationMs;
+
+    /**
      * @var bool
      */
     public $enabled;
@@ -45,6 +55,11 @@ class data extends Model
      * @var string
      */
     public $fileName;
+
+    /**
+     * @var int
+     */
+    public $imageChunkCount;
 
     /**
      * @var string
@@ -97,9 +112,19 @@ class data extends Model
     public $status;
 
     /**
+     * @var string[]
+     */
+    public $tags;
+
+    /**
      * @var string
      */
     public $updatedAt;
+
+    /**
+     * @var int
+     */
+    public $videoChunkCount;
 
     /**
      * @var string
@@ -107,12 +132,15 @@ class data extends Model
     public $workspaceId;
     protected $_name = [
         'assetId' => 'assetId',
+        'audioChunkCount' => 'audioChunkCount',
         'chunkConfiguration' => 'chunkConfiguration',
         'chunkCount' => 'chunkCount',
         'contentType' => 'contentType',
         'createdAt' => 'createdAt',
+        'durationMs' => 'durationMs',
         'enabled' => 'enabled',
         'fileName' => 'fileName',
+        'imageChunkCount' => 'imageChunkCount',
         'knowledgeBaseId' => 'knowledgeBaseId',
         'lastError' => 'lastError',
         'metadata' => 'metadata',
@@ -123,7 +151,9 @@ class data extends Model
         'sourceType' => 'sourceType',
         'sourceUri' => 'sourceUri',
         'status' => 'status',
+        'tags' => 'tags',
         'updatedAt' => 'updatedAt',
+        'videoChunkCount' => 'videoChunkCount',
         'workspaceId' => 'workspaceId',
     ];
 
@@ -138,6 +168,9 @@ class data extends Model
         if (\is_array($this->metadata)) {
             Model::validateArray($this->metadata);
         }
+        if (\is_array($this->tags)) {
+            Model::validateArray($this->tags);
+        }
         parent::validate();
     }
 
@@ -146,6 +179,10 @@ class data extends Model
         $res = [];
         if (null !== $this->assetId) {
             $res['assetId'] = $this->assetId;
+        }
+
+        if (null !== $this->audioChunkCount) {
+            $res['audioChunkCount'] = $this->audioChunkCount;
         }
 
         if (null !== $this->chunkConfiguration) {
@@ -164,12 +201,20 @@ class data extends Model
             $res['createdAt'] = $this->createdAt;
         }
 
+        if (null !== $this->durationMs) {
+            $res['durationMs'] = $this->durationMs;
+        }
+
         if (null !== $this->enabled) {
             $res['enabled'] = $this->enabled;
         }
 
         if (null !== $this->fileName) {
             $res['fileName'] = $this->fileName;
+        }
+
+        if (null !== $this->imageChunkCount) {
+            $res['imageChunkCount'] = $this->imageChunkCount;
         }
 
         if (null !== $this->knowledgeBaseId) {
@@ -219,8 +264,23 @@ class data extends Model
             $res['status'] = $this->status;
         }
 
+        if (null !== $this->tags) {
+            if (\is_array($this->tags)) {
+                $res['tags'] = [];
+                $n1 = 0;
+                foreach ($this->tags as $item1) {
+                    $res['tags'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->updatedAt) {
             $res['updatedAt'] = $this->updatedAt;
+        }
+
+        if (null !== $this->videoChunkCount) {
+            $res['videoChunkCount'] = $this->videoChunkCount;
         }
 
         if (null !== $this->workspaceId) {
@@ -242,6 +302,10 @@ class data extends Model
             $model->assetId = $map['assetId'];
         }
 
+        if (isset($map['audioChunkCount'])) {
+            $model->audioChunkCount = $map['audioChunkCount'];
+        }
+
         if (isset($map['chunkConfiguration'])) {
             $model->chunkConfiguration = chunkConfiguration::fromMap($map['chunkConfiguration']);
         }
@@ -258,12 +322,20 @@ class data extends Model
             $model->createdAt = $map['createdAt'];
         }
 
+        if (isset($map['durationMs'])) {
+            $model->durationMs = $map['durationMs'];
+        }
+
         if (isset($map['enabled'])) {
             $model->enabled = $map['enabled'];
         }
 
         if (isset($map['fileName'])) {
             $model->fileName = $map['fileName'];
+        }
+
+        if (isset($map['imageChunkCount'])) {
+            $model->imageChunkCount = $map['imageChunkCount'];
         }
 
         if (isset($map['knowledgeBaseId'])) {
@@ -313,8 +385,23 @@ class data extends Model
             $model->status = $map['status'];
         }
 
+        if (isset($map['tags'])) {
+            if (!empty($map['tags'])) {
+                $model->tags = [];
+                $n1 = 0;
+                foreach ($map['tags'] as $item1) {
+                    $model->tags[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['updatedAt'])) {
             $model->updatedAt = $map['updatedAt'];
+        }
+
+        if (isset($map['videoChunkCount'])) {
+            $model->videoChunkCount = $map['videoChunkCount'];
         }
 
         if (isset($map['workspaceId'])) {

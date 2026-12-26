@@ -14,6 +14,11 @@ class ListChunksRequest extends Model
     public $assetId;
 
     /**
+     * @var string
+     */
+    public $chunkType;
+
+    /**
      * @var bool
      */
     public $enabled;
@@ -34,6 +39,7 @@ class ListChunksRequest extends Model
     public $nextToken;
     protected $_name = [
         'assetId' => 'assetId',
+        'chunkType' => 'chunkType',
         'enabled' => 'enabled',
         'keyword' => 'keyword',
         'maxResults' => 'maxResults',
@@ -50,6 +56,10 @@ class ListChunksRequest extends Model
         $res = [];
         if (null !== $this->assetId) {
             $res['assetId'] = $this->assetId;
+        }
+
+        if (null !== $this->chunkType) {
+            $res['chunkType'] = $this->chunkType;
         }
 
         if (null !== $this->enabled) {
@@ -81,6 +91,10 @@ class ListChunksRequest extends Model
         $model = new self();
         if (isset($map['assetId'])) {
             $model->assetId = $map['assetId'];
+        }
+
+        if (isset($map['chunkType'])) {
+            $model->chunkType = $map['chunkType'];
         }
 
         if (isset($map['enabled'])) {

@@ -9,14 +9,25 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListKnowledgeBasesResponseBody\i
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListKnowledgeBasesResponseBody\items\encryption;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListKnowledgeBasesResponseBody\items\lastError;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListKnowledgeBasesResponseBody\items\metadataSchema;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListKnowledgeBasesResponseBody\items\multimodal;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListKnowledgeBasesResponseBody\items\searchConfiguration;
 
 class items extends Model
 {
     /**
+     * @var bool
+     */
+    public $assetTagsEnabled;
+
+    /**
      * @var chunkConfiguration
      */
     public $chunkConfiguration;
+
+    /**
+     * @var string
+     */
+    public $configurationMode;
 
     /**
      * @var string
@@ -59,6 +70,11 @@ class items extends Model
     public $metadataSchema;
 
     /**
+     * @var multimodal
+     */
+    public $multimodal;
+
+    /**
      * @var string
      */
     public $name;
@@ -93,7 +109,9 @@ class items extends Model
      */
     public $workspaceId;
     protected $_name = [
+        'assetTagsEnabled' => 'assetTagsEnabled',
         'chunkConfiguration' => 'chunkConfiguration',
+        'configurationMode' => 'configurationMode',
         'createdAt' => 'createdAt',
         'description' => 'description',
         'embeddingDimension' => 'embeddingDimension',
@@ -102,6 +120,7 @@ class items extends Model
         'knowledgeBaseId' => 'knowledgeBaseId',
         'lastError' => 'lastError',
         'metadataSchema' => 'metadataSchema',
+        'multimodal' => 'multimodal',
         'name' => 'name',
         'regionId' => 'regionId',
         'searchConfiguration' => 'searchConfiguration',
@@ -125,6 +144,9 @@ class items extends Model
         if (\is_array($this->metadataSchema)) {
             Model::validateArray($this->metadataSchema);
         }
+        if (null !== $this->multimodal) {
+            $this->multimodal->validate();
+        }
         if (null !== $this->searchConfiguration) {
             $this->searchConfiguration->validate();
         }
@@ -134,8 +156,16 @@ class items extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->assetTagsEnabled) {
+            $res['assetTagsEnabled'] = $this->assetTagsEnabled;
+        }
+
         if (null !== $this->chunkConfiguration) {
             $res['chunkConfiguration'] = null !== $this->chunkConfiguration ? $this->chunkConfiguration->toArray($noStream) : $this->chunkConfiguration;
+        }
+
+        if (null !== $this->configurationMode) {
+            $res['configurationMode'] = $this->configurationMode;
         }
 
         if (null !== $this->createdAt) {
@@ -177,6 +207,10 @@ class items extends Model
             }
         }
 
+        if (null !== $this->multimodal) {
+            $res['multimodal'] = null !== $this->multimodal ? $this->multimodal->toArray($noStream) : $this->multimodal;
+        }
+
         if (null !== $this->name) {
             $res['name'] = $this->name;
         }
@@ -216,8 +250,16 @@ class items extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['assetTagsEnabled'])) {
+            $model->assetTagsEnabled = $map['assetTagsEnabled'];
+        }
+
         if (isset($map['chunkConfiguration'])) {
             $model->chunkConfiguration = chunkConfiguration::fromMap($map['chunkConfiguration']);
+        }
+
+        if (isset($map['configurationMode'])) {
+            $model->configurationMode = $map['configurationMode'];
         }
 
         if (isset($map['createdAt'])) {
@@ -257,6 +299,10 @@ class items extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['multimodal'])) {
+            $model->multimodal = multimodal::fromMap($map['multimodal']);
         }
 
         if (isset($map['name'])) {

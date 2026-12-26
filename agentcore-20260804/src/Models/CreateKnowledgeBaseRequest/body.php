@@ -8,6 +8,7 @@ use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateKnowledgeBaseRequest\body\chunkConfiguration;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateKnowledgeBaseRequest\body\encryption;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateKnowledgeBaseRequest\body\metadataSchema;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateKnowledgeBaseRequest\body\multimodal;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateKnowledgeBaseRequest\body\searchConfiguration;
 
 class body extends Model
@@ -16,6 +17,11 @@ class body extends Model
      * @var chunkConfiguration
      */
     public $chunkConfiguration;
+
+    /**
+     * @var string
+     */
+    public $configurationMode;
 
     /**
      * @var string
@@ -43,6 +49,11 @@ class body extends Model
     public $metadataSchema;
 
     /**
+     * @var multimodal
+     */
+    public $multimodal;
+
+    /**
      * @var string
      */
     public $name;
@@ -53,11 +64,13 @@ class body extends Model
     public $searchConfiguration;
     protected $_name = [
         'chunkConfiguration' => 'chunkConfiguration',
+        'configurationMode' => 'configurationMode',
         'description' => 'description',
         'embeddingDimension' => 'embeddingDimension',
         'embeddingModel' => 'embeddingModel',
         'encryption' => 'encryption',
         'metadataSchema' => 'metadataSchema',
+        'multimodal' => 'multimodal',
         'name' => 'name',
         'searchConfiguration' => 'searchConfiguration',
     ];
@@ -73,6 +86,9 @@ class body extends Model
         if (\is_array($this->metadataSchema)) {
             Model::validateArray($this->metadataSchema);
         }
+        if (null !== $this->multimodal) {
+            $this->multimodal->validate();
+        }
         if (null !== $this->searchConfiguration) {
             $this->searchConfiguration->validate();
         }
@@ -84,6 +100,10 @@ class body extends Model
         $res = [];
         if (null !== $this->chunkConfiguration) {
             $res['chunkConfiguration'] = null !== $this->chunkConfiguration ? $this->chunkConfiguration->toArray($noStream) : $this->chunkConfiguration;
+        }
+
+        if (null !== $this->configurationMode) {
+            $res['configurationMode'] = $this->configurationMode;
         }
 
         if (null !== $this->description) {
@@ -113,6 +133,10 @@ class body extends Model
             }
         }
 
+        if (null !== $this->multimodal) {
+            $res['multimodal'] = null !== $this->multimodal ? $this->multimodal->toArray($noStream) : $this->multimodal;
+        }
+
         if (null !== $this->name) {
             $res['name'] = $this->name;
         }
@@ -134,6 +158,10 @@ class body extends Model
         $model = new self();
         if (isset($map['chunkConfiguration'])) {
             $model->chunkConfiguration = chunkConfiguration::fromMap($map['chunkConfiguration']);
+        }
+
+        if (isset($map['configurationMode'])) {
+            $model->configurationMode = $map['configurationMode'];
         }
 
         if (isset($map['description'])) {
@@ -161,6 +189,10 @@ class body extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['multimodal'])) {
+            $model->multimodal = multimodal::fromMap($map['multimodal']);
         }
 
         if (isset($map['name'])) {

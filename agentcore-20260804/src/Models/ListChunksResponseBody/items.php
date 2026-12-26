@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\ListChunksResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListChunksResponseBody\items\location;
 
 class items extends Model
 {
@@ -31,7 +32,17 @@ class items extends Model
     /**
      * @var string
      */
+    public $chunkType;
+
+    /**
+     * @var string
+     */
     public $content;
+
+    /**
+     * @var string
+     */
+    public $contentSource;
 
     /**
      * @var string
@@ -47,6 +58,16 @@ class items extends Model
      * @var string
      */
     public $fileName;
+
+    /**
+     * @var location
+     */
+    public $location;
+
+    /**
+     * @var string
+     */
+    public $mediaToken;
 
     /**
      * @var string
@@ -67,10 +88,14 @@ class items extends Model
         'chunkSeq' => 'chunkSeq',
         'chunkSize' => 'chunkSize',
         'chunkToken' => 'chunkToken',
+        'chunkType' => 'chunkType',
         'content' => 'content',
+        'contentSource' => 'contentSource',
         'createdAt' => 'createdAt',
         'enabled' => 'enabled',
         'fileName' => 'fileName',
+        'location' => 'location',
+        'mediaToken' => 'mediaToken',
         'sourceLocation' => 'sourceLocation',
         'titlePath' => 'titlePath',
         'updatedAt' => 'updatedAt',
@@ -78,6 +103,9 @@ class items extends Model
 
     public function validate()
     {
+        if (null !== $this->location) {
+            $this->location->validate();
+        }
         parent::validate();
     }
 
@@ -100,8 +128,16 @@ class items extends Model
             $res['chunkToken'] = $this->chunkToken;
         }
 
+        if (null !== $this->chunkType) {
+            $res['chunkType'] = $this->chunkType;
+        }
+
         if (null !== $this->content) {
             $res['content'] = $this->content;
+        }
+
+        if (null !== $this->contentSource) {
+            $res['contentSource'] = $this->contentSource;
         }
 
         if (null !== $this->createdAt) {
@@ -114,6 +150,14 @@ class items extends Model
 
         if (null !== $this->fileName) {
             $res['fileName'] = $this->fileName;
+        }
+
+        if (null !== $this->location) {
+            $res['location'] = null !== $this->location ? $this->location->toArray($noStream) : $this->location;
+        }
+
+        if (null !== $this->mediaToken) {
+            $res['mediaToken'] = $this->mediaToken;
         }
 
         if (null !== $this->sourceLocation) {
@@ -155,8 +199,16 @@ class items extends Model
             $model->chunkToken = $map['chunkToken'];
         }
 
+        if (isset($map['chunkType'])) {
+            $model->chunkType = $map['chunkType'];
+        }
+
         if (isset($map['content'])) {
             $model->content = $map['content'];
+        }
+
+        if (isset($map['contentSource'])) {
+            $model->contentSource = $map['contentSource'];
         }
 
         if (isset($map['createdAt'])) {
@@ -169,6 +221,14 @@ class items extends Model
 
         if (isset($map['fileName'])) {
             $model->fileName = $map['fileName'];
+        }
+
+        if (isset($map['location'])) {
+            $model->location = location::fromMap($map['location']);
+        }
+
+        if (isset($map['mediaToken'])) {
+            $model->mediaToken = $map['mediaToken'];
         }
 
         if (isset($map['sourceLocation'])) {
