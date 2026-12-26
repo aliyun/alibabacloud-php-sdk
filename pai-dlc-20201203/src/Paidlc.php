@@ -3380,7 +3380,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+     * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
      *
      * @param tmpReq - ListJobsRequest
      * @param headers - map
@@ -3572,7 +3572,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+     * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
      *
      * @param request - ListJobsRequest
      *

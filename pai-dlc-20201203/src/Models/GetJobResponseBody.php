@@ -211,6 +211,11 @@ class GetJobResponseBody extends Model
     public $roleSystemEnvs;
 
     /**
+     * @var float
+     */
+    public $runningDuration;
+
+    /**
      * @var string
      */
     public $schedulingStrategy;
@@ -329,6 +334,7 @@ class GetJobResponseBody extends Model
         'restartRecord' => 'RestartRecord',
         'restartTimes' => 'RestartTimes',
         'roleSystemEnvs' => 'RoleSystemEnvs',
+        'runningDuration' => 'RunningDuration',
         'schedulingStrategy' => 'SchedulingStrategy',
         'settings' => 'Settings',
         'status' => 'Status',
@@ -612,6 +618,10 @@ class GetJobResponseBody extends Model
                     $res['RoleSystemEnvs'][$key1] = $value1;
                 }
             }
+        }
+
+        if (null !== $this->runningDuration) {
+            $res['RunningDuration'] = $this->runningDuration;
         }
 
         if (null !== $this->schedulingStrategy) {
@@ -909,6 +919,10 @@ class GetJobResponseBody extends Model
                     $model->roleSystemEnvs[$key1] = $value1;
                 }
             }
+        }
+
+        if (isset($map['RunningDuration'])) {
+            $model->runningDuration = $map['RunningDuration'];
         }
 
         if (isset($map['SchedulingStrategy'])) {
