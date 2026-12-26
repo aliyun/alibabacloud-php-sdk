@@ -29,6 +29,11 @@ class ListResponseRuleFieldsRequest extends Model
     public $regionId;
 
     /**
+     * @var string
+     */
+    public $responseTriggerType;
+
+    /**
      * @var int
      */
     public $roleFor;
@@ -42,6 +47,7 @@ class ListResponseRuleFieldsRequest extends Model
         'maxResults' => 'MaxResults',
         'nextToken' => 'NextToken',
         'regionId' => 'RegionId',
+        'responseTriggerType' => 'ResponseTriggerType',
         'roleFor' => 'RoleFor',
         'roleType' => 'RoleType',
     ];
@@ -68,6 +74,10 @@ class ListResponseRuleFieldsRequest extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->responseTriggerType) {
+            $res['ResponseTriggerType'] = $this->responseTriggerType;
         }
 
         if (null !== $this->roleFor) {
@@ -103,6 +113,10 @@ class ListResponseRuleFieldsRequest extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['ResponseTriggerType'])) {
+            $model->responseTriggerType = $map['ResponseTriggerType'];
         }
 
         if (isset($map['RoleFor'])) {
