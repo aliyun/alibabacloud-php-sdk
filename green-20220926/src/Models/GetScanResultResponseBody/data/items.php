@@ -62,6 +62,16 @@ class items extends Model
     /**
      * @var string
      */
+    public $coverLabels;
+
+    /**
+     * @var string
+     */
+    public $coverRiskLevel;
+
+    /**
+     * @var string
+     */
     public $dataId;
 
     /**
@@ -282,6 +292,16 @@ class items extends Model
     /**
      * @var string
      */
+    public $titleLabels;
+
+    /**
+     * @var string
+     */
+    public $titleRiskLevel;
+
+    /**
+     * @var string
+     */
     public $url;
 
     /**
@@ -309,6 +329,8 @@ class items extends Model
         'attackLevel' => 'AttackLevel',
         'bailianRequestId' => 'BailianRequestId',
         'content' => 'Content',
+        'coverLabels' => 'CoverLabels',
+        'coverRiskLevel' => 'CoverRiskLevel',
         'dataId' => 'DataId',
         'endTime' => 'EndTime',
         'ext' => 'Ext',
@@ -353,6 +375,8 @@ class items extends Model
         'textLabels' => 'TextLabels',
         'thumbnail' => 'Thumbnail',
         'timeStamp' => 'TimeStamp',
+        'titleLabels' => 'TitleLabels',
+        'titleRiskLevel' => 'TitleRiskLevel',
         'url' => 'Url',
         'voiceLabels' => 'VoiceLabels',
         'voiceScanOpened' => 'VoiceScanOpened',
@@ -432,6 +456,14 @@ class items extends Model
 
         if (null !== $this->content) {
             $res['Content'] = $this->content;
+        }
+
+        if (null !== $this->coverLabels) {
+            $res['CoverLabels'] = $this->coverLabels;
+        }
+
+        if (null !== $this->coverRiskLevel) {
+            $res['CoverRiskLevel'] = $this->coverRiskLevel;
         }
 
         if (null !== $this->dataId) {
@@ -674,6 +706,14 @@ class items extends Model
             $res['TimeStamp'] = $this->timeStamp;
         }
 
+        if (null !== $this->titleLabels) {
+            $res['TitleLabels'] = $this->titleLabels;
+        }
+
+        if (null !== $this->titleRiskLevel) {
+            $res['TitleRiskLevel'] = $this->titleRiskLevel;
+        }
+
         if (null !== $this->url) {
             $res['Url'] = $this->url;
         }
@@ -751,6 +791,14 @@ class items extends Model
 
         if (isset($map['Content'])) {
             $model->content = $map['Content'];
+        }
+
+        if (isset($map['CoverLabels'])) {
+            $model->coverLabels = $map['CoverLabels'];
+        }
+
+        if (isset($map['CoverRiskLevel'])) {
+            $model->coverRiskLevel = $map['CoverRiskLevel'];
         }
 
         if (isset($map['DataId'])) {
@@ -991,6 +1039,14 @@ class items extends Model
 
         if (isset($map['TimeStamp'])) {
             $model->timeStamp = $map['TimeStamp'];
+        }
+
+        if (isset($map['TitleLabels'])) {
+            $model->titleLabels = $map['TitleLabels'];
+        }
+
+        if (isset($map['TitleRiskLevel'])) {
+            $model->titleRiskLevel = $map['TitleRiskLevel'];
         }
 
         if (isset($map['Url'])) {

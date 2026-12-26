@@ -5403,7 +5403,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Queries the call results.
+     * Queries the invocation results.
      *
      * @param tmpReq - GetScanResultRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5482,7 +5482,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Queries the call results.
+     * Queries the invocation results.
      *
      * @param request - GetScanResultRequest
      *
