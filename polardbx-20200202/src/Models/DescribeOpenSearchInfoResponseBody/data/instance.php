@@ -61,6 +61,11 @@ class instance extends Model
     /**
      * @var string
      */
+    public $resourceGroupId;
+
+    /**
+     * @var string
+     */
     public $status;
 
     /**
@@ -88,6 +93,7 @@ class instance extends Model
         'instanceName' => 'InstanceName',
         'netType' => 'NetType',
         'regionId' => 'RegionId',
+        'resourceGroupId' => 'ResourceGroupId',
         'status' => 'Status',
         'updateTime' => 'UpdateTime',
         'vpcId' => 'VpcId',
@@ -140,6 +146,10 @@ class instance extends Model
 
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['ResourceGroupId'] = $this->resourceGroupId;
         }
 
         if (null !== $this->status) {
@@ -207,6 +217,10 @@ class instance extends Model
 
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
+        }
+
+        if (isset($map['ResourceGroupId'])) {
+            $model->resourceGroupId = $map['ResourceGroupId'];
         }
 
         if (isset($map['Status'])) {

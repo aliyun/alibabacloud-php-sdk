@@ -41,6 +41,11 @@ class nodes extends Model
     /**
      * @var string
      */
+    public $phyInstanceName;
+
+    /**
+     * @var string
+     */
     public $role;
 
     /**
@@ -54,6 +59,7 @@ class nodes extends Model
         'isLeader' => 'IsLeader',
         'memoryGB' => 'MemoryGB',
         'nodeId' => 'NodeId',
+        'phyInstanceName' => 'PhyInstanceName',
         'role' => 'Role',
         'status' => 'Status',
     ];
@@ -88,6 +94,10 @@ class nodes extends Model
 
         if (null !== $this->nodeId) {
             $res['NodeId'] = $this->nodeId;
+        }
+
+        if (null !== $this->phyInstanceName) {
+            $res['PhyInstanceName'] = $this->phyInstanceName;
         }
 
         if (null !== $this->role) {
@@ -131,6 +141,10 @@ class nodes extends Model
 
         if (isset($map['NodeId'])) {
             $model->nodeId = $map['NodeId'];
+        }
+
+        if (isset($map['PhyInstanceName'])) {
+            $model->phyInstanceName = $map['PhyInstanceName'];
         }
 
         if (isset($map['Role'])) {

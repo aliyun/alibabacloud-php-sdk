@@ -5,11 +5,17 @@
 namespace AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeOpenSearchTopologyResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeOpenSearchTopologyResponseBody\data\historyNodes;
 use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeOpenSearchTopologyResponseBody\data\nodes;
 use AlibabaCloud\SDK\Polardbx\V20200202\Models\DescribeOpenSearchTopologyResponseBody\data\storage;
 
 class data extends Model
 {
+    /**
+     * @var historyNodes[]
+     */
+    public $historyNodes;
+
     /**
      * @var nodes[]
      */
@@ -20,12 +26,16 @@ class data extends Model
      */
     public $storage;
     protected $_name = [
+        'historyNodes' => 'HistoryNodes',
         'nodes' => 'Nodes',
         'storage' => 'Storage',
     ];
 
     public function validate()
     {
+        if (\is_array($this->historyNodes)) {
+            Model::validateArray($this->historyNodes);
+        }
         if (\is_array($this->nodes)) {
             Model::validateArray($this->nodes);
         }
@@ -38,6 +48,17 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->historyNodes) {
+            if (\is_array($this->historyNodes)) {
+                $res['HistoryNodes'] = [];
+                $n1 = 0;
+                foreach ($this->historyNodes as $item1) {
+                    $res['HistoryNodes'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->nodes) {
             if (\is_array($this->nodes)) {
                 $res['Nodes'] = [];
@@ -64,6 +85,17 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['HistoryNodes'])) {
+            if (!empty($map['HistoryNodes'])) {
+                $model->historyNodes = [];
+                $n1 = 0;
+                foreach ($map['HistoryNodes'] as $item1) {
+                    $model->historyNodes[$n1] = historyNodes::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['Nodes'])) {
             if (!empty($map['Nodes'])) {
                 $model->nodes = [];
