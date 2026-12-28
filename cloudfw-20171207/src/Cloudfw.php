@@ -754,7 +754,7 @@ class Cloudfw extends OpenApiClient
      * @remarks
      * This operation is typically used to create an address book, including IPv4 address books, ECS tag-based address books, IPv6 address books, domain name address books, and ACK address books.
      * ## QPS limit
-     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.
+     * The QPS limit per user for this API operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
      *
      * @param tmpReq - AddAddressBookRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -860,7 +860,7 @@ class Cloudfw extends OpenApiClient
      * @remarks
      * This operation is typically used to create an address book, including IPv4 address books, ECS tag-based address books, IPv6 address books, domain name address books, and ACK address books.
      * ## QPS limit
-     * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.
+     * The QPS limit per user for this API operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
      *
      * @param request - AddAddressBookRequest
      *
@@ -2780,6 +2780,10 @@ class Cloudfw extends OpenApiClient
             @$query['Domains'] = $request->domains;
         }
 
+        if (null !== $request->echAction) {
+            @$query['EchAction'] = $request->echAction;
+        }
+
         if (null !== $request->excludeBuiltInDomains) {
             @$query['ExcludeBuiltInDomains'] = $request->excludeBuiltInDomains;
         }
@@ -2790,6 +2794,10 @@ class Cloudfw extends OpenApiClient
 
         if (null !== $request->handshakeFailPolicy) {
             @$query['HandshakeFailPolicy'] = $request->handshakeFailPolicy;
+        }
+
+        if (null !== $request->inspectMode) {
+            @$query['InspectMode'] = $request->inspectMode;
         }
 
         if (null !== $request->sniVerifyMode) {
@@ -5105,8 +5113,8 @@ class Cloudfw extends OpenApiClient
      * Deletes a TLS inspection policy.
      *
      * @remarks
-     * - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
-     * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+     * - If this TLS inspection policy is associated with a firewall instance, you must dissociate it before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate it.
+     * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under this policy.
      *
      * @param request - DeleteTlsInspectRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5148,8 +5156,8 @@ class Cloudfw extends OpenApiClient
      * Deletes a TLS inspection policy.
      *
      * @remarks
-     * - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
-     * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+     * - If this TLS inspection policy is associated with a firewall instance, you must dissociate it before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate it.
+     * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under this policy.
      *
      * @param request - DeleteTlsInspectRuleRequest
      *
@@ -6793,9 +6801,9 @@ class Cloudfw extends OpenApiClient
      * Queries address books in batches.
      *
      * @remarks
-     * This operation is used to query the details of access control policy address books.
-     * ## QPS limit
-     * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
+     * This operation is generally used to query the details of access control policy address books.
+     * ## QPS limits
+     * The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke APIs at a reasonable rate.
      *
      * @param tmpReq - DescribeAddressBookRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6871,9 +6879,9 @@ class Cloudfw extends OpenApiClient
      * Queries address books in batches.
      *
      * @remarks
-     * This operation is used to query the details of access control policy address books.
-     * ## QPS limit
-     * The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
+     * This operation is generally used to query the details of access control policy address books.
+     * ## QPS limits
+     * The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke APIs at a reasonable rate.
      *
      * @param request - DescribeAddressBookRequest
      *
@@ -8305,9 +8313,9 @@ class Cloudfw extends OpenApiClient
      * Queries the event logs of Cloud Firewall.
      *
      * @remarks
-     * Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.
-     * ## QPS limits
-     * The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.
+     * Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned through paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet firewall (InternetFirewall) is queried by default. To query VPC firewalls, set this parameter to VpcFirewall.
+     * ## QPS limit
+     * The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Invoke the API at a reasonable frequency.
      *
      * @param request - DescribeEventLogRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8341,6 +8349,10 @@ class Cloudfw extends OpenApiClient
 
         if (null !== $request->firewallType) {
             @$query['FirewallType'] = $request->firewallType;
+        }
+
+        if (null !== $request->handleRes) {
+            @$query['HandleRes'] = $request->handleRes;
         }
 
         if (null !== $request->lang) {
@@ -8409,9 +8421,9 @@ class Cloudfw extends OpenApiClient
      * Queries the event logs of Cloud Firewall.
      *
      * @remarks
-     * Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.
-     * ## QPS limits
-     * The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.
+     * Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned through paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet firewall (InternetFirewall) is queried by default. To query VPC firewalls, set this parameter to VpcFirewall.
+     * ## QPS limit
+     * The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Invoke the API at a reasonable frequency.
      *
      * @param request - DescribeEventLogRequest
      *
@@ -20491,6 +20503,10 @@ class Cloudfw extends OpenApiClient
             @$query['CurrentPage'] = $request->currentPage;
         }
 
+        if (null !== $request->inspectMode) {
+            @$query['InspectMode'] = $request->inspectMode;
+        }
+
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
         }
@@ -20710,8 +20726,8 @@ class Cloudfw extends OpenApiClient
      *
      * @remarks
      * This operation is typically used to modify an address book.
-     * ## Rate limits
-     * The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+     * ## QPS limits
+     * The QPS limit for a single user calling this operation is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
      *
      * @param tmpReq - ModifyAddressBookRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20824,8 +20840,8 @@ class Cloudfw extends OpenApiClient
      *
      * @remarks
      * This operation is typically used to modify an address book.
-     * ## Rate limits
-     * The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+     * ## QPS limits
+     * The QPS limit for a single user calling this operation is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
      *
      * @param request - ModifyAddressBookRequest
      *
@@ -25341,6 +25357,10 @@ class Cloudfw extends OpenApiClient
             @$query['Domains'] = $request->domains;
         }
 
+        if (null !== $request->echAction) {
+            @$query['EchAction'] = $request->echAction;
+        }
+
         if (null !== $request->excludeBuiltInDomains) {
             @$query['ExcludeBuiltInDomains'] = $request->excludeBuiltInDomains;
         }
@@ -25351,6 +25371,10 @@ class Cloudfw extends OpenApiClient
 
         if (null !== $request->handshakeFailPolicy) {
             @$query['HandshakeFailPolicy'] = $request->handshakeFailPolicy;
+        }
+
+        if (null !== $request->inspectMode) {
+            @$query['InspectMode'] = $request->inspectMode;
         }
 
         if (null !== $request->sniVerifyMode) {

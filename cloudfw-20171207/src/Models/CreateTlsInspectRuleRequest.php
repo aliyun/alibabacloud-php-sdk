@@ -29,6 +29,11 @@ class CreateTlsInspectRuleRequest extends Model
     public $domains;
 
     /**
+     * @var string
+     */
+    public $echAction;
+
+    /**
      * @var bool
      */
     public $excludeBuiltInDomains;
@@ -42,6 +47,11 @@ class CreateTlsInspectRuleRequest extends Model
      * @var string
      */
     public $handshakeFailPolicy;
+
+    /**
+     * @var string
+     */
+    public $inspectMode;
 
     /**
      * @var string
@@ -62,9 +72,11 @@ class CreateTlsInspectRuleRequest extends Model
         'certVerifyMode' => 'CertVerifyMode',
         'domainMatchMode' => 'DomainMatchMode',
         'domains' => 'Domains',
+        'echAction' => 'EchAction',
         'excludeBuiltInDomains' => 'ExcludeBuiltInDomains',
         'handshakeFailBypassTtl' => 'HandshakeFailBypassTtl',
         'handshakeFailPolicy' => 'HandshakeFailPolicy',
+        'inspectMode' => 'InspectMode',
         'sniVerifyMode' => 'SniVerifyMode',
         'tlsInspectRuleDescription' => 'TlsInspectRuleDescription',
         'tlsInspectRuleName' => 'TlsInspectRuleName',
@@ -104,6 +116,10 @@ class CreateTlsInspectRuleRequest extends Model
             }
         }
 
+        if (null !== $this->echAction) {
+            $res['EchAction'] = $this->echAction;
+        }
+
         if (null !== $this->excludeBuiltInDomains) {
             $res['ExcludeBuiltInDomains'] = $this->excludeBuiltInDomains;
         }
@@ -114,6 +130,10 @@ class CreateTlsInspectRuleRequest extends Model
 
         if (null !== $this->handshakeFailPolicy) {
             $res['HandshakeFailPolicy'] = $this->handshakeFailPolicy;
+        }
+
+        if (null !== $this->inspectMode) {
+            $res['InspectMode'] = $this->inspectMode;
         }
 
         if (null !== $this->sniVerifyMode) {
@@ -162,6 +182,10 @@ class CreateTlsInspectRuleRequest extends Model
             }
         }
 
+        if (isset($map['EchAction'])) {
+            $model->echAction = $map['EchAction'];
+        }
+
         if (isset($map['ExcludeBuiltInDomains'])) {
             $model->excludeBuiltInDomains = $map['ExcludeBuiltInDomains'];
         }
@@ -172,6 +196,10 @@ class CreateTlsInspectRuleRequest extends Model
 
         if (isset($map['HandshakeFailPolicy'])) {
             $model->handshakeFailPolicy = $map['HandshakeFailPolicy'];
+        }
+
+        if (isset($map['InspectMode'])) {
+            $model->inspectMode = $map['InspectMode'];
         }
 
         if (isset($map['SniVerifyMode'])) {

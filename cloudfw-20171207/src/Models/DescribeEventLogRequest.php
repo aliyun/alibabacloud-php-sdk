@@ -36,6 +36,11 @@ class DescribeEventLogRequest extends Model
     /**
      * @var string
      */
+    public $handleRes;
+
+    /**
+     * @var string
+     */
     public $lang;
 
     /**
@@ -88,6 +93,7 @@ class DescribeEventLogRequest extends Model
         'dstIP' => 'DstIP',
         'endTime' => 'EndTime',
         'firewallType' => 'FirewallType',
+        'handleRes' => 'HandleRes',
         'lang' => 'Lang',
         'logType' => 'LogType',
         'pageSize' => 'PageSize',
@@ -126,6 +132,10 @@ class DescribeEventLogRequest extends Model
 
         if (null !== $this->firewallType) {
             $res['FirewallType'] = $this->firewallType;
+        }
+
+        if (null !== $this->handleRes) {
+            $res['HandleRes'] = $this->handleRes;
         }
 
         if (null !== $this->lang) {
@@ -197,6 +207,10 @@ class DescribeEventLogRequest extends Model
 
         if (isset($map['FirewallType'])) {
             $model->firewallType = $map['FirewallType'];
+        }
+
+        if (isset($map['HandleRes'])) {
+            $model->handleRes = $map['HandleRes'];
         }
 
         if (isset($map['Lang'])) {

@@ -19,6 +19,11 @@ class ListTlsInspectRulesRequest extends Model
     public $currentPage;
 
     /**
+     * @var string
+     */
+    public $inspectMode;
+
+    /**
      * @var int
      */
     public $pageSize;
@@ -55,6 +60,7 @@ class ListTlsInspectRulesRequest extends Model
     protected $_name = [
         'associationStatus' => 'AssociationStatus',
         'currentPage' => 'CurrentPage',
+        'inspectMode' => 'InspectMode',
         'pageSize' => 'PageSize',
         'source' => 'Source',
         'tlsInspectRuleDescription' => 'TlsInspectRuleDescription',
@@ -78,6 +84,10 @@ class ListTlsInspectRulesRequest extends Model
 
         if (null !== $this->currentPage) {
             $res['CurrentPage'] = $this->currentPage;
+        }
+
+        if (null !== $this->inspectMode) {
+            $res['InspectMode'] = $this->inspectMode;
         }
 
         if (null !== $this->pageSize) {
@@ -125,6 +135,10 @@ class ListTlsInspectRulesRequest extends Model
 
         if (isset($map['CurrentPage'])) {
             $model->currentPage = $map['CurrentPage'];
+        }
+
+        if (isset($map['InspectMode'])) {
+            $model->inspectMode = $map['InspectMode'];
         }
 
         if (isset($map['PageSize'])) {

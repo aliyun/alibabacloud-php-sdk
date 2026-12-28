@@ -41,6 +41,21 @@ class dataList extends Model
     /**
      * @var string
      */
+    public $handleMsg;
+
+    /**
+     * @var string
+     */
+    public $handleRes;
+
+    /**
+     * @var string
+     */
+    public $handshakeMsg;
+
+    /**
+     * @var string
+     */
     public $hitContent;
 
     /**
@@ -139,6 +154,9 @@ class dataList extends Model
         'direction' => 'Direction',
         'dstIP' => 'DstIP',
         'dstPort' => 'DstPort',
+        'handleMsg' => 'HandleMsg',
+        'handleRes' => 'HandleRes',
+        'handshakeMsg' => 'HandshakeMsg',
         'hitContent' => 'HitContent',
         'hitType' => 'HitType',
         'ipProtocol' => 'IpProtocol',
@@ -190,6 +208,18 @@ class dataList extends Model
 
         if (null !== $this->dstPort) {
             $res['DstPort'] = $this->dstPort;
+        }
+
+        if (null !== $this->handleMsg) {
+            $res['HandleMsg'] = $this->handleMsg;
+        }
+
+        if (null !== $this->handleRes) {
+            $res['HandleRes'] = $this->handleRes;
+        }
+
+        if (null !== $this->handshakeMsg) {
+            $res['HandshakeMsg'] = $this->handshakeMsg;
         }
 
         if (null !== $this->hitContent) {
@@ -301,6 +331,18 @@ class dataList extends Model
 
         if (isset($map['DstPort'])) {
             $model->dstPort = $map['DstPort'];
+        }
+
+        if (isset($map['HandleMsg'])) {
+            $model->handleMsg = $map['HandleMsg'];
+        }
+
+        if (isset($map['HandleRes'])) {
+            $model->handleRes = $map['HandleRes'];
+        }
+
+        if (isset($map['HandshakeMsg'])) {
+            $model->handshakeMsg = $map['HandshakeMsg'];
         }
 
         if (isset($map['HitContent'])) {

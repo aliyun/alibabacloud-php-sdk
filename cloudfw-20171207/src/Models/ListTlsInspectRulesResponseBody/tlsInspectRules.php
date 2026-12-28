@@ -40,6 +40,11 @@ class tlsInspectRules extends Model
     public $domains;
 
     /**
+     * @var string
+     */
+    public $echAction;
+
+    /**
      * @var bool
      */
     public $excludeBuiltInDomains;
@@ -53,6 +58,11 @@ class tlsInspectRules extends Model
      * @var string
      */
     public $handshakeFailPolicy;
+
+    /**
+     * @var string
+     */
+    public $inspectMode;
 
     /**
      * @var int
@@ -105,9 +115,11 @@ class tlsInspectRules extends Model
         'certVerifyMode' => 'CertVerifyMode',
         'domainMatchMode' => 'DomainMatchMode',
         'domains' => 'Domains',
+        'echAction' => 'EchAction',
         'excludeBuiltInDomains' => 'ExcludeBuiltInDomains',
         'handshakeFailBypassTtl' => 'HandshakeFailBypassTtl',
         'handshakeFailPolicy' => 'HandshakeFailPolicy',
+        'inspectMode' => 'InspectMode',
         'modifyTime' => 'ModifyTime',
         'product' => 'Product',
         'sniVerifyMode' => 'SniVerifyMode',
@@ -174,6 +186,10 @@ class tlsInspectRules extends Model
             }
         }
 
+        if (null !== $this->echAction) {
+            $res['EchAction'] = $this->echAction;
+        }
+
         if (null !== $this->excludeBuiltInDomains) {
             $res['ExcludeBuiltInDomains'] = $this->excludeBuiltInDomains;
         }
@@ -184,6 +200,10 @@ class tlsInspectRules extends Model
 
         if (null !== $this->handshakeFailPolicy) {
             $res['HandshakeFailPolicy'] = $this->handshakeFailPolicy;
+        }
+
+        if (null !== $this->inspectMode) {
+            $res['InspectMode'] = $this->inspectMode;
         }
 
         if (null !== $this->modifyTime) {
@@ -278,6 +298,10 @@ class tlsInspectRules extends Model
             }
         }
 
+        if (isset($map['EchAction'])) {
+            $model->echAction = $map['EchAction'];
+        }
+
         if (isset($map['ExcludeBuiltInDomains'])) {
             $model->excludeBuiltInDomains = $map['ExcludeBuiltInDomains'];
         }
@@ -288,6 +312,10 @@ class tlsInspectRules extends Model
 
         if (isset($map['HandshakeFailPolicy'])) {
             $model->handshakeFailPolicy = $map['HandshakeFailPolicy'];
+        }
+
+        if (isset($map['InspectMode'])) {
+            $model->inspectMode = $map['InspectMode'];
         }
 
         if (isset($map['ModifyTime'])) {
