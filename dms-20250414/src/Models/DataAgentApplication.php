@@ -132,6 +132,11 @@ class DataAgentApplication extends Model
     /**
      * @var string
      */
+    public $versionNo;
+
+    /**
+     * @var string
+     */
     public $vpcId;
 
     /**
@@ -163,6 +168,7 @@ class DataAgentApplication extends Model
         'sessionId' => 'SessionId',
         'status' => 'Status',
         'vSwitchId' => 'VSwitchId',
+        'versionNo' => 'VersionNo',
         'vpcId' => 'VpcId',
         'workspaceId' => 'WorkspaceId',
     ];
@@ -272,6 +278,10 @@ class DataAgentApplication extends Model
 
         if (null !== $this->vSwitchId) {
             $res['VSwitchId'] = $this->vSwitchId;
+        }
+
+        if (null !== $this->versionNo) {
+            $res['VersionNo'] = $this->versionNo;
         }
 
         if (null !== $this->vpcId) {
@@ -387,6 +397,10 @@ class DataAgentApplication extends Model
 
         if (isset($map['VSwitchId'])) {
             $model->vSwitchId = $map['VSwitchId'];
+        }
+
+        if (isset($map['VersionNo'])) {
+            $model->versionNo = $map['VersionNo'];
         }
 
         if (isset($map['VpcId'])) {

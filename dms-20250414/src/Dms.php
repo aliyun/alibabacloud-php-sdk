@@ -6232,7 +6232,7 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
+     * Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
      *
      * @param request - ListAgenticSqlExecutionHistoriesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6315,7 +6315,7 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
+     * Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
      *
      * @param request - ListAgenticSqlExecutionHistoriesRequest
      *

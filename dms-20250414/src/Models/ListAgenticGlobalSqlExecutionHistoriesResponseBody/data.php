@@ -86,6 +86,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $networkType;
+
+    /**
+     * @var string
+     */
     public $originalSql;
 
     /**
@@ -133,6 +138,7 @@ class data extends Model
         'error' => 'Error',
         'executedSql' => 'ExecutedSql',
         'executionStatus' => 'ExecutionStatus',
+        'networkType' => 'NetworkType',
         'originalSql' => 'OriginalSql',
         'queryId' => 'QueryId',
         'returnedRows' => 'ReturnedRows',
@@ -208,6 +214,10 @@ class data extends Model
 
         if (null !== $this->executionStatus) {
             $res['ExecutionStatus'] = $this->executionStatus;
+        }
+
+        if (null !== $this->networkType) {
+            $res['NetworkType'] = $this->networkType;
         }
 
         if (null !== $this->originalSql) {
@@ -307,6 +317,10 @@ class data extends Model
 
         if (isset($map['ExecutionStatus'])) {
             $model->executionStatus = $map['ExecutionStatus'];
+        }
+
+        if (isset($map['NetworkType'])) {
+            $model->networkType = $map['NetworkType'];
         }
 
         if (isset($map['OriginalSql'])) {
