@@ -63,6 +63,8 @@ use AlibabaCloud\SDK\CS\V20151215\Models\DeleteNodePoolComponentInstanceResponse
 use AlibabaCloud\SDK\CS\V20151215\Models\DeleteNodePoolComponentInstanceShrinkRequest;
 use AlibabaCloud\SDK\CS\V20151215\Models\DeletePolicyInstanceRequest;
 use AlibabaCloud\SDK\CS\V20151215\Models\DeletePolicyInstanceResponse;
+use AlibabaCloud\SDK\CS\V20151215\Models\DeleteSessionRequest;
+use AlibabaCloud\SDK\CS\V20151215\Models\DeleteSessionResponse;
 use AlibabaCloud\SDK\CS\V20151215\Models\DeleteTemplateResponse;
 use AlibabaCloud\SDK\CS\V20151215\Models\DeleteTriggerResponse;
 use AlibabaCloud\SDK\CS\V20151215\Models\DeployPolicyInstanceRequest;
@@ -126,6 +128,10 @@ use AlibabaCloud\SDK\CS\V20151215\Models\DescribeRegionsRequest;
 use AlibabaCloud\SDK\CS\V20151215\Models\DescribeRegionsResponse;
 use AlibabaCloud\SDK\CS\V20151215\Models\DescribeResourcesDeleteProtectionRequest;
 use AlibabaCloud\SDK\CS\V20151215\Models\DescribeResourcesDeleteProtectionResponse;
+use AlibabaCloud\SDK\CS\V20151215\Models\DescribeSessionMessagesRequest;
+use AlibabaCloud\SDK\CS\V20151215\Models\DescribeSessionMessagesResponse;
+use AlibabaCloud\SDK\CS\V20151215\Models\DescribeSessionRequest;
+use AlibabaCloud\SDK\CS\V20151215\Models\DescribeSessionResponse;
 use AlibabaCloud\SDK\CS\V20151215\Models\DescribeSubaccountK8sClusterUserConfigRequest;
 use AlibabaCloud\SDK\CS\V20151215\Models\DescribeSubaccountK8sClusterUserConfigResponse;
 use AlibabaCloud\SDK\CS\V20151215\Models\DescribeTaskInfoResponse;
@@ -3039,6 +3045,63 @@ class CS extends OpenApiClient
     }
 
     /**
+     * Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.
+     *
+     * @param request - DeleteSessionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteSessionResponse
+     *
+     * @param string               $SessionID
+     * @param DeleteSessionRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return DeleteSessionResponse
+     */
+    public function deleteSessionWithOptions($SessionID, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteSession',
+            'version' => '2015-12-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/intelligence/sessions/' . Url::percentEncode($SessionID) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteSessionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.
+     *
+     * @param request - DeleteSessionRequest
+     *
+     * @returns DeleteSessionResponse
+     *
+     * @param string               $SessionID
+     * @param DeleteSessionRequest $request
+     *
+     * @return DeleteSessionResponse
+     */
+    public function deleteSession($SessionID, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteSessionWithOptions($SessionID, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes an orchestration template that is no longer needed.
      *
      * @param headers - map
@@ -5646,6 +5709,130 @@ class CS extends OpenApiClient
         $headers = [];
 
         return $this->describeResourcesDeleteProtectionWithOptions($ClusterId, $ResourceType, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.
+     *
+     * @param request - DescribeSessionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeSessionResponse
+     *
+     * @param string                 $SessionID
+     * @param DescribeSessionRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return DescribeSessionResponse
+     */
+    public function describeSessionWithOptions($SessionID, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DescribeSession',
+            'version' => '2015-12-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/intelligence/sessions/' . Url::percentEncode($SessionID) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeSessionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.
+     *
+     * @param request - DescribeSessionRequest
+     *
+     * @returns DescribeSessionResponse
+     *
+     * @param string                 $SessionID
+     * @param DescribeSessionRequest $request
+     *
+     * @return DescribeSessionResponse
+     */
+    public function describeSession($SessionID, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->describeSessionWithOptions($SessionID, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.
+     *
+     * @param request - DescribeSessionMessagesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeSessionMessagesResponse
+     *
+     * @param string                         $SessionID
+     * @param DescribeSessionMessagesRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return DescribeSessionMessagesResponse
+     */
+    public function describeSessionMessagesWithOptions($SessionID, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['max_results'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['next_token'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeSessionMessages',
+            'version' => '2015-12-15',
+            'protocol' => 'HTTPS',
+            'pathname' => '/intelligence/sessions/' . Url::percentEncode($SessionID) . '/messages',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeSessionMessagesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.
+     *
+     * @param request - DescribeSessionMessagesRequest
+     *
+     * @returns DescribeSessionMessagesResponse
+     *
+     * @param string                         $SessionID
+     * @param DescribeSessionMessagesRequest $request
+     *
+     * @return DescribeSessionMessagesResponse
+     */
+    public function describeSessionMessages($SessionID, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->describeSessionMessagesWithOptions($SessionID, $request, $headers, $runtime);
     }
 
     /**
