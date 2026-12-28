@@ -5,6 +5,9 @@
 namespace AlibabaCloud\SDK\Ada\V20260701;
 
 use AlibabaCloud\Dara\Models\RuntimeOptions;
+use AlibabaCloud\SDK\Ada\V20260701\Models\BatchSaveDataPermissionCustomerIdentitiesRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\BatchSaveDataPermissionCustomerIdentitiesResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\BatchSaveDataPermissionCustomerIdentitiesShrinkRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CancelAgentSessionRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CancelAgentSessionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\CancelAgentSessionShrinkRequest;
@@ -32,6 +35,9 @@ use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteAgentSessionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteAgentSessionShrinkRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteDashboardRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteDashboardResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteDataPermissionGranularityRowsRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteDataPermissionGranularityRowsResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteDataPermissionGranularityRowsShrinkRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteSkillRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\DeleteSkillResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ExecuteDashboardQueriesRequest;
@@ -68,6 +74,10 @@ use AlibabaCloud\SDK\Ada\V20260701\Models\ListDashboardsRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListDashboardsResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListDashboardVersionsRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListDashboardVersionsResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ListDataPermissionCustomerIdentitiesRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ListDataPermissionCustomerIdentitiesResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ListDataPermissionGranularityRowsRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ListDataPermissionGranularityRowsResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListEmbodiedOperatorTasksRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListEmbodiedOperatorTasksResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ListModelsRequest;
@@ -82,6 +92,9 @@ use AlibabaCloud\SDK\Ada\V20260701\Models\PromptAgentSessionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\PromptAgentSessionShrinkRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\PublishDashboardVersionRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\PublishDashboardVersionResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ReplaceDataPermissionUserGranularityRowsRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ReplaceDataPermissionUserGranularityRowsResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\ReplaceDataPermissionUserGranularityRowsShrinkRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ReplyAgentSessionRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ReplyAgentSessionResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\ReplyAgentSessionShrinkRequest;
@@ -101,6 +114,9 @@ use AlibabaCloud\SDK\Ada\V20260701\Models\UpdateDashboardRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\UpdateDashboardResponse;
 use AlibabaCloud\SDK\Ada\V20260701\Models\UpdateSkillRequest;
 use AlibabaCloud\SDK\Ada\V20260701\Models\UpdateSkillResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\UpsertDataPermissionGranularityRowsRequest;
+use AlibabaCloud\SDK\Ada\V20260701\Models\UpsertDataPermissionGranularityRowsResponse;
+use AlibabaCloud\SDK\Ada\V20260701\Models\UpsertDataPermissionGranularityRowsShrinkRequest;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -142,6 +158,171 @@ class Ada extends OpenApiClient
         }
 
         return Utils::getEndpointRules($productId, $regionId, $endpointRule, $network, $suffix);
+    }
+
+    /**
+     * Saves the business identity mappings for employees in batches.
+     *
+     * @remarks
+     * - Saves or clears the business system user ID mappings for members under a specified data source permission integration in batches (used to bind execution RAM roles in MaxCompute or DLF scenarios), and automatically synchronizes the mappings incrementally to the managed identity mapping table of the target database.
+     * - The request must provide either `IntegrationId` or `ConnectorId`. If `UserSourceId` is omitted, the mappings are written to the default business identity system of the current database by default.
+     * - `Bindings` supports 1 to 500 records per request. Each record must provide exactly one of `EmployeeId`, `Email`, or `PrincipalId` (none or multiple are not allowed). Different entries in the same batch can use different identification methods.
+     * - When using `EmployeeId` or `Email` for identification, `PrincipalType` can be omitted (defaults to `User`). When using `RamRole`, it can only be used with `PrincipalId` for identification.
+     * - The server performs identification and uniqueness checks on the entire batch of records before writing. If any entry fails identification or is ambiguous, the entire batch is rejected, and no partial writes occur.
+     * - Omitting `CustomerUserId` or passing an empty string for a record clears the binding relationship of the member in the target business identity system.
+     * ## Request example
+     * ```json
+     * {
+     *   "IntegrationId": "dpint_01j8example001",
+     *   "UserSourceId": "dpus_01j8example001",
+     *   "Bindings": [
+     *     {
+     *       "EmployeeId": "084102",
+     *       "CustomerUserId": "emp_001"
+     *     },
+     *     {
+     *       "Email": "lisi@example.com",
+     *       "CustomerUserId": "emp_002"
+     *     },
+     *     {
+     *       "PrincipalType": "User",
+     *       "PrincipalId": "ada-1000000000000003",
+     *       "CustomerUserId": ""
+     *     }
+     *   ]
+     * }
+     * ```
+     * ## Normal response example
+     * ```json
+     * {
+     *   "Success": true,
+     *   "UpdatedCount": 2,
+     *   "ClearedCount": 1,
+     *   "UnchangedCount": 0,
+     *   "SyncResult": {
+     *     "Synced": true,
+     *     "EngineUser": "",
+     *     "Error": ""
+     *   },
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param tmpReq - BatchSaveDataPermissionCustomerIdentitiesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns BatchSaveDataPermissionCustomerIdentitiesResponse
+     *
+     * @param BatchSaveDataPermissionCustomerIdentitiesRequest $tmpReq
+     * @param RuntimeOptions                                   $runtime
+     *
+     * @return BatchSaveDataPermissionCustomerIdentitiesResponse
+     */
+    public function batchSaveDataPermissionCustomerIdentitiesWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new BatchSaveDataPermissionCustomerIdentitiesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->bindings) {
+            $request->bindingsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->bindings, 'Bindings', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->bindingsShrink) {
+            @$body['Bindings'] = $request->bindingsShrink;
+        }
+
+        if (null !== $request->connectorId) {
+            @$body['ConnectorId'] = $request->connectorId;
+        }
+
+        if (null !== $request->integrationId) {
+            @$body['IntegrationId'] = $request->integrationId;
+        }
+
+        if (null !== $request->userSourceId) {
+            @$body['UserSourceId'] = $request->userSourceId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'BatchSaveDataPermissionCustomerIdentities',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return BatchSaveDataPermissionCustomerIdentitiesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Saves the business identity mappings for employees in batches.
+     *
+     * @remarks
+     * - Saves or clears the business system user ID mappings for members under a specified data source permission integration in batches (used to bind execution RAM roles in MaxCompute or DLF scenarios), and automatically synchronizes the mappings incrementally to the managed identity mapping table of the target database.
+     * - The request must provide either `IntegrationId` or `ConnectorId`. If `UserSourceId` is omitted, the mappings are written to the default business identity system of the current database by default.
+     * - `Bindings` supports 1 to 500 records per request. Each record must provide exactly one of `EmployeeId`, `Email`, or `PrincipalId` (none or multiple are not allowed). Different entries in the same batch can use different identification methods.
+     * - When using `EmployeeId` or `Email` for identification, `PrincipalType` can be omitted (defaults to `User`). When using `RamRole`, it can only be used with `PrincipalId` for identification.
+     * - The server performs identification and uniqueness checks on the entire batch of records before writing. If any entry fails identification or is ambiguous, the entire batch is rejected, and no partial writes occur.
+     * - Omitting `CustomerUserId` or passing an empty string for a record clears the binding relationship of the member in the target business identity system.
+     * ## Request example
+     * ```json
+     * {
+     *   "IntegrationId": "dpint_01j8example001",
+     *   "UserSourceId": "dpus_01j8example001",
+     *   "Bindings": [
+     *     {
+     *       "EmployeeId": "084102",
+     *       "CustomerUserId": "emp_001"
+     *     },
+     *     {
+     *       "Email": "lisi@example.com",
+     *       "CustomerUserId": "emp_002"
+     *     },
+     *     {
+     *       "PrincipalType": "User",
+     *       "PrincipalId": "ada-1000000000000003",
+     *       "CustomerUserId": ""
+     *     }
+     *   ]
+     * }
+     * ```
+     * ## Normal response example
+     * ```json
+     * {
+     *   "Success": true,
+     *   "UpdatedCount": 2,
+     *   "ClearedCount": 1,
+     *   "UnchangedCount": 0,
+     *   "SyncResult": {
+     *     "Synced": true,
+     *     "EngineUser": "",
+     *     "Error": ""
+     *   },
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param request - BatchSaveDataPermissionCustomerIdentitiesRequest
+     *
+     * @returns BatchSaveDataPermissionCustomerIdentitiesResponse
+     *
+     * @param BatchSaveDataPermissionCustomerIdentitiesRequest $request
+     *
+     * @return BatchSaveDataPermissionCustomerIdentitiesResponse
+     */
+    public function batchSaveDataPermissionCustomerIdentities($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->batchSaveDataPermissionCustomerIdentitiesWithOptions($request, $runtime);
     }
 
     /**
@@ -1113,6 +1294,165 @@ class Ada extends OpenApiClient
     }
 
     /**
+     * Deletes authorization data for a permission granularity.
+     *
+     * @remarks
+     * - Deletes authorization data from the managed authorization table of a specified permission granularity. You can clear all authorization rows for specific users by specifying CustomerUserIds, or delete rows individually by specifying the exact composite key (CustomerUserId, Dimensions) in Rows.
+     * - You must provide at least one of CustomerUserIds and Rows, and you can provide both. A single request supports up to 1,000 user IDs and 1,000 exact deletion rows.
+     * - The delete operation is idempotent. If the records to be deleted do not exist, the operation returns a success response and the records are not counted in DeletedCount.
+     * - If the optional parameter IntegrationId is provided, the server additionally verifies the ownership relationship between GranularityId and the permission integration.
+     * ## Additional request parameter descriptions.
+     * ### Rows[].Dimensions
+     * | Name | Type | Description | Example |
+     * | --- | --- | --- | --- |
+     * | `<Dimension code>` | any | Required. The key must correspond one-to-one with Slots[].Key in the permission granularity definition, and the value must match the target authorization row. | `"East China"` |
+     * ## Sample request
+     * ```json
+     * {
+     *   "IntegrationId": "dpint_01j8example001",
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "CustomerUserIds": [
+     *     "emp_002"
+     *   ],
+     *   "Rows": [
+     *     {
+     *       "CustomerUserId": "emp_001",
+     *       "Dimensions": {
+     *         "region_code": "East China",
+     *         "brand_id": 1001
+     *       }
+     *     }
+     *   ]
+     * }
+     * ```
+     * ## Sample success response
+     * ```json
+     * {
+     *   "Success": true,
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "DeletedCount": 2,
+     *   "TotalCount": 23,
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param tmpReq - DeleteDataPermissionGranularityRowsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteDataPermissionGranularityRowsResponse
+     *
+     * @param DeleteDataPermissionGranularityRowsRequest $tmpReq
+     * @param RuntimeOptions                             $runtime
+     *
+     * @return DeleteDataPermissionGranularityRowsResponse
+     */
+    public function deleteDataPermissionGranularityRowsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new DeleteDataPermissionGranularityRowsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->customerUserIds) {
+            $request->customerUserIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->customerUserIds, 'CustomerUserIds', 'json');
+        }
+
+        if (null !== $tmpReq->rows) {
+            $request->rowsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->rows, 'Rows', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->customerUserIdsShrink) {
+            @$body['CustomerUserIds'] = $request->customerUserIdsShrink;
+        }
+
+        if (null !== $request->granularityId) {
+            @$body['GranularityId'] = $request->granularityId;
+        }
+
+        if (null !== $request->integrationId) {
+            @$body['IntegrationId'] = $request->integrationId;
+        }
+
+        if (null !== $request->rowsShrink) {
+            @$body['Rows'] = $request->rowsShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteDataPermissionGranularityRows',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteDataPermissionGranularityRowsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes authorization data for a permission granularity.
+     *
+     * @remarks
+     * - Deletes authorization data from the managed authorization table of a specified permission granularity. You can clear all authorization rows for specific users by specifying CustomerUserIds, or delete rows individually by specifying the exact composite key (CustomerUserId, Dimensions) in Rows.
+     * - You must provide at least one of CustomerUserIds and Rows, and you can provide both. A single request supports up to 1,000 user IDs and 1,000 exact deletion rows.
+     * - The delete operation is idempotent. If the records to be deleted do not exist, the operation returns a success response and the records are not counted in DeletedCount.
+     * - If the optional parameter IntegrationId is provided, the server additionally verifies the ownership relationship between GranularityId and the permission integration.
+     * ## Additional request parameter descriptions.
+     * ### Rows[].Dimensions
+     * | Name | Type | Description | Example |
+     * | --- | --- | --- | --- |
+     * | `<Dimension code>` | any | Required. The key must correspond one-to-one with Slots[].Key in the permission granularity definition, and the value must match the target authorization row. | `"East China"` |
+     * ## Sample request
+     * ```json
+     * {
+     *   "IntegrationId": "dpint_01j8example001",
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "CustomerUserIds": [
+     *     "emp_002"
+     *   ],
+     *   "Rows": [
+     *     {
+     *       "CustomerUserId": "emp_001",
+     *       "Dimensions": {
+     *         "region_code": "East China",
+     *         "brand_id": 1001
+     *       }
+     *     }
+     *   ]
+     * }
+     * ```
+     * ## Sample success response
+     * ```json
+     * {
+     *   "Success": true,
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "DeletedCount": 2,
+     *   "TotalCount": 23,
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param request - DeleteDataPermissionGranularityRowsRequest
+     *
+     * @returns DeleteDataPermissionGranularityRowsResponse
+     *
+     * @param DeleteDataPermissionGranularityRowsRequest $request
+     *
+     * @return DeleteDataPermissionGranularityRowsResponse
+     */
+    public function deleteDataPermissionGranularityRows($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteDataPermissionGranularityRowsWithOptions($request, $runtime);
+    }
+
+    /**
      * Soft-deletes a skill that the current caller has permission to modify.
      *
      * @remarks
@@ -2066,12 +2406,12 @@ class Ada extends OpenApiClient
     }
 
     /**
-     * Queries the session summary by paging for the caller to select or resume existing sessions.
+     * Performs a paging query for session summaries, which the caller can invoke to select or resume existing sessions.
      *
      * @remarks
-     * You can filter sessions by agent name. Omit Params.NextToken on the first page. When querying subsequent pages, keep the filter conditions and page size unchanged, and pass the JsonRpcResponse.Result.NextToken returned from the previous page as is to Params.NextToken. Pagination ends when the token is not returned or is empty.
-     * The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use GetAgentSession to query details or LoadAgentSession to load history.
-     * Params in the request, and JsonRpcResponse and Result in the response are explicit objects. The pagination field MaxResults is of type integer<int32>, and NextToken is of type string. SessionList retains the any type. For session summary fields, see the supplementary description.
+     * You can filter sessions by agent name. Omit `Params.NextToken` for the first page. To continue querying, keep the filter conditions and page size unchanged, and pass the `JsonRpcResponse.Result.NextToken` returned from the previous page as is to `Params.NextToken`. Pagination ends when it is not returned or is empty.
+     * The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use `GetAgentSession` to query details or `LoadAgentSession` to load history.
+     * `Params` in the request, and `JsonRpcResponse` and `Result` in the response are explicit objects. The pagination field `MaxResults` is of the `integer<int32>` type, and `NextToken` is of the `string` type. `SessionList` retains the `any` type. For session summary fields, see the supplementary description.
      *
      * @param tmpReq - ListAgentSessionsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2124,12 +2464,12 @@ class Ada extends OpenApiClient
     }
 
     /**
-     * Queries the session summary by paging for the caller to select or resume existing sessions.
+     * Performs a paging query for session summaries, which the caller can invoke to select or resume existing sessions.
      *
      * @remarks
-     * You can filter sessions by agent name. Omit Params.NextToken on the first page. When querying subsequent pages, keep the filter conditions and page size unchanged, and pass the JsonRpcResponse.Result.NextToken returned from the previous page as is to Params.NextToken. Pagination ends when the token is not returned or is empty.
-     * The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use GetAgentSession to query details or LoadAgentSession to load history.
-     * Params in the request, and JsonRpcResponse and Result in the response are explicit objects. The pagination field MaxResults is of type integer<int32>, and NextToken is of type string. SessionList retains the any type. For session summary fields, see the supplementary description.
+     * You can filter sessions by agent name. Omit `Params.NextToken` for the first page. To continue querying, keep the filter conditions and page size unchanged, and pass the `JsonRpcResponse.Result.NextToken` returned from the previous page as is to `Params.NextToken`. Pagination ends when it is not returned or is empty.
+     * The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use `GetAgentSession` to query details or `LoadAgentSession` to load history.
+     * `Params` in the request, and `JsonRpcResponse` and `Result` in the response are explicit objects. The pagination field `MaxResults` is of the `integer<int32>` type, and `NextToken` is of the `string` type. `SessionList` retains the `any` type. For session summary fields, see the supplementary description.
      *
      * @param request - ListAgentSessionsRequest
      *
@@ -2405,6 +2745,396 @@ class Ada extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listDashboardsWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the employee business identity mapping list.
+     *
+     * @remarks
+     * - Performs a paged query to retrieve the mapping records and statistical summary of members (including platform users and RAM roles) and business system user IDs under a specified data source permission integration.
+     * - You must specify either IntegrationId or ConnectorId in the request. If UserSourceId is omitted, the default business identity system of the current database is queried.
+     * - Supports combined filtering by organization group (GroupId), attach status (MappingStatus), and keyword (Keyword). The results also expose the associated employee ID (EmployeeId) and corporate mailbox (Email) of the members through synchronization to facilitate automated reconciliation.
+     * - When paging, pass the NextToken returned from the previous page and keep the other filter conditions unchanged. An empty character string for the returned NextToken indicates the last page.
+     * ## Request example
+     * ```json
+     * {
+     *   "IntegrationId": "dpint_01j8example001",
+     *   "UserSourceId": "dpus_01j8example001",
+     *   "MappingStatus": "mapped",
+     *   "MaxResults": 20
+     * }
+     * ```
+     * ## Successful response example
+     * ```json
+     * {
+     *   "Items": [
+     *     {
+     *       "PrincipalType": "User",
+     *       "PrincipalId": "ada-1000000000000001",
+     *       "DisplayName": "Zhang San",
+     *       "EmployeeId": "084102",
+     *       "Email": "zhangsan@example.com",
+     *       "DepartmentNames": [
+     *         "East China Sales Department",
+     *         "Retail Operations Group"
+     *       ],
+     *       "EngineUser": "ada_u_01j8example001",
+     *       "UserSourceId": "dpus_01j8example001",
+     *       "CustomerUserId": "emp_001",
+     *       "UserSourceBindings": [
+     *         {
+     *           "UserSourceId": "dpus_01j8example001",
+     *           "UserSourceName": "Retail ERP Account System",
+     *           "CustomerUserId": "emp_001",
+     *           "Revision": 3
+     *         }
+     *       ],
+     *       "AuthorizedTableCount": 5,
+     *       "Revision": 3
+     *     }
+     *   ],
+     *   "Summary": {
+     *     "TotalCount": 120,
+     *     "MappedCount": 98,
+     *     "UnmappedCount": 22
+     *   },
+     *   "MaxResults": 20,
+     *   "NextToken": "",
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param request - ListDataPermissionCustomerIdentitiesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDataPermissionCustomerIdentitiesResponse
+     *
+     * @param ListDataPermissionCustomerIdentitiesRequest $request
+     * @param RuntimeOptions                              $runtime
+     *
+     * @return ListDataPermissionCustomerIdentitiesResponse
+     */
+    public function listDataPermissionCustomerIdentitiesWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->connectorId) {
+            @$query['ConnectorId'] = $request->connectorId;
+        }
+
+        if (null !== $request->groupId) {
+            @$query['GroupId'] = $request->groupId;
+        }
+
+        if (null !== $request->integrationId) {
+            @$query['IntegrationId'] = $request->integrationId;
+        }
+
+        if (null !== $request->keyword) {
+            @$query['Keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->mappingStatus) {
+            @$query['MappingStatus'] = $request->mappingStatus;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->userSourceId) {
+            @$query['UserSourceId'] = $request->userSourceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListDataPermissionCustomerIdentities',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDataPermissionCustomerIdentitiesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the employee business identity mapping list.
+     *
+     * @remarks
+     * - Performs a paged query to retrieve the mapping records and statistical summary of members (including platform users and RAM roles) and business system user IDs under a specified data source permission integration.
+     * - You must specify either IntegrationId or ConnectorId in the request. If UserSourceId is omitted, the default business identity system of the current database is queried.
+     * - Supports combined filtering by organization group (GroupId), attach status (MappingStatus), and keyword (Keyword). The results also expose the associated employee ID (EmployeeId) and corporate mailbox (Email) of the members through synchronization to facilitate automated reconciliation.
+     * - When paging, pass the NextToken returned from the previous page and keep the other filter conditions unchanged. An empty character string for the returned NextToken indicates the last page.
+     * ## Request example
+     * ```json
+     * {
+     *   "IntegrationId": "dpint_01j8example001",
+     *   "UserSourceId": "dpus_01j8example001",
+     *   "MappingStatus": "mapped",
+     *   "MaxResults": 20
+     * }
+     * ```
+     * ## Successful response example
+     * ```json
+     * {
+     *   "Items": [
+     *     {
+     *       "PrincipalType": "User",
+     *       "PrincipalId": "ada-1000000000000001",
+     *       "DisplayName": "Zhang San",
+     *       "EmployeeId": "084102",
+     *       "Email": "zhangsan@example.com",
+     *       "DepartmentNames": [
+     *         "East China Sales Department",
+     *         "Retail Operations Group"
+     *       ],
+     *       "EngineUser": "ada_u_01j8example001",
+     *       "UserSourceId": "dpus_01j8example001",
+     *       "CustomerUserId": "emp_001",
+     *       "UserSourceBindings": [
+     *         {
+     *           "UserSourceId": "dpus_01j8example001",
+     *           "UserSourceName": "Retail ERP Account System",
+     *           "CustomerUserId": "emp_001",
+     *           "Revision": 3
+     *         }
+     *       ],
+     *       "AuthorizedTableCount": 5,
+     *       "Revision": 3
+     *     }
+     *   ],
+     *   "Summary": {
+     *     "TotalCount": 120,
+     *     "MappedCount": 98,
+     *     "UnmappedCount": 22
+     *   },
+     *   "MaxResults": 20,
+     *   "NextToken": "",
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param request - ListDataPermissionCustomerIdentitiesRequest
+     *
+     * @returns ListDataPermissionCustomerIdentitiesResponse
+     *
+     * @param ListDataPermissionCustomerIdentitiesRequest $request
+     *
+     * @return ListDataPermissionCustomerIdentitiesResponse
+     */
+    public function listDataPermissionCustomerIdentities($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listDataPermissionCustomerIdentitiesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the authorization data list for a permission granularity.
+     *
+     * @remarks
+     * - Performs a paged query to retrieve the authorization data details for a specified permission granularity in the managed authorization table of the destination database, and returns the permission dimension definitions (`Slots`), managed table name (`ManagedTableName`), and total row count (`TotalCount`) for the granularity.
+     * - Supports exact filtering by `CustomerUserId` or fuzzy search by `Keyword` across business system user IDs, dimension values, and remarks.
+     * - When paginating, pass the `NextToken` returned from the previous page and keep the filter conditions unchanged. An empty string for `NextToken` indicates that the last page is reached.
+     * ## Additional response parameter descriptions
+     * ### `Rows[].Dimensions`
+     * | Name | Type | Description | Example |
+     * | --- | --- | --- | --- |
+     * | `<Dimension code>` | any | The key corresponds one-to-one with `Slots[].Key` of the current granularity. The value is text (`DataType=text`, which can be `*` when `AllowWildcard=true` is enabled) or a 64-bit integer (`DataType=bigint`). | `"East China"` |
+     * ## Request example
+     * ```json
+     * {
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "CustomerUserId": "emp_001",
+     *   "MaxResults": 20
+     * }
+     * ```
+     * ## Sample success response
+     * ```json
+     * {
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "ManagedTableName": "ada_security.perm_dpgran_01j8example001",
+     *   "Slots": [
+     *     {
+     *       "Key": "region_code",
+     *       "Label": "Sales region",
+     *       "DataType": "text",
+     *       "AllowWildcard": true
+     *     },
+     *     {
+     *       "Key": "brand_id",
+     *       "Label": "Brand ID",
+     *       "DataType": "bigint",
+     *       "AllowWildcard": false
+     *     }
+     *   ],
+     *   "Rows": [
+     *     {
+     *       "CustomerUserId": "emp_001",
+     *       "MatchedPrincipals": [
+     *         {
+     *           "PrincipalType": "User",
+     *           "PrincipalId": "ada-1000000000000001",
+     *           "DisplayName": "Zhang San"
+     *         }
+     *       ],
+     *       "Dimensions": {
+     *         "region_code": "East China",
+     *         "brand_id": 1001
+     *       },
+     *       "Remark": "Store authorization for the East China region",
+     *       "LastRequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789",
+     *       "UpdatedAtMs": 1788332400000
+     *     }
+     *   ],
+     *   "TotalCount": 1,
+     *   "MaxResults": 20,
+     *   "NextToken": "",
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param request - ListDataPermissionGranularityRowsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDataPermissionGranularityRowsResponse
+     *
+     * @param ListDataPermissionGranularityRowsRequest $request
+     * @param RuntimeOptions                           $runtime
+     *
+     * @return ListDataPermissionGranularityRowsResponse
+     */
+    public function listDataPermissionGranularityRowsWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->customerUserId) {
+            @$query['CustomerUserId'] = $request->customerUserId;
+        }
+
+        if (null !== $request->granularityId) {
+            @$query['GranularityId'] = $request->granularityId;
+        }
+
+        if (null !== $request->keyword) {
+            @$query['Keyword'] = $request->keyword;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['MaxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['NextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListDataPermissionGranularityRows',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDataPermissionGranularityRowsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the authorization data list for a permission granularity.
+     *
+     * @remarks
+     * - Performs a paged query to retrieve the authorization data details for a specified permission granularity in the managed authorization table of the destination database, and returns the permission dimension definitions (`Slots`), managed table name (`ManagedTableName`), and total row count (`TotalCount`) for the granularity.
+     * - Supports exact filtering by `CustomerUserId` or fuzzy search by `Keyword` across business system user IDs, dimension values, and remarks.
+     * - When paginating, pass the `NextToken` returned from the previous page and keep the filter conditions unchanged. An empty string for `NextToken` indicates that the last page is reached.
+     * ## Additional response parameter descriptions
+     * ### `Rows[].Dimensions`
+     * | Name | Type | Description | Example |
+     * | --- | --- | --- | --- |
+     * | `<Dimension code>` | any | The key corresponds one-to-one with `Slots[].Key` of the current granularity. The value is text (`DataType=text`, which can be `*` when `AllowWildcard=true` is enabled) or a 64-bit integer (`DataType=bigint`). | `"East China"` |
+     * ## Request example
+     * ```json
+     * {
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "CustomerUserId": "emp_001",
+     *   "MaxResults": 20
+     * }
+     * ```
+     * ## Sample success response
+     * ```json
+     * {
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "ManagedTableName": "ada_security.perm_dpgran_01j8example001",
+     *   "Slots": [
+     *     {
+     *       "Key": "region_code",
+     *       "Label": "Sales region",
+     *       "DataType": "text",
+     *       "AllowWildcard": true
+     *     },
+     *     {
+     *       "Key": "brand_id",
+     *       "Label": "Brand ID",
+     *       "DataType": "bigint",
+     *       "AllowWildcard": false
+     *     }
+     *   ],
+     *   "Rows": [
+     *     {
+     *       "CustomerUserId": "emp_001",
+     *       "MatchedPrincipals": [
+     *         {
+     *           "PrincipalType": "User",
+     *           "PrincipalId": "ada-1000000000000001",
+     *           "DisplayName": "Zhang San"
+     *         }
+     *       ],
+     *       "Dimensions": {
+     *         "region_code": "East China",
+     *         "brand_id": 1001
+     *       },
+     *       "Remark": "Store authorization for the East China region",
+     *       "LastRequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789",
+     *       "UpdatedAtMs": 1788332400000
+     *     }
+     *   ],
+     *   "TotalCount": 1,
+     *   "MaxResults": 20,
+     *   "NextToken": "",
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param request - ListDataPermissionGranularityRowsRequest
+     *
+     * @returns ListDataPermissionGranularityRowsResponse
+     *
+     * @param ListDataPermissionGranularityRowsRequest $request
+     *
+     * @return ListDataPermissionGranularityRowsResponse
+     */
+    public function listDataPermissionGranularityRows($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listDataPermissionGranularityRowsWithOptions($request, $runtime);
     }
 
     /**
@@ -2691,7 +3421,7 @@ class Ada extends OpenApiClient
      *
      * @remarks
      * - A standard load requires only the session ID. It returns the configuration, history, and output to be continuously received. The response is SSE, not a standard JSON message list.
-     * - When resuming from a stream interruption, pass back the actually received cursor, event epoch, and turn ID. History and incremental data may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.
+     * - When resuming from a disconnection, pass back the actually received cursor, event epoch, and turn ID. History and increments may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.
      * - During the load process, you may receive pending approvals or questions again. Use the interaction notification that is still valid for this session to call ReplyAgentSession.
      * - For an idle session, `stopReason=end_turn` may only indicate the end of the current load. It cannot be used to determine the success of a previously interrupted turn. You must associate it with the actual desired state of the target turn. If it cannot be determined, keep the result for verification.
      *
@@ -2763,7 +3493,7 @@ class Ada extends OpenApiClient
      *
      * @remarks
      * - A standard load requires only the session ID. It returns the configuration, history, and output to be continuously received. The response is SSE, not a standard JSON message list.
-     * - When resuming from a stream interruption, pass back the actually received cursor, event epoch, and turn ID. History and incremental data may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.
+     * - When resuming from a disconnection, pass back the actually received cursor, event epoch, and turn ID. History and increments may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.
      * - During the load process, you may receive pending approvals or questions again. Use the interaction notification that is still valid for this session to call ReplyAgentSession.
      * - For an idle session, `stopReason=end_turn` may only indicate the end of the current load. It cannot be used to determine the success of a previously interrupted turn. You must associate it with the actual desired state of the target turn. If it cannot be determined, keep the result for verification.
      *
@@ -2822,7 +3552,7 @@ class Ada extends OpenApiClient
      *
      * @remarks
      * - A standard load requires only the session ID. It returns the configuration, history, and output to be continuously received. The response is SSE, not a standard JSON message list.
-     * - When resuming from a stream interruption, pass back the actually received cursor, event epoch, and turn ID. History and incremental data may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.
+     * - When resuming from a disconnection, pass back the actually received cursor, event epoch, and turn ID. History and increments may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.
      * - During the load process, you may receive pending approvals or questions again. Use the interaction notification that is still valid for this session to call ReplyAgentSession.
      * - For an idle session, `stopReason=end_turn` may only indicate the end of the current load. It cannot be used to determine the success of a previously interrupted turn. You must associate it with the actual desired state of the target turn. If it cannot be determined, keep the result for verification.
      *
@@ -2846,8 +3576,8 @@ class Ada extends OpenApiClient
      *
      * @remarks
      * - Pass the session ID returned by CreateAgentSession to Params.sessionId and place the user text in Params.prompt.
-     * - When an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&A notification, submit your choice or answer through ReplyAgentSession before continuing to read the original stream.
-     * - A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting duplicate prompts may generate new messages, and duplicate Id values are not deduplicated.
+     * - If an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&A notification, submit the selection or answer through ReplyAgentSession before you continue reading the original stream.
+     * - A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting a prompt repeatedly may generate new messages. Duplicate Id values are not deduplicated.
      *
      * @param tmpReq - PromptAgentSessionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2917,8 +3647,8 @@ class Ada extends OpenApiClient
      *
      * @remarks
      * - Pass the session ID returned by CreateAgentSession to Params.sessionId and place the user text in Params.prompt.
-     * - When an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&A notification, submit your choice or answer through ReplyAgentSession before continuing to read the original stream.
-     * - A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting duplicate prompts may generate new messages, and duplicate Id values are not deduplicated.
+     * - If an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&A notification, submit the selection or answer through ReplyAgentSession before you continue reading the original stream.
+     * - A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting a prompt repeatedly may generate new messages. Duplicate Id values are not deduplicated.
      *
      * @param tmpReq - PromptAgentSessionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2975,8 +3705,8 @@ class Ada extends OpenApiClient
      *
      * @remarks
      * - Pass the session ID returned by CreateAgentSession to Params.sessionId and place the user text in Params.prompt.
-     * - When an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&A notification, submit your choice or answer through ReplyAgentSession before continuing to read the original stream.
-     * - A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting duplicate prompts may generate new messages, and duplicate Id values are not deduplicated.
+     * - If an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&A notification, submit the selection or answer through ReplyAgentSession before you continue reading the original stream.
+     * - A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting a prompt repeatedly may generate new messages. Duplicate Id values are not deduplicated.
      *
      * @param request - PromptAgentSessionRequest
      *
@@ -3070,6 +3800,177 @@ class Ada extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->publishDashboardVersionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Overwrites the authorization data for a user at a specified permission granularity.
+     *
+     * @remarks
+     * - Overwrites all authorization data for a specified business system user ID (`CustomerUserId`) at the permission granularity with the target full set. This is applicable to scenarios such as employee transfers, permission changes, or permission revocation upon resignation.
+     * - `Rows` supports 0 to 2,000 rows per request. Passing an empty array `[]` clears all authorization data for the user at this permission granularity.
+     * - The `Dimensions` of each row must contain all dimension codes defined for the permission granularity, and the value types and wildcard configurations must meet the granularity definition. If any row fails validation, the entire overwrite operation is rejected, and the original authorization data remains unchanged.
+     * - If the optional parameter `IntegrationId` is provided, the server additionally verifies the ownership relationship between `GranularityId` and the permission integration.
+     * ## Additional request parameter descriptions.
+     * ### `Rows[].Dimensions`
+     * | Name | Type | Description | Example |
+     * | --- | --- | --- | --- |
+     * | `<Dimension code>` | any | Required. The key must correspond one-to-one with `Slots[].Key` in the permission granularity definition. For `text` dimensions, pass a non-empty string (pass `*` when wildcards are enabled). For `bigint` dimensions, pass a 64-bit integer. | `"East China"` |
+     * ## Sample request
+     * ```json
+     * {
+     *   "IntegrationId": "dpint_01j8example001",
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "CustomerUserId": "emp_001",
+     *   "Rows": [
+     *     {
+     *       "Dimensions": {
+     *         "region_code": "East China",
+     *         "brand_id": 1001
+     *       },
+     *       "Remark": "All brands in East China region"
+     *     },
+     *     {
+     *       "Dimensions": {
+     *         "region_code": "South China",
+     *         "brand_id": 1002
+     *       },
+     *       "Remark": "South China region collaboration"
+     *     }
+     *   ]
+     * }
+     * ```
+     * ## Sample success response
+     * ```json
+     * {
+     *   "Success": true,
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "CustomerUserId": "emp_001",
+     *   "PreviousRowCount": 1,
+     *   "CurrentRowCount": 2,
+     *   "AddedCount": 1,
+     *   "RemovedCount": 0,
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param tmpReq - ReplaceDataPermissionUserGranularityRowsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ReplaceDataPermissionUserGranularityRowsResponse
+     *
+     * @param ReplaceDataPermissionUserGranularityRowsRequest $tmpReq
+     * @param RuntimeOptions                                  $runtime
+     *
+     * @return ReplaceDataPermissionUserGranularityRowsResponse
+     */
+    public function replaceDataPermissionUserGranularityRowsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ReplaceDataPermissionUserGranularityRowsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->rows) {
+            $request->rowsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->rows, 'Rows', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->customerUserId) {
+            @$body['CustomerUserId'] = $request->customerUserId;
+        }
+
+        if (null !== $request->granularityId) {
+            @$body['GranularityId'] = $request->granularityId;
+        }
+
+        if (null !== $request->integrationId) {
+            @$body['IntegrationId'] = $request->integrationId;
+        }
+
+        if (null !== $request->rowsShrink) {
+            @$body['Rows'] = $request->rowsShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ReplaceDataPermissionUserGranularityRows',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ReplaceDataPermissionUserGranularityRowsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Overwrites the authorization data for a user at a specified permission granularity.
+     *
+     * @remarks
+     * - Overwrites all authorization data for a specified business system user ID (`CustomerUserId`) at the permission granularity with the target full set. This is applicable to scenarios such as employee transfers, permission changes, or permission revocation upon resignation.
+     * - `Rows` supports 0 to 2,000 rows per request. Passing an empty array `[]` clears all authorization data for the user at this permission granularity.
+     * - The `Dimensions` of each row must contain all dimension codes defined for the permission granularity, and the value types and wildcard configurations must meet the granularity definition. If any row fails validation, the entire overwrite operation is rejected, and the original authorization data remains unchanged.
+     * - If the optional parameter `IntegrationId` is provided, the server additionally verifies the ownership relationship between `GranularityId` and the permission integration.
+     * ## Additional request parameter descriptions.
+     * ### `Rows[].Dimensions`
+     * | Name | Type | Description | Example |
+     * | --- | --- | --- | --- |
+     * | `<Dimension code>` | any | Required. The key must correspond one-to-one with `Slots[].Key` in the permission granularity definition. For `text` dimensions, pass a non-empty string (pass `*` when wildcards are enabled). For `bigint` dimensions, pass a 64-bit integer. | `"East China"` |
+     * ## Sample request
+     * ```json
+     * {
+     *   "IntegrationId": "dpint_01j8example001",
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "CustomerUserId": "emp_001",
+     *   "Rows": [
+     *     {
+     *       "Dimensions": {
+     *         "region_code": "East China",
+     *         "brand_id": 1001
+     *       },
+     *       "Remark": "All brands in East China region"
+     *     },
+     *     {
+     *       "Dimensions": {
+     *         "region_code": "South China",
+     *         "brand_id": 1002
+     *       },
+     *       "Remark": "South China region collaboration"
+     *     }
+     *   ]
+     * }
+     * ```
+     * ## Sample success response
+     * ```json
+     * {
+     *   "Success": true,
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "CustomerUserId": "emp_001",
+     *   "PreviousRowCount": 1,
+     *   "CurrentRowCount": 2,
+     *   "AddedCount": 1,
+     *   "RemovedCount": 0,
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param request - ReplaceDataPermissionUserGranularityRowsRequest
+     *
+     * @returns ReplaceDataPermissionUserGranularityRowsResponse
+     *
+     * @param ReplaceDataPermissionUserGranularityRowsRequest $request
+     *
+     * @return ReplaceDataPermissionUserGranularityRowsResponse
+     */
+    public function replaceDataPermissionUserGranularityRows($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->replaceDataPermissionUserGranularityRowsWithOptions($request, $runtime);
     }
 
     /**
@@ -3798,5 +4699,168 @@ class Ada extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateSkillWithOptions($request, $runtime);
+    }
+
+    /**
+     * Incrementally writes authorization data for a permission granularity.
+     *
+     * @remarks
+     * - Incrementally inserts or updates authorization data rows in the managed authorization table for a specified permission granularity. The write operation is idempotent based on the composite key of `CustomerUserId` and all permission dimension values.
+     * - The `Rows` parameter supports 1 to 1,000 rows per request. The `Dimensions` field in each row must contain all dimension codes defined for the permission granularity, and the value types must match the dimension definitions. Pass a string for `text` dimensions and a 64-bit integer for `bigint` dimensions. You can pass `*` only for `text` dimensions where `AllowWildcard` is set to `true`.
+     * - If the optional `IntegrationId` parameter is provided, the server additionally verifies the ownership relationship between the `GranularityId` and the permission integration.
+     * - If any row has a missing dimension, a type mismatch, or a `*` value for a dimension where wildcards are not enabled, the entire batch request returns a parameter error and no data is written to the database.
+     * ## Additional request parameter descriptions.
+     * ### `Rows[].Dimensions`
+     * | Name | Type | Description | Example |
+     * | --- | --- | --- | --- |
+     * | `<Dimension code>` | any | Required. The key must correspond one-to-one with `Slots[].Key` in the permission granularity definition. Pass a non-empty string for `text` dimensions (you can pass `*` if wildcards are enabled) and a 64-bit integer for `bigint` dimensions. | `"East China"` |
+     * ## Request example
+     * ```json
+     * {
+     *   "IntegrationId": "dpint_01j8example001",
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "Rows": [
+     *     {
+     *       "CustomerUserId": "emp_001",
+     *       "Dimensions": {
+     *         "region_code": "East China",
+     *         "brand_id": 1001
+     *       },
+     *       "Remark": "Store authorization for the East China region"
+     *     },
+     *     {
+     *       "CustomerUserId": "emp_002",
+     *       "Dimensions": {
+     *         "region_code": "*",
+     *         "brand_id": 1002
+     *       },
+     *       "Remark": "Brand manager for all regions"
+     *     }
+     *   ]
+     * }
+     * ```
+     * ## Success response example
+     * ```json
+     * {
+     *   "Success": true,
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "UpsertedCount": 2,
+     *   "TotalCount": 25,
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param tmpReq - UpsertDataPermissionGranularityRowsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpsertDataPermissionGranularityRowsResponse
+     *
+     * @param UpsertDataPermissionGranularityRowsRequest $tmpReq
+     * @param RuntimeOptions                             $runtime
+     *
+     * @return UpsertDataPermissionGranularityRowsResponse
+     */
+    public function upsertDataPermissionGranularityRowsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new UpsertDataPermissionGranularityRowsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->rows) {
+            $request->rowsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->rows, 'Rows', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->granularityId) {
+            @$body['GranularityId'] = $request->granularityId;
+        }
+
+        if (null !== $request->integrationId) {
+            @$body['IntegrationId'] = $request->integrationId;
+        }
+
+        if (null !== $request->rowsShrink) {
+            @$body['Rows'] = $request->rowsShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpsertDataPermissionGranularityRows',
+            'version' => '2026-07-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpsertDataPermissionGranularityRowsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Incrementally writes authorization data for a permission granularity.
+     *
+     * @remarks
+     * - Incrementally inserts or updates authorization data rows in the managed authorization table for a specified permission granularity. The write operation is idempotent based on the composite key of `CustomerUserId` and all permission dimension values.
+     * - The `Rows` parameter supports 1 to 1,000 rows per request. The `Dimensions` field in each row must contain all dimension codes defined for the permission granularity, and the value types must match the dimension definitions. Pass a string for `text` dimensions and a 64-bit integer for `bigint` dimensions. You can pass `*` only for `text` dimensions where `AllowWildcard` is set to `true`.
+     * - If the optional `IntegrationId` parameter is provided, the server additionally verifies the ownership relationship between the `GranularityId` and the permission integration.
+     * - If any row has a missing dimension, a type mismatch, or a `*` value for a dimension where wildcards are not enabled, the entire batch request returns a parameter error and no data is written to the database.
+     * ## Additional request parameter descriptions.
+     * ### `Rows[].Dimensions`
+     * | Name | Type | Description | Example |
+     * | --- | --- | --- | --- |
+     * | `<Dimension code>` | any | Required. The key must correspond one-to-one with `Slots[].Key` in the permission granularity definition. Pass a non-empty string for `text` dimensions (you can pass `*` if wildcards are enabled) and a 64-bit integer for `bigint` dimensions. | `"East China"` |
+     * ## Request example
+     * ```json
+     * {
+     *   "IntegrationId": "dpint_01j8example001",
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "Rows": [
+     *     {
+     *       "CustomerUserId": "emp_001",
+     *       "Dimensions": {
+     *         "region_code": "East China",
+     *         "brand_id": 1001
+     *       },
+     *       "Remark": "Store authorization for the East China region"
+     *     },
+     *     {
+     *       "CustomerUserId": "emp_002",
+     *       "Dimensions": {
+     *         "region_code": "*",
+     *         "brand_id": 1002
+     *       },
+     *       "Remark": "Brand manager for all regions"
+     *     }
+     *   ]
+     * }
+     * ```
+     * ## Success response example
+     * ```json
+     * {
+     *   "Success": true,
+     *   "GranularityId": "dpgran_01j8example001",
+     *   "UpsertedCount": 2,
+     *   "TotalCount": 25,
+     *   "RequestId": "0A1B2C3D-4E5F-6789-ABCD-EF0123456789"
+     * }
+     * ```
+     *
+     * @param request - UpsertDataPermissionGranularityRowsRequest
+     *
+     * @returns UpsertDataPermissionGranularityRowsResponse
+     *
+     * @param UpsertDataPermissionGranularityRowsRequest $request
+     *
+     * @return UpsertDataPermissionGranularityRowsResponse
+     */
+    public function upsertDataPermissionGranularityRows($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->upsertDataPermissionGranularityRowsWithOptions($request, $runtime);
     }
 }
