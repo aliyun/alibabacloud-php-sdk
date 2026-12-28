@@ -19,6 +19,11 @@ class ModifySearchConditionRequest extends Model
     public $name;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -30,6 +35,7 @@ class ModifySearchConditionRequest extends Model
     protected $_name = [
         'filterConditions' => 'FilterConditions',
         'name' => 'Name',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'type' => 'Type',
     ];
@@ -48,6 +54,10 @@ class ModifySearchConditionRequest extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -75,6 +85,10 @@ class ModifySearchConditionRequest extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

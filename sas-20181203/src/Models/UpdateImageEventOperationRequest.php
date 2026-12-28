@@ -24,6 +24,11 @@ class UpdateImageEventOperationRequest extends Model
     public $note;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $scenarios;
@@ -36,6 +41,7 @@ class UpdateImageEventOperationRequest extends Model
         'conditions' => 'Conditions',
         'id' => 'Id',
         'note' => 'Note',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scenarios' => 'Scenarios',
         'source' => 'Source',
     ];
@@ -58,6 +64,10 @@ class UpdateImageEventOperationRequest extends Model
 
         if (null !== $this->note) {
             $res['Note'] = $this->note;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scenarios) {
@@ -89,6 +99,10 @@ class UpdateImageEventOperationRequest extends Model
 
         if (isset($map['Note'])) {
             $model->note = $map['Note'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Scenarios'])) {

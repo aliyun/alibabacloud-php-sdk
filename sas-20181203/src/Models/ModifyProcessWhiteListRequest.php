@@ -19,6 +19,11 @@ class ModifyProcessWhiteListRequest extends Model
     public $md5s;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -35,6 +40,7 @@ class ModifyProcessWhiteListRequest extends Model
     protected $_name = [
         'lang' => 'Lang',
         'md5s' => 'Md5s',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'status' => 'Status',
         'strategyId' => 'StrategyId',
@@ -54,6 +60,10 @@ class ModifyProcessWhiteListRequest extends Model
 
         if (null !== $this->md5s) {
             $res['Md5s'] = $this->md5s;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -85,6 +95,10 @@ class ModifyProcessWhiteListRequest extends Model
 
         if (isset($map['Md5s'])) {
             $model->md5s = $map['Md5s'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

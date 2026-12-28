@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class ModifyPropertyScheduleConfigRequest extends Model
 {
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $scheduleTime;
@@ -18,6 +23,7 @@ class ModifyPropertyScheduleConfigRequest extends Model
      */
     public $type;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scheduleTime' => 'ScheduleTime',
         'type' => 'Type',
     ];
@@ -30,6 +36,10 @@ class ModifyPropertyScheduleConfigRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->scheduleTime) {
             $res['ScheduleTime'] = $this->scheduleTime;
         }
@@ -49,6 +59,10 @@ class ModifyPropertyScheduleConfigRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['ScheduleTime'])) {
             $model->scheduleTime = $map['ScheduleTime'];
         }

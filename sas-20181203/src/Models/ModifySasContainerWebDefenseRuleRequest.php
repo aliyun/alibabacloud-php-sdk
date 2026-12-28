@@ -17,6 +17,11 @@ class ModifySasContainerWebDefenseRuleRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $ruleId;
 
     /**
@@ -25,6 +30,7 @@ class ModifySasContainerWebDefenseRuleRequest extends Model
     public $ruleName;
     protected $_name = [
         'pathConfDTOList' => 'PathConfDTOList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleId' => 'RuleId',
         'ruleName' => 'RuleName',
     ];
@@ -49,6 +55,10 @@ class ModifySasContainerWebDefenseRuleRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleId) {
@@ -79,6 +89,10 @@ class ModifySasContainerWebDefenseRuleRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleId'])) {

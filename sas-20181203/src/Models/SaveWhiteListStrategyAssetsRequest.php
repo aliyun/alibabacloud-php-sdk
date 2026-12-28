@@ -24,6 +24,11 @@ class SaveWhiteListStrategyAssetsRequest extends Model
     public $relationType;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -36,6 +41,7 @@ class SaveWhiteListStrategyAssetsRequest extends Model
         'lang' => 'Lang',
         'operations' => 'Operations',
         'relationType' => 'RelationType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'strategyId' => 'StrategyId',
     ];
@@ -58,6 +64,10 @@ class SaveWhiteListStrategyAssetsRequest extends Model
 
         if (null !== $this->relationType) {
             $res['RelationType'] = $this->relationType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -89,6 +99,10 @@ class SaveWhiteListStrategyAssetsRequest extends Model
 
         if (isset($map['RelationType'])) {
             $model->relationType = $map['RelationType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

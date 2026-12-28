@@ -19,6 +19,11 @@ class SetImageSensitiveFileStatusRequest extends Model
     public $imageUuids;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $scanRange;
@@ -35,6 +40,7 @@ class SetImageSensitiveFileStatusRequest extends Model
     protected $_name = [
         'idList' => 'IdList',
         'imageUuids' => 'ImageUuids',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanRange' => 'ScanRange',
         'sensitiveFileKey' => 'SensitiveFileKey',
         'status' => 'Status',
@@ -67,6 +73,10 @@ class SetImageSensitiveFileStatusRequest extends Model
 
         if (null !== $this->imageUuids) {
             $res['ImageUuids'] = $this->imageUuids;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanRange) {
@@ -112,6 +122,10 @@ class SetImageSensitiveFileStatusRequest extends Model
 
         if (isset($map['ImageUuids'])) {
             $model->imageUuids = $map['ImageUuids'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanRange'])) {

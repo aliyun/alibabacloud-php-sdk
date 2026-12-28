@@ -18,9 +18,15 @@ class UpdateTargetListByBatchRequest extends Model
      * @var operationList[]
      */
     public $operationList;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'batchId' => 'BatchId',
         'operationList' => 'OperationList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -49,6 +55,10 @@ class UpdateTargetListByBatchRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -73,6 +83,10 @@ class UpdateTargetListByBatchRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

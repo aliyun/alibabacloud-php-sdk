@@ -39,6 +39,11 @@ class UploadedHoneyPotFileRequest extends Model
     public $nodeId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $templateExtra;
@@ -49,6 +54,7 @@ class UploadedHoneyPotFileRequest extends Model
         'honeypotImageName' => 'HoneypotImageName',
         'lang' => 'Lang',
         'nodeId' => 'NodeId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'templateExtra' => 'TemplateExtra',
     ];
 
@@ -82,6 +88,10 @@ class UploadedHoneyPotFileRequest extends Model
 
         if (null !== $this->nodeId) {
             $res['NodeId'] = $this->nodeId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->templateExtra) {
@@ -121,6 +131,10 @@ class UploadedHoneyPotFileRequest extends Model
 
         if (isset($map['NodeId'])) {
             $model->nodeId = $map['NodeId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TemplateExtra'])) {

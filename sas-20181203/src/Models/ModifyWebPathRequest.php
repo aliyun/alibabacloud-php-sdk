@@ -14,6 +14,11 @@ class ModifyWebPathRequest extends Model
     public $config;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $target;
@@ -24,6 +29,7 @@ class ModifyWebPathRequest extends Model
     public $type;
     protected $_name = [
         'config' => 'Config',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'target' => 'Target',
         'type' => 'Type',
     ];
@@ -38,6 +44,10 @@ class ModifyWebPathRequest extends Model
         $res = [];
         if (null !== $this->config) {
             $res['Config'] = $this->config;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->target) {
@@ -61,6 +71,10 @@ class ModifyWebPathRequest extends Model
         $model = new self();
         if (isset($map['Config'])) {
             $model->config = $map['Config'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Target'])) {

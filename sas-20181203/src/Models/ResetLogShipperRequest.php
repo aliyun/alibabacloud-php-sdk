@@ -22,10 +22,16 @@ class ResetLogShipperRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $ttl;
     protected $_name = [
         'hotTtl' => 'HotTtl',
         'logMetaList' => 'LogMetaList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ttl' => 'Ttl',
     ];
 
@@ -53,6 +59,10 @@ class ResetLogShipperRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ttl) {
@@ -83,6 +93,10 @@ class ResetLogShipperRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Ttl'])) {

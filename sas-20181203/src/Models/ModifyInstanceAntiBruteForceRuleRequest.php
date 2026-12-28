@@ -16,6 +16,11 @@ class ModifyInstanceAntiBruteForceRuleRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $resourceOwnerId;
 
     /**
@@ -29,6 +34,7 @@ class ModifyInstanceAntiBruteForceRuleRequest extends Model
     public $uuid;
     protected $_name = [
         'newRuleId' => 'NewRuleId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'resourceOwnerId' => 'ResourceOwnerId',
         'sourceIp' => 'SourceIp',
         'uuid' => 'Uuid',
@@ -44,6 +50,10 @@ class ModifyInstanceAntiBruteForceRuleRequest extends Model
         $res = [];
         if (null !== $this->newRuleId) {
             $res['NewRuleId'] = $this->newRuleId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->resourceOwnerId) {
@@ -71,6 +81,10 @@ class ModifyInstanceAntiBruteForceRuleRequest extends Model
         $model = new self();
         if (isset($map['NewRuleId'])) {
             $model->newRuleId = $map['NewRuleId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ResourceOwnerId'])) {

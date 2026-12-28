@@ -59,6 +59,11 @@ class ModifyWebLockCreateConfigRequest extends Model
     public $mode;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -78,6 +83,7 @@ class ModifyWebLockCreateConfigRequest extends Model
         'lang' => 'Lang',
         'localBackupDir' => 'LocalBackupDir',
         'mode' => 'Mode',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'uuid' => 'Uuid',
     ];
@@ -128,6 +134,10 @@ class ModifyWebLockCreateConfigRequest extends Model
 
         if (null !== $this->mode) {
             $res['Mode'] = $this->mode;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -187,6 +197,10 @@ class ModifyWebLockCreateConfigRequest extends Model
 
         if (isset($map['Mode'])) {
             $model->mode = $map['Mode'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

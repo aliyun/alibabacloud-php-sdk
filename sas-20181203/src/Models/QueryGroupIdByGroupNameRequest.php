@@ -14,11 +14,17 @@ class QueryGroupIdByGroupNameRequest extends Model
     public $groupName;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
     protected $_name = [
         'groupName' => 'GroupName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
     ];
 
@@ -32,6 +38,10 @@ class QueryGroupIdByGroupNameRequest extends Model
         $res = [];
         if (null !== $this->groupName) {
             $res['GroupName'] = $this->groupName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -51,6 +61,10 @@ class QueryGroupIdByGroupNameRequest extends Model
         $model = new self();
         if (isset($map['GroupName'])) {
             $model->groupName = $map['GroupName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

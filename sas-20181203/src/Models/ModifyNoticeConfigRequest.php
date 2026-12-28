@@ -36,6 +36,11 @@ class ModifyNoticeConfigRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $route;
 
     /**
@@ -53,6 +58,7 @@ class ModifyNoticeConfigRequest extends Model
         'dryRun' => 'DryRun',
         'focusLevel' => 'FocusLevel',
         'project' => 'Project',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'route' => 'Route',
         'sourceIp' => 'SourceIp',
         'timeLimit' => 'TimeLimit',
@@ -84,6 +90,10 @@ class ModifyNoticeConfigRequest extends Model
 
         if (null !== $this->project) {
             $res['Project'] = $this->project;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->route) {
@@ -127,6 +137,10 @@ class ModifyNoticeConfigRequest extends Model
 
         if (isset($map['Project'])) {
             $model->project = $map['Project'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Route'])) {

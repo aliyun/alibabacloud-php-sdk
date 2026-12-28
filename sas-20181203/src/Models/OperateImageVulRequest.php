@@ -19,12 +19,18 @@ class OperateImageVulRequest extends Model
     public $operateType;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $type;
     protected $_name = [
         'info' => 'Info',
         'operateType' => 'OperateType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'type' => 'Type',
     ];
 
@@ -42,6 +48,10 @@ class OperateImageVulRequest extends Model
 
         if (null !== $this->operateType) {
             $res['OperateType'] = $this->operateType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->type) {
@@ -65,6 +75,10 @@ class OperateImageVulRequest extends Model
 
         if (isset($map['OperateType'])) {
             $model->operateType = $map['OperateType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Type'])) {

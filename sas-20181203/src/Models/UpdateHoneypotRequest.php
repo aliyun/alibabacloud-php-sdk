@@ -27,11 +27,17 @@ class UpdateHoneypotRequest extends Model
      * @var string
      */
     public $meta;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'honeypotId' => 'HoneypotId',
         'honeypotName' => 'HoneypotName',
         'lang' => 'Lang',
         'meta' => 'Meta',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class UpdateHoneypotRequest extends Model
 
         if (null !== $this->meta) {
             $res['Meta'] = $this->meta;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -83,6 +93,10 @@ class UpdateHoneypotRequest extends Model
 
         if (isset($map['Meta'])) {
             $model->meta = $map['Meta'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

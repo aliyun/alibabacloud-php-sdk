@@ -34,6 +34,11 @@ class UpdateHoneypotProbeRequest extends Model
     public $probeId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $serviceIpList;
@@ -43,6 +48,7 @@ class UpdateHoneypotProbeRequest extends Model
         'lang' => 'Lang',
         'ping' => 'Ping',
         'probeId' => 'ProbeId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'serviceIpList' => 'ServiceIpList',
     ];
 
@@ -75,6 +81,10 @@ class UpdateHoneypotProbeRequest extends Model
 
         if (null !== $this->probeId) {
             $res['ProbeId'] = $this->probeId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->serviceIpList) {
@@ -117,6 +127,10 @@ class UpdateHoneypotProbeRequest extends Model
 
         if (isset($map['ProbeId'])) {
             $model->probeId = $map['ProbeId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ServiceIpList'])) {

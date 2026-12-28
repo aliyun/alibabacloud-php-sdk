@@ -46,6 +46,11 @@ class ModifyUniBackupPolicyRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $retention;
 
     /**
@@ -60,6 +65,7 @@ class ModifyUniBackupPolicyRequest extends Model
         'policyId' => 'PolicyId',
         'policyName' => 'PolicyName',
         'policyStatus' => 'PolicyStatus',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'retention' => 'Retention',
         'speedLimiter' => 'SpeedLimiter',
     ];
@@ -114,6 +120,10 @@ class ModifyUniBackupPolicyRequest extends Model
 
         if (null !== $this->policyStatus) {
             $res['PolicyStatus'] = $this->policyStatus;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->retention) {
@@ -171,6 +181,10 @@ class ModifyUniBackupPolicyRequest extends Model
 
         if (isset($map['PolicyStatus'])) {
             $model->policyStatus = $map['PolicyStatus'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Retention'])) {

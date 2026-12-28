@@ -19,12 +19,18 @@ class UpdateJenkinsImageRegistryPersistenceDayRequest extends Model
     public $registryId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
     protected $_name = [
         'persistenceDay' => 'PersistenceDay',
         'registryId' => 'RegistryId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
     ];
 
@@ -42,6 +48,10 @@ class UpdateJenkinsImageRegistryPersistenceDayRequest extends Model
 
         if (null !== $this->registryId) {
             $res['RegistryId'] = $this->registryId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -65,6 +75,10 @@ class UpdateJenkinsImageRegistryPersistenceDayRequest extends Model
 
         if (isset($map['RegistryId'])) {
             $model->registryId = $map['RegistryId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

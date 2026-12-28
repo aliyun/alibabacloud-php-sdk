@@ -44,6 +44,11 @@ class PublicCreateImageScanTaskRequest extends Model
     public $repoNamespaces;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -60,6 +65,7 @@ class PublicCreateImageScanTaskRequest extends Model
         'repoIds' => 'RepoIds',
         'repoNames' => 'RepoNames',
         'repoNamespaces' => 'RepoNamespaces',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'tags' => 'Tags',
     ];
@@ -98,6 +104,10 @@ class PublicCreateImageScanTaskRequest extends Model
 
         if (null !== $this->repoNamespaces) {
             $res['RepoNamespaces'] = $this->repoNamespaces;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -145,6 +155,10 @@ class PublicCreateImageScanTaskRequest extends Model
 
         if (isset($map['RepoNamespaces'])) {
             $model->repoNamespaces = $map['RepoNamespaces'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

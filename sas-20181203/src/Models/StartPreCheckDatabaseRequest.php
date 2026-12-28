@@ -19,12 +19,18 @@ class StartPreCheckDatabaseRequest extends Model
     public $instanceUuid;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uniRegionId;
     protected $_name = [
         'databaseType' => 'DatabaseType',
         'instanceUuid' => 'InstanceUuid',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uniRegionId' => 'UniRegionId',
     ];
 
@@ -42,6 +48,10 @@ class StartPreCheckDatabaseRequest extends Model
 
         if (null !== $this->instanceUuid) {
             $res['InstanceUuid'] = $this->instanceUuid;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uniRegionId) {
@@ -65,6 +75,10 @@ class StartPreCheckDatabaseRequest extends Model
 
         if (isset($map['InstanceUuid'])) {
             $model->instanceUuid = $map['InstanceUuid'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UniRegionId'])) {

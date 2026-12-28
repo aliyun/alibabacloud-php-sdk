@@ -14,6 +14,11 @@ class SetImageBuildRiskStatusRequest extends Model
     public $imageUuids;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $riskKey;
@@ -24,6 +29,7 @@ class SetImageBuildRiskStatusRequest extends Model
     public $status;
     protected $_name = [
         'imageUuids' => 'ImageUuids',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskKey' => 'RiskKey',
         'status' => 'Status',
     ];
@@ -38,6 +44,10 @@ class SetImageBuildRiskStatusRequest extends Model
         $res = [];
         if (null !== $this->imageUuids) {
             $res['ImageUuids'] = $this->imageUuids;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskKey) {
@@ -61,6 +71,10 @@ class SetImageBuildRiskStatusRequest extends Model
         $model = new self();
         if (isset($map['ImageUuids'])) {
             $model->imageUuids = $map['ImageUuids'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskKey'])) {

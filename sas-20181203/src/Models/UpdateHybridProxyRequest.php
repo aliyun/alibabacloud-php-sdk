@@ -12,8 +12,14 @@ class UpdateHybridProxyRequest extends Model
      * @var string
      */
     public $proxyUuid;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'proxyUuid' => 'ProxyUuid',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class UpdateHybridProxyRequest extends Model
         $res = [];
         if (null !== $this->proxyUuid) {
             $res['ProxyUuid'] = $this->proxyUuid;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class UpdateHybridProxyRequest extends Model
         $model = new self();
         if (isset($map['ProxyUuid'])) {
             $model->proxyUuid = $map['ProxyUuid'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

@@ -14,6 +14,11 @@ class ModifyTagWithUuidRequest extends Model
     public $machineTypes;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $tagId;
@@ -34,6 +39,7 @@ class ModifyTagWithUuidRequest extends Model
     public $uuidList;
     protected $_name = [
         'machineTypes' => 'MachineTypes',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'tagId' => 'TagId',
         'tagList' => 'TagList',
         'target' => 'Target',
@@ -50,6 +56,10 @@ class ModifyTagWithUuidRequest extends Model
         $res = [];
         if (null !== $this->machineTypes) {
             $res['MachineTypes'] = $this->machineTypes;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->tagId) {
@@ -81,6 +91,10 @@ class ModifyTagWithUuidRequest extends Model
         $model = new self();
         if (isset($map['MachineTypes'])) {
             $model->machineTypes = $map['MachineTypes'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TagId'])) {

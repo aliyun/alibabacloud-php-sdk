@@ -24,6 +24,11 @@ class UpdateSelectionKeyByTypeRequest extends Model
     public $dryRun;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $selectionKey;
@@ -31,6 +36,7 @@ class UpdateSelectionKeyByTypeRequest extends Model
         'businessType' => 'BusinessType',
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'selectionKey' => 'SelectionKey',
     ];
 
@@ -52,6 +58,10 @@ class UpdateSelectionKeyByTypeRequest extends Model
 
         if (null !== $this->dryRun) {
             $res['DryRun'] = $this->dryRun;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->selectionKey) {
@@ -79,6 +89,10 @@ class UpdateSelectionKeyByTypeRequest extends Model
 
         if (isset($map['DryRun'])) {
             $model->dryRun = $map['DryRun'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SelectionKey'])) {

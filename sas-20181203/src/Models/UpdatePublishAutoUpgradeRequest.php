@@ -12,8 +12,14 @@ class UpdatePublishAutoUpgradeRequest extends Model
      * @var int
      */
     public $autoUpgrade;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'autoUpgrade' => 'AutoUpgrade',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class UpdatePublishAutoUpgradeRequest extends Model
         $res = [];
         if (null !== $this->autoUpgrade) {
             $res['AutoUpgrade'] = $this->autoUpgrade;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class UpdatePublishAutoUpgradeRequest extends Model
         $model = new self();
         if (isset($map['AutoUpgrade'])) {
             $model->autoUpgrade = $map['AutoUpgrade'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

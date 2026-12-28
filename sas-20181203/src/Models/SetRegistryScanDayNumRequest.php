@@ -11,8 +11,14 @@ class SetRegistryScanDayNumRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $scanDayNum;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanDayNum' => 'ScanDayNum',
     ];
 
@@ -24,6 +30,10 @@ class SetRegistryScanDayNumRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->scanDayNum) {
             $res['ScanDayNum'] = $this->scanDayNum;
         }
@@ -39,6 +49,10 @@ class SetRegistryScanDayNumRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['ScanDayNum'])) {
             $model->scanDayNum = $map['ScanDayNum'];
         }

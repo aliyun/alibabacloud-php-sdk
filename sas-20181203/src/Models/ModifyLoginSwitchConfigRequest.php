@@ -16,9 +16,15 @@ class ModifyLoginSwitchConfigRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $status;
     protected $_name = [
         'item' => 'Item',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
     ];
 
@@ -32,6 +38,10 @@ class ModifyLoginSwitchConfigRequest extends Model
         $res = [];
         if (null !== $this->item) {
             $res['Item'] = $this->item;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -51,6 +61,10 @@ class ModifyLoginSwitchConfigRequest extends Model
         $model = new self();
         if (isset($map['Item'])) {
             $model->item = $map['Item'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

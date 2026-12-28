@@ -27,11 +27,17 @@ class UpdatePublishBatchRequest extends Model
      * @var int
      */
     public $operationBase;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'batchId' => 'BatchId',
         'batchName' => 'BatchName',
         'interval' => 'Interval',
         'operationBase' => 'OperationBase',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class UpdatePublishBatchRequest extends Model
 
         if (null !== $this->operationBase) {
             $res['OperationBase'] = $this->operationBase;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -83,6 +93,10 @@ class UpdatePublishBatchRequest extends Model
 
         if (isset($map['OperationBase'])) {
             $model->operationBase = $map['OperationBase'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

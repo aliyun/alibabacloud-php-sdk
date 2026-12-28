@@ -19,12 +19,18 @@ class SetSensitiveDefineRuleConfigRequest extends Model
     public $enableNewRule;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
     protected $_name = [
         'config' => 'Config',
         'enableNewRule' => 'EnableNewRule',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
     ];
 
@@ -42,6 +48,10 @@ class SetSensitiveDefineRuleConfigRequest extends Model
 
         if (null !== $this->enableNewRule) {
             $res['EnableNewRule'] = $this->enableNewRule;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -65,6 +75,10 @@ class SetSensitiveDefineRuleConfigRequest extends Model
 
         if (isset($map['EnableNewRule'])) {
             $model->enableNewRule = $map['EnableNewRule'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

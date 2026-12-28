@@ -14,6 +14,11 @@ class ModifyInterceptionRuleSwitchRequest extends Model
     public $clusterId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleIds;
@@ -24,6 +29,7 @@ class ModifyInterceptionRuleSwitchRequest extends Model
     public $ruleSwitch;
     protected $_name = [
         'clusterId' => 'ClusterId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleIds' => 'RuleIds',
         'ruleSwitch' => 'RuleSwitch',
     ];
@@ -38,6 +44,10 @@ class ModifyInterceptionRuleSwitchRequest extends Model
         $res = [];
         if (null !== $this->clusterId) {
             $res['ClusterId'] = $this->clusterId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleIds) {
@@ -61,6 +71,10 @@ class ModifyInterceptionRuleSwitchRequest extends Model
         $model = new self();
         if (isset($map['ClusterId'])) {
             $model->clusterId = $map['ClusterId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleIds'])) {

@@ -19,12 +19,18 @@ class UpdateJenkinsImageRegistryNameRequest extends Model
     public $registryName;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
     protected $_name = [
         'registryId' => 'RegistryId',
         'registryName' => 'RegistryName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
     ];
 
@@ -42,6 +48,10 @@ class UpdateJenkinsImageRegistryNameRequest extends Model
 
         if (null !== $this->registryName) {
             $res['RegistryName'] = $this->registryName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -65,6 +75,10 @@ class UpdateJenkinsImageRegistryNameRequest extends Model
 
         if (isset($map['RegistryName'])) {
             $model->registryName = $map['RegistryName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

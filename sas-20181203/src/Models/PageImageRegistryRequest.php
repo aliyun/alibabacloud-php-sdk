@@ -34,6 +34,11 @@ class PageImageRegistryRequest extends Model
     public $registryTypeNotInList;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -43,6 +48,7 @@ class PageImageRegistryRequest extends Model
         'registryNameLike' => 'RegistryNameLike',
         'registryTypeInList' => 'RegistryTypeInList',
         'registryTypeNotInList' => 'RegistryTypeNotInList',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
     ];
 
@@ -94,6 +100,10 @@ class PageImageRegistryRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->sourceIp) {
             $res['SourceIp'] = $this->sourceIp;
         }
@@ -141,6 +151,10 @@ class PageImageRegistryRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

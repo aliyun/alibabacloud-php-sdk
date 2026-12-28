@@ -24,6 +24,11 @@ class UpdateHoneypotNodeRequest extends Model
     public $nodeName;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $securityGroupProbeIpList;
@@ -31,6 +36,7 @@ class UpdateHoneypotNodeRequest extends Model
         'availableProbeNum' => 'AvailableProbeNum',
         'nodeId' => 'NodeId',
         'nodeName' => 'NodeName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'securityGroupProbeIpList' => 'SecurityGroupProbeIpList',
     ];
 
@@ -55,6 +61,10 @@ class UpdateHoneypotNodeRequest extends Model
 
         if (null !== $this->nodeName) {
             $res['NodeName'] = $this->nodeName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->securityGroupProbeIpList) {
@@ -89,6 +99,10 @@ class UpdateHoneypotNodeRequest extends Model
 
         if (isset($map['NodeName'])) {
             $model->nodeName = $map['NodeName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SecurityGroupProbeIpList'])) {

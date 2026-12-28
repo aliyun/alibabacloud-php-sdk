@@ -12,8 +12,14 @@ class UpdatePublishGraySwitchRequest extends Model
      * @var int
      */
     public $graySwitchStatus;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'graySwitchStatus' => 'GraySwitchStatus',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class UpdatePublishGraySwitchRequest extends Model
         $res = [];
         if (null !== $this->graySwitchStatus) {
             $res['GraySwitchStatus'] = $this->graySwitchStatus;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class UpdatePublishGraySwitchRequest extends Model
         $model = new self();
         if (isset($map['GraySwitchStatus'])) {
             $model->graySwitchStatus = $map['GraySwitchStatus'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

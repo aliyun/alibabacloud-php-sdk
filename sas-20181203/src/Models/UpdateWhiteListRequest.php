@@ -14,11 +14,17 @@ class UpdateWhiteListRequest extends Model
     public $registryId;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $whiteList;
     protected $_name = [
         'registryId' => 'RegistryId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'whiteList' => 'WhiteList',
     ];
 
@@ -32,6 +38,10 @@ class UpdateWhiteListRequest extends Model
         $res = [];
         if (null !== $this->registryId) {
             $res['RegistryId'] = $this->registryId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->whiteList) {
@@ -51,6 +61,10 @@ class UpdateWhiteListRequest extends Model
         $model = new self();
         if (isset($map['RegistryId'])) {
             $model->registryId = $map['RegistryId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['WhiteList'])) {

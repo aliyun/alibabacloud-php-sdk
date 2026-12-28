@@ -26,6 +26,11 @@ class ModifyWebLockProcessStatusRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $status;
 
     /**
@@ -36,6 +41,7 @@ class ModifyWebLockProcessStatusRequest extends Model
         'dealAll' => 'DealAll',
         'operateInfo' => 'OperateInfo',
         'processPath' => 'ProcessPath',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
         'uuid' => 'Uuid',
     ];
@@ -68,6 +74,10 @@ class ModifyWebLockProcessStatusRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -106,6 +116,10 @@ class ModifyWebLockProcessStatusRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

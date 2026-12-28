@@ -12,8 +12,14 @@ class RetryInstallProbeRequest extends Model
      * @var string
      */
     public $probeId;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'probeId' => 'ProbeId',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class RetryInstallProbeRequest extends Model
         $res = [];
         if (null !== $this->probeId) {
             $res['ProbeId'] = $this->probeId;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class RetryInstallProbeRequest extends Model
         $model = new self();
         if (isset($map['ProbeId'])) {
             $model->probeId = $map['ProbeId'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

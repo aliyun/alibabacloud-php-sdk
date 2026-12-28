@@ -14,6 +14,11 @@ class UninstallBackupClientRequest extends Model
     public $policyVersion;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuid;
@@ -24,6 +29,7 @@ class UninstallBackupClientRequest extends Model
     public $uuidList;
     protected $_name = [
         'policyVersion' => 'PolicyVersion',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuid' => 'Uuid',
         'uuidList' => 'UuidList',
     ];
@@ -41,6 +47,10 @@ class UninstallBackupClientRequest extends Model
         $res = [];
         if (null !== $this->policyVersion) {
             $res['PolicyVersion'] = $this->policyVersion;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuid) {
@@ -71,6 +81,10 @@ class UninstallBackupClientRequest extends Model
         $model = new self();
         if (isset($map['PolicyVersion'])) {
             $model->policyVersion = $map['PolicyVersion'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Uuid'])) {

@@ -39,6 +39,11 @@ class UpdateMaliciousFileWhitelistConfigRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -59,6 +64,7 @@ class UpdateMaliciousFileWhitelistConfigRequest extends Model
         'fieldValue' => 'FieldValue',
         'operator' => 'Operator',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
         'targetType' => 'TargetType',
         'targetValue' => 'TargetValue',
@@ -94,6 +100,10 @@ class UpdateMaliciousFileWhitelistConfigRequest extends Model
 
         if (null !== $this->remark) {
             $res['Remark'] = $this->remark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -141,6 +151,10 @@ class UpdateMaliciousFileWhitelistConfigRequest extends Model
 
         if (isset($map['Remark'])) {
             $model->remark = $map['Remark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

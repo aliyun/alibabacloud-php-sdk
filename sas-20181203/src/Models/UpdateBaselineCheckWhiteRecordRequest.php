@@ -34,6 +34,11 @@ class UpdateBaselineCheckWhiteRecordRequest extends Model
     public $removeContainerUuids;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -48,6 +53,7 @@ class UpdateBaselineCheckWhiteRecordRequest extends Model
         'reason' => 'Reason',
         'recordId' => 'RecordId',
         'removeContainerUuids' => 'RemoveContainerUuids',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
         'targetType' => 'TargetType',
     ];
@@ -88,6 +94,10 @@ class UpdateBaselineCheckWhiteRecordRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -134,6 +144,10 @@ class UpdateBaselineCheckWhiteRecordRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

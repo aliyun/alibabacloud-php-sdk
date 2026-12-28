@@ -14,6 +14,11 @@ class QueryPreCheckDatabaseRequest extends Model
     public $instanceUuid;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $taskId;
@@ -24,6 +29,7 @@ class QueryPreCheckDatabaseRequest extends Model
     public $uniRegionId;
     protected $_name = [
         'instanceUuid' => 'InstanceUuid',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'taskId' => 'TaskId',
         'uniRegionId' => 'UniRegionId',
     ];
@@ -38,6 +44,10 @@ class QueryPreCheckDatabaseRequest extends Model
         $res = [];
         if (null !== $this->instanceUuid) {
             $res['InstanceUuid'] = $this->instanceUuid;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->taskId) {
@@ -61,6 +71,10 @@ class QueryPreCheckDatabaseRequest extends Model
         $model = new self();
         if (isset($map['InstanceUuid'])) {
             $model->instanceUuid = $map['InstanceUuid'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TaskId'])) {

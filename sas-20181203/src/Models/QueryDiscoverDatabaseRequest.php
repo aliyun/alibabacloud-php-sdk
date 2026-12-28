@@ -12,8 +12,14 @@ class QueryDiscoverDatabaseRequest extends Model
      * @var string
      */
     public $createMark;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'createMark' => 'CreateMark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class QueryDiscoverDatabaseRequest extends Model
         $res = [];
         if (null !== $this->createMark) {
             $res['CreateMark'] = $this->createMark;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class QueryDiscoverDatabaseRequest extends Model
         $model = new self();
         if (isset($map['CreateMark'])) {
             $model->createMark = $map['CreateMark'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

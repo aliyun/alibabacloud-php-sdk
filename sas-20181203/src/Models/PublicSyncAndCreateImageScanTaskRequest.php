@@ -14,11 +14,17 @@ class PublicSyncAndCreateImageScanTaskRequest extends Model
     public $images;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
     protected $_name = [
         'images' => 'Images',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
     ];
 
@@ -32,6 +38,10 @@ class PublicSyncAndCreateImageScanTaskRequest extends Model
         $res = [];
         if (null !== $this->images) {
             $res['Images'] = $this->images;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -51,6 +61,10 @@ class PublicSyncAndCreateImageScanTaskRequest extends Model
         $model = new self();
         if (isset($map['Images'])) {
             $model->images = $map['Images'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

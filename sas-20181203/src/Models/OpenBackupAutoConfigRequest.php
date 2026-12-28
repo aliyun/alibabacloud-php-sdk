@@ -12,8 +12,14 @@ class OpenBackupAutoConfigRequest extends Model
      * @var int
      */
     public $maxBatchSize;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'maxBatchSize' => 'MaxBatchSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class OpenBackupAutoConfigRequest extends Model
         $res = [];
         if (null !== $this->maxBatchSize) {
             $res['MaxBatchSize'] = $this->maxBatchSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class OpenBackupAutoConfigRequest extends Model
         $model = new self();
         if (isset($map['MaxBatchSize'])) {
             $model->maxBatchSize = $map['MaxBatchSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

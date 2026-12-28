@@ -44,6 +44,11 @@ class UpdateFileProtectClientRuleRequest extends Model
     public $procPaths;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleAction;
@@ -65,6 +70,7 @@ class UpdateFileProtectClientRuleRequest extends Model
         'fileTypes' => 'FileTypes',
         'id' => 'Id',
         'procPaths' => 'ProcPaths',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleAction' => 'RuleAction',
         'ruleName' => 'RuleName',
         'status' => 'Status',
@@ -156,6 +162,10 @@ class UpdateFileProtectClientRuleRequest extends Model
             }
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->ruleAction) {
             $res['RuleAction'] = $this->ruleAction;
         }
@@ -240,6 +250,10 @@ class UpdateFileProtectClientRuleRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleAction'])) {

@@ -52,6 +52,11 @@ class ModifyPostPayModuleSwitchShrinkRequest extends Model
      * @var string
      */
     public $postPayModuleSwitchObjShrink;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
@@ -62,6 +67,7 @@ class ModifyPostPayModuleSwitchShrinkRequest extends Model
         'postPayInstanceId' => 'PostPayInstanceId',
         'postPayModuleSwitch' => 'PostPayModuleSwitch',
         'postPayModuleSwitchObjShrink' => 'PostPayModuleSwitchObj',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -106,6 +112,10 @@ class ModifyPostPayModuleSwitchShrinkRequest extends Model
 
         if (null !== $this->postPayModuleSwitchObjShrink) {
             $res['PostPayModuleSwitchObj'] = $this->postPayModuleSwitchObjShrink;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -153,6 +163,10 @@ class ModifyPostPayModuleSwitchShrinkRequest extends Model
 
         if (isset($map['PostPayModuleSwitchObj'])) {
             $model->postPayModuleSwitchObjShrink = $map['PostPayModuleSwitchObj'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

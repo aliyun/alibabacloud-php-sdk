@@ -16,6 +16,11 @@ class SetClusterInterceptionConfigRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $switchOn;
 
     /**
@@ -24,6 +29,7 @@ class SetClusterInterceptionConfigRequest extends Model
     public $switchType;
     protected $_name = [
         'clusterIds' => 'ClusterIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'switchOn' => 'SwitchOn',
         'switchType' => 'SwitchType',
     ];
@@ -38,6 +44,10 @@ class SetClusterInterceptionConfigRequest extends Model
         $res = [];
         if (null !== $this->clusterIds) {
             $res['ClusterIds'] = $this->clusterIds;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->switchOn) {
@@ -61,6 +71,10 @@ class SetClusterInterceptionConfigRequest extends Model
         $model = new self();
         if (isset($map['ClusterIds'])) {
             $model->clusterIds = $map['ClusterIds'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SwitchOn'])) {

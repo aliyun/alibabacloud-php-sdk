@@ -49,6 +49,11 @@ class ModifyWebLockStartRequest extends Model
     public $mode;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuid;
@@ -61,6 +66,7 @@ class ModifyWebLockStartRequest extends Model
         'inclusiveFileType' => 'InclusiveFileType',
         'localBackupDir' => 'LocalBackupDir',
         'mode' => 'Mode',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuid' => 'Uuid',
     ];
 
@@ -102,6 +108,10 @@ class ModifyWebLockStartRequest extends Model
 
         if (null !== $this->mode) {
             $res['Mode'] = $this->mode;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuid) {
@@ -149,6 +159,10 @@ class ModifyWebLockStartRequest extends Model
 
         if (isset($map['Mode'])) {
             $model->mode = $map['Mode'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Uuid'])) {

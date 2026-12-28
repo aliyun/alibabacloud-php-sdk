@@ -27,11 +27,17 @@ class ModifyImageFixCycleConfigRequest extends Model
      * @var int
      */
     public $imageTimeRange;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'imageFixCycle' => 'ImageFixCycle',
         'imageFixSwitch' => 'ImageFixSwitch',
         'imageFixTarget' => 'ImageFixTarget',
         'imageTimeRange' => 'ImageTimeRange',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class ModifyImageFixCycleConfigRequest extends Model
 
         if (null !== $this->imageTimeRange) {
             $res['ImageTimeRange'] = $this->imageTimeRange;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -83,6 +93,10 @@ class ModifyImageFixCycleConfigRequest extends Model
 
         if (isset($map['ImageTimeRange'])) {
             $model->imageTimeRange = $map['ImageTimeRange'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

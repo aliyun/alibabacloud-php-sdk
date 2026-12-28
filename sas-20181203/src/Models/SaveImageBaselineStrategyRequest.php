@@ -24,6 +24,11 @@ class SaveImageBaselineStrategyRequest extends Model
     public $lang;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -41,6 +46,7 @@ class SaveImageBaselineStrategyRequest extends Model
         'baselineItemList' => 'BaselineItemList',
         'imageVulClean' => 'ImageVulClean',
         'lang' => 'Lang',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
         'strategyId' => 'StrategyId',
         'strategyName' => 'StrategyName',
@@ -64,6 +70,10 @@ class SaveImageBaselineStrategyRequest extends Model
 
         if (null !== $this->lang) {
             $res['Lang'] = $this->lang;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -99,6 +109,10 @@ class SaveImageBaselineStrategyRequest extends Model
 
         if (isset($map['Lang'])) {
             $model->lang = $map['Lang'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

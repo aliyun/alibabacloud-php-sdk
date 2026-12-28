@@ -22,10 +22,16 @@ class UpdateCustomizeReportStatusRequest extends Model
      * @var int
      */
     public $reportStatus;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'pinnedTime' => 'PinnedTime',
         'reportId' => 'ReportId',
         'reportStatus' => 'ReportStatus',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -46,6 +52,10 @@ class UpdateCustomizeReportStatusRequest extends Model
 
         if (null !== $this->reportStatus) {
             $res['ReportStatus'] = $this->reportStatus;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -69,6 +79,10 @@ class UpdateCustomizeReportStatusRequest extends Model
 
         if (isset($map['ReportStatus'])) {
             $model->reportStatus = $map['ReportStatus'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

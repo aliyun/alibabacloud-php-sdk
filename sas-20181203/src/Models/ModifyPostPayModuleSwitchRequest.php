@@ -54,6 +54,11 @@ class ModifyPostPayModuleSwitchRequest extends Model
      * @var postPayModuleSwitchObj
      */
     public $postPayModuleSwitchObj;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
@@ -64,6 +69,7 @@ class ModifyPostPayModuleSwitchRequest extends Model
         'postPayInstanceId' => 'PostPayInstanceId',
         'postPayModuleSwitch' => 'PostPayModuleSwitch',
         'postPayModuleSwitchObj' => 'PostPayModuleSwitchObj',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -116,6 +122,10 @@ class ModifyPostPayModuleSwitchRequest extends Model
             $res['PostPayModuleSwitchObj'] = null !== $this->postPayModuleSwitchObj ? $this->postPayModuleSwitchObj->toArray($noStream) : $this->postPayModuleSwitchObj;
         }
 
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         return $res;
     }
 
@@ -161,6 +171,10 @@ class ModifyPostPayModuleSwitchRequest extends Model
 
         if (isset($map['PostPayModuleSwitchObj'])) {
             $model->postPayModuleSwitchObj = postPayModuleSwitchObj::fromMap($map['PostPayModuleSwitchObj']);
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

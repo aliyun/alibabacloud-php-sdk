@@ -19,12 +19,18 @@ class OperateBucketScanTaskRequest extends Model
     public $operateCode;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
     protected $_name = [
         'bucketName' => 'BucketName',
         'operateCode' => 'OperateCode',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
     ];
 
@@ -42,6 +48,10 @@ class OperateBucketScanTaskRequest extends Model
 
         if (null !== $this->operateCode) {
             $res['OperateCode'] = $this->operateCode;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -65,6 +75,10 @@ class OperateBucketScanTaskRequest extends Model
 
         if (isset($map['OperateCode'])) {
             $model->operateCode = $map['OperateCode'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

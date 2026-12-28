@@ -79,6 +79,11 @@ class UpdateOssScanConfigRequest extends Model
     public $realTimeIncr;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var int[]
      */
     public $scanDayList;
@@ -107,6 +112,7 @@ class UpdateOssScanConfigRequest extends Model
         'lastModifiedStartTime' => 'LastModifiedStartTime',
         'name' => 'Name',
         'realTimeIncr' => 'RealTimeIncr',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'scanDayList' => 'ScanDayList',
         'source' => 'Source',
         'startTime' => 'StartTime',
@@ -217,6 +223,10 @@ class UpdateOssScanConfigRequest extends Model
 
         if (null !== $this->realTimeIncr) {
             $res['RealTimeIncr'] = $this->realTimeIncr;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->scanDayList) {
@@ -331,6 +341,10 @@ class UpdateOssScanConfigRequest extends Model
 
         if (isset($map['RealTimeIncr'])) {
             $model->realTimeIncr = $map['RealTimeIncr'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['ScanDayList'])) {

@@ -49,6 +49,11 @@ class UpdateFileProtectEventStatusRequest extends Model
     public $operation;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleName;
@@ -81,6 +86,7 @@ class UpdateFileProtectEventStatusRequest extends Model
         'internetIp' => 'InternetIp',
         'intranetIp' => 'IntranetIp',
         'operation' => 'Operation',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleName' => 'RuleName',
         'selectAllAcrossPages' => 'SelectAllAcrossPages',
         'startTime' => 'StartTime',
@@ -146,6 +152,10 @@ class UpdateFileProtectEventStatusRequest extends Model
 
         if (null !== $this->operation) {
             $res['Operation'] = $this->operation;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleName) {
@@ -223,6 +233,10 @@ class UpdateFileProtectEventStatusRequest extends Model
 
         if (isset($map['Operation'])) {
             $model->operation = $map['Operation'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleName'])) {

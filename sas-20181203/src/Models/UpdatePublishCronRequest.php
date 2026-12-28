@@ -32,12 +32,18 @@ class UpdatePublishCronRequest extends Model
      * @var int
      */
     public $duration;
+
+    /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'cron' => 'Cron',
         'cronDay' => 'CronDay',
         'cronTime' => 'CronTime',
         'cronType' => 'CronType',
         'duration' => 'Duration',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -66,6 +72,10 @@ class UpdatePublishCronRequest extends Model
 
         if (null !== $this->duration) {
             $res['Duration'] = $this->duration;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -97,6 +107,10 @@ class UpdatePublishCronRequest extends Model
 
         if (isset($map['Duration'])) {
             $model->duration = $map['Duration'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

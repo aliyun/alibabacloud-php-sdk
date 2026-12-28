@@ -14,6 +14,11 @@ class ValidateHcWarningsRequest extends Model
     public $checkIds;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $riskIds;
@@ -29,6 +34,7 @@ class ValidateHcWarningsRequest extends Model
     public $uuids;
     protected $_name = [
         'checkIds' => 'CheckIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskIds' => 'RiskIds',
         'status' => 'Status',
         'uuids' => 'Uuids',
@@ -44,6 +50,10 @@ class ValidateHcWarningsRequest extends Model
         $res = [];
         if (null !== $this->checkIds) {
             $res['CheckIds'] = $this->checkIds;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskIds) {
@@ -71,6 +81,10 @@ class ValidateHcWarningsRequest extends Model
         $model = new self();
         if (isset($map['CheckIds'])) {
             $model->checkIds = $map['CheckIds'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskIds'])) {

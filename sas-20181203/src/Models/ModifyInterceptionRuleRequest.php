@@ -31,6 +31,11 @@ class ModifyInterceptionRuleRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $ruleId;
 
     /**
@@ -52,6 +57,7 @@ class ModifyInterceptionRuleRequest extends Model
         'dstTarget' => 'DstTarget',
         'interceptType' => 'InterceptType',
         'orderIndex' => 'OrderIndex',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleId' => 'RuleId',
         'ruleName' => 'RuleName',
         'ruleSwitch' => 'RuleSwitch',
@@ -91,6 +97,10 @@ class ModifyInterceptionRuleRequest extends Model
 
         if (null !== $this->orderIndex) {
             $res['OrderIndex'] = $this->orderIndex;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleId) {
@@ -144,6 +154,10 @@ class ModifyInterceptionRuleRequest extends Model
 
         if (isset($map['OrderIndex'])) {
             $model->orderIndex = $map['OrderIndex'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleId'])) {

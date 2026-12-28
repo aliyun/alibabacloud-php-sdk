@@ -59,6 +59,11 @@ class UpdateFileProtectRemarkRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleName;
@@ -88,6 +93,7 @@ class UpdateFileProtectRemarkRequest extends Model
         'intranetIp' => 'IntranetIp',
         'operation' => 'Operation',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleName' => 'RuleName',
         'selectAllAcrossPages' => 'SelectAllAcrossPages',
         'startTime' => 'StartTime',
@@ -170,6 +176,10 @@ class UpdateFileProtectRemarkRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleName) {
@@ -258,6 +268,10 @@ class UpdateFileProtectRemarkRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleName'])) {

@@ -14,6 +14,11 @@ class OperateUnknownThreatDetectMachineRequest extends Model
     public $operateType;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $status;
@@ -24,6 +29,7 @@ class OperateUnknownThreatDetectMachineRequest extends Model
     public $uuidList;
     protected $_name = [
         'operateType' => 'OperateType',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
         'uuidList' => 'UuidList',
     ];
@@ -41,6 +47,10 @@ class OperateUnknownThreatDetectMachineRequest extends Model
         $res = [];
         if (null !== $this->operateType) {
             $res['OperateType'] = $this->operateType;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -71,6 +81,10 @@ class OperateUnknownThreatDetectMachineRequest extends Model
         $model = new self();
         if (isset($map['OperateType'])) {
             $model->operateType = $map['OperateType'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

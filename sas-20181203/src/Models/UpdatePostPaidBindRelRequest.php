@@ -40,6 +40,11 @@ class UpdatePostPaidBindRelRequest extends Model
     public $productCode;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var bool
      */
     public $updateIfNecessary;
@@ -50,6 +55,7 @@ class UpdatePostPaidBindRelRequest extends Model
         'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
         'productCode' => 'ProductCode',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'updateIfNecessary' => 'UpdateIfNecessary',
     ];
 
@@ -93,6 +99,10 @@ class UpdatePostPaidBindRelRequest extends Model
 
         if (null !== $this->productCode) {
             $res['ProductCode'] = $this->productCode;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->updateIfNecessary) {
@@ -139,6 +149,10 @@ class UpdatePostPaidBindRelRequest extends Model
 
         if (isset($map['ProductCode'])) {
             $model->productCode = $map['ProductCode'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UpdateIfNecessary'])) {

@@ -74,6 +74,11 @@ class UpdateFileProtectClientEventRequest extends Model
     public $remark;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $ruleName;
@@ -111,6 +116,7 @@ class UpdateFileProtectClientEventRequest extends Model
         'operation' => 'Operation',
         'procPath' => 'ProcPath',
         'remark' => 'Remark',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'ruleName' => 'RuleName',
         'selectAll' => 'SelectAll',
         'startTime' => 'StartTime',
@@ -216,6 +222,10 @@ class UpdateFileProtectClientEventRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->ruleName) {
@@ -327,6 +337,10 @@ class UpdateFileProtectClientEventRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RuleName'])) {
