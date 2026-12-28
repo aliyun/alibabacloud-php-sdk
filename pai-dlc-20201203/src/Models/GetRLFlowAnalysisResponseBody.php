@@ -11,6 +11,11 @@ class GetRLFlowAnalysisResponseBody extends Model
     /**
      * @var bool
      */
+    public $evalOnly;
+
+    /**
+     * @var bool
+     */
     public $found;
 
     /**
@@ -83,6 +88,7 @@ class GetRLFlowAnalysisResponseBody extends Model
      */
     public $waste;
     protected $_name = [
+        'evalOnly' => 'EvalOnly',
         'found' => 'Found',
         'funnel' => 'Funnel',
         'inflightByMilestone' => 'InflightByMilestone',
@@ -135,6 +141,10 @@ class GetRLFlowAnalysisResponseBody extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->evalOnly) {
+            $res['EvalOnly'] = $this->evalOnly;
+        }
+
         if (null !== $this->found) {
             $res['Found'] = $this->found;
         }
@@ -241,6 +251,10 @@ class GetRLFlowAnalysisResponseBody extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['EvalOnly'])) {
+            $model->evalOnly = $map['EvalOnly'];
+        }
+
         if (isset($map['Found'])) {
             $model->found = $map['Found'];
         }

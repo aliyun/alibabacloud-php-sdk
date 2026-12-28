@@ -17,9 +17,15 @@ class GetRLFlowAnalysisRequest extends Model
      * @var string
      */
     public $startTime;
+
+    /**
+     * @var string
+     */
+    public $trajectoryKind;
     protected $_name = [
         'endTime' => 'EndTime',
         'startTime' => 'StartTime',
+        'trajectoryKind' => 'TrajectoryKind',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class GetRLFlowAnalysisRequest extends Model
 
         if (null !== $this->startTime) {
             $res['StartTime'] = $this->startTime;
+        }
+
+        if (null !== $this->trajectoryKind) {
+            $res['TrajectoryKind'] = $this->trajectoryKind;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class GetRLFlowAnalysisRequest extends Model
 
         if (isset($map['StartTime'])) {
             $model->startTime = $map['StartTime'];
+        }
+
+        if (isset($map['TrajectoryKind'])) {
+            $model->trajectoryKind = $map['TrajectoryKind'];
         }
 
         return $model;

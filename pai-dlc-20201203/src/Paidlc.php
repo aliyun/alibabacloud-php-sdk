@@ -96,6 +96,8 @@ use AlibabaCloud\SDK\Paidlc\V20201203\Models\ListSignalsRequest;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\ListSignalsResponse;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\ListTensorboardsRequest;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\ListTensorboardsResponse;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\RestartJobRequest;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\RestartJobResponse;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\SetJobTemplateDefaultVersionRequest;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\SetJobTemplateDefaultVersionResponse;
 use AlibabaCloud\SDK\Paidlc\V20201203\Models\StartRayHistoryServerRequest;
@@ -561,7 +563,7 @@ class Paidlc extends OpenApiClient
      * @remarks
      * ## Request description
      * - This API operation sends a specific signal to one or more pods of a specified job.
-     * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+     * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is processed by background workers.
      * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
      *
      * @param request - CreateSignalRequest
@@ -614,7 +616,7 @@ class Paidlc extends OpenApiClient
      * @remarks
      * ## Request description
      * - This API operation sends a specific signal to one or more pods of a specified job.
-     * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+     * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is processed by background workers.
      * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
      *
      * @param request - CreateSignalRequest
@@ -1390,8 +1392,8 @@ class Paidlc extends OpenApiClient
      * Retrieves paginated task-level aggregated logs.
      *
      * @remarks
-     * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-     * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+     * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+     * >Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
      *
      * @param request - GetJobPagedLogsRequest
      * @param headers - map
@@ -1477,8 +1479,8 @@ class Paidlc extends OpenApiClient
      * Retrieves paginated task-level aggregated logs.
      *
      * @remarks
-     * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-     * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+     * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+     * >Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
      *
      * @param request - GetJobPagedLogsRequest
      *
@@ -1824,7 +1826,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries the context logs of a specific log entry.
+     * Queries the context logs of a specified log entry.
      *
      * @param request - GetPodContextLogsRequest
      * @param headers - map
@@ -1884,7 +1886,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries the context logs of a specific log entry.
+     * Queries the context logs of a specified log entry.
      *
      * @param request - GetPodContextLogsRequest
      *
@@ -2160,7 +2162,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves paginated logs for a specified pod.
+     * Retrieves a segment of logs for a specified pod in a paginated manner.
      *
      * @param request - GetPodPagedLogsRequest
      * @param headers - map
@@ -2244,7 +2246,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves paginated logs for a specified pod.
+     * Retrieves a segment of logs for a specified pod in a paginated manner.
      *
      * @param request - GetPodPagedLogsRequest
      *
@@ -2265,10 +2267,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the RL trajectory flow analysis of a DLC job.
+     * Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.
      *
      * @remarks
-     * Retrieves the RL trajectory flow analysis of a DLC job.
+     * Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.
      *
      * @param request - GetRLFlowAnalysisRequest
      * @param headers - map
@@ -2295,6 +2297,10 @@ class Paidlc extends OpenApiClient
             @$query['StartTime'] = $request->startTime;
         }
 
+        if (null !== $request->trajectoryKind) {
+            @$query['TrajectoryKind'] = $request->trajectoryKind;
+        }
+
         $req = new OpenApiRequest([
             'headers' => $headers,
             'query' => Utils::query($query),
@@ -2315,10 +2321,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the RL trajectory flow analysis of a DLC job.
+     * Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.
      *
      * @remarks
-     * Retrieves the RL trajectory flow analysis of a DLC job.
+     * Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.
      *
      * @param request - GetRLFlowAnalysisRequest
      *
@@ -2415,10 +2421,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+     * Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
      *
      * @remarks
-     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+     * Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
      *
      * @param request - GetRLSampleRequest
      * @param headers - map
@@ -2473,10 +2479,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+     * Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
      *
      * @remarks
-     * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+     * Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
      *
      * @param request - GetRLSampleRequest
      *
@@ -2496,7 +2502,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the RL training progress of a DLC job.
+     * Retrieves the reinforcement learning (RL) training progress of a Deep Learning Containers (DLC) job.
      *
      * @remarks
      * Retrieves the RL training progress of a DLC job.
@@ -2546,7 +2552,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the RL training progress of a DLC job.
+     * Retrieves the reinforcement learning (RL) training progress of a Deep Learning Containers (DLC) job.
      *
      * @remarks
      * Retrieves the RL training progress of a DLC job.
@@ -2790,7 +2796,7 @@ class Paidlc extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.
+     * This API allows you to retrieve the details of a signal specified by `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the `Status`, `Reason`, and `Message` fields to indicate the overall signal processing status.
      *
      * @param request - GetSignalRequest
      * @param headers - map
@@ -2838,7 +2844,7 @@ class Paidlc extends OpenApiClient
      *
      * @remarks
      * ## Request description
-     * You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.
+     * This API allows you to retrieve the details of a signal specified by `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the `Status`, `Reason`, and `Message` fields to indicate the overall signal processing status.
      *
      * @param request - GetSignalRequest
      *
@@ -3380,7 +3386,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
+     * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
      *
      * @param tmpReq - ListJobsRequest
      * @param headers - map
@@ -3572,7 +3578,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
+     * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
      *
      * @param request - ListJobsRequest
      *
@@ -3629,6 +3635,10 @@ class Paidlc extends OpenApiClient
             @$query['StartTime'] = $request->startTime;
         }
 
+        if (null !== $request->trajectoryKind) {
+            @$query['TrajectoryKind'] = $request->trajectoryKind;
+        }
+
         $req = new OpenApiRequest([
             'headers' => $headers,
             'query' => Utils::query($query),
@@ -3672,10 +3682,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+     * Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.
      *
      * @remarks
-     * Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+     * Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.
      *
      * @param request - ListRLTrajectoriesRequest
      * @param headers - map
@@ -3734,10 +3744,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+     * Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.
      *
      * @remarks
-     * Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+     * Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.
      *
      * @param request - ListRLTrajectoriesRequest
      *
@@ -3888,11 +3898,11 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries all signal records for a specified job.
+     * Queries all signal records of a specified job.
      *
      * @remarks
-     * ## Request description
-     * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.
+     * ## Operation description
+     * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.
      *
      * @param request - ListSignalsRequest
      * @param headers - map
@@ -3955,11 +3965,11 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Queries all signal records for a specified job.
+     * Queries all signal records of a specified job.
      *
      * @remarks
-     * ## Request description
-     * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.
+     * ## Operation description
+     * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.
      *
      * @param request - ListSignalsRequest
      *
@@ -4113,6 +4123,71 @@ class Paidlc extends OpenApiClient
         $headers = [];
 
         return $this->listTensorboardsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Restarts a DLC job in place.
+     *
+     * @param request - RestartJobRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RestartJobResponse
+     *
+     * @param RestartJobRequest $request
+     * @param string[]          $headers
+     * @param RuntimeOptions    $runtime
+     *
+     * @return RestartJobResponse
+     */
+    public function restartJobWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->jobId) {
+            @$body['JobId'] = $request->jobId;
+        }
+
+        if (null !== $request->reason) {
+            @$body['Reason'] = $request->reason;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'RestartJob',
+            'version' => '2020-12-03',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/jobs/restart',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return RestartJobResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Restarts a DLC job in place.
+     *
+     * @param request - RestartJobRequest
+     *
+     * @returns RestartJobResponse
+     *
+     * @param RestartJobRequest $request
+     *
+     * @return RestartJobResponse
+     */
+    public function restartJob($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->restartJobWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -4486,10 +4561,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Adds tags to resources.
+     * Creates and attaches tags to resources.
      *
      * @remarks
-     * Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
+     * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
      *
      * @param request - TagResourcesRequest
      * @param headers - map
@@ -4543,10 +4618,10 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Adds tags to resources.
+     * Creates and attaches tags to resources.
      *
      * @remarks
-     * Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
+     * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
      *
      * @param request - TagResourcesRequest
      *
@@ -4565,7 +4640,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Disassociates tags from the specified resources.
+     * Removes tags from a specified list of resources.
      *
      * @param tmpReq - UntagResourcesRequest
      * @param headers - map
@@ -4629,7 +4704,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Disassociates tags from the specified resources.
+     * Removes tags from a specified list of resources.
      *
      * @param request - UntagResourcesRequest
      *

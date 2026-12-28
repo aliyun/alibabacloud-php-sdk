@@ -17,9 +17,15 @@ class TokenSettings extends Model
      * @var bool
      */
     public $enableLogDownloadJob;
+
+    /**
+     * @var string
+     */
+    public $shareType;
     protected $_name = [
         'enableCrossAccountAccess' => 'EnableCrossAccountAccess',
         'enableLogDownloadJob' => 'EnableLogDownloadJob',
+        'shareType' => 'ShareType',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class TokenSettings extends Model
 
         if (null !== $this->enableLogDownloadJob) {
             $res['EnableLogDownloadJob'] = $this->enableLogDownloadJob;
+        }
+
+        if (null !== $this->shareType) {
+            $res['ShareType'] = $this->shareType;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class TokenSettings extends Model
 
         if (isset($map['EnableLogDownloadJob'])) {
             $model->enableLogDownloadJob = $map['EnableLogDownloadJob'];
+        }
+
+        if (isset($map['ShareType'])) {
+            $model->shareType = $map['ShareType'];
         }
 
         return $model;

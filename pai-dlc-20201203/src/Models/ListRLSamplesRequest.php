@@ -27,11 +27,17 @@ class ListRLSamplesRequest extends Model
      * @var string
      */
     public $startTime;
+
+    /**
+     * @var string
+     */
+    public $trajectoryKind;
     protected $_name = [
         'endTime' => 'EndTime',
         'pageNumber' => 'PageNumber',
         'pageSize' => 'PageSize',
         'startTime' => 'StartTime',
+        'trajectoryKind' => 'TrajectoryKind',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class ListRLSamplesRequest extends Model
 
         if (null !== $this->startTime) {
             $res['StartTime'] = $this->startTime;
+        }
+
+        if (null !== $this->trajectoryKind) {
+            $res['TrajectoryKind'] = $this->trajectoryKind;
         }
 
         return $res;
@@ -83,6 +93,10 @@ class ListRLSamplesRequest extends Model
 
         if (isset($map['StartTime'])) {
             $model->startTime = $map['StartTime'];
+        }
+
+        if (isset($map['TrajectoryKind'])) {
+            $model->trajectoryKind = $map['TrajectoryKind'];
         }
 
         return $model;
