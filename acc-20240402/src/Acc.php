@@ -14,6 +14,8 @@ use AlibabaCloud\SDK\Acc\V20240402\Models\GetImageCacheRequest;
 use AlibabaCloud\SDK\Acc\V20240402\Models\GetImageCacheResponse;
 use AlibabaCloud\SDK\Acc\V20240402\Models\ListImageCachesRequest;
 use AlibabaCloud\SDK\Acc\V20240402\Models\ListImageCachesResponse;
+use AlibabaCloud\SDK\Acc\V20240402\Models\MatchImageCacheRequest;
+use AlibabaCloud\SDK\Acc\V20240402\Models\MatchImageCacheResponse;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -411,5 +413,70 @@ class Acc extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listImageCachesWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries available image caches that match the specified conditions.
+     *
+     * @param request - MatchImageCacheRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns MatchImageCacheResponse
+     *
+     * @param MatchImageCacheRequest $request
+     * @param RuntimeOptions         $runtime
+     *
+     * @return MatchImageCacheResponse
+     */
+    public function matchImageCacheWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->image) {
+            @$query['Image'] = $request->image;
+        }
+
+        if (null !== $request->platform) {
+            @$query['Platform'] = $request->platform;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'MatchImageCache',
+            'version' => '2024-04-02',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return MatchImageCacheResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries available image caches that match the specified conditions.
+     *
+     * @param request - MatchImageCacheRequest
+     *
+     * @returns MatchImageCacheResponse
+     *
+     * @param MatchImageCacheRequest $request
+     *
+     * @return MatchImageCacheResponse
+     */
+    public function matchImageCache($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->matchImageCacheWithOptions($request, $runtime);
     }
 }
