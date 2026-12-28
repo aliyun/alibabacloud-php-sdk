@@ -14,6 +14,11 @@ class asrConfig extends Model
     public $asrContext;
 
     /**
+     * @var string
+     */
+    public $asrDynamicContext;
+
+    /**
      * @var string[]
      */
     public $asrHotWords;
@@ -54,6 +59,7 @@ class asrConfig extends Model
     public $vadModel;
     protected $_name = [
         'asrContext' => 'AsrContext',
+        'asrDynamicContext' => 'AsrDynamicContext',
         'asrHotWords' => 'AsrHotWords',
         'asrLanguageId' => 'AsrLanguageId',
         'asrMaxSilence' => 'AsrMaxSilence',
@@ -77,6 +83,10 @@ class asrConfig extends Model
         $res = [];
         if (null !== $this->asrContext) {
             $res['AsrContext'] = $this->asrContext;
+        }
+
+        if (null !== $this->asrDynamicContext) {
+            $res['AsrDynamicContext'] = $this->asrDynamicContext;
         }
 
         if (null !== $this->asrHotWords) {
@@ -131,6 +141,10 @@ class asrConfig extends Model
         $model = new self();
         if (isset($map['AsrContext'])) {
             $model->asrContext = $map['AsrContext'];
+        }
+
+        if (isset($map['AsrDynamicContext'])) {
+            $model->asrDynamicContext = $map['AsrDynamicContext'];
         }
 
         if (isset($map['AsrHotWords'])) {
