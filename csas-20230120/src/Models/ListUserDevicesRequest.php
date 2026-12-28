@@ -129,6 +129,11 @@ class ListUserDevicesRequest extends Model
     public $sortBy;
 
     /**
+     * @var string[]
+     */
+    public $tunnelStatuses;
+
+    /**
      * @var string
      */
     public $username;
@@ -162,6 +167,7 @@ class ListUserDevicesRequest extends Model
         'snBios' => 'SnBios',
         'snSystem' => 'SnSystem',
         'sortBy' => 'SortBy',
+        'tunnelStatuses' => 'TunnelStatuses',
         'username' => 'Username',
         'workshop' => 'Workshop',
     ];
@@ -200,6 +206,9 @@ class ListUserDevicesRequest extends Model
         }
         if (\is_array($this->paStatuses)) {
             Model::validateArray($this->paStatuses);
+        }
+        if (\is_array($this->tunnelStatuses)) {
+            Model::validateArray($this->tunnelStatuses);
         }
         parent::validate();
     }
@@ -378,6 +387,17 @@ class ListUserDevicesRequest extends Model
 
         if (null !== $this->sortBy) {
             $res['SortBy'] = $this->sortBy;
+        }
+
+        if (null !== $this->tunnelStatuses) {
+            if (\is_array($this->tunnelStatuses)) {
+                $res['TunnelStatuses'] = [];
+                $n1 = 0;
+                foreach ($this->tunnelStatuses as $item1) {
+                    $res['TunnelStatuses'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->username) {
@@ -570,6 +590,17 @@ class ListUserDevicesRequest extends Model
 
         if (isset($map['SortBy'])) {
             $model->sortBy = $map['SortBy'];
+        }
+
+        if (isset($map['TunnelStatuses'])) {
+            if (!empty($map['TunnelStatuses'])) {
+                $model->tunnelStatuses = [];
+                $n1 = 0;
+                foreach ($map['TunnelStatuses'] as $item1) {
+                    $model->tunnelStatuses[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['Username'])) {

@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Csas\V20230120\Models\GetUserDeviceResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Csas\V20230120\Models\GetUserDeviceResponseBody\device\graphicsAdapterInfo;
 use AlibabaCloud\SDK\Csas\V20230120\Models\GetUserDeviceResponseBody\device\historyUsers;
 use AlibabaCloud\SDK\Csas\V20230120\Models\GetUserDeviceResponseBody\device\netInterfaceInfo;
 use AlibabaCloud\SDK\Csas\V20230120\Models\GetUserDeviceResponseBody\device\processes;
@@ -162,6 +163,11 @@ class device extends Model
     public $edrStatus;
 
     /**
+     * @var graphicsAdapterInfo[]
+     */
+    public $graphicsAdapterInfo;
+
+    /**
      * @var historyUsers[]
      */
     public $historyUsers;
@@ -282,6 +288,16 @@ class device extends Model
     public $terminalInfoCollectTime;
 
     /**
+     * @var int
+     */
+    public $tunnelDisabledUntil;
+
+    /**
+     * @var string
+     */
+    public $tunnelStatus;
+
+    /**
      * @var string
      */
     public $updateTime;
@@ -326,6 +342,7 @@ class device extends Model
         'diskUsed' => 'DiskUsed',
         'dlpStatus' => 'DlpStatus',
         'edrStatus' => 'EdrStatus',
+        'graphicsAdapterInfo' => 'GraphicsAdapterInfo',
         'historyUsers' => 'HistoryUsers',
         'hostname' => 'Hostname',
         'iaStatus' => 'IaStatus',
@@ -350,6 +367,8 @@ class device extends Model
         'snSystem' => 'SnSystem',
         'srcIP' => 'SrcIP',
         'terminalInfoCollectTime' => 'TerminalInfoCollectTime',
+        'tunnelDisabledUntil' => 'TunnelDisabledUntil',
+        'tunnelStatus' => 'TunnelStatus',
         'updateTime' => 'UpdateTime',
         'username' => 'Username',
         'workshop' => 'Workshop',
@@ -357,6 +376,9 @@ class device extends Model
 
     public function validate()
     {
+        if (\is_array($this->graphicsAdapterInfo)) {
+            Model::validateArray($this->graphicsAdapterInfo);
+        }
         if (\is_array($this->historyUsers)) {
             Model::validateArray($this->historyUsers);
         }
@@ -495,6 +517,17 @@ class device extends Model
             $res['EdrStatus'] = $this->edrStatus;
         }
 
+        if (null !== $this->graphicsAdapterInfo) {
+            if (\is_array($this->graphicsAdapterInfo)) {
+                $res['GraphicsAdapterInfo'] = [];
+                $n1 = 0;
+                foreach ($this->graphicsAdapterInfo as $item1) {
+                    $res['GraphicsAdapterInfo'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->historyUsers) {
             if (\is_array($this->historyUsers)) {
                 $res['HistoryUsers'] = [];
@@ -617,6 +650,14 @@ class device extends Model
 
         if (null !== $this->terminalInfoCollectTime) {
             $res['TerminalInfoCollectTime'] = $this->terminalInfoCollectTime;
+        }
+
+        if (null !== $this->tunnelDisabledUntil) {
+            $res['TunnelDisabledUntil'] = $this->tunnelDisabledUntil;
+        }
+
+        if (null !== $this->tunnelStatus) {
+            $res['TunnelStatus'] = $this->tunnelStatus;
         }
 
         if (null !== $this->updateTime) {
@@ -762,6 +803,17 @@ class device extends Model
             $model->edrStatus = $map['EdrStatus'];
         }
 
+        if (isset($map['GraphicsAdapterInfo'])) {
+            if (!empty($map['GraphicsAdapterInfo'])) {
+                $model->graphicsAdapterInfo = [];
+                $n1 = 0;
+                foreach ($map['GraphicsAdapterInfo'] as $item1) {
+                    $model->graphicsAdapterInfo[$n1] = graphicsAdapterInfo::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['HistoryUsers'])) {
             if (!empty($map['HistoryUsers'])) {
                 $model->historyUsers = [];
@@ -884,6 +936,14 @@ class device extends Model
 
         if (isset($map['TerminalInfoCollectTime'])) {
             $model->terminalInfoCollectTime = $map['TerminalInfoCollectTime'];
+        }
+
+        if (isset($map['TunnelDisabledUntil'])) {
+            $model->tunnelDisabledUntil = $map['TunnelDisabledUntil'];
+        }
+
+        if (isset($map['TunnelStatus'])) {
+            $model->tunnelStatus = $map['TunnelStatus'];
         }
 
         if (isset($map['UpdateTime'])) {

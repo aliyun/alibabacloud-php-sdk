@@ -7482,7 +7482,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the details of user terminal devices under the current Alibaba Cloud account.
+     * Queries the details of user terminal devices in the current Alibaba Cloud account.
      *
      * @param request - GetUserDeviceRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7517,7 +7517,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the details of user terminal devices under the current Alibaba Cloud account.
+     * Queries the details of user terminal devices in the current Alibaba Cloud account.
      *
      * @param request - GetUserDeviceRequest
      *
@@ -11398,7 +11398,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the list of user endpoint devices under the current Alibaba Cloud account.
+     * Queries the user terminal devices within the current Alibaba Cloud account.
      *
      * @param request - ListUserDevicesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11510,6 +11510,10 @@ class Csas extends OpenApiClient
             @$query['SortBy'] = $request->sortBy;
         }
 
+        if (null !== $request->tunnelStatuses) {
+            @$query['TunnelStatuses'] = $request->tunnelStatuses;
+        }
+
         if (null !== $request->username) {
             @$query['Username'] = $request->username;
         }
@@ -11537,7 +11541,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the list of user endpoint devices under the current Alibaba Cloud account.
+     * Queries the user terminal devices within the current Alibaba Cloud account.
      *
      * @param request - ListUserDevicesRequest
      *

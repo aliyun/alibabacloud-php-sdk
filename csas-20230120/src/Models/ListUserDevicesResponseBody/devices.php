@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Csas\V20230120\Models\ListUserDevicesResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Csas\V20230120\Models\ListUserDevicesResponseBody\devices\graphicsAdapterInfo;
 use AlibabaCloud\SDK\Csas\V20230120\Models\ListUserDevicesResponseBody\devices\netInterfaceInfo;
 
 class devices extends Model
@@ -145,6 +146,11 @@ class devices extends Model
     public $fullDepartment;
 
     /**
+     * @var graphicsAdapterInfo[]
+     */
+    public $graphicsAdapterInfo;
+
+    /**
      * @var string
      */
     public $hostname;
@@ -250,6 +256,16 @@ class devices extends Model
     public $srcIP;
 
     /**
+     * @var int
+     */
+    public $tunnelDisabledUntil;
+
+    /**
+     * @var string
+     */
+    public $tunnelStatus;
+
+    /**
      * @var string
      */
     public $updateTime;
@@ -291,6 +307,7 @@ class devices extends Model
         'dlpStatus' => 'DlpStatus',
         'edrStatus' => 'EdrStatus',
         'fullDepartment' => 'FullDepartment',
+        'graphicsAdapterInfo' => 'GraphicsAdapterInfo',
         'hostname' => 'Hostname',
         'iaStatus' => 'IaStatus',
         'innerIP' => 'InnerIP',
@@ -312,6 +329,8 @@ class devices extends Model
         'snProcessor' => 'SnProcessor',
         'snSystem' => 'SnSystem',
         'srcIP' => 'SrcIP',
+        'tunnelDisabledUntil' => 'TunnelDisabledUntil',
+        'tunnelStatus' => 'TunnelStatus',
         'updateTime' => 'UpdateTime',
         'username' => 'Username',
         'workshop' => 'Workshop',
@@ -321,6 +340,9 @@ class devices extends Model
     {
         if (\is_array($this->fullDepartment)) {
             Model::validateArray($this->fullDepartment);
+        }
+        if (\is_array($this->graphicsAdapterInfo)) {
+            Model::validateArray($this->graphicsAdapterInfo);
         }
         if (\is_array($this->matchDeviceGroupIds)) {
             Model::validateArray($this->matchDeviceGroupIds);
@@ -449,6 +471,17 @@ class devices extends Model
             }
         }
 
+        if (null !== $this->graphicsAdapterInfo) {
+            if (\is_array($this->graphicsAdapterInfo)) {
+                $res['GraphicsAdapterInfo'] = [];
+                $n1 = 0;
+                foreach ($this->graphicsAdapterInfo as $item1) {
+                    $res['GraphicsAdapterInfo'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->hostname) {
             $res['Hostname'] = $this->hostname;
         }
@@ -545,6 +578,14 @@ class devices extends Model
 
         if (null !== $this->srcIP) {
             $res['SrcIP'] = $this->srcIP;
+        }
+
+        if (null !== $this->tunnelDisabledUntil) {
+            $res['TunnelDisabledUntil'] = $this->tunnelDisabledUntil;
+        }
+
+        if (null !== $this->tunnelStatus) {
+            $res['TunnelStatus'] = $this->tunnelStatus;
         }
 
         if (null !== $this->updateTime) {
@@ -685,6 +726,17 @@ class devices extends Model
             }
         }
 
+        if (isset($map['GraphicsAdapterInfo'])) {
+            if (!empty($map['GraphicsAdapterInfo'])) {
+                $model->graphicsAdapterInfo = [];
+                $n1 = 0;
+                foreach ($map['GraphicsAdapterInfo'] as $item1) {
+                    $model->graphicsAdapterInfo[$n1] = graphicsAdapterInfo::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['Hostname'])) {
             $model->hostname = $map['Hostname'];
         }
@@ -781,6 +833,14 @@ class devices extends Model
 
         if (isset($map['SrcIP'])) {
             $model->srcIP = $map['SrcIP'];
+        }
+
+        if (isset($map['TunnelDisabledUntil'])) {
+            $model->tunnelDisabledUntil = $map['TunnelDisabledUntil'];
+        }
+
+        if (isset($map['TunnelStatus'])) {
+            $model->tunnelStatus = $map['TunnelStatus'];
         }
 
         if (isset($map['UpdateTime'])) {
