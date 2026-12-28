@@ -11,6 +11,11 @@ class DeleteSnapshotRequest extends Model
     /**
      * @var bool
      */
+    public $dryRun;
+
+    /**
+     * @var bool
+     */
     public $force;
 
     /**
@@ -38,6 +43,7 @@ class DeleteSnapshotRequest extends Model
      */
     public $snapshotId;
     protected $_name = [
+        'dryRun' => 'DryRun',
         'force' => 'Force',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
@@ -54,6 +60,10 @@ class DeleteSnapshotRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
+        }
+
         if (null !== $this->force) {
             $res['Force'] = $this->force;
         }
@@ -89,6 +99,10 @@ class DeleteSnapshotRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
+        }
+
         if (isset($map['Force'])) {
             $model->force = $map['Force'];
         }
