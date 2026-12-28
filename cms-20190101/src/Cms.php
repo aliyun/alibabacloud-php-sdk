@@ -5,6 +5,8 @@
 namespace AlibabaCloud\SDK\Cms\V20190101;
 
 use AlibabaCloud\Dara\Models\RuntimeOptions;
+use AlibabaCloud\SDK\Cms\V20190101\Models\ActiveContactChannelRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\ActiveContactChannelResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\AddTagsRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\AddTagsResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\ApplyMetricRuleTemplateRequest;
@@ -55,6 +57,8 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\CreateUserCloudAccessResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\CursorRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\CursorResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\CursorShrinkRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteAlertStrategyRelationRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteAlertStrategyRelationResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteContactGroupRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteContactGroupResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DeleteContactRequest;
@@ -121,6 +125,8 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeAlertLogHistogramRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeAlertLogHistogramResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeAlertLogListRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeAlertLogListResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeAlertStrategyRelationAttributeRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeAlertStrategyRelationAttributeResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeContactGroupListRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeContactGroupListResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeContactListByContactGroupRequest;
@@ -159,6 +165,8 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeHybridMonitorSLSGroupRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeHybridMonitorSLSGroupResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeHybridMonitorTaskListRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeHybridMonitorTaskListResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeIntelligentGuardTaskInstanceRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeIntelligentGuardTaskInstanceResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeLogMonitorAttributeRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeLogMonitorAttributeResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeLogMonitorListRequest;
@@ -213,6 +221,8 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMonitoringConfigRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMonitoringConfigResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMonitorResourceQuotaAttributeRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeMonitorResourceQuotaAttributeResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeNotificationStrategyListRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeNotificationStrategyListResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeProductResourceTagKeyListRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeProductResourceTagKeyListResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\DescribeProductsOfActiveMetricRuleRequest;
@@ -301,6 +311,8 @@ use AlibabaCloud\SDK\Cms\V20190101\Models\ModifySiteMonitorRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\ModifySiteMonitorResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\OpenCmsServiceRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\OpenCmsServiceResponse;
+use AlibabaCloud\SDK\Cms\V20190101\Models\PutAlertStrategyRelationRequest;
+use AlibabaCloud\SDK\Cms\V20190101\Models\PutAlertStrategyRelationResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\PutContactGroupRequest;
 use AlibabaCloud\SDK\Cms\V20190101\Models\PutContactGroupResponse;
 use AlibabaCloud\SDK\Cms\V20190101\Models\PutContactRequest;
@@ -434,6 +446,67 @@ class Cms extends OpenApiClient
         }
 
         return Utils::getEndpointRules($productId, $regionId, $endpointRule, $network, $suffix);
+    }
+
+    /**
+     * Activates the corresponding alert notification method by using the site identifier and verification code.
+     *
+     * @param request - ActiveContactChannelRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ActiveContactChannelResponse
+     *
+     * @param ActiveContactChannelRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ActiveContactChannelResponse
+     */
+    public function activeContactChannelWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->activeCode) {
+            @$query['ActiveCode'] = $request->activeCode;
+        }
+
+        if (null !== $request->channel) {
+            @$query['Channel'] = $request->channel;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ActiveContactChannel',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ActiveContactChannelResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Activates the corresponding alert notification method by using the site identifier and verification code.
+     *
+     * @param request - ActiveContactChannelRequest
+     *
+     * @returns ActiveContactChannelResponse
+     *
+     * @param ActiveContactChannelRequest $request
+     *
+     * @return ActiveContactChannelResponse
+     */
+    public function activeContactChannel($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->activeContactChannelWithOptions($request, $runtime);
     }
 
     /**
@@ -2243,7 +2316,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 用户在云监控注册其他云的AK信息.
+     * Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.
      *
      * @param request - CreateUserCloudAccessRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2306,7 +2379,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 用户在云监控注册其他云的AK信息.
+     * Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.
      *
      * @param request - CreateUserCloudAccessRequest
      *
@@ -2420,6 +2493,63 @@ class Cms extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->cursorWithOptions($request, $runtime);
+    }
+
+    /**
+     * Dissociates an alert from a notification policy.
+     *
+     * @param request - DeleteAlertStrategyRelationRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteAlertStrategyRelationResponse
+     *
+     * @param DeleteAlertStrategyRelationRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return DeleteAlertStrategyRelationResponse
+     */
+    public function deleteAlertStrategyRelationWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->alertName) {
+            @$query['AlertName'] = $request->alertName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteAlertStrategyRelation',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteAlertStrategyRelationResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Dissociates an alert from a notification policy.
+     *
+     * @param request - DeleteAlertStrategyRelationRequest
+     *
+     * @returns DeleteAlertStrategyRelationResponse
+     *
+     * @param DeleteAlertStrategyRelationRequest $request
+     *
+     * @return DeleteAlertStrategyRelationResponse
+     */
+    public function deleteAlertStrategyRelation($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteAlertStrategyRelationWithOptions($request, $runtime);
     }
 
     /**
@@ -3915,7 +4045,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+     * Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.
      *
      * @param request - DeleteResourceReportTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3954,7 +4084,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+     * Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.
      *
      * @param request - DeleteResourceReportTaskRequest
      *
@@ -4659,6 +4789,63 @@ class Cms extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeAlertLogListWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries association records by alert rule name to retrieve the corresponding notification policy UUID.
+     *
+     * @param request - DescribeAlertStrategyRelationAttributeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeAlertStrategyRelationAttributeResponse
+     *
+     * @param DescribeAlertStrategyRelationAttributeRequest $request
+     * @param RuntimeOptions                                $runtime
+     *
+     * @return DescribeAlertStrategyRelationAttributeResponse
+     */
+    public function describeAlertStrategyRelationAttributeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->alertName) {
+            @$query['AlertName'] = $request->alertName;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeAlertStrategyRelationAttribute',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeAlertStrategyRelationAttributeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries association records by alert rule name to retrieve the corresponding notification policy UUID.
+     *
+     * @param request - DescribeAlertStrategyRelationAttributeRequest
+     *
+     * @returns DescribeAlertStrategyRelationAttributeResponse
+     *
+     * @param DescribeAlertStrategyRelationAttributeRequest $request
+     *
+     * @return DescribeAlertStrategyRelationAttributeResponse
+     */
+    public function describeAlertStrategyRelationAttribute($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeAlertStrategyRelationAttributeWithOptions($request, $runtime);
     }
 
     /**
@@ -6163,6 +6350,79 @@ class Cms extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeHybridMonitorTaskListWithOptions($request, $runtime);
+    }
+
+    /**
+     * Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.
+     *
+     * @param request - DescribeIntelligentGuardTaskInstanceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeIntelligentGuardTaskInstanceResponse
+     *
+     * @param DescribeIntelligentGuardTaskInstanceRequest $request
+     * @param RuntimeOptions                              $runtime
+     *
+     * @return DescribeIntelligentGuardTaskInstanceResponse
+     */
+    public function describeIntelligentGuardTaskInstanceWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->guardType) {
+            @$query['GuardType'] = $request->guardType;
+        }
+
+        if (null !== $request->instanceId) {
+            @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['PageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->taskId) {
+            @$query['TaskId'] = $request->taskId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeIntelligentGuardTaskInstance',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeIntelligentGuardTaskInstanceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.
+     *
+     * @param request - DescribeIntelligentGuardTaskInstanceRequest
+     *
+     * @returns DescribeIntelligentGuardTaskInstanceResponse
+     *
+     * @param DescribeIntelligentGuardTaskInstanceRequest $request
+     *
+     * @return DescribeIntelligentGuardTaskInstanceResponse
+     */
+    public function describeIntelligentGuardTaskInstance($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeIntelligentGuardTaskInstanceWithOptions($request, $runtime);
     }
 
     /**
@@ -8224,6 +8484,75 @@ class Cms extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->describeMonitoringConfigWithOptions($request, $runtime);
+    }
+
+    /**
+     * Lists alert policies.
+     *
+     * @param request - DescribeNotificationStrategyListRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeNotificationStrategyListResponse
+     *
+     * @param DescribeNotificationStrategyListRequest $request
+     * @param RuntimeOptions                          $runtime
+     *
+     * @return DescribeNotificationStrategyListResponse
+     */
+    public function describeNotificationStrategyListWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->name) {
+            @$query['Name'] = $request->name;
+        }
+
+        if (null !== $request->page) {
+            @$query['Page'] = $request->page;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->uuid) {
+            @$query['Uuid'] = $request->uuid;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeNotificationStrategyList',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeNotificationStrategyListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists alert policies.
+     *
+     * @param request - DescribeNotificationStrategyListRequest
+     *
+     * @returns DescribeNotificationStrategyListResponse
+     *
+     * @param DescribeNotificationStrategyListRequest $request
+     *
+     * @return DescribeNotificationStrategyListResponse
+     */
+    public function describeNotificationStrategyList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->describeNotificationStrategyListWithOptions($request, $runtime);
     }
 
     /**
@@ -10308,7 +10637,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 获取拨测使用的文件的上传URL.
+     * Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.
      *
      * @param request - GetSyntheticFileUploadURLRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10351,7 +10680,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 获取拨测使用的文件的上传URL.
+     * Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.
      *
      * @param request - GetSyntheticFileUploadURLRequest
      *
@@ -11367,6 +11696,67 @@ class Cms extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->openCmsServiceWithOptions($request, $runtime);
+    }
+
+    /**
+     * upsert 报警通知策略关联.
+     *
+     * @param request - PutAlertStrategyRelationRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns PutAlertStrategyRelationResponse
+     *
+     * @param PutAlertStrategyRelationRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return PutAlertStrategyRelationResponse
+     */
+    public function putAlertStrategyRelationWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->alertName) {
+            @$query['AlertName'] = $request->alertName;
+        }
+
+        if (null !== $request->strategyUuid) {
+            @$query['StrategyUuid'] = $request->strategyUuid;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'PutAlertStrategyRelation',
+            'version' => '2019-01-01',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return PutAlertStrategyRelationResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * upsert 报警通知策略关联.
+     *
+     * @param request - PutAlertStrategyRelationRequest
+     *
+     * @returns PutAlertStrategyRelationResponse
+     *
+     * @param PutAlertStrategyRelationRequest $request
+     *
+     * @return PutAlertStrategyRelationResponse
+     */
+    public function putAlertStrategyRelation($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->putAlertStrategyRelationWithOptions($request, $runtime);
     }
 
     /**
@@ -13035,7 +13425,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+     * Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.
      *
      * @param request - ReportSyntheticFileUploadedRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -13078,7 +13468,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+     * Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.
      *
      * @param request - ReportSyntheticFileUploadedRequest
      *
