@@ -5,6 +5,9 @@
 namespace AlibabaCloud\SDK\SfmMultiModalApp\V20250909;
 
 use AlibabaCloud\Dara\Models\RuntimeOptions;
+use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\CreateAudioAppRequest;
+use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\CreateAudioAppResponse;
+use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\CreateAudioAppShrinkRequest;
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\CreateCommandRequest;
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\CreateCommandResponse;
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\CreateCommandShrinkRequest;
@@ -68,6 +71,9 @@ use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\QuerySelectOptionsRequest
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\QuerySelectOptionsResponse;
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\QueryUserProfileRequest;
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\QueryUserProfileResponse;
+use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\UpdateAudioAppAndBindingRequest;
+use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\UpdateAudioAppAndBindingResponse;
+use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\UpdateAudioAppAndBindingShrinkRequest;
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\UpdateCommandRequest;
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\UpdateCommandResponse;
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\UpdateCommandShrinkRequest;
@@ -94,6 +100,7 @@ use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\UpdateMmAppTransitionResp
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\UpdateProfileRequest;
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\UpdateProfileResponse;
 use AlibabaCloud\SDK\SfmMultiModalApp\V20250909\Models\UpdateProfileShrinkRequest;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -104,6 +111,9 @@ class SfmMultiModalApp extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'SfmMultiModalApp';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = '';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('sfmmultimodalapp', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -131,6 +141,81 @@ class SfmMultiModalApp extends OpenApiClient
         }
 
         return Utils::getEndpointRules($productId, $regionId, $endpointRule, $network, $suffix);
+    }
+
+    /**
+     * 创建端到端应用.
+     *
+     * @param tmpReq - CreateAudioAppRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateAudioAppResponse
+     *
+     * @param CreateAudioAppRequest $tmpReq
+     * @param RuntimeOptions        $runtime
+     *
+     * @return CreateAudioAppResponse
+     */
+    public function createAudioAppWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateAudioAppShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->modelConfig) {
+            $request->modelConfigShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->modelConfig, 'ModelConfig', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->appName) {
+            @$query['AppName'] = $request->appName;
+        }
+
+        if (null !== $request->modelConfigShrink) {
+            @$query['ModelConfig'] = $request->modelConfigShrink;
+        }
+
+        if (null !== $request->prompt) {
+            @$query['Prompt'] = $request->prompt;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$query['WorkspaceId'] = $request->workspaceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'CreateAudioApp',
+            'version' => '2025-09-09',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateAudioAppResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 创建端到端应用.
+     *
+     * @param request - CreateAudioAppRequest
+     *
+     * @returns CreateAudioAppResponse
+     *
+     * @param CreateAudioAppRequest $request
+     *
+     * @return CreateAudioAppResponse
+     */
+    public function createAudioApp($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createAudioAppWithOptions($request, $runtime);
     }
 
     /**
@@ -930,6 +1015,10 @@ class SfmMultiModalApp extends OpenApiClient
 
         if (null !== $request->pageSize) {
             @$query['PageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$query['WorkspaceId'] = $request->workspaceId;
         }
 
         $req = new OpenApiRequest([
@@ -2145,6 +2234,85 @@ class SfmMultiModalApp extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->queryUserProfileWithOptions($request, $runtime);
+    }
+
+    /**
+     * 更新端到端应用和绑定信息.
+     *
+     * @param tmpReq - UpdateAudioAppAndBindingRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateAudioAppAndBindingResponse
+     *
+     * @param UpdateAudioAppAndBindingRequest $tmpReq
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return UpdateAudioAppAndBindingResponse
+     */
+    public function updateAudioAppAndBindingWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new UpdateAudioAppAndBindingShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->modelConfig) {
+            $request->modelConfigShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->modelConfig, 'ModelConfig', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->appId) {
+            @$query['AppId'] = $request->appId;
+        }
+
+        if (null !== $request->appName) {
+            @$query['AppName'] = $request->appName;
+        }
+
+        if (null !== $request->modelConfigShrink) {
+            @$query['ModelConfig'] = $request->modelConfigShrink;
+        }
+
+        if (null !== $request->prompt) {
+            @$query['Prompt'] = $request->prompt;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$query['WorkspaceId'] = $request->workspaceId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateAudioAppAndBinding',
+            'version' => '2025-09-09',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateAudioAppAndBindingResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 更新端到端应用和绑定信息.
+     *
+     * @param request - UpdateAudioAppAndBindingRequest
+     *
+     * @returns UpdateAudioAppAndBindingResponse
+     *
+     * @param UpdateAudioAppAndBindingRequest $request
+     *
+     * @return UpdateAudioAppAndBindingResponse
+     */
+    public function updateAudioAppAndBinding($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updateAudioAppAndBindingWithOptions($request, $runtime);
     }
 
     /**
