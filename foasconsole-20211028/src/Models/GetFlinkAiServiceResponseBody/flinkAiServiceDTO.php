@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class flinkAiServiceDTO extends Model
 {
     /**
+     * @var string
+     */
+    public $billingMode;
+
+    /**
      * @var bool
      */
     public $deletionProtection;
@@ -33,6 +38,7 @@ class flinkAiServiceDTO extends Model
      */
     public $resourceCreateTime;
     protected $_name = [
+        'billingMode' => 'BillingMode',
         'deletionProtection' => 'DeletionProtection',
         'flinkAiInstanceStatus' => 'FlinkAiInstanceStatus',
         'mainInstanceId' => 'MainInstanceId',
@@ -48,6 +54,10 @@ class flinkAiServiceDTO extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->billingMode) {
+            $res['BillingMode'] = $this->billingMode;
+        }
+
         if (null !== $this->deletionProtection) {
             $res['DeletionProtection'] = $this->deletionProtection;
         }
@@ -79,6 +89,10 @@ class flinkAiServiceDTO extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['BillingMode'])) {
+            $model->billingMode = $map['BillingMode'];
+        }
+
         if (isset($map['DeletionProtection'])) {
             $model->deletionProtection = $map['DeletionProtection'];
         }
