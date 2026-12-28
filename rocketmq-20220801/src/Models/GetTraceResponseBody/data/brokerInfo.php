@@ -25,6 +25,11 @@ class brokerInfo extends Model
     public $presetDelayTime;
 
     /**
+     * @var int
+     */
+    public $presetDelayTimestamp;
+
+    /**
      * @var string
      */
     public $recallResult;
@@ -32,6 +37,7 @@ class brokerInfo extends Model
         'delayStatus' => 'delayStatus',
         'operations' => 'operations',
         'presetDelayTime' => 'presetDelayTime',
+        'presetDelayTimestamp' => 'presetDelayTimestamp',
         'recallResult' => 'recallResult',
     ];
 
@@ -63,6 +69,10 @@ class brokerInfo extends Model
 
         if (null !== $this->presetDelayTime) {
             $res['presetDelayTime'] = $this->presetDelayTime;
+        }
+
+        if (null !== $this->presetDelayTimestamp) {
+            $res['presetDelayTimestamp'] = $this->presetDelayTimestamp;
         }
 
         if (null !== $this->recallResult) {
@@ -97,6 +107,10 @@ class brokerInfo extends Model
 
         if (isset($map['presetDelayTime'])) {
             $model->presetDelayTime = $map['presetDelayTime'];
+        }
+
+        if (isset($map['presetDelayTimestamp'])) {
+            $model->presetDelayTimestamp = $map['presetDelayTimestamp'];
         }
 
         if (isset($map['recallResult'])) {

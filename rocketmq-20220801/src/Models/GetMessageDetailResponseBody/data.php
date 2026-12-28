@@ -29,6 +29,11 @@ class data extends Model
     public $bornTime;
 
     /**
+     * @var int
+     */
+    public $bornTimestamp;
+
+    /**
      * @var string
      */
     public $instanceId;
@@ -84,6 +89,11 @@ class data extends Model
     public $storeTime;
 
     /**
+     * @var int
+     */
+    public $storeTimestamp;
+
+    /**
      * @var string[]
      */
     public $systemProperties;
@@ -102,6 +112,7 @@ class data extends Model
         'bodySize' => 'bodySize',
         'bornHost' => 'bornHost',
         'bornTime' => 'bornTime',
+        'bornTimestamp' => 'bornTimestamp',
         'instanceId' => 'instanceId',
         'liteTopicName' => 'liteTopicName',
         'messageGroup' => 'messageGroup',
@@ -113,6 +124,7 @@ class data extends Model
         'regionId' => 'regionId',
         'storeHost' => 'storeHost',
         'storeTime' => 'storeTime',
+        'storeTimestamp' => 'storeTimestamp',
         'systemProperties' => 'systemProperties',
         'topicName' => 'topicName',
         'userProperties' => 'userProperties',
@@ -149,6 +161,10 @@ class data extends Model
 
         if (null !== $this->bornTime) {
             $res['bornTime'] = $this->bornTime;
+        }
+
+        if (null !== $this->bornTimestamp) {
+            $res['bornTimestamp'] = $this->bornTimestamp;
         }
 
         if (null !== $this->instanceId) {
@@ -202,6 +218,10 @@ class data extends Model
             $res['storeTime'] = $this->storeTime;
         }
 
+        if (null !== $this->storeTimestamp) {
+            $res['storeTimestamp'] = $this->storeTimestamp;
+        }
+
         if (null !== $this->systemProperties) {
             if (\is_array($this->systemProperties)) {
                 $res['systemProperties'] = [];
@@ -249,6 +269,10 @@ class data extends Model
 
         if (isset($map['bornTime'])) {
             $model->bornTime = $map['bornTime'];
+        }
+
+        if (isset($map['bornTimestamp'])) {
+            $model->bornTimestamp = $map['bornTimestamp'];
         }
 
         if (isset($map['instanceId'])) {
@@ -300,6 +324,10 @@ class data extends Model
 
         if (isset($map['storeTime'])) {
             $model->storeTime = $map['storeTime'];
+        }
+
+        if (isset($map['storeTimestamp'])) {
+            $model->storeTimestamp = $map['storeTimestamp'];
         }
 
         if (isset($map['systemProperties'])) {

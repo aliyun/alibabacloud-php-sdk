@@ -17,6 +17,11 @@ class list_ extends Model
     public $createTime;
 
     /**
+     * @var int
+     */
+    public $createTimestamp;
+
+    /**
      * @var currentStage
      */
     public $currentStage;
@@ -57,11 +62,17 @@ class list_ extends Model
     public $updateTime;
 
     /**
+     * @var int
+     */
+    public $updateTimestamp;
+
+    /**
      * @var string
      */
     public $userId;
     protected $_name = [
         'createTime' => 'createTime',
+        'createTimestamp' => 'createTimestamp',
         'currentStage' => 'currentStage',
         'migrationId' => 'migrationId',
         'migrationName' => 'migrationName',
@@ -70,6 +81,7 @@ class list_ extends Model
         'migrationTarget' => 'migrationTarget',
         'migrationType' => 'migrationType',
         'updateTime' => 'updateTime',
+        'updateTimestamp' => 'updateTimestamp',
         'userId' => 'userId',
     ];
 
@@ -92,6 +104,10 @@ class list_ extends Model
         $res = [];
         if (null !== $this->createTime) {
             $res['createTime'] = $this->createTime;
+        }
+
+        if (null !== $this->createTimestamp) {
+            $res['createTimestamp'] = $this->createTimestamp;
         }
 
         if (null !== $this->currentStage) {
@@ -126,6 +142,10 @@ class list_ extends Model
             $res['updateTime'] = $this->updateTime;
         }
 
+        if (null !== $this->updateTimestamp) {
+            $res['updateTimestamp'] = $this->updateTimestamp;
+        }
+
         if (null !== $this->userId) {
             $res['userId'] = $this->userId;
         }
@@ -143,6 +163,10 @@ class list_ extends Model
         $model = new self();
         if (isset($map['createTime'])) {
             $model->createTime = $map['createTime'];
+        }
+
+        if (isset($map['createTimestamp'])) {
+            $model->createTimestamp = $map['createTimestamp'];
         }
 
         if (isset($map['currentStage'])) {
@@ -175,6 +199,10 @@ class list_ extends Model
 
         if (isset($map['updateTime'])) {
             $model->updateTime = $map['updateTime'];
+        }
+
+        if (isset($map['updateTimestamp'])) {
+            $model->updateTimestamp = $map['updateTimestamp'];
         }
 
         if (isset($map['userId'])) {

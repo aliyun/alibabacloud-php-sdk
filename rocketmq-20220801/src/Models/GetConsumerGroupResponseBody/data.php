@@ -25,6 +25,11 @@ class data extends Model
     public $createTime;
 
     /**
+     * @var int
+     */
+    public $createTimestamp;
+
+    /**
      * @var string
      */
     public $deliveryOrderType;
@@ -73,10 +78,16 @@ class data extends Model
      * @var string
      */
     public $updateTime;
+
+    /**
+     * @var int
+     */
+    public $updateTimestamp;
     protected $_name = [
         'consumeRetryPolicy' => 'consumeRetryPolicy',
         'consumerGroupId' => 'consumerGroupId',
         'createTime' => 'createTime',
+        'createTimestamp' => 'createTimestamp',
         'deliveryOrderType' => 'deliveryOrderType',
         'exclusive' => 'exclusive',
         'instanceId' => 'instanceId',
@@ -87,6 +98,7 @@ class data extends Model
         'status' => 'status',
         'topicName' => 'topicName',
         'updateTime' => 'updateTime',
+        'updateTimestamp' => 'updateTimestamp',
     ];
 
     public function validate()
@@ -110,6 +122,10 @@ class data extends Model
 
         if (null !== $this->createTime) {
             $res['createTime'] = $this->createTime;
+        }
+
+        if (null !== $this->createTimestamp) {
+            $res['createTimestamp'] = $this->createTimestamp;
         }
 
         if (null !== $this->deliveryOrderType) {
@@ -152,6 +168,10 @@ class data extends Model
             $res['updateTime'] = $this->updateTime;
         }
 
+        if (null !== $this->updateTimestamp) {
+            $res['updateTimestamp'] = $this->updateTimestamp;
+        }
+
         return $res;
     }
 
@@ -173,6 +193,10 @@ class data extends Model
 
         if (isset($map['createTime'])) {
             $model->createTime = $map['createTime'];
+        }
+
+        if (isset($map['createTimestamp'])) {
+            $model->createTimestamp = $map['createTimestamp'];
         }
 
         if (isset($map['deliveryOrderType'])) {
@@ -213,6 +237,10 @@ class data extends Model
 
         if (isset($map['updateTime'])) {
             $model->updateTime = $map['updateTime'];
+        }
+
+        if (isset($map['updateTimestamp'])) {
+            $model->updateTimestamp = $map['updateTimestamp'];
         }
 
         return $model;

@@ -21,9 +21,29 @@ class list_ extends Model
     public $createTime;
 
     /**
+     * @var int
+     */
+    public $createTimestamp;
+
+    /**
      * @var string
      */
     public $expireTime;
+
+    /**
+     * @var int
+     */
+    public $expireTimestamp;
+
+    /**
+     * @var int
+     */
+    public $gmtEndTimestamp;
+
+    /**
+     * @var int
+     */
+    public $gmtStartTimestamp;
 
     /**
      * @var int
@@ -61,6 +81,11 @@ class list_ extends Model
     public $releaseTime;
 
     /**
+     * @var int
+     */
+    public $releaseTimestamp;
+
+    /**
      * @var string
      */
     public $remark;
@@ -84,6 +109,11 @@ class list_ extends Model
      * @var string
      */
     public $startTime;
+
+    /**
+     * @var int
+     */
+    public $startTimestamp;
 
     /**
      * @var string
@@ -111,13 +141,22 @@ class list_ extends Model
     public $updateTime;
 
     /**
+     * @var int
+     */
+    public $updateTimestamp;
+
+    /**
      * @var string
      */
     public $userId;
     protected $_name = [
         'commodityCode' => 'commodityCode',
         'createTime' => 'createTime',
+        'createTimestamp' => 'createTimestamp',
         'expireTime' => 'expireTime',
+        'expireTimestamp' => 'expireTimestamp',
+        'gmtEndTimestamp' => 'gmtEndTimestamp',
+        'gmtStartTimestamp' => 'gmtStartTimestamp',
         'groupCount' => 'groupCount',
         'instanceId' => 'instanceId',
         'instanceName' => 'instanceName',
@@ -125,16 +164,19 @@ class list_ extends Model
         'productInfo' => 'productInfo',
         'regionId' => 'regionId',
         'releaseTime' => 'releaseTime',
+        'releaseTimestamp' => 'releaseTimestamp',
         'remark' => 'remark',
         'resourceGroupId' => 'resourceGroupId',
         'seriesCode' => 'seriesCode',
         'serviceCode' => 'serviceCode',
         'startTime' => 'startTime',
+        'startTimestamp' => 'startTimestamp',
         'status' => 'status',
         'subSeriesCode' => 'subSeriesCode',
         'tags' => 'tags',
         'topicCount' => 'topicCount',
         'updateTime' => 'updateTime',
+        'updateTimestamp' => 'updateTimestamp',
         'userId' => 'userId',
     ];
 
@@ -160,8 +202,24 @@ class list_ extends Model
             $res['createTime'] = $this->createTime;
         }
 
+        if (null !== $this->createTimestamp) {
+            $res['createTimestamp'] = $this->createTimestamp;
+        }
+
         if (null !== $this->expireTime) {
             $res['expireTime'] = $this->expireTime;
+        }
+
+        if (null !== $this->expireTimestamp) {
+            $res['expireTimestamp'] = $this->expireTimestamp;
+        }
+
+        if (null !== $this->gmtEndTimestamp) {
+            $res['gmtEndTimestamp'] = $this->gmtEndTimestamp;
+        }
+
+        if (null !== $this->gmtStartTimestamp) {
+            $res['gmtStartTimestamp'] = $this->gmtStartTimestamp;
         }
 
         if (null !== $this->groupCount) {
@@ -192,6 +250,10 @@ class list_ extends Model
             $res['releaseTime'] = $this->releaseTime;
         }
 
+        if (null !== $this->releaseTimestamp) {
+            $res['releaseTimestamp'] = $this->releaseTimestamp;
+        }
+
         if (null !== $this->remark) {
             $res['remark'] = $this->remark;
         }
@@ -210,6 +272,10 @@ class list_ extends Model
 
         if (null !== $this->startTime) {
             $res['startTime'] = $this->startTime;
+        }
+
+        if (null !== $this->startTimestamp) {
+            $res['startTimestamp'] = $this->startTimestamp;
         }
 
         if (null !== $this->status) {
@@ -239,6 +305,10 @@ class list_ extends Model
             $res['updateTime'] = $this->updateTime;
         }
 
+        if (null !== $this->updateTimestamp) {
+            $res['updateTimestamp'] = $this->updateTimestamp;
+        }
+
         if (null !== $this->userId) {
             $res['userId'] = $this->userId;
         }
@@ -262,8 +332,24 @@ class list_ extends Model
             $model->createTime = $map['createTime'];
         }
 
+        if (isset($map['createTimestamp'])) {
+            $model->createTimestamp = $map['createTimestamp'];
+        }
+
         if (isset($map['expireTime'])) {
             $model->expireTime = $map['expireTime'];
+        }
+
+        if (isset($map['expireTimestamp'])) {
+            $model->expireTimestamp = $map['expireTimestamp'];
+        }
+
+        if (isset($map['gmtEndTimestamp'])) {
+            $model->gmtEndTimestamp = $map['gmtEndTimestamp'];
+        }
+
+        if (isset($map['gmtStartTimestamp'])) {
+            $model->gmtStartTimestamp = $map['gmtStartTimestamp'];
         }
 
         if (isset($map['groupCount'])) {
@@ -294,6 +380,10 @@ class list_ extends Model
             $model->releaseTime = $map['releaseTime'];
         }
 
+        if (isset($map['releaseTimestamp'])) {
+            $model->releaseTimestamp = $map['releaseTimestamp'];
+        }
+
         if (isset($map['remark'])) {
             $model->remark = $map['remark'];
         }
@@ -312,6 +402,10 @@ class list_ extends Model
 
         if (isset($map['startTime'])) {
             $model->startTime = $map['startTime'];
+        }
+
+        if (isset($map['startTimestamp'])) {
+            $model->startTimestamp = $map['startTimestamp'];
         }
 
         if (isset($map['status'])) {
@@ -339,6 +433,10 @@ class list_ extends Model
 
         if (isset($map['updateTime'])) {
             $model->updateTime = $map['updateTime'];
+        }
+
+        if (isset($map['updateTimestamp'])) {
+            $model->updateTimestamp = $map['updateTimestamp'];
         }
 
         if (isset($map['userId'])) {

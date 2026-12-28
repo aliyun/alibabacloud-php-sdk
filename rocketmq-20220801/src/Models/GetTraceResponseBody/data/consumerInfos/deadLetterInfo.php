@@ -19,12 +19,18 @@ class deadLetterInfo extends Model
     public $toDlqTime;
 
     /**
+     * @var int
+     */
+    public $toDlqTimestamp;
+
+    /**
      * @var string
      */
     public $topicName;
     protected $_name = [
         'messageId' => 'messageId',
         'toDlqTime' => 'toDlqTime',
+        'toDlqTimestamp' => 'toDlqTimestamp',
         'topicName' => 'topicName',
     ];
 
@@ -42,6 +48,10 @@ class deadLetterInfo extends Model
 
         if (null !== $this->toDlqTime) {
             $res['toDlqTime'] = $this->toDlqTime;
+        }
+
+        if (null !== $this->toDlqTimestamp) {
+            $res['toDlqTimestamp'] = $this->toDlqTimestamp;
         }
 
         if (null !== $this->topicName) {
@@ -65,6 +75,10 @@ class deadLetterInfo extends Model
 
         if (isset($map['toDlqTime'])) {
             $model->toDlqTime = $map['toDlqTime'];
+        }
+
+        if (isset($map['toDlqTimestamp'])) {
+            $model->toDlqTimestamp = $map['toDlqTimestamp'];
         }
 
         if (isset($map['topicName'])) {

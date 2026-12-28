@@ -14,11 +14,17 @@ class operations extends Model
     public $operateTime;
 
     /**
+     * @var int
+     */
+    public $operateTimestamp;
+
+    /**
      * @var string
      */
     public $operateType;
     protected $_name = [
         'operateTime' => 'operateTime',
+        'operateTimestamp' => 'operateTimestamp',
         'operateType' => 'operateType',
     ];
 
@@ -32,6 +38,10 @@ class operations extends Model
         $res = [];
         if (null !== $this->operateTime) {
             $res['operateTime'] = $this->operateTime;
+        }
+
+        if (null !== $this->operateTimestamp) {
+            $res['operateTimestamp'] = $this->operateTimestamp;
         }
 
         if (null !== $this->operateType) {
@@ -51,6 +61,10 @@ class operations extends Model
         $model = new self();
         if (isset($map['operateTime'])) {
             $model->operateTime = $map['operateTime'];
+        }
+
+        if (isset($map['operateTimestamp'])) {
+            $model->operateTimestamp = $map['operateTimestamp'];
         }
 
         if (isset($map['operateType'])) {

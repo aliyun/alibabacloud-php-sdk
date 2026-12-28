@@ -15,6 +15,11 @@ class data extends Model
     public $createTime;
 
     /**
+     * @var int
+     */
+    public $createTimestamp;
+
+    /**
      * @var string
      */
     public $regionId;
@@ -43,14 +48,21 @@ class data extends Model
      * @var string
      */
     public $updateTime;
+
+    /**
+     * @var int
+     */
+    public $updateTimestamp;
     protected $_name = [
         'createTime' => 'createTime',
+        'createTimestamp' => 'createTimestamp',
         'regionId' => 'regionId',
         'regionName' => 'regionName',
         'supportRocketmqV4' => 'supportRocketmqV4',
         'supportRocketmqV5' => 'supportRocketmqV5',
         'tags' => 'tags',
         'updateTime' => 'updateTime',
+        'updateTimestamp' => 'updateTimestamp',
     ];
 
     public function validate()
@@ -66,6 +78,10 @@ class data extends Model
         $res = [];
         if (null !== $this->createTime) {
             $res['createTime'] = $this->createTime;
+        }
+
+        if (null !== $this->createTimestamp) {
+            $res['createTimestamp'] = $this->createTimestamp;
         }
 
         if (null !== $this->regionId) {
@@ -99,6 +115,10 @@ class data extends Model
             $res['updateTime'] = $this->updateTime;
         }
 
+        if (null !== $this->updateTimestamp) {
+            $res['updateTimestamp'] = $this->updateTimestamp;
+        }
+
         return $res;
     }
 
@@ -112,6 +132,10 @@ class data extends Model
         $model = new self();
         if (isset($map['createTime'])) {
             $model->createTime = $map['createTime'];
+        }
+
+        if (isset($map['createTimestamp'])) {
+            $model->createTimestamp = $map['createTimestamp'];
         }
 
         if (isset($map['regionId'])) {
@@ -143,6 +167,10 @@ class data extends Model
 
         if (isset($map['updateTime'])) {
             $model->updateTime = $map['updateTime'];
+        }
+
+        if (isset($map['updateTimestamp'])) {
+            $model->updateTimestamp = $map['updateTimestamp'];
         }
 
         return $model;

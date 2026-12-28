@@ -14,6 +14,11 @@ class list_ extends Model
     public $bornTime;
 
     /**
+     * @var int
+     */
+    public $bornTimestamp;
+
+    /**
      * @var string
      */
     public $instanceId;
@@ -44,6 +49,7 @@ class list_ extends Model
     public $topicName;
     protected $_name = [
         'bornTime' => 'bornTime',
+        'bornTimestamp' => 'bornTimestamp',
         'instanceId' => 'instanceId',
         'messageId' => 'messageId',
         'messageKeys' => 'messageKeys',
@@ -65,6 +71,10 @@ class list_ extends Model
         $res = [];
         if (null !== $this->bornTime) {
             $res['bornTime'] = $this->bornTime;
+        }
+
+        if (null !== $this->bornTimestamp) {
+            $res['bornTimestamp'] = $this->bornTimestamp;
         }
 
         if (null !== $this->instanceId) {
@@ -111,6 +121,10 @@ class list_ extends Model
         $model = new self();
         if (isset($map['bornTime'])) {
             $model->bornTime = $map['bornTime'];
+        }
+
+        if (isset($map['bornTimestamp'])) {
+            $model->bornTimestamp = $map['bornTimestamp'];
         }
 
         if (isset($map['instanceId'])) {

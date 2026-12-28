@@ -29,6 +29,11 @@ class list_ extends Model
     public $bornTime;
 
     /**
+     * @var int
+     */
+    public $bornTimestamp;
+
+    /**
      * @var string
      */
     public $instanceId;
@@ -79,6 +84,11 @@ class list_ extends Model
     public $storeTime;
 
     /**
+     * @var int
+     */
+    public $storeTimestamp;
+
+    /**
      * @var string
      */
     public $topicName;
@@ -92,6 +102,7 @@ class list_ extends Model
         'bodySize' => 'bodySize',
         'bornHost' => 'bornHost',
         'bornTime' => 'bornTime',
+        'bornTimestamp' => 'bornTimestamp',
         'instanceId' => 'instanceId',
         'liteTopicName' => 'liteTopicName',
         'messageGroup' => 'messageGroup',
@@ -102,6 +113,7 @@ class list_ extends Model
         'regionId' => 'regionId',
         'storeHost' => 'storeHost',
         'storeTime' => 'storeTime',
+        'storeTimestamp' => 'storeTimestamp',
         'topicName' => 'topicName',
         'userProperties' => 'userProperties',
     ];
@@ -134,6 +146,10 @@ class list_ extends Model
 
         if (null !== $this->bornTime) {
             $res['bornTime'] = $this->bornTime;
+        }
+
+        if (null !== $this->bornTimestamp) {
+            $res['bornTimestamp'] = $this->bornTimestamp;
         }
 
         if (null !== $this->instanceId) {
@@ -183,6 +199,10 @@ class list_ extends Model
             $res['storeTime'] = $this->storeTime;
         }
 
+        if (null !== $this->storeTimestamp) {
+            $res['storeTimestamp'] = $this->storeTimestamp;
+        }
+
         if (null !== $this->topicName) {
             $res['topicName'] = $this->topicName;
         }
@@ -221,6 +241,10 @@ class list_ extends Model
 
         if (isset($map['bornTime'])) {
             $model->bornTime = $map['bornTime'];
+        }
+
+        if (isset($map['bornTimestamp'])) {
+            $model->bornTimestamp = $map['bornTimestamp'];
         }
 
         if (isset($map['instanceId'])) {
@@ -268,6 +292,10 @@ class list_ extends Model
 
         if (isset($map['storeTime'])) {
             $model->storeTime = $map['storeTime'];
+        }
+
+        if (isset($map['storeTimestamp'])) {
+            $model->storeTimestamp = $map['storeTimestamp'];
         }
 
         if (isset($map['topicName'])) {

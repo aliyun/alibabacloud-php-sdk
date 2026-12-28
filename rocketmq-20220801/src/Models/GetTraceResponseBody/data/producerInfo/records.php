@@ -14,6 +14,11 @@ class records extends Model
     public $arriveTime;
 
     /**
+     * @var int
+     */
+    public $arriveTimestamp;
+
+    /**
      * @var string
      */
     public $clientHost;
@@ -49,9 +54,19 @@ class records extends Model
     public $produceTime;
 
     /**
+     * @var int
+     */
+    public $produceTimestamp;
+
+    /**
      * @var string
      */
     public $recallTime;
+
+    /**
+     * @var int
+     */
+    public $recallTimestamp;
 
     /**
      * @var string
@@ -59,6 +74,7 @@ class records extends Model
     public $userName;
     protected $_name = [
         'arriveTime' => 'arriveTime',
+        'arriveTimestamp' => 'arriveTimestamp',
         'clientHost' => 'clientHost',
         'dlqOriginMessageId' => 'dlqOriginMessageId',
         'dlqOriginTopic' => 'dlqOriginTopic',
@@ -66,7 +82,9 @@ class records extends Model
         'produceDuration' => 'produceDuration',
         'produceStatus' => 'produceStatus',
         'produceTime' => 'produceTime',
+        'produceTimestamp' => 'produceTimestamp',
         'recallTime' => 'recallTime',
+        'recallTimestamp' => 'recallTimestamp',
         'userName' => 'userName',
     ];
 
@@ -80,6 +98,10 @@ class records extends Model
         $res = [];
         if (null !== $this->arriveTime) {
             $res['arriveTime'] = $this->arriveTime;
+        }
+
+        if (null !== $this->arriveTimestamp) {
+            $res['arriveTimestamp'] = $this->arriveTimestamp;
         }
 
         if (null !== $this->clientHost) {
@@ -110,8 +132,16 @@ class records extends Model
             $res['produceTime'] = $this->produceTime;
         }
 
+        if (null !== $this->produceTimestamp) {
+            $res['produceTimestamp'] = $this->produceTimestamp;
+        }
+
         if (null !== $this->recallTime) {
             $res['recallTime'] = $this->recallTime;
+        }
+
+        if (null !== $this->recallTimestamp) {
+            $res['recallTimestamp'] = $this->recallTimestamp;
         }
 
         if (null !== $this->userName) {
@@ -131,6 +161,10 @@ class records extends Model
         $model = new self();
         if (isset($map['arriveTime'])) {
             $model->arriveTime = $map['arriveTime'];
+        }
+
+        if (isset($map['arriveTimestamp'])) {
+            $model->arriveTimestamp = $map['arriveTimestamp'];
         }
 
         if (isset($map['clientHost'])) {
@@ -161,8 +195,16 @@ class records extends Model
             $model->produceTime = $map['produceTime'];
         }
 
+        if (isset($map['produceTimestamp'])) {
+            $model->produceTimestamp = $map['produceTimestamp'];
+        }
+
         if (isset($map['recallTime'])) {
             $model->recallTime = $map['recallTime'];
+        }
+
+        if (isset($map['recallTimestamp'])) {
+            $model->recallTimestamp = $map['recallTimestamp'];
         }
 
         if (isset($map['userName'])) {

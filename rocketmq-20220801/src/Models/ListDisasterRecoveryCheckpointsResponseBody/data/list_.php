@@ -18,6 +18,11 @@ class list_ extends Model
     /**
      * @var int
      */
+    public $createTimestamp;
+
+    /**
+     * @var int
+     */
     public $itemId;
 
     /**
@@ -39,13 +44,20 @@ class list_ extends Model
      * @var targetProgress
      */
     public $targetProgress;
+
+    /**
+     * @var int
+     */
+    public $updateTimestamp;
     protected $_name = [
         'checkpointId' => 'checkpointId',
+        'createTimestamp' => 'createTimestamp',
         'itemId' => 'itemId',
         'lastSyncTime' => 'lastSyncTime',
         'planId' => 'planId',
         'sourceProgress' => 'sourceProgress',
         'targetProgress' => 'targetProgress',
+        'updateTimestamp' => 'updateTimestamp',
     ];
 
     public function validate()
@@ -64,6 +76,10 @@ class list_ extends Model
         $res = [];
         if (null !== $this->checkpointId) {
             $res['checkpointId'] = $this->checkpointId;
+        }
+
+        if (null !== $this->createTimestamp) {
+            $res['createTimestamp'] = $this->createTimestamp;
         }
 
         if (null !== $this->itemId) {
@@ -86,6 +102,10 @@ class list_ extends Model
             $res['targetProgress'] = null !== $this->targetProgress ? $this->targetProgress->toArray($noStream) : $this->targetProgress;
         }
 
+        if (null !== $this->updateTimestamp) {
+            $res['updateTimestamp'] = $this->updateTimestamp;
+        }
+
         return $res;
     }
 
@@ -99,6 +119,10 @@ class list_ extends Model
         $model = new self();
         if (isset($map['checkpointId'])) {
             $model->checkpointId = $map['checkpointId'];
+        }
+
+        if (isset($map['createTimestamp'])) {
+            $model->createTimestamp = $map['createTimestamp'];
         }
 
         if (isset($map['itemId'])) {
@@ -119,6 +143,10 @@ class list_ extends Model
 
         if (isset($map['targetProgress'])) {
             $model->targetProgress = targetProgress::fromMap($map['targetProgress']);
+        }
+
+        if (isset($map['updateTimestamp'])) {
+            $model->updateTimestamp = $map['updateTimestamp'];
         }
 
         return $model;

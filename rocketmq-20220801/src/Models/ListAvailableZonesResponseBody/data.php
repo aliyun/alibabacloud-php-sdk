@@ -14,9 +14,19 @@ class data extends Model
     public $createTime;
 
     /**
+     * @var int
+     */
+    public $createTimestamp;
+
+    /**
      * @var string
      */
     public $updateTime;
+
+    /**
+     * @var int
+     */
+    public $updateTimestamp;
 
     /**
      * @var string
@@ -29,7 +39,9 @@ class data extends Model
     public $zoneName;
     protected $_name = [
         'createTime' => 'createTime',
+        'createTimestamp' => 'createTimestamp',
         'updateTime' => 'updateTime',
+        'updateTimestamp' => 'updateTimestamp',
         'zoneId' => 'zoneId',
         'zoneName' => 'zoneName',
     ];
@@ -46,8 +58,16 @@ class data extends Model
             $res['createTime'] = $this->createTime;
         }
 
+        if (null !== $this->createTimestamp) {
+            $res['createTimestamp'] = $this->createTimestamp;
+        }
+
         if (null !== $this->updateTime) {
             $res['updateTime'] = $this->updateTime;
+        }
+
+        if (null !== $this->updateTimestamp) {
+            $res['updateTimestamp'] = $this->updateTimestamp;
         }
 
         if (null !== $this->zoneId) {
@@ -73,8 +93,16 @@ class data extends Model
             $model->createTime = $map['createTime'];
         }
 
+        if (isset($map['createTimestamp'])) {
+            $model->createTimestamp = $map['createTimestamp'];
+        }
+
         if (isset($map['updateTime'])) {
             $model->updateTime = $map['updateTime'];
+        }
+
+        if (isset($map['updateTimestamp'])) {
+            $model->updateTimestamp = $map['updateTimestamp'];
         }
 
         if (isset($map['zoneId'])) {

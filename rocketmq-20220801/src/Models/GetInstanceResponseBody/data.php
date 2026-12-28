@@ -52,14 +52,34 @@ class data extends Model
     public $createTime;
 
     /**
+     * @var int
+     */
+    public $createTimestamp;
+
+    /**
      * @var string
      */
     public $expireTime;
 
     /**
+     * @var int
+     */
+    public $expireTimestamp;
+
+    /**
      * @var extConfig
      */
     public $extConfig;
+
+    /**
+     * @var int
+     */
+    public $gmtEndTimestamp;
+
+    /**
+     * @var int
+     */
+    public $gmtStartTimestamp;
 
     /**
      * @var int
@@ -107,6 +127,11 @@ class data extends Model
     public $releaseTime;
 
     /**
+     * @var int
+     */
+    public $releaseTimestamp;
+
+    /**
      * @var string
      */
     public $remark;
@@ -137,6 +162,11 @@ class data extends Model
     public $startTime;
 
     /**
+     * @var int
+     */
+    public $startTimestamp;
+
+    /**
      * @var string
      */
     public $status;
@@ -162,6 +192,11 @@ class data extends Model
     public $updateTime;
 
     /**
+     * @var int
+     */
+    public $updateTimestamp;
+
+    /**
      * @var string
      */
     public $userId;
@@ -173,8 +208,12 @@ class data extends Model
         'bid' => 'bid',
         'commodityCode' => 'commodityCode',
         'createTime' => 'createTime',
+        'createTimestamp' => 'createTimestamp',
         'expireTime' => 'expireTime',
+        'expireTimestamp' => 'expireTimestamp',
         'extConfig' => 'extConfig',
+        'gmtEndTimestamp' => 'gmtEndTimestamp',
+        'gmtStartTimestamp' => 'gmtStartTimestamp',
         'groupCount' => 'groupCount',
         'instanceId' => 'instanceId',
         'instanceName' => 'instanceName',
@@ -184,17 +223,20 @@ class data extends Model
         'productInfo' => 'productInfo',
         'regionId' => 'regionId',
         'releaseTime' => 'releaseTime',
+        'releaseTimestamp' => 'releaseTimestamp',
         'remark' => 'remark',
         'resourceGroupId' => 'resourceGroupId',
         'seriesCode' => 'seriesCode',
         'serviceCode' => 'serviceCode',
         'software' => 'software',
         'startTime' => 'startTime',
+        'startTimestamp' => 'startTimestamp',
         'status' => 'status',
         'subSeriesCode' => 'subSeriesCode',
         'tags' => 'tags',
         'topicCount' => 'topicCount',
         'updateTime' => 'updateTime',
+        'updateTimestamp' => 'updateTimestamp',
         'userId' => 'userId',
     ];
 
@@ -258,12 +300,28 @@ class data extends Model
             $res['createTime'] = $this->createTime;
         }
 
+        if (null !== $this->createTimestamp) {
+            $res['createTimestamp'] = $this->createTimestamp;
+        }
+
         if (null !== $this->expireTime) {
             $res['expireTime'] = $this->expireTime;
         }
 
+        if (null !== $this->expireTimestamp) {
+            $res['expireTimestamp'] = $this->expireTimestamp;
+        }
+
         if (null !== $this->extConfig) {
             $res['extConfig'] = null !== $this->extConfig ? $this->extConfig->toArray($noStream) : $this->extConfig;
+        }
+
+        if (null !== $this->gmtEndTimestamp) {
+            $res['gmtEndTimestamp'] = $this->gmtEndTimestamp;
+        }
+
+        if (null !== $this->gmtStartTimestamp) {
+            $res['gmtStartTimestamp'] = $this->gmtStartTimestamp;
         }
 
         if (null !== $this->groupCount) {
@@ -309,6 +367,10 @@ class data extends Model
             $res['releaseTime'] = $this->releaseTime;
         }
 
+        if (null !== $this->releaseTimestamp) {
+            $res['releaseTimestamp'] = $this->releaseTimestamp;
+        }
+
         if (null !== $this->remark) {
             $res['remark'] = $this->remark;
         }
@@ -331,6 +393,10 @@ class data extends Model
 
         if (null !== $this->startTime) {
             $res['startTime'] = $this->startTime;
+        }
+
+        if (null !== $this->startTimestamp) {
+            $res['startTimestamp'] = $this->startTimestamp;
         }
 
         if (null !== $this->status) {
@@ -358,6 +424,10 @@ class data extends Model
 
         if (null !== $this->updateTime) {
             $res['updateTime'] = $this->updateTime;
+        }
+
+        if (null !== $this->updateTimestamp) {
+            $res['updateTimestamp'] = $this->updateTimestamp;
         }
 
         if (null !== $this->userId) {
@@ -403,12 +473,28 @@ class data extends Model
             $model->createTime = $map['createTime'];
         }
 
+        if (isset($map['createTimestamp'])) {
+            $model->createTimestamp = $map['createTimestamp'];
+        }
+
         if (isset($map['expireTime'])) {
             $model->expireTime = $map['expireTime'];
         }
 
+        if (isset($map['expireTimestamp'])) {
+            $model->expireTimestamp = $map['expireTimestamp'];
+        }
+
         if (isset($map['extConfig'])) {
             $model->extConfig = extConfig::fromMap($map['extConfig']);
+        }
+
+        if (isset($map['gmtEndTimestamp'])) {
+            $model->gmtEndTimestamp = $map['gmtEndTimestamp'];
+        }
+
+        if (isset($map['gmtStartTimestamp'])) {
+            $model->gmtStartTimestamp = $map['gmtStartTimestamp'];
         }
 
         if (isset($map['groupCount'])) {
@@ -454,6 +540,10 @@ class data extends Model
             $model->releaseTime = $map['releaseTime'];
         }
 
+        if (isset($map['releaseTimestamp'])) {
+            $model->releaseTimestamp = $map['releaseTimestamp'];
+        }
+
         if (isset($map['remark'])) {
             $model->remark = $map['remark'];
         }
@@ -476,6 +566,10 @@ class data extends Model
 
         if (isset($map['startTime'])) {
             $model->startTime = $map['startTime'];
+        }
+
+        if (isset($map['startTimestamp'])) {
+            $model->startTimestamp = $map['startTimestamp'];
         }
 
         if (isset($map['status'])) {
@@ -503,6 +597,10 @@ class data extends Model
 
         if (isset($map['updateTime'])) {
             $model->updateTime = $map['updateTime'];
+        }
+
+        if (isset($map['updateTimestamp'])) {
+            $model->updateTimestamp = $map['updateTimestamp'];
         }
 
         if (isset($map['userId'])) {

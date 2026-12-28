@@ -23,6 +23,11 @@ class list_ extends Model
     /**
      * @var int
      */
+    public $createTimestamp;
+
+    /**
+     * @var int
+     */
     public $migrationId;
 
     /**
@@ -64,9 +69,15 @@ class list_ extends Model
      * @var string
      */
     public $updateTime;
+
+    /**
+     * @var int
+     */
+    public $updateTimestamp;
     protected $_name = [
         'businessStatus' => 'businessStatus',
         'createTime' => 'createTime',
+        'createTimestamp' => 'createTimestamp',
         'migrationId' => 'migrationId',
         'operationId' => 'operationId',
         'operationKey' => 'operationKey',
@@ -76,6 +87,7 @@ class list_ extends Model
         'operationType' => 'operationType',
         'stageType' => 'stageType',
         'updateTime' => 'updateTime',
+        'updateTimestamp' => 'updateTimestamp',
     ];
 
     public function validate()
@@ -98,6 +110,10 @@ class list_ extends Model
 
         if (null !== $this->createTime) {
             $res['createTime'] = $this->createTime;
+        }
+
+        if (null !== $this->createTimestamp) {
+            $res['createTimestamp'] = $this->createTimestamp;
         }
 
         if (null !== $this->migrationId) {
@@ -136,6 +152,10 @@ class list_ extends Model
             $res['updateTime'] = $this->updateTime;
         }
 
+        if (null !== $this->updateTimestamp) {
+            $res['updateTimestamp'] = $this->updateTimestamp;
+        }
+
         return $res;
     }
 
@@ -153,6 +173,10 @@ class list_ extends Model
 
         if (isset($map['createTime'])) {
             $model->createTime = $map['createTime'];
+        }
+
+        if (isset($map['createTimestamp'])) {
+            $model->createTimestamp = $map['createTimestamp'];
         }
 
         if (isset($map['migrationId'])) {
@@ -189,6 +213,10 @@ class list_ extends Model
 
         if (isset($map['updateTime'])) {
             $model->updateTime = $map['updateTime'];
+        }
+
+        if (isset($map['updateTimestamp'])) {
+            $model->updateTimestamp = $map['updateTimestamp'];
         }
 
         return $model;
