@@ -71,14 +71,20 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\CreateEntityStoreRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateEntityStoreResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateEscalationPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateEscalationPolicyResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateEvaluationTaskRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateEvaluationTaskResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateIntegrationPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateIntegrationPolicyResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateLicenseKeyRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateLicenseKeyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateMaintainWindowRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateMaintainWindowResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateManagedCollectorRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateManagedCollectorResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateMemoryStoreRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateMemoryStoreResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateMissionRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateMissionResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateNotifyPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateNotifyPolicyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateNotifyStrategyRequest;
@@ -171,8 +177,12 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEntityStoreRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEntityStoreResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEscalationPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEscalationPolicyResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEvaluationTaskRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteEvaluationTaskResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteIntegrationPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteIntegrationPolicyResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteLicenseKeyRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteLicenseKeyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteMaintainWindowRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteMaintainWindowResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteManagedCollectorRequest;
@@ -237,8 +247,14 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeMetricMetaListResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeMetricMetaListShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeNotificationTargetsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeNotificationTargetsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeProductMetaRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeProductMetaResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeRegionsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeRegionsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeSecurityGroupForIntranetSyntheticRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeSecurityGroupForIntranetSyntheticResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeVpcForIntranetSyntheticRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeVpcForIntranetSyntheticResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeVswitchForIntranetSyntheticRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DescribeVswitchForIntranetSyntheticResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DisableAlertEventIntegrationPolicyRequest;
@@ -294,6 +310,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonAlertTemplatesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonAlertTemplatesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonCodeTemplateRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonCodeTemplateResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonMetricsRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonMetricsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonReleaseRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonReleaseResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetAddonRequest;
@@ -346,12 +364,16 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\GetEntityStoreRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetEntityStoreResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetEscalationPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetEscalationPolicyResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetEvaluationTaskRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetEvaluationTaskResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetIncidentRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetIncidentResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetIntegrationPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetIntegrationPolicyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetIntegrationVersionForCSRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetIntegrationVersionForCSResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetLicenseKeyRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\GetLicenseKeyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetMaintainWindowRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetMaintainWindowResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetManagedCollectorRequest;
@@ -414,6 +436,10 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\GetUmodelRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetUmodelResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetWorkspaceRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\GetWorkspaceResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ImportAlertRulesRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ImportAlertRulesResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\InitCmsAlertResourcesRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\InitCmsAlertResourcesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\InitializeSyntheticsResourcesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\InitializeSyntheticsResourcesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAddonReleasesRequest;
@@ -453,6 +479,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertWebhooksResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertWebhooksShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListArtifactsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListArtifactsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListAvailableRegionsForSyntheticsRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListAvailableRegionsForSyntheticsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListBizTracesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListBizTracesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListContactGroupsRequest;
@@ -478,8 +506,15 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListDigitalEmployeeSkillsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListDigitalEmployeeSkillsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListDigitalEmployeeSkillVersionsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListDigitalEmployeeSkillVersionsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListDigitalEmployeesRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListDigitalEmployeesResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListDigitalEmployeesShrinkRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListEndpointConnectorsRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListEndpointConnectorsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListEscalationPoliciesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListEscalationPoliciesResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListEvaluationTasksRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListEvaluationTasksResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListEventLabelCacheKeysRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListEventLabelCacheKeysResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListEventLabelCacheValuesRequest;
@@ -501,6 +536,9 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPoliciesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPoliciesShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyAddonsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyAddonsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyCollectorJobTargetsRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyCollectorJobTargetsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyCollectorJobTargetsShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyCollectorsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyCollectorsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyCustomScrapeJobRulesRequest;
@@ -516,6 +554,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyServiceMonitorsRe
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyServiceMonitorsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyStorageRequirementsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListIntegrationPolicyStorageRequirementsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListLicenseKeysRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListLicenseKeysResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListMaintainWindowsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListMaintainWindowsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListManagedCollectorRuntimeVersionsRequest;
@@ -528,6 +568,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListMissionsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListMissionsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListNotifyPoliciesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListNotifyPoliciesResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListNotifyStrategiesRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListNotifyStrategiesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListOncallContactsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListOncallContactsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListOncallSchedulesRequest;
@@ -559,6 +601,9 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListServicesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListServicesShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListServiceTaskRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListServiceTaskResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListSiteMonitorsRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListSiteMonitorsResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListSiteMonitorsShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListSubscriptionAndNotifyStrategiesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListSubscriptionAndNotifyStrategiesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListSubscriptionsRequest;
@@ -570,6 +615,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListTagResourcesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListTagResourcesShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListTagValuesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListTagValuesResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListTasksRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListTasksResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListThreadsRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListThreadsResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListThreadsShrinkRequest;
@@ -630,6 +677,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\SyncNotifyTargetFromV1Request;
 use AlibabaCloud\SDK\Cms\V20240330\Models\SyncNotifyTargetFromV1Response;
 use AlibabaCloud\SDK\Cms\V20240330\Models\TagResourcesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\TagResourcesResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UnapplyAlertRuleTemplateRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UnapplyAlertRuleTemplateResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UntagResourcesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UntagResourcesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UntagResourcesShrinkRequest;
@@ -651,6 +700,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRobotRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRobotResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRuleRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRuleResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRuleTemplateArmsSyncRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRuleTemplateArmsSyncResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertWebhookRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertWebhookResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateBizTraceRequest;
@@ -675,6 +726,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateDigitalEmployeeSkillRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateDigitalEmployeeSkillResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateEscalationPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateEscalationPolicyResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateEvaluationTaskRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateEvaluationTaskResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateIntegrationPolicyRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateIntegrationPolicyResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateMaintainWindowRequest;
@@ -1059,7 +1112,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
+     * Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
      *
      * @param request - ApplyAlertRuleTemplateRequest
      * @param headers - map
@@ -1127,7 +1180,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
+     * Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
      *
      * @param request - ApplyAlertRuleTemplateRequest
      *
@@ -1350,7 +1403,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Aggregates the count distribution of historical alert events based on the specified time range and conditions.
+     * Queries the count distribution of historical alert events based on a specified time range and conditions.
      *
      * @param tmpReq - CountAlertHistoriesByTimeRequest
      * @param headers - map
@@ -1466,7 +1519,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Aggregates the count distribution of historical alert events based on the specified time range and conditions.
+     * Queries the count distribution of historical alert events based on a specified time range and conditions.
      *
      * @param request - CountAlertHistoriesByTimeRequest
      *
@@ -1608,7 +1661,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 统计单个集成接入事件量.
+     * Counts the number of integration access events for a specified integration access policy in a workspace over the last 24 hours.
      *
      * @param request - CountIntegrationEventRequest
      * @param headers - map
@@ -1651,7 +1704,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 统计单个集成接入事件量.
+     * Counts the number of integration access events for a specified integration access policy in a workspace over the last 24 hours.
      *
      * @param request - CountIntegrationEventRequest
      *
@@ -3572,7 +3625,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 创建升级策略.
+     * Creates an event escalation policy in a specified workspace and returns the unique identifier of the newly created policy.
      *
      * @param request - CreateEscalationPolicyRequest
      * @param headers - map
@@ -3615,7 +3668,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 创建升级策略.
+     * Creates an event escalation policy in a specified workspace and returns the unique identifier of the newly created policy.
      *
      * @param request - CreateEscalationPolicyRequest
      *
@@ -3631,6 +3684,105 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->createEscalationPolicyWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Creates an evaluation task in a specified workspace and returns the task ID.
+     *
+     * @param request - CreateEvaluationTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateEvaluationTaskResponse
+     *
+     * @param string                      $workspace
+     * @param CreateEvaluationTaskRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return CreateEvaluationTaskResponse
+     */
+    public function createEvaluationTaskWithOptions($workspace, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->channel) {
+            @$body['channel'] = $request->channel;
+        }
+
+        if (null !== $request->config) {
+            @$body['config'] = $request->config;
+        }
+
+        if (null !== $request->dataFilter) {
+            @$body['dataFilter'] = $request->dataFilter;
+        }
+
+        if (null !== $request->dataType) {
+            @$body['dataType'] = $request->dataType;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->evaluators) {
+            @$body['evaluators'] = $request->evaluators;
+        }
+
+        if (null !== $request->runStrategies) {
+            @$body['runStrategies'] = $request->runStrategies;
+        }
+
+        if (null !== $request->tags) {
+            @$body['tags'] = $request->tags;
+        }
+
+        if (null !== $request->taskMode) {
+            @$body['taskMode'] = $request->taskMode;
+        }
+
+        if (null !== $request->taskName) {
+            @$body['taskName'] = $request->taskName;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateEvaluationTask',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/evaluation-task/' . Url::percentEncode($workspace) . '',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateEvaluationTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates an evaluation task in a specified workspace and returns the task ID.
+     *
+     * @param request - CreateEvaluationTaskRequest
+     *
+     * @returns CreateEvaluationTaskResponse
+     *
+     * @param string                      $workspace
+     * @param CreateEvaluationTaskRequest $request
+     *
+     * @return CreateEvaluationTaskResponse
+     */
+    public function createEvaluationTask($workspace, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createEvaluationTaskWithOptions($workspace, $request, $headers, $runtime);
     }
 
     /**
@@ -3726,6 +3878,81 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->createIntegrationPolicyWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a collection credential in a specified workspace.
+     *
+     * @remarks
+     * A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
+     * Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+     *
+     * @param request - CreateLicenseKeyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateLicenseKeyResponse
+     *
+     * @param string                  $workspace
+     * @param CreateLicenseKeyRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return CreateLicenseKeyResponse
+     */
+    public function createLicenseKeyWithOptions($workspace, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->keyName) {
+            @$body['keyName'] = $request->keyName;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateLicenseKey',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspace/' . Url::percentEncode($workspace) . '/licensekeys',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateLicenseKeyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a collection credential in a specified workspace.
+     *
+     * @remarks
+     * A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
+     * Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+     *
+     * @param request - CreateLicenseKeyRequest
+     *
+     * @returns CreateLicenseKeyResponse
+     *
+     * @param string                  $workspace
+     * @param CreateLicenseKeyRequest $request
+     *
+     * @return CreateLicenseKeyResponse
+     */
+    public function createLicenseKey($workspace, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createLicenseKeyWithOptions($workspace, $request, $headers, $runtime);
     }
 
     /**
@@ -3968,6 +4195,103 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->createMemoryStoreWithOptions($workspace, $request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a long-term mission for a specified digital employee and configures execution blueprints triggered by schedules or events, runtime parameters, and notification targets.
+     *
+     * @param request - CreateMissionRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateMissionResponse
+     *
+     * @param CreateMissionRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return CreateMissionResponse
+     */
+    public function createMissionWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->blueprint) {
+            @$body['blueprint'] = $request->blueprint;
+        }
+
+        if (null !== $request->configuration) {
+            @$body['configuration'] = $request->configuration;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->digitalEmployeeName) {
+            @$body['digitalEmployeeName'] = $request->digitalEmployeeName;
+        }
+
+        if (null !== $request->displayName) {
+            @$body['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->enabled) {
+            @$body['enabled'] = $request->enabled;
+        }
+
+        if (null !== $request->name) {
+            @$body['name'] = $request->name;
+        }
+
+        if (null !== $request->notification) {
+            @$body['notification'] = $request->notification;
+        }
+
+        if (null !== $request->notificationPolicy) {
+            @$body['notificationPolicy'] = $request->notificationPolicy;
+        }
+
+        if (null !== $request->variables) {
+            @$body['variables'] = $request->variables;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateMission',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/mission',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateMissionResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a long-term mission for a specified digital employee and configures execution blueprints triggered by schedules or events, runtime parameters, and notification targets.
+     *
+     * @param request - CreateMissionRequest
+     *
+     * @returns CreateMissionResponse
+     *
+     * @param CreateMissionRequest $request
+     *
+     * @return CreateMissionResponse
+     */
+    public function createMission($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createMissionWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -4560,7 +4884,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Creates a root cause analysis (RCA) task for an initiated digital employee conversation. Pass `incidentUuid` when initiating by event, and pass both `alertRuleId` and `transId` when initiating by alert.
+     * Creates a root cause analysis (RCA) task for an initiated digital employee session. To initiate the task based on an event, pass incidentUuid. To initiate the task based on an alert, pass both alertRuleId and transId.
      *
      * @param request - CreateRcaTaskRequest
      * @param headers - map
@@ -4626,7 +4950,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Creates a root cause analysis (RCA) task for an initiated digital employee conversation. Pass `incidentUuid` when initiating by event, and pass both `alertRuleId` and `transId` when initiating by alert.
+     * Creates a root cause analysis (RCA) task for an initiated digital employee session. To initiate the task based on an event, pass incidentUuid. To initiate the task based on an alert, pass both alertRuleId and transId.
      *
      * @param request - CreateRcaTaskRequest
      *
@@ -4971,7 +5295,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Creates a site monitoring task. You can configure the monitored object, task type, and polling interval.
+     * Creates a site monitoring task and configures the monitored object, task type, and detection interval.
      *
      * @param request - CreateSiteMonitorRequest
      * @param headers - map
@@ -5061,7 +5385,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Creates a site monitoring task. You can configure the monitored object, task type, and polling interval.
+     * Creates a site monitoring task and configures the monitored object, task type, and detection interval.
      *
      * @param request - CreateSiteMonitorRequest
      *
@@ -7024,6 +7348,65 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Deletes an evaluation task in a specified workspace.
+     *
+     * @param request - DeleteEvaluationTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteEvaluationTaskResponse
+     *
+     * @param string                      $workspace
+     * @param string                      $taskId
+     * @param DeleteEvaluationTaskRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return DeleteEvaluationTaskResponse
+     */
+    public function deleteEvaluationTaskWithOptions($workspace, $taskId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteEvaluationTask',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/evaluation-task/' . Url::percentEncode($workspace) . '/' . Url::percentEncode($taskId) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteEvaluationTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes an evaluation task in a specified workspace.
+     *
+     * @param request - DeleteEvaluationTaskRequest
+     *
+     * @returns DeleteEvaluationTaskResponse
+     *
+     * @param string                      $workspace
+     * @param string                      $taskId
+     * @param DeleteEvaluationTaskRequest $request
+     *
+     * @return DeleteEvaluationTaskResponse
+     */
+    public function deleteEvaluationTask($workspace, $taskId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteEvaluationTaskWithOptions($workspace, $taskId, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes an Integration Center policy.
      *
      * @param request - DeleteIntegrationPolicyRequest
@@ -7084,6 +7467,73 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->deleteIntegrationPolicyWithOptions($policyId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+     *
+     * @remarks
+     * *Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential fail authentication.
+     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+     *
+     * @param request - DeleteLicenseKeyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteLicenseKeyResponse
+     *
+     * @param string                  $workspace
+     * @param string                  $keyName
+     * @param DeleteLicenseKeyRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return DeleteLicenseKeyResponse
+     */
+    public function deleteLicenseKeyWithOptions($workspace, $keyName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DeleteLicenseKey',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspace/' . Url::percentEncode($workspace) . '/licensekeys/' . Url::percentEncode($keyName) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteLicenseKeyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+     *
+     * @remarks
+     * *Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential fail authentication.
+     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+     *
+     * @param request - DeleteLicenseKeyRequest
+     *
+     * @returns DeleteLicenseKeyResponse
+     *
+     * @param string                  $workspace
+     * @param string                  $keyName
+     * @param DeleteLicenseKeyRequest $request
+     *
+     * @return DeleteLicenseKeyResponse
+     */
+    public function deleteLicenseKey($workspace, $keyName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteLicenseKeyWithOptions($workspace, $keyName, $request, $headers, $runtime);
     }
 
     /**
@@ -8385,7 +8835,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Deletes a specified subscription and notification policy based on the workspace identifier and policy UUID.
+     * Deletes the specified subscription and notification policy based on the workspace identifier and policy UUID.
      *
      * @param request - DeleteSubscriptionAndNotifyStrategyRequest
      * @param headers - map
@@ -8431,7 +8881,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Deletes a specified subscription and notification policy based on the workspace identifier and policy UUID.
+     * Deletes the specified subscription and notification policy based on the workspace identifier and policy UUID.
      *
      * @param request - DeleteSubscriptionAndNotifyStrategyRequest
      *
@@ -9125,7 +9575,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 查询通知目标.
+     * Queries the contacts and webhook notification targets of the current user. You can filter the results by channel type and name, or by address after specifying a channel type.
      *
      * @param request - DescribeNotificationTargetsRequest
      * @param headers - map
@@ -9179,7 +9629,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 查询通知目标.
+     * Queries the contacts and webhook notification targets of the current user. You can filter the results by channel type and name, or by address after specifying a channel type.
      *
      * @param request - DescribeNotificationTargetsRequest
      *
@@ -9195,6 +9645,87 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->describeNotificationTargetsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the metrics, system events, and inspection metadata of Alibaba Cloud services, and returns paginated results. You can filter the results by product code, metric namespace, and metric category.
+     *
+     * @param request - DescribeProductMetaRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeProductMetaResponse
+     *
+     * @param DescribeProductMetaRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return DescribeProductMetaResponse
+     */
+    public function describeProductMetaWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->aliyunLang) {
+            @$query['aliyunLang'] = $request->aliyunLang;
+        }
+
+        if (null !== $request->category) {
+            @$query['category'] = $request->category;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->namespace) {
+            @$query['namespace'] = $request->namespace;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->productCode) {
+            @$query['productCode'] = $request->productCode;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeProductMeta',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/describe-product-meta',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeProductMetaResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the metrics, system events, and inspection metadata of Alibaba Cloud services, and returns paginated results. You can filter the results by product code, metric namespace, and metric category.
+     *
+     * @param request - DescribeProductMetaRequest
+     *
+     * @returns DescribeProductMetaResponse
+     *
+     * @param DescribeProductMetaRequest $request
+     *
+     * @return DescribeProductMetaResponse
+     */
+    public function describeProductMeta($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->describeProductMetaWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -9259,7 +9790,147 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the vSwitches in a specified region and virtual private cloud (VPC), and returns whether each vSwitch supports internal network probing.
+     * Queries the list of security groups available for internal network probing.
+     *
+     * @param request - DescribeSecurityGroupForIntranetSyntheticRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeSecurityGroupForIntranetSyntheticResponse
+     *
+     * @param DescribeSecurityGroupForIntranetSyntheticRequest $request
+     * @param string[]                                         $headers
+     * @param RuntimeOptions                                   $runtime
+     *
+     * @return DescribeSecurityGroupForIntranetSyntheticResponse
+     */
+    public function describeSecurityGroupForIntranetSyntheticWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'DescribeSecurityGroupForIntranetSynthetic',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/synthetics/intranet/securityGroup',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeSecurityGroupForIntranetSyntheticResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the list of security groups available for internal network probing.
+     *
+     * @param request - DescribeSecurityGroupForIntranetSyntheticRequest
+     *
+     * @returns DescribeSecurityGroupForIntranetSyntheticResponse
+     *
+     * @param DescribeSecurityGroupForIntranetSyntheticRequest $request
+     *
+     * @return DescribeSecurityGroupForIntranetSyntheticResponse
+     */
+    public function describeSecurityGroupForIntranetSynthetic($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->describeSecurityGroupForIntranetSyntheticWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 获取内网拨测可以使用的VPC列表.
+     *
+     * @param request - DescribeVpcForIntranetSyntheticRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DescribeVpcForIntranetSyntheticResponse
+     *
+     * @param DescribeVpcForIntranetSyntheticRequest $request
+     * @param string[]                               $headers
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return DescribeVpcForIntranetSyntheticResponse
+     */
+    public function describeVpcForIntranetSyntheticWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['pageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->queryAll) {
+            @$query['queryAll'] = $request->queryAll;
+        }
+
+        if (null !== $request->region) {
+            @$query['region'] = $request->region;
+        }
+
+        if (null !== $request->vpcId) {
+            @$query['vpcId'] = $request->vpcId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DescribeVpcForIntranetSynthetic',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/synthetics/intranet/vpc',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DescribeVpcForIntranetSyntheticResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 获取内网拨测可以使用的VPC列表.
+     *
+     * @param request - DescribeVpcForIntranetSyntheticRequest
+     *
+     * @returns DescribeVpcForIntranetSyntheticResponse
+     *
+     * @param DescribeVpcForIntranetSyntheticRequest $request
+     *
+     * @return DescribeVpcForIntranetSyntheticResponse
+     */
+    public function describeVpcForIntranetSynthetic($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->describeVpcForIntranetSyntheticWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries a list of vSwitches in a specified region and virtual private cloud (VPC), and returns whether each vSwitch is available for internal network probing.
      *
      * @param request - DescribeVswitchForIntranetSyntheticRequest
      * @param headers - map
@@ -9295,7 +9966,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the vSwitches in a specified region and virtual private cloud (VPC), and returns whether each vSwitch supports internal network probing.
+     * Queries a list of vSwitches in a specified region and virtual private cloud (VPC), and returns whether each vSwitch is available for internal network probing.
      *
      * @param request - DescribeVswitchForIntranetSyntheticRequest
      *
@@ -9454,7 +10125,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 暂停升级.
+     * Disables the upgrade policy in a specified workspace and returns the ID of the policy upon success.
      *
      * @param request - DisableEscalationPolicyRequest
      * @param headers - map
@@ -9497,7 +10168,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 暂停升级.
+     * Disables the upgrade policy in a specified workspace and returns the ID of the policy upon success.
      *
      * @param request - DisableEscalationPolicyRequest
      *
@@ -9718,7 +10389,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 停止站点监控任务
+     * Disables a single site monitoring task by task ID and pauses probing for the task.
      *
      * @param request - DisableSiteMonitorRequest
      * @param headers - map
@@ -9755,7 +10426,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 停止站点监控任务
+     * Disables a single site monitoring task by task ID and pauses probing for the task.
      *
      * @param request - DisableSiteMonitorRequest
      *
@@ -10368,7 +11039,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Starts the site monitoring task specified by taskId.
+     * Starts the site monitoring task specified by `taskId`.
      *
      * @param request - EnableSiteMonitorRequest
      * @param headers - map
@@ -10405,7 +11076,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Starts the site monitoring task specified by taskId.
+     * Starts the site monitoring task specified by `taskId`.
      *
      * @param request - EnableSiteMonitorRequest
      *
@@ -10488,7 +11159,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Enable SubscriptionAndNotifyStrategy.
+     * Enables the subscription and notification policies in a specified workspace.
      *
      * @param request - EnableSubscriptionAndNotifyStrategyRequest
      * @param headers - map
@@ -10531,7 +11202,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Enable SubscriptionAndNotifyStrategy.
+     * Enables the subscription and notification policies in a specified workspace.
      *
      * @param request - EnableSubscriptionAndNotifyStrategyRequest
      *
@@ -10769,7 +11440,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Exports CloudMonitor 2.0 alert rules in batches based on the specified list of alert rule IDs.
+     * Performs a batch export of CloudMonitor 2.0 monitoring alert rules based on a specified list of alert rule IDs.
      *
      * @param tmpReq - ExportAlertRulesRequest
      * @param headers - map
@@ -10821,7 +11492,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Exports CloudMonitor 2.0 alert rules in batches based on the specified list of alert rule IDs.
+     * Performs a batch export of CloudMonitor 2.0 monitoring alert rules based on a specified list of alert rule IDs.
      *
      * @param request - ExportAlertRulesRequest
      *
@@ -11058,6 +11729,83 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->getAddonCodeTemplateWithOptions($addonName, $request, $headers, $runtime);
+    }
+
+    /**
+     * 插件metrics详情(Addon).
+     *
+     * @remarks
+     * 获取Addon的指标信息。
+     *
+     * @param request - GetAddonMetricsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetAddonMetricsResponse
+     *
+     * @param string                 $addonName
+     * @param GetAddonMetricsRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return GetAddonMetricsResponse
+     */
+    public function getAddonMetricsWithOptions($addonName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->aliyunLang) {
+            @$query['aliyunLang'] = $request->aliyunLang;
+        }
+
+        if (null !== $request->environmentType) {
+            @$query['environmentType'] = $request->environmentType;
+        }
+
+        if (null !== $request->version) {
+            @$query['version'] = $request->version;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetAddonMetrics',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/addons/' . Url::percentEncode($addonName) . '/metrics',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetAddonMetricsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 插件metrics详情(Addon).
+     *
+     * @remarks
+     * 获取Addon的指标信息。
+     *
+     * @param request - GetAddonMetricsRequest
+     *
+     * @returns GetAddonMetricsResponse
+     *
+     * @param string                 $addonName
+     * @param GetAddonMetricsRequest $request
+     *
+     * @return GetAddonMetricsResponse
+     */
+    public function getAddonMetrics($addonName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getAddonMetricsWithOptions($addonName, $request, $headers, $runtime);
     }
 
     /**
@@ -11520,7 +12268,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Downloads a specified file and returns the file content based on the digital human name and the relative path of the artifact file.
+     * Downloads a specified file and returns its content based on the digital worker name and the relative path of the artifact file.
      *
      * @param request - GetArtifactRequest
      * @param headers - map
@@ -11579,7 +12327,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Downloads a specified file and returns the file content based on the digital human name and the relative path of the artifact file.
+     * Downloads a specified file and returns its content based on the digital worker name and the relative path of the artifact file.
      *
      * @param request - GetArtifactRequest
      *
@@ -12677,7 +13425,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Retrieves the upgrade policy.
+     * Retrieves an upgrade policy.
      *
      * @param request - GetEscalationPolicyRequest
      * @param headers - map
@@ -12720,7 +13468,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Retrieves the upgrade policy.
+     * Retrieves an upgrade policy.
      *
      * @param request - GetEscalationPolicyRequest
      *
@@ -12737,6 +13485,65 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->getEscalationPolicyWithOptions($uuid, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the details of an evaluation task in a specified workspace, including the task status, evaluators, and run strategies.
+     *
+     * @param request - GetEvaluationTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetEvaluationTaskResponse
+     *
+     * @param string                   $workspace
+     * @param string                   $taskId
+     * @param GetEvaluationTaskRequest $request
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return GetEvaluationTaskResponse
+     */
+    public function getEvaluationTaskWithOptions($workspace, $taskId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetEvaluationTask',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/evaluation-task/' . Url::percentEncode($workspace) . '/' . Url::percentEncode($taskId) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetEvaluationTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of an evaluation task in a specified workspace, including the task status, evaluators, and run strategies.
+     *
+     * @param request - GetEvaluationTaskRequest
+     *
+     * @returns GetEvaluationTaskResponse
+     *
+     * @param string                   $workspace
+     * @param string                   $taskId
+     * @param GetEvaluationTaskRequest $request
+     *
+     * @return GetEvaluationTaskResponse
+     */
+    public function getEvaluationTask($workspace, $taskId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getEvaluationTaskWithOptions($workspace, $taskId, $request, $headers, $runtime);
     }
 
     /**
@@ -12934,6 +13741,73 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->getIntegrationVersionForCSWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the details of an access credential in a specified workspace, including the plaintext credential.
+     *
+     * @remarks
+     * The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+     * **The `licenseKey` in the response is the plaintext credential.** Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
+     *
+     * @param request - GetLicenseKeyRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetLicenseKeyResponse
+     *
+     * @param string               $workspace
+     * @param string               $keyName
+     * @param GetLicenseKeyRequest $request
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return GetLicenseKeyResponse
+     */
+    public function getLicenseKeyWithOptions($workspace, $keyName, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+        ]);
+        $params = new Params([
+            'action' => 'GetLicenseKey',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspace/' . Url::percentEncode($workspace) . '/licensekeys/' . Url::percentEncode($keyName) . '',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetLicenseKeyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the details of an access credential in a specified workspace, including the plaintext credential.
+     *
+     * @remarks
+     * The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+     * **The `licenseKey` in the response is the plaintext credential.** Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
+     *
+     * @param request - GetLicenseKeyRequest
+     *
+     * @returns GetLicenseKeyResponse
+     *
+     * @param string               $workspace
+     * @param string               $keyName
+     * @param GetLicenseKeyRequest $request
+     *
+     * @return GetLicenseKeyResponse
+     */
+    public function getLicenseKey($workspace, $keyName, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getLicenseKeyWithOptions($workspace, $keyName, $request, $headers, $runtime);
     }
 
     /**
@@ -13357,7 +14231,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the details of a long-term task (Mission) by name, including associated digital workers, scheduling blueprints, runtime configurations, and notification configurations.
+     * Queries the details of a long-term mission by name, including the associated digital workers, scheduling blueprints, runtime configurations, and notification configurations.
      *
      * @param request - GetMissionRequest
      * @param headers - map
@@ -13394,7 +14268,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the details of a long-term task (Mission) by name, including associated digital workers, scheduling blueprints, runtime configurations, and notification configurations.
+     * Queries the details of a long-term mission by name, including the associated digital workers, scheduling blueprints, runtime configurations, and notification configurations.
      *
      * @param request - GetMissionRequest
      *
@@ -15044,6 +15918,146 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Imports alert rules in JSON or PrometheusRule YAML format in batches into a CloudMonitor 2.0 workspace and returns the import statistics and processing results for each rule.
+     *
+     * @param request - ImportAlertRulesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ImportAlertRulesResponse
+     *
+     * @param ImportAlertRulesRequest $request
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return ImportAlertRulesResponse
+     */
+    public function importAlertRulesWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->format) {
+            @$query['format'] = $request->format;
+        }
+
+        if (null !== $request->importMode) {
+            @$query['importMode'] = $request->importMode;
+        }
+
+        if (null !== $request->ruleConfig) {
+            @$query['ruleConfig'] = $request->ruleConfig;
+        }
+
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $body = [];
+        if (null !== $request->body) {
+            @$body['body'] = $request->body;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ImportAlertRules',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertRules/action/import',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ImportAlertRulesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Imports alert rules in JSON or PrometheusRule YAML format in batches into a CloudMonitor 2.0 workspace and returns the import statistics and processing results for each rule.
+     *
+     * @param request - ImportAlertRulesRequest
+     *
+     * @returns ImportAlertRulesResponse
+     *
+     * @param ImportAlertRulesRequest $request
+     *
+     * @return ImportAlertRulesResponse
+     */
+    public function importAlertRules($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->importAlertRulesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Initializes alert resources for a CloudMonitor workspace.
+     *
+     * @param request - InitCmsAlertResourcesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns InitCmsAlertResourcesResponse
+     *
+     * @param InitCmsAlertResourcesRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return InitCmsAlertResourcesResponse
+     */
+    public function initCmsAlertResourcesWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'InitCmsAlertResources',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/cms/alert/init',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return InitCmsAlertResourcesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Initializes alert resources for a CloudMonitor workspace.
+     *
+     * @param request - InitCmsAlertResourcesRequest
+     *
+     * @returns InitCmsAlertResourcesResponse
+     *
+     * @param InitCmsAlertResourcesRequest $request
+     *
+     * @return InitCmsAlertResourcesResponse
+     */
+    public function initCmsAlertResources($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->initCmsAlertResourcesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Initializes the synthetic monitoring resources in a workspace.
      *
      * @param request - InitializeSyntheticsResourcesRequest
@@ -15370,7 +16384,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Performs a paging query for available AI Agent registration records for selection when you subscribe to events.
+     * Performs a paging query for available AI agent registration records for selection when you subscribe to events.
      *
      * @param request - ListAiAgentRegistrationsRequest
      * @param headers - map
@@ -15420,7 +16434,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Performs a paging query for available AI Agent registration records for selection when you subscribe to events.
+     * Performs a paging query for available AI agent registration records for selection when you subscribe to events.
      *
      * @param request - ListAiAgentRegistrationsRequest
      *
@@ -16144,7 +17158,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries a list of alert rule templates.
+     * Queries alert rule templates.
      *
      * @param request - ListAlertRuleTemplatesRequest
      * @param headers - map
@@ -16202,7 +17216,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries a list of alert rule templates.
+     * Queries alert rule templates.
      *
      * @param request - ListAlertRuleTemplatesRequest
      *
@@ -16515,6 +17529,67 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->listArtifactsWithOptions($name, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the regions supported by synthetic monitoring.
+     *
+     * @param request - ListAvailableRegionsForSyntheticsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAvailableRegionsForSyntheticsResponse
+     *
+     * @param ListAvailableRegionsForSyntheticsRequest $request
+     * @param string[]                                 $headers
+     * @param RuntimeOptions                           $runtime
+     *
+     * @return ListAvailableRegionsForSyntheticsResponse
+     */
+    public function listAvailableRegionsForSyntheticsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->relatedService) {
+            @$query['relatedService'] = $request->relatedService;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAvailableRegionsForSynthetics',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/synthetics/regions',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAvailableRegionsForSyntheticsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the regions supported by synthetic monitoring.
+     *
+     * @param request - ListAvailableRegionsForSyntheticsRequest
+     *
+     * @returns ListAvailableRegionsForSyntheticsResponse
+     *
+     * @param ListAvailableRegionsForSyntheticsRequest $request
+     *
+     * @return ListAvailableRegionsForSyntheticsResponse
+     */
+    public function listAvailableRegionsForSynthetics($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listAvailableRegionsForSyntheticsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -17369,7 +18444,185 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Performs a paged query of alert upgrade policies in a specified workspace. Supports paging and filtering by policy name, policy ID, and enabling status.
+     * Lists digital employees.
+     *
+     * @remarks
+     * Lists digital employees.
+     *
+     * @param tmpReq - ListDigitalEmployeesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListDigitalEmployeesResponse
+     *
+     * @param ListDigitalEmployeesRequest $tmpReq
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ListDigitalEmployeesResponse
+     */
+    public function listDigitalEmployeesWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListDigitalEmployeesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->tags) {
+            $request->tagsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->tags, 'tags', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->channel) {
+            @$query['channel'] = $request->channel;
+        }
+
+        if (null !== $request->displayName) {
+            @$query['displayName'] = $request->displayName;
+        }
+
+        if (null !== $request->employeeType) {
+            @$query['employeeType'] = $request->employeeType;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->name) {
+            @$query['name'] = $request->name;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->resourceGroupId) {
+            @$query['resourceGroupId'] = $request->resourceGroupId;
+        }
+
+        if (null !== $request->tagsShrink) {
+            @$query['tags'] = $request->tagsShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListDigitalEmployees',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/digital-employee',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListDigitalEmployeesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists digital employees.
+     *
+     * @remarks
+     * Lists digital employees.
+     *
+     * @param request - ListDigitalEmployeesRequest
+     *
+     * @returns ListDigitalEmployeesResponse
+     *
+     * @param ListDigitalEmployeesRequest $request
+     *
+     * @return ListDigitalEmployeesResponse
+     */
+    public function listDigitalEmployees($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listDigitalEmployeesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paged query of endpoint connectors in a workspace with paging enabled, and supports filtering by connector type and name.
+     *
+     * @param request - ListEndpointConnectorsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListEndpointConnectorsResponse
+     *
+     * @param ListEndpointConnectorsRequest $request
+     * @param string[]                      $headers
+     * @param RuntimeOptions                $runtime
+     *
+     * @return ListEndpointConnectorsResponse
+     */
+    public function listEndpointConnectorsWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->name) {
+            @$query['name'] = $request->name;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->type) {
+            @$query['type'] = $request->type;
+        }
+
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListEndpointConnectors',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/endpoint-connectors',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListEndpointConnectorsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paged query of endpoint connectors in a workspace with paging enabled, and supports filtering by connector type and name.
+     *
+     * @param request - ListEndpointConnectorsRequest
+     *
+     * @returns ListEndpointConnectorsResponse
+     *
+     * @param ListEndpointConnectorsRequest $request
+     *
+     * @return ListEndpointConnectorsResponse
+     */
+    public function listEndpointConnectors($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listEndpointConnectorsWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paging query for the alert escalation policies in a specified workspace. Supports filtering by policy name, policy ID, and enabling status.
      *
      * @param request - ListEscalationPoliciesRequest
      * @param headers - map
@@ -17439,7 +18692,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Performs a paged query of alert upgrade policies in a specified workspace. Supports paging and filtering by policy name, policy ID, and enabling status.
+     * Performs a paging query for the alert escalation policies in a specified workspace. Supports filtering by policy name, policy ID, and enabling status.
      *
      * @param request - ListEscalationPoliciesRequest
      *
@@ -17455,6 +18708,99 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->listEscalationPoliciesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paging query of evaluation tasks and returns the task list and paging information.
+     *
+     * @param request - ListEvaluationTasksRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListEvaluationTasksResponse
+     *
+     * @param ListEvaluationTasksRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return ListEvaluationTasksResponse
+     */
+    public function listEvaluationTasksWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->channel) {
+            @$query['channel'] = $request->channel;
+        }
+
+        if (null !== $request->dataType) {
+            @$query['dataType'] = $request->dataType;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->status) {
+            @$query['status'] = $request->status;
+        }
+
+        if (null !== $request->tags) {
+            @$query['tags'] = $request->tags;
+        }
+
+        if (null !== $request->taskMode) {
+            @$query['taskMode'] = $request->taskMode;
+        }
+
+        if (null !== $request->taskName) {
+            @$query['taskName'] = $request->taskName;
+        }
+
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListEvaluationTasks',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/evaluation-tasks',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListEvaluationTasksResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paging query of evaluation tasks and returns the task list and paging information.
+     *
+     * @param request - ListEvaluationTasksRequest
+     *
+     * @returns ListEvaluationTasksResponse
+     *
+     * @param ListEvaluationTasksRequest $request
+     *
+     * @return ListEvaluationTasksResponse
+     */
+    public function listEvaluationTasks($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listEvaluationTasksWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -17600,10 +18946,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries event metadata cache keys, grouped by label, annotation, and resource tag. The number of keys returned per group is limited by maxResults.
+     * Queries event metadata cache keys and groups them by label (`label`), annotation (`annotation`), and resource tag (`resourceTag`). The number of keys returned for each group is limited by maxResults.
      *
      * @remarks
-     * Returns the lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This is suitable for loading all autocomplete options on the frontend.
+     * Returns lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This operation is suitable for loading all autocomplete options on the frontend.
      *
      * @param request - ListEventMetaCacheAllKeysRequest
      * @param headers - map
@@ -17657,10 +19003,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries event metadata cache keys, grouped by label, annotation, and resource tag. The number of keys returned per group is limited by maxResults.
+     * Queries event metadata cache keys and groups them by label (`label`), annotation (`annotation`), and resource tag (`resourceTag`). The number of keys returned for each group is limited by maxResults.
      *
      * @remarks
-     * Returns the lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This is suitable for loading all autocomplete options on the frontend.
+     * Returns lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This operation is suitable for loading all autocomplete options on the frontend.
      *
      * @param request - ListEventMetaCacheAllKeysRequest
      *
@@ -17679,10 +19025,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the key names in the event metadata cache by field type, with support for workspace filtering, keyword fuzzy matching, and pagination.
+     * Queries the key names in the event metadata cache by field type. Supports filtering by workspace, fuzzy matching by keyword, and pagination.
      *
      * @remarks
-     * Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
+     * Queries the list of keys for user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
      *
      * @param request - ListEventMetaCacheKeysRequest
      * @param headers - map
@@ -17740,10 +19086,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the key names in the event metadata cache by field type, with support for workspace filtering, keyword fuzzy matching, and pagination.
+     * Queries the key names in the event metadata cache by field type. Supports filtering by workspace, fuzzy matching by keyword, and pagination.
      *
      * @remarks
-     * Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
+     * Queries the list of keys for user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
      *
      * @param request - ListEventMetaCacheKeysRequest
      *
@@ -17762,10 +19108,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the values in the event metadata cache by field type and key name, with support for pagination and fuzzy search.
+     * Queries a list of values in the event metadata cache by field type and key name, supporting pagination and fuzzy search.
      *
      * @remarks
-     * Queries the values for a specified key in user event metadata by field type and key, with support for pagination and fuzzy search.
+     * Queries a list of values for a specified key in user event metadata by field type and key. Pagination and fuzzy search are supported.
      *
      * @param request - ListEventMetaCacheValuesRequest
      * @param headers - map
@@ -17827,10 +19173,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the values in the event metadata cache by field type and key name, with support for pagination and fuzzy search.
+     * Queries a list of values in the event metadata cache by field type and key name, supporting pagination and fuzzy search.
      *
      * @remarks
-     * Queries the values for a specified key in user event metadata by field type and key, with support for pagination and fuzzy search.
+     * Queries a list of values for a specified key in user event metadata by field type and key. Pagination and fuzzy search are supported.
      *
      * @param request - ListEventMetaCacheValuesRequest
      *
@@ -17849,10 +19195,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the events associated with an incident.
+     * Queries the list of incident events.
      *
      * @remarks
-     * Queries the events associated with a specified incident.
+     * Queries the list of events associated with a specified incident.
      *
      * @param request - ListIncidentEventsRequest
      * @param headers - map
@@ -17966,10 +19312,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the events associated with an incident.
+     * Queries the list of incident events.
      *
      * @remarks
-     * Queries the events associated with a specified incident.
+     * Queries the list of events associated with a specified incident.
      *
      * @param request - ListIncidentEventsRequest
      *
@@ -17991,7 +19337,7 @@ class Cms extends OpenApiClient
      * Queries the timeline of a specified incident.
      *
      * @remarks
-     * Queries the timeline of a specified incident. If no time range is specified, the timeline of the last 30 days is queried by default.
+     * Queries the timeline of a specified incident. If no time range is specified, the last 30 days are queried by default.
      *
      * @param request - ListIncidentTimelinesRequest
      * @param headers - map
@@ -18072,7 +19418,7 @@ class Cms extends OpenApiClient
      * Queries the timeline of a specified incident.
      *
      * @remarks
-     * Queries the timeline of a specified incident. If no time range is specified, the timeline of the last 30 days is queried by default.
+     * Queries the timeline of a specified incident. If no time range is specified, the last 30 days are queried by default.
      *
      * @param request - ListIncidentTimelinesRequest
      *
@@ -18431,6 +19777,113 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->listIntegrationPolicyAddonsWithOptions($policyId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Queries the collection tasks of a collector. If a collection task name is specified, queries the collection targets of the task.
+     *
+     * @param tmpReq - ListIntegrationPolicyCollectorJobTargetsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListIntegrationPolicyCollectorJobTargetsResponse
+     *
+     * @param ListIntegrationPolicyCollectorJobTargetsRequest $tmpReq
+     * @param string[]                                        $headers
+     * @param RuntimeOptions                                  $runtime
+     *
+     * @return ListIntegrationPolicyCollectorJobTargetsResponse
+     */
+    public function listIntegrationPolicyCollectorJobTargetsWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListIntegrationPolicyCollectorJobTargetsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->labels) {
+            $request->labelsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->labels, 'labels', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->bindResourceId) {
+            @$query['bindResourceId'] = $request->bindResourceId;
+        }
+
+        if (null !== $request->collectorName) {
+            @$query['collectorName'] = $request->collectorName;
+        }
+
+        if (null !== $request->collectorReleaseName) {
+            @$query['collectorReleaseName'] = $request->collectorReleaseName;
+        }
+
+        if (null !== $request->integrationPolicyId) {
+            @$query['integrationPolicyId'] = $request->integrationPolicyId;
+        }
+
+        if (null !== $request->jobName) {
+            @$query['jobName'] = $request->jobName;
+        }
+
+        if (null !== $request->jobNameFilter) {
+            @$query['jobNameFilter'] = $request->jobNameFilter;
+        }
+
+        if (null !== $request->labelsShrink) {
+            @$query['labels'] = $request->labelsShrink;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->state) {
+            @$query['state'] = $request->state;
+        }
+
+        if (null !== $request->targetIp) {
+            @$query['targetIp'] = $request->targetIp;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListIntegrationPolicyCollectorJobTargets',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/collector/job-targets',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListIntegrationPolicyCollectorJobTargetsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the collection tasks of a collector. If a collection task name is specified, queries the collection targets of the task.
+     *
+     * @param request - ListIntegrationPolicyCollectorJobTargetsRequest
+     *
+     * @returns ListIntegrationPolicyCollectorJobTargetsResponse
+     *
+     * @param ListIntegrationPolicyCollectorJobTargetsRequest $request
+     *
+     * @return ListIntegrationPolicyCollectorJobTargetsResponse
+     */
+    public function listIntegrationPolicyCollectorJobTargets($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listIntegrationPolicyCollectorJobTargetsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -18967,6 +20420,81 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Lists the collection credentials in a specified workspace without returning the credential plaintext.
+     *
+     * @remarks
+     * Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
+     * Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+     *
+     * @param request - ListLicenseKeysRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListLicenseKeysResponse
+     *
+     * @param string                 $workspace
+     * @param ListLicenseKeysRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return ListLicenseKeysResponse
+     */
+    public function listLicenseKeysWithOptions($workspace, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListLicenseKeys',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/workspace/' . Url::percentEncode($workspace) . '/licensekeys',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListLicenseKeysResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists the collection credentials in a specified workspace without returning the credential plaintext.
+     *
+     * @remarks
+     * Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
+     * Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+     *
+     * @param request - ListLicenseKeysRequest
+     *
+     * @returns ListLicenseKeysResponse
+     *
+     * @param string                 $workspace
+     * @param ListLicenseKeysRequest $request
+     *
+     * @return ListLicenseKeysResponse
+     */
+    public function listLicenseKeys($workspace, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listLicenseKeysWithOptions($workspace, $request, $headers, $runtime);
+    }
+
+    /**
      * Queries a list of silence policies.
      *
      * @remarks
@@ -19293,7 +20821,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Executes a paged query for missions visible to the invoker, supporting paging and exact filtering by digital employee name.
+     * Performs a paged query for missions that you can invoke, supporting paging and exact filtering by digital employee name.
      *
      * @param request - ListMissionsRequest
      * @param headers - map
@@ -19343,7 +20871,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Executes a paged query for missions visible to the invoker, supporting paging and exact filtering by digital employee name.
+     * Performs a paged query for missions that you can invoke, supporting paging and exact filtering by digital employee name.
      *
      * @param request - ListMissionsRequest
      *
@@ -19362,10 +20890,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Lists notification policies.
+     * Lists the notification policies.
      *
      * @remarks
-     * Queries notification policies in a specified workspace by using paging and supports fuzzy filtering by name. The response contains a list of NotifyPolicySummary lightweight views.
+     * Queries notification policies in a specified workspace with paging and supports fuzzy filtering by name. The response returns a list of NotifyPolicySummary lightweight views.
      *
      * @param request - ListNotifyPoliciesRequest
      * @param headers - map
@@ -19427,10 +20955,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Lists notification policies.
+     * Lists the notification policies.
      *
      * @remarks
-     * Queries notification policies in a specified workspace by using paging and supports fuzzy filtering by name. The response contains a list of NotifyPolicySummary lightweight views.
+     * Queries notification policies in a specified workspace with paging and supports fuzzy filtering by name. The response returns a list of NotifyPolicySummary lightweight views.
      *
      * @param request - ListNotifyPoliciesRequest
      *
@@ -19446,6 +20974,99 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->listNotifyPoliciesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries notification policies.
+     *
+     * @param request - ListNotifyStrategiesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListNotifyStrategiesResponse
+     *
+     * @param ListNotifyStrategiesRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ListNotifyStrategiesResponse
+     */
+    public function listNotifyStrategiesWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->direction) {
+            @$query['direction'] = $request->direction;
+        }
+
+        if (null !== $request->enable) {
+            @$query['enable'] = $request->enable;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->notifyStrategyId) {
+            @$query['notifyStrategyId'] = $request->notifyStrategyId;
+        }
+
+        if (null !== $request->notifyStrategyIds) {
+            @$query['notifyStrategyIds'] = $request->notifyStrategyIds;
+        }
+
+        if (null !== $request->notifyStrategyName) {
+            @$query['notifyStrategyName'] = $request->notifyStrategyName;
+        }
+
+        if (null !== $request->orderBy) {
+            @$query['orderBy'] = $request->orderBy;
+        }
+
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListNotifyStrategies',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/notifyStrategies',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListNotifyStrategiesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries notification policies.
+     *
+     * @param request - ListNotifyStrategiesRequest
+     *
+     * @returns ListNotifyStrategiesResponse
+     *
+     * @param ListNotifyStrategiesRequest $request
+     *
+     * @return ListNotifyStrategiesResponse
+     */
+    public function listNotifyStrategies($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listNotifyStrategiesWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -19672,7 +21293,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of Prometheus clusters.
+     * Queries a list of Prometheus clusters.
      *
      * @remarks
      * Retrieves a list of Prometheus view instances.
@@ -19739,7 +21360,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Retrieves a list of Prometheus clusters.
+     * Queries a list of Prometheus clusters.
      *
      * @remarks
      * Retrieves a list of Prometheus view instances.
@@ -20210,7 +21831,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries root cause analysis (RCA) tasks in a specified workspace. Provide a task ID to query a single task. Pagination is supported when querying by incident ID, or by specifying both an alert rule ID and an alert flow ID.
+     * Queries root cause analysis (RCA) tasks in a specified workspace. Specify a task ID to query a single task. Pagination is supported when querying by incident ID or by specifying both an alert rule ID and an alert flow ID.
      *
      * @param request - ListRcaTasksRequest
      * @param headers - map
@@ -20276,7 +21897,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries root cause analysis (RCA) tasks in a specified workspace. Provide a task ID to query a single task. Pagination is supported when querying by incident ID, or by specifying both an alert rule ID and an alert flow ID.
+     * Queries root cause analysis (RCA) tasks in a specified workspace. Specify a task ID to query a single task. Pagination is supported when querying by incident ID or by specifying both an alert rule ID and an alert flow ID.
      *
      * @param request - ListRcaTasksRequest
      *
@@ -20553,6 +22174,101 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->listServicesWithOptions($workspace, $request, $headers, $runtime);
+    }
+
+    /**
+     * Lists site monitoring resources.
+     *
+     * @param tmpReq - ListSiteMonitorsRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListSiteMonitorsResponse
+     *
+     * @param ListSiteMonitorsRequest $tmpReq
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return ListSiteMonitorsResponse
+     */
+    public function listSiteMonitorsWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListSiteMonitorsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->tags) {
+            $request->tagsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->tags, 'tags', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->resourceGroupId) {
+            @$query['resourceGroupId'] = $request->resourceGroupId;
+        }
+
+        if (null !== $request->tagsShrink) {
+            @$query['tags'] = $request->tagsShrink;
+        }
+
+        if (null !== $request->taskId) {
+            @$query['taskId'] = $request->taskId;
+        }
+
+        if (null !== $request->taskLabels) {
+            @$query['taskLabels'] = $request->taskLabels;
+        }
+
+        if (null !== $request->taskState) {
+            @$query['taskState'] = $request->taskState;
+        }
+
+        if (null !== $request->taskType) {
+            @$query['taskType'] = $request->taskType;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListSiteMonitors',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/siteMonitors',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListSiteMonitorsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Lists site monitoring resources.
+     *
+     * @param request - ListSiteMonitorsRequest
+     *
+     * @returns ListSiteMonitorsResponse
+     *
+     * @param ListSiteMonitorsRequest $request
+     *
+     * @return ListSiteMonitorsResponse
+     */
+    public function listSiteMonitors($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listSiteMonitorsWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -20976,6 +22692,89 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->listTagValuesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Performs a paged query for the nodes to execute in a specified mission. Supports paging, filtering by blueprint, status, and trigger time, and returns the total number of matched nodes and the node count for each status.
+     *
+     * @param request - ListTasksRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListTasksResponse
+     *
+     * @param string           $name
+     * @param ListTasksRequest $request
+     * @param string[]         $headers
+     * @param RuntimeOptions   $runtime
+     *
+     * @return ListTasksResponse
+     */
+    public function listTasksWithOptions($name, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->blueprintId) {
+            @$query['blueprintId'] = $request->blueprintId;
+        }
+
+        if (null !== $request->endTime) {
+            @$query['endTime'] = $request->endTime;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->startTime) {
+            @$query['startTime'] = $request->startTime;
+        }
+
+        if (null !== $request->status) {
+            @$query['status'] = $request->status;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListTasks',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/mission/' . Url::percentEncode($name) . '/tasks',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListTasksResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Performs a paged query for the nodes to execute in a specified mission. Supports paging, filtering by blueprint, status, and trigger time, and returns the total number of matched nodes and the node count for each status.
+     *
+     * @param request - ListTasksRequest
+     *
+     * @returns ListTasksResponse
+     *
+     * @param string           $name
+     * @param ListTasksRequest $request
+     *
+     * @return ListTasksResponse
+     */
+    public function listTasks($name, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listTasksWithOptions($name, $request, $headers, $runtime);
     }
 
     /**
@@ -21686,7 +23485,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Partially updates a CloudMonitor 2.0 alert rule. You do not need to specify all fields of the rule. Only the fields with specified values are updated, and the fields without specified values remain unchanged.
+     * Partially updates an alert rule in CloudMonitor 2.0. You do not need to specify all fields of the rule. After the API call, only the fields with specified values are updated. Fields without specified values remain unchanged.
      *
      * @param request - PatchAlertRuleRequest
      * @param headers - map
@@ -21767,7 +23566,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Partially updates a CloudMonitor 2.0 alert rule. You do not need to specify all fields of the rule. Only the fields with specified values are updated, and the fields without specified values remain unchanged.
+     * Partially updates an alert rule in CloudMonitor 2.0. You do not need to specify all fields of the rule. After the API call, only the fields with specified values are updated. Fields without specified values remain unchanged.
      *
      * @param request - PatchAlertRuleRequest
      *
@@ -22019,7 +23818,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Executes handling commands such as claiming, unclaiming, or closing a specified event, or queries event details or a list of events based on the command.
+     * Executes handling commands such as claiming, unclaiming, or closing a specified event, or queries event details or lists based on the command.
      *
      * @param request - PutIncidentCommandRequest
      * @param headers - map
@@ -22074,7 +23873,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Executes handling commands such as claiming, unclaiming, or closing a specified event, or queries event details or a list of events based on the command.
+     * Executes handling commands such as claiming, unclaiming, or closing a specified event, or queries event details or lists based on the command.
      *
      * @param request - PutIncidentCommandRequest
      *
@@ -22950,7 +24749,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Synchronizes alert rules in batches by group. The system creates or updates the rules in the provided list and deletes existing rules in the group that are not included in the list.
+     * Synchronizes alert rules in batches for a specified group. The system creates or updates the rules in the list and deletes existing rules in the group that are not listed.
      *
      * @param request - SyncAlertRulesByGroupRequest
      * @param headers - map
@@ -23008,7 +24807,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Synchronizes alert rules in batches by group. The system creates or updates the rules in the provided list and deletes existing rules in the group that are not included in the list.
+     * Synchronizes alert rules in batches for a specified group. The system creates or updates the rules in the list and deletes existing rules in the group that are not listed.
      *
      * @param request - SyncAlertRulesByGroupRequest
      *
@@ -23088,7 +24887,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0 and returns the merged recipients and detected conflicts.
+     * Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0, and returns the merged recipients and detected conflicts.
      *
      * @param request - SyncNotifyTargetFromV1ManuallyRequest
      * @param headers - map
@@ -23124,7 +24923,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0 and returns the merged recipients and detected conflicts.
+     * Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0, and returns the merged recipients and detected conflicts.
      *
      * @param request - SyncNotifyTargetFromV1ManuallyRequest
      *
@@ -23209,6 +25008,93 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->tagResourcesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Cancels the application of a Runbook alert rule template and deletes the delivered alert rules that match the template in a specified workspace.
+     *
+     * @param request - UnapplyAlertRuleTemplateRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UnapplyAlertRuleTemplateResponse
+     *
+     * @param UnapplyAlertRuleTemplateRequest $request
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return UnapplyAlertRuleTemplateResponse
+     */
+    public function unapplyAlertRuleTemplateWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->async) {
+            @$query['async'] = $request->async;
+        }
+
+        if (null !== $request->bizType) {
+            @$query['bizType'] = $request->bizType;
+        }
+
+        if (null !== $request->lang) {
+            @$query['lang'] = $request->lang;
+        }
+
+        if (null !== $request->sourceType) {
+            @$query['sourceType'] = $request->sourceType;
+        }
+
+        if (null !== $request->uuid) {
+            @$query['uuid'] = $request->uuid;
+        }
+
+        if (null !== $request->workspace) {
+            @$query['workspace'] = $request->workspace;
+        }
+
+        $body = [];
+        if (null !== $request->body) {
+            @$body['body'] = $request->body;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UnapplyAlertRuleTemplate',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertRuleTemplate/unapplyAlertRuleTemplate',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UnapplyAlertRuleTemplateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Cancels the application of a Runbook alert rule template and deletes the delivered alert rules that match the template in a specified workspace.
+     *
+     * @param request - UnapplyAlertRuleTemplateRequest
+     *
+     * @returns UnapplyAlertRuleTemplateResponse
+     *
+     * @param UnapplyAlertRuleTemplateRequest $request
+     *
+     * @return UnapplyAlertRuleTemplateResponse
+     */
+    public function unapplyAlertRuleTemplate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->unapplyAlertRuleTemplateWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -23950,7 +25836,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Fully updates a CloudMonitor 2.0 alert rule. You must specify values for all updatable fields of the alert rule when you call this operation. Fields for which no values are provided are set to empty.
+     * Fully updates a CloudMonitor 2.0 alert rule. When you call this operation, you must provide values for all updatable fields of the alert rule. Fields for which no values are provided are set to null.
      *
      * @param request - UpdateAlertRuleRequest
      * @param headers - map
@@ -24031,7 +25917,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Fully updates a CloudMonitor 2.0 alert rule. You must specify values for all updatable fields of the alert rule when you call this operation. Fields for which no values are provided are set to empty.
+     * Fully updates a CloudMonitor 2.0 alert rule. When you call this operation, you must provide values for all updatable fields of the alert rule. Fields for which no values are provided are set to null.
      *
      * @param request - UpdateAlertRuleRequest
      *
@@ -24048,6 +25934,71 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->updateAlertRuleWithOptions($alertRuleId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Synchronizes ARMS alert rule templates of the current user to CloudMonitor 2.0 by creating new templates and updating existing ones, and returns the synchronization statistics.
+     *
+     * @param request - UpdateAlertRuleTemplateArmsSyncRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateAlertRuleTemplateArmsSyncResponse
+     *
+     * @param UpdateAlertRuleTemplateArmsSyncRequest $request
+     * @param string[]                               $headers
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return UpdateAlertRuleTemplateArmsSyncResponse
+     */
+    public function updateAlertRuleTemplateArmsSyncWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->lang) {
+            @$query['lang'] = $request->lang;
+        }
+
+        if (null !== $request->syncRegionId) {
+            @$query['syncRegionId'] = $request->syncRegionId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateAlertRuleTemplateArmsSync',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertruleTemplate/arms/sync',
+            'method' => 'PATCH',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateAlertRuleTemplateArmsSyncResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Synchronizes ARMS alert rule templates of the current user to CloudMonitor 2.0 by creating new templates and updating existing ones, and returns the synchronization statistics.
+     *
+     * @param request - UpdateAlertRuleTemplateArmsSyncRequest
+     *
+     * @returns UpdateAlertRuleTemplateArmsSyncResponse
+     *
+     * @param UpdateAlertRuleTemplateArmsSyncRequest $request
+     *
+     * @return UpdateAlertRuleTemplateArmsSyncResponse
+     */
+    public function updateAlertRuleTemplateArmsSync($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateAlertRuleTemplateArmsSyncWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -24966,7 +26917,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 更新升级策略.
+     * Updates an incident escalation policy in a specified workspace.
      *
      * @param request - UpdateEscalationPolicyRequest
      * @param headers - map
@@ -25010,7 +26961,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 更新升级策略.
+     * Updates an incident escalation policy in a specified workspace.
      *
      * @param request - UpdateEscalationPolicyRequest
      *
@@ -25027,6 +26978,99 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->updateEscalationPolicyWithOptions($uuid, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates the configuration of an evaluation task in a specified workspace.
+     *
+     * @param request - UpdateEvaluationTaskRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateEvaluationTaskResponse
+     *
+     * @param string                      $workspace
+     * @param string                      $taskId
+     * @param UpdateEvaluationTaskRequest $request
+     * @param string[]                    $headers
+     * @param RuntimeOptions              $runtime
+     *
+     * @return UpdateEvaluationTaskResponse
+     */
+    public function updateEvaluationTaskWithOptions($workspace, $taskId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->channel) {
+            @$body['channel'] = $request->channel;
+        }
+
+        if (null !== $request->config) {
+            @$body['config'] = $request->config;
+        }
+
+        if (null !== $request->dataFilter) {
+            @$body['dataFilter'] = $request->dataFilter;
+        }
+
+        if (null !== $request->description) {
+            @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->evaluators) {
+            @$body['evaluators'] = $request->evaluators;
+        }
+
+        if (null !== $request->runStrategies) {
+            @$body['runStrategies'] = $request->runStrategies;
+        }
+
+        if (null !== $request->status) {
+            @$body['status'] = $request->status;
+        }
+
+        if (null !== $request->tags) {
+            @$body['tags'] = $request->tags;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateEvaluationTask',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/evaluation-task/' . Url::percentEncode($workspace) . '/' . Url::percentEncode($taskId) . '',
+            'method' => 'PUT',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateEvaluationTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates the configuration of an evaluation task in a specified workspace.
+     *
+     * @param request - UpdateEvaluationTaskRequest
+     *
+     * @returns UpdateEvaluationTaskResponse
+     *
+     * @param string                      $workspace
+     * @param string                      $taskId
+     * @param UpdateEvaluationTaskRequest $request
+     *
+     * @return UpdateEvaluationTaskResponse
+     */
+    public function updateEvaluationTask($workspace, $taskId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateEvaluationTaskWithOptions($workspace, $taskId, $request, $headers, $runtime);
     }
 
     /**
@@ -25428,7 +27472,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 更新 Mission.
+     * Updates a mission.
      *
      * @param request - UpdateMissionRequest
      * @param headers - map
@@ -25503,7 +27547,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 更新 Mission.
+     * Updates a mission.
      *
      * @param request - UpdateMissionRequest
      *
@@ -26884,7 +28928,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 验证手机号码验证码
+     * Verifies the text message verification code of the operator in the CloudMonitor Event Center and returns the operator name and operation token upon successful verification.
      *
      * @param request - VerifyItsmOperatorRequest
      * @param headers - map
@@ -26942,7 +28986,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 验证手机号码验证码
+     * Verifies the text message verification code of the operator in the CloudMonitor Event Center and returns the operator name and operation token upon successful verification.
      *
      * @param request - VerifyItsmOperatorRequest
      *

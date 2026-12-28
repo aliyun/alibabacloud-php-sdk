@@ -71,6 +71,11 @@ class AlertRuleTemplate extends Model
     /**
      * @var string
      */
+    public $resourceGroupId;
+
+    /**
+     * @var string
+     */
     public $ruleConfigs;
 
     /**
@@ -99,6 +104,11 @@ class AlertRuleTemplate extends Model
     public $subType;
 
     /**
+     * @var Tag[]
+     */
+    public $tags;
+
+    /**
      * @var string
      */
     public $templateName;
@@ -125,12 +135,14 @@ class AlertRuleTemplate extends Model
         'labels' => 'labels',
         'namespace' => 'namespace',
         'productCategory' => 'productCategory',
+        'resourceGroupId' => 'resourceGroupId',
         'ruleConfigs' => 'ruleConfigs',
         'scenes' => 'scenes',
         'schemaVersion' => 'schemaVersion',
         'sourceType' => 'sourceType',
         'status' => 'status',
         'subType' => 'subType',
+        'tags' => 'tags',
         'templateName' => 'templateName',
         'userId' => 'userId',
         'uuid' => 'uuid',
@@ -138,6 +150,9 @@ class AlertRuleTemplate extends Model
 
     public function validate()
     {
+        if (\is_array($this->tags)) {
+            Model::validateArray($this->tags);
+        }
         parent::validate();
     }
 
@@ -192,6 +207,10 @@ class AlertRuleTemplate extends Model
             $res['productCategory'] = $this->productCategory;
         }
 
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
+        }
+
         if (null !== $this->ruleConfigs) {
             $res['ruleConfigs'] = $this->ruleConfigs;
         }
@@ -214,6 +233,17 @@ class AlertRuleTemplate extends Model
 
         if (null !== $this->subType) {
             $res['subType'] = $this->subType;
+        }
+
+        if (null !== $this->tags) {
+            if (\is_array($this->tags)) {
+                $res['tags'] = [];
+                $n1 = 0;
+                foreach ($this->tags as $item1) {
+                    $res['tags'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->templateName) {
@@ -287,6 +317,10 @@ class AlertRuleTemplate extends Model
             $model->productCategory = $map['productCategory'];
         }
 
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
+        }
+
         if (isset($map['ruleConfigs'])) {
             $model->ruleConfigs = $map['ruleConfigs'];
         }
@@ -309,6 +343,17 @@ class AlertRuleTemplate extends Model
 
         if (isset($map['subType'])) {
             $model->subType = $map['subType'];
+        }
+
+        if (isset($map['tags'])) {
+            if (!empty($map['tags'])) {
+                $model->tags = [];
+                $n1 = 0;
+                foreach ($map['tags'] as $item1) {
+                    $model->tags[$n1] = Tag::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['templateName'])) {

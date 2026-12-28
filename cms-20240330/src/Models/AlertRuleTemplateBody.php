@@ -21,6 +21,11 @@ class AlertRuleTemplateBody extends Model
     /**
      * @var string
      */
+    public $resourceGroupId;
+
+    /**
+     * @var string
+     */
     public $ruleConfigs;
 
     /**
@@ -39,21 +44,31 @@ class AlertRuleTemplateBody extends Model
     public $status;
 
     /**
+     * @var Tag[]
+     */
+    public $tags;
+
+    /**
      * @var string
      */
     public $templateName;
     protected $_name = [
         'description' => 'description',
         'labels' => 'labels',
+        'resourceGroupId' => 'resourceGroupId',
         'ruleConfigs' => 'ruleConfigs',
         'scenes' => 'scenes',
         'schemaVersion' => 'schemaVersion',
         'status' => 'status',
+        'tags' => 'tags',
         'templateName' => 'templateName',
     ];
 
     public function validate()
     {
+        if (\is_array($this->tags)) {
+            Model::validateArray($this->tags);
+        }
         parent::validate();
     }
 
@@ -66,6 +81,10 @@ class AlertRuleTemplateBody extends Model
 
         if (null !== $this->labels) {
             $res['labels'] = $this->labels;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
         }
 
         if (null !== $this->ruleConfigs) {
@@ -82,6 +101,17 @@ class AlertRuleTemplateBody extends Model
 
         if (null !== $this->status) {
             $res['status'] = $this->status;
+        }
+
+        if (null !== $this->tags) {
+            if (\is_array($this->tags)) {
+                $res['tags'] = [];
+                $n1 = 0;
+                foreach ($this->tags as $item1) {
+                    $res['tags'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->templateName) {
@@ -107,6 +137,10 @@ class AlertRuleTemplateBody extends Model
             $model->labels = $map['labels'];
         }
 
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
+        }
+
         if (isset($map['ruleConfigs'])) {
             $model->ruleConfigs = $map['ruleConfigs'];
         }
@@ -121,6 +155,17 @@ class AlertRuleTemplateBody extends Model
 
         if (isset($map['status'])) {
             $model->status = $map['status'];
+        }
+
+        if (isset($map['tags'])) {
+            if (!empty($map['tags'])) {
+                $model->tags = [];
+                $n1 = 0;
+                foreach ($map['tags'] as $item1) {
+                    $model->tags[$n1] = Tag::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['templateName'])) {
