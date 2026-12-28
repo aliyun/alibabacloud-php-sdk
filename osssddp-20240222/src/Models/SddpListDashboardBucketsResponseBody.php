@@ -30,6 +30,11 @@ class SddpListDashboardBucketsResponseBody extends Model
     public $requestId;
 
     /**
+     * @var string
+     */
+    public $syncStatus;
+
+    /**
      * @var int
      */
     public $totalCount;
@@ -38,6 +43,7 @@ class SddpListDashboardBucketsResponseBody extends Model
         'items' => 'Items',
         'pageSize' => 'PageSize',
         'requestId' => 'RequestId',
+        'syncStatus' => 'SyncStatus',
         'totalCount' => 'TotalCount',
     ];
 
@@ -73,6 +79,10 @@ class SddpListDashboardBucketsResponseBody extends Model
 
         if (null !== $this->requestId) {
             $res['RequestId'] = $this->requestId;
+        }
+
+        if (null !== $this->syncStatus) {
+            $res['SyncStatus'] = $this->syncStatus;
         }
 
         if (null !== $this->totalCount) {
@@ -111,6 +121,10 @@ class SddpListDashboardBucketsResponseBody extends Model
 
         if (isset($map['RequestId'])) {
             $model->requestId = $map['RequestId'];
+        }
+
+        if (isset($map['SyncStatus'])) {
+            $model->syncStatus = $map['SyncStatus'];
         }
 
         if (isset($map['TotalCount'])) {

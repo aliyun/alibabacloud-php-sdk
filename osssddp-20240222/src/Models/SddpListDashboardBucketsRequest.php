@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class SddpListDashboardBucketsRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $asyncQuery;
+
+    /**
      * @var string
      */
     public $bucketName;
@@ -48,6 +53,7 @@ class SddpListDashboardBucketsRequest extends Model
      */
     public $searchKey;
     protected $_name = [
+        'asyncQuery' => 'AsyncQuery',
         'bucketName' => 'BucketName',
         'bucketRegionId' => 'BucketRegionId',
         'currentPage' => 'CurrentPage',
@@ -66,6 +72,10 @@ class SddpListDashboardBucketsRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->asyncQuery) {
+            $res['AsyncQuery'] = $this->asyncQuery;
+        }
+
         if (null !== $this->bucketName) {
             $res['BucketName'] = $this->bucketName;
         }
@@ -109,6 +119,10 @@ class SddpListDashboardBucketsRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AsyncQuery'])) {
+            $model->asyncQuery = $map['AsyncQuery'];
+        }
+
         if (isset($map['BucketName'])) {
             $model->bucketName = $map['BucketName'];
         }

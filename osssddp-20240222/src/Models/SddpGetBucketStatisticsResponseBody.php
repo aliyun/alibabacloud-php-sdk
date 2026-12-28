@@ -28,11 +28,17 @@ class SddpGetBucketStatisticsResponseBody extends Model
     /**
      * @var string
      */
+    public $syncStatus;
+
+    /**
+     * @var string
+     */
     public $usageStatistics;
     protected $_name = [
         'requestId' => 'RequestId',
         'ruleList' => 'RuleList',
         'stat' => 'Stat',
+        'syncStatus' => 'SyncStatus',
         'usageStatistics' => 'UsageStatistics',
     ];
 
@@ -69,6 +75,10 @@ class SddpGetBucketStatisticsResponseBody extends Model
             $res['Stat'] = null !== $this->stat ? $this->stat->toArray($noStream) : $this->stat;
         }
 
+        if (null !== $this->syncStatus) {
+            $res['SyncStatus'] = $this->syncStatus;
+        }
+
         if (null !== $this->usageStatistics) {
             $res['UsageStatistics'] = $this->usageStatistics;
         }
@@ -101,6 +111,10 @@ class SddpGetBucketStatisticsResponseBody extends Model
 
         if (isset($map['Stat'])) {
             $model->stat = stat::fromMap($map['Stat']);
+        }
+
+        if (isset($map['SyncStatus'])) {
+            $model->syncStatus = $map['SyncStatus'];
         }
 
         if (isset($map['UsageStatistics'])) {
