@@ -32,12 +32,18 @@ class ListCredentialsRequest extends Model
      * @var string
      */
     public $nextToken;
+
+    /**
+     * @var int
+     */
+    public $skip;
     protected $_name = [
         'credentialType' => 'credentialType',
         'maxResults' => 'maxResults',
         'name' => 'name',
         'nameLike' => 'nameLike',
         'nextToken' => 'nextToken',
+        'skip' => 'skip',
     ];
 
     public function validate()
@@ -66,6 +72,10 @@ class ListCredentialsRequest extends Model
 
         if (null !== $this->nextToken) {
             $res['nextToken'] = $this->nextToken;
+        }
+
+        if (null !== $this->skip) {
+            $res['skip'] = $this->skip;
         }
 
         return $res;
@@ -97,6 +107,10 @@ class ListCredentialsRequest extends Model
 
         if (isset($map['nextToken'])) {
             $model->nextToken = $map['nextToken'];
+        }
+
+        if (isset($map['skip'])) {
+            $model->skip = $map['skip'];
         }
 
         return $model;

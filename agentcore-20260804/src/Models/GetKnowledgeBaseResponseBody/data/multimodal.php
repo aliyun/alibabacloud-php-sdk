@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\GetKnowledgeBaseResponseBody\data;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetKnowledgeBaseResponseBody\data\multimodal\audio;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetKnowledgeBaseResponseBody\data\multimodal\image;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetKnowledgeBaseResponseBody\data\multimodal\text;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\GetKnowledgeBaseResponseBody\data\multimodal\video;
@@ -15,6 +16,16 @@ class multimodal extends Model
      * @var string[]
      */
     public $assetTypes;
+
+    /**
+     * @var audio
+     */
+    public $audio;
+
+    /**
+     * @var bool
+     */
+    public $enabled;
 
     /**
      * @var image
@@ -32,6 +43,8 @@ class multimodal extends Model
     public $video;
     protected $_name = [
         'assetTypes' => 'assetTypes',
+        'audio' => 'audio',
+        'enabled' => 'enabled',
         'image' => 'image',
         'text' => 'text',
         'video' => 'video',
@@ -41,6 +54,9 @@ class multimodal extends Model
     {
         if (\is_array($this->assetTypes)) {
             Model::validateArray($this->assetTypes);
+        }
+        if (null !== $this->audio) {
+            $this->audio->validate();
         }
         if (null !== $this->image) {
             $this->image->validate();
@@ -66,6 +82,14 @@ class multimodal extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->audio) {
+            $res['audio'] = null !== $this->audio ? $this->audio->toArray($noStream) : $this->audio;
+        }
+
+        if (null !== $this->enabled) {
+            $res['enabled'] = $this->enabled;
         }
 
         if (null !== $this->image) {
@@ -100,6 +124,14 @@ class multimodal extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['audio'])) {
+            $model->audio = audio::fromMap($map['audio']);
+        }
+
+        if (isset($map['enabled'])) {
+            $model->enabled = $map['enabled'];
         }
 
         if (isset($map['image'])) {

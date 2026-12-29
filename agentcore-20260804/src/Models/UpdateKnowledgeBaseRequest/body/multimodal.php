@@ -5,12 +5,18 @@
 namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateKnowledgeBaseRequest\body;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateKnowledgeBaseRequest\body\multimodal\audio;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateKnowledgeBaseRequest\body\multimodal\image;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateKnowledgeBaseRequest\body\multimodal\text;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateKnowledgeBaseRequest\body\multimodal\video;
 
 class multimodal extends Model
 {
+    /**
+     * @var audio
+     */
+    public $audio;
+
     /**
      * @var image
      */
@@ -26,6 +32,7 @@ class multimodal extends Model
      */
     public $video;
     protected $_name = [
+        'audio' => 'audio',
         'image' => 'image',
         'text' => 'text',
         'video' => 'video',
@@ -33,6 +40,9 @@ class multimodal extends Model
 
     public function validate()
     {
+        if (null !== $this->audio) {
+            $this->audio->validate();
+        }
         if (null !== $this->image) {
             $this->image->validate();
         }
@@ -48,6 +58,10 @@ class multimodal extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->audio) {
+            $res['audio'] = null !== $this->audio ? $this->audio->toArray($noStream) : $this->audio;
+        }
+
         if (null !== $this->image) {
             $res['image'] = null !== $this->image ? $this->image->toArray($noStream) : $this->image;
         }
@@ -71,6 +85,10 @@ class multimodal extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['audio'])) {
+            $model->audio = audio::fromMap($map['audio']);
+        }
+
         if (isset($map['image'])) {
             $model->image = image::fromMap($map['image']);
         }

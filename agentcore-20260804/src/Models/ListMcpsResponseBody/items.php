@@ -8,6 +8,7 @@ use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListMcpsResponseBody\items\appliedVirtualConfig;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListMcpsResponseBody\items\auth;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListMcpsResponseBody\items\deploymentConfig;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListMcpsResponseBody\items\headerPassthrough;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListMcpsResponseBody\items\marketSource;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListMcpsResponseBody\items\operation;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListMcpsResponseBody\items\originProbe;
@@ -69,6 +70,11 @@ class items extends Model
      * @var string
      */
     public $functionName;
+
+    /**
+     * @var headerPassthrough
+     */
+    public $headerPassthrough;
 
     /**
      * @var string
@@ -201,6 +207,7 @@ class items extends Model
         'description' => 'description',
         'endpoint' => 'endpoint',
         'functionName' => 'functionName',
+        'headerPassthrough' => 'headerPassthrough',
         'lastValidationId' => 'lastValidationId',
         'lastValidationStatus' => 'lastValidationStatus',
         'marketSource' => 'marketSource',
@@ -243,6 +250,9 @@ class items extends Model
         }
         if (null !== $this->deploymentConfig) {
             $this->deploymentConfig->validate();
+        }
+        if (null !== $this->headerPassthrough) {
+            $this->headerPassthrough->validate();
         }
         if (null !== $this->marketSource) {
             $this->marketSource->validate();
@@ -318,6 +328,10 @@ class items extends Model
 
         if (null !== $this->functionName) {
             $res['functionName'] = $this->functionName;
+        }
+
+        if (null !== $this->headerPassthrough) {
+            $res['headerPassthrough'] = null !== $this->headerPassthrough ? $this->headerPassthrough->toArray($noStream) : $this->headerPassthrough;
         }
 
         if (null !== $this->lastValidationId) {
@@ -483,6 +497,10 @@ class items extends Model
 
         if (isset($map['functionName'])) {
             $model->functionName = $map['functionName'];
+        }
+
+        if (isset($map['headerPassthrough'])) {
+            $model->headerPassthrough = headerPassthrough::fromMap($map['headerPassthrough']);
         }
 
         if (isset($map['lastValidationId'])) {

@@ -12,6 +12,11 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\ListMcpsResponseBody\items\auth\
 class auth extends Model
 {
     /**
+     * @var string
+     */
+    public $authenticationType;
+
+    /**
      * @var codePackage
      */
     public $codePackage;
@@ -30,11 +35,18 @@ class auth extends Model
      * @var httpToMcp[]
      */
     public $httpToMcp;
+
+    /**
+     * @var string
+     */
+    public $oauth2CredentialId;
     protected $_name = [
+        'authenticationType' => 'authenticationType',
         'codePackage' => 'codePackage',
         'directProxy' => 'directProxy',
         'enabled' => 'enabled',
         'httpToMcp' => 'httpToMcp',
+        'oauth2CredentialId' => 'oauth2CredentialId',
     ];
 
     public function validate()
@@ -54,6 +66,10 @@ class auth extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->authenticationType) {
+            $res['authenticationType'] = $this->authenticationType;
+        }
+
         if (null !== $this->codePackage) {
             $res['codePackage'] = null !== $this->codePackage ? $this->codePackage->toArray($noStream) : $this->codePackage;
         }
@@ -77,6 +93,10 @@ class auth extends Model
             }
         }
 
+        if (null !== $this->oauth2CredentialId) {
+            $res['oauth2CredentialId'] = $this->oauth2CredentialId;
+        }
+
         return $res;
     }
 
@@ -88,6 +108,10 @@ class auth extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['authenticationType'])) {
+            $model->authenticationType = $map['authenticationType'];
+        }
+
         if (isset($map['codePackage'])) {
             $model->codePackage = codePackage::fromMap($map['codePackage']);
         }
@@ -109,6 +133,10 @@ class auth extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['oauth2CredentialId'])) {
+            $model->oauth2CredentialId = $map['oauth2CredentialId'];
         }
 
         return $model;

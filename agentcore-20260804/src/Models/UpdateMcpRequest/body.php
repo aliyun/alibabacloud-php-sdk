@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateMcpRequest;
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateMcpRequest\body\auth;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateMcpRequest\body\deploymentConfig;
+use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateMcpRequest\body\headerPassthrough;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\UpdateMcpRequest\body\virtualConfig;
 
 class body extends Model
@@ -47,6 +48,11 @@ class body extends Model
     public $expectedRevision;
 
     /**
+     * @var headerPassthrough
+     */
+    public $headerPassthrough;
+
+    /**
      * @var string
      */
     public $originProtocolVersion;
@@ -78,6 +84,7 @@ class body extends Model
         'deploymentConfig' => 'deploymentConfig',
         'description' => 'description',
         'expectedRevision' => 'expectedRevision',
+        'headerPassthrough' => 'headerPassthrough',
         'originProtocolVersion' => 'originProtocolVersion',
         'permissionMode' => 'permissionMode',
         'protocol' => 'protocol',
@@ -98,6 +105,9 @@ class body extends Model
         }
         if (null !== $this->deploymentConfig) {
             $this->deploymentConfig->validate();
+        }
+        if (null !== $this->headerPassthrough) {
+            $this->headerPassthrough->validate();
         }
         if (null !== $this->virtualConfig) {
             $this->virtualConfig->validate();
@@ -148,6 +158,10 @@ class body extends Model
 
         if (null !== $this->expectedRevision) {
             $res['expectedRevision'] = $this->expectedRevision;
+        }
+
+        if (null !== $this->headerPassthrough) {
+            $res['headerPassthrough'] = null !== $this->headerPassthrough ? $this->headerPassthrough->toArray($noStream) : $this->headerPassthrough;
         }
 
         if (null !== $this->originProtocolVersion) {
@@ -221,6 +235,10 @@ class body extends Model
 
         if (isset($map['expectedRevision'])) {
             $model->expectedRevision = $map['expectedRevision'];
+        }
+
+        if (isset($map['headerPassthrough'])) {
+            $model->headerPassthrough = headerPassthrough::fromMap($map['headerPassthrough']);
         }
 
         if (isset($map['originProtocolVersion'])) {
