@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Dms\V20250414\Models\ListAgenticGlobalSqlExecutionHistoriesResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Dms\V20250414\Models\ListAgenticGlobalSqlExecutionHistoriesResponseBody\data\protectedObjects;
 
 class data extends Model
 {
@@ -94,6 +95,16 @@ class data extends Model
     public $originalSql;
 
     /**
+     * @var bool
+     */
+    public $protectedObjectInvolved;
+
+    /**
+     * @var protectedObjects
+     */
+    public $protectedObjects;
+
+    /**
      * @var string
      */
     public $queryId;
@@ -140,6 +151,8 @@ class data extends Model
         'executionStatus' => 'ExecutionStatus',
         'networkType' => 'NetworkType',
         'originalSql' => 'OriginalSql',
+        'protectedObjectInvolved' => 'ProtectedObjectInvolved',
+        'protectedObjects' => 'ProtectedObjects',
         'queryId' => 'QueryId',
         'returnedRows' => 'ReturnedRows',
         'scenario' => 'Scenario',
@@ -150,6 +163,9 @@ class data extends Model
 
     public function validate()
     {
+        if (null !== $this->protectedObjects) {
+            $this->protectedObjects->validate();
+        }
         parent::validate();
     }
 
@@ -222,6 +238,14 @@ class data extends Model
 
         if (null !== $this->originalSql) {
             $res['OriginalSql'] = $this->originalSql;
+        }
+
+        if (null !== $this->protectedObjectInvolved) {
+            $res['ProtectedObjectInvolved'] = $this->protectedObjectInvolved;
+        }
+
+        if (null !== $this->protectedObjects) {
+            $res['ProtectedObjects'] = null !== $this->protectedObjects ? $this->protectedObjects->toArray($noStream) : $this->protectedObjects;
         }
 
         if (null !== $this->queryId) {
@@ -325,6 +349,14 @@ class data extends Model
 
         if (isset($map['OriginalSql'])) {
             $model->originalSql = $map['OriginalSql'];
+        }
+
+        if (isset($map['ProtectedObjectInvolved'])) {
+            $model->protectedObjectInvolved = $map['ProtectedObjectInvolved'];
+        }
+
+        if (isset($map['ProtectedObjects'])) {
+            $model->protectedObjects = protectedObjects::fromMap($map['ProtectedObjects']);
         }
 
         if (isset($map['QueryId'])) {

@@ -44,6 +44,11 @@ class ListAgenticGlobalSqlExecutionHistoriesRequest extends Model
     public $page;
 
     /**
+     * @var bool
+     */
+    public $protectedObjectInvolved;
+
+    /**
      * @var string
      */
     public $scenario;
@@ -75,6 +80,7 @@ class ListAgenticGlobalSqlExecutionHistoriesRequest extends Model
         'databaseUuid' => 'DatabaseUuid',
         'endTime' => 'EndTime',
         'page' => 'Page',
+        'protectedObjectInvolved' => 'ProtectedObjectInvolved',
         'scenario' => 'Scenario',
         'size' => 'Size',
         'sqlKeyword' => 'SqlKeyword',
@@ -116,6 +122,10 @@ class ListAgenticGlobalSqlExecutionHistoriesRequest extends Model
 
         if (null !== $this->page) {
             $res['Page'] = $this->page;
+        }
+
+        if (null !== $this->protectedObjectInvolved) {
+            $res['ProtectedObjectInvolved'] = $this->protectedObjectInvolved;
         }
 
         if (null !== $this->scenario) {
@@ -175,6 +185,10 @@ class ListAgenticGlobalSqlExecutionHistoriesRequest extends Model
 
         if (isset($map['Page'])) {
             $model->page = $map['Page'];
+        }
+
+        if (isset($map['ProtectedObjectInvolved'])) {
+            $model->protectedObjectInvolved = $map['ProtectedObjectInvolved'];
         }
 
         if (isset($map['Scenario'])) {

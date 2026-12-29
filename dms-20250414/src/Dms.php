@@ -6048,7 +6048,7 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
+     * Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
      *
      * @param request - ListAgenticGlobalSqlExecutionHistoriesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -6092,6 +6092,10 @@ class Dms extends OpenApiClient
             @$query['Page'] = $request->page;
         }
 
+        if (null !== $request->protectedObjectInvolved) {
+            @$query['ProtectedObjectInvolved'] = $request->protectedObjectInvolved;
+        }
+
         if (null !== $request->scenario) {
             @$query['Scenario'] = $request->scenario;
         }
@@ -6131,7 +6135,7 @@ class Dms extends OpenApiClient
     }
 
     /**
-     * Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
+     * Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
      *
      * @param request - ListAgenticGlobalSqlExecutionHistoriesRequest
      *
@@ -6274,6 +6278,10 @@ class Dms extends OpenApiClient
 
         if (null !== $request->page) {
             @$query['Page'] = $request->page;
+        }
+
+        if (null !== $request->protectedObjectInvolved) {
+            @$query['ProtectedObjectInvolved'] = $request->protectedObjectInvolved;
         }
 
         if (null !== $request->scenario) {
