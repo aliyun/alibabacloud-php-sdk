@@ -119,6 +119,11 @@ class HttpApiDeployConfig extends Model
     public $systemModelTiers;
 
     /**
+     * @var TaskDifficultyRouting
+     */
+    public $taskDifficultyRouting;
+
+    /**
      * @var TaskScenarioRouting
      */
     public $taskScenarioRouting;
@@ -144,6 +149,7 @@ class HttpApiDeployConfig extends Model
         'serviceConfigs' => 'serviceConfigs',
         'subDomains' => 'subDomains',
         'systemModelTiers' => 'systemModelTiers',
+        'taskDifficultyRouting' => 'taskDifficultyRouting',
         'taskScenarioRouting' => 'taskScenarioRouting',
     ];
 
@@ -187,6 +193,9 @@ class HttpApiDeployConfig extends Model
         }
         if (\is_array($this->systemModelTiers)) {
             Model::validateArray($this->systemModelTiers);
+        }
+        if (null !== $this->taskDifficultyRouting) {
+            $this->taskDifficultyRouting->validate();
         }
         if (null !== $this->taskScenarioRouting) {
             $this->taskScenarioRouting->validate();
@@ -342,6 +351,10 @@ class HttpApiDeployConfig extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->taskDifficultyRouting) {
+            $res['taskDifficultyRouting'] = null !== $this->taskDifficultyRouting ? $this->taskDifficultyRouting->toArray($noStream) : $this->taskDifficultyRouting;
         }
 
         if (null !== $this->taskScenarioRouting) {
@@ -504,6 +517,10 @@ class HttpApiDeployConfig extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['taskDifficultyRouting'])) {
+            $model->taskDifficultyRouting = TaskDifficultyRouting::fromMap($map['taskDifficultyRouting']);
         }
 
         if (isset($map['taskScenarioRouting'])) {

@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayQuotaRuleSubjectUsage
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayQuotaRuleSubjectUsageResponseBody\data\details;
+use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayQuotaRuleSubjectUsageResponseBody\data\periodCredit;
 
 class data extends Model
 {
@@ -50,6 +51,11 @@ class data extends Model
     public $overLimit;
 
     /**
+     * @var periodCredit
+     */
+    public $periodCredit;
+
+    /**
      * @var string
      */
     public $quotaDimension;
@@ -82,6 +88,7 @@ class data extends Model
         'outputAmount' => 'outputAmount',
         'outputAmountDecimal' => 'outputAmountDecimal',
         'overLimit' => 'overLimit',
+        'periodCredit' => 'periodCredit',
         'quotaDimension' => 'quotaDimension',
         'subjectType' => 'subjectType',
         'totalQuota' => 'totalQuota',
@@ -93,6 +100,9 @@ class data extends Model
     {
         if (null !== $this->details) {
             $this->details->validate();
+        }
+        if (null !== $this->periodCredit) {
+            $this->periodCredit->validate();
         }
         parent::validate();
     }
@@ -130,6 +140,10 @@ class data extends Model
 
         if (null !== $this->overLimit) {
             $res['overLimit'] = $this->overLimit;
+        }
+
+        if (null !== $this->periodCredit) {
+            $res['periodCredit'] = null !== $this->periodCredit ? $this->periodCredit->toArray($noStream) : $this->periodCredit;
         }
 
         if (null !== $this->quotaDimension) {
@@ -193,6 +207,10 @@ class data extends Model
 
         if (isset($map['overLimit'])) {
             $model->overLimit = $map['overLimit'];
+        }
+
+        if (isset($map['periodCredit'])) {
+            $model->periodCredit = periodCredit::fromMap($map['periodCredit']);
         }
 
         if (isset($map['quotaDimension'])) {
