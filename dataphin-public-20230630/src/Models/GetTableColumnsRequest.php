@@ -14,6 +14,11 @@ class GetTableColumnsRequest extends Model
     public $catalog;
 
     /**
+     * @var bool
+     */
+    public $includeStandards;
+
+    /**
      * @var int
      */
     public $opTenantId;
@@ -34,6 +39,7 @@ class GetTableColumnsRequest extends Model
     public $tableName;
     protected $_name = [
         'catalog' => 'Catalog',
+        'includeStandards' => 'IncludeStandards',
         'opTenantId' => 'OpTenantId',
         'opUserId' => 'OpUserId',
         'tableGuid' => 'TableGuid',
@@ -50,6 +56,10 @@ class GetTableColumnsRequest extends Model
         $res = [];
         if (null !== $this->catalog) {
             $res['Catalog'] = $this->catalog;
+        }
+
+        if (null !== $this->includeStandards) {
+            $res['IncludeStandards'] = $this->includeStandards;
         }
 
         if (null !== $this->opTenantId) {
@@ -81,6 +91,10 @@ class GetTableColumnsRequest extends Model
         $model = new self();
         if (isset($map['Catalog'])) {
             $model->catalog = $map['Catalog'];
+        }
+
+        if (isset($map['IncludeStandards'])) {
+            $model->includeStandards = $map['IncludeStandards'];
         }
 
         if (isset($map['OpTenantId'])) {

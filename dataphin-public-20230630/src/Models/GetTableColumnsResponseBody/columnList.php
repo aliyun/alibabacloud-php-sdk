@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetTableColumnsResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetTableColumnsResponseBody\columnList\standardRuleInfo;
 
 class columnList extends Model
 {
@@ -114,6 +115,11 @@ class columnList extends Model
     public $seqNumber;
 
     /**
+     * @var standardRuleInfo[]
+     */
+    public $standardRuleInfo;
+
+    /**
      * @var string
      */
     public $tableGuid;
@@ -149,6 +155,7 @@ class columnList extends Model
         'name' => 'Name',
         'nullable' => 'Nullable',
         'seqNumber' => 'SeqNumber',
+        'standardRuleInfo' => 'StandardRuleInfo',
         'tableGuid' => 'TableGuid',
         'tableName' => 'TableName',
         'visitCount30d' => 'VisitCount30d',
@@ -156,6 +163,9 @@ class columnList extends Model
 
     public function validate()
     {
+        if (\is_array($this->standardRuleInfo)) {
+            Model::validateArray($this->standardRuleInfo);
+        }
         parent::validate();
     }
 
@@ -244,6 +254,17 @@ class columnList extends Model
 
         if (null !== $this->seqNumber) {
             $res['SeqNumber'] = $this->seqNumber;
+        }
+
+        if (null !== $this->standardRuleInfo) {
+            if (\is_array($this->standardRuleInfo)) {
+                $res['StandardRuleInfo'] = [];
+                $n1 = 0;
+                foreach ($this->standardRuleInfo as $item1) {
+                    $res['StandardRuleInfo'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->tableGuid) {
@@ -351,6 +372,17 @@ class columnList extends Model
 
         if (isset($map['SeqNumber'])) {
             $model->seqNumber = $map['SeqNumber'];
+        }
+
+        if (isset($map['StandardRuleInfo'])) {
+            if (!empty($map['StandardRuleInfo'])) {
+                $model->standardRuleInfo = [];
+                $n1 = 0;
+                foreach ($map['StandardRuleInfo'] as $item1) {
+                    $model->standardRuleInfo[$n1] = standardRuleInfo::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['TableGuid'])) {
