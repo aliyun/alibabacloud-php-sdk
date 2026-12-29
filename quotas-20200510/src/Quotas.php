@@ -25,6 +25,8 @@ use AlibabaCloud\SDK\Quotas\V20200510\Models\GetQuotaAlarmRequest;
 use AlibabaCloud\SDK\Quotas\V20200510\Models\GetQuotaAlarmResponse;
 use AlibabaCloud\SDK\Quotas\V20200510\Models\GetQuotaApplicationApprovalRequest;
 use AlibabaCloud\SDK\Quotas\V20200510\Models\GetQuotaApplicationApprovalResponse;
+use AlibabaCloud\SDK\Quotas\V20200510\Models\GetQuotaApplicationProgressInfoRequest;
+use AlibabaCloud\SDK\Quotas\V20200510\Models\GetQuotaApplicationProgressInfoResponse;
 use AlibabaCloud\SDK\Quotas\V20200510\Models\GetQuotaApplicationRequest;
 use AlibabaCloud\SDK\Quotas\V20200510\Models\GetQuotaApplicationResponse;
 use AlibabaCloud\SDK\Quotas\V20200510\Models\GetQuotaTemplateServiceStatusRequest;
@@ -65,6 +67,9 @@ use AlibabaCloud\SDK\Quotas\V20200510\Models\StartQuotaUtilizationReportRequest;
 use AlibabaCloud\SDK\Quotas\V20200510\Models\StartQuotaUtilizationReportResponse;
 use AlibabaCloud\SDK\Quotas\V20200510\Models\UpdateQuotaAlarmRequest;
 use AlibabaCloud\SDK\Quotas\V20200510\Models\UpdateQuotaAlarmResponse;
+use AlibabaCloud\SDK\Quotas\V20200510\Models\WithdrawQuotaApplicationRequest;
+use AlibabaCloud\SDK\Quotas\V20200510\Models\WithdrawQuotaApplicationResponse;
+use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
 use Darabonba\OpenApi\OpenApiClient;
@@ -75,6 +80,9 @@ class Quotas extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $this->_productId = 'quotas';
+        $gatewayClient = new Client();
+        $this->_spi = $gatewayClient;
         $this->_endpointRule = 'central';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('quotas', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
@@ -950,6 +958,63 @@ class Quotas extends OpenApiClient
     }
 
     /**
+     * 获取配额申请流程信息.
+     *
+     * @param request - GetQuotaApplicationProgressInfoRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetQuotaApplicationProgressInfoResponse
+     *
+     * @param GetQuotaApplicationProgressInfoRequest $request
+     * @param RuntimeOptions                         $runtime
+     *
+     * @return GetQuotaApplicationProgressInfoResponse
+     */
+    public function getQuotaApplicationProgressInfoWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->applicationId) {
+            @$body['ApplicationId'] = $request->applicationId;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetQuotaApplicationProgressInfo',
+            'version' => '2020-05-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetQuotaApplicationProgressInfoResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 获取配额申请流程信息.
+     *
+     * @param request - GetQuotaApplicationProgressInfoRequest
+     *
+     * @returns GetQuotaApplicationProgressInfoResponse
+     *
+     * @param GetQuotaApplicationProgressInfoRequest $request
+     *
+     * @return GetQuotaApplicationProgressInfoResponse
+     */
+    public function getQuotaApplicationProgressInfo($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getQuotaApplicationProgressInfoWithOptions($request, $runtime);
+    }
+
+    /**
      * Queries the status of the quota template.
      *
      * @remarks
@@ -1013,7 +1078,7 @@ class Quotas extends OpenApiClient
     }
 
     /**
-     * 获取配额使用率概览.
+     * Retrieves an overview of quota utilization.
      *
      * @param request - GetQuotaUtilizationOverviewRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1052,7 +1117,7 @@ class Quotas extends OpenApiClient
     }
 
     /**
-     * 获取配额使用率概览.
+     * Retrieves an overview of quota utilization.
      *
      * @param request - GetQuotaUtilizationOverviewRequest
      *
@@ -1352,7 +1417,7 @@ class Quotas extends OpenApiClient
     }
 
     /**
-     * Queries the quotas of a specified cloud service.
+     * Queries the list of quotas for a specified cloud service.
      *
      * @param request - ListProductQuotasRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1427,7 +1492,7 @@ class Quotas extends OpenApiClient
     }
 
     /**
-     * Queries the quotas of a specified cloud service.
+     * Queries the list of quotas for a specified cloud service.
      *
      * @param request - ListProductQuotasRequest
      *
@@ -1763,7 +1828,7 @@ class Quotas extends OpenApiClient
     }
 
     /**
-     * Queries the details of quota increase applications for a member in a resource directory.
+     * Queries the details of quota increase applications for members in a resource directory.
      *
      * @param request - ListQuotaApplicationsDetailForTemplateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1830,7 +1895,7 @@ class Quotas extends OpenApiClient
     }
 
     /**
-     * Queries the details of quota increase applications for a member in a resource directory.
+     * Queries the details of quota increase applications for members in a resource directory.
      *
      * @param request - ListQuotaApplicationsDetailForTemplateRequest
      *
@@ -1933,7 +1998,7 @@ class Quotas extends OpenApiClient
     }
 
     /**
-     * 列举配额使用率报告.
+     * Lists quota utilization reports.
      *
      * @param request - ListQuotaUtilizationReportRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2000,7 +2065,7 @@ class Quotas extends OpenApiClient
     }
 
     /**
-     * 列举配额使用率报告.
+     * Lists quota utilization reports.
      *
      * @param request - ListQuotaUtilizationReportRequest
      *
@@ -2245,7 +2310,7 @@ class Quotas extends OpenApiClient
     }
 
     /**
-     * 发起配额使用率报告查询.
+     * Initiates a quota usage report query. This API applies only to general quotas.
      *
      * @param request - StartQuotaUtilizationReportRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2277,7 +2342,7 @@ class Quotas extends OpenApiClient
     }
 
     /**
-     * 发起配额使用率报告查询.
+     * Initiates a quota usage report query. This API applies only to general quotas.
      *
      * @param request - StartQuotaUtilizationReportRequest
      *
@@ -2375,5 +2440,66 @@ class Quotas extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updateQuotaAlarmWithOptions($request, $runtime);
+    }
+
+    /**
+     * Withdraws a quota increase application.
+     *
+     * @param request - WithdrawQuotaApplicationRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns WithdrawQuotaApplicationResponse
+     *
+     * @param WithdrawQuotaApplicationRequest $request
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return WithdrawQuotaApplicationResponse
+     */
+    public function withdrawQuotaApplicationWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->applicationId) {
+            @$body['ApplicationId'] = $request->applicationId;
+        }
+
+        if (null !== $request->reason) {
+            @$body['Reason'] = $request->reason;
+        }
+
+        $req = new OpenApiRequest([
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'WithdrawQuotaApplication',
+            'version' => '2020-05-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return WithdrawQuotaApplicationResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Withdraws a quota increase application.
+     *
+     * @param request - WithdrawQuotaApplicationRequest
+     *
+     * @returns WithdrawQuotaApplicationResponse
+     *
+     * @param WithdrawQuotaApplicationRequest $request
+     *
+     * @return WithdrawQuotaApplicationResponse
+     */
+    public function withdrawQuotaApplication($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->withdrawQuotaApplicationWithOptions($request, $runtime);
     }
 }
