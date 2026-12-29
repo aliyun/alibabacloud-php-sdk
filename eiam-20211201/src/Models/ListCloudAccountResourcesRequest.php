@@ -19,6 +19,11 @@ class ListCloudAccountResourcesRequest extends Model
     public $cloudAccountResourceEntityType;
 
     /**
+     * @var string[]
+     */
+    public $cloudAccountResourceIds;
+
+    /**
      * @var string
      */
     public $cloudAccountResourceNameContains;
@@ -45,6 +50,7 @@ class ListCloudAccountResourcesRequest extends Model
     protected $_name = [
         'cloudAccountId' => 'CloudAccountId',
         'cloudAccountResourceEntityType' => 'CloudAccountResourceEntityType',
+        'cloudAccountResourceIds' => 'CloudAccountResourceIds',
         'cloudAccountResourceNameContains' => 'CloudAccountResourceNameContains',
         'cloudAccountResourceNamePrefix' => 'CloudAccountResourceNamePrefix',
         'instanceId' => 'InstanceId',
@@ -54,6 +60,9 @@ class ListCloudAccountResourcesRequest extends Model
 
     public function validate()
     {
+        if (\is_array($this->cloudAccountResourceIds)) {
+            Model::validateArray($this->cloudAccountResourceIds);
+        }
         parent::validate();
     }
 
@@ -66,6 +75,17 @@ class ListCloudAccountResourcesRequest extends Model
 
         if (null !== $this->cloudAccountResourceEntityType) {
             $res['CloudAccountResourceEntityType'] = $this->cloudAccountResourceEntityType;
+        }
+
+        if (null !== $this->cloudAccountResourceIds) {
+            if (\is_array($this->cloudAccountResourceIds)) {
+                $res['CloudAccountResourceIds'] = [];
+                $n1 = 0;
+                foreach ($this->cloudAccountResourceIds as $item1) {
+                    $res['CloudAccountResourceIds'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->cloudAccountResourceNameContains) {
@@ -105,6 +125,17 @@ class ListCloudAccountResourcesRequest extends Model
 
         if (isset($map['CloudAccountResourceEntityType'])) {
             $model->cloudAccountResourceEntityType = $map['CloudAccountResourceEntityType'];
+        }
+
+        if (isset($map['CloudAccountResourceIds'])) {
+            if (!empty($map['CloudAccountResourceIds'])) {
+                $model->cloudAccountResourceIds = [];
+                $n1 = 0;
+                foreach ($map['CloudAccountResourceIds'] as $item1) {
+                    $model->cloudAccountResourceIds[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['CloudAccountResourceNameContains'])) {

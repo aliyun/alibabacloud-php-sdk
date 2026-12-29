@@ -9,6 +9,7 @@ use AlibabaCloud\SDK\Eiam\V20211201\Models\GetCloudAccountResponseBody\cloudAcco
 use AlibabaCloud\SDK\Eiam\V20211201\Models\GetCloudAccountResponseBody\cloudAccount\cloudAccountOwner;
 use AlibabaCloud\SDK\Eiam\V20211201\Models\GetCloudAccountResponseBody\cloudAccount\cloudAccountProviderConfig;
 use AlibabaCloud\SDK\Eiam\V20211201\Models\GetCloudAccountResponseBody\cloudAccount\privilegeHostingError;
+use AlibabaCloud\SDK\Eiam\V20211201\Models\GetCloudAccountResponseBody\cloudAccount\userSsoError;
 
 class cloudAccount extends Model
 {
@@ -101,6 +102,16 @@ class cloudAccount extends Model
      * @var int
      */
     public $updateTime;
+
+    /**
+     * @var userSsoError
+     */
+    public $userSsoError;
+
+    /**
+     * @var string
+     */
+    public $userSsoStatus;
     protected $_name = [
         'cloudAccountExternalId' => 'CloudAccountExternalId',
         'cloudAccountHealth' => 'CloudAccountHealth',
@@ -120,6 +131,8 @@ class cloudAccount extends Model
         'privilegeHostingState' => 'PrivilegeHostingState',
         'privilegeStatus' => 'PrivilegeStatus',
         'updateTime' => 'UpdateTime',
+        'userSsoError' => 'UserSsoError',
+        'userSsoStatus' => 'UserSsoStatus',
     ];
 
     public function validate()
@@ -138,6 +151,9 @@ class cloudAccount extends Model
         }
         if (null !== $this->privilegeHostingError) {
             $this->privilegeHostingError->validate();
+        }
+        if (null !== $this->userSsoError) {
+            $this->userSsoError->validate();
         }
         parent::validate();
     }
@@ -222,6 +238,14 @@ class cloudAccount extends Model
 
         if (null !== $this->updateTime) {
             $res['UpdateTime'] = $this->updateTime;
+        }
+
+        if (null !== $this->userSsoError) {
+            $res['UserSsoError'] = null !== $this->userSsoError ? $this->userSsoError->toArray($noStream) : $this->userSsoError;
+        }
+
+        if (null !== $this->userSsoStatus) {
+            $res['UserSsoStatus'] = $this->userSsoStatus;
         }
 
         return $res;
@@ -312,6 +336,14 @@ class cloudAccount extends Model
 
         if (isset($map['UpdateTime'])) {
             $model->updateTime = $map['UpdateTime'];
+        }
+
+        if (isset($map['UserSsoError'])) {
+            $model->userSsoError = userSsoError::fromMap($map['UserSsoError']);
+        }
+
+        if (isset($map['UserSsoStatus'])) {
+            $model->userSsoStatus = $map['UserSsoStatus'];
         }
 
         return $model;

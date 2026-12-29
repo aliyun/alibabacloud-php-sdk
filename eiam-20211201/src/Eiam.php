@@ -3123,6 +3123,10 @@ class Eiam extends OpenApiClient
             @$query['InstanceId'] = $request->instanceId;
         }
 
+        if (null !== $request->permissionEntityType) {
+            @$query['PermissionEntityType'] = $request->permissionEntityType;
+        }
+
         if (null !== $request->roleMaxSessionDurationSeconds) {
             @$query['RoleMaxSessionDurationSeconds'] = $request->roleMaxSessionDurationSeconds;
         }
@@ -16323,7 +16327,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.
+     * Queries the cloud account resource list with paging.
      *
      * @param request - ListCloudAccountResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16345,6 +16349,10 @@ class Eiam extends OpenApiClient
 
         if (null !== $request->cloudAccountResourceEntityType) {
             @$query['CloudAccountResourceEntityType'] = $request->cloudAccountResourceEntityType;
+        }
+
+        if (null !== $request->cloudAccountResourceIds) {
+            @$query['CloudAccountResourceIds'] = $request->cloudAccountResourceIds;
         }
 
         if (null !== $request->cloudAccountResourceNameContains) {
@@ -16386,7 +16394,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.
+     * Queries the cloud account resource list with paging.
      *
      * @param request - ListCloudAccountResourcesRequest
      *
@@ -16481,7 +16489,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the information of one or more cloud roles by using paging.
+     * Queries the information of one or more cloud account roles by using paging.
      *
      * @param request - ListCloudAccountRolesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16548,7 +16556,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the information of one or more cloud roles by using paging.
+     * Queries the information of one or more cloud account roles by using paging.
      *
      * @param request - ListCloudAccountRolesRequest
      *
@@ -16566,7 +16574,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the information about one or more cloud accounts by using paging.
+     * Queries the information of one or more cloud accounts by using paging.
      *
      * @param request - ListCloudAccountsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16629,7 +16637,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the information about one or more cloud accounts by using paging.
+     * Queries the information of one or more cloud accounts by using paging.
      *
      * @param request - ListCloudAccountsRequest
      *
@@ -16647,7 +16655,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the information of one or more permission templates by using a paged query. This operation supports paging.
+     * Queries the information of one or more permission templates by paging.
      *
      * @param request - ListCloudPermissionTemplatesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -16722,7 +16730,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Queries the information of one or more permission templates by using a paged query. This operation supports paging.
+     * Queries the information of one or more permission templates by paging.
      *
      * @param request - ListCloudPermissionTemplatesRequest
      *

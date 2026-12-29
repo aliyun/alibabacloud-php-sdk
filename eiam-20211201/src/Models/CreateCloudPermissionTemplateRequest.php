@@ -61,6 +61,11 @@ class CreateCloudPermissionTemplateRequest extends Model
     public $instanceId;
 
     /**
+     * @var string
+     */
+    public $permissionEntityType;
+
+    /**
      * @var int
      */
     public $roleMaxSessionDurationSeconds;
@@ -80,6 +85,7 @@ class CreateCloudPermissionTemplateRequest extends Model
         'cloudPermissionTemplateUsageType' => 'CloudPermissionTemplateUsageType',
         'description' => 'Description',
         'instanceId' => 'InstanceId',
+        'permissionEntityType' => 'PermissionEntityType',
         'roleMaxSessionDurationSeconds' => 'RoleMaxSessionDurationSeconds',
         'stsTokenDefaultDurationSeconds' => 'StsTokenDefaultDurationSeconds',
     ];
@@ -143,6 +149,10 @@ class CreateCloudPermissionTemplateRequest extends Model
 
         if (null !== $this->instanceId) {
             $res['InstanceId'] = $this->instanceId;
+        }
+
+        if (null !== $this->permissionEntityType) {
+            $res['PermissionEntityType'] = $this->permissionEntityType;
         }
 
         if (null !== $this->roleMaxSessionDurationSeconds) {
@@ -209,6 +219,10 @@ class CreateCloudPermissionTemplateRequest extends Model
 
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
+        }
+
+        if (isset($map['PermissionEntityType'])) {
+            $model->permissionEntityType = $map['PermissionEntityType'];
         }
 
         if (isset($map['RoleMaxSessionDurationSeconds'])) {

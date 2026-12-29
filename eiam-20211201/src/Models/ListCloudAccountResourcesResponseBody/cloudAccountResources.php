@@ -12,6 +12,11 @@ class cloudAccountResources extends Model
     /**
      * @var string
      */
+    public $accessKeyStatus;
+
+    /**
+     * @var string
+     */
     public $cloudAccountId;
 
     /**
@@ -54,6 +59,7 @@ class cloudAccountResources extends Model
      */
     public $updateTime;
     protected $_name = [
+        'accessKeyStatus' => 'AccessKeyStatus',
         'cloudAccountId' => 'CloudAccountId',
         'cloudAccountResourceEntityId' => 'CloudAccountResourceEntityId',
         'cloudAccountResourceEntityType' => 'CloudAccountResourceEntityType',
@@ -76,6 +82,10 @@ class cloudAccountResources extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->accessKeyStatus) {
+            $res['AccessKeyStatus'] = $this->accessKeyStatus;
+        }
+
         if (null !== $this->cloudAccountId) {
             $res['CloudAccountId'] = $this->cloudAccountId;
         }
@@ -123,6 +133,10 @@ class cloudAccountResources extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AccessKeyStatus'])) {
+            $model->accessKeyStatus = $map['AccessKeyStatus'];
+        }
+
         if (isset($map['CloudAccountId'])) {
             $model->cloudAccountId = $map['CloudAccountId'];
         }
