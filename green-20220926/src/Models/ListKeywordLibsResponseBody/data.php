@@ -9,6 +9,16 @@ use AlibabaCloud\Dara\Model;
 class data extends Model
 {
     /**
+     * @var bool
+     */
+    public $distanceEnabled;
+
+    /**
+     * @var int
+     */
+    public $distanceValue;
+
+    /**
      * @var string
      */
     public $gmtModified;
@@ -29,6 +39,11 @@ class data extends Model
     public $libName;
 
     /**
+     * @var string
+     */
+    public $matchMode;
+
+    /**
      * @var string[]
      */
     public $preprocessList;
@@ -43,10 +58,13 @@ class data extends Model
      */
     public $uid;
     protected $_name = [
+        'distanceEnabled' => 'DistanceEnabled',
+        'distanceValue' => 'DistanceValue',
         'gmtModified' => 'GmtModified',
         'keywordCount' => 'KeywordCount',
         'libId' => 'LibId',
         'libName' => 'LibName',
+        'matchMode' => 'MatchMode',
         'preprocessList' => 'PreprocessList',
         'serviceCodes' => 'ServiceCodes',
         'uid' => 'Uid',
@@ -63,6 +81,14 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->distanceEnabled) {
+            $res['DistanceEnabled'] = $this->distanceEnabled;
+        }
+
+        if (null !== $this->distanceValue) {
+            $res['DistanceValue'] = $this->distanceValue;
+        }
+
         if (null !== $this->gmtModified) {
             $res['GmtModified'] = $this->gmtModified;
         }
@@ -77,6 +103,10 @@ class data extends Model
 
         if (null !== $this->libName) {
             $res['LibName'] = $this->libName;
+        }
+
+        if (null !== $this->matchMode) {
+            $res['MatchMode'] = $this->matchMode;
         }
 
         if (null !== $this->preprocessList) {
@@ -109,6 +139,14 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['DistanceEnabled'])) {
+            $model->distanceEnabled = $map['DistanceEnabled'];
+        }
+
+        if (isset($map['DistanceValue'])) {
+            $model->distanceValue = $map['DistanceValue'];
+        }
+
         if (isset($map['GmtModified'])) {
             $model->gmtModified = $map['GmtModified'];
         }
@@ -123,6 +161,10 @@ class data extends Model
 
         if (isset($map['LibName'])) {
             $model->libName = $map['LibName'];
+        }
+
+        if (isset($map['MatchMode'])) {
+            $model->matchMode = $map['MatchMode'];
         }
 
         if (isset($map['PreprocessList'])) {

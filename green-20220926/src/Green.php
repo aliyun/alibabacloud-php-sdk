@@ -7024,7 +7024,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Queries a list of keyword libraries.
+     * Lists keyword libraries.
      *
      * @param request - ListKeywordLibsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7071,7 +7071,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Queries a list of keyword libraries.
+     * Lists keyword libraries.
      *
      * @param request - ListKeywordLibsRequest
      *
@@ -8999,7 +8999,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Edits a keyword library.
+     * Updates a keyword library.
      *
      * @param request - UpdateKeywordLibRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -9015,6 +9015,18 @@ class Green extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->distanceEnabled) {
+            @$query['DistanceEnabled'] = $request->distanceEnabled;
+        }
+
+        if (null !== $request->distanceValue) {
+            @$query['DistanceValue'] = $request->distanceValue;
+        }
+
+        if (null !== $request->matchMode) {
+            @$query['MatchMode'] = $request->matchMode;
+        }
+
         if (null !== $request->regionId) {
             @$query['RegionId'] = $request->regionId;
         }
@@ -9052,7 +9064,7 @@ class Green extends OpenApiClient
     }
 
     /**
-     * Edits a keyword library.
+     * Updates a keyword library.
      *
      * @param request - UpdateKeywordLibRequest
      *
