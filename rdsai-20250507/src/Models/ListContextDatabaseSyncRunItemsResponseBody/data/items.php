@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\RdsAi\V20250507\Models\ListContextDatabaseSyncRunItemsResponseBody\data;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\RdsAi\V20250507\Models\ListContextDatabaseSyncRunItemsResponseBody\data\items\nodeResult;
 
 class items extends Model
 {
@@ -29,6 +30,11 @@ class items extends Model
     public $decisionCategory;
 
     /**
+     * @var string
+     */
+    public $itemKind;
+
+    /**
      * @var int
      */
     public $linkHop;
@@ -37,6 +43,16 @@ class items extends Model
      * @var string
      */
     public $linkParentProviderDocumentId;
+
+    /**
+     * @var string
+     */
+    public $nodeItemKey;
+
+    /**
+     * @var nodeResult
+     */
+    public $nodeResult;
 
     /**
      * @var string
@@ -72,13 +88,21 @@ class items extends Model
      * @var string
      */
     public $updatedAt;
+
+    /**
+     * @var string
+     */
+    public $writeState;
     protected $_name = [
         'artifactIndex' => 'ArtifactIndex',
         'ctxdbDocumentId' => 'CtxdbDocumentId',
         'decision' => 'Decision',
         'decisionCategory' => 'DecisionCategory',
+        'itemKind' => 'ItemKind',
         'linkHop' => 'LinkHop',
         'linkParentProviderDocumentId' => 'LinkParentProviderDocumentId',
+        'nodeItemKey' => 'NodeItemKey',
+        'nodeResult' => 'NodeResult',
         'providerDocumentId' => 'ProviderDocumentId',
         'reason' => 'Reason',
         'sizeBytes' => 'SizeBytes',
@@ -86,10 +110,14 @@ class items extends Model
         'sourceRecordId' => 'SourceRecordId',
         'title' => 'Title',
         'updatedAt' => 'UpdatedAt',
+        'writeState' => 'WriteState',
     ];
 
     public function validate()
     {
+        if (null !== $this->nodeResult) {
+            $this->nodeResult->validate();
+        }
         parent::validate();
     }
 
@@ -112,12 +140,24 @@ class items extends Model
             $res['DecisionCategory'] = $this->decisionCategory;
         }
 
+        if (null !== $this->itemKind) {
+            $res['ItemKind'] = $this->itemKind;
+        }
+
         if (null !== $this->linkHop) {
             $res['LinkHop'] = $this->linkHop;
         }
 
         if (null !== $this->linkParentProviderDocumentId) {
             $res['LinkParentProviderDocumentId'] = $this->linkParentProviderDocumentId;
+        }
+
+        if (null !== $this->nodeItemKey) {
+            $res['NodeItemKey'] = $this->nodeItemKey;
+        }
+
+        if (null !== $this->nodeResult) {
+            $res['NodeResult'] = null !== $this->nodeResult ? $this->nodeResult->toArray($noStream) : $this->nodeResult;
         }
 
         if (null !== $this->providerDocumentId) {
@@ -148,6 +188,10 @@ class items extends Model
             $res['UpdatedAt'] = $this->updatedAt;
         }
 
+        if (null !== $this->writeState) {
+            $res['WriteState'] = $this->writeState;
+        }
+
         return $res;
     }
 
@@ -175,12 +219,24 @@ class items extends Model
             $model->decisionCategory = $map['DecisionCategory'];
         }
 
+        if (isset($map['ItemKind'])) {
+            $model->itemKind = $map['ItemKind'];
+        }
+
         if (isset($map['LinkHop'])) {
             $model->linkHop = $map['LinkHop'];
         }
 
         if (isset($map['LinkParentProviderDocumentId'])) {
             $model->linkParentProviderDocumentId = $map['LinkParentProviderDocumentId'];
+        }
+
+        if (isset($map['NodeItemKey'])) {
+            $model->nodeItemKey = $map['NodeItemKey'];
+        }
+
+        if (isset($map['NodeResult'])) {
+            $model->nodeResult = nodeResult::fromMap($map['NodeResult']);
         }
 
         if (isset($map['ProviderDocumentId'])) {
@@ -209,6 +265,10 @@ class items extends Model
 
         if (isset($map['UpdatedAt'])) {
             $model->updatedAt = $map['UpdatedAt'];
+        }
+
+        if (isset($map['WriteState'])) {
+            $model->writeState = $map['WriteState'];
         }
 
         return $model;

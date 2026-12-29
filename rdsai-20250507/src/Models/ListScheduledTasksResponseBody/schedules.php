@@ -19,6 +19,11 @@ class schedules extends Model
     public $description;
 
     /**
+     * @var bool
+     */
+    public $enabled;
+
+    /**
      * @var string
      */
     public $frequency;
@@ -80,6 +85,7 @@ class schedules extends Model
     protected $_name = [
         'createTime' => 'CreateTime',
         'description' => 'Description',
+        'enabled' => 'Enabled',
         'frequency' => 'Frequency',
         'inspectionItems' => 'InspectionItems',
         'instanceCount' => 'InstanceCount',
@@ -108,6 +114,10 @@ class schedules extends Model
 
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->enabled) {
+            $res['Enabled'] = $this->enabled;
         }
 
         if (null !== $this->frequency) {
@@ -175,6 +185,10 @@ class schedules extends Model
 
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['Enabled'])) {
+            $model->enabled = $map['Enabled'];
         }
 
         if (isset($map['Frequency'])) {

@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\RdsAi\V20250507\Models\GetContextDatabaseSyncRunResponseBody\data;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\RdsAi\V20250507\Models\GetContextDatabaseSyncRunResponseBody\data\summary\nodes;
 
 class summary extends Model
 {
@@ -27,6 +28,11 @@ class summary extends Model
      * @var int
      */
     public $metadataUpdated;
+
+    /**
+     * @var nodes
+     */
+    public $nodes;
 
     /**
      * @var int
@@ -57,6 +63,7 @@ class summary extends Model
         'deferred' => 'Deferred',
         'failed' => 'Failed',
         'metadataUpdated' => 'MetadataUpdated',
+        'nodes' => 'Nodes',
         'processing' => 'Processing',
         'skipped' => 'Skipped',
         'unchanged' => 'Unchanged',
@@ -66,6 +73,9 @@ class summary extends Model
 
     public function validate()
     {
+        if (null !== $this->nodes) {
+            $this->nodes->validate();
+        }
         parent::validate();
     }
 
@@ -86,6 +96,10 @@ class summary extends Model
 
         if (null !== $this->metadataUpdated) {
             $res['MetadataUpdated'] = $this->metadataUpdated;
+        }
+
+        if (null !== $this->nodes) {
+            $res['Nodes'] = null !== $this->nodes ? $this->nodes->toArray($noStream) : $this->nodes;
         }
 
         if (null !== $this->processing) {
@@ -133,6 +147,10 @@ class summary extends Model
 
         if (isset($map['MetadataUpdated'])) {
             $model->metadataUpdated = $map['MetadataUpdated'];
+        }
+
+        if (isset($map['Nodes'])) {
+            $model->nodes = nodes::fromMap($map['Nodes']);
         }
 
         if (isset($map['Processing'])) {

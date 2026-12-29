@@ -16,7 +16,17 @@ class CreateContextDatabaseSyncJobShrinkRequest extends Model
     /**
      * @var string
      */
+    public $customMetadataMappingShrink;
+
+    /**
+     * @var string
+     */
     public $filtersShrink;
+
+    /**
+     * @var string
+     */
+    public $jobConfigShrink;
 
     /**
      * @var string
@@ -54,7 +64,9 @@ class CreateContextDatabaseSyncJobShrinkRequest extends Model
     public $workspaceId;
     protected $_name = [
         'clientToken' => 'ClientToken',
+        'customMetadataMappingShrink' => 'CustomMetadataMapping',
         'filtersShrink' => 'Filters',
+        'jobConfigShrink' => 'JobConfig',
         'knowledgeBaseId' => 'KnowledgeBaseId',
         'name' => 'Name',
         'sourceId' => 'SourceId',
@@ -76,8 +88,16 @@ class CreateContextDatabaseSyncJobShrinkRequest extends Model
             $res['ClientToken'] = $this->clientToken;
         }
 
+        if (null !== $this->customMetadataMappingShrink) {
+            $res['CustomMetadataMapping'] = $this->customMetadataMappingShrink;
+        }
+
         if (null !== $this->filtersShrink) {
             $res['Filters'] = $this->filtersShrink;
+        }
+
+        if (null !== $this->jobConfigShrink) {
+            $res['JobConfig'] = $this->jobConfigShrink;
         }
 
         if (null !== $this->knowledgeBaseId) {
@@ -123,8 +143,16 @@ class CreateContextDatabaseSyncJobShrinkRequest extends Model
             $model->clientToken = $map['ClientToken'];
         }
 
+        if (isset($map['CustomMetadataMapping'])) {
+            $model->customMetadataMappingShrink = $map['CustomMetadataMapping'];
+        }
+
         if (isset($map['Filters'])) {
             $model->filtersShrink = $map['Filters'];
+        }
+
+        if (isset($map['JobConfig'])) {
+            $model->jobConfigShrink = $map['JobConfig'];
         }
 
         if (isset($map['KnowledgeBaseId'])) {

@@ -14,6 +14,11 @@ class ModifyScheduledTaskRequest extends Model
     public $description;
 
     /**
+     * @var bool
+     */
+    public $enabled;
+
+    /**
      * @var string
      */
     public $frequency;
@@ -59,6 +64,7 @@ class ModifyScheduledTaskRequest extends Model
     public $timeRange;
     protected $_name = [
         'description' => 'Description',
+        'enabled' => 'Enabled',
         'frequency' => 'Frequency',
         'inspectionItems' => 'InspectionItems',
         'instanceIds' => 'InstanceIds',
@@ -80,6 +86,10 @@ class ModifyScheduledTaskRequest extends Model
         $res = [];
         if (null !== $this->description) {
             $res['Description'] = $this->description;
+        }
+
+        if (null !== $this->enabled) {
+            $res['Enabled'] = $this->enabled;
         }
 
         if (null !== $this->frequency) {
@@ -131,6 +141,10 @@ class ModifyScheduledTaskRequest extends Model
         $model = new self();
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
+        }
+
+        if (isset($map['Enabled'])) {
+            $model->enabled = $map['Enabled'];
         }
 
         if (isset($map['Frequency'])) {

@@ -14,6 +14,11 @@ class UpdateContextDatabaseSyncJobShrinkRequest extends Model
     public $clientToken;
 
     /**
+     * @var string
+     */
+    public $customMetadataMappingShrink;
+
+    /**
      * @var bool
      */
     public $enabled;
@@ -22,6 +27,11 @@ class UpdateContextDatabaseSyncJobShrinkRequest extends Model
      * @var string
      */
     public $filtersShrink;
+
+    /**
+     * @var string
+     */
+    public $jobConfigShrink;
 
     /**
      * @var string
@@ -49,8 +59,10 @@ class UpdateContextDatabaseSyncJobShrinkRequest extends Model
     public $workspaceId;
     protected $_name = [
         'clientToken' => 'ClientToken',
+        'customMetadataMappingShrink' => 'CustomMetadataMapping',
         'enabled' => 'Enabled',
         'filtersShrink' => 'Filters',
+        'jobConfigShrink' => 'JobConfig',
         'jobId' => 'JobId',
         'name' => 'Name',
         'targetKnowledgeBaseId' => 'TargetKnowledgeBaseId',
@@ -70,12 +82,20 @@ class UpdateContextDatabaseSyncJobShrinkRequest extends Model
             $res['ClientToken'] = $this->clientToken;
         }
 
+        if (null !== $this->customMetadataMappingShrink) {
+            $res['CustomMetadataMapping'] = $this->customMetadataMappingShrink;
+        }
+
         if (null !== $this->enabled) {
             $res['Enabled'] = $this->enabled;
         }
 
         if (null !== $this->filtersShrink) {
             $res['Filters'] = $this->filtersShrink;
+        }
+
+        if (null !== $this->jobConfigShrink) {
+            $res['JobConfig'] = $this->jobConfigShrink;
         }
 
         if (null !== $this->jobId) {
@@ -113,12 +133,20 @@ class UpdateContextDatabaseSyncJobShrinkRequest extends Model
             $model->clientToken = $map['ClientToken'];
         }
 
+        if (isset($map['CustomMetadataMapping'])) {
+            $model->customMetadataMappingShrink = $map['CustomMetadataMapping'];
+        }
+
         if (isset($map['Enabled'])) {
             $model->enabled = $map['Enabled'];
         }
 
         if (isset($map['Filters'])) {
             $model->filtersShrink = $map['Filters'];
+        }
+
+        if (isset($map['JobConfig'])) {
+            $model->jobConfigShrink = $map['JobConfig'];
         }
 
         if (isset($map['JobId'])) {

@@ -16,7 +16,17 @@ class CreateContextDatabaseSyncJobRequest extends Model
     /**
      * @var mixed[]
      */
+    public $customMetadataMapping;
+
+    /**
+     * @var mixed[]
+     */
     public $filters;
+
+    /**
+     * @var mixed[]
+     */
+    public $jobConfig;
 
     /**
      * @var string
@@ -54,7 +64,9 @@ class CreateContextDatabaseSyncJobRequest extends Model
     public $workspaceId;
     protected $_name = [
         'clientToken' => 'ClientToken',
+        'customMetadataMapping' => 'CustomMetadataMapping',
         'filters' => 'Filters',
+        'jobConfig' => 'JobConfig',
         'knowledgeBaseId' => 'KnowledgeBaseId',
         'name' => 'Name',
         'sourceId' => 'SourceId',
@@ -66,8 +78,14 @@ class CreateContextDatabaseSyncJobRequest extends Model
 
     public function validate()
     {
+        if (\is_array($this->customMetadataMapping)) {
+            Model::validateArray($this->customMetadataMapping);
+        }
         if (\is_array($this->filters)) {
             Model::validateArray($this->filters);
+        }
+        if (\is_array($this->jobConfig)) {
+            Model::validateArray($this->jobConfig);
         }
         parent::validate();
     }
@@ -79,11 +97,29 @@ class CreateContextDatabaseSyncJobRequest extends Model
             $res['ClientToken'] = $this->clientToken;
         }
 
+        if (null !== $this->customMetadataMapping) {
+            if (\is_array($this->customMetadataMapping)) {
+                $res['CustomMetadataMapping'] = [];
+                foreach ($this->customMetadataMapping as $key1 => $value1) {
+                    $res['CustomMetadataMapping'][$key1] = $value1;
+                }
+            }
+        }
+
         if (null !== $this->filters) {
             if (\is_array($this->filters)) {
                 $res['Filters'] = [];
                 foreach ($this->filters as $key1 => $value1) {
                     $res['Filters'][$key1] = $value1;
+                }
+            }
+        }
+
+        if (null !== $this->jobConfig) {
+            if (\is_array($this->jobConfig)) {
+                $res['JobConfig'] = [];
+                foreach ($this->jobConfig as $key1 => $value1) {
+                    $res['JobConfig'][$key1] = $value1;
                 }
             }
         }
@@ -131,11 +167,29 @@ class CreateContextDatabaseSyncJobRequest extends Model
             $model->clientToken = $map['ClientToken'];
         }
 
+        if (isset($map['CustomMetadataMapping'])) {
+            if (!empty($map['CustomMetadataMapping'])) {
+                $model->customMetadataMapping = [];
+                foreach ($map['CustomMetadataMapping'] as $key1 => $value1) {
+                    $model->customMetadataMapping[$key1] = $value1;
+                }
+            }
+        }
+
         if (isset($map['Filters'])) {
             if (!empty($map['Filters'])) {
                 $model->filters = [];
                 foreach ($map['Filters'] as $key1 => $value1) {
                     $model->filters[$key1] = $value1;
+                }
+            }
+        }
+
+        if (isset($map['JobConfig'])) {
+            if (!empty($map['JobConfig'])) {
+                $model->jobConfig = [];
+                foreach ($map['JobConfig'] as $key1 => $value1) {
+                    $model->jobConfig[$key1] = $value1;
                 }
             }
         }
