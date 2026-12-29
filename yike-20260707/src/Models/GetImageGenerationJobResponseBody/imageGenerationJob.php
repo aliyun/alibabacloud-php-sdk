@@ -21,6 +21,11 @@ class imageGenerationJob extends Model
     /**
      * @var string
      */
+    public $extendData;
+
+    /**
+     * @var string
+     */
     public $input;
 
     /**
@@ -75,6 +80,7 @@ class imageGenerationJob extends Model
     protected $_name = [
         'aspectRatio' => 'AspectRatio',
         'errorMessage' => 'ErrorMessage',
+        'extendData' => 'ExtendData',
         'input' => 'Input',
         'jobId' => 'JobId',
         'jobParameters' => 'JobParameters',
@@ -102,6 +108,10 @@ class imageGenerationJob extends Model
 
         if (null !== $this->errorMessage) {
             $res['ErrorMessage'] = $this->errorMessage;
+        }
+
+        if (null !== $this->extendData) {
+            $res['ExtendData'] = $this->extendData;
         }
 
         if (null !== $this->input) {
@@ -165,6 +175,10 @@ class imageGenerationJob extends Model
 
         if (isset($map['ErrorMessage'])) {
             $model->errorMessage = $map['ErrorMessage'];
+        }
+
+        if (isset($map['ExtendData'])) {
+            $model->extendData = $map['ExtendData'];
         }
 
         if (isset($map['Input'])) {

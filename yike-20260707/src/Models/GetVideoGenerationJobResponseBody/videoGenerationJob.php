@@ -26,6 +26,11 @@ class videoGenerationJob extends Model
     /**
      * @var string
      */
+    public $extendData;
+
+    /**
+     * @var string
+     */
     public $input;
 
     /**
@@ -81,6 +86,7 @@ class videoGenerationJob extends Model
         'aspectRatio' => 'AspectRatio',
         'duration' => 'Duration',
         'errorMessage' => 'ErrorMessage',
+        'extendData' => 'ExtendData',
         'input' => 'Input',
         'jobId' => 'JobId',
         'jobParameters' => 'JobParameters',
@@ -112,6 +118,10 @@ class videoGenerationJob extends Model
 
         if (null !== $this->errorMessage) {
             $res['ErrorMessage'] = $this->errorMessage;
+        }
+
+        if (null !== $this->extendData) {
+            $res['ExtendData'] = $this->extendData;
         }
 
         if (null !== $this->input) {
@@ -179,6 +189,10 @@ class videoGenerationJob extends Model
 
         if (isset($map['ErrorMessage'])) {
             $model->errorMessage = $map['ErrorMessage'];
+        }
+
+        if (isset($map['ExtendData'])) {
+            $model->extendData = $map['ExtendData'];
         }
 
         if (isset($map['Input'])) {

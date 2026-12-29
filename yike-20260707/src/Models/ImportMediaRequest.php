@@ -71,6 +71,11 @@ class ImportMediaRequest extends Model
     /**
      * @var string
      */
+    public $referenceId;
+
+    /**
+     * @var string
+     */
     public $registerConfig;
 
     /**
@@ -100,6 +105,7 @@ class ImportMediaRequest extends Model
         'mediaType' => 'MediaType',
         'overwrite' => 'Overwrite',
         'projectId' => 'ProjectId',
+        'referenceId' => 'ReferenceId',
         'registerConfig' => 'RegisterConfig',
         'title' => 'Title',
         'userData' => 'UserData',
@@ -160,6 +166,10 @@ class ImportMediaRequest extends Model
 
         if (null !== $this->projectId) {
             $res['ProjectId'] = $this->projectId;
+        }
+
+        if (null !== $this->referenceId) {
+            $res['ReferenceId'] = $this->referenceId;
         }
 
         if (null !== $this->registerConfig) {
@@ -235,6 +245,10 @@ class ImportMediaRequest extends Model
 
         if (isset($map['ProjectId'])) {
             $model->projectId = $map['ProjectId'];
+        }
+
+        if (isset($map['ReferenceId'])) {
+            $model->referenceId = $map['ReferenceId'];
         }
 
         if (isset($map['RegisterConfig'])) {

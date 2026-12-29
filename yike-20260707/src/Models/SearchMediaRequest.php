@@ -19,6 +19,11 @@ class SearchMediaRequest extends Model
     public $categoryId;
 
     /**
+     * @var bool
+     */
+    public $isPublicAsset;
+
+    /**
      * @var string
      */
     public $match;
@@ -50,6 +55,7 @@ class SearchMediaRequest extends Model
     protected $_name = [
         'bizConfig' => 'BizConfig',
         'categoryId' => 'CategoryId',
+        'isPublicAsset' => 'IsPublicAsset',
         'match' => 'Match',
         'pageNo' => 'PageNo',
         'pageSize' => 'PageSize',
@@ -72,6 +78,10 @@ class SearchMediaRequest extends Model
 
         if (null !== $this->categoryId) {
             $res['CategoryId'] = $this->categoryId;
+        }
+
+        if (null !== $this->isPublicAsset) {
+            $res['IsPublicAsset'] = $this->isPublicAsset;
         }
 
         if (null !== $this->match) {
@@ -115,6 +125,10 @@ class SearchMediaRequest extends Model
 
         if (isset($map['CategoryId'])) {
             $model->categoryId = $map['CategoryId'];
+        }
+
+        if (isset($map['IsPublicAsset'])) {
+            $model->isPublicAsset = $map['IsPublicAsset'];
         }
 
         if (isset($map['Match'])) {

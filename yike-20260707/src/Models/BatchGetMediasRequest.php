@@ -19,9 +19,24 @@ class BatchGetMediasRequest extends Model
     public $bizConfig;
 
     /**
+     * @var bool
+     */
+    public $isPublicAsset;
+
+    /**
      * @var string
      */
     public $mediaIds;
+
+    /**
+     * @var string
+     */
+    public $projectId;
+
+    /**
+     * @var string
+     */
+    public $referenceIds;
 
     /**
      * @var bool
@@ -30,7 +45,10 @@ class BatchGetMediasRequest extends Model
     protected $_name = [
         'authTimeout' => 'AuthTimeout',
         'bizConfig' => 'BizConfig',
+        'isPublicAsset' => 'IsPublicAsset',
         'mediaIds' => 'MediaIds',
+        'projectId' => 'ProjectId',
+        'referenceIds' => 'ReferenceIds',
         'returnDynamicMeta' => 'ReturnDynamicMeta',
     ];
 
@@ -50,8 +68,20 @@ class BatchGetMediasRequest extends Model
             $res['BizConfig'] = $this->bizConfig;
         }
 
+        if (null !== $this->isPublicAsset) {
+            $res['IsPublicAsset'] = $this->isPublicAsset;
+        }
+
         if (null !== $this->mediaIds) {
             $res['MediaIds'] = $this->mediaIds;
+        }
+
+        if (null !== $this->projectId) {
+            $res['ProjectId'] = $this->projectId;
+        }
+
+        if (null !== $this->referenceIds) {
+            $res['ReferenceIds'] = $this->referenceIds;
         }
 
         if (null !== $this->returnDynamicMeta) {
@@ -77,8 +107,20 @@ class BatchGetMediasRequest extends Model
             $model->bizConfig = $map['BizConfig'];
         }
 
+        if (isset($map['IsPublicAsset'])) {
+            $model->isPublicAsset = $map['IsPublicAsset'];
+        }
+
         if (isset($map['MediaIds'])) {
             $model->mediaIds = $map['MediaIds'];
+        }
+
+        if (isset($map['ProjectId'])) {
+            $model->projectId = $map['ProjectId'];
+        }
+
+        if (isset($map['ReferenceIds'])) {
+            $model->referenceIds = $map['ReferenceIds'];
         }
 
         if (isset($map['ReturnDynamicMeta'])) {

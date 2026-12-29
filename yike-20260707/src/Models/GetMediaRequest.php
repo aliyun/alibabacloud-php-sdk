@@ -24,14 +24,32 @@ class GetMediaRequest extends Model
     public $inputURL;
 
     /**
+     * @var bool
+     */
+    public $isPublicAsset;
+
+    /**
      * @var string
      */
     public $mediaId;
+
+    /**
+     * @var string
+     */
+    public $projectId;
+
+    /**
+     * @var string
+     */
+    public $referenceId;
     protected $_name = [
         'authTimeout' => 'AuthTimeout',
         'bizConfig' => 'BizConfig',
         'inputURL' => 'InputURL',
+        'isPublicAsset' => 'IsPublicAsset',
         'mediaId' => 'MediaId',
+        'projectId' => 'ProjectId',
+        'referenceId' => 'ReferenceId',
     ];
 
     public function validate()
@@ -54,8 +72,20 @@ class GetMediaRequest extends Model
             $res['InputURL'] = $this->inputURL;
         }
 
+        if (null !== $this->isPublicAsset) {
+            $res['IsPublicAsset'] = $this->isPublicAsset;
+        }
+
         if (null !== $this->mediaId) {
             $res['MediaId'] = $this->mediaId;
+        }
+
+        if (null !== $this->projectId) {
+            $res['ProjectId'] = $this->projectId;
+        }
+
+        if (null !== $this->referenceId) {
+            $res['ReferenceId'] = $this->referenceId;
         }
 
         return $res;
@@ -81,8 +111,20 @@ class GetMediaRequest extends Model
             $model->inputURL = $map['InputURL'];
         }
 
+        if (isset($map['IsPublicAsset'])) {
+            $model->isPublicAsset = $map['IsPublicAsset'];
+        }
+
         if (isset($map['MediaId'])) {
             $model->mediaId = $map['MediaId'];
+        }
+
+        if (isset($map['ProjectId'])) {
+            $model->projectId = $map['ProjectId'];
+        }
+
+        if (isset($map['ReferenceId'])) {
+            $model->referenceId = $map['ReferenceId'];
         }
 
         return $model;

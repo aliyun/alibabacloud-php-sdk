@@ -11,6 +11,11 @@ class CreateUploadMediaRequest extends Model
     /**
      * @var string
      */
+    public $bizConfig;
+
+    /**
+     * @var string
+     */
     public $credentialType;
 
     /**
@@ -53,6 +58,7 @@ class CreateUploadMediaRequest extends Model
      */
     public $userData;
     protected $_name = [
+        'bizConfig' => 'BizConfig',
         'credentialType' => 'CredentialType',
         'entityId' => 'EntityId',
         'fileInfo' => 'FileInfo',
@@ -72,6 +78,10 @@ class CreateUploadMediaRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->bizConfig) {
+            $res['BizConfig'] = $this->bizConfig;
+        }
+
         if (null !== $this->credentialType) {
             $res['CredentialType'] = $this->credentialType;
         }
@@ -119,6 +129,10 @@ class CreateUploadMediaRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['BizConfig'])) {
+            $model->bizConfig = $map['BizConfig'];
+        }
+
         if (isset($map['CredentialType'])) {
             $model->credentialType = $map['CredentialType'];
         }
