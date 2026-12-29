@@ -55,6 +55,11 @@ class UpdateInstanceRequest extends Model
     public $domain;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $generateCsrMethod;
@@ -98,6 +103,7 @@ class UpdateInstanceRequest extends Model
         'countryCode' => 'CountryCode',
         'csr' => 'Csr',
         'domain' => 'Domain',
+        'dryRun' => 'DryRun',
         'generateCsrMethod' => 'GenerateCsrMethod',
         'instanceId' => 'InstanceId',
         'keyAlgorithm' => 'KeyAlgorithm',
@@ -162,6 +168,10 @@ class UpdateInstanceRequest extends Model
 
         if (null !== $this->domain) {
             $res['Domain'] = $this->domain;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->generateCsrMethod) {
@@ -251,6 +261,10 @@ class UpdateInstanceRequest extends Model
 
         if (isset($map['Domain'])) {
             $model->domain = $map['Domain'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['GenerateCsrMethod'])) {

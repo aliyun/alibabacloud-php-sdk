@@ -14,11 +14,17 @@ class RevokeCertificateRequest extends Model
     public $certificateId;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var string
      */
     public $instanceId;
     protected $_name = [
         'certificateId' => 'CertificateId',
+        'dryRun' => 'DryRun',
         'instanceId' => 'InstanceId',
     ];
 
@@ -32,6 +38,10 @@ class RevokeCertificateRequest extends Model
         $res = [];
         if (null !== $this->certificateId) {
             $res['CertificateId'] = $this->certificateId;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->instanceId) {
@@ -51,6 +61,10 @@ class RevokeCertificateRequest extends Model
         $model = new self();
         if (isset($map['CertificateId'])) {
             $model->certificateId = $map['CertificateId'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['InstanceId'])) {

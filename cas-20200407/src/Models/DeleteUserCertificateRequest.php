@@ -17,9 +17,15 @@ class DeleteUserCertificateRequest extends Model
      * @var string
      */
     public $clientToken;
+
+    /**
+     * @var bool
+     */
+    public $dryRun;
     protected $_name = [
         'certId' => 'CertId',
         'clientToken' => 'ClientToken',
+        'dryRun' => 'DryRun',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class DeleteUserCertificateRequest extends Model
 
         if (null !== $this->clientToken) {
             $res['ClientToken'] = $this->clientToken;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class DeleteUserCertificateRequest extends Model
 
         if (isset($map['ClientToken'])) {
             $model->clientToken = $map['ClientToken'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         return $model;
