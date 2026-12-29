@@ -19,6 +19,11 @@ class ReadOutboundTaskCallListShrinkRequest extends Model
     public $callEndTimeEnd;
 
     /**
+     * @var string
+     */
+    public $callId;
+
+    /**
      * @var int
      */
     public $callStartTimeBegin;
@@ -96,10 +101,16 @@ class ReadOutboundTaskCallListShrinkRequest extends Model
     /**
      * @var string
      */
+    public $unconnectedReasonListShrink;
+
+    /**
+     * @var string
+     */
     public $userId;
     protected $_name = [
         'callEndTimeBegin' => 'CallEndTimeBegin',
         'callEndTimeEnd' => 'CallEndTimeEnd',
+        'callId' => 'CallId',
         'callStartTimeBegin' => 'CallStartTimeBegin',
         'callStartTimeEnd' => 'CallStartTimeEnd',
         'callerUacAccountId' => 'CallerUacAccountId',
@@ -115,6 +126,7 @@ class ReadOutboundTaskCallListShrinkRequest extends Model
         'size' => 'Size',
         'structuredLabelTagsShrink' => 'StructuredLabelTags',
         'taskId' => 'TaskId',
+        'unconnectedReasonListShrink' => 'UnconnectedReasonList',
         'userId' => 'UserId',
     ];
 
@@ -132,6 +144,10 @@ class ReadOutboundTaskCallListShrinkRequest extends Model
 
         if (null !== $this->callEndTimeEnd) {
             $res['CallEndTimeEnd'] = $this->callEndTimeEnd;
+        }
+
+        if (null !== $this->callId) {
+            $res['CallId'] = $this->callId;
         }
 
         if (null !== $this->callStartTimeBegin) {
@@ -194,6 +210,10 @@ class ReadOutboundTaskCallListShrinkRequest extends Model
             $res['TaskId'] = $this->taskId;
         }
 
+        if (null !== $this->unconnectedReasonListShrink) {
+            $res['UnconnectedReasonList'] = $this->unconnectedReasonListShrink;
+        }
+
         if (null !== $this->userId) {
             $res['UserId'] = $this->userId;
         }
@@ -215,6 +235,10 @@ class ReadOutboundTaskCallListShrinkRequest extends Model
 
         if (isset($map['CallEndTimeEnd'])) {
             $model->callEndTimeEnd = $map['CallEndTimeEnd'];
+        }
+
+        if (isset($map['CallId'])) {
+            $model->callId = $map['CallId'];
         }
 
         if (isset($map['CallStartTimeBegin'])) {
@@ -275,6 +299,10 @@ class ReadOutboundTaskCallListShrinkRequest extends Model
 
         if (isset($map['TaskId'])) {
             $model->taskId = $map['TaskId'];
+        }
+
+        if (isset($map['UnconnectedReasonList'])) {
+            $model->unconnectedReasonListShrink = $map['UnconnectedReasonList'];
         }
 
         if (isset($map['UserId'])) {

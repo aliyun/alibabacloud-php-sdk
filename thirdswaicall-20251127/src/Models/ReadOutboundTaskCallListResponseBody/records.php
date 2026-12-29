@@ -91,6 +91,11 @@ class records extends Model
     public $hangupDirection;
 
     /**
+     * @var string
+     */
+    public $hangupDirectionCode;
+
+    /**
      * @var int
      */
     public $id;
@@ -173,6 +178,11 @@ class records extends Model
     /**
      * @var string
      */
+    public $unconnectedReason;
+
+    /**
+     * @var string
+     */
     public $userId;
     protected $_name = [
         'billingDuration' => 'BillingDuration',
@@ -191,6 +201,7 @@ class records extends Model
         'gmtCreate' => 'GmtCreate',
         'gmtModified' => 'GmtModified',
         'hangupDirection' => 'HangupDirection',
+        'hangupDirectionCode' => 'HangupDirectionCode',
         'id' => 'Id',
         'instanceId' => 'InstanceId',
         'labelTags' => 'LabelTags',
@@ -207,6 +218,7 @@ class records extends Model
         'tenantId' => 'TenantId',
         'ttsVoiceCode' => 'TtsVoiceCode',
         'ttsVoiceDesc' => 'TtsVoiceDesc',
+        'unconnectedReason' => 'UnconnectedReason',
         'userId' => 'UserId',
     ];
 
@@ -298,6 +310,10 @@ class records extends Model
             $res['HangupDirection'] = $this->hangupDirection;
         }
 
+        if (null !== $this->hangupDirectionCode) {
+            $res['HangupDirectionCode'] = $this->hangupDirectionCode;
+        }
+
         if (null !== $this->id) {
             $res['Id'] = $this->id;
         }
@@ -374,6 +390,10 @@ class records extends Model
 
         if (null !== $this->ttsVoiceDesc) {
             $res['TtsVoiceDesc'] = $this->ttsVoiceDesc;
+        }
+
+        if (null !== $this->unconnectedReason) {
+            $res['UnconnectedReason'] = $this->unconnectedReason;
         }
 
         if (null !== $this->userId) {
@@ -462,6 +482,10 @@ class records extends Model
             $model->hangupDirection = $map['HangupDirection'];
         }
 
+        if (isset($map['HangupDirectionCode'])) {
+            $model->hangupDirectionCode = $map['HangupDirectionCode'];
+        }
+
         if (isset($map['Id'])) {
             $model->id = $map['Id'];
         }
@@ -538,6 +562,10 @@ class records extends Model
 
         if (isset($map['TtsVoiceDesc'])) {
             $model->ttsVoiceDesc = $map['TtsVoiceDesc'];
+        }
+
+        if (isset($map['UnconnectedReason'])) {
+            $model->unconnectedReason = $map['UnconnectedReason'];
         }
 
         if (isset($map['UserId'])) {

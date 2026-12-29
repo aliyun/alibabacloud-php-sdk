@@ -20,6 +20,11 @@ class ReadOutboundTaskCallListRequest extends Model
     public $callEndTimeEnd;
 
     /**
+     * @var string
+     */
+    public $callId;
+
+    /**
      * @var int
      */
     public $callStartTimeBegin;
@@ -95,12 +100,18 @@ class ReadOutboundTaskCallListRequest extends Model
     public $taskId;
 
     /**
+     * @var string[]
+     */
+    public $unconnectedReasonList;
+
+    /**
      * @var string
      */
     public $userId;
     protected $_name = [
         'callEndTimeBegin' => 'CallEndTimeBegin',
         'callEndTimeEnd' => 'CallEndTimeEnd',
+        'callId' => 'CallId',
         'callStartTimeBegin' => 'CallStartTimeBegin',
         'callStartTimeEnd' => 'CallStartTimeEnd',
         'callerUacAccountId' => 'CallerUacAccountId',
@@ -116,6 +127,7 @@ class ReadOutboundTaskCallListRequest extends Model
         'size' => 'Size',
         'structuredLabelTags' => 'StructuredLabelTags',
         'taskId' => 'TaskId',
+        'unconnectedReasonList' => 'UnconnectedReasonList',
         'userId' => 'UserId',
     ];
 
@@ -133,6 +145,9 @@ class ReadOutboundTaskCallListRequest extends Model
         if (\is_array($this->structuredLabelTags)) {
             Model::validateArray($this->structuredLabelTags);
         }
+        if (\is_array($this->unconnectedReasonList)) {
+            Model::validateArray($this->unconnectedReasonList);
+        }
         parent::validate();
     }
 
@@ -145,6 +160,10 @@ class ReadOutboundTaskCallListRequest extends Model
 
         if (null !== $this->callEndTimeEnd) {
             $res['CallEndTimeEnd'] = $this->callEndTimeEnd;
+        }
+
+        if (null !== $this->callId) {
+            $res['CallId'] = $this->callId;
         }
 
         if (null !== $this->callStartTimeBegin) {
@@ -235,6 +254,17 @@ class ReadOutboundTaskCallListRequest extends Model
             $res['TaskId'] = $this->taskId;
         }
 
+        if (null !== $this->unconnectedReasonList) {
+            if (\is_array($this->unconnectedReasonList)) {
+                $res['UnconnectedReasonList'] = [];
+                $n1 = 0;
+                foreach ($this->unconnectedReasonList as $item1) {
+                    $res['UnconnectedReasonList'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->userId) {
             $res['UserId'] = $this->userId;
         }
@@ -256,6 +286,10 @@ class ReadOutboundTaskCallListRequest extends Model
 
         if (isset($map['CallEndTimeEnd'])) {
             $model->callEndTimeEnd = $map['CallEndTimeEnd'];
+        }
+
+        if (isset($map['CallId'])) {
+            $model->callId = $map['CallId'];
         }
 
         if (isset($map['CallStartTimeBegin'])) {
@@ -344,6 +378,17 @@ class ReadOutboundTaskCallListRequest extends Model
 
         if (isset($map['TaskId'])) {
             $model->taskId = $map['TaskId'];
+        }
+
+        if (isset($map['UnconnectedReasonList'])) {
+            if (!empty($map['UnconnectedReasonList'])) {
+                $model->unconnectedReasonList = [];
+                $n1 = 0;
+                foreach ($map['UnconnectedReasonList'] as $item1) {
+                    $model->unconnectedReasonList[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['UserId'])) {

@@ -259,6 +259,10 @@ class ThirdswAicall extends OpenApiClient
             $request->structuredLabelTagsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->structuredLabelTags, 'StructuredLabelTags', 'json');
         }
 
+        if (null !== $tmpReq->unconnectedReasonList) {
+            $request->unconnectedReasonListShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->unconnectedReasonList, 'UnconnectedReasonList', 'json');
+        }
+
         $body = [];
         if (null !== $request->callEndTimeBegin) {
             @$body['CallEndTimeBegin'] = $request->callEndTimeBegin;
@@ -266,6 +270,10 @@ class ThirdswAicall extends OpenApiClient
 
         if (null !== $request->callEndTimeEnd) {
             @$body['CallEndTimeEnd'] = $request->callEndTimeEnd;
+        }
+
+        if (null !== $request->callId) {
+            @$body['CallId'] = $request->callId;
         }
 
         if (null !== $request->callStartTimeBegin) {
@@ -326,6 +334,10 @@ class ThirdswAicall extends OpenApiClient
 
         if (null !== $request->taskId) {
             @$body['TaskId'] = $request->taskId;
+        }
+
+        if (null !== $request->unconnectedReasonListShrink) {
+            @$body['UnconnectedReasonList'] = $request->unconnectedReasonListShrink;
         }
 
         if (null !== $request->userId) {
