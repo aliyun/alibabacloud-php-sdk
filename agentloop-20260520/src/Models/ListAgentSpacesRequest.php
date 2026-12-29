@@ -30,6 +30,11 @@ class ListAgentSpacesRequest extends Model
     public $regionId;
 
     /**
+     * @var string
+     */
+    public $resourceGroupId;
+
+    /**
      * @var tag[]
      */
     public $tag;
@@ -38,6 +43,7 @@ class ListAgentSpacesRequest extends Model
         'maxResults' => 'maxResults',
         'nextToken' => 'nextToken',
         'regionId' => 'regionId',
+        'resourceGroupId' => 'resourceGroupId',
         'tag' => 'tag',
     ];
 
@@ -66,6 +72,10 @@ class ListAgentSpacesRequest extends Model
 
         if (null !== $this->regionId) {
             $res['regionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
         }
 
         if (null !== $this->tag) {
@@ -104,6 +114,10 @@ class ListAgentSpacesRequest extends Model
 
         if (isset($map['regionId'])) {
             $model->regionId = $map['regionId'];
+        }
+
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
         }
 
         if (isset($map['tag'])) {

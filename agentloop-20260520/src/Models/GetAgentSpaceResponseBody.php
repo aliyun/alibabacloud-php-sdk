@@ -53,6 +53,11 @@ class GetAgentSpaceResponseBody extends Model
     /**
      * @var string
      */
+    public $resourceGroupId;
+
+    /**
+     * @var string
+     */
     public $slsProject;
 
     /**
@@ -73,6 +78,7 @@ class GetAgentSpaceResponseBody extends Model
         'mseNamespace' => 'mseNamespace',
         'regionId' => 'regionId',
         'requestId' => 'requestId',
+        'resourceGroupId' => 'resourceGroupId',
         'slsProject' => 'slsProject',
         'tags' => 'tags',
         'updateTime' => 'updateTime',
@@ -122,6 +128,10 @@ class GetAgentSpaceResponseBody extends Model
 
         if (null !== $this->requestId) {
             $res['requestId'] = $this->requestId;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
         }
 
         if (null !== $this->slsProject) {
@@ -184,6 +194,10 @@ class GetAgentSpaceResponseBody extends Model
 
         if (isset($map['requestId'])) {
             $model->requestId = $map['requestId'];
+        }
+
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
         }
 
         if (isset($map['slsProject'])) {

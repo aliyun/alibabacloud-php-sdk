@@ -43,6 +43,11 @@ class agentSpaces extends Model
     /**
      * @var string
      */
+    public $resourceGroupId;
+
+    /**
+     * @var string
+     */
     public $slsProject;
 
     /**
@@ -61,6 +66,7 @@ class agentSpaces extends Model
         'description' => 'description',
         'mseNamespace' => 'mseNamespace',
         'regionId' => 'regionId',
+        'resourceGroupId' => 'resourceGroupId',
         'slsProject' => 'slsProject',
         'tags' => 'tags',
         'updateTime' => 'updateTime',
@@ -102,6 +108,10 @@ class agentSpaces extends Model
 
         if (null !== $this->regionId) {
             $res['regionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
         }
 
         if (null !== $this->slsProject) {
@@ -156,6 +166,10 @@ class agentSpaces extends Model
 
         if (isset($map['regionId'])) {
             $model->regionId = $map['regionId'];
+        }
+
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
         }
 
         if (isset($map['slsProject'])) {

@@ -29,6 +29,11 @@ class CreateAgentSpaceRequest extends Model
     public $mseNamespaceId;
 
     /**
+     * @var string
+     */
+    public $resourceGroupId;
+
+    /**
      * @var bool
      */
     public $trajectoryEmbeddingEnabled;
@@ -47,6 +52,7 @@ class CreateAgentSpaceRequest extends Model
         'cmsWorkspace' => 'cmsWorkspace',
         'description' => 'description',
         'mseNamespaceId' => 'mseNamespaceId',
+        'resourceGroupId' => 'resourceGroupId',
         'trajectoryEmbeddingEnabled' => 'trajectoryEmbeddingEnabled',
         'trajectoryStoreEnabled' => 'trajectoryStoreEnabled',
         'clientToken' => 'clientToken',
@@ -74,6 +80,10 @@ class CreateAgentSpaceRequest extends Model
 
         if (null !== $this->mseNamespaceId) {
             $res['mseNamespaceId'] = $this->mseNamespaceId;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
         }
 
         if (null !== $this->trajectoryEmbeddingEnabled) {
@@ -113,6 +123,10 @@ class CreateAgentSpaceRequest extends Model
 
         if (isset($map['mseNamespaceId'])) {
             $model->mseNamespaceId = $map['mseNamespaceId'];
+        }
+
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
         }
 
         if (isset($map['trajectoryEmbeddingEnabled'])) {

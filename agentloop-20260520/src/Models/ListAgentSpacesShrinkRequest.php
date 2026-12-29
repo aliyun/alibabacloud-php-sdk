@@ -31,12 +31,18 @@ class ListAgentSpacesShrinkRequest extends Model
     /**
      * @var string
      */
+    public $resourceGroupId;
+
+    /**
+     * @var string
+     */
     public $tagShrink;
     protected $_name = [
         'agentSpace' => 'agentSpace',
         'maxResults' => 'maxResults',
         'nextToken' => 'nextToken',
         'regionId' => 'regionId',
+        'resourceGroupId' => 'resourceGroupId',
         'tagShrink' => 'tag',
     ];
 
@@ -62,6 +68,10 @@ class ListAgentSpacesShrinkRequest extends Model
 
         if (null !== $this->regionId) {
             $res['regionId'] = $this->regionId;
+        }
+
+        if (null !== $this->resourceGroupId) {
+            $res['resourceGroupId'] = $this->resourceGroupId;
         }
 
         if (null !== $this->tagShrink) {
@@ -93,6 +103,10 @@ class ListAgentSpacesShrinkRequest extends Model
 
         if (isset($map['regionId'])) {
             $model->regionId = $map['regionId'];
+        }
+
+        if (isset($map['resourceGroupId'])) {
+            $model->resourceGroupId = $map['resourceGroupId'];
         }
 
         if (isset($map['tag'])) {
