@@ -1,0 +1,62 @@
+<?php
+
+// This file is auto-generated, don't edit it. Thanks.
+
+namespace AlibabaCloud\SDK\AirticketOpen\V20230117\Models\DataResultsValue\room;
+
+use AlibabaCloud\Dara\Model;
+
+class occupancyPolicy extends Model
+{
+    /**
+     * @var int
+     */
+    public $maxOccupancy;
+
+    /**
+     * @var int
+     */
+    public $maxChildOccupancy;
+    protected $_name = [
+        'maxOccupancy' => 'maxOccupancy',
+        'maxChildOccupancy' => 'maxChildOccupancy',
+    ];
+
+    public function validate()
+    {
+        parent::validate();
+    }
+
+    public function toArray($noStream = false)
+    {
+        $res = [];
+        if (null !== $this->maxOccupancy) {
+            $res['maxOccupancy'] = $this->maxOccupancy;
+        }
+
+        if (null !== $this->maxChildOccupancy) {
+            $res['maxChildOccupancy'] = $this->maxChildOccupancy;
+        }
+
+        return $res;
+    }
+
+    public function toMap($noStream = false)
+    {
+        return $this->toArray($noStream);
+    }
+
+    public static function fromMap($map = [])
+    {
+        $model = new self();
+        if (isset($map['maxOccupancy'])) {
+            $model->maxOccupancy = $map['maxOccupancy'];
+        }
+
+        if (isset($map['maxChildOccupancy'])) {
+            $model->maxChildOccupancy = $map['maxChildOccupancy'];
+        }
+
+        return $model;
+    }
+}

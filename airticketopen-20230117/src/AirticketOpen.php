@@ -182,6 +182,31 @@ use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TransitVisaHeaders;
 use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TransitVisaRequest;
 use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TransitVisaResponse;
 use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TransitVisaShrinkRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaBookingSummaryRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaBookingSummaryResponse;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaBookRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaBookResponse;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaBookShrinkRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaBulkRoomListRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaBulkRoomListResponse;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaBulkRoomListShrinkRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaCancelRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaCancelResponse;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaCancelShrinkRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaHotelListRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaHotelListResponse;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaHotelListShrinkRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaHotelOperationV2Request;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaHotelOperationV2Response;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaHotelOperationV2ShrinkRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaIssueCheckRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaIssueCheckResponse;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaIssueRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaIssueResponse;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaIssueShrinkRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaRoomListRequest;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaRoomListResponse;
+use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\TravelokaRoomListShrinkRequest;
 use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\ValidatePriceRequest;
 use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\ValidatePriceResponse;
 use AlibabaCloud\SDK\AirticketOpen\V20230117\Models\ValidatePriceShrinkRequest;
@@ -1068,7 +1093,7 @@ class AirticketOpen extends OpenApiClient
      * Collects lowest-price flight information.
      *
      * @remarks
-     * Collects lowest-price flight information.
+     * The data collection for low-cost flight information.
      *
      * @param tmpReq - CollectFlightLowestPriceRequest
      * @param headers - CollectFlightLowestPriceHeaders
@@ -1132,7 +1157,7 @@ class AirticketOpen extends OpenApiClient
      * Collects lowest-price flight information.
      *
      * @remarks
-     * Collects lowest-price flight information.
+     * The data collection for low-cost flight information.
      *
      * @param request - CollectFlightLowestPriceRequest
      *
@@ -1477,7 +1502,7 @@ class AirticketOpen extends OpenApiClient
      * Queries luggage through-check information for an itinerary.
      *
      * @remarks
-     * Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.
+     * Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.
      *
      * @param tmpReq - LuggageDirectRequest
      * @param headers - LuggageDirectHeaders
@@ -1541,7 +1566,7 @@ class AirticketOpen extends OpenApiClient
      * Queries luggage through-check information for an itinerary.
      *
      * @remarks
-     * Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.
+     * Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.
      *
      * @param request - LuggageDirectRequest
      *
@@ -2588,7 +2613,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * Queries ticket products by paging.
+     * Performs a paging query of ticket products.
      *
      * @param request - TicketPageQueryProductRequest
      * @param headers - map
@@ -2642,7 +2667,7 @@ class AirticketOpen extends OpenApiClient
     }
 
     /**
-     * Queries ticket products by paging.
+     * Performs a paging query of ticket products.
      *
      * @param request - TicketPageQueryProductRequest
      *
@@ -5485,6 +5510,869 @@ class AirticketOpen extends OpenApiClient
         $headers = [];
 
         return $this->searchHotelListWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 创建预订·验价预占.
+     *
+     * @param tmpReq - TravelokaBookRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TravelokaBookResponse
+     *
+     * @param TravelokaBookRequest $tmpReq
+     * @param string[]             $headers
+     * @param RuntimeOptions       $runtime
+     *
+     * @return TravelokaBookResponse
+     */
+    public function travelokaBookWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new TravelokaBookShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->childrenAges) {
+            $request->childrenAgesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->childrenAges, 'childrenAges', 'json');
+        }
+
+        if (null !== $tmpReq->contact) {
+            $request->contactShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->contact, 'contact', 'json');
+        }
+
+        if (null !== $tmpReq->guests) {
+            $request->guestsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->guests, 'guests', 'json');
+        }
+
+        if (null !== $tmpReq->roomSpecs) {
+            $request->roomSpecsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->roomSpecs, 'roomSpecs', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->checkInDate) {
+            @$body['checkInDate'] = $request->checkInDate;
+        }
+
+        if (null !== $request->checkOutDate) {
+            @$body['checkOutDate'] = $request->checkOutDate;
+        }
+
+        if (null !== $request->childrenAgesShrink) {
+            @$body['childrenAges'] = $request->childrenAgesShrink;
+        }
+
+        if (null !== $request->contactShrink) {
+            @$body['contact'] = $request->contactShrink;
+        }
+
+        if (null !== $request->guestsShrink) {
+            @$body['guests'] = $request->guestsShrink;
+        }
+
+        if (null !== $request->numAdults) {
+            @$body['numAdults'] = $request->numAdults;
+        }
+
+        if (null !== $request->numChildren) {
+            @$body['numChildren'] = $request->numChildren;
+        }
+
+        if (null !== $request->numRooms) {
+            @$body['numRooms'] = $request->numRooms;
+        }
+
+        if (null !== $request->providerHotelId) {
+            @$body['providerHotelId'] = $request->providerHotelId;
+        }
+
+        if (null !== $request->roomSpecsShrink) {
+            @$body['roomSpecs'] = $request->roomSpecsShrink;
+        }
+
+        if (null !== $request->specialRequest) {
+            @$body['specialRequest'] = $request->specialRequest;
+        }
+
+        if (null !== $request->uniqueId) {
+            @$body['uniqueId'] = $request->uniqueId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'travelokaBook',
+            'version' => '2023-01-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/traveloka/book',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TravelokaBookResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 创建预订·验价预占.
+     *
+     * @param request - TravelokaBookRequest
+     *
+     * @returns TravelokaBookResponse
+     *
+     * @param TravelokaBookRequest $request
+     *
+     * @return TravelokaBookResponse
+     */
+    public function travelokaBook($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->travelokaBookWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 预订摘要
+     *
+     * @param request - TravelokaBookingSummaryRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TravelokaBookingSummaryResponse
+     *
+     * @param TravelokaBookingSummaryRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return TravelokaBookingSummaryResponse
+     */
+    public function travelokaBookingSummaryWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->availabilityToken) {
+            @$body['availabilityToken'] = $request->availabilityToken;
+        }
+
+        if (null !== $request->bookingToken) {
+            @$body['bookingToken'] = $request->bookingToken;
+        }
+
+        if (null !== $request->issuanceId) {
+            @$body['issuanceId'] = $request->issuanceId;
+        }
+
+        if (null !== $request->uniqueId) {
+            @$body['uniqueId'] = $request->uniqueId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'travelokaBookingSummary',
+            'version' => '2023-01-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/traveloka/booking-summary',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TravelokaBookingSummaryResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 预订摘要
+     *
+     * @param request - TravelokaBookingSummaryRequest
+     *
+     * @returns TravelokaBookingSummaryResponse
+     *
+     * @param TravelokaBookingSummaryRequest $request
+     *
+     * @return TravelokaBookingSummaryResponse
+     */
+    public function travelokaBookingSummary($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->travelokaBookingSummaryWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 批量房型搜索.
+     *
+     * @param tmpReq - TravelokaBulkRoomListRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TravelokaBulkRoomListResponse
+     *
+     * @param TravelokaBulkRoomListRequest $tmpReq
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return TravelokaBulkRoomListResponse
+     */
+    public function travelokaBulkRoomListWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new TravelokaBulkRoomListShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->childrenAges) {
+            $request->childrenAgesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->childrenAges, 'childrenAges', 'json');
+        }
+
+        if (null !== $tmpReq->providerHotelIds) {
+            $request->providerHotelIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->providerHotelIds, 'providerHotelIds', 'json');
+        }
+
+        if (null !== $tmpReq->rateTypes) {
+            $request->rateTypesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->rateTypes, 'rateTypes', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->cache) {
+            @$body['cache'] = $request->cache;
+        }
+
+        if (null !== $request->cheapestOnly) {
+            @$body['cheapestOnly'] = $request->cheapestOnly;
+        }
+
+        if (null !== $request->checkInDate) {
+            @$body['checkInDate'] = $request->checkInDate;
+        }
+
+        if (null !== $request->checkOutDate) {
+            @$body['checkOutDate'] = $request->checkOutDate;
+        }
+
+        if (null !== $request->childrenAgesShrink) {
+            @$body['childrenAges'] = $request->childrenAgesShrink;
+        }
+
+        if (null !== $request->currency) {
+            @$body['currency'] = $request->currency;
+        }
+
+        if (null !== $request->hotelRatePlanType) {
+            @$body['hotelRatePlanType'] = $request->hotelRatePlanType;
+        }
+
+        if (null !== $request->locale) {
+            @$body['locale'] = $request->locale;
+        }
+
+        if (null !== $request->numAdults) {
+            @$body['numAdults'] = $request->numAdults;
+        }
+
+        if (null !== $request->numChildren) {
+            @$body['numChildren'] = $request->numChildren;
+        }
+
+        if (null !== $request->numRooms) {
+            @$body['numRooms'] = $request->numRooms;
+        }
+
+        if (null !== $request->providerHotelIdsShrink) {
+            @$body['providerHotelIds'] = $request->providerHotelIdsShrink;
+        }
+
+        if (null !== $request->rateTypesShrink) {
+            @$body['rateTypes'] = $request->rateTypesShrink;
+        }
+
+        if (null !== $request->sourceMarket) {
+            @$body['sourceMarket'] = $request->sourceMarket;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'travelokaBulkRoomList',
+            'version' => '2023-01-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/traveloka/bulk-room-list',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TravelokaBulkRoomListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 批量房型搜索.
+     *
+     * @param request - TravelokaBulkRoomListRequest
+     *
+     * @returns TravelokaBulkRoomListResponse
+     *
+     * @param TravelokaBulkRoomListRequest $request
+     *
+     * @return TravelokaBulkRoomListResponse
+     */
+    public function travelokaBulkRoomList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->travelokaBulkRoomListWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 取消预订.
+     *
+     * @param tmpReq - TravelokaCancelRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TravelokaCancelResponse
+     *
+     * @param TravelokaCancelRequest $tmpReq
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return TravelokaCancelResponse
+     */
+    public function travelokaCancelWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new TravelokaCancelShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->hotelBooking) {
+            $request->hotelBookingShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->hotelBooking, 'hotelBooking', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->hotelBookingShrink) {
+            @$body['hotelBooking'] = $request->hotelBookingShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'travelokaCancel',
+            'version' => '2023-01-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/traveloka/cancel',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TravelokaCancelResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 取消预订.
+     *
+     * @param request - TravelokaCancelRequest
+     *
+     * @returns TravelokaCancelResponse
+     *
+     * @param TravelokaCancelRequest $request
+     *
+     * @return TravelokaCancelResponse
+     */
+    public function travelokaCancel($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->travelokaCancelWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 酒店列表搜索.
+     *
+     * @param tmpReq - TravelokaHotelListRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TravelokaHotelListResponse
+     *
+     * @param TravelokaHotelListRequest $tmpReq
+     * @param string[]                  $headers
+     * @param RuntimeOptions            $runtime
+     *
+     * @return TravelokaHotelListResponse
+     */
+    public function travelokaHotelListWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new TravelokaHotelListShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->childrenAges) {
+            $request->childrenAgesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->childrenAges, 'childrenAges', 'json');
+        }
+
+        if (null !== $tmpReq->providerHotelIds) {
+            $request->providerHotelIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->providerHotelIds, 'providerHotelIds', 'json');
+        }
+
+        if (null !== $tmpReq->rateTypes) {
+            $request->rateTypesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->rateTypes, 'rateTypes', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->cache) {
+            @$body['cache'] = $request->cache;
+        }
+
+        if (null !== $request->checkInDate) {
+            @$body['checkInDate'] = $request->checkInDate;
+        }
+
+        if (null !== $request->checkOutDate) {
+            @$body['checkOutDate'] = $request->checkOutDate;
+        }
+
+        if (null !== $request->childrenAgesShrink) {
+            @$body['childrenAges'] = $request->childrenAgesShrink;
+        }
+
+        if (null !== $request->currency) {
+            @$body['currency'] = $request->currency;
+        }
+
+        if (null !== $request->hotelRatePlanType) {
+            @$body['hotelRatePlanType'] = $request->hotelRatePlanType;
+        }
+
+        if (null !== $request->locale) {
+            @$body['locale'] = $request->locale;
+        }
+
+        if (null !== $request->numAdults) {
+            @$body['numAdults'] = $request->numAdults;
+        }
+
+        if (null !== $request->numChildren) {
+            @$body['numChildren'] = $request->numChildren;
+        }
+
+        if (null !== $request->numRooms) {
+            @$body['numRooms'] = $request->numRooms;
+        }
+
+        if (null !== $request->providerHotelIdsShrink) {
+            @$body['providerHotelIds'] = $request->providerHotelIdsShrink;
+        }
+
+        if (null !== $request->rateTypesShrink) {
+            @$body['rateTypes'] = $request->rateTypesShrink;
+        }
+
+        if (null !== $request->sourceMarket) {
+            @$body['sourceMarket'] = $request->sourceMarket;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'travelokaHotelList',
+            'version' => '2023-01-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/traveloka/hotel-list',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TravelokaHotelListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 酒店列表搜索.
+     *
+     * @param request - TravelokaHotelListRequest
+     *
+     * @returns TravelokaHotelListResponse
+     *
+     * @param TravelokaHotelListRequest $request
+     *
+     * @return TravelokaHotelListResponse
+     */
+    public function travelokaHotelList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->travelokaHotelListWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 静态数据导入V2.
+     *
+     * @param tmpReq - TravelokaHotelOperationV2Request
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TravelokaHotelOperationV2Response
+     *
+     * @param TravelokaHotelOperationV2Request $tmpReq
+     * @param string[]                         $headers
+     * @param RuntimeOptions                   $runtime
+     *
+     * @return TravelokaHotelOperationV2Response
+     */
+    public function travelokaHotelOperationV2WithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new TravelokaHotelOperationV2ShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->countryISOs) {
+            $request->countryISOsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->countryISOs, 'countryISOs', 'json');
+        }
+
+        if (null !== $tmpReq->fields) {
+            $request->fieldsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->fields, 'fields', 'json');
+        }
+
+        if (null !== $tmpReq->providerHotelIds) {
+            $request->providerHotelIdsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->providerHotelIds, 'providerHotelIds', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->countryISOsShrink) {
+            @$body['countryISOs'] = $request->countryISOsShrink;
+        }
+
+        if (null !== $request->fieldsShrink) {
+            @$body['fields'] = $request->fieldsShrink;
+        }
+
+        if (null !== $request->from) {
+            @$body['from'] = $request->from;
+        }
+
+        if (null !== $request->lastUpdateTime) {
+            @$body['lastUpdateTime'] = $request->lastUpdateTime;
+        }
+
+        if (null !== $request->locale) {
+            @$body['locale'] = $request->locale;
+        }
+
+        if (null !== $request->providerHotelIdsShrink) {
+            @$body['providerHotelIds'] = $request->providerHotelIdsShrink;
+        }
+
+        if (null !== $request->to) {
+            @$body['to'] = $request->to;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'travelokaHotelOperationV2',
+            'version' => '2023-01-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/traveloka/hotel-operation-v2',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TravelokaHotelOperationV2Response::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 静态数据导入V2.
+     *
+     * @param request - TravelokaHotelOperationV2Request
+     *
+     * @returns TravelokaHotelOperationV2Response
+     *
+     * @param TravelokaHotelOperationV2Request $request
+     *
+     * @return TravelokaHotelOperationV2Response
+     */
+    public function travelokaHotelOperationV2($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->travelokaHotelOperationV2WithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 出票确认·正式创单.
+     *
+     * @param tmpReq - TravelokaIssueRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TravelokaIssueResponse
+     *
+     * @param TravelokaIssueRequest $tmpReq
+     * @param string[]              $headers
+     * @param RuntimeOptions        $runtime
+     *
+     * @return TravelokaIssueResponse
+     */
+    public function travelokaIssueWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new TravelokaIssueShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->hotelBooking) {
+            $request->hotelBookingShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->hotelBooking, 'hotelBooking', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->hotelBookingShrink) {
+            @$body['hotelBooking'] = $request->hotelBookingShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'travelokaIssue',
+            'version' => '2023-01-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/traveloka/issue',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TravelokaIssueResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 出票确认·正式创单.
+     *
+     * @param request - TravelokaIssueRequest
+     *
+     * @returns TravelokaIssueResponse
+     *
+     * @param TravelokaIssueRequest $request
+     *
+     * @return TravelokaIssueResponse
+     */
+    public function travelokaIssue($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->travelokaIssueWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 出票状态检查.
+     *
+     * @param request - TravelokaIssueCheckRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TravelokaIssueCheckResponse
+     *
+     * @param TravelokaIssueCheckRequest $request
+     * @param string[]                   $headers
+     * @param RuntimeOptions             $runtime
+     *
+     * @return TravelokaIssueCheckResponse
+     */
+    public function travelokaIssueCheckWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->uniqueId) {
+            @$body['uniqueId'] = $request->uniqueId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'travelokaIssueCheck',
+            'version' => '2023-01-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/traveloka/issue-check',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TravelokaIssueCheckResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 出票状态检查.
+     *
+     * @param request - TravelokaIssueCheckRequest
+     *
+     * @returns TravelokaIssueCheckResponse
+     *
+     * @param TravelokaIssueCheckRequest $request
+     *
+     * @return TravelokaIssueCheckResponse
+     */
+    public function travelokaIssueCheck($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->travelokaIssueCheckWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * 房型列表搜索.
+     *
+     * @param tmpReq - TravelokaRoomListRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TravelokaRoomListResponse
+     *
+     * @param TravelokaRoomListRequest $tmpReq
+     * @param string[]                 $headers
+     * @param RuntimeOptions           $runtime
+     *
+     * @return TravelokaRoomListResponse
+     */
+    public function travelokaRoomListWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new TravelokaRoomListShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->childrenAges) {
+            $request->childrenAgesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->childrenAges, 'childrenAges', 'json');
+        }
+
+        if (null !== $tmpReq->rateTypes) {
+            $request->rateTypesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->rateTypes, 'rateTypes', 'json');
+        }
+
+        $body = [];
+        if (null !== $request->accountNo) {
+            @$body['AccountNo'] = $request->accountNo;
+        }
+
+        if (null !== $request->availabilityToken) {
+            @$body['availabilityToken'] = $request->availabilityToken;
+        }
+
+        if (null !== $request->cache) {
+            @$body['cache'] = $request->cache;
+        }
+
+        if (null !== $request->checkInDate) {
+            @$body['checkInDate'] = $request->checkInDate;
+        }
+
+        if (null !== $request->checkOutDate) {
+            @$body['checkOutDate'] = $request->checkOutDate;
+        }
+
+        if (null !== $request->childrenAgesShrink) {
+            @$body['childrenAges'] = $request->childrenAgesShrink;
+        }
+
+        if (null !== $request->currency) {
+            @$body['currency'] = $request->currency;
+        }
+
+        if (null !== $request->locale) {
+            @$body['locale'] = $request->locale;
+        }
+
+        if (null !== $request->numAdults) {
+            @$body['numAdults'] = $request->numAdults;
+        }
+
+        if (null !== $request->numChildren) {
+            @$body['numChildren'] = $request->numChildren;
+        }
+
+        if (null !== $request->numRooms) {
+            @$body['numRooms'] = $request->numRooms;
+        }
+
+        if (null !== $request->providerHotelId) {
+            @$body['providerHotelId'] = $request->providerHotelId;
+        }
+
+        if (null !== $request->providerHotelRoomId) {
+            @$body['providerHotelRoomId'] = $request->providerHotelRoomId;
+        }
+
+        if (null !== $request->rateTypesShrink) {
+            @$body['rateTypes'] = $request->rateTypesShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'travelokaRoomList',
+            'version' => '2023-01-17',
+            'protocol' => 'HTTPS',
+            'pathname' => '/traveloka/room-list',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return TravelokaRoomListResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * 房型列表搜索.
+     *
+     * @param request - TravelokaRoomListRequest
+     *
+     * @returns TravelokaRoomListResponse
+     *
+     * @param TravelokaRoomListRequest $request
+     *
+     * @return TravelokaRoomListResponse
+     */
+    public function travelokaRoomList($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->travelokaRoomListWithOptions($request, $headers, $runtime);
     }
 
     /**
