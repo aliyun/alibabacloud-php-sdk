@@ -100,6 +100,8 @@ use AlibabaCloud\SDK\Ebs\V20210730\Models\ModifyAppRequest;
 use AlibabaCloud\SDK\Ebs\V20210730\Models\ModifyAppResponse;
 use AlibabaCloud\SDK\Ebs\V20210730\Models\ModifyDedicatedBlockStorageClusterAttributeRequest;
 use AlibabaCloud\SDK\Ebs\V20210730\Models\ModifyDedicatedBlockStorageClusterAttributeResponse;
+use AlibabaCloud\SDK\Ebs\V20210730\Models\ModifyDiskPoolAttributeRequest;
+use AlibabaCloud\SDK\Ebs\V20210730\Models\ModifyDiskPoolAttributeResponse;
 use AlibabaCloud\SDK\Ebs\V20210730\Models\ModifyDiskReplicaGroupRequest;
 use AlibabaCloud\SDK\Ebs\V20210730\Models\ModifyDiskReplicaGroupResponse;
 use AlibabaCloud\SDK\Ebs\V20210730\Models\ModifyDiskReplicaPairRequest;
@@ -3563,7 +3565,7 @@ class Ebs extends OpenApiClient
     }
 
     /**
-     * Queries the details of a disk pool.
+     * Retrieves the information of a disk pool.
      *
      * @param request - GetDiskPoolRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3612,7 +3614,7 @@ class Ebs extends OpenApiClient
     }
 
     /**
-     * Queries the details of a disk pool.
+     * Retrieves the information of a disk pool.
      *
      * @param request - GetDiskPoolRequest
      *
@@ -3701,7 +3703,7 @@ class Ebs extends OpenApiClient
     }
 
     /**
-     * Queries the list of DiskPool instances.
+     * Queries a list of DiskPool instances.
      *
      * @param request - ListDiskPoolsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3778,7 +3780,7 @@ class Ebs extends OpenApiClient
     }
 
     /**
-     * Queries the list of DiskPool instances.
+     * Queries a list of DiskPool instances.
      *
      * @param request - ListDiskPoolsRequest
      *
@@ -4204,6 +4206,89 @@ class Ebs extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->modifyDedicatedBlockStorageClusterAttributeWithOptions($request, $runtime);
+    }
+
+    /**
+     * Modifies the configuration of a disk pool.
+     *
+     * @param request - ModifyDiskPoolAttributeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ModifyDiskPoolAttributeResponse
+     *
+     * @param ModifyDiskPoolAttributeRequest $request
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ModifyDiskPoolAttributeResponse
+     */
+    public function modifyDiskPoolAttributeWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
+        $body = [];
+        if (null !== $request->diskPoolId) {
+            @$body['DiskPoolId'] = $request->diskPoolId;
+        }
+
+        if (null !== $request->diskPoolName) {
+            @$body['DiskPoolName'] = $request->diskPoolName;
+        }
+
+        if (null !== $request->enableAutoExpand) {
+            @$body['EnableAutoExpand'] = $request->enableAutoExpand;
+        }
+
+        if (null !== $request->expandTargetThreshold) {
+            @$body['ExpandTargetThreshold'] = $request->expandTargetThreshold;
+        }
+
+        if (null !== $request->expandTriggerFreeThreshold) {
+            @$body['ExpandTriggerFreeThreshold'] = $request->expandTriggerFreeThreshold;
+        }
+
+        if (null !== $request->regionId) {
+            @$body['RegionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ModifyDiskPoolAttribute',
+            'version' => '2021-07-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ModifyDiskPoolAttributeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Modifies the configuration of a disk pool.
+     *
+     * @param request - ModifyDiskPoolAttributeRequest
+     *
+     * @returns ModifyDiskPoolAttributeResponse
+     *
+     * @param ModifyDiskPoolAttributeRequest $request
+     *
+     * @return ModifyDiskPoolAttributeResponse
+     */
+    public function modifyDiskPoolAttribute($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->modifyDiskPoolAttributeWithOptions($request, $runtime);
     }
 
     /**
