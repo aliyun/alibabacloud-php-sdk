@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class DescribeDisposeAndPlaybookRequest extends Model
 {
     /**
+     * @var string
+     */
+    public $alertUuid;
+
+    /**
      * @var bool
      */
     public $availableOnly;
@@ -58,6 +63,7 @@ class DescribeDisposeAndPlaybookRequest extends Model
      */
     public $roleType;
     protected $_name = [
+        'alertUuid' => 'AlertUuid',
         'availableOnly' => 'AvailableOnly',
         'currentPage' => 'CurrentPage',
         'entityType' => 'EntityType',
@@ -78,6 +84,10 @@ class DescribeDisposeAndPlaybookRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->alertUuid) {
+            $res['AlertUuid'] = $this->alertUuid;
+        }
+
         if (null !== $this->availableOnly) {
             $res['AvailableOnly'] = $this->availableOnly;
         }
@@ -129,6 +139,10 @@ class DescribeDisposeAndPlaybookRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AlertUuid'])) {
+            $model->alertUuid = $map['AlertUuid'];
+        }
+
         if (isset($map['AvailableOnly'])) {
             $model->availableOnly = $map['AvailableOnly'];
         }
