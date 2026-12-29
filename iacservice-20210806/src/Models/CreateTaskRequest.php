@@ -32,6 +32,11 @@ class CreateTaskRequest extends Model
     public $description;
 
     /**
+     * @var string
+     */
+    public $engineType;
+
+    /**
      * @var groupInfo
      */
     public $groupInfo;
@@ -110,6 +115,7 @@ class CreateTaskRequest extends Model
         'autoDestroy' => 'autoDestroy',
         'clientToken' => 'clientToken',
         'description' => 'description',
+        'engineType' => 'engineType',
         'groupInfo' => 'groupInfo',
         'initModuleState' => 'initModuleState',
         'moduleId' => 'moduleId',
@@ -164,6 +170,10 @@ class CreateTaskRequest extends Model
 
         if (null !== $this->description) {
             $res['description'] = $this->description;
+        }
+
+        if (null !== $this->engineType) {
+            $res['engineType'] = $this->engineType;
         }
 
         if (null !== $this->groupInfo) {
@@ -272,6 +282,10 @@ class CreateTaskRequest extends Model
 
         if (isset($map['description'])) {
             $model->description = $map['description'];
+        }
+
+        if (isset($map['engineType'])) {
+            $model->engineType = $map['engineType'];
         }
 
         if (isset($map['groupInfo'])) {

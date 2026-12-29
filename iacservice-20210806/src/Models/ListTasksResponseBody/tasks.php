@@ -36,6 +36,11 @@ class tasks extends Model
     public $deletionProtection;
 
     /**
+     * @var string
+     */
+    public $engineType;
+
+    /**
      * @var groupInfo
      */
     public $groupInfo;
@@ -79,12 +84,18 @@ class tasks extends Model
      * @var string
      */
     public $taskId;
+
+    /**
+     * @var string
+     */
+    public $terraformVersion;
     protected $_name = [
         'autoApply' => 'autoApply',
         'createTime' => 'createTime',
         'currentJobId' => 'currentJobId',
         'currentJobStatus' => 'currentJobStatus',
         'deletionProtection' => 'deletionProtection',
+        'engineType' => 'engineType',
         'groupInfo' => 'groupInfo',
         'latestModuleVersion' => 'latestModuleVersion',
         'moduleId' => 'moduleId',
@@ -94,6 +105,7 @@ class tasks extends Model
         'status' => 'status',
         'tags' => 'tags',
         'taskId' => 'taskId',
+        'terraformVersion' => 'terraformVersion',
     ];
 
     public function validate()
@@ -128,6 +140,10 @@ class tasks extends Model
 
         if (null !== $this->deletionProtection) {
             $res['deletionProtection'] = $this->deletionProtection;
+        }
+
+        if (null !== $this->engineType) {
+            $res['engineType'] = $this->engineType;
         }
 
         if (null !== $this->groupInfo) {
@@ -173,6 +189,10 @@ class tasks extends Model
             $res['taskId'] = $this->taskId;
         }
 
+        if (null !== $this->terraformVersion) {
+            $res['terraformVersion'] = $this->terraformVersion;
+        }
+
         return $res;
     }
 
@@ -202,6 +222,10 @@ class tasks extends Model
 
         if (isset($map['deletionProtection'])) {
             $model->deletionProtection = $map['deletionProtection'];
+        }
+
+        if (isset($map['engineType'])) {
+            $model->engineType = $map['engineType'];
         }
 
         if (isset($map['groupInfo'])) {
@@ -245,6 +269,10 @@ class tasks extends Model
 
         if (isset($map['taskId'])) {
             $model->taskId = $map['taskId'];
+        }
+
+        if (isset($map['terraformVersion'])) {
+            $model->terraformVersion = $map['terraformVersion'];
         }
 
         return $model;

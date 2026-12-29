@@ -1756,7 +1756,7 @@ class IaCService extends OpenApiClient
      * Creates a task.
      *
      * @remarks
-     * Single-user call frequency: 100 calls per second.
+     * The rate limit per user is 100 calls per second.
      *
      * @param Request - CreateTaskRequest
      * @param headers - map
@@ -1788,6 +1788,10 @@ class IaCService extends OpenApiClient
 
         if (null !== $request->description) {
             @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->engineType) {
+            @$body['engineType'] = $request->engineType;
         }
 
         if (null !== $request->groupInfo) {
@@ -1873,7 +1877,7 @@ class IaCService extends OpenApiClient
      * Creates a task.
      *
      * @remarks
-     * Single-user call frequency: 100 calls per second.
+     * The rate limit per user is 100 calls per second.
      *
      * @param Request - CreateTaskRequest
      *
@@ -4631,7 +4635,7 @@ class IaCService extends OpenApiClient
      *
      * @remarks
      * Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
-     * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+     * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not represent the execution result of each stack.
      *
      * @param Request - GetStackTriggerResultRequest
      * @param headers - map
@@ -4673,7 +4677,7 @@ class IaCService extends OpenApiClient
      *
      * @remarks
      * Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
-     * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+     * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not represent the execution result of each stack.
      *
      * @param Request - GetStackTriggerResultRequest
      *
@@ -4697,7 +4701,7 @@ class IaCService extends OpenApiClient
      * Retrieves the details of a task.
      *
      * @remarks
-     * Per-user call frequency: 100 calls per second.
+     * Rate limit per user: 100 calls per second.
      *
      * @param Request - GetTaskRequest
      * @param headers - map
@@ -4737,7 +4741,7 @@ class IaCService extends OpenApiClient
      * Retrieves the details of a task.
      *
      * @remarks
-     * Per-user call frequency: 100 calls per second.
+     * Rate limit per user: 100 calls per second.
      *
      * @param Request - GetTaskRequest
      *
@@ -6715,7 +6719,7 @@ class IaCService extends OpenApiClient
      * Retrieves a list of tasks.
      *
      * @remarks
-     * Per-user call frequency: 100 calls per second.
+     * Rate limit per user: 100 calls per second.
      *
      * @param tmpReq - ListTasksRequest
      * @param headers - map
@@ -6802,7 +6806,7 @@ class IaCService extends OpenApiClient
      * Retrieves a list of tasks.
      *
      * @remarks
-     * Per-user call frequency: 100 calls per second.
+     * Rate limit per user: 100 calls per second.
      *
      * @param Request - ListTasksRequest
      *
@@ -7292,8 +7296,8 @@ class IaCService extends OpenApiClient
      * Generates a plan, confirms changes, or detects resource status for a specified stack.
      *
      * @remarks
-     * Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
-     * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+     * Executes operations on a specified stack. Grant the caller the TriggerStack permission for the stack first. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+     * Code sources for OSS and IaCService modules support generating single-stack plans that can be confirmed. Other code sources follow the original refresh process when executing a plan. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
      *
      * @param Request - TriggerStackRequest
      * @param headers - map
@@ -7351,8 +7355,8 @@ class IaCService extends OpenApiClient
      * Generates a plan, confirms changes, or detects resource status for a specified stack.
      *
      * @remarks
-     * Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
-     * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+     * Executes operations on a specified stack. Grant the caller the TriggerStack permission for the stack first. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+     * Code sources for OSS and IaCService modules support generating single-stack plans that can be confirmed. Other code sources follow the original refresh process when executing a plan. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
      *
      * @param Request - TriggerStackRequest
      *
@@ -8357,10 +8361,10 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Updates the attributes of a node.
+     * Updates the attributes of a task.
      *
      * @remarks
-     * Single-user call frequency: 100 calls per second.
+     * The rate limit per user is 100 calls per second.
      *
      * @param Request - UpdateTaskAttributeRequest
      * @param headers - map
@@ -8393,6 +8397,10 @@ class IaCService extends OpenApiClient
 
         if (null !== $request->description) {
             @$body['description'] = $request->description;
+        }
+
+        if (null !== $request->engineType) {
+            @$body['engineType'] = $request->engineType;
         }
 
         if (null !== $request->groupInfo) {
@@ -8463,10 +8471,10 @@ class IaCService extends OpenApiClient
     }
 
     /**
-     * Updates the attributes of a node.
+     * Updates the attributes of a task.
      *
      * @remarks
-     * Single-user call frequency: 100 calls per second.
+     * The rate limit per user is 100 calls per second.
      *
      * @param Request - UpdateTaskAttributeRequest
      *

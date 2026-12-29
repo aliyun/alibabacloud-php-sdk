@@ -47,6 +47,11 @@ class task extends Model
     public $description;
 
     /**
+     * @var string
+     */
+    public $engineType;
+
+    /**
      * @var groupInfo
      */
     public $groupInfo;
@@ -143,6 +148,7 @@ class task extends Model
         'currentJobStatus' => 'currentJobStatus',
         'deletionProtection' => 'deletionProtection',
         'description' => 'description',
+        'engineType' => 'engineType',
         'groupInfo' => 'groupInfo',
         'initModuleState' => 'initModuleState',
         'latestModuleVersion' => 'latestModuleVersion',
@@ -209,6 +215,10 @@ class task extends Model
 
         if (null !== $this->description) {
             $res['description'] = $this->description;
+        }
+
+        if (null !== $this->engineType) {
+            $res['engineType'] = $this->engineType;
         }
 
         if (null !== $this->groupInfo) {
@@ -334,6 +344,10 @@ class task extends Model
 
         if (isset($map['description'])) {
             $model->description = $map['description'];
+        }
+
+        if (isset($map['engineType'])) {
+            $model->engineType = $map['engineType'];
         }
 
         if (isset($map['groupInfo'])) {

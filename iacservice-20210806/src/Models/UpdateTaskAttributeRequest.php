@@ -31,6 +31,11 @@ class UpdateTaskAttributeRequest extends Model
     public $description;
 
     /**
+     * @var string
+     */
+    public $engineType;
+
+    /**
      * @var groupInfo
      */
     public $groupInfo;
@@ -94,6 +99,7 @@ class UpdateTaskAttributeRequest extends Model
         'autoDestroy' => 'autoDestroy',
         'clientToken' => 'clientToken',
         'description' => 'description',
+        'engineType' => 'engineType',
         'groupInfo' => 'groupInfo',
         'initModuleState' => 'initModuleState',
         'moduleVersion' => 'moduleVersion',
@@ -139,6 +145,10 @@ class UpdateTaskAttributeRequest extends Model
 
         if (null !== $this->description) {
             $res['description'] = $this->description;
+        }
+
+        if (null !== $this->engineType) {
+            $res['engineType'] = $this->engineType;
         }
 
         if (null !== $this->groupInfo) {
@@ -228,6 +238,10 @@ class UpdateTaskAttributeRequest extends Model
 
         if (isset($map['description'])) {
             $model->description = $map['description'];
+        }
+
+        if (isset($map['engineType'])) {
+            $model->engineType = $map['engineType'];
         }
 
         if (isset($map['groupInfo'])) {
