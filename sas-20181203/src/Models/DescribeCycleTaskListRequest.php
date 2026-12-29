@@ -24,6 +24,11 @@ class DescribeCycleTaskListRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $taskName;
@@ -36,6 +41,7 @@ class DescribeCycleTaskListRequest extends Model
         'configId' => 'ConfigId',
         'currentPage' => 'CurrentPage',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'taskName' => 'TaskName',
         'taskType' => 'TaskType',
     ];
@@ -58,6 +64,10 @@ class DescribeCycleTaskListRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->taskName) {
@@ -89,6 +99,10 @@ class DescribeCycleTaskListRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TaskName'])) {

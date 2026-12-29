@@ -44,6 +44,11 @@ class CreateCycleTaskRequest extends Model
     public $periodUnit;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $source;
@@ -75,6 +80,7 @@ class CreateCycleTaskRequest extends Model
         'intervalPeriod' => 'IntervalPeriod',
         'param' => 'Param',
         'periodUnit' => 'PeriodUnit',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'source' => 'Source',
         'targetEndTime' => 'TargetEndTime',
         'targetStartTime' => 'TargetStartTime',
@@ -116,6 +122,10 @@ class CreateCycleTaskRequest extends Model
 
         if (null !== $this->periodUnit) {
             $res['PeriodUnit'] = $this->periodUnit;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->source) {
@@ -175,6 +185,10 @@ class CreateCycleTaskRequest extends Model
 
         if (isset($map['PeriodUnit'])) {
             $model->periodUnit = $map['PeriodUnit'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Source'])) {

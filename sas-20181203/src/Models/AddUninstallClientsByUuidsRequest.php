@@ -24,6 +24,11 @@ class AddUninstallClientsByUuidsRequest extends Model
     public $region;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $sourceIp;
@@ -36,6 +41,7 @@ class AddUninstallClientsByUuidsRequest extends Model
         'callMethod' => 'CallMethod',
         'feedback' => 'Feedback',
         'region' => 'Region',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'uuids' => 'Uuids',
     ];
@@ -58,6 +64,10 @@ class AddUninstallClientsByUuidsRequest extends Model
 
         if (null !== $this->region) {
             $res['Region'] = $this->region;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -89,6 +99,10 @@ class AddUninstallClientsByUuidsRequest extends Model
 
         if (isset($map['Region'])) {
             $model->region = $map['Region'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

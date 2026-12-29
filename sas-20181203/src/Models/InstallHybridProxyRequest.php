@@ -19,12 +19,18 @@ class InstallHybridProxyRequest extends Model
     public $installCode;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $yundunUuids;
     protected $_name = [
         'clusterName' => 'ClusterName',
         'installCode' => 'InstallCode',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'yundunUuids' => 'YundunUuids',
     ];
 
@@ -45,6 +51,10 @@ class InstallHybridProxyRequest extends Model
 
         if (null !== $this->installCode) {
             $res['InstallCode'] = $this->installCode;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->yundunUuids) {
@@ -75,6 +85,10 @@ class InstallHybridProxyRequest extends Model
 
         if (isset($map['InstallCode'])) {
             $model->installCode = $map['InstallCode'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['YundunUuids'])) {

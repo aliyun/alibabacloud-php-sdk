@@ -14,11 +14,17 @@ class ModifyAssetImportantRequest extends Model
     public $importantCode;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuidList;
     protected $_name = [
         'importantCode' => 'ImportantCode',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuidList' => 'UuidList',
     ];
 
@@ -32,6 +38,10 @@ class ModifyAssetImportantRequest extends Model
         $res = [];
         if (null !== $this->importantCode) {
             $res['ImportantCode'] = $this->importantCode;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuidList) {
@@ -51,6 +61,10 @@ class ModifyAssetImportantRequest extends Model
         $model = new self();
         if (isset($map['ImportantCode'])) {
             $model->importantCode = $map['ImportantCode'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['UuidList'])) {

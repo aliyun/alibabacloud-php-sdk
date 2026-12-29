@@ -11,8 +11,14 @@ class DescribeVulTargetStatisticsRequest extends Model
     /**
      * @var string
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var string
+     */
     public $type;
     protected $_name = [
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'type' => 'Type',
     ];
 
@@ -24,6 +30,10 @@ class DescribeVulTargetStatisticsRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
+        }
+
         if (null !== $this->type) {
             $res['Type'] = $this->type;
         }
@@ -39,6 +49,10 @@ class DescribeVulTargetStatisticsRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
+        }
+
         if (isset($map['Type'])) {
             $model->type = $map['Type'];
         }

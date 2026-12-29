@@ -12,8 +12,14 @@ class ModifyAutoDelConfigRequest extends Model
      * @var int
      */
     public $days;
+
+    /**
+     * @var string
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'days' => 'Days',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class ModifyAutoDelConfigRequest extends Model
         $res = [];
         if (null !== $this->days) {
             $res['Days'] = $this->days;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class ModifyAutoDelConfigRequest extends Model
         $model = new self();
         if (isset($map['Days'])) {
             $model->days = $map['Days'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

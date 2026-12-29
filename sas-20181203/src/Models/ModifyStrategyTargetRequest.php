@@ -16,6 +16,11 @@ class ModifyStrategyTargetRequest extends Model
     /**
      * @var string
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var string
+     */
     public $sourceIp;
 
     /**
@@ -29,6 +34,7 @@ class ModifyStrategyTargetRequest extends Model
     public $type;
     protected $_name = [
         'config' => 'Config',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
         'target' => 'Target',
         'type' => 'Type',
@@ -44,6 +50,10 @@ class ModifyStrategyTargetRequest extends Model
         $res = [];
         if (null !== $this->config) {
             $res['Config'] = $this->config;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -71,6 +81,10 @@ class ModifyStrategyTargetRequest extends Model
         $model = new self();
         if (isset($map['Config'])) {
             $model->config = $map['Config'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

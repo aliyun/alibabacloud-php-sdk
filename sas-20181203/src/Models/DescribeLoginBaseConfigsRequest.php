@@ -19,6 +19,11 @@ class DescribeLoginBaseConfigsRequest extends Model
     public $pageSize;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $target;
@@ -30,6 +35,7 @@ class DescribeLoginBaseConfigsRequest extends Model
     protected $_name = [
         'currentPage' => 'CurrentPage',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'target' => 'Target',
         'type' => 'Type',
     ];
@@ -48,6 +54,10 @@ class DescribeLoginBaseConfigsRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->target) {
@@ -75,6 +85,10 @@ class DescribeLoginBaseConfigsRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Target'])) {

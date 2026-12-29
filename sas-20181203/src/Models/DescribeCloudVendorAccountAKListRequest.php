@@ -31,6 +31,11 @@ class DescribeCloudVendorAccountAKListRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $status;
 
     /**
@@ -52,6 +57,7 @@ class DescribeCloudVendorAccountAKListRequest extends Model
         'currentPage' => 'CurrentPage',
         'lang' => 'Lang',
         'pageSize' => 'PageSize',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'status' => 'Status',
         'subAccountName' => 'SubAccountName',
         'vendor' => 'Vendor',
@@ -80,6 +86,10 @@ class DescribeCloudVendorAccountAKListRequest extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->status) {
@@ -123,6 +133,10 @@ class DescribeCloudVendorAccountAKListRequest extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Status'])) {

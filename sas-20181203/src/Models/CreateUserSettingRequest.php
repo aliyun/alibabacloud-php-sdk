@@ -21,10 +21,16 @@ class CreateUserSettingRequest extends Model
     /**
      * @var string
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var string
+     */
     public $sourceIp;
     protected $_name = [
         'alertLevels' => 'AlertLevels',
         'invalidWarningKeepDays' => 'InvalidWarningKeepDays',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'sourceIp' => 'SourceIp',
     ];
 
@@ -42,6 +48,10 @@ class CreateUserSettingRequest extends Model
 
         if (null !== $this->invalidWarningKeepDays) {
             $res['InvalidWarningKeepDays'] = $this->invalidWarningKeepDays;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->sourceIp) {
@@ -65,6 +75,10 @@ class CreateUserSettingRequest extends Model
 
         if (isset($map['InvalidWarningKeepDays'])) {
             $model->invalidWarningKeepDays = $map['InvalidWarningKeepDays'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['SourceIp'])) {

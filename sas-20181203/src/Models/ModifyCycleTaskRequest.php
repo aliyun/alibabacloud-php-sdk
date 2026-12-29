@@ -41,6 +41,11 @@ class ModifyCycleTaskRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $targetEndTime;
 
     /**
@@ -64,6 +69,7 @@ class ModifyCycleTaskRequest extends Model
         'intervalPeriod' => 'IntervalPeriod',
         'param' => 'Param',
         'periodUnit' => 'PeriodUnit',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'targetEndTime' => 'TargetEndTime',
         'targetStartTime' => 'TargetStartTime',
         'taskName' => 'TaskName',
@@ -100,6 +106,10 @@ class ModifyCycleTaskRequest extends Model
 
         if (null !== $this->periodUnit) {
             $res['PeriodUnit'] = $this->periodUnit;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->targetEndTime) {
@@ -151,6 +161,10 @@ class ModifyCycleTaskRequest extends Model
 
         if (isset($map['PeriodUnit'])) {
             $model->periodUnit = $map['PeriodUnit'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TargetEndTime'])) {

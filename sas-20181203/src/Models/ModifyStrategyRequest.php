@@ -41,6 +41,11 @@ class ModifyStrategyRequest extends Model
     /**
      * @var string
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var string
+     */
     public $riskCustomParams;
 
     /**
@@ -69,6 +74,7 @@ class ModifyStrategyRequest extends Model
         'endTime' => 'EndTime',
         'id' => 'Id',
         'name' => 'Name',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'riskCustomParams' => 'RiskCustomParams',
         'riskSubTypeName' => 'RiskSubTypeName',
         'sourceIp' => 'SourceIp',
@@ -106,6 +112,10 @@ class ModifyStrategyRequest extends Model
 
         if (null !== $this->name) {
             $res['Name'] = $this->name;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->riskCustomParams) {
@@ -161,6 +171,10 @@ class ModifyStrategyRequest extends Model
 
         if (isset($map['Name'])) {
             $model->name = $map['Name'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['RiskCustomParams'])) {

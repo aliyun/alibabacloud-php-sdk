@@ -14,11 +14,17 @@ class UnBindHybridProxyRequest extends Model
     public $clusterName;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string[]
      */
     public $yundunUuids;
     protected $_name = [
         'clusterName' => 'ClusterName',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'yundunUuids' => 'YundunUuids',
     ];
 
@@ -35,6 +41,10 @@ class UnBindHybridProxyRequest extends Model
         $res = [];
         if (null !== $this->clusterName) {
             $res['ClusterName'] = $this->clusterName;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->yundunUuids) {
@@ -61,6 +71,10 @@ class UnBindHybridProxyRequest extends Model
         $model = new self();
         if (isset($map['ClusterName'])) {
             $model->clusterName = $map['ClusterName'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['YundunUuids'])) {

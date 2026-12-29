@@ -12,8 +12,14 @@ class ModifyAppVulScanCycleRequest extends Model
      * @var string
      */
     public $cycle;
+
+    /**
+     * @var string
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'cycle' => 'Cycle',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class ModifyAppVulScanCycleRequest extends Model
         $res = [];
         if (null !== $this->cycle) {
             $res['Cycle'] = $this->cycle;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class ModifyAppVulScanCycleRequest extends Model
         $model = new self();
         if (isset($map['Cycle'])) {
             $model->cycle = $map['Cycle'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;

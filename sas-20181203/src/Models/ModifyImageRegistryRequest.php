@@ -36,6 +36,11 @@ class ModifyImageRegistryRequest extends Model
     /**
      * @var int
      */
+    public $resourceDirectoryAccountId;
+
+    /**
+     * @var int
+     */
     public $transPerHour;
 
     /**
@@ -48,6 +53,7 @@ class ModifyImageRegistryRequest extends Model
         'password' => 'Password',
         'port' => 'Port',
         'registryHostIp' => 'RegistryHostIp',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'transPerHour' => 'TransPerHour',
         'userName' => 'UserName',
     ];
@@ -78,6 +84,10 @@ class ModifyImageRegistryRequest extends Model
 
         if (null !== $this->registryHostIp) {
             $res['RegistryHostIp'] = $this->registryHostIp;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->transPerHour) {
@@ -117,6 +127,10 @@ class ModifyImageRegistryRequest extends Model
 
         if (isset($map['RegistryHostIp'])) {
             $model->registryHostIp = $map['RegistryHostIp'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['TransPerHour'])) {

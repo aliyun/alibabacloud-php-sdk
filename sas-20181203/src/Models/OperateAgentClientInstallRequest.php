@@ -29,6 +29,11 @@ class OperateAgentClientInstallRequest extends Model
     public $region;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var string
      */
     public $uuids;
@@ -37,6 +42,7 @@ class OperateAgentClientInstallRequest extends Model
         'lang' => 'Lang',
         'os' => 'Os',
         'region' => 'Region',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'uuids' => 'Uuids',
     ];
 
@@ -62,6 +68,10 @@ class OperateAgentClientInstallRequest extends Model
 
         if (null !== $this->region) {
             $res['Region'] = $this->region;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->uuids) {
@@ -93,6 +103,10 @@ class OperateAgentClientInstallRequest extends Model
 
         if (isset($map['Region'])) {
             $model->region = $map['Region'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['Uuids'])) {

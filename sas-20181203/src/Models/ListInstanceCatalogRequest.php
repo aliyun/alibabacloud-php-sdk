@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class ListInstanceCatalogRequest extends Model
 {
     /**
+     * @var bool
+     */
+    public $allType;
+
+    /**
      * @var string
      */
     public $lang;
@@ -29,6 +34,11 @@ class ListInstanceCatalogRequest extends Model
     public $requirementIds;
 
     /**
+     * @var int
+     */
+    public $resourceDirectoryAccountId;
+
+    /**
      * @var int[]
      */
     public $standardIds;
@@ -43,10 +53,12 @@ class ListInstanceCatalogRequest extends Model
      */
     public $types;
     protected $_name = [
+        'allType' => 'AllType',
         'lang' => 'Lang',
         'onlyCustom' => 'OnlyCustom',
         'regionId' => 'RegionId',
         'requirementIds' => 'RequirementIds',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
         'standardIds' => 'StandardIds',
         'taskSources' => 'TaskSources',
         'types' => 'Types',
@@ -72,6 +84,10 @@ class ListInstanceCatalogRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->allType) {
+            $res['AllType'] = $this->allType;
+        }
+
         if (null !== $this->lang) {
             $res['Lang'] = $this->lang;
         }
@@ -93,6 +109,10 @@ class ListInstanceCatalogRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         if (null !== $this->standardIds) {
@@ -139,6 +159,10 @@ class ListInstanceCatalogRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AllType'])) {
+            $model->allType = $map['AllType'];
+        }
+
         if (isset($map['Lang'])) {
             $model->lang = $map['Lang'];
         }
@@ -160,6 +184,10 @@ class ListInstanceCatalogRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         if (isset($map['StandardIds'])) {

@@ -12,8 +12,14 @@ class ModifyConcernNecessityRequest extends Model
      * @var string
      */
     public $concernNecessity;
+
+    /**
+     * @var string
+     */
+    public $resourceDirectoryAccountId;
     protected $_name = [
         'concernNecessity' => 'ConcernNecessity',
+        'resourceDirectoryAccountId' => 'ResourceDirectoryAccountId',
     ];
 
     public function validate()
@@ -26,6 +32,10 @@ class ModifyConcernNecessityRequest extends Model
         $res = [];
         if (null !== $this->concernNecessity) {
             $res['ConcernNecessity'] = $this->concernNecessity;
+        }
+
+        if (null !== $this->resourceDirectoryAccountId) {
+            $res['ResourceDirectoryAccountId'] = $this->resourceDirectoryAccountId;
         }
 
         return $res;
@@ -41,6 +51,10 @@ class ModifyConcernNecessityRequest extends Model
         $model = new self();
         if (isset($map['ConcernNecessity'])) {
             $model->concernNecessity = $map['ConcernNecessity'];
+        }
+
+        if (isset($map['ResourceDirectoryAccountId'])) {
+            $model->resourceDirectoryAccountId = $map['ResourceDirectoryAccountId'];
         }
 
         return $model;
