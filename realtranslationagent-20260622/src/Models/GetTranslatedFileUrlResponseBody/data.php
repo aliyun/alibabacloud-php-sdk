@@ -24,6 +24,26 @@ class data extends Model
     public $fileName;
 
     /**
+     * @var string
+     */
+    public $subtitleAssFileName;
+
+    /**
+     * @var string
+     */
+    public $subtitleAssUrl;
+
+    /**
+     * @var string
+     */
+    public $subtitleSrtFileName;
+
+    /**
+     * @var string
+     */
+    public $subtitleSrtUrl;
+
+    /**
      * @var bool
      */
     public $topUpRequired;
@@ -31,6 +51,10 @@ class data extends Model
         'downloadUrl' => 'DownloadUrl',
         'expireTime' => 'ExpireTime',
         'fileName' => 'FileName',
+        'subtitleAssFileName' => 'SubtitleAssFileName',
+        'subtitleAssUrl' => 'SubtitleAssUrl',
+        'subtitleSrtFileName' => 'SubtitleSrtFileName',
+        'subtitleSrtUrl' => 'SubtitleSrtUrl',
         'topUpRequired' => 'TopUpRequired',
     ];
 
@@ -52,6 +76,22 @@ class data extends Model
 
         if (null !== $this->fileName) {
             $res['FileName'] = $this->fileName;
+        }
+
+        if (null !== $this->subtitleAssFileName) {
+            $res['SubtitleAssFileName'] = $this->subtitleAssFileName;
+        }
+
+        if (null !== $this->subtitleAssUrl) {
+            $res['SubtitleAssUrl'] = $this->subtitleAssUrl;
+        }
+
+        if (null !== $this->subtitleSrtFileName) {
+            $res['SubtitleSrtFileName'] = $this->subtitleSrtFileName;
+        }
+
+        if (null !== $this->subtitleSrtUrl) {
+            $res['SubtitleSrtUrl'] = $this->subtitleSrtUrl;
         }
 
         if (null !== $this->topUpRequired) {
@@ -79,6 +119,22 @@ class data extends Model
 
         if (isset($map['FileName'])) {
             $model->fileName = $map['FileName'];
+        }
+
+        if (isset($map['SubtitleAssFileName'])) {
+            $model->subtitleAssFileName = $map['SubtitleAssFileName'];
+        }
+
+        if (isset($map['SubtitleAssUrl'])) {
+            $model->subtitleAssUrl = $map['SubtitleAssUrl'];
+        }
+
+        if (isset($map['SubtitleSrtFileName'])) {
+            $model->subtitleSrtFileName = $map['SubtitleSrtFileName'];
+        }
+
+        if (isset($map['SubtitleSrtUrl'])) {
+            $model->subtitleSrtUrl = $map['SubtitleSrtUrl'];
         }
 
         if (isset($map['TopUpRequired'])) {

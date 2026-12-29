@@ -73,6 +73,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $failureCode;
+
+    /**
+     * @var string
+     */
     public $fileFormat;
 
     /**
@@ -152,6 +157,7 @@ class data extends Model
         'estimatedCostCredits' => 'EstimatedCostCredits',
         'estimatedTime' => 'EstimatedTime',
         'extractedTerms' => 'ExtractedTerms',
+        'failureCode' => 'FailureCode',
         'fileFormat' => 'FileFormat',
         'fileName' => 'FileName',
         'finishedAt' => 'FinishedAt',
@@ -238,6 +244,10 @@ class data extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->failureCode) {
+            $res['FailureCode'] = $this->failureCode;
         }
 
         if (null !== $this->fileFormat) {
@@ -372,6 +382,10 @@ class data extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['FailureCode'])) {
+            $model->failureCode = $map['FailureCode'];
         }
 
         if (isset($map['FileFormat'])) {

@@ -41,6 +41,11 @@ class list_ extends Model
     /**
      * @var string
      */
+    public $failureCode;
+
+    /**
+     * @var string
+     */
     public $fileFormat;
 
     /**
@@ -124,6 +129,7 @@ class list_ extends Model
         'creator' => 'Creator',
         'creatorName' => 'CreatorName',
         'errorMessage' => 'ErrorMessage',
+        'failureCode' => 'FailureCode',
         'fileFormat' => 'FileFormat',
         'fileName' => 'FileName',
         'gmtCreate' => 'GmtCreate',
@@ -172,6 +178,10 @@ class list_ extends Model
 
         if (null !== $this->errorMessage) {
             $res['ErrorMessage'] = $this->errorMessage;
+        }
+
+        if (null !== $this->failureCode) {
+            $res['FailureCode'] = $this->failureCode;
         }
 
         if (null !== $this->fileFormat) {
@@ -271,6 +281,10 @@ class list_ extends Model
 
         if (isset($map['ErrorMessage'])) {
             $model->errorMessage = $map['ErrorMessage'];
+        }
+
+        if (isset($map['FailureCode'])) {
+            $model->failureCode = $map['FailureCode'];
         }
 
         if (isset($map['FileFormat'])) {

@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\SubmitTranslationTaskRequest;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\SubmitTranslationTaskRequest\config\videoOutput;
 
 class config extends Model
 {
@@ -37,6 +38,11 @@ class config extends Model
      * @var string
      */
     public $targetLanguage;
+
+    /**
+     * @var videoOutput
+     */
+    public $videoOutput;
     protected $_name = [
         'agent' => 'Agent',
         'agentId' => 'AgentId',
@@ -44,10 +50,14 @@ class config extends Model
         'sourceLanguage' => 'SourceLanguage',
         'style' => 'Style',
         'targetLanguage' => 'TargetLanguage',
+        'videoOutput' => 'VideoOutput',
     ];
 
     public function validate()
     {
+        if (null !== $this->videoOutput) {
+            $this->videoOutput->validate();
+        }
         parent::validate();
     }
 
@@ -76,6 +86,10 @@ class config extends Model
 
         if (null !== $this->targetLanguage) {
             $res['TargetLanguage'] = $this->targetLanguage;
+        }
+
+        if (null !== $this->videoOutput) {
+            $res['VideoOutput'] = null !== $this->videoOutput ? $this->videoOutput->toArray($noStream) : $this->videoOutput;
         }
 
         return $res;
@@ -111,6 +125,10 @@ class config extends Model
 
         if (isset($map['TargetLanguage'])) {
             $model->targetLanguage = $map['TargetLanguage'];
+        }
+
+        if (isset($map['VideoOutput'])) {
+            $model->videoOutput = videoOutput::fromMap($map['VideoOutput']);
         }
 
         return $model;
