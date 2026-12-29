@@ -41,6 +41,11 @@ class DescribeCostRulesRequest extends Model
     /**
      * @var string
      */
+    public $modelPrefix;
+
+    /**
+     * @var string
+     */
     public $modelServiceId;
 
     /**
@@ -64,6 +69,7 @@ class DescribeCostRulesRequest extends Model
         'gwClusterId' => 'GwClusterId',
         'inputTokenTier' => 'InputTokenTier',
         'modelName' => 'ModelName',
+        'modelPrefix' => 'ModelPrefix',
         'modelServiceId' => 'ModelServiceId',
         'pageNumber' => 'PageNumber',
         'pageSize' => 'PageSize',
@@ -100,6 +106,10 @@ class DescribeCostRulesRequest extends Model
 
         if (null !== $this->modelName) {
             $res['ModelName'] = $this->modelName;
+        }
+
+        if (null !== $this->modelPrefix) {
+            $res['ModelPrefix'] = $this->modelPrefix;
         }
 
         if (null !== $this->modelServiceId) {
@@ -151,6 +161,10 @@ class DescribeCostRulesRequest extends Model
 
         if (isset($map['ModelName'])) {
             $model->modelName = $map['ModelName'];
+        }
+
+        if (isset($map['ModelPrefix'])) {
+            $model->modelPrefix = $map['ModelPrefix'];
         }
 
         if (isset($map['ModelServiceId'])) {
