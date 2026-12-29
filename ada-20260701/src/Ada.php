@@ -1633,7 +1633,7 @@ class Ada extends OpenApiClient
     }
 
     /**
-     * Queries agents visible to the current identity by name.
+     * Queries the agents visible to the current identity by name.
      *
      * @remarks
      * - You can retrieve agents created by yourself, agents visible within the current tenant, and official agents provided by the platform.
@@ -1675,7 +1675,7 @@ class Ada extends OpenApiClient
     }
 
     /**
-     * Queries agents visible to the current identity by name.
+     * Queries the agents visible to the current identity by name.
      *
      * @remarks
      * - You can retrieve agents created by yourself, agents visible within the current tenant, and official agents provided by the platform.
@@ -2487,12 +2487,12 @@ class Ada extends OpenApiClient
     }
 
     /**
-     * Queries the agents visible to the current identity by using paging.
+     * Performs a paged query for agents visible to the current identity by using paging.
      *
      * @remarks
-     * - By default, the API returns the official agents provided by the platform and the tenant agents visible to the current identity.
-     * - If Scope is set to SYSTEM, only official agents are queried. If Scope is set to CUSTOM, only custom agents are queried.
-     * - Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the NextToken value exactly as returned in the next request, and keep the calling identity, filter conditions, and MaxResults unchanged.
+     * - By default, returns official agents provided by the platform and tenant agents visible to the current identity.
+     * - If `Scope=SYSTEM`, only official agents are queried. If `Scope=CUSTOM`, only custom agents are queried.
+     * - Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the `NextToken` value exactly as returned in the next request, and keep the calling identity, filter conditions, and `MaxResults` unchanged.
      *
      * @param request - ListAgentsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2540,6 +2540,10 @@ class Ada extends OpenApiClient
             @$query['Scope'] = $request->scope;
         }
 
+        if (null !== $request->tag) {
+            @$query['Tag'] = $request->tag;
+        }
+
         if (null !== $request->visibility) {
             @$query['Visibility'] = $request->visibility;
         }
@@ -2563,12 +2567,12 @@ class Ada extends OpenApiClient
     }
 
     /**
-     * Queries the agents visible to the current identity by using paging.
+     * Performs a paged query for agents visible to the current identity by using paging.
      *
      * @remarks
-     * - By default, the API returns the official agents provided by the platform and the tenant agents visible to the current identity.
-     * - If Scope is set to SYSTEM, only official agents are queried. If Scope is set to CUSTOM, only custom agents are queried.
-     * - Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the NextToken value exactly as returned in the next request, and keep the calling identity, filter conditions, and MaxResults unchanged.
+     * - By default, returns official agents provided by the platform and tenant agents visible to the current identity.
+     * - If `Scope=SYSTEM`, only official agents are queried. If `Scope=CUSTOM`, only custom agents are queried.
+     * - Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the `NextToken` value exactly as returned in the next request, and keep the calling identity, filter conditions, and `MaxResults` unchanged.
      *
      * @param request - ListAgentsRequest
      *

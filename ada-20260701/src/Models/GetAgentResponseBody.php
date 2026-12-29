@@ -89,6 +89,11 @@ class GetAgentResponseBody extends Model
     public $systemPrompt;
 
     /**
+     * @var string[]
+     */
+    public $tags;
+
+    /**
      * @var mixed
      */
     public $tools;
@@ -119,6 +124,7 @@ class GetAgentResponseBody extends Model
         'skills' => 'Skills',
         'status' => 'Status',
         'systemPrompt' => 'SystemPrompt',
+        'tags' => 'Tags',
         'tools' => 'Tools',
         'updatedAt' => 'UpdatedAt',
         'visibility' => 'Visibility',
@@ -126,6 +132,9 @@ class GetAgentResponseBody extends Model
 
     public function validate()
     {
+        if (\is_array($this->tags)) {
+            Model::validateArray($this->tags);
+        }
         parent::validate();
     }
 
@@ -194,6 +203,17 @@ class GetAgentResponseBody extends Model
 
         if (null !== $this->systemPrompt) {
             $res['SystemPrompt'] = $this->systemPrompt;
+        }
+
+        if (null !== $this->tags) {
+            if (\is_array($this->tags)) {
+                $res['Tags'] = [];
+                $n1 = 0;
+                foreach ($this->tags as $item1) {
+                    $res['Tags'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->tools) {
@@ -281,6 +301,17 @@ class GetAgentResponseBody extends Model
 
         if (isset($map['SystemPrompt'])) {
             $model->systemPrompt = $map['SystemPrompt'];
+        }
+
+        if (isset($map['Tags'])) {
+            if (!empty($map['Tags'])) {
+                $model->tags = [];
+                $n1 = 0;
+                foreach ($map['Tags'] as $item1) {
+                    $model->tags[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['Tools'])) {

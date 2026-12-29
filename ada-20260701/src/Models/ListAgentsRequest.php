@@ -51,6 +51,11 @@ class ListAgentsRequest extends Model
     /**
      * @var string
      */
+    public $tag;
+
+    /**
+     * @var string
+     */
     public $visibility;
     protected $_name = [
         'creatorId' => 'CreatorId',
@@ -61,6 +66,7 @@ class ListAgentsRequest extends Model
         'q' => 'Q',
         'requiredRuntime' => 'RequiredRuntime',
         'scope' => 'Scope',
+        'tag' => 'Tag',
         'visibility' => 'Visibility',
     ];
 
@@ -102,6 +108,10 @@ class ListAgentsRequest extends Model
 
         if (null !== $this->scope) {
             $res['Scope'] = $this->scope;
+        }
+
+        if (null !== $this->tag) {
+            $res['Tag'] = $this->tag;
         }
 
         if (null !== $this->visibility) {
@@ -149,6 +159,10 @@ class ListAgentsRequest extends Model
 
         if (isset($map['Scope'])) {
             $model->scope = $map['Scope'];
+        }
+
+        if (isset($map['Tag'])) {
+            $model->tag = $map['Tag'];
         }
 
         if (isset($map['Visibility'])) {
