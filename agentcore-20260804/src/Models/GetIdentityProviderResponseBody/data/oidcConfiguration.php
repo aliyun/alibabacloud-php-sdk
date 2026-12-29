@@ -46,6 +46,11 @@ class oidcConfiguration extends Model
     /**
      * @var string
      */
+    public $jitProvisionStatus;
+
+    /**
+     * @var string
+     */
     public $jwksUri;
 
     /**
@@ -85,6 +90,7 @@ class oidcConfiguration extends Model
         'hasClientPrivateKey' => 'hasClientPrivateKey',
         'hasClientSecret' => 'hasClientSecret',
         'issuer' => 'issuer',
+        'jitProvisionStatus' => 'jitProvisionStatus',
         'jwksUri' => 'jwksUri',
         'pkceRequired' => 'pkceRequired',
         'scopes' => 'scopes',
@@ -131,6 +137,10 @@ class oidcConfiguration extends Model
 
         if (null !== $this->issuer) {
             $res['issuer'] = $this->issuer;
+        }
+
+        if (null !== $this->jitProvisionStatus) {
+            $res['jitProvisionStatus'] = $this->jitProvisionStatus;
         }
 
         if (null !== $this->jwksUri) {
@@ -205,6 +215,10 @@ class oidcConfiguration extends Model
 
         if (isset($map['issuer'])) {
             $model->issuer = $map['issuer'];
+        }
+
+        if (isset($map['jitProvisionStatus'])) {
+            $model->jitProvisionStatus = $map['jitProvisionStatus'];
         }
 
         if (isset($map['jwksUri'])) {

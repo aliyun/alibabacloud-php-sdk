@@ -112,11 +112,6 @@ class items extends Model
     public $status;
 
     /**
-     * @var string[]
-     */
-    public $tags;
-
-    /**
      * @var string
      */
     public $updatedAt;
@@ -151,7 +146,6 @@ class items extends Model
         'sourceType' => 'sourceType',
         'sourceUri' => 'sourceUri',
         'status' => 'status',
-        'tags' => 'tags',
         'updatedAt' => 'updatedAt',
         'videoChunkCount' => 'videoChunkCount',
         'workspaceId' => 'workspaceId',
@@ -167,9 +161,6 @@ class items extends Model
         }
         if (\is_array($this->metadata)) {
             Model::validateArray($this->metadata);
-        }
-        if (\is_array($this->tags)) {
-            Model::validateArray($this->tags);
         }
         parent::validate();
     }
@@ -262,17 +253,6 @@ class items extends Model
 
         if (null !== $this->status) {
             $res['status'] = $this->status;
-        }
-
-        if (null !== $this->tags) {
-            if (\is_array($this->tags)) {
-                $res['tags'] = [];
-                $n1 = 0;
-                foreach ($this->tags as $item1) {
-                    $res['tags'][$n1] = $item1;
-                    ++$n1;
-                }
-            }
         }
 
         if (null !== $this->updatedAt) {
@@ -383,17 +363,6 @@ class items extends Model
 
         if (isset($map['status'])) {
             $model->status = $map['status'];
-        }
-
-        if (isset($map['tags'])) {
-            if (!empty($map['tags'])) {
-                $model->tags = [];
-                $n1 = 0;
-                foreach ($map['tags'] as $item1) {
-                    $model->tags[$n1] = $item1;
-                    ++$n1;
-                }
-            }
         }
 
         if (isset($map['updatedAt'])) {

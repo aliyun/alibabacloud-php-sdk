@@ -44,6 +44,11 @@ class oidc extends Model
     public $issuer;
 
     /**
+     * @var bool
+     */
+    public $jitProvisionEnabled;
+
+    /**
      * @var string
      */
     public $jwksUri;
@@ -80,6 +85,7 @@ class oidc extends Model
         'clientSecret' => 'clientSecret',
         'discoveryEndpoint' => 'discoveryEndpoint',
         'issuer' => 'issuer',
+        'jitProvisionEnabled' => 'jitProvisionEnabled',
         'jwksUri' => 'jwksUri',
         'pkceRequired' => 'pkceRequired',
         'scopes' => 'scopes',
@@ -125,6 +131,10 @@ class oidc extends Model
 
         if (null !== $this->issuer) {
             $res['issuer'] = $this->issuer;
+        }
+
+        if (null !== $this->jitProvisionEnabled) {
+            $res['jitProvisionEnabled'] = $this->jitProvisionEnabled;
         }
 
         if (null !== $this->jwksUri) {
@@ -195,6 +205,10 @@ class oidc extends Model
 
         if (isset($map['issuer'])) {
             $model->issuer = $map['issuer'];
+        }
+
+        if (isset($map['jitProvisionEnabled'])) {
+            $model->jitProvisionEnabled = $map['jitProvisionEnabled'];
         }
 
         if (isset($map['jwksUri'])) {

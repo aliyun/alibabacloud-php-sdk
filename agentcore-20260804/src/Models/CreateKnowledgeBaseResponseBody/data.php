@@ -15,11 +15,6 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\CreateKnowledgeBaseResponseBody\
 class data extends Model
 {
     /**
-     * @var bool
-     */
-    public $assetTagsEnabled;
-
-    /**
      * @var chunkConfiguration
      */
     public $chunkConfiguration;
@@ -109,7 +104,6 @@ class data extends Model
      */
     public $workspaceId;
     protected $_name = [
-        'assetTagsEnabled' => 'assetTagsEnabled',
         'chunkConfiguration' => 'chunkConfiguration',
         'configurationMode' => 'configurationMode',
         'createdAt' => 'createdAt',
@@ -156,10 +150,6 @@ class data extends Model
     public function toArray($noStream = false)
     {
         $res = [];
-        if (null !== $this->assetTagsEnabled) {
-            $res['assetTagsEnabled'] = $this->assetTagsEnabled;
-        }
-
         if (null !== $this->chunkConfiguration) {
             $res['chunkConfiguration'] = null !== $this->chunkConfiguration ? $this->chunkConfiguration->toArray($noStream) : $this->chunkConfiguration;
         }
@@ -250,10 +240,6 @@ class data extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
-        if (isset($map['assetTagsEnabled'])) {
-            $model->assetTagsEnabled = $map['assetTagsEnabled'];
-        }
-
         if (isset($map['chunkConfiguration'])) {
             $model->chunkConfiguration = chunkConfiguration::fromMap($map['chunkConfiguration']);
         }

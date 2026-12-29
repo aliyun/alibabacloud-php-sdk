@@ -7,7 +7,6 @@ namespace AlibabaCloud\SDK\AgentCore\V20260804\Models\SearchKnowledgeBaseRequest
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\SearchKnowledgeBaseRequest\body\audios;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\SearchKnowledgeBaseRequest\body\images;
-use AlibabaCloud\SDK\AgentCore\V20260804\Models\SearchKnowledgeBaseRequest\body\tags;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\SearchKnowledgeBaseRequest\body\videos;
 
 class body extends Model
@@ -68,11 +67,6 @@ class body extends Model
     public $rrfK;
 
     /**
-     * @var tags
-     */
-    public $tags;
-
-    /**
      * @var int
      */
     public $topK;
@@ -98,7 +92,6 @@ class body extends Model
         'rerankModel' => 'rerankModel',
         'resultTypes' => 'resultTypes',
         'rrfK' => 'rrfK',
-        'tags' => 'tags',
         'topK' => 'topK',
         'vectorWeight' => 'vectorWeight',
         'videos' => 'videos',
@@ -114,9 +107,6 @@ class body extends Model
         }
         if (\is_array($this->resultTypes)) {
             Model::validateArray($this->resultTypes);
-        }
-        if (null !== $this->tags) {
-            $this->tags->validate();
         }
         if (\is_array($this->videos)) {
             Model::validateArray($this->videos);
@@ -190,10 +180,6 @@ class body extends Model
 
         if (null !== $this->rrfK) {
             $res['rrfK'] = $this->rrfK;
-        }
-
-        if (null !== $this->tags) {
-            $res['tags'] = null !== $this->tags ? $this->tags->toArray($noStream) : $this->tags;
         }
 
         if (null !== $this->topK) {
@@ -289,10 +275,6 @@ class body extends Model
 
         if (isset($map['rrfK'])) {
             $model->rrfK = $map['rrfK'];
-        }
-
-        if (isset($map['tags'])) {
-            $model->tags = tags::fromMap($map['tags']);
         }
 
         if (isset($map['topK'])) {
