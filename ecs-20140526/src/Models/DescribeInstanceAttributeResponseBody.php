@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Ecs\V20140526\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeInstanceAttributeResponseBody\cpuOptions;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeInstanceAttributeResponseBody\dedicatedHostAttribute;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeInstanceAttributeResponseBody\eipAddress;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeInstanceAttributeResponseBody\innerIpAddress;
@@ -26,6 +27,11 @@ class DescribeInstanceAttributeResponseBody extends Model
      * @var int
      */
     public $cpu;
+
+    /**
+     * @var cpuOptions
+     */
+    public $cpuOptions;
 
     /**
      * @var string
@@ -199,6 +205,7 @@ class DescribeInstanceAttributeResponseBody extends Model
     protected $_name = [
         'clusterId' => 'ClusterId',
         'cpu' => 'Cpu',
+        'cpuOptions' => 'CpuOptions',
         'creationTime' => 'CreationTime',
         'creditSpecification' => 'CreditSpecification',
         'dedicatedHostAttribute' => 'DedicatedHostAttribute',
@@ -237,6 +244,9 @@ class DescribeInstanceAttributeResponseBody extends Model
 
     public function validate()
     {
+        if (null !== $this->cpuOptions) {
+            $this->cpuOptions->validate();
+        }
         if (null !== $this->dedicatedHostAttribute) {
             $this->dedicatedHostAttribute->validate();
         }
@@ -276,6 +286,10 @@ class DescribeInstanceAttributeResponseBody extends Model
 
         if (null !== $this->cpu) {
             $res['Cpu'] = $this->cpu;
+        }
+
+        if (null !== $this->cpuOptions) {
+            $res['CpuOptions'] = null !== $this->cpuOptions ? $this->cpuOptions->toArray($noStream) : $this->cpuOptions;
         }
 
         if (null !== $this->creationTime) {
@@ -431,6 +445,10 @@ class DescribeInstanceAttributeResponseBody extends Model
 
         if (isset($map['Cpu'])) {
             $model->cpu = $map['Cpu'];
+        }
+
+        if (isset($map['CpuOptions'])) {
+            $model->cpuOptions = cpuOptions::fromMap($map['CpuOptions']);
         }
 
         if (isset($map['CreationTime'])) {

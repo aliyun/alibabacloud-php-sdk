@@ -29,6 +29,11 @@ class cpuOptions extends Model
     public $topologyType;
 
     /**
+     * @var string[]
+     */
+    public $allowedCpuPlatforms;
+
+    /**
      * @var string
      */
     public $nestedVirtualization;
@@ -37,11 +42,15 @@ class cpuOptions extends Model
         'numa' => 'Numa',
         'threadsPerCore' => 'ThreadsPerCore',
         'topologyType' => 'TopologyType',
+        'allowedCpuPlatforms' => 'AllowedCpuPlatforms',
         'nestedVirtualization' => 'NestedVirtualization',
     ];
 
     public function validate()
     {
+        if (\is_array($this->allowedCpuPlatforms)) {
+            Model::validateArray($this->allowedCpuPlatforms);
+        }
         parent::validate();
     }
 
@@ -62,6 +71,17 @@ class cpuOptions extends Model
 
         if (null !== $this->topologyType) {
             $res['TopologyType'] = $this->topologyType;
+        }
+
+        if (null !== $this->allowedCpuPlatforms) {
+            if (\is_array($this->allowedCpuPlatforms)) {
+                $res['AllowedCpuPlatforms'] = [];
+                $n1 = 0;
+                foreach ($this->allowedCpuPlatforms as $item1) {
+                    $res['AllowedCpuPlatforms'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->nestedVirtualization) {
@@ -93,6 +113,17 @@ class cpuOptions extends Model
 
         if (isset($map['TopologyType'])) {
             $model->topologyType = $map['TopologyType'];
+        }
+
+        if (isset($map['AllowedCpuPlatforms'])) {
+            if (!empty($map['AllowedCpuPlatforms'])) {
+                $model->allowedCpuPlatforms = [];
+                $n1 = 0;
+                foreach ($map['AllowedCpuPlatforms'] as $item1) {
+                    $model->allowedCpuPlatforms[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['NestedVirtualization'])) {

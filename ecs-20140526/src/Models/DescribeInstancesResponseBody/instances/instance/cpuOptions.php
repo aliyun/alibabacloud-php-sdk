@@ -5,13 +5,24 @@
 namespace AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeInstancesResponseBody\instances\instance;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeInstancesResponseBody\instances\instance\cpuOptions\allowedCpuPlatforms;
 
 class cpuOptions extends Model
 {
     /**
+     * @var allowedCpuPlatforms
+     */
+    public $allowedCpuPlatforms;
+
+    /**
      * @var int
      */
     public $coreCount;
+
+    /**
+     * @var string
+     */
+    public $cpuPlatform;
 
     /**
      * @var bool
@@ -48,7 +59,9 @@ class cpuOptions extends Model
      */
     public $turboMode;
     protected $_name = [
+        'allowedCpuPlatforms' => 'AllowedCpuPlatforms',
         'coreCount' => 'CoreCount',
+        'cpuPlatform' => 'CpuPlatform',
         'enableVISST' => 'EnableVISST',
         'enableVRDT' => 'EnableVRDT',
         'nestedVirtualization' => 'NestedVirtualization',
@@ -60,14 +73,25 @@ class cpuOptions extends Model
 
     public function validate()
     {
+        if (null !== $this->allowedCpuPlatforms) {
+            $this->allowedCpuPlatforms->validate();
+        }
         parent::validate();
     }
 
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->allowedCpuPlatforms) {
+            $res['AllowedCpuPlatforms'] = null !== $this->allowedCpuPlatforms ? $this->allowedCpuPlatforms->toArray($noStream) : $this->allowedCpuPlatforms;
+        }
+
         if (null !== $this->coreCount) {
             $res['CoreCount'] = $this->coreCount;
+        }
+
+        if (null !== $this->cpuPlatform) {
+            $res['CpuPlatform'] = $this->cpuPlatform;
         }
 
         if (null !== $this->enableVISST) {
@@ -109,8 +133,16 @@ class cpuOptions extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AllowedCpuPlatforms'])) {
+            $model->allowedCpuPlatforms = allowedCpuPlatforms::fromMap($map['AllowedCpuPlatforms']);
+        }
+
         if (isset($map['CoreCount'])) {
             $model->coreCount = $map['CoreCount'];
+        }
+
+        if (isset($map['CpuPlatform'])) {
+            $model->cpuPlatform = $map['CpuPlatform'];
         }
 
         if (isset($map['EnableVISST'])) {
