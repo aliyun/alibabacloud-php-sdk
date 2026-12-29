@@ -22900,7 +22900,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Disassociates the TOTP from a specified user.
+     * Unbinds the TOTP of a specified user.
      *
      * @param request - UnbindTotpAuthenticatorRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -22918,6 +22918,10 @@ class Eiam extends OpenApiClient
         $query = [];
         if (null !== $request->instanceId) {
             @$query['InstanceId'] = $request->instanceId;
+        }
+
+        if (null !== $request->totpAuthenticatorId) {
+            @$query['TotpAuthenticatorId'] = $request->totpAuthenticatorId;
         }
 
         if (null !== $request->userId) {
@@ -22943,7 +22947,7 @@ class Eiam extends OpenApiClient
     }
 
     /**
-     * Disassociates the TOTP from a specified user.
+     * Unbinds the TOTP of a specified user.
      *
      * @param request - UnbindTotpAuthenticatorRequest
      *
