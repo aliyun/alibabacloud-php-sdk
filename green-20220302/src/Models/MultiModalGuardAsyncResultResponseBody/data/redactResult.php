@@ -5,6 +5,8 @@
 namespace AlibabaCloud\SDK\Green\V20220302\Models\MultiModalGuardAsyncResultResponseBody\data;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Green\V20220302\Models\MultiModalGuardAsyncResultResponseBody\data\redactResult\redactionSegments;
+use AlibabaCloud\SDK\Green\V20220302\Models\MultiModalGuardAsyncResultResponseBody\data\redactResult\video;
 
 class redactResult extends Model
 {
@@ -12,6 +14,11 @@ class redactResult extends Model
      * @var string
      */
     public $processType;
+
+    /**
+     * @var redactionSegments[]
+     */
+    public $redactionSegments;
 
     /**
      * @var string
@@ -42,18 +49,31 @@ class redactResult extends Model
      * @var string
      */
     public $status;
+
+    /**
+     * @var video
+     */
+    public $video;
     protected $_name = [
         'processType' => 'ProcessType',
+        'redactionSegments' => 'RedactionSegments',
         'resultOssBucketName' => 'ResultOssBucketName',
         'resultOssObjectName' => 'ResultOssObjectName',
         'resultOssRegionId' => 'ResultOssRegionId',
         'resultUrl' => 'ResultUrl',
         'sourceUrl' => 'SourceUrl',
         'status' => 'Status',
+        'video' => 'Video',
     ];
 
     public function validate()
     {
+        if (\is_array($this->redactionSegments)) {
+            Model::validateArray($this->redactionSegments);
+        }
+        if (null !== $this->video) {
+            $this->video->validate();
+        }
         parent::validate();
     }
 
@@ -62,6 +82,17 @@ class redactResult extends Model
         $res = [];
         if (null !== $this->processType) {
             $res['ProcessType'] = $this->processType;
+        }
+
+        if (null !== $this->redactionSegments) {
+            if (\is_array($this->redactionSegments)) {
+                $res['RedactionSegments'] = [];
+                $n1 = 0;
+                foreach ($this->redactionSegments as $item1) {
+                    $res['RedactionSegments'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->resultOssBucketName) {
@@ -88,6 +119,10 @@ class redactResult extends Model
             $res['Status'] = $this->status;
         }
 
+        if (null !== $this->video) {
+            $res['Video'] = null !== $this->video ? $this->video->toArray($noStream) : $this->video;
+        }
+
         return $res;
     }
 
@@ -101,6 +136,17 @@ class redactResult extends Model
         $model = new self();
         if (isset($map['ProcessType'])) {
             $model->processType = $map['ProcessType'];
+        }
+
+        if (isset($map['RedactionSegments'])) {
+            if (!empty($map['RedactionSegments'])) {
+                $model->redactionSegments = [];
+                $n1 = 0;
+                foreach ($map['RedactionSegments'] as $item1) {
+                    $model->redactionSegments[$n1] = redactionSegments::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['ResultOssBucketName'])) {
@@ -125,6 +171,10 @@ class redactResult extends Model
 
         if (isset($map['Status'])) {
             $model->status = $map['Status'];
+        }
+
+        if (isset($map['Video'])) {
+            $model->video = video::fromMap($map['Video']);
         }
 
         return $model;
