@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Paidlc\V20201203\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Paidlc\V20201203\Models\JobSettings\perfTracker;
 
 class JobSettings extends Model
 {
@@ -124,6 +125,11 @@ class JobSettings extends Model
     public $oversoldType;
 
     /**
+     * @var perfTracker
+     */
+    public $perfTracker;
+
+    /**
      * @var string
      */
     public $pipelineId;
@@ -171,6 +177,7 @@ class JobSettings extends Model
         'jobReservedPolicy' => 'JobReservedPolicy',
         'modelConfig' => 'ModelConfig',
         'oversoldType' => 'OversoldType',
+        'perfTracker' => 'PerfTracker',
         'pipelineId' => 'PipelineId',
         'sanityCheckArgs' => 'SanityCheckArgs',
         'shell' => 'Shell',
@@ -191,6 +198,9 @@ class JobSettings extends Model
         }
         if (null !== $this->modelConfig) {
             $this->modelConfig->validate();
+        }
+        if (null !== $this->perfTracker) {
+            $this->perfTracker->validate();
         }
         if (\is_array($this->tags)) {
             Model::validateArray($this->tags);
@@ -303,6 +313,10 @@ class JobSettings extends Model
 
         if (null !== $this->oversoldType) {
             $res['OversoldType'] = $this->oversoldType;
+        }
+
+        if (null !== $this->perfTracker) {
+            $res['PerfTracker'] = null !== $this->perfTracker ? $this->perfTracker->toArray($noStream) : $this->perfTracker;
         }
 
         if (null !== $this->pipelineId) {
@@ -443,6 +457,10 @@ class JobSettings extends Model
 
         if (isset($map['OversoldType'])) {
             $model->oversoldType = $map['OversoldType'];
+        }
+
+        if (isset($map['PerfTracker'])) {
+            $model->perfTracker = perfTracker::fromMap($map['PerfTracker']);
         }
 
         if (isset($map['PipelineId'])) {

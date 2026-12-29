@@ -1083,7 +1083,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the detailed configuration and runtime information of a job.
+     * Queries the detailed configuration and runtime information of a job.
      *
      * @param request - GetJobRequest
      * @param headers - map
@@ -1126,7 +1126,7 @@ class Paidlc extends OpenApiClient
     }
 
     /**
-     * Retrieves the detailed configuration and runtime information of a job.
+     * Queries the detailed configuration and runtime information of a job.
      *
      * @param request - GetJobRequest
      *
