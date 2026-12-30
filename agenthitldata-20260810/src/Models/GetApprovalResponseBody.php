@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\AgentHITLData\V20260810\Models;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\AgentHITLData\V20260810\Models\GetApprovalResponseBody\assignedApproverInfo;
+use AlibabaCloud\SDK\AgentHITLData\V20260810\Models\GetApprovalResponseBody\postApprovalExecution;
 
 class GetApprovalResponseBody extends Model
 {
@@ -70,6 +71,11 @@ class GetApprovalResponseBody extends Model
     public $expiredAt;
 
     /**
+     * @var postApprovalExecution
+     */
+    public $postApprovalExecution;
+
+    /**
      * @var string
      */
     public $regionId;
@@ -126,6 +132,7 @@ class GetApprovalResponseBody extends Model
         'createdAt' => 'CreatedAt',
         'description' => 'Description',
         'expiredAt' => 'ExpiredAt',
+        'postApprovalExecution' => 'PostApprovalExecution',
         'regionId' => 'RegionId',
         'requestId' => 'RequestId',
         'requesterPrincipalId' => 'RequesterPrincipalId',
@@ -141,6 +148,9 @@ class GetApprovalResponseBody extends Model
     {
         if (null !== $this->assignedApproverInfo) {
             $this->assignedApproverInfo->validate();
+        }
+        if (null !== $this->postApprovalExecution) {
+            $this->postApprovalExecution->validate();
         }
         parent::validate();
     }
@@ -194,6 +204,10 @@ class GetApprovalResponseBody extends Model
 
         if (null !== $this->expiredAt) {
             $res['ExpiredAt'] = $this->expiredAt;
+        }
+
+        if (null !== $this->postApprovalExecution) {
+            $res['PostApprovalExecution'] = null !== $this->postApprovalExecution ? $this->postApprovalExecution->toArray($noStream) : $this->postApprovalExecution;
         }
 
         if (null !== $this->regionId) {
@@ -289,6 +303,10 @@ class GetApprovalResponseBody extends Model
 
         if (isset($map['ExpiredAt'])) {
             $model->expiredAt = $map['ExpiredAt'];
+        }
+
+        if (isset($map['PostApprovalExecution'])) {
+            $model->postApprovalExecution = postApprovalExecution::fromMap($map['PostApprovalExecution']);
         }
 
         if (isset($map['RegionId'])) {

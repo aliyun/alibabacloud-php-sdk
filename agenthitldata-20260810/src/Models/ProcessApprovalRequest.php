@@ -17,9 +17,15 @@ class ProcessApprovalRequest extends Model
      * @var string
      */
     public $decision;
+
+    /**
+     * @var string
+     */
+    public $postApprovalExecutionMode;
     protected $_name = [
         'approvalReqId' => 'ApprovalReqId',
         'decision' => 'Decision',
+        'postApprovalExecutionMode' => 'PostApprovalExecutionMode',
     ];
 
     public function validate()
@@ -36,6 +42,10 @@ class ProcessApprovalRequest extends Model
 
         if (null !== $this->decision) {
             $res['Decision'] = $this->decision;
+        }
+
+        if (null !== $this->postApprovalExecutionMode) {
+            $res['PostApprovalExecutionMode'] = $this->postApprovalExecutionMode;
         }
 
         return $res;
@@ -55,6 +65,10 @@ class ProcessApprovalRequest extends Model
 
         if (isset($map['Decision'])) {
             $model->decision = $map['Decision'];
+        }
+
+        if (isset($map['PostApprovalExecutionMode'])) {
+            $model->postApprovalExecutionMode = $map['PostApprovalExecutionMode'];
         }
 
         return $model;
