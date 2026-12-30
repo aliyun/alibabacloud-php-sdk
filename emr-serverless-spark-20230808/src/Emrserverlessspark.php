@@ -55,6 +55,8 @@ use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\DeleteSecretValueReques
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\DeleteSecretValueResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\DeleteWorkspaceQueueRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\DeleteWorkspaceQueueResponse;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\DeleteWorkspaceRequest;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\DeleteWorkspaceResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\EditWorkspaceQueueRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\EditWorkspaceQueueResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\GenerateTaskCodesRequest;
@@ -89,6 +91,8 @@ use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\GetSqlStatementRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\GetSqlStatementResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\GetTemplateRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\GetTemplateResponse;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\GetWorkspaceOperationRequest;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\GetWorkspaceOperationResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\GetWorkspaceRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\GetWorkspaceResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\GrantRoleToUsersRequest;
@@ -140,6 +144,9 @@ use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\ListSessionClustersRequ
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\ListSessionClustersResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\ListSqlStatementContentsRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\ListSqlStatementContentsResponse;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\ListTagResourcesRequest;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\ListTagResourcesResponse;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\ListTagResourcesShrinkRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\ListTemplateRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\ListTemplateResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\ListWorkspaceQueuesRequest;
@@ -180,8 +187,13 @@ use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\StopSessionClusterReque
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\StopSessionClusterResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\SubmitRayJobRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\SubmitRayJobResponse;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\TagResourcesRequest;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\TagResourcesResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\TerminateSqlStatementRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\TerminateSqlStatementResponse;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\UntagResourcesRequest;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\UntagResourcesResponse;
+use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\UntagResourcesShrinkRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\UpdateKyuubiServiceRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\UpdateKyuubiServiceResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\UpdateKyuubiTokenRequest;
@@ -195,6 +207,7 @@ use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\UpdateRayClusterRequest
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\UpdateRayClusterResponse;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\UpdateWorkspaceRequest;
 use AlibabaCloud\SDK\Emrserverlessspark\V20230808\Models\UpdateWorkspaceResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -206,12 +219,34 @@ class Emrserverlessspark extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'emr-serverless-spark';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('emr-serverless-spark', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/emr-serverless-spark-20230808')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/emr-serverless-spark-20230808') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -2243,6 +2278,69 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
+     * Deletes a workspace.
+     *
+     * @param request - DeleteWorkspaceRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteWorkspaceResponse
+     *
+     * @param string                 $workspaceId
+     * @param DeleteWorkspaceRequest $request
+     * @param string[]               $headers
+     * @param RuntimeOptions         $runtime
+     *
+     * @return DeleteWorkspaceResponse
+     */
+    public function deleteWorkspaceWithOptions($workspaceId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->regionId) {
+            @$query['regionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteWorkspace',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/workspaces/' . Url::percentEncode($workspaceId) . '',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteWorkspaceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a workspace.
+     *
+     * @param request - DeleteWorkspaceRequest
+     *
+     * @returns DeleteWorkspaceResponse
+     *
+     * @param string                 $workspaceId
+     * @param DeleteWorkspaceRequest $request
+     *
+     * @return DeleteWorkspaceResponse
+     */
+    public function deleteWorkspace($workspaceId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteWorkspaceWithOptions($workspaceId, $request, $headers, $runtime);
+    }
+
+    /**
      * Deletes a workspace queue.
      *
      * @param request - DeleteWorkspaceQueueRequest
@@ -3562,6 +3660,73 @@ class Emrserverlessspark extends OpenApiClient
         $headers = [];
 
         return $this->getWorkspaceWithOptions($workspaceId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Retrieves a workspace operation.
+     *
+     * @param request - GetWorkspaceOperationRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetWorkspaceOperationResponse
+     *
+     * @param string                       $workspaceId
+     * @param GetWorkspaceOperationRequest $request
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return GetWorkspaceOperationResponse
+     */
+    public function getWorkspaceOperationWithOptions($workspaceId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->operationId) {
+            @$query['operationId'] = $request->operationId;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['regionId'] = $request->regionId;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetWorkspaceOperation',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/workspaces/' . Url::percentEncode($workspaceId) . '/action/getWorkspaceOperation',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return GetWorkspaceOperationResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves a workspace operation.
+     *
+     * @param request - GetWorkspaceOperationRequest
+     *
+     * @returns GetWorkspaceOperationResponse
+     *
+     * @param string                       $workspaceId
+     * @param GetWorkspaceOperationRequest $request
+     *
+     * @return GetWorkspaceOperationResponse
+     */
+    public function getWorkspaceOperation($workspaceId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->getWorkspaceOperationWithOptions($workspaceId, $request, $headers, $runtime);
     }
 
     /**
@@ -5336,6 +5501,93 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
+     * Queries tags.
+     *
+     * @param tmpReq - ListTagResourcesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListTagResourcesResponse
+     *
+     * @param ListTagResourcesRequest $tmpReq
+     * @param string[]                $headers
+     * @param RuntimeOptions          $runtime
+     *
+     * @return ListTagResourcesResponse
+     */
+    public function listTagResourcesWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListTagResourcesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->resourceId) {
+            $request->resourceIdShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->resourceId, 'resourceId', 'json');
+        }
+
+        if (null !== $tmpReq->tag) {
+            $request->tagShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->tag, 'tag', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['regionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceIdShrink) {
+            @$query['resourceId'] = $request->resourceIdShrink;
+        }
+
+        if (null !== $request->resourceType) {
+            @$query['resourceType'] = $request->resourceType;
+        }
+
+        if (null !== $request->tagShrink) {
+            @$query['tag'] = $request->tagShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListTagResources',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/tags',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListTagResourcesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries tags.
+     *
+     * @param request - ListTagResourcesRequest
+     *
+     * @returns ListTagResourcesResponse
+     *
+     * @param ListTagResourcesRequest $request
+     *
+     * @return ListTagResourcesResponse
+     */
+    public function listTagResources($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listTagResourcesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Retrieves a list of task templates.
      *
      * @param request - ListTemplateRequest
@@ -6900,6 +7152,79 @@ class Emrserverlessspark extends OpenApiClient
     }
 
     /**
+     * Tags resources.
+     *
+     * @param request - TagResourcesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns TagResourcesResponse
+     *
+     * @param TagResourcesRequest $request
+     * @param string[]            $headers
+     * @param RuntimeOptions      $runtime
+     *
+     * @return TagResourcesResponse
+     */
+    public function tagResourcesWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $body = [];
+        if (null !== $request->regionId) {
+            @$body['regionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceId) {
+            @$body['resourceId'] = $request->resourceId;
+        }
+
+        if (null !== $request->resourceType) {
+            @$body['resourceType'] = $request->resourceType;
+        }
+
+        if (null !== $request->tag) {
+            @$body['tag'] = $request->tag;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'TagResources',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/tags',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return TagResourcesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Tags resources.
+     *
+     * @param request - TagResourcesRequest
+     *
+     * @returns TagResourcesResponse
+     *
+     * @param TagResourcesRequest $request
+     *
+     * @return TagResourcesResponse
+     */
+    public function tagResources($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->tagResourcesWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Terminates an SQL query task.
      *
      * @param request - TerminateSqlStatementRequest
@@ -6962,6 +7287,93 @@ class Emrserverlessspark extends OpenApiClient
         $headers = [];
 
         return $this->terminateSqlStatementWithOptions($workspaceId, $statementId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Deletes tags.
+     *
+     * @param tmpReq - UntagResourcesRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UntagResourcesResponse
+     *
+     * @param UntagResourcesRequest $tmpReq
+     * @param string[]              $headers
+     * @param RuntimeOptions        $runtime
+     *
+     * @return UntagResourcesResponse
+     */
+    public function untagResourcesWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new UntagResourcesShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->resourceId) {
+            $request->resourceIdShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->resourceId, 'resourceId', 'json');
+        }
+
+        if (null !== $tmpReq->tagKey) {
+            $request->tagKeyShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->tagKey, 'tagKey', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->all) {
+            @$query['all'] = $request->all;
+        }
+
+        if (null !== $request->regionId) {
+            @$query['regionId'] = $request->regionId;
+        }
+
+        if (null !== $request->resourceIdShrink) {
+            @$query['resourceId'] = $request->resourceIdShrink;
+        }
+
+        if (null !== $request->resourceType) {
+            @$query['resourceType'] = $request->resourceType;
+        }
+
+        if (null !== $request->tagKeyShrink) {
+            @$query['tagKey'] = $request->tagKeyShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'UntagResources',
+            'version' => '2023-08-08',
+            'protocol' => 'HTTPS',
+            'pathname' => '/api/v1/tags',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UntagResourcesResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes tags.
+     *
+     * @param request - UntagResourcesRequest
+     *
+     * @returns UntagResourcesResponse
+     *
+     * @param UntagResourcesRequest $request
+     *
+     * @return UntagResourcesResponse
+     */
+    public function untagResources($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->untagResourcesWithOptions($request, $headers, $runtime);
     }
 
     /**
