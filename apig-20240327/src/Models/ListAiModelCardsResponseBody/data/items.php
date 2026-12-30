@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\APIG\V20240327\Models\ListAiModelCardsResponseBody\da
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ListAiModelCardsResponseBody\data\items\availablePaths;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ListAiModelCardsResponseBody\data\items\credit;
+use AlibabaCloud\SDK\APIG\V20240327\Models\ListAiModelCardsResponseBody\data\items\mediaPricing;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ListAiModelCardsResponseBody\data\items\meta;
 
 class items extends Model
@@ -30,6 +31,11 @@ class items extends Model
      * @var string
      */
     public $gatewayId;
+
+    /**
+     * @var mediaPricing
+     */
+    public $mediaPricing;
 
     /**
      * @var meta
@@ -70,6 +76,7 @@ class items extends Model
         'credit' => 'credit',
         'features' => 'features',
         'gatewayId' => 'gatewayId',
+        'mediaPricing' => 'mediaPricing',
         'meta' => 'meta',
         'modelCardId' => 'modelCardId',
         'modelName' => 'modelName',
@@ -89,6 +96,9 @@ class items extends Model
         }
         if (\is_array($this->features)) {
             Model::validateArray($this->features);
+        }
+        if (null !== $this->mediaPricing) {
+            $this->mediaPricing->validate();
         }
         if (null !== $this->meta) {
             $this->meta->validate();
@@ -125,6 +135,10 @@ class items extends Model
 
         if (null !== $this->gatewayId) {
             $res['gatewayId'] = $this->gatewayId;
+        }
+
+        if (null !== $this->mediaPricing) {
+            $res['mediaPricing'] = null !== $this->mediaPricing ? $this->mediaPricing->toArray($noStream) : $this->mediaPricing;
         }
 
         if (null !== $this->meta) {
@@ -192,6 +206,10 @@ class items extends Model
 
         if (isset($map['gatewayId'])) {
             $model->gatewayId = $map['gatewayId'];
+        }
+
+        if (isset($map['mediaPricing'])) {
+            $model->mediaPricing = mediaPricing::fromMap($map['mediaPricing']);
         }
 
         if (isset($map['meta'])) {

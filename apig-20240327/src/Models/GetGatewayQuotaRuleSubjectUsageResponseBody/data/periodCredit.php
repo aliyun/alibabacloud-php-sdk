@@ -6,7 +6,7 @@ namespace AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayQuotaRuleSubjectUsage
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayQuotaRuleSubjectUsageResponseBody\data\periodCredit\base;
-use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayQuotaRuleSubjectUsageResponseBody\data\periodCredit\package;
+use AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayQuotaRuleSubjectUsageResponseBody\data\periodCredit\packageBalance;
 
 class periodCredit extends Model
 {
@@ -26,9 +26,9 @@ class periodCredit extends Model
     public $canRecharge;
 
     /**
-     * @var package
+     * @var packageBalance
      */
-    public $package;
+    public $packageBalance;
 
     /**
      * @var bool
@@ -78,7 +78,7 @@ class periodCredit extends Model
         'available' => 'available',
         'base' => 'base',
         'canRecharge' => 'canRecharge',
-        'package' => 'package',
+        'packageBalance' => 'packageBalance',
         'pendingRecharge' => 'pendingRecharge',
         'periodType' => 'periodType',
         'rechargeContext' => 'rechargeContext',
@@ -95,8 +95,8 @@ class periodCredit extends Model
         if (null !== $this->base) {
             $this->base->validate();
         }
-        if (null !== $this->package) {
-            $this->package->validate();
+        if (null !== $this->packageBalance) {
+            $this->packageBalance->validate();
         }
         parent::validate();
     }
@@ -116,8 +116,8 @@ class periodCredit extends Model
             $res['canRecharge'] = $this->canRecharge;
         }
 
-        if (null !== $this->package) {
-            $res['package'] = null !== $this->package ? $this->package->toArray($noStream) : $this->package;
+        if (null !== $this->packageBalance) {
+            $res['packageBalance'] = null !== $this->packageBalance ? $this->packageBalance->toArray($noStream) : $this->packageBalance;
         }
 
         if (null !== $this->pendingRecharge) {
@@ -179,8 +179,8 @@ class periodCredit extends Model
             $model->canRecharge = $map['canRecharge'];
         }
 
-        if (isset($map['package'])) {
-            $model->package = package::fromMap($map['package']);
+        if (isset($map['packageBalance'])) {
+            $model->packageBalance = packageBalance::fromMap($map['packageBalance']);
         }
 
         if (isset($map['pendingRecharge'])) {

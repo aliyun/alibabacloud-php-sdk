@@ -6,7 +6,7 @@ namespace AlibabaCloud\SDK\APIG\V20240327\Models\GetGatewayQuotaRuleSubjectUsage
 
 use AlibabaCloud\Dara\Model;
 
-class package extends Model
+class packageBalance extends Model
 {
     /**
      * @var string

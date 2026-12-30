@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\APIG\V20240327\Models\ListModelCardsResponseBody;
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\APIG\V20240327\Models\DataPricingPerMillionTokensValue;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ListModelCardsResponseBody\data\availablePaths;
+use AlibabaCloud\SDK\APIG\V20240327\Models\ListModelCardsResponseBody\data\mediaPricing;
 use AlibabaCloud\SDK\APIG\V20240327\Models\ListModelCardsResponseBody\data\meta;
 
 class data extends Model
@@ -25,6 +26,11 @@ class data extends Model
      * @var mixed[]
      */
     public $features;
+
+    /**
+     * @var mediaPricing
+     */
+    public $mediaPricing;
 
     /**
      * @var meta
@@ -64,6 +70,7 @@ class data extends Model
         'availablePaths' => 'availablePaths',
         'endpointSchemaVersion' => 'endpointSchemaVersion',
         'features' => 'features',
+        'mediaPricing' => 'mediaPricing',
         'meta' => 'meta',
         'modelName' => 'modelName',
         'pricing' => 'pricing',
@@ -80,6 +87,9 @@ class data extends Model
         }
         if (\is_array($this->features)) {
             Model::validateArray($this->features);
+        }
+        if (null !== $this->mediaPricing) {
+            $this->mediaPricing->validate();
         }
         if (null !== $this->meta) {
             $this->meta->validate();
@@ -121,6 +131,10 @@ class data extends Model
                     $res['features'][$key1] = $value1;
                 }
             }
+        }
+
+        if (null !== $this->mediaPricing) {
+            $res['mediaPricing'] = null !== $this->mediaPricing ? $this->mediaPricing->toArray($noStream) : $this->mediaPricing;
         }
 
         if (null !== $this->meta) {
@@ -206,6 +220,10 @@ class data extends Model
                     $model->features[$key1] = $value1;
                 }
             }
+        }
+
+        if (isset($map['mediaPricing'])) {
+            $model->mediaPricing = mediaPricing::fromMap($map['mediaPricing']);
         }
 
         if (isset($map['meta'])) {

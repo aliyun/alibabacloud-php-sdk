@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\APIG\V20240327\Models\GetAiModelSourceModelResponseBody\data;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\APIG\V20240327\Models\GetAiModelSourceModelResponseBody\data\meta\mediaMetering;
 
 class meta extends Model
 {
@@ -24,6 +25,16 @@ class meta extends Model
     public $maxTokens;
 
     /**
+     * @var mediaMetering
+     */
+    public $mediaMetering;
+
+    /**
+     * @var string
+     */
+    public $mediaTemplate;
+
+    /**
      * @var string[]
      */
     public $supportedInputModalities;
@@ -32,21 +43,35 @@ class meta extends Model
      * @var string[]
      */
     public $supportedOutputModalities;
+
+    /**
+     * @var int[]
+     */
+    public $usageWeights;
     protected $_name = [
         'maxInputTokens' => 'maxInputTokens',
         'maxOutputTokens' => 'maxOutputTokens',
         'maxTokens' => 'maxTokens',
+        'mediaMetering' => 'mediaMetering',
+        'mediaTemplate' => 'mediaTemplate',
         'supportedInputModalities' => 'supportedInputModalities',
         'supportedOutputModalities' => 'supportedOutputModalities',
+        'usageWeights' => 'usageWeights',
     ];
 
     public function validate()
     {
+        if (null !== $this->mediaMetering) {
+            $this->mediaMetering->validate();
+        }
         if (\is_array($this->supportedInputModalities)) {
             Model::validateArray($this->supportedInputModalities);
         }
         if (\is_array($this->supportedOutputModalities)) {
             Model::validateArray($this->supportedOutputModalities);
+        }
+        if (\is_array($this->usageWeights)) {
+            Model::validateArray($this->usageWeights);
         }
         parent::validate();
     }
@@ -64,6 +89,14 @@ class meta extends Model
 
         if (null !== $this->maxTokens) {
             $res['maxTokens'] = $this->maxTokens;
+        }
+
+        if (null !== $this->mediaMetering) {
+            $res['mediaMetering'] = null !== $this->mediaMetering ? $this->mediaMetering->toArray($noStream) : $this->mediaMetering;
+        }
+
+        if (null !== $this->mediaTemplate) {
+            $res['mediaTemplate'] = $this->mediaTemplate;
         }
 
         if (null !== $this->supportedInputModalities) {
@@ -84,6 +117,15 @@ class meta extends Model
                 foreach ($this->supportedOutputModalities as $item1) {
                     $res['supportedOutputModalities'][$n1] = $item1;
                     ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->usageWeights) {
+            if (\is_array($this->usageWeights)) {
+                $res['usageWeights'] = [];
+                foreach ($this->usageWeights as $key1 => $value1) {
+                    $res['usageWeights'][$key1] = $value1;
                 }
             }
         }
@@ -111,6 +153,14 @@ class meta extends Model
             $model->maxTokens = $map['maxTokens'];
         }
 
+        if (isset($map['mediaMetering'])) {
+            $model->mediaMetering = mediaMetering::fromMap($map['mediaMetering']);
+        }
+
+        if (isset($map['mediaTemplate'])) {
+            $model->mediaTemplate = $map['mediaTemplate'];
+        }
+
         if (isset($map['supportedInputModalities'])) {
             if (!empty($map['supportedInputModalities'])) {
                 $model->supportedInputModalities = [];
@@ -129,6 +179,15 @@ class meta extends Model
                 foreach ($map['supportedOutputModalities'] as $item1) {
                     $model->supportedOutputModalities[$n1] = $item1;
                     ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['usageWeights'])) {
+            if (!empty($map['usageWeights'])) {
+                $model->usageWeights = [];
+                foreach ($map['usageWeights'] as $key1 => $value1) {
+                    $model->usageWeights[$key1] = $value1;
                 }
             }
         }
