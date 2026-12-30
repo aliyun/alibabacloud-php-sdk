@@ -11,6 +11,11 @@ class CreateDefenseTemplateRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $defenseScene;
 
     /**
@@ -78,6 +83,7 @@ class CreateDefenseTemplateRequest extends Model
      */
     public $unbindResources;
     protected $_name = [
+        'clientToken' => 'ClientToken',
         'defenseScene' => 'DefenseScene',
         'defenseSubScene' => 'DefenseSubScene',
         'description' => 'Description',
@@ -108,6 +114,10 @@ class CreateDefenseTemplateRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->defenseScene) {
             $res['DefenseScene'] = $this->defenseScene;
         }
@@ -189,6 +199,10 @@ class CreateDefenseTemplateRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['DefenseScene'])) {
             $model->defenseScene = $map['DefenseScene'];
         }

@@ -529,6 +529,7 @@ use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\UntagResourcesRequest;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\UntagResourcesResponse;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\VerifyDomainOwnerRequest;
 use AlibabaCloud\SDK\Wafopenapi\V20211001\Models\VerifyDomainOwnerResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -540,6 +541,7 @@ class Wafopenapi extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'waf-openapi';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
@@ -572,6 +574,27 @@ class Wafopenapi extends OpenApiClient
         ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('waf-openapi', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/waf-openapi-20211001')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/waf-openapi-20211001') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -885,7 +908,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Copies the current mitigation template and generates a new mitigation template.
+     * Copies the current protection template and generates a new protection template.
      *
      * @param request - CopyDefenseTemplateRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -901,6 +924,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->dryRun) {
             @$query['DryRun'] = $request->dryRun;
         }
@@ -940,7 +967,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Copies the current mitigation template and generates a new mitigation template.
+     * Copies the current protection template and generates a new protection template.
      *
      * @param request - CopyDefenseTemplateRequest
      *
@@ -1496,7 +1523,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Creates a web core protection rule.
+     * Creates a core web protection rule.
      *
      * @param request - CreateDefenseRuleRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1512,6 +1539,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->defenseScene) {
             @$query['DefenseScene'] = $request->defenseScene;
         }
@@ -1573,7 +1604,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Creates a web core protection rule.
+     * Creates a core web protection rule.
      *
      * @param request - CreateDefenseRuleRequest
      *
@@ -1607,6 +1638,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->defenseScene) {
             @$query['DefenseScene'] = $request->defenseScene;
         }
@@ -3137,6 +3172,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->defenseType) {
             @$query['DefenseType'] = $request->defenseType;
         }
@@ -3299,6 +3338,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->dryRun) {
             @$query['DryRun'] = $request->dryRun;
         }
@@ -11766,10 +11809,10 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+     * Queries the automatic log capacity expansion policy for the pay-as-you-go billing method.
      *
      * @remarks
-     * Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+     * Before you call this operation, make sure that the Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
      *
      * @param request - DescribeLogAutoScalePolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11816,10 +11859,10 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+     * Queries the automatic log capacity expansion policy for the pay-as-you-go billing method.
      *
      * @remarks
-     * Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+     * Before you call this operation, make sure that the Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
      *
      * @param request - DescribeLogAutoScalePolicyRequest
      *
@@ -18363,6 +18406,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->defenseScene) {
             @$query['DefenseScene'] = $request->defenseScene;
         }
@@ -18518,7 +18565,7 @@ class Wafopenapi extends OpenApiClient
      * Modifies the status of a protection rule.
      *
      * @remarks
-     * Before calling this operation, make sure that you have created a protection rule by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
+     * Before you call this operation, ensure that a protection rule has been created by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
      *
      * @param request - ModifyDefenseRuleStatusRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -18534,6 +18581,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->defenseType) {
             @$query['DefenseType'] = $request->defenseType;
         }
@@ -18596,7 +18647,7 @@ class Wafopenapi extends OpenApiClient
      * Modifies the status of a protection rule.
      *
      * @remarks
-     * Before calling this operation, make sure that you have created a protection rule by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
+     * Before you call this operation, ensure that a protection rule has been created by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
      *
      * @param request - ModifyDefenseRuleStatusRequest
      *
@@ -18707,6 +18758,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->description) {
             @$query['Description'] = $request->description;
         }
@@ -18792,6 +18847,10 @@ class Wafopenapi extends OpenApiClient
     {
         $request->validate();
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->dryRun) {
             @$query['DryRun'] = $request->dryRun;
         }
@@ -19814,10 +19873,10 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+     * Modifies the automatic scaling policy for the log storage capacity of an instance that uses the pay-as-you-go billing method.
      *
      * @remarks
-     * Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+     * Before you call this operation, make sure that your Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the log analysis feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the log analysis feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
      *
      * @param request - ModifyLogAutoScalePolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -19880,10 +19939,10 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+     * Modifies the automatic scaling policy for the log storage capacity of an instance that uses the pay-as-you-go billing method.
      *
      * @remarks
-     * Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+     * Before you call this operation, make sure that your Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the log analysis feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the log analysis feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
      *
      * @param request - ModifyLogAutoScalePolicyRequest
      *
@@ -20423,6 +20482,10 @@ class Wafopenapi extends OpenApiClient
         }
 
         $query = [];
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
+        }
+
         if (null !== $request->dryRun) {
             @$query['DryRun'] = $request->dryRun;
         }
@@ -20492,7 +20555,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Associates or disassociates protected resources with or from a protection template.
+     * Binds or unbinds protection resources to or from a protection template.
      *
      * @param request - ModifyTemplateResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20518,6 +20581,10 @@ class Wafopenapi extends OpenApiClient
 
         if (null !== $request->bindResources) {
             @$query['BindResources'] = $request->bindResources;
+        }
+
+        if (null !== $request->clientToken) {
+            @$query['ClientToken'] = $request->clientToken;
         }
 
         if (null !== $request->dryRun) {
@@ -20571,7 +20638,7 @@ class Wafopenapi extends OpenApiClient
     }
 
     /**
-     * Associates or disassociates protected resources with or from a protection template.
+     * Binds or unbinds protection resources to or from a protection template.
      *
      * @param request - ModifyTemplateResourcesRequest
      *

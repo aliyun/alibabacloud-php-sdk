@@ -11,6 +11,11 @@ class DeleteDefenseRuleRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $defenseType;
 
     /**
@@ -53,6 +58,7 @@ class DeleteDefenseRuleRequest extends Model
      */
     public $templateId;
     protected $_name = [
+        'clientToken' => 'ClientToken',
         'defenseType' => 'DefenseType',
         'dryRun' => 'DryRun',
         'instanceId' => 'InstanceId',
@@ -72,6 +78,10 @@ class DeleteDefenseRuleRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->defenseType) {
             $res['DefenseType'] = $this->defenseType;
         }
@@ -119,6 +129,10 @@ class DeleteDefenseRuleRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['DefenseType'])) {
             $model->defenseType = $map['DefenseType'];
         }

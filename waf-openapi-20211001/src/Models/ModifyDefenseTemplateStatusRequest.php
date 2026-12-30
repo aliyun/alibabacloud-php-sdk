@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class ModifyDefenseTemplateStatusRequest extends Model
 {
     /**
+     * @var string
+     */
+    public $clientToken;
+
+    /**
      * @var bool
      */
     public $dryRun;
@@ -38,6 +43,7 @@ class ModifyDefenseTemplateStatusRequest extends Model
      */
     public $templateStatus;
     protected $_name = [
+        'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
         'instanceId' => 'InstanceId',
         'regionId' => 'RegionId',
@@ -54,6 +60,10 @@ class ModifyDefenseTemplateStatusRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->dryRun) {
             $res['DryRun'] = $this->dryRun;
         }
@@ -89,6 +99,10 @@ class ModifyDefenseTemplateStatusRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['DryRun'])) {
             $model->dryRun = $map['DryRun'];
         }

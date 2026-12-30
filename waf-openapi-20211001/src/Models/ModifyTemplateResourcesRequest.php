@@ -24,6 +24,11 @@ class ModifyTemplateResourcesRequest extends Model
     public $bindResources;
 
     /**
+     * @var string
+     */
+    public $clientToken;
+
+    /**
      * @var bool
      */
     public $dryRun;
@@ -66,6 +71,7 @@ class ModifyTemplateResourcesRequest extends Model
         'bindAssets' => 'BindAssets',
         'bindResourceGroups' => 'BindResourceGroups',
         'bindResources' => 'BindResources',
+        'clientToken' => 'ClientToken',
         'dryRun' => 'DryRun',
         'instanceId' => 'InstanceId',
         'regionId' => 'RegionId',
@@ -133,6 +139,10 @@ class ModifyTemplateResourcesRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
         }
 
         if (null !== $this->dryRun) {
@@ -230,6 +240,10 @@ class ModifyTemplateResourcesRequest extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
         }
 
         if (isset($map['DryRun'])) {

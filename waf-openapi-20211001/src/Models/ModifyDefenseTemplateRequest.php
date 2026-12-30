@@ -11,6 +11,11 @@ class ModifyDefenseTemplateRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $description;
 
     /**
@@ -48,6 +53,7 @@ class ModifyDefenseTemplateRequest extends Model
      */
     public $templateName;
     protected $_name = [
+        'clientToken' => 'ClientToken',
         'description' => 'Description',
         'detail' => 'Detail',
         'dryRun' => 'DryRun',
@@ -66,6 +72,10 @@ class ModifyDefenseTemplateRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->description) {
             $res['Description'] = $this->description;
         }
@@ -109,6 +119,10 @@ class ModifyDefenseTemplateRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
         }

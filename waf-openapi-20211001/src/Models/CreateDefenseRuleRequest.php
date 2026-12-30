@@ -11,6 +11,11 @@ class CreateDefenseRuleRequest extends Model
     /**
      * @var string
      */
+    public $clientToken;
+
+    /**
+     * @var string
+     */
     public $defenseScene;
 
     /**
@@ -58,6 +63,7 @@ class CreateDefenseRuleRequest extends Model
      */
     public $templateId;
     protected $_name = [
+        'clientToken' => 'ClientToken',
         'defenseScene' => 'DefenseScene',
         'defenseType' => 'DefenseType',
         'dryRun' => 'DryRun',
@@ -78,6 +84,10 @@ class CreateDefenseRuleRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->clientToken) {
+            $res['ClientToken'] = $this->clientToken;
+        }
+
         if (null !== $this->defenseScene) {
             $res['DefenseScene'] = $this->defenseScene;
         }
@@ -129,6 +139,10 @@ class CreateDefenseRuleRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ClientToken'])) {
+            $model->clientToken = $map['ClientToken'];
+        }
+
         if (isset($map['DefenseScene'])) {
             $model->defenseScene = $map['DefenseScene'];
         }
