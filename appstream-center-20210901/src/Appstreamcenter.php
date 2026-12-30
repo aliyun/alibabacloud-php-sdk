@@ -357,6 +357,7 @@ use AlibabaCloud\SDK\Appstreamcenter\V20210901\Models\UpdateWuyingServerImageReq
 use AlibabaCloud\SDK\Appstreamcenter\V20210901\Models\UpdateWuyingServerImageResponse;
 use AlibabaCloud\SDK\Appstreamcenter\V20210901\Models\ValidateLlmTemplateConfigRequest;
 use AlibabaCloud\SDK\Appstreamcenter\V20210901\Models\ValidateLlmTemplateConfigResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -368,12 +369,34 @@ class Appstreamcenter extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'appstream-center';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('appstream-center', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/appstream-center-20210901')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/appstream-center-20210901') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -8771,7 +8794,7 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * Queries the resource specifications available for purchase when creating a delivery group.
+     * Queries the available resource specifications for purchase when creating a delivery group.
      *
      * @param request - ListNodeInstanceTypeRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -8886,7 +8909,7 @@ class Appstreamcenter extends OpenApiClient
     }
 
     /**
-     * Queries the resource specifications available for purchase when creating a delivery group.
+     * Queries the available resource specifications for purchase when creating a delivery group.
      *
      * @param request - ListNodeInstanceTypeRequest
      *

@@ -20,6 +20,11 @@ class nodeInstanceTypeModels extends Model
     public $ecsGpuMemory;
 
     /**
+     * @var int
+     */
+    public $fixedSystemDiskSize;
+
+    /**
      * @var string
      */
     public $gpu;
@@ -71,6 +76,7 @@ class nodeInstanceTypeModels extends Model
     protected $_name = [
         'cpu' => 'Cpu',
         'ecsGpuMemory' => 'EcsGpuMemory',
+        'fixedSystemDiskSize' => 'FixedSystemDiskSize',
         'gpu' => 'Gpu',
         'gpuMemory' => 'GpuMemory',
         'gpuSpec' => 'GpuSpec',
@@ -100,6 +106,10 @@ class nodeInstanceTypeModels extends Model
 
         if (null !== $this->ecsGpuMemory) {
             $res['EcsGpuMemory'] = $this->ecsGpuMemory;
+        }
+
+        if (null !== $this->fixedSystemDiskSize) {
+            $res['FixedSystemDiskSize'] = $this->fixedSystemDiskSize;
         }
 
         if (null !== $this->gpu) {
@@ -159,6 +169,10 @@ class nodeInstanceTypeModels extends Model
 
         if (isset($map['EcsGpuMemory'])) {
             $model->ecsGpuMemory = $map['EcsGpuMemory'];
+        }
+
+        if (isset($map['FixedSystemDiskSize'])) {
+            $model->fixedSystemDiskSize = $map['FixedSystemDiskSize'];
         }
 
         if (isset($map['Gpu'])) {
