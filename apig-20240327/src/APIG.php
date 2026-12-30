@@ -3579,8 +3579,16 @@ class APIG extends OpenApiClient
         }
 
         $body = [];
+        if (null !== $request->billingMode) {
+            @$body['billingMode'] = $request->billingMode;
+        }
+
         if (null !== $request->callStrategy) {
             @$body['callStrategy'] = $request->callStrategy;
+        }
+
+        if (null !== $request->credit) {
+            @$body['credit'] = $request->credit;
         }
 
         if (null !== $request->fallbackTargets) {
@@ -8148,7 +8156,7 @@ class APIG extends OpenApiClient
      * Retrieves a consumer authorization rule.
      *
      * @remarks
-     * This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
+     * *[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
      *
      * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
      *
@@ -8189,7 +8197,7 @@ class APIG extends OpenApiClient
      * Retrieves a consumer authorization rule.
      *
      * @remarks
-     * This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
+     * *[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
      *
      * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
      *
@@ -9308,7 +9316,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the HTTP API information.
+     * Retrieves HTTP API information.
      *
      * @remarks
      * Retrieves the details of a specified HTTP API, including basic information and configurations.
@@ -9354,7 +9362,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Retrieves the HTTP API information.
+     * Retrieves HTTP API information.
      *
      * @remarks
      * Retrieves the details of a specified HTTP API, including basic information and configurations.
@@ -10065,7 +10073,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries a plugin attachment.
+     * Queries a plug-in attachment.
      *
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10099,7 +10107,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries a plugin attachment.
+     * Queries a plug-in attachment.
      *
      * @returns GetPluginAttachmentResponse
      *
@@ -12050,7 +12058,7 @@ class APIG extends OpenApiClient
      * Retrieves a list of consumer authorization rules.
      *
      * @remarks
-     * This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+     * This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.
      *
      * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
      *
@@ -12107,7 +12115,7 @@ class APIG extends OpenApiClient
      * Retrieves a list of consumer authorization rules.
      *
      * @remarks
-     * This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+     * This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.
      *
      * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
      *
@@ -14516,7 +14524,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
+     * Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
      *
      * @param request - ListLogicalModelsRequest
      * @param headers - map
@@ -14570,7 +14578,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
+     * Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
      *
      * @param request - ListLogicalModelsRequest
      *
@@ -17175,7 +17183,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Previews the impact of modifying a logical model.
+     * Simulates the impact of modifying a logical model.
      *
      * @param request - PreviewLogicalModelUpdateRequest
      * @param headers - map
@@ -17194,8 +17202,16 @@ class APIG extends OpenApiClient
     {
         $request->validate();
         $body = [];
+        if (null !== $request->billingMode) {
+            @$body['billingMode'] = $request->billingMode;
+        }
+
         if (null !== $request->callStrategy) {
             @$body['callStrategy'] = $request->callStrategy;
+        }
+
+        if (null !== $request->credit) {
+            @$body['credit'] = $request->credit;
         }
 
         if (null !== $request->fallbackTargets) {
@@ -17242,7 +17258,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Previews the impact of modifying a logical model.
+     * Simulates the impact of modifying a logical model.
      *
      * @param request - PreviewLogicalModelUpdateRequest
      *
@@ -17325,7 +17341,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries consumer authorization rules.
+     * Queries the consumer authorization rules.
      *
      * @param request - QueryConsumerAuthorizationRulesRequest
      * @param headers - map
@@ -17423,7 +17439,7 @@ class APIG extends OpenApiClient
     }
 
     /**
-     * Queries consumer authorization rules.
+     * Queries the consumer authorization rules.
      *
      * @param request - QueryConsumerAuthorizationRulesRequest
      *
@@ -20511,8 +20527,16 @@ class APIG extends OpenApiClient
         }
 
         $body = [];
+        if (null !== $request->billingMode) {
+            @$body['billingMode'] = $request->billingMode;
+        }
+
         if (null !== $request->callStrategy) {
             @$body['callStrategy'] = $request->callStrategy;
+        }
+
+        if (null !== $request->credit) {
+            @$body['credit'] = $request->credit;
         }
 
         if (null !== $request->fallbackTargets) {

@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\APIG\V20240327\Models\HttpApiApiInfo;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\APIG\V20240327\Models\HttpApiApiInfo\environments\gatewayInfo;
+use AlibabaCloud\SDK\APIG\V20240327\Models\HttpApiApiInfo\environments\publishedDomains;
 use AlibabaCloud\SDK\APIG\V20240327\Models\HttpApiApiInfo\environments\serviceConfigs;
 use AlibabaCloud\SDK\APIG\V20240327\Models\HttpApiApiInfo\environments\subDomains;
 use AlibabaCloud\SDK\APIG\V20240327\Models\HttpApiDomainInfo;
@@ -20,6 +21,11 @@ class environments extends Model
     /**
      * @var string
      */
+    public $apiInstanceId;
+
+    /**
+     * @var string
+     */
     public $backendScene;
 
     /**
@@ -28,9 +34,19 @@ class environments extends Model
     public $backendType;
 
     /**
+     * @var string
+     */
+    public $currentRevisionId;
+
+    /**
      * @var HttpApiDomainInfo[]
      */
     public $customDomains;
+
+    /**
+     * @var string
+     */
+    public $deployErrorMessage;
 
     /**
      * @var string
@@ -53,6 +69,11 @@ class environments extends Model
     public $name;
 
     /**
+     * @var publishedDomains[]
+     */
+    public $publishedDomains;
+
+    /**
      * @var serviceConfigs[]
      */
     public $serviceConfigs;
@@ -68,13 +89,17 @@ class environments extends Model
     public $subDomainsPublished;
     protected $_name = [
         'alias' => 'alias',
+        'apiInstanceId' => 'apiInstanceId',
         'backendScene' => 'backendScene',
         'backendType' => 'backendType',
+        'currentRevisionId' => 'currentRevisionId',
         'customDomains' => 'customDomains',
+        'deployErrorMessage' => 'deployErrorMessage',
         'deployStatus' => 'deployStatus',
         'environmentId' => 'environmentId',
         'gatewayInfo' => 'gatewayInfo',
         'name' => 'name',
+        'publishedDomains' => 'publishedDomains',
         'serviceConfigs' => 'serviceConfigs',
         'subDomains' => 'subDomains',
         'subDomainsPublished' => 'subDomainsPublished',
@@ -87,6 +112,9 @@ class environments extends Model
         }
         if (null !== $this->gatewayInfo) {
             $this->gatewayInfo->validate();
+        }
+        if (\is_array($this->publishedDomains)) {
+            Model::validateArray($this->publishedDomains);
         }
         if (\is_array($this->serviceConfigs)) {
             Model::validateArray($this->serviceConfigs);
@@ -104,12 +132,20 @@ class environments extends Model
             $res['alias'] = $this->alias;
         }
 
+        if (null !== $this->apiInstanceId) {
+            $res['apiInstanceId'] = $this->apiInstanceId;
+        }
+
         if (null !== $this->backendScene) {
             $res['backendScene'] = $this->backendScene;
         }
 
         if (null !== $this->backendType) {
             $res['backendType'] = $this->backendType;
+        }
+
+        if (null !== $this->currentRevisionId) {
+            $res['currentRevisionId'] = $this->currentRevisionId;
         }
 
         if (null !== $this->customDomains) {
@@ -121,6 +157,10 @@ class environments extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->deployErrorMessage) {
+            $res['deployErrorMessage'] = $this->deployErrorMessage;
         }
 
         if (null !== $this->deployStatus) {
@@ -137,6 +177,17 @@ class environments extends Model
 
         if (null !== $this->name) {
             $res['name'] = $this->name;
+        }
+
+        if (null !== $this->publishedDomains) {
+            if (\is_array($this->publishedDomains)) {
+                $res['publishedDomains'] = [];
+                $n1 = 0;
+                foreach ($this->publishedDomains as $item1) {
+                    $res['publishedDomains'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->serviceConfigs) {
@@ -180,12 +231,20 @@ class environments extends Model
             $model->alias = $map['alias'];
         }
 
+        if (isset($map['apiInstanceId'])) {
+            $model->apiInstanceId = $map['apiInstanceId'];
+        }
+
         if (isset($map['backendScene'])) {
             $model->backendScene = $map['backendScene'];
         }
 
         if (isset($map['backendType'])) {
             $model->backendType = $map['backendType'];
+        }
+
+        if (isset($map['currentRevisionId'])) {
+            $model->currentRevisionId = $map['currentRevisionId'];
         }
 
         if (isset($map['customDomains'])) {
@@ -197,6 +256,10 @@ class environments extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['deployErrorMessage'])) {
+            $model->deployErrorMessage = $map['deployErrorMessage'];
         }
 
         if (isset($map['deployStatus'])) {
@@ -213,6 +276,17 @@ class environments extends Model
 
         if (isset($map['name'])) {
             $model->name = $map['name'];
+        }
+
+        if (isset($map['publishedDomains'])) {
+            if (!empty($map['publishedDomains'])) {
+                $model->publishedDomains = [];
+                $n1 = 0;
+                foreach ($map['publishedDomains'] as $item1) {
+                    $model->publishedDomains[$n1] = publishedDomains::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['serviceConfigs'])) {

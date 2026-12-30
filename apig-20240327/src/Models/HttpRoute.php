@@ -30,6 +30,11 @@ class HttpRoute extends Model
     /**
      * @var string
      */
+    public $deployErrorMessage;
+
+    /**
+     * @var string
+     */
     public $deployStatus;
 
     /**
@@ -95,6 +100,7 @@ class HttpRoute extends Model
         'backend' => 'backend',
         'builtin' => 'builtin',
         'createTimestamp' => 'createTimestamp',
+        'deployErrorMessage' => 'deployErrorMessage',
         'deployStatus' => 'deployStatus',
         'description' => 'description',
         'dfpConfig' => 'dfpConfig',
@@ -152,6 +158,10 @@ class HttpRoute extends Model
 
         if (null !== $this->createTimestamp) {
             $res['createTimestamp'] = $this->createTimestamp;
+        }
+
+        if (null !== $this->deployErrorMessage) {
+            $res['deployErrorMessage'] = $this->deployErrorMessage;
         }
 
         if (null !== $this->deployStatus) {
@@ -246,6 +256,10 @@ class HttpRoute extends Model
 
         if (isset($map['createTimestamp'])) {
             $model->createTimestamp = $map['createTimestamp'];
+        }
+
+        if (isset($map['deployErrorMessage'])) {
+            $model->deployErrorMessage = $map['deployErrorMessage'];
         }
 
         if (isset($map['deployStatus'])) {

@@ -11,8 +11,14 @@ class vpc extends Model
     /**
      * @var string
      */
+    public $name;
+
+    /**
+     * @var string
+     */
     public $vpcId;
     protected $_name = [
+        'name' => 'name',
         'vpcId' => 'vpcId',
     ];
 
@@ -24,6 +30,10 @@ class vpc extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->name) {
+            $res['name'] = $this->name;
+        }
+
         if (null !== $this->vpcId) {
             $res['vpcId'] = $this->vpcId;
         }
@@ -39,6 +49,10 @@ class vpc extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['name'])) {
+            $model->name = $map['name'];
+        }
+
         if (isset($map['vpcId'])) {
             $model->vpcId = $map['vpcId'];
         }

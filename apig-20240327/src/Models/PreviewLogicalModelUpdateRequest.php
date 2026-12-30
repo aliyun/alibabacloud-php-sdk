@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\APIG\V20240327\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\APIG\V20240327\Models\PreviewLogicalModelUpdateRequest\credit;
 use AlibabaCloud\SDK\APIG\V20240327\Models\PreviewLogicalModelUpdateRequest\fallbackTargets;
 use AlibabaCloud\SDK\APIG\V20240327\Models\PreviewLogicalModelUpdateRequest\slots;
 use AlibabaCloud\SDK\APIG\V20240327\Models\PreviewLogicalModelUpdateRequest\targets;
@@ -14,7 +15,17 @@ class PreviewLogicalModelUpdateRequest extends Model
     /**
      * @var string
      */
+    public $billingMode;
+
+    /**
+     * @var string
+     */
     public $callStrategy;
+
+    /**
+     * @var credit
+     */
+    public $credit;
 
     /**
      * @var fallbackTargets[]
@@ -46,7 +57,9 @@ class PreviewLogicalModelUpdateRequest extends Model
      */
     public $targets;
     protected $_name = [
+        'billingMode' => 'billingMode',
         'callStrategy' => 'callStrategy',
+        'credit' => 'credit',
         'fallbackTargets' => 'fallbackTargets',
         'name' => 'name',
         'responseModel' => 'responseModel',
@@ -57,6 +70,9 @@ class PreviewLogicalModelUpdateRequest extends Model
 
     public function validate()
     {
+        if (null !== $this->credit) {
+            $this->credit->validate();
+        }
         if (\is_array($this->fallbackTargets)) {
             Model::validateArray($this->fallbackTargets);
         }
@@ -72,8 +88,16 @@ class PreviewLogicalModelUpdateRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->billingMode) {
+            $res['billingMode'] = $this->billingMode;
+        }
+
         if (null !== $this->callStrategy) {
             $res['callStrategy'] = $this->callStrategy;
+        }
+
+        if (null !== $this->credit) {
+            $res['credit'] = null !== $this->credit ? $this->credit->toArray($noStream) : $this->credit;
         }
 
         if (null !== $this->fallbackTargets) {
@@ -125,8 +149,16 @@ class PreviewLogicalModelUpdateRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['billingMode'])) {
+            $model->billingMode = $map['billingMode'];
+        }
+
         if (isset($map['callStrategy'])) {
             $model->callStrategy = $map['callStrategy'];
+        }
+
+        if (isset($map['credit'])) {
+            $model->credit = credit::fromMap($map['credit']);
         }
 
         if (isset($map['fallbackTargets'])) {

@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\APIG\V20240327\Models\UpdateLogicalModelResponseBody;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateLogicalModelResponseBody\data\availablePaths;
+use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateLogicalModelResponseBody\data\credit;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateLogicalModelResponseBody\data\deployment;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateLogicalModelResponseBody\data\fallbackTargets;
 use AlibabaCloud\SDK\APIG\V20240327\Models\UpdateLogicalModelResponseBody\data\meta;
@@ -22,7 +23,17 @@ class data extends Model
     /**
      * @var string
      */
+    public $billingMode;
+
+    /**
+     * @var string
+     */
     public $callStrategy;
+
+    /**
+     * @var credit
+     */
+    public $credit;
 
     /**
      * @var deployment
@@ -95,7 +106,9 @@ class data extends Model
     public $updateTime;
     protected $_name = [
         'availablePaths' => 'availablePaths',
+        'billingMode' => 'billingMode',
         'callStrategy' => 'callStrategy',
+        'credit' => 'credit',
         'deployment' => 'deployment',
         'fallbackTargets' => 'fallbackTargets',
         'features' => 'features',
@@ -116,6 +129,9 @@ class data extends Model
     {
         if (\is_array($this->availablePaths)) {
             Model::validateArray($this->availablePaths);
+        }
+        if (null !== $this->credit) {
+            $this->credit->validate();
         }
         if (null !== $this->deployment) {
             $this->deployment->validate();
@@ -152,8 +168,16 @@ class data extends Model
             }
         }
 
+        if (null !== $this->billingMode) {
+            $res['billingMode'] = $this->billingMode;
+        }
+
         if (null !== $this->callStrategy) {
             $res['callStrategy'] = $this->callStrategy;
+        }
+
+        if (null !== $this->credit) {
+            $res['credit'] = null !== $this->credit ? $this->credit->toArray($noStream) : $this->credit;
         }
 
         if (null !== $this->deployment) {
@@ -253,8 +277,16 @@ class data extends Model
             }
         }
 
+        if (isset($map['billingMode'])) {
+            $model->billingMode = $map['billingMode'];
+        }
+
         if (isset($map['callStrategy'])) {
             $model->callStrategy = $map['callStrategy'];
+        }
+
+        if (isset($map['credit'])) {
+            $model->credit = credit::fromMap($map['credit']);
         }
 
         if (isset($map['deployment'])) {
