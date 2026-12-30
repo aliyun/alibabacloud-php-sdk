@@ -11,6 +11,11 @@ class RLSample extends Model
     /**
      * @var string
      */
+    public $globalStep;
+
+    /**
+     * @var string
+     */
     public $latestDetail;
 
     /**
@@ -48,6 +53,7 @@ class RLSample extends Model
      */
     public $traceCount;
     protected $_name = [
+        'globalStep' => 'GlobalStep',
         'latestDetail' => 'LatestDetail',
         'latestStage' => 'LatestStage',
         'latestStatus' => 'LatestStatus',
@@ -66,6 +72,10 @@ class RLSample extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->globalStep) {
+            $res['GlobalStep'] = $this->globalStep;
+        }
+
         if (null !== $this->latestDetail) {
             $res['LatestDetail'] = $this->latestDetail;
         }
@@ -109,6 +119,10 @@ class RLSample extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['GlobalStep'])) {
+            $model->globalStep = $map['GlobalStep'];
+        }
+
         if (isset($map['LatestDetail'])) {
             $model->latestDetail = $map['LatestDetail'];
         }
