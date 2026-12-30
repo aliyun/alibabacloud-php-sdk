@@ -84,6 +84,9 @@ use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\GetUserInfoRequest;
 use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\GetUserInfoResponse;
 use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\GetUserRequest;
 use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\GetUserResponse;
+use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\ListAssumableCloudAccountRolesHeaders;
+use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\ListAssumableCloudAccountRolesRequest;
+use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\ListAssumableCloudAccountRolesResponse;
 use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\ListAuthenticationTokensHeaders;
 use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\ListAuthenticationTokensRequest;
 use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\ListAuthenticationTokensResponse;
@@ -156,6 +159,7 @@ use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\UpdateUserPasswordRequest
 use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\UpdateUserPasswordResponse;
 use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\ValidateAuthenticationTokenRequest;
 use AlibabaCloud\SDK\Eiamdeveloperapi\V20220225\Models\ValidateAuthenticationTokenResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -167,12 +171,34 @@ class Eiamdeveloperapi extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'Eiam-developerapi';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('eiam-developerapi', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/eiam-developerapi-20220225')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/eiam-developerapi-20220225') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -2581,6 +2607,106 @@ class Eiamdeveloperapi extends OpenApiClient
     }
 
     /**
+     * Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.
+     *
+     * @remarks
+     * ## Prerequisites
+     * Use an access token issued by IDaaS. The token must have the "Obtain cloud role access credentials" permission in Privileged Access Management (PAM), which corresponds to the OAuth scope `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`. The query target is determined by the token, so you do not need to pass a user ID or application ID.
+     * ## Query scope
+     * - To query only directly authorized cloud roles, omit `includePermissionTemplateRoles` or set it to `false`.
+     * - To also query cloud roles authorized through permission templates, pass `includePermissionTemplateRoles=true` on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.
+     * ## Pagination and credential exchange
+     * Do not pass `nextToken` in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the `nextToken` returned from the previous page as is. When switching the query mode, restart the query from the first page.
+     * The list may contain disabled roles. When temporary credentials are required, select an enabled target role from `entities` and pass its `cloudAccountRoleExternalId` to `ObtainCloudAccountRoleAccessCredential`. Access permissions are re-verified during credential exchange.
+     *
+     * @param request - ListAssumableCloudAccountRolesRequest
+     * @param headers - ListAssumableCloudAccountRolesHeaders
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAssumableCloudAccountRolesResponse
+     *
+     * @param string                                $instanceId
+     * @param ListAssumableCloudAccountRolesRequest $request
+     * @param ListAssumableCloudAccountRolesHeaders $headers
+     * @param RuntimeOptions                        $runtime
+     *
+     * @return ListAssumableCloudAccountRolesResponse
+     */
+    public function listAssumableCloudAccountRolesWithOptions($instanceId, $request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->includePermissionTemplateRoles) {
+            @$query['includePermissionTemplateRoles'] = $request->includePermissionTemplateRoles;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        $realHeaders = [];
+        if (null !== $headers->commonHeaders) {
+            $realHeaders = $headers->commonHeaders;
+        }
+
+        if (null !== $headers->authorization) {
+            @$realHeaders['Authorization'] = '' . $headers->authorization;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $realHeaders,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAssumableCloudAccountRoles',
+            'version' => '2022-02-25',
+            'protocol' => 'HTTPS',
+            'pathname' => '/v2/' . Url::percentEncode($instanceId) . '/cloudAccountRoles/_/actions/listAssumableCloudAccountRoles',
+            'method' => 'GET',
+            'authType' => 'Anonymous',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAssumableCloudAccountRolesResponse::fromMap($this->doROARequest($params->action, $params->version, $params->protocol, $params->method, $params->authType, $params->pathname, $params->bodyType, $req, $runtime));
+    }
+
+    /**
+     * Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.
+     *
+     * @remarks
+     * ## Prerequisites
+     * Use an access token issued by IDaaS. The token must have the "Obtain cloud role access credentials" permission in Privileged Access Management (PAM), which corresponds to the OAuth scope `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`. The query target is determined by the token, so you do not need to pass a user ID or application ID.
+     * ## Query scope
+     * - To query only directly authorized cloud roles, omit `includePermissionTemplateRoles` or set it to `false`.
+     * - To also query cloud roles authorized through permission templates, pass `includePermissionTemplateRoles=true` on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.
+     * ## Pagination and credential exchange
+     * Do not pass `nextToken` in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the `nextToken` returned from the previous page as is. When switching the query mode, restart the query from the first page.
+     * The list may contain disabled roles. When temporary credentials are required, select an enabled target role from `entities` and pass its `cloudAccountRoleExternalId` to `ObtainCloudAccountRoleAccessCredential`. Access permissions are re-verified during credential exchange.
+     *
+     * @param request - ListAssumableCloudAccountRolesRequest
+     *
+     * @returns ListAssumableCloudAccountRolesResponse
+     *
+     * @param string                                $instanceId
+     * @param ListAssumableCloudAccountRolesRequest $request
+     *
+     * @return ListAssumableCloudAccountRolesResponse
+     */
+    public function listAssumableCloudAccountRoles($instanceId, $request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = new ListAssumableCloudAccountRolesHeaders([]);
+
+        return $this->listAssumableCloudAccountRolesWithOptions($instanceId, $request, $headers, $runtime);
+    }
+
+    /**
      * Lists authentication tokens.
      *
      * @remarks
@@ -3175,11 +3301,11 @@ class Eiamdeveloperapi extends OpenApiClient
     }
 
     /**
-     * Retrieves temporary access credentials for a cloud role.
+     * Retrieves the temporary access credentials for a cloud account role.
      *
      * @remarks
-     * This API performs authentication and authorization based on an access token issued by IDaaS.
-     * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
+     * This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.
      * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
      *
      * @param request - ObtainCloudAccountRoleAccessCredentialRequest
@@ -3236,11 +3362,11 @@ class Eiamdeveloperapi extends OpenApiClient
     }
 
     /**
-     * Retrieves temporary access credentials for a cloud role.
+     * Retrieves the temporary access credentials for a cloud account role.
      *
      * @remarks
-     * This API performs authentication and authorization based on an access token issued by IDaaS.
-     * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
+     * This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.
      * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
      *
      * @param request - ObtainCloudAccountRoleAccessCredentialRequest
