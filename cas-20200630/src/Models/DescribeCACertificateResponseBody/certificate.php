@@ -130,6 +130,11 @@ class certificate extends Model
     public $organizationUnit;
 
     /**
+     * @var int
+     */
+    public $ownerUserId;
+
+    /**
      * @var string
      */
     public $parentIdentifier;
@@ -213,6 +218,7 @@ class certificate extends Model
         'md5' => 'Md5',
         'organization' => 'Organization',
         'organizationUnit' => 'OrganizationUnit',
+        'ownerUserId' => 'OwnerUserId',
         'parentIdentifier' => 'ParentIdentifier',
         'resourceGroupId' => 'ResourceGroupId',
         'sans' => 'Sans',
@@ -332,6 +338,10 @@ class certificate extends Model
 
         if (null !== $this->organizationUnit) {
             $res['OrganizationUnit'] = $this->organizationUnit;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         if (null !== $this->parentIdentifier) {
@@ -494,6 +504,10 @@ class certificate extends Model
 
         if (isset($map['OrganizationUnit'])) {
             $model->organizationUnit = $map['OrganizationUnit'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         if (isset($map['ParentIdentifier'])) {

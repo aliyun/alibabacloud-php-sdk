@@ -79,6 +79,11 @@ class certificateList extends Model
     public $organizationUnit;
 
     /**
+     * @var int
+     */
+    public $ownerUserId;
+
+    /**
      * @var string
      */
     public $parentIdentifier;
@@ -152,6 +157,7 @@ class certificateList extends Model
         'md5' => 'Md5',
         'organization' => 'Organization',
         'organizationUnit' => 'OrganizationUnit',
+        'ownerUserId' => 'OwnerUserId',
         'parentIdentifier' => 'ParentIdentifier',
         'resourceGroupId' => 'ResourceGroupId',
         'sans' => 'Sans',
@@ -228,6 +234,10 @@ class certificateList extends Model
 
         if (null !== $this->organizationUnit) {
             $res['OrganizationUnit'] = $this->organizationUnit;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         if (null !== $this->parentIdentifier) {
@@ -343,6 +353,10 @@ class certificateList extends Model
 
         if (isset($map['OrganizationUnit'])) {
             $model->organizationUnit = $map['OrganizationUnit'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         if (isset($map['ParentIdentifier'])) {

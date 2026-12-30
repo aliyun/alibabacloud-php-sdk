@@ -34,6 +34,11 @@ class GetCaInstanceCrlAddressResponseBody extends Model
     public $nextUpdateTime;
 
     /**
+     * @var int
+     */
+    public $ownerUserId;
+
+    /**
      * @var string
      */
     public $requestId;
@@ -43,6 +48,7 @@ class GetCaInstanceCrlAddressResponseBody extends Model
         'crlUrl' => 'CrlUrl',
         'hashCode' => 'HashCode',
         'nextUpdateTime' => 'NextUpdateTime',
+        'ownerUserId' => 'OwnerUserId',
         'requestId' => 'RequestId',
     ];
 
@@ -72,6 +78,10 @@ class GetCaInstanceCrlAddressResponseBody extends Model
 
         if (null !== $this->nextUpdateTime) {
             $res['NextUpdateTime'] = $this->nextUpdateTime;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         if (null !== $this->requestId) {
@@ -107,6 +117,10 @@ class GetCaInstanceCrlAddressResponseBody extends Model
 
         if (isset($map['NextUpdateTime'])) {
             $model->nextUpdateTime = $map['NextUpdateTime'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         if (isset($map['RequestId'])) {

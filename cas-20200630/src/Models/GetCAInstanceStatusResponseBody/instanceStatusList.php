@@ -39,6 +39,11 @@ class instanceStatusList extends Model
     public $instanceId;
 
     /**
+     * @var int
+     */
+    public $ownerUserId;
+
+    /**
      * @var string
      */
     public $status;
@@ -59,6 +64,7 @@ class instanceStatusList extends Model
         'certTotalCount' => 'CertTotalCount',
         'identifier' => 'Identifier',
         'instanceId' => 'InstanceId',
+        'ownerUserId' => 'OwnerUserId',
         'status' => 'Status',
         'type' => 'Type',
         'useExpireTime' => 'UseExpireTime',
@@ -94,6 +100,10 @@ class instanceStatusList extends Model
 
         if (null !== $this->instanceId) {
             $res['InstanceId'] = $this->instanceId;
+        }
+
+        if (null !== $this->ownerUserId) {
+            $res['OwnerUserId'] = $this->ownerUserId;
         }
 
         if (null !== $this->status) {
@@ -141,6 +151,10 @@ class instanceStatusList extends Model
 
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
+        }
+
+        if (isset($map['OwnerUserId'])) {
+            $model->ownerUserId = $map['OwnerUserId'];
         }
 
         if (isset($map['Status'])) {
