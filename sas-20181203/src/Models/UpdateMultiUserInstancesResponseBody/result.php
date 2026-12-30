@@ -24,6 +24,11 @@ class result extends Model
     public $instanceId;
 
     /**
+     * @var int
+     */
+    public $orderId;
+
+    /**
      * @var string
      */
     public $updateStatus;
@@ -31,6 +36,7 @@ class result extends Model
         'aliUid' => 'AliUid',
         'errorMessage' => 'ErrorMessage',
         'instanceId' => 'InstanceId',
+        'orderId' => 'OrderId',
         'updateStatus' => 'UpdateStatus',
     ];
 
@@ -52,6 +58,10 @@ class result extends Model
 
         if (null !== $this->instanceId) {
             $res['InstanceId'] = $this->instanceId;
+        }
+
+        if (null !== $this->orderId) {
+            $res['OrderId'] = $this->orderId;
         }
 
         if (null !== $this->updateStatus) {
@@ -79,6 +89,10 @@ class result extends Model
 
         if (isset($map['InstanceId'])) {
             $model->instanceId = $map['InstanceId'];
+        }
+
+        if (isset($map['OrderId'])) {
+            $model->orderId = $map['OrderId'];
         }
 
         if (isset($map['UpdateStatus'])) {

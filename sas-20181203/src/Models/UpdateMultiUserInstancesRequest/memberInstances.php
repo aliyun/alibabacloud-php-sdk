@@ -57,6 +57,11 @@ class memberInstances extends Model
     /**
      * @var int
      */
+    public $orderId;
+
+    /**
+     * @var int
+     */
     public $raspCapacity;
 
     /**
@@ -108,6 +113,7 @@ class memberInstances extends Model
         'imageScanCapacity' => 'ImageScanCapacity',
         'instanceId' => 'InstanceId',
         'optType' => 'OptType',
+        'orderId' => 'OrderId',
         'raspCapacity' => 'RaspCapacity',
         'sdkCapacity' => 'SdkCapacity',
         'slsCapacity' => 'SlsCapacity',
@@ -164,6 +170,10 @@ class memberInstances extends Model
 
         if (null !== $this->optType) {
             $res['OptType'] = $this->optType;
+        }
+
+        if (null !== $this->orderId) {
+            $res['OrderId'] = $this->orderId;
         }
 
         if (null !== $this->raspCapacity) {
@@ -254,6 +264,10 @@ class memberInstances extends Model
 
         if (isset($map['OptType'])) {
             $model->optType = $map['OptType'];
+        }
+
+        if (isset($map['OrderId'])) {
+            $model->orderId = $map['OrderId'];
         }
 
         if (isset($map['RaspCapacity'])) {

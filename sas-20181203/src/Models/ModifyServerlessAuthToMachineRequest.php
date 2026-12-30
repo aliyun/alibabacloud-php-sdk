@@ -26,6 +26,11 @@ class ModifyServerlessAuthToMachineRequest extends Model
     /**
      * @var bool
      */
+    public $autoOpenServerless;
+
+    /**
+     * @var bool
+     */
     public $bindAll;
 
     /**
@@ -37,6 +42,11 @@ class ModifyServerlessAuthToMachineRequest extends Model
      * @var string
      */
     public $bindAssetType;
+
+    /**
+     * @var string[]
+     */
+    public $bindTemplateIdList;
 
     /**
      * @var string[]
@@ -91,14 +101,21 @@ class ModifyServerlessAuthToMachineRequest extends Model
     /**
      * @var string[]
      */
+    public $unBindTemplateIdList;
+
+    /**
+     * @var string[]
+     */
     public $unBindUuidList;
     protected $_name = [
         'appCriteria' => 'AppCriteria',
         'authItem' => 'AuthItem',
         'autoBind' => 'AutoBind',
+        'autoOpenServerless' => 'AutoOpenServerless',
         'bindAll' => 'BindAll',
         'bindAppList' => 'BindAppList',
         'bindAssetType' => 'BindAssetType',
+        'bindTemplateIdList' => 'BindTemplateIdList',
         'bindUuidList' => 'BindUuidList',
         'clientToken' => 'ClientToken',
         'criteria' => 'Criteria',
@@ -109,6 +126,7 @@ class ModifyServerlessAuthToMachineRequest extends Model
         'preBindOrderId' => 'PreBindOrderId',
         'resourceDirectoryUid' => 'ResourceDirectoryUid',
         'unBindAppList' => 'UnBindAppList',
+        'unBindTemplateIdList' => 'UnBindTemplateIdList',
         'unBindUuidList' => 'UnBindUuidList',
     ];
 
@@ -117,11 +135,17 @@ class ModifyServerlessAuthToMachineRequest extends Model
         if (\is_array($this->bindAppList)) {
             Model::validateArray($this->bindAppList);
         }
+        if (\is_array($this->bindTemplateIdList)) {
+            Model::validateArray($this->bindTemplateIdList);
+        }
         if (\is_array($this->bindUuidList)) {
             Model::validateArray($this->bindUuidList);
         }
         if (\is_array($this->unBindAppList)) {
             Model::validateArray($this->unBindAppList);
+        }
+        if (\is_array($this->unBindTemplateIdList)) {
+            Model::validateArray($this->unBindTemplateIdList);
         }
         if (\is_array($this->unBindUuidList)) {
             Model::validateArray($this->unBindUuidList);
@@ -144,6 +168,10 @@ class ModifyServerlessAuthToMachineRequest extends Model
             $res['AutoBind'] = $this->autoBind;
         }
 
+        if (null !== $this->autoOpenServerless) {
+            $res['AutoOpenServerless'] = $this->autoOpenServerless;
+        }
+
         if (null !== $this->bindAll) {
             $res['BindAll'] = $this->bindAll;
         }
@@ -161,6 +189,17 @@ class ModifyServerlessAuthToMachineRequest extends Model
 
         if (null !== $this->bindAssetType) {
             $res['BindAssetType'] = $this->bindAssetType;
+        }
+
+        if (null !== $this->bindTemplateIdList) {
+            if (\is_array($this->bindTemplateIdList)) {
+                $res['BindTemplateIdList'] = [];
+                $n1 = 0;
+                foreach ($this->bindTemplateIdList as $item1) {
+                    $res['BindTemplateIdList'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->bindUuidList) {
@@ -217,6 +256,17 @@ class ModifyServerlessAuthToMachineRequest extends Model
             }
         }
 
+        if (null !== $this->unBindTemplateIdList) {
+            if (\is_array($this->unBindTemplateIdList)) {
+                $res['UnBindTemplateIdList'] = [];
+                $n1 = 0;
+                foreach ($this->unBindTemplateIdList as $item1) {
+                    $res['UnBindTemplateIdList'][$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->unBindUuidList) {
             if (\is_array($this->unBindUuidList)) {
                 $res['UnBindUuidList'] = [];
@@ -251,6 +301,10 @@ class ModifyServerlessAuthToMachineRequest extends Model
             $model->autoBind = $map['AutoBind'];
         }
 
+        if (isset($map['AutoOpenServerless'])) {
+            $model->autoOpenServerless = $map['AutoOpenServerless'];
+        }
+
         if (isset($map['BindAll'])) {
             $model->bindAll = $map['BindAll'];
         }
@@ -268,6 +322,17 @@ class ModifyServerlessAuthToMachineRequest extends Model
 
         if (isset($map['BindAssetType'])) {
             $model->bindAssetType = $map['BindAssetType'];
+        }
+
+        if (isset($map['BindTemplateIdList'])) {
+            if (!empty($map['BindTemplateIdList'])) {
+                $model->bindTemplateIdList = [];
+                $n1 = 0;
+                foreach ($map['BindTemplateIdList'] as $item1) {
+                    $model->bindTemplateIdList[$n1] = $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['BindUuidList'])) {
@@ -319,6 +384,17 @@ class ModifyServerlessAuthToMachineRequest extends Model
                 $n1 = 0;
                 foreach ($map['UnBindAppList'] as $item1) {
                     $model->unBindAppList[$n1] = $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['UnBindTemplateIdList'])) {
+            if (!empty($map['UnBindTemplateIdList'])) {
+                $model->unBindTemplateIdList = [];
+                $n1 = 0;
+                foreach ($map['UnBindTemplateIdList'] as $item1) {
+                    $model->unBindTemplateIdList[$n1] = $item1;
                     ++$n1;
                 }
             }

@@ -2096,6 +2096,7 @@ use AlibabaCloud\SDK\Sas\V20181203\Models\VerifyCheckInstanceResultRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\VerifyCheckInstanceResultResponse;
 use AlibabaCloud\SDK\Sas\V20181203\Models\VerifyCheckResultRequest;
 use AlibabaCloud\SDK\Sas\V20181203\Models\VerifyCheckResultResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -2107,6 +2108,7 @@ class Sas extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'Sas';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
@@ -2154,6 +2156,27 @@ class Sas extends OpenApiClient
         ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('sas', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/sas-20181203')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/sas-20181203') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -4022,7 +4045,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds servers from which you want to uninstall the Security Center agent.
+     * Adds the client uninstallation instance name.
      *
      * @param request - AddUninstallClientsByUuidsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4081,7 +4104,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Adds servers from which you want to uninstall the Security Center agent.
+     * Adds the client uninstallation instance name.
      *
      * @param request - AddUninstallClientsByUuidsRequest
      *
@@ -51885,7 +51908,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the assets for agentless scanning.
+     * Queries agentless scan assets.
      *
      * @remarks
      * Queries the list of assets for agentless scanning.
@@ -51963,7 +51986,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Queries the assets for agentless scanning.
+     * Queries agentless scan assets.
      *
      * @remarks
      * Queries the list of assets for agentless scanning.
@@ -66735,6 +66758,10 @@ class Sas extends OpenApiClient
             @$query['AutoBind'] = $request->autoBind;
         }
 
+        if (null !== $request->autoOpenServerless) {
+            @$query['AutoOpenServerless'] = $request->autoOpenServerless;
+        }
+
         if (null !== $request->bindAll) {
             @$query['BindAll'] = $request->bindAll;
         }
@@ -66745,6 +66772,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->bindAssetType) {
             @$query['BindAssetType'] = $request->bindAssetType;
+        }
+
+        if (null !== $request->bindTemplateIdList) {
+            @$query['BindTemplateIdList'] = $request->bindTemplateIdList;
         }
 
         if (null !== $request->bindUuidList) {
@@ -66785,6 +66816,10 @@ class Sas extends OpenApiClient
 
         if (null !== $request->unBindAppList) {
             @$query['UnBindAppList'] = $request->unBindAppList;
+        }
+
+        if (null !== $request->unBindTemplateIdList) {
+            @$query['UnBindTemplateIdList'] = $request->unBindTemplateIdList;
         }
 
         if (null !== $request->unBindUuidList) {
@@ -76700,7 +76735,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the allocation of authorizations in multi-account authorization management.
+     * Modifies the authorization allocation in multi-account authorization management.
      *
      * @param request - UpdateMultiUserInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -76743,7 +76778,7 @@ class Sas extends OpenApiClient
     }
 
     /**
-     * Modifies the allocation of authorizations in multi-account authorization management.
+     * Modifies the authorization allocation in multi-account authorization management.
      *
      * @param request - UpdateMultiUserInstancesRequest
      *
