@@ -48,6 +48,7 @@ use AlibabaCloud\SDK\Milvus\V20231012\Models\UpdateInstanceRequest;
 use AlibabaCloud\SDK\Milvus\V20231012\Models\UpdateInstanceResponse;
 use AlibabaCloud\SDK\Milvus\V20231012\Models\UpdatePublicNetworkStatusRequest;
 use AlibabaCloud\SDK\Milvus\V20231012\Models\UpdatePublicNetworkStatusResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -59,12 +60,34 @@ class Milvus extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'milvus';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('milvus', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/milvus-20231012')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/milvus-20231012') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -1473,6 +1496,10 @@ class Milvus extends OpenApiClient
 
         if (null !== $request->instanceName) {
             @$body['instanceName'] = $request->instanceName;
+        }
+
+        if (null !== $request->resizePreviewId) {
+            @$body['resizePreviewId'] = $request->resizePreviewId;
         }
 
         $req = new OpenApiRequest([

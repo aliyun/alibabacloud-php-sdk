@@ -52,6 +52,11 @@ class UpdateInstanceRequest extends Model
     /**
      * @var string
      */
+    public $resizePreviewId;
+
+    /**
+     * @var string
+     */
     public $clientToken;
     protected $_name = [
         'regionId' => 'RegionId',
@@ -62,6 +67,7 @@ class UpdateInstanceRequest extends Model
         'ha' => 'ha',
         'instanceId' => 'instanceId',
         'instanceName' => 'instanceName',
+        'resizePreviewId' => 'resizePreviewId',
         'clientToken' => 'clientToken',
     ];
 
@@ -113,6 +119,10 @@ class UpdateInstanceRequest extends Model
 
         if (null !== $this->instanceName) {
             $res['instanceName'] = $this->instanceName;
+        }
+
+        if (null !== $this->resizePreviewId) {
+            $res['resizePreviewId'] = $this->resizePreviewId;
         }
 
         if (null !== $this->clientToken) {
@@ -167,6 +177,10 @@ class UpdateInstanceRequest extends Model
 
         if (isset($map['instanceName'])) {
             $model->instanceName = $map['instanceName'];
+        }
+
+        if (isset($map['resizePreviewId'])) {
+            $model->resizePreviewId = $map['resizePreviewId'];
         }
 
         if (isset($map['clientToken'])) {

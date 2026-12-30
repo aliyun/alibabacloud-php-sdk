@@ -1,3 +1,7 @@
+2026-12-30 Version: 1.3.6
+- Update API UpdateInstance: add request parameters body.resizePreviewId.
+
+
 2026-12-02 Version: 1.3.5
 - Update API CreateInstance: add request parameters DryRun.
 - Update API GetInstanceDetail: add response parameters Body.Data.resourceOwnerId.
