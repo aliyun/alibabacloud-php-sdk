@@ -59,6 +59,16 @@ class ModifyDBClusterRequest extends Model
     public $reservedNodeSize;
 
     /**
+     * @var int
+     */
+    public $routingControllerNodeCountPaid;
+
+    /**
+     * @var string
+     */
+    public $routingControllerNodeSize;
+
+    /**
      * @var string
      */
     public $storageResource;
@@ -73,6 +83,8 @@ class ModifyDBClusterRequest extends Model
         'regionId' => 'RegionId',
         'reservedNodeCount' => 'ReservedNodeCount',
         'reservedNodeSize' => 'ReservedNodeSize',
+        'routingControllerNodeCountPaid' => 'RoutingControllerNodeCountPaid',
+        'routingControllerNodeSize' => 'RoutingControllerNodeSize',
         'storageResource' => 'StorageResource',
     ];
 
@@ -122,6 +134,14 @@ class ModifyDBClusterRequest extends Model
 
         if (null !== $this->reservedNodeSize) {
             $res['ReservedNodeSize'] = $this->reservedNodeSize;
+        }
+
+        if (null !== $this->routingControllerNodeCountPaid) {
+            $res['RoutingControllerNodeCountPaid'] = $this->routingControllerNodeCountPaid;
+        }
+
+        if (null !== $this->routingControllerNodeSize) {
+            $res['RoutingControllerNodeSize'] = $this->routingControllerNodeSize;
         }
 
         if (null !== $this->storageResource) {
@@ -177,6 +197,14 @@ class ModifyDBClusterRequest extends Model
 
         if (isset($map['ReservedNodeSize'])) {
             $model->reservedNodeSize = $map['ReservedNodeSize'];
+        }
+
+        if (isset($map['RoutingControllerNodeCountPaid'])) {
+            $model->routingControllerNodeCountPaid = $map['RoutingControllerNodeCountPaid'];
+        }
+
+        if (isset($map['RoutingControllerNodeSize'])) {
+            $model->routingControllerNodeSize = $map['RoutingControllerNodeSize'];
         }
 
         if (isset($map['StorageResource'])) {

@@ -131,6 +131,11 @@ class DBCluster extends Model
     public $maintainTime;
 
     /**
+     * @var bool
+     */
+    public $mcpAccessEnabled;
+
+    /**
      * @var string
      */
     public $mode;
@@ -289,6 +294,7 @@ class DBCluster extends Model
         'lockMode' => 'LockMode',
         'lockReason' => 'LockReason',
         'maintainTime' => 'MaintainTime',
+        'mcpAccessEnabled' => 'McpAccessEnabled',
         'mode' => 'Mode',
         'payType' => 'PayType',
         'port' => 'Port',
@@ -429,6 +435,10 @@ class DBCluster extends Model
 
         if (null !== $this->maintainTime) {
             $res['MaintainTime'] = $this->maintainTime;
+        }
+
+        if (null !== $this->mcpAccessEnabled) {
+            $res['McpAccessEnabled'] = $this->mcpAccessEnabled;
         }
 
         if (null !== $this->mode) {
@@ -649,6 +659,10 @@ class DBCluster extends Model
 
         if (isset($map['MaintainTime'])) {
             $model->maintainTime = $map['MaintainTime'];
+        }
+
+        if (isset($map['McpAccessEnabled'])) {
+            $model->mcpAccessEnabled = $map['McpAccessEnabled'];
         }
 
         if (isset($map['Mode'])) {

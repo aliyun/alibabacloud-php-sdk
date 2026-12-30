@@ -11,14 +11,8 @@ class DescribeUserQuotaRequest extends Model
     /**
      * @var string
      */
-    public $DBClusterId;
-
-    /**
-     * @var string
-     */
     public $regionId;
     protected $_name = [
-        'DBClusterId' => 'DBClusterId',
         'regionId' => 'RegionId',
     ];
 
@@ -30,10 +24,6 @@ class DescribeUserQuotaRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
-        if (null !== $this->DBClusterId) {
-            $res['DBClusterId'] = $this->DBClusterId;
-        }
-
         if (null !== $this->regionId) {
             $res['RegionId'] = $this->regionId;
         }
@@ -49,10 +39,6 @@ class DescribeUserQuotaRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
-        if (isset($map['DBClusterId'])) {
-            $model->DBClusterId = $map['DBClusterId'];
-        }
-
         if (isset($map['RegionId'])) {
             $model->regionId = $map['RegionId'];
         }

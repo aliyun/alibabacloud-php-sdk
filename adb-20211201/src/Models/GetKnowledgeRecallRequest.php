@@ -11,6 +11,11 @@ class GetKnowledgeRecallRequest extends Model
     /**
      * @var string
      */
+    public $config;
+
+    /**
+     * @var string
+     */
     public $DBClusterId;
 
     /**
@@ -48,6 +53,7 @@ class GetKnowledgeRecallRequest extends Model
      */
     public $user;
     protected $_name = [
+        'config' => 'Config',
         'DBClusterId' => 'DBClusterId',
         'images' => 'Images',
         'path' => 'Path',
@@ -66,6 +72,10 @@ class GetKnowledgeRecallRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->config) {
+            $res['Config'] = $this->config;
+        }
+
         if (null !== $this->DBClusterId) {
             $res['DBClusterId'] = $this->DBClusterId;
         }
@@ -109,6 +119,10 @@ class GetKnowledgeRecallRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['Config'])) {
+            $model->config = $map['Config'];
+        }
+
         if (isset($map['DBClusterId'])) {
             $model->DBClusterId = $map['DBClusterId'];
         }

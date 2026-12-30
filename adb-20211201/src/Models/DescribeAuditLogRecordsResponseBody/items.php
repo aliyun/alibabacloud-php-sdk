@@ -21,6 +21,16 @@ class items extends Model
     /**
      * @var string
      */
+    public $errorCode;
+
+    /**
+     * @var string
+     */
+    public $errorMessage;
+
+    /**
+     * @var string
+     */
     public $executeTime;
 
     /**
@@ -70,6 +80,8 @@ class items extends Model
     protected $_name = [
         'connId' => 'ConnId',
         'DBName' => 'DBName',
+        'errorCode' => 'ErrorCode',
+        'errorMessage' => 'ErrorMessage',
         'executeTime' => 'ExecuteTime',
         'executeTimestamp' => 'ExecuteTimestamp',
         'hasDiagnosticInfo' => 'HasDiagnosticInfo',
@@ -96,6 +108,14 @@ class items extends Model
 
         if (null !== $this->DBName) {
             $res['DBName'] = $this->DBName;
+        }
+
+        if (null !== $this->errorCode) {
+            $res['ErrorCode'] = $this->errorCode;
+        }
+
+        if (null !== $this->errorMessage) {
+            $res['ErrorMessage'] = $this->errorMessage;
         }
 
         if (null !== $this->executeTime) {
@@ -155,6 +175,14 @@ class items extends Model
 
         if (isset($map['DBName'])) {
             $model->DBName = $map['DBName'];
+        }
+
+        if (isset($map['ErrorCode'])) {
+            $model->errorCode = $map['ErrorCode'];
+        }
+
+        if (isset($map['ErrorMessage'])) {
+            $model->errorMessage = $map['ErrorMessage'];
         }
 
         if (isset($map['ExecuteTime'])) {

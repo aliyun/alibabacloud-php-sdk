@@ -122,6 +122,16 @@ class CreateDBClusterRequest extends Model
     /**
      * @var string
      */
+    public $routingControllerNodeCountPaid;
+
+    /**
+     * @var string
+     */
+    public $routingControllerNodeSize;
+
+    /**
+     * @var string
+     */
     public $secondaryVSwitchId;
 
     /**
@@ -186,6 +196,8 @@ class CreateDBClusterRequest extends Model
         'resourceGroupId' => 'ResourceGroupId',
         'restoreToTime' => 'RestoreToTime',
         'restoreType' => 'RestoreType',
+        'routingControllerNodeCountPaid' => 'RoutingControllerNodeCountPaid',
+        'routingControllerNodeSize' => 'RoutingControllerNodeSize',
         'secondaryVSwitchId' => 'SecondaryVSwitchId',
         'secondaryZoneId' => 'SecondaryZoneId',
         'sourceDbClusterId' => 'SourceDbClusterId',
@@ -294,6 +306,14 @@ class CreateDBClusterRequest extends Model
 
         if (null !== $this->restoreType) {
             $res['RestoreType'] = $this->restoreType;
+        }
+
+        if (null !== $this->routingControllerNodeCountPaid) {
+            $res['RoutingControllerNodeCountPaid'] = $this->routingControllerNodeCountPaid;
+        }
+
+        if (null !== $this->routingControllerNodeSize) {
+            $res['RoutingControllerNodeSize'] = $this->routingControllerNodeSize;
         }
 
         if (null !== $this->secondaryVSwitchId) {
@@ -436,6 +456,14 @@ class CreateDBClusterRequest extends Model
 
         if (isset($map['RestoreType'])) {
             $model->restoreType = $map['RestoreType'];
+        }
+
+        if (isset($map['RoutingControllerNodeCountPaid'])) {
+            $model->routingControllerNodeCountPaid = $map['RoutingControllerNodeCountPaid'];
+        }
+
+        if (isset($map['RoutingControllerNodeSize'])) {
+            $model->routingControllerNodeSize = $map['RoutingControllerNodeSize'];
         }
 
         if (isset($map['SecondaryVSwitchId'])) {
