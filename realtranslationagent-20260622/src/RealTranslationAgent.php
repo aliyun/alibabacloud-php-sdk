@@ -18,6 +18,8 @@ use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\CancelTranslationTask
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\CancelTranslationTaskResponse;
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\GetOriginalFileUrlRequest;
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\GetOriginalFileUrlResponse;
+use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\GetSubtitleUploadCredentialRequest;
+use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\GetSubtitleUploadCredentialResponse;
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\GetTranslatedFileUrlRequest;
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\GetTranslatedFileUrlResponse;
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\GetTranslationTaskRequest;
@@ -30,6 +32,7 @@ use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\SubmitTranslationTask
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\UploadTranslationFileAdvanceRequest;
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\UploadTranslationFileRequest;
 use AlibabaCloud\SDK\RealTranslationAgent\V20260622\Models\UploadTranslationFileResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Exceptions\ClientException;
 use Darabonba\OpenApi\Models\Config;
@@ -43,6 +46,7 @@ class RealTranslationAgent extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'RealTranslationAgent';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
@@ -52,6 +56,27 @@ class RealTranslationAgent extends OpenApiClient
         ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('realtranslationagent', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/realtranslationagent-20260622')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/realtranslationagent-20260622') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -311,6 +336,69 @@ class RealTranslationAgent extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->getOriginalFileUrlWithOptions($request, $runtime);
+    }
+
+    /**
+     * Retrieves the upload credentials for user-provided subtitles of a video task.
+     *
+     * @param Request - GetSubtitleUploadCredentialRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetSubtitleUploadCredentialResponse
+     *
+     * @param GetSubtitleUploadCredentialRequest $request
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return GetSubtitleUploadCredentialResponse
+     */
+    public function getSubtitleUploadCredentialWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->APIKey) {
+            @$query['APIKey'] = $request->APIKey;
+        }
+
+        $body = [];
+        if (null !== $request->taskId) {
+            @$body['TaskId'] = $request->taskId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'GetSubtitleUploadCredential',
+            'version' => '2026-06-22',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetSubtitleUploadCredentialResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the upload credentials for user-provided subtitles of a video task.
+     *
+     * @param Request - GetSubtitleUploadCredentialRequest
+     *
+     * @returns GetSubtitleUploadCredentialResponse
+     *
+     * @param GetSubtitleUploadCredentialRequest $request
+     *
+     * @return GetSubtitleUploadCredentialResponse
+     */
+    public function getSubtitleUploadCredential($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getSubtitleUploadCredentialWithOptions($request, $runtime);
     }
 
     /**
