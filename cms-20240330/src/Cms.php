@@ -42,6 +42,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\CreateAlertRobotRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateAlertRobotResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateAlertRuleRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateAlertRuleResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateAlertRuleTemplateRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\CreateAlertRuleTemplateResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateAlertWebhookRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateAlertWebhookResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\CreateBizTraceRequest;
@@ -141,6 +143,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteAlertRobotsShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteAlertRulesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteAlertRulesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteAlertRulesShrinkRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteAlertRuleTemplateRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteAlertRuleTemplateResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteAlertWebhooksRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteAlertWebhooksResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\DeleteAlertWebhooksShrinkRequest;
@@ -472,6 +476,9 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertRobotsShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertRulesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertRulesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertRulesShrinkRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertRuleTemplateRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertRuleTemplateResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertRuleTemplateShrinkRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertRuleTemplatesRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertRuleTemplatesResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ListAlertWebhooksRequest;
@@ -702,6 +709,8 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRuleRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRuleResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRuleTemplateArmsSyncRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRuleTemplateArmsSyncResponse;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRuleTemplateRequest;
+use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertRuleTemplateResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertWebhookRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateAlertWebhookResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\UpdateBizTraceRequest;
@@ -782,6 +791,7 @@ use AlibabaCloud\SDK\Cms\V20240330\Models\ViewOncallScheduleRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\ViewOncallScheduleResponse;
 use AlibabaCloud\SDK\Cms\V20240330\Models\WriteEntityPortraitRequest;
 use AlibabaCloud\SDK\Cms\V20240330\Models\WriteEntityPortraitResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -793,6 +803,7 @@ class Cms extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'Cms';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
@@ -846,6 +857,27 @@ class Cms extends OpenApiClient
         ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('cms', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/cms-20240330')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/cms-20240330') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -1112,7 +1144,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
+     * Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
      *
      * @param request - ApplyAlertRuleTemplateRequest
      * @param headers - map
@@ -1180,7 +1212,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
+     * Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
      *
      * @param request - ApplyAlertRuleTemplateRequest
      *
@@ -2417,6 +2449,72 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->createAlertRuleWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a custom alert rule template and returns the template information upon success.
+     *
+     * @param request - CreateAlertRuleTemplateRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateAlertRuleTemplateResponse
+     *
+     * @param CreateAlertRuleTemplateRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return CreateAlertRuleTemplateResponse
+     */
+    public function createAlertRuleTemplateWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->body) {
+            @$query['body'] = $request->body;
+        }
+
+        if (null !== $request->lang) {
+            @$query['lang'] = $request->lang;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($request->templateBody),
+        ]);
+        $params = new Params([
+            'action' => 'CreateAlertRuleTemplate',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertRuleTemplate/create',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateAlertRuleTemplateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a custom alert rule template and returns the template information upon success.
+     *
+     * @param request - CreateAlertRuleTemplateRequest
+     *
+     * @returns CreateAlertRuleTemplateResponse
+     *
+     * @param CreateAlertRuleTemplateRequest $request
+     *
+     * @return CreateAlertRuleTemplateResponse
+     */
+    public function createAlertRuleTemplate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->createAlertRuleTemplateWithOptions($request, $headers, $runtime);
     }
 
     /**
@@ -3881,11 +3979,11 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Creates a collection credential in a specified workspace.
+     * Creates a collection credential in the specified workspace.
      *
      * @remarks
-     * A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
-     * Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+     * A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+     * Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.
      *
      * @param request - CreateLicenseKeyRequest
      * @param headers - map
@@ -3932,11 +4030,11 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Creates a collection credential in a specified workspace.
+     * Creates a collection credential in the specified workspace.
      *
      * @remarks
-     * A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
-     * Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+     * A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+     * Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.
      *
      * @param request - CreateLicenseKeyRequest
      *
@@ -6221,6 +6319,79 @@ class Cms extends OpenApiClient
     }
 
     /**
+     * Deletes a specified custom alert rule template by its primary key ID.
+     *
+     * @param request - DeleteAlertRuleTemplateRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteAlertRuleTemplateResponse
+     *
+     * @param DeleteAlertRuleTemplateRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return DeleteAlertRuleTemplateResponse
+     */
+    public function deleteAlertRuleTemplateWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->forceDelete) {
+            @$query['forceDelete'] = $request->forceDelete;
+        }
+
+        if (null !== $request->id) {
+            @$query['id'] = $request->id;
+        }
+
+        if (null !== $request->lang) {
+            @$query['lang'] = $request->lang;
+        }
+
+        if (null !== $request->uuid) {
+            @$query['uuid'] = $request->uuid;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteAlertRuleTemplate',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertRuleTemplate/delete',
+            'method' => 'DELETE',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteAlertRuleTemplateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes a specified custom alert rule template by its primary key ID.
+     *
+     * @param request - DeleteAlertRuleTemplateRequest
+     *
+     * @returns DeleteAlertRuleTemplateResponse
+     *
+     * @param DeleteAlertRuleTemplateRequest $request
+     *
+     * @return DeleteAlertRuleTemplateResponse
+     */
+    public function deleteAlertRuleTemplate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->deleteAlertRuleTemplateWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Deletes CloudMonitor 2.0 alert rules.
      *
      * @param tmpReq - DeleteAlertRulesRequest
@@ -7470,11 +7641,11 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+     * Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.
      *
      * @remarks
-     * *Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential fail authentication.
-     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+     * *Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential will fail authentication.
+     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call `ListLicenseKeys` to check the `isDefault` field.
      *
      * @param request - DeleteLicenseKeyRequest
      * @param headers - map
@@ -7512,11 +7683,11 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+     * Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.
      *
      * @remarks
-     * *Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential fail authentication.
-     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+     * *Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential will fail authentication.
+     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call `ListLicenseKeys` to check the `isDefault` field.
      *
      * @param request - DeleteLicenseKeyRequest
      *
@@ -9845,7 +10016,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 获取内网拨测可以使用的VPC列表.
+     * Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.
      *
      * @param request - DescribeVpcForIntranetSyntheticRequest
      * @param headers - map
@@ -9911,7 +10082,7 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 获取内网拨测可以使用的VPC列表.
+     * Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.
      *
      * @param request - DescribeVpcForIntranetSyntheticRequest
      *
@@ -11732,10 +11903,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 插件metrics详情(Addon).
+     * Queries the details of add-on metrics.
      *
      * @remarks
-     * 获取Addon的指标信息。
+     * Retrieves the metric information of an add-on.
      *
      * @param request - GetAddonMetricsRequest
      * @param headers - map
@@ -11786,10 +11957,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * 插件metrics详情(Addon).
+     * Queries the details of add-on metrics.
      *
      * @remarks
-     * 获取Addon的指标信息。
+     * Retrieves the metric information of an add-on.
      *
      * @param request - GetAddonMetricsRequest
      *
@@ -13744,10 +13915,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the details of an access credential in a specified workspace, including the plaintext credential.
+     * Queries the details of a collection credential in a specified workspace, including the plaintext credential.
      *
      * @remarks
-     * The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+     * The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns `NotFound.LicenseKey`.
      * **The `licenseKey` in the response is the plaintext credential.** Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
      *
      * @param request - GetLicenseKeyRequest
@@ -13786,10 +13957,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Queries the details of an access credential in a specified workspace, including the plaintext credential.
+     * Queries the details of a collection credential in a specified workspace, including the plaintext credential.
      *
      * @remarks
-     * The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+     * The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns `NotFound.LicenseKey`.
      * **The `licenseKey` in the response is the plaintext credential.** Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
      *
      * @param request - GetLicenseKeyRequest
@@ -17160,6 +17331,149 @@ class Cms extends OpenApiClient
     /**
      * Queries alert rule templates.
      *
+     * @param tmpReq - ListAlertRuleTemplateRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListAlertRuleTemplateResponse
+     *
+     * @param ListAlertRuleTemplateRequest $tmpReq
+     * @param string[]                     $headers
+     * @param RuntimeOptions               $runtime
+     *
+     * @return ListAlertRuleTemplateResponse
+     */
+    public function listAlertRuleTemplateWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListAlertRuleTemplateShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->tags) {
+            $request->tagsShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->tags, 'tags', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->alertType) {
+            @$query['alertType'] = $request->alertType;
+        }
+
+        if (null !== $request->datasource) {
+            @$query['datasource'] = $request->datasource;
+        }
+
+        if (null !== $request->filterBody) {
+            @$query['filterBody'] = $request->filterBody;
+        }
+
+        if (null !== $request->isSystem) {
+            @$query['isSystem'] = $request->isSystem;
+        }
+
+        if (null !== $request->label) {
+            @$query['label'] = $request->label;
+        }
+
+        if (null !== $request->labels) {
+            @$query['labels'] = $request->labels;
+        }
+
+        if (null !== $request->lang) {
+            @$query['lang'] = $request->lang;
+        }
+
+        if (null !== $request->maxResults) {
+            @$query['maxResults'] = $request->maxResults;
+        }
+
+        if (null !== $request->namespace) {
+            @$query['namespace'] = $request->namespace;
+        }
+
+        if (null !== $request->nextToken) {
+            @$query['nextToken'] = $request->nextToken;
+        }
+
+        if (null !== $request->pageNumber) {
+            @$query['pageNumber'] = $request->pageNumber;
+        }
+
+        if (null !== $request->pageSize) {
+            @$query['pageSize'] = $request->pageSize;
+        }
+
+        if (null !== $request->productCategory) {
+            @$query['productCategory'] = $request->productCategory;
+        }
+
+        if (null !== $request->resourceGroupId) {
+            @$query['resourceGroupId'] = $request->resourceGroupId;
+        }
+
+        if (null !== $request->scenes) {
+            @$query['scenes'] = $request->scenes;
+        }
+
+        if (null !== $request->schemaVersion) {
+            @$query['schemaVersion'] = $request->schemaVersion;
+        }
+
+        if (null !== $request->subType) {
+            @$query['subType'] = $request->subType;
+        }
+
+        if (null !== $request->tagsShrink) {
+            @$query['tags'] = $request->tagsShrink;
+        }
+
+        if (null !== $request->templateName) {
+            @$query['templateName'] = $request->templateName;
+        }
+
+        if (null !== $request->uuid) {
+            @$query['uuid'] = $request->uuid;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'ListAlertRuleTemplate',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertruleTemplate/list',
+            'method' => 'GET',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return ListAlertRuleTemplateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries alert rule templates.
+     *
+     * @param request - ListAlertRuleTemplateRequest
+     *
+     * @returns ListAlertRuleTemplateResponse
+     *
+     * @param ListAlertRuleTemplateRequest $request
+     *
+     * @return ListAlertRuleTemplateResponse
+     */
+    public function listAlertRuleTemplate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->listAlertRuleTemplateWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Queries alert rule templates.
+     *
      * @param request - ListAlertRuleTemplatesRequest
      * @param headers - map
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20420,11 +20734,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Lists the collection credentials in a specified workspace without returning the credential plaintext.
+     * Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.
      *
      * @remarks
-     * Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
-     * Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+     * Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential. Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request, and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
      *
      * @param request - ListLicenseKeysRequest
      * @param headers - map
@@ -20471,11 +20784,10 @@ class Cms extends OpenApiClient
     }
 
     /**
-     * Lists the collection credentials in a specified workspace without returning the credential plaintext.
+     * Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.
      *
      * @remarks
-     * Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
-     * Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+     * Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential. Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request, and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
      *
      * @param request - ListLicenseKeysRequest
      *
@@ -25934,6 +26246,76 @@ class Cms extends OpenApiClient
         $headers = [];
 
         return $this->updateAlertRuleWithOptions($alertRuleId, $request, $headers, $runtime);
+    }
+
+    /**
+     * Updates a custom alert rule template. You can modify the template name or description by specifying the fields.
+     *
+     * @param request - UpdateAlertRuleTemplateRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdateAlertRuleTemplateResponse
+     *
+     * @param UpdateAlertRuleTemplateRequest $request
+     * @param string[]                       $headers
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return UpdateAlertRuleTemplateResponse
+     */
+    public function updateAlertRuleTemplateWithOptions($request, $headers, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->body) {
+            @$query['body'] = $request->body;
+        }
+
+        if (null !== $request->lang) {
+            @$query['lang'] = $request->lang;
+        }
+
+        if (null !== $request->uuid) {
+            @$query['uuid'] = $request->uuid;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($request->templateBody),
+        ]);
+        $params = new Params([
+            'action' => 'UpdateAlertRuleTemplate',
+            'version' => '2024-03-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/alertRuleTemplate/update',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdateAlertRuleTemplateResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Updates a custom alert rule template. You can modify the template name or description by specifying the fields.
+     *
+     * @param request - UpdateAlertRuleTemplateRequest
+     *
+     * @returns UpdateAlertRuleTemplateResponse
+     *
+     * @param UpdateAlertRuleTemplateRequest $request
+     *
+     * @return UpdateAlertRuleTemplateResponse
+     */
+    public function updateAlertRuleTemplate($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->updateAlertRuleTemplateWithOptions($request, $headers, $runtime);
     }
 
     /**

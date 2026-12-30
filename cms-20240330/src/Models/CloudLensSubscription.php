@@ -51,11 +51,6 @@ class CloudLensSubscription extends Model
     /**
      * @var string
      */
-    public $scope;
-
-    /**
-     * @var string
-     */
     public $source;
 
     /**
@@ -81,7 +76,6 @@ class CloudLensSubscription extends Model
         'ownerInstanceId' => 'ownerInstanceId',
         'product' => 'product',
         'regionId' => 'regionId',
-        'scope' => 'scope',
         'source' => 'source',
         'status' => 'status',
         'subscriptionId' => 'subscriptionId',
@@ -126,10 +120,6 @@ class CloudLensSubscription extends Model
 
         if (null !== $this->regionId) {
             $res['regionId'] = $this->regionId;
-        }
-
-        if (null !== $this->scope) {
-            $res['scope'] = $this->scope;
         }
 
         if (null !== $this->source) {
@@ -189,10 +179,6 @@ class CloudLensSubscription extends Model
 
         if (isset($map['regionId'])) {
             $model->regionId = $map['regionId'];
-        }
-
-        if (isset($map['scope'])) {
-            $model->scope = $map['scope'];
         }
 
         if (isset($map['source'])) {
