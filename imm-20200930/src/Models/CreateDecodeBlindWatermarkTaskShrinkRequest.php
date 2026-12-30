@@ -51,6 +51,11 @@ class CreateDecodeBlindWatermarkTaskShrinkRequest extends Model
     /**
      * @var string
      */
+    public $userData;
+
+    /**
+     * @var string
+     */
     public $watermarkType;
     protected $_name = [
         'imageQuality' => 'ImageQuality',
@@ -61,6 +66,7 @@ class CreateDecodeBlindWatermarkTaskShrinkRequest extends Model
         'sourceURI' => 'SourceURI',
         'strengthLevel' => 'StrengthLevel',
         'targetURI' => 'TargetURI',
+        'userData' => 'UserData',
         'watermarkType' => 'WatermarkType',
     ];
 
@@ -102,6 +108,10 @@ class CreateDecodeBlindWatermarkTaskShrinkRequest extends Model
 
         if (null !== $this->targetURI) {
             $res['TargetURI'] = $this->targetURI;
+        }
+
+        if (null !== $this->userData) {
+            $res['UserData'] = $this->userData;
         }
 
         if (null !== $this->watermarkType) {
@@ -149,6 +159,10 @@ class CreateDecodeBlindWatermarkTaskShrinkRequest extends Model
 
         if (isset($map['TargetURI'])) {
             $model->targetURI = $map['TargetURI'];
+        }
+
+        if (isset($map['UserData'])) {
+            $model->userData = $map['UserData'];
         }
 
         if (isset($map['WatermarkType'])) {
