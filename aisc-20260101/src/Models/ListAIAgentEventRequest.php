@@ -102,6 +102,11 @@ class ListAIAgentEventRequest extends Model
      * @var string
      */
     public $vendor;
+
+    /**
+     * @var string
+     */
+    public $workspaceId;
     protected $_name = [
         'appId' => 'AppId',
         'appName' => 'AppName',
@@ -122,6 +127,7 @@ class ListAIAgentEventRequest extends Model
         'status' => 'Status',
         'statusList' => 'StatusList',
         'vendor' => 'Vendor',
+        'workspaceId' => 'WorkspaceId',
     ];
 
     public function validate()
@@ -218,6 +224,10 @@ class ListAIAgentEventRequest extends Model
             $res['Vendor'] = $this->vendor;
         }
 
+        if (null !== $this->workspaceId) {
+            $res['WorkspaceId'] = $this->workspaceId;
+        }
+
         return $res;
     }
 
@@ -310,6 +320,10 @@ class ListAIAgentEventRequest extends Model
 
         if (isset($map['Vendor'])) {
             $model->vendor = $map['Vendor'];
+        }
+
+        if (isset($map['WorkspaceId'])) {
+            $model->workspaceId = $map['WorkspaceId'];
         }
 
         return $model;

@@ -35,6 +35,7 @@ use AlibabaCloud\SDK\AISC\V20260101\Models\StopScannerTaskRequest;
 use AlibabaCloud\SDK\AISC\V20260101\Models\StopScannerTaskResponse;
 use AlibabaCloud\SDK\AISC\V20260101\Models\TestConnectivityRequest;
 use AlibabaCloud\SDK\AISC\V20260101\Models\TestConnectivityResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -46,6 +47,7 @@ class AISC extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'AISC';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
@@ -77,6 +79,27 @@ class AISC extends OpenApiClient
         ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('aisc', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/aisc-20260101')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/aisc-20260101') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -897,6 +920,10 @@ class AISC extends OpenApiClient
 
         if (null !== $request->vendor) {
             @$query['Vendor'] = $request->vendor;
+        }
+
+        if (null !== $request->workspaceId) {
+            @$query['WorkspaceId'] = $request->workspaceId;
         }
 
         $req = new OpenApiRequest([
