@@ -14,11 +14,17 @@ class CreateDashboardSourceUploadRequest extends Model
     public $endpoint;
 
     /**
+     * @var string
+     */
+    public $purpose;
+
+    /**
      * @var int
      */
     public $sizeBytes;
     protected $_name = [
         'endpoint' => 'Endpoint',
+        'purpose' => 'Purpose',
         'sizeBytes' => 'SizeBytes',
     ];
 
@@ -32,6 +38,10 @@ class CreateDashboardSourceUploadRequest extends Model
         $res = [];
         if (null !== $this->endpoint) {
             $res['Endpoint'] = $this->endpoint;
+        }
+
+        if (null !== $this->purpose) {
+            $res['Purpose'] = $this->purpose;
         }
 
         if (null !== $this->sizeBytes) {
@@ -51,6 +61,10 @@ class CreateDashboardSourceUploadRequest extends Model
         $model = new self();
         if (isset($map['Endpoint'])) {
             $model->endpoint = $map['Endpoint'];
+        }
+
+        if (isset($map['Purpose'])) {
+            $model->purpose = $map['Purpose'];
         }
 
         if (isset($map['SizeBytes'])) {

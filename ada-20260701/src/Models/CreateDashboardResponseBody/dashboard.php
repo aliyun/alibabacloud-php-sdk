@@ -56,6 +56,11 @@ class dashboard extends Model
     /**
      * @var string
      */
+    public $thumbnailUrl;
+
+    /**
+     * @var string
+     */
     public $title;
     protected $_name = [
         'dashboardId' => 'DashboardId',
@@ -67,6 +72,7 @@ class dashboard extends Model
         'permission' => 'Permission',
         'publishedVersion' => 'PublishedVersion',
         'revision' => 'Revision',
+        'thumbnailUrl' => 'ThumbnailUrl',
         'title' => 'Title',
     ];
 
@@ -112,6 +118,10 @@ class dashboard extends Model
 
         if (null !== $this->revision) {
             $res['Revision'] = $this->revision;
+        }
+
+        if (null !== $this->thumbnailUrl) {
+            $res['ThumbnailUrl'] = $this->thumbnailUrl;
         }
 
         if (null !== $this->title) {
@@ -163,6 +173,10 @@ class dashboard extends Model
 
         if (isset($map['Revision'])) {
             $model->revision = $map['Revision'];
+        }
+
+        if (isset($map['ThumbnailUrl'])) {
+            $model->thumbnailUrl = $map['ThumbnailUrl'];
         }
 
         if (isset($map['Title'])) {

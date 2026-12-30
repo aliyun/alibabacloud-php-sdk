@@ -56,6 +56,16 @@ class UpdateDashboardRequest extends Model
     /**
      * @var string
      */
+    public $thumbnailUploadId;
+
+    /**
+     * @var string
+     */
+    public $thumbnailVersion;
+
+    /**
+     * @var string
+     */
     public $title;
     protected $_name = [
         'commitMessage' => 'CommitMessage',
@@ -67,6 +77,8 @@ class UpdateDashboardRequest extends Model
         'patch' => 'Patch',
         'source' => 'Source',
         'sourceUploadId' => 'SourceUploadId',
+        'thumbnailUploadId' => 'ThumbnailUploadId',
+        'thumbnailVersion' => 'ThumbnailVersion',
         'title' => 'Title',
     ];
 
@@ -112,6 +124,14 @@ class UpdateDashboardRequest extends Model
 
         if (null !== $this->sourceUploadId) {
             $res['SourceUploadId'] = $this->sourceUploadId;
+        }
+
+        if (null !== $this->thumbnailUploadId) {
+            $res['ThumbnailUploadId'] = $this->thumbnailUploadId;
+        }
+
+        if (null !== $this->thumbnailVersion) {
+            $res['ThumbnailVersion'] = $this->thumbnailVersion;
         }
 
         if (null !== $this->title) {
@@ -163,6 +183,14 @@ class UpdateDashboardRequest extends Model
 
         if (isset($map['SourceUploadId'])) {
             $model->sourceUploadId = $map['SourceUploadId'];
+        }
+
+        if (isset($map['ThumbnailUploadId'])) {
+            $model->thumbnailUploadId = $map['ThumbnailUploadId'];
+        }
+
+        if (isset($map['ThumbnailVersion'])) {
+            $model->thumbnailVersion = $map['ThumbnailVersion'];
         }
 
         if (isset($map['Title'])) {
