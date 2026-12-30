@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\EPG\V20260715\Models;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\EPG\V20260715\Models\UpdateEgressProxyRuleGroupAttributeRequest\forwardPolicy;
 
 class UpdateEgressProxyRuleGroupAttributeRequest extends Model
 {
@@ -37,6 +38,11 @@ class UpdateEgressProxyRuleGroupAttributeRequest extends Model
      * @var string
      */
     public $egressProxyRuleGroupName;
+
+    /**
+     * @var forwardPolicy
+     */
+    public $forwardPolicy;
     protected $_name = [
         'clientToken' => 'ClientToken',
         'description' => 'Description',
@@ -44,10 +50,14 @@ class UpdateEgressProxyRuleGroupAttributeRequest extends Model
         'egressProxyIpPoolId' => 'EgressProxyIpPoolId',
         'egressProxyRuleGroupId' => 'EgressProxyRuleGroupId',
         'egressProxyRuleGroupName' => 'EgressProxyRuleGroupName',
+        'forwardPolicy' => 'ForwardPolicy',
     ];
 
     public function validate()
     {
+        if (null !== $this->forwardPolicy) {
+            $this->forwardPolicy->validate();
+        }
         parent::validate();
     }
 
@@ -76,6 +86,10 @@ class UpdateEgressProxyRuleGroupAttributeRequest extends Model
 
         if (null !== $this->egressProxyRuleGroupName) {
             $res['EgressProxyRuleGroupName'] = $this->egressProxyRuleGroupName;
+        }
+
+        if (null !== $this->forwardPolicy) {
+            $res['ForwardPolicy'] = null !== $this->forwardPolicy ? $this->forwardPolicy->toArray($noStream) : $this->forwardPolicy;
         }
 
         return $res;
@@ -111,6 +125,10 @@ class UpdateEgressProxyRuleGroupAttributeRequest extends Model
 
         if (isset($map['EgressProxyRuleGroupName'])) {
             $model->egressProxyRuleGroupName = $map['EgressProxyRuleGroupName'];
+        }
+
+        if (isset($map['ForwardPolicy'])) {
+            $model->forwardPolicy = forwardPolicy::fromMap($map['ForwardPolicy']);
         }
 
         return $model;

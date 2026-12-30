@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\EPG\V20260715\Models\ListEgressProxyRuleGroupsResponseBody;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\EPG\V20260715\Models\ListEgressProxyRuleGroupsResponseBody\egressProxyRuleGroups\forwardPolicy;
 use AlibabaCloud\SDK\EPG\V20260715\Models\ListEgressProxyRuleGroupsResponseBody\egressProxyRuleGroups\tags;
 
 class egressProxyRuleGroups extends Model
@@ -35,6 +36,11 @@ class egressProxyRuleGroups extends Model
     public $egressProxyRuleGroupName;
 
     /**
+     * @var forwardPolicy
+     */
+    public $forwardPolicy;
+
+    /**
      * @var string
      */
     public $resourceGroupId;
@@ -54,6 +60,7 @@ class egressProxyRuleGroups extends Model
         'egressProxyIpPoolId' => 'EgressProxyIpPoolId',
         'egressProxyRuleGroupId' => 'EgressProxyRuleGroupId',
         'egressProxyRuleGroupName' => 'EgressProxyRuleGroupName',
+        'forwardPolicy' => 'ForwardPolicy',
         'resourceGroupId' => 'ResourceGroupId',
         'status' => 'Status',
         'tags' => 'Tags',
@@ -61,6 +68,9 @@ class egressProxyRuleGroups extends Model
 
     public function validate()
     {
+        if (null !== $this->forwardPolicy) {
+            $this->forwardPolicy->validate();
+        }
         if (\is_array($this->tags)) {
             Model::validateArray($this->tags);
         }
@@ -88,6 +98,10 @@ class egressProxyRuleGroups extends Model
 
         if (null !== $this->egressProxyRuleGroupName) {
             $res['EgressProxyRuleGroupName'] = $this->egressProxyRuleGroupName;
+        }
+
+        if (null !== $this->forwardPolicy) {
+            $res['ForwardPolicy'] = null !== $this->forwardPolicy ? $this->forwardPolicy->toArray($noStream) : $this->forwardPolicy;
         }
 
         if (null !== $this->resourceGroupId) {
@@ -138,6 +152,10 @@ class egressProxyRuleGroups extends Model
 
         if (isset($map['EgressProxyRuleGroupName'])) {
             $model->egressProxyRuleGroupName = $map['EgressProxyRuleGroupName'];
+        }
+
+        if (isset($map['ForwardPolicy'])) {
+            $model->forwardPolicy = forwardPolicy::fromMap($map['ForwardPolicy']);
         }
 
         if (isset($map['ResourceGroupId'])) {
