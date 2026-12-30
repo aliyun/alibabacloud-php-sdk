@@ -431,6 +431,7 @@ use AlibabaCloud\SDK\Csas\V20230120\Models\UpdateNacUserCertStatusRequest;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdateNacUserCertStatusResponse;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdatePrivateAccessApplicationL7SwitchRequest;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdatePrivateAccessApplicationL7SwitchResponse;
+use AlibabaCloud\SDK\Csas\V20230120\Models\UpdatePrivateAccessApplicationL7SwitchShrinkRequest;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdatePrivateAccessApplicationRequest;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdatePrivateAccessApplicationResponse;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdatePrivateAccessApplicationShrinkRequest;
@@ -470,6 +471,7 @@ use AlibabaCloud\SDK\Csas\V20230120\Models\UpdateVulScanGlobalConfigResponse;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdateVulScanGlobalConfigShrinkRequest;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdateVulScanScheduledStrategyRequest;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdateVulScanScheduledStrategyResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -481,6 +483,7 @@ class Csas extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'csas';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
@@ -491,6 +494,27 @@ class Csas extends OpenApiClient
         ];
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('csas', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/csas-20230120')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/csas-20230120') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -10183,7 +10207,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the Layer 7 switches for internal access applications.
+     * Queries the Layer 7 switches for internal access applications in batches.
      *
      * @param request - ListPrivateAccessApplicationL7SwitchesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10218,7 +10242,7 @@ class Csas extends OpenApiClient
     }
 
     /**
-     * Queries the Layer 7 switches for internal access applications.
+     * Queries the Layer 7 switches for internal access applications in batches.
      *
      * @param request - ListPrivateAccessApplicationL7SwitchesRequest
      *
@@ -14324,19 +14348,25 @@ class Csas extends OpenApiClient
     /**
      * Updates the Layer 7 switch for an internal access application.
      *
-     * @param request - UpdatePrivateAccessApplicationL7SwitchRequest
+     * @param tmpReq - UpdatePrivateAccessApplicationL7SwitchRequest
      * @param runtime - runtime options for this request RuntimeOptions
      *
      * @returns UpdatePrivateAccessApplicationL7SwitchResponse
      *
-     * @param UpdatePrivateAccessApplicationL7SwitchRequest $request
+     * @param UpdatePrivateAccessApplicationL7SwitchRequest $tmpReq
      * @param RuntimeOptions                                $runtime
      *
      * @return UpdatePrivateAccessApplicationL7SwitchResponse
      */
-    public function updatePrivateAccessApplicationL7SwitchWithOptions($request, $runtime)
+    public function updatePrivateAccessApplicationL7SwitchWithOptions($tmpReq, $runtime)
     {
-        $request->validate();
+        $tmpReq->validate();
+        $request = new UpdatePrivateAccessApplicationL7SwitchShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->urlAccessPathsV2) {
+            $request->urlAccessPathsV2Shrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->urlAccessPathsV2, 'UrlAccessPathsV2', 'json');
+        }
+
         $body = [];
         if (null !== $request->applicationId) {
             @$body['ApplicationId'] = $request->applicationId;
@@ -14367,8 +14397,16 @@ class Csas extends OpenApiClient
             @$body['TimeoutSec'] = $request->timeoutSec;
         }
 
+        if (null !== $request->urlAccessMode) {
+            @$body['UrlAccessMode'] = $request->urlAccessMode;
+        }
+
         if (null !== $request->urlAccessPaths) {
             @$bodyFlat['UrlAccessPaths'] = $request->urlAccessPaths;
+        }
+
+        if (null !== $request->urlAccessPathsV2Shrink) {
+            @$body['UrlAccessPathsV2'] = $request->urlAccessPathsV2Shrink;
         }
 
         if (null !== $request->userMarkStatus) {

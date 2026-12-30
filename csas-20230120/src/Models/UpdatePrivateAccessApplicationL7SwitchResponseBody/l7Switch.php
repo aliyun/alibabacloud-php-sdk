@@ -46,6 +46,16 @@ class l7Switch extends Model
     public $timeoutSec;
 
     /**
+     * @var string
+     */
+    public $urlAccessMode;
+
+    /**
+     * @var int
+     */
+    public $urlAccessPathLimit;
+
+    /**
      * @var urlAccessPaths[]
      */
     public $urlAccessPaths;
@@ -67,6 +77,8 @@ class l7Switch extends Model
         'srcIpMarkStatus' => 'SrcIpMarkStatus',
         'status' => 'Status',
         'timeoutSec' => 'TimeoutSec',
+        'urlAccessMode' => 'UrlAccessMode',
+        'urlAccessPathLimit' => 'UrlAccessPathLimit',
         'urlAccessPaths' => 'UrlAccessPaths',
         'userMarkStatus' => 'UserMarkStatus',
         'zeroTrustStatus' => 'ZeroTrustStatus',
@@ -119,6 +131,14 @@ class l7Switch extends Model
 
         if (null !== $this->timeoutSec) {
             $res['TimeoutSec'] = $this->timeoutSec;
+        }
+
+        if (null !== $this->urlAccessMode) {
+            $res['UrlAccessMode'] = $this->urlAccessMode;
+        }
+
+        if (null !== $this->urlAccessPathLimit) {
+            $res['UrlAccessPathLimit'] = $this->urlAccessPathLimit;
         }
 
         if (null !== $this->urlAccessPaths) {
@@ -184,6 +204,14 @@ class l7Switch extends Model
 
         if (isset($map['TimeoutSec'])) {
             $model->timeoutSec = $map['TimeoutSec'];
+        }
+
+        if (isset($map['UrlAccessMode'])) {
+            $model->urlAccessMode = $map['UrlAccessMode'];
+        }
+
+        if (isset($map['UrlAccessPathLimit'])) {
+            $model->urlAccessPathLimit = $map['UrlAccessPathLimit'];
         }
 
         if (isset($map['UrlAccessPaths'])) {

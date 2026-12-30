@@ -7,6 +7,7 @@ namespace AlibabaCloud\SDK\Csas\V20230120\Models;
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdatePrivateAccessApplicationL7SwitchRequest\portRanges;
 use AlibabaCloud\SDK\Csas\V20230120\Models\UpdatePrivateAccessApplicationL7SwitchRequest\urlAccessPaths;
+use AlibabaCloud\SDK\Csas\V20230120\Models\UpdatePrivateAccessApplicationL7SwitchRequest\urlAccessPathsV2;
 
 class UpdatePrivateAccessApplicationL7SwitchRequest extends Model
 {
@@ -46,9 +47,19 @@ class UpdatePrivateAccessApplicationL7SwitchRequest extends Model
     public $timeoutSec;
 
     /**
+     * @var string
+     */
+    public $urlAccessMode;
+
+    /**
      * @var urlAccessPaths[]
      */
     public $urlAccessPaths;
+
+    /**
+     * @var urlAccessPathsV2[]
+     */
+    public $urlAccessPathsV2;
 
     /**
      * @var string
@@ -67,7 +78,9 @@ class UpdatePrivateAccessApplicationL7SwitchRequest extends Model
         'srcIpMarkStatus' => 'SrcIpMarkStatus',
         'status' => 'Status',
         'timeoutSec' => 'TimeoutSec',
+        'urlAccessMode' => 'UrlAccessMode',
         'urlAccessPaths' => 'UrlAccessPaths',
+        'urlAccessPathsV2' => 'UrlAccessPathsV2',
         'userMarkStatus' => 'UserMarkStatus',
         'zeroTrustStatus' => 'ZeroTrustStatus',
     ];
@@ -79,6 +92,9 @@ class UpdatePrivateAccessApplicationL7SwitchRequest extends Model
         }
         if (\is_array($this->urlAccessPaths)) {
             Model::validateArray($this->urlAccessPaths);
+        }
+        if (\is_array($this->urlAccessPathsV2)) {
+            Model::validateArray($this->urlAccessPathsV2);
         }
         parent::validate();
     }
@@ -121,12 +137,27 @@ class UpdatePrivateAccessApplicationL7SwitchRequest extends Model
             $res['TimeoutSec'] = $this->timeoutSec;
         }
 
+        if (null !== $this->urlAccessMode) {
+            $res['UrlAccessMode'] = $this->urlAccessMode;
+        }
+
         if (null !== $this->urlAccessPaths) {
             if (\is_array($this->urlAccessPaths)) {
                 $res['UrlAccessPaths'] = [];
                 $n1 = 0;
                 foreach ($this->urlAccessPaths as $item1) {
                     $res['UrlAccessPaths'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
+        if (null !== $this->urlAccessPathsV2) {
+            if (\is_array($this->urlAccessPathsV2)) {
+                $res['UrlAccessPathsV2'] = [];
+                $n1 = 0;
+                foreach ($this->urlAccessPathsV2 as $item1) {
+                    $res['UrlAccessPathsV2'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
                     ++$n1;
                 }
             }
@@ -186,12 +217,27 @@ class UpdatePrivateAccessApplicationL7SwitchRequest extends Model
             $model->timeoutSec = $map['TimeoutSec'];
         }
 
+        if (isset($map['UrlAccessMode'])) {
+            $model->urlAccessMode = $map['UrlAccessMode'];
+        }
+
         if (isset($map['UrlAccessPaths'])) {
             if (!empty($map['UrlAccessPaths'])) {
                 $model->urlAccessPaths = [];
                 $n1 = 0;
                 foreach ($map['UrlAccessPaths'] as $item1) {
                     $model->urlAccessPaths[$n1] = urlAccessPaths::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
+        if (isset($map['UrlAccessPathsV2'])) {
+            if (!empty($map['UrlAccessPathsV2'])) {
+                $model->urlAccessPathsV2 = [];
+                $n1 = 0;
+                foreach ($map['UrlAccessPathsV2'] as $item1) {
+                    $model->urlAccessPathsV2[$n1] = urlAccessPathsV2::fromMap($item1);
                     ++$n1;
                 }
             }
