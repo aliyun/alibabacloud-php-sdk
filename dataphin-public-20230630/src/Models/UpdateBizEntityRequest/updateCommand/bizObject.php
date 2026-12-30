@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class bizObject extends Model
 {
     /**
+     * @var bool
+     */
+    public $clearParent;
+
+    /**
      * @var string
      */
     public $description;
@@ -38,6 +43,7 @@ class bizObject extends Model
      */
     public $refBizEntityIdList;
     protected $_name = [
+        'clearParent' => 'ClearParent',
         'description' => 'Description',
         'displayName' => 'DisplayName',
         'name' => 'Name',
@@ -57,6 +63,10 @@ class bizObject extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->clearParent) {
+            $res['ClearParent'] = $this->clearParent;
+        }
+
         if (null !== $this->description) {
             $res['Description'] = $this->description;
         }
@@ -99,6 +109,10 @@ class bizObject extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ClearParent'])) {
+            $model->clearParent = $map['ClearParent'];
+        }
+
         if (isset($map['Description'])) {
             $model->description = $map['Description'];
         }

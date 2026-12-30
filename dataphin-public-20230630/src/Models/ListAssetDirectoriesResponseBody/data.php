@@ -25,6 +25,11 @@ class data extends Model
     public $topicName;
 
     /**
+     * @var string
+     */
+    public $topicStatus;
+
+    /**
      * @var int
      */
     public $totalCount;
@@ -32,6 +37,7 @@ class data extends Model
         'directoryList' => 'DirectoryList',
         'topicId' => 'TopicId',
         'topicName' => 'TopicName',
+        'topicStatus' => 'TopicStatus',
         'totalCount' => 'TotalCount',
     ];
 
@@ -63,6 +69,10 @@ class data extends Model
 
         if (null !== $this->topicName) {
             $res['TopicName'] = $this->topicName;
+        }
+
+        if (null !== $this->topicStatus) {
+            $res['TopicStatus'] = $this->topicStatus;
         }
 
         if (null !== $this->totalCount) {
@@ -97,6 +107,10 @@ class data extends Model
 
         if (isset($map['TopicName'])) {
             $model->topicName = $map['TopicName'];
+        }
+
+        if (isset($map['TopicStatus'])) {
+            $model->topicStatus = $map['TopicStatus'];
         }
 
         if (isset($map['TotalCount'])) {

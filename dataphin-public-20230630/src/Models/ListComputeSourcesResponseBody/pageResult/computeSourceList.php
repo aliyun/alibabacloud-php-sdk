@@ -5,6 +5,7 @@
 namespace AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListComputeSourcesResponseBody\pageResult;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListComputeSourcesResponseBody\pageResult\computeSourceList\configList;
 
 class computeSourceList extends Model
 {
@@ -22,6 +23,11 @@ class computeSourceList extends Model
      * @var string
      */
     public $bindProjectName;
+
+    /**
+     * @var configList[]
+     */
+    public $configList;
 
     /**
      * @var string
@@ -81,6 +87,7 @@ class computeSourceList extends Model
         'bindProject' => 'BindProject',
         'bindProjectId' => 'BindProjectId',
         'bindProjectName' => 'BindProjectName',
+        'configList' => 'ConfigList',
         'creator' => 'Creator',
         'creatorName' => 'CreatorName',
         'description' => 'Description',
@@ -96,6 +103,9 @@ class computeSourceList extends Model
 
     public function validate()
     {
+        if (\is_array($this->configList)) {
+            Model::validateArray($this->configList);
+        }
         parent::validate();
     }
 
@@ -112,6 +122,17 @@ class computeSourceList extends Model
 
         if (null !== $this->bindProjectName) {
             $res['BindProjectName'] = $this->bindProjectName;
+        }
+
+        if (null !== $this->configList) {
+            if (\is_array($this->configList)) {
+                $res['ConfigList'] = [];
+                $n1 = 0;
+                foreach ($this->configList as $item1) {
+                    $res['ConfigList'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
         }
 
         if (null !== $this->creator) {
@@ -179,6 +200,17 @@ class computeSourceList extends Model
 
         if (isset($map['BindProjectName'])) {
             $model->bindProjectName = $map['BindProjectName'];
+        }
+
+        if (isset($map['ConfigList'])) {
+            if (!empty($map['ConfigList'])) {
+                $model->configList = [];
+                $n1 = 0;
+                foreach ($map['ConfigList'] as $item1) {
+                    $model->configList[$n1] = configList::fromMap($item1);
+                    ++$n1;
+                }
+            }
         }
 
         if (isset($map['Creator'])) {

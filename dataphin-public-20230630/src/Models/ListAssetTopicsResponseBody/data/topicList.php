@@ -29,6 +29,11 @@ class topicList extends Model
     /**
      * @var string
      */
+    public $status;
+
+    /**
+     * @var string
+     */
     public $topicDescription;
 
     /**
@@ -59,6 +64,7 @@ class topicList extends Model
         'assetType' => 'AssetType',
         'modifyTime' => 'ModifyTime',
         'owners' => 'Owners',
+        'status' => 'Status',
         'topicDescription' => 'TopicDescription',
         'topicId' => 'TopicId',
         'topicName' => 'TopicName',
@@ -101,6 +107,10 @@ class topicList extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (null !== $this->status) {
+            $res['Status'] = $this->status;
         }
 
         if (null !== $this->topicDescription) {
@@ -169,6 +179,10 @@ class topicList extends Model
                     ++$n1;
                 }
             }
+        }
+
+        if (isset($map['Status'])) {
+            $model->status = $map['Status'];
         }
 
         if (isset($map['TopicDescription'])) {

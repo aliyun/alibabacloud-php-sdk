@@ -48,6 +48,11 @@ class submitCommand extends Model
     public $cronExpression;
 
     /**
+     * @var bool
+     */
+    public $customCronExpression;
+
+    /**
      * @var customScheduleConfig
      */
     public $customScheduleConfig;
@@ -178,6 +183,7 @@ class submitCommand extends Model
         'conditionScheduleConfig' => 'ConditionScheduleConfig',
         'cpuResource' => 'CpuResource',
         'cronExpression' => 'CronExpression',
+        'customCronExpression' => 'CustomCronExpression',
         'customScheduleConfig' => 'CustomScheduleConfig',
         'engine' => 'Engine',
         'executeRerunConfig' => 'ExecuteRerunConfig',
@@ -274,6 +280,10 @@ class submitCommand extends Model
 
         if (null !== $this->cronExpression) {
             $res['CronExpression'] = $this->cronExpression;
+        }
+
+        if (null !== $this->customCronExpression) {
+            $res['CustomCronExpression'] = $this->customCronExpression;
         }
 
         if (null !== $this->customScheduleConfig) {
@@ -456,6 +466,10 @@ class submitCommand extends Model
 
         if (isset($map['CronExpression'])) {
             $model->cronExpression = $map['CronExpression'];
+        }
+
+        if (isset($map['CustomCronExpression'])) {
+            $model->customCronExpression = $map['CustomCronExpression'];
         }
 
         if (isset($map['CustomScheduleConfig'])) {

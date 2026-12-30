@@ -19,6 +19,11 @@ class updateCommand extends Model
     public $bizUnitId;
 
     /**
+     * @var bool
+     */
+    public $clearParent;
+
+    /**
      * @var int
      */
     public $dataDomainId;
@@ -45,6 +50,7 @@ class updateCommand extends Model
     protected $_name = [
         'abbreviation' => 'Abbreviation',
         'bizUnitId' => 'BizUnitId',
+        'clearParent' => 'ClearParent',
         'dataDomainId' => 'DataDomainId',
         'description' => 'Description',
         'displayName' => 'DisplayName',
@@ -66,6 +72,10 @@ class updateCommand extends Model
 
         if (null !== $this->bizUnitId) {
             $res['BizUnitId'] = $this->bizUnitId;
+        }
+
+        if (null !== $this->clearParent) {
+            $res['ClearParent'] = $this->clearParent;
         }
 
         if (null !== $this->dataDomainId) {
@@ -105,6 +115,10 @@ class updateCommand extends Model
 
         if (isset($map['BizUnitId'])) {
             $model->bizUnitId = $map['BizUnitId'];
+        }
+
+        if (isset($map['ClearParent'])) {
+            $model->clearParent = $map['ClearParent'];
         }
 
         if (isset($map['DataDomainId'])) {

@@ -31,6 +31,11 @@ class applyCommand extends Model
     public $reason;
 
     /**
+     * @var string
+     */
+    public $resourceEnv;
+
+    /**
      * @var resourceList[]
      */
     public $resourceList;
@@ -44,6 +49,7 @@ class applyCommand extends Model
         'granularity' => 'Granularity',
         'operateList' => 'OperateList',
         'reason' => 'Reason',
+        'resourceEnv' => 'ResourceEnv',
         'resourceList' => 'ResourceList',
         'resourceType' => 'ResourceType',
     ];
@@ -93,6 +99,10 @@ class applyCommand extends Model
 
         if (null !== $this->reason) {
             $res['Reason'] = $this->reason;
+        }
+
+        if (null !== $this->resourceEnv) {
+            $res['ResourceEnv'] = $this->resourceEnv;
         }
 
         if (null !== $this->resourceList) {
@@ -149,6 +159,10 @@ class applyCommand extends Model
 
         if (isset($map['Reason'])) {
             $model->reason = $map['Reason'];
+        }
+
+        if (isset($map['ResourceEnv'])) {
+            $model->resourceEnv = $map['ResourceEnv'];
         }
 
         if (isset($map['ResourceList'])) {

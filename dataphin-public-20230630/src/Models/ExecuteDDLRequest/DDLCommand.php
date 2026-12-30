@@ -23,10 +23,22 @@ class DDLCommand extends Model
      * @var bool
      */
     public $dropTable;
+
+    /**
+     * @var string
+     */
+    public $engine;
+
+    /**
+     * @var string
+     */
+    public $tableFormat;
     protected $_name = [
         'datasourceId' => 'DatasourceId',
         'ddl' => 'Ddl',
         'dropTable' => 'DropTable',
+        'engine' => 'Engine',
+        'tableFormat' => 'TableFormat',
     ];
 
     public function validate()
@@ -52,6 +64,14 @@ class DDLCommand extends Model
             $res['DropTable'] = $this->dropTable;
         }
 
+        if (null !== $this->engine) {
+            $res['Engine'] = $this->engine;
+        }
+
+        if (null !== $this->tableFormat) {
+            $res['TableFormat'] = $this->tableFormat;
+        }
+
         return $res;
     }
 
@@ -73,6 +93,14 @@ class DDLCommand extends Model
 
         if (isset($map['DropTable'])) {
             $model->dropTable = $map['DropTable'];
+        }
+
+        if (isset($map['Engine'])) {
+            $model->engine = $map['Engine'];
+        }
+
+        if (isset($map['TableFormat'])) {
+            $model->tableFormat = $map['TableFormat'];
         }
 
         return $model;

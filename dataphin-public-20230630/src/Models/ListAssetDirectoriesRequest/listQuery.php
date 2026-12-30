@@ -34,6 +34,11 @@ class listQuery extends Model
     public $parentDirectoryId;
 
     /**
+     * @var string
+     */
+    public $searchScope;
+
+    /**
      * @var int
      */
     public $topicId;
@@ -43,6 +48,7 @@ class listQuery extends Model
         'page' => 'Page',
         'pageSize' => 'PageSize',
         'parentDirectoryId' => 'ParentDirectoryId',
+        'searchScope' => 'SearchScope',
         'topicId' => 'TopicId',
     ];
 
@@ -72,6 +78,10 @@ class listQuery extends Model
 
         if (null !== $this->parentDirectoryId) {
             $res['ParentDirectoryId'] = $this->parentDirectoryId;
+        }
+
+        if (null !== $this->searchScope) {
+            $res['SearchScope'] = $this->searchScope;
         }
 
         if (null !== $this->topicId) {
@@ -107,6 +117,10 @@ class listQuery extends Model
 
         if (isset($map['ParentDirectoryId'])) {
             $model->parentDirectoryId = $map['ParentDirectoryId'];
+        }
+
+        if (isset($map['SearchScope'])) {
+            $model->searchScope = $map['SearchScope'];
         }
 
         if (isset($map['TopicId'])) {

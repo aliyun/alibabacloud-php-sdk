@@ -57,6 +57,11 @@ class updateCommand extends Model
     public $cronExpression;
 
     /**
+     * @var bool
+     */
+    public $customCronExpression;
+
+    /**
      * @var customScheduleConfig
      */
     public $customScheduleConfig;
@@ -239,6 +244,7 @@ class updateCommand extends Model
         'contextParamList' => 'ContextParamList',
         'cpuResource' => 'CpuResource',
         'cronExpression' => 'CronExpression',
+        'customCronExpression' => 'CustomCronExpression',
         'customScheduleConfig' => 'CustomScheduleConfig',
         'dataSourceCatalog' => 'DataSourceCatalog',
         'dataSourceId' => 'DataSourceId',
@@ -370,6 +376,10 @@ class updateCommand extends Model
 
         if (null !== $this->cronExpression) {
             $res['CronExpression'] = $this->cronExpression;
+        }
+
+        if (null !== $this->customCronExpression) {
+            $res['CustomCronExpression'] = $this->customCronExpression;
         }
 
         if (null !== $this->customScheduleConfig) {
@@ -623,6 +633,10 @@ class updateCommand extends Model
 
         if (isset($map['CronExpression'])) {
             $model->cronExpression = $map['CronExpression'];
+        }
+
+        if (isset($map['CustomCronExpression'])) {
+            $model->customCronExpression = $map['CustomCronExpression'];
         }
 
         if (isset($map['CustomScheduleConfig'])) {

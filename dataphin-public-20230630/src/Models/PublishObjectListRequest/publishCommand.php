@@ -11,6 +11,11 @@ class publishCommand extends Model
     /**
      * @var string
      */
+    public $applyReason;
+
+    /**
+     * @var string
+     */
     public $comment;
 
     /**
@@ -28,6 +33,7 @@ class publishCommand extends Model
      */
     public $submitIdList;
     protected $_name = [
+        'applyReason' => 'ApplyReason',
         'comment' => 'Comment',
         'openPublishApprove' => 'OpenPublishApprove',
         'projectId' => 'ProjectId',
@@ -45,6 +51,10 @@ class publishCommand extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->applyReason) {
+            $res['ApplyReason'] = $this->applyReason;
+        }
+
         if (null !== $this->comment) {
             $res['Comment'] = $this->comment;
         }
@@ -79,6 +89,10 @@ class publishCommand extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ApplyReason'])) {
+            $model->applyReason = $map['ApplyReason'];
+        }
+
         if (isset($map['Comment'])) {
             $model->comment = $map['Comment'];
         }

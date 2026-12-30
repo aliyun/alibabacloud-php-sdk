@@ -9,6 +9,11 @@ use AlibabaCloud\Dara\Model;
 class errorApiList extends Model
 {
     /**
+     * @var int
+     */
+    public $apiId;
+
+    /**
      * @var string
      */
     public $apiName;
@@ -23,6 +28,7 @@ class errorApiList extends Model
      */
     public $errorCount;
     protected $_name = [
+        'apiId' => 'ApiId',
         'apiName' => 'ApiName',
         'appId' => 'AppId',
         'errorCount' => 'ErrorCount',
@@ -36,6 +42,10 @@ class errorApiList extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->apiId) {
+            $res['ApiId'] = $this->apiId;
+        }
+
         if (null !== $this->apiName) {
             $res['ApiName'] = $this->apiName;
         }
@@ -59,6 +69,10 @@ class errorApiList extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ApiId'])) {
+            $model->apiId = $map['ApiId'];
+        }
+
         if (isset($map['ApiName'])) {
             $model->apiName = $map['ApiName'];
         }

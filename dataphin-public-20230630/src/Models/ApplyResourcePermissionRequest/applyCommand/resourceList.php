@@ -5,9 +5,15 @@
 namespace AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ApplyResourcePermissionRequest\applyCommand;
 
 use AlibabaCloud\Dara\Model;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ApplyResourcePermissionRequest\applyCommand\resourceList\children;
 
 class resourceList extends Model
 {
+    /**
+     * @var children[]
+     */
+    public $children;
+
     /**
      * @var string[]
      */
@@ -18,12 +24,16 @@ class resourceList extends Model
      */
     public $resourceId;
     protected $_name = [
+        'children' => 'Children',
         'columnList' => 'ColumnList',
         'resourceId' => 'ResourceId',
     ];
 
     public function validate()
     {
+        if (\is_array($this->children)) {
+            Model::validateArray($this->children);
+        }
         if (\is_array($this->columnList)) {
             Model::validateArray($this->columnList);
         }
@@ -33,6 +43,17 @@ class resourceList extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->children) {
+            if (\is_array($this->children)) {
+                $res['Children'] = [];
+                $n1 = 0;
+                foreach ($this->children as $item1) {
+                    $res['Children'][$n1] = null !== $item1 ? $item1->toArray($noStream) : $item1;
+                    ++$n1;
+                }
+            }
+        }
+
         if (null !== $this->columnList) {
             if (\is_array($this->columnList)) {
                 $res['ColumnList'] = [];
@@ -59,6 +80,17 @@ class resourceList extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['Children'])) {
+            if (!empty($map['Children'])) {
+                $model->children = [];
+                $n1 = 0;
+                foreach ($map['Children'] as $item1) {
+                    $model->children[$n1] = children::fromMap($item1);
+                    ++$n1;
+                }
+            }
+        }
+
         if (isset($map['ColumnList'])) {
             if (!empty($map['ColumnList'])) {
                 $model->columnList = [];

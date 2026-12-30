@@ -11,8 +11,14 @@ class resourceList extends Model
     /**
      * @var string
      */
+    public $resourceEnv;
+
+    /**
+     * @var string
+     */
     public $resourceId;
     protected $_name = [
+        'resourceEnv' => 'ResourceEnv',
         'resourceId' => 'ResourceId',
     ];
 
@@ -24,6 +30,10 @@ class resourceList extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->resourceEnv) {
+            $res['ResourceEnv'] = $this->resourceEnv;
+        }
+
         if (null !== $this->resourceId) {
             $res['ResourceId'] = $this->resourceId;
         }
@@ -39,6 +49,10 @@ class resourceList extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['ResourceEnv'])) {
+            $model->resourceEnv = $map['ResourceEnv'];
+        }
+
         if (isset($map['ResourceId'])) {
             $model->resourceId = $map['ResourceId'];
         }

@@ -12,6 +12,16 @@ class grantCommand extends Model
     /**
      * @var string
      */
+    public $accountType;
+
+    /**
+     * @var string
+     */
+    public $authScope;
+
+    /**
+     * @var string
+     */
     public $effectiveEnd;
 
     /**
@@ -23,6 +33,11 @@ class grantCommand extends Model
      * @var string
      */
     public $reason;
+
+    /**
+     * @var string
+     */
+    public $resourceEnv;
 
     /**
      * @var resourceList[]
@@ -39,9 +54,12 @@ class grantCommand extends Model
      */
     public $userIdList;
     protected $_name = [
+        'accountType' => 'AccountType',
+        'authScope' => 'AuthScope',
         'effectiveEnd' => 'EffectiveEnd',
         'operateList' => 'OperateList',
         'reason' => 'Reason',
+        'resourceEnv' => 'ResourceEnv',
         'resourceList' => 'ResourceList',
         'resourceType' => 'ResourceType',
         'userIdList' => 'UserIdList',
@@ -64,6 +82,14 @@ class grantCommand extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->accountType) {
+            $res['AccountType'] = $this->accountType;
+        }
+
+        if (null !== $this->authScope) {
+            $res['AuthScope'] = $this->authScope;
+        }
+
         if (null !== $this->effectiveEnd) {
             $res['EffectiveEnd'] = $this->effectiveEnd;
         }
@@ -81,6 +107,10 @@ class grantCommand extends Model
 
         if (null !== $this->reason) {
             $res['Reason'] = $this->reason;
+        }
+
+        if (null !== $this->resourceEnv) {
+            $res['ResourceEnv'] = $this->resourceEnv;
         }
 
         if (null !== $this->resourceList) {
@@ -120,6 +150,14 @@ class grantCommand extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['AccountType'])) {
+            $model->accountType = $map['AccountType'];
+        }
+
+        if (isset($map['AuthScope'])) {
+            $model->authScope = $map['AuthScope'];
+        }
+
         if (isset($map['EffectiveEnd'])) {
             $model->effectiveEnd = $map['EffectiveEnd'];
         }
@@ -137,6 +175,10 @@ class grantCommand extends Model
 
         if (isset($map['Reason'])) {
             $model->reason = $map['Reason'];
+        }
+
+        if (isset($map['ResourceEnv'])) {
+            $model->resourceEnv = $map['ResourceEnv'];
         }
 
         if (isset($map['ResourceList'])) {

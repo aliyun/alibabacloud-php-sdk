@@ -27,11 +27,17 @@ class listQuery extends Model
      * @var int
      */
     public $pageSize;
+
+    /**
+     * @var string
+     */
+    public $status;
     protected $_name = [
         'assetType' => 'AssetType',
         'keyword' => 'Keyword',
         'page' => 'Page',
         'pageSize' => 'PageSize',
+        'status' => 'Status',
     ];
 
     public function validate()
@@ -56,6 +62,10 @@ class listQuery extends Model
 
         if (null !== $this->pageSize) {
             $res['PageSize'] = $this->pageSize;
+        }
+
+        if (null !== $this->status) {
+            $res['Status'] = $this->status;
         }
 
         return $res;
@@ -83,6 +93,10 @@ class listQuery extends Model
 
         if (isset($map['PageSize'])) {
             $model->pageSize = $map['PageSize'];
+        }
+
+        if (isset($map['Status'])) {
+            $model->status = $map['Status'];
         }
 
         return $model;
