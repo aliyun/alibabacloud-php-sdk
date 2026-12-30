@@ -14,6 +14,11 @@ class ModifyInstanceAutoRenewAttributeRequest extends Model
     public $autoRenew;
 
     /**
+     * @var bool
+     */
+    public $dryRun;
+
+    /**
      * @var int
      */
     public $duration;
@@ -59,6 +64,7 @@ class ModifyInstanceAutoRenewAttributeRequest extends Model
     public $resourceOwnerId;
     protected $_name = [
         'autoRenew' => 'AutoRenew',
+        'dryRun' => 'DryRun',
         'duration' => 'Duration',
         'instanceId' => 'InstanceId',
         'ownerAccount' => 'OwnerAccount',
@@ -80,6 +86,10 @@ class ModifyInstanceAutoRenewAttributeRequest extends Model
         $res = [];
         if (null !== $this->autoRenew) {
             $res['AutoRenew'] = $this->autoRenew;
+        }
+
+        if (null !== $this->dryRun) {
+            $res['DryRun'] = $this->dryRun;
         }
 
         if (null !== $this->duration) {
@@ -131,6 +141,10 @@ class ModifyInstanceAutoRenewAttributeRequest extends Model
         $model = new self();
         if (isset($map['AutoRenew'])) {
             $model->autoRenew = $map['AutoRenew'];
+        }
+
+        if (isset($map['DryRun'])) {
+            $model->dryRun = $map['DryRun'];
         }
 
         if (isset($map['Duration'])) {

@@ -6,6 +6,7 @@ namespace AlibabaCloud\SDK\Ecs\V20140526\Models;
 
 use AlibabaCloud\Dara\Model;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagesRequest\filter;
+use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagesRequest\instanceOptions;
 use AlibabaCloud\SDK\Ecs\V20140526\Models\DescribeImagesRequest\tag;
 
 class DescribeImagesRequest extends Model
@@ -54,6 +55,11 @@ class DescribeImagesRequest extends Model
      * @var int
      */
     public $imageOwnerId;
+
+    /**
+     * @var instanceOptions
+     */
+    public $instanceOptions;
 
     /**
      * @var string
@@ -159,6 +165,7 @@ class DescribeImagesRequest extends Model
         'imageName' => 'ImageName',
         'imageOwnerAlias' => 'ImageOwnerAlias',
         'imageOwnerId' => 'ImageOwnerId',
+        'instanceOptions' => 'InstanceOptions',
         'instanceType' => 'InstanceType',
         'isPublic' => 'IsPublic',
         'isSupportCloudinit' => 'IsSupportCloudinit',
@@ -184,6 +191,9 @@ class DescribeImagesRequest extends Model
     {
         if (\is_array($this->filter)) {
             Model::validateArray($this->filter);
+        }
+        if (null !== $this->instanceOptions) {
+            $this->instanceOptions->validate();
         }
         if (\is_array($this->tag)) {
             Model::validateArray($this->tag);
@@ -235,6 +245,10 @@ class DescribeImagesRequest extends Model
 
         if (null !== $this->imageOwnerId) {
             $res['ImageOwnerId'] = $this->imageOwnerId;
+        }
+
+        if (null !== $this->instanceOptions) {
+            $res['InstanceOptions'] = null !== $this->instanceOptions ? $this->instanceOptions->toArray($noStream) : $this->instanceOptions;
         }
 
         if (null !== $this->instanceType) {
@@ -372,6 +386,10 @@ class DescribeImagesRequest extends Model
 
         if (isset($map['ImageOwnerId'])) {
             $model->imageOwnerId = $map['ImageOwnerId'];
+        }
+
+        if (isset($map['InstanceOptions'])) {
+            $model->instanceOptions = instanceOptions::fromMap($map['InstanceOptions']);
         }
 
         if (isset($map['InstanceType'])) {
