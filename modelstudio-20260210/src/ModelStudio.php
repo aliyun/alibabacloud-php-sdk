@@ -75,6 +75,9 @@ use AlibabaCloud\SDK\ModelStudio\V20260210\Models\ListSubscriptionSharedPackages
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\ListSubscriptionSharedPackagesResponse;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\ListWorkspacesRequest;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\ListWorkspacesResponse;
+use AlibabaCloud\SDK\ModelStudio\V20260210\Models\QueryPayAsYouGoQuotaRuleRequest;
+use AlibabaCloud\SDK\ModelStudio\V20260210\Models\QueryPayAsYouGoQuotaRuleResponse;
+use AlibabaCloud\SDK\ModelStudio\V20260210\Models\QueryPayAsYouGoQuotaRuleShrinkRequest;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\RemoveOrganizationMemberRequest;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\RemoveOrganizationMemberResponse;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\ResetApiKeyRequest;
@@ -83,6 +86,9 @@ use AlibabaCloud\SDK\ModelStudio\V20260210\Models\RevokeTokenPlanInviteLinkReque
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\RevokeTokenPlanInviteLinkResponse;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\RotateTokenPlanKeyRequest;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\RotateTokenPlanKeyResponse;
+use AlibabaCloud\SDK\ModelStudio\V20260210\Models\SetPayAsYouGoQuotaRuleRequest;
+use AlibabaCloud\SDK\ModelStudio\V20260210\Models\SetPayAsYouGoQuotaRuleResponse;
+use AlibabaCloud\SDK\ModelStudio\V20260210\Models\SetPayAsYouGoQuotaRuleShrinkRequest;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\SetTokenPlanOrgInviteConfigRequest;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\SetTokenPlanOrgInviteConfigResponse;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\UpdateApiKeyRequest;
@@ -96,6 +102,7 @@ use AlibabaCloud\SDK\ModelStudio\V20260210\Models\UpdateOrganizationMemberReques
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\UpdateOrganizationMemberResponse;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\UpdateOrganizationRequest;
 use AlibabaCloud\SDK\ModelStudio\V20260210\Models\UpdateOrganizationResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -107,12 +114,34 @@ class ModelStudio extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'ModelStudio';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('modelstudio', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/modelstudio-20260210')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/modelstudio-20260210') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -2703,6 +2732,81 @@ class ModelStudio extends OpenApiClient
     }
 
     /**
+     * Queries budget details.
+     *
+     * @param tmpReq - QueryPayAsYouGoQuotaRuleRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns QueryPayAsYouGoQuotaRuleResponse
+     *
+     * @param QueryPayAsYouGoQuotaRuleRequest $tmpReq
+     * @param string[]                        $headers
+     * @param RuntimeOptions                  $runtime
+     *
+     * @return QueryPayAsYouGoQuotaRuleResponse
+     */
+    public function queryPayAsYouGoQuotaRuleWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new QueryPayAsYouGoQuotaRuleShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->accSubObjValues) {
+            $request->accSubObjValuesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->accSubObjValues, 'accSubObjValues', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->accSubObjType) {
+            @$query['accSubObjType'] = $request->accSubObjType;
+        }
+
+        if (null !== $request->accSubObjValuesShrink) {
+            @$query['accSubObjValues'] = $request->accSubObjValuesShrink;
+        }
+
+        if (null !== $request->billTime) {
+            @$query['billTime'] = $request->billTime;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'QueryPayAsYouGoQuotaRule',
+            'version' => '2026-02-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/modelstudio/budget/queryPayAsYouGoQuotaRule',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return QueryPayAsYouGoQuotaRuleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries budget details.
+     *
+     * @param request - QueryPayAsYouGoQuotaRuleRequest
+     *
+     * @returns QueryPayAsYouGoQuotaRuleResponse
+     *
+     * @param QueryPayAsYouGoQuotaRuleRequest $request
+     *
+     * @return QueryPayAsYouGoQuotaRuleResponse
+     */
+    public function queryPayAsYouGoQuotaRule($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->queryPayAsYouGoQuotaRuleWithOptions($request, $headers, $runtime);
+    }
+
+    /**
      * Removes organization members. Before removal, checks whether the member holds a seat. If the member holds a seat, the removal is rejected.
      *
      * @param request - RemoveOrganizationMemberRequest
@@ -2950,6 +3054,93 @@ class ModelStudio extends OpenApiClient
         $headers = [];
 
         return $this->rotateTokenPlanKeyWithOptions($request, $headers, $runtime);
+    }
+
+    /**
+     * Creates a budget.
+     *
+     * @param tmpReq - SetPayAsYouGoQuotaRuleRequest
+     * @param headers - map
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SetPayAsYouGoQuotaRuleResponse
+     *
+     * @param SetPayAsYouGoQuotaRuleRequest $tmpReq
+     * @param string[]                      $headers
+     * @param RuntimeOptions                $runtime
+     *
+     * @return SetPayAsYouGoQuotaRuleResponse
+     */
+    public function setPayAsYouGoQuotaRuleWithOptions($tmpReq, $headers, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new SetPayAsYouGoQuotaRuleShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->accSubObjValues) {
+            $request->accSubObjValuesShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->accSubObjValues, 'accSubObjValues', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->accSubObjType) {
+            @$query['accSubObjType'] = $request->accSubObjType;
+        }
+
+        if (null !== $request->accSubObjValuesShrink) {
+            @$query['accSubObjValues'] = $request->accSubObjValuesShrink;
+        }
+
+        if (null !== $request->alertStatus) {
+            @$query['alertStatus'] = $request->alertStatus;
+        }
+
+        if (null !== $request->alertThresholdAmount) {
+            @$query['alertThresholdAmount'] = $request->alertThresholdAmount;
+        }
+
+        if (null !== $request->status) {
+            @$query['status'] = $request->status;
+        }
+
+        if (null !== $request->thresholdAmount) {
+            @$query['thresholdAmount'] = $request->thresholdAmount;
+        }
+
+        $req = new OpenApiRequest([
+            'headers' => $headers,
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'SetPayAsYouGoQuotaRule',
+            'version' => '2026-02-10',
+            'protocol' => 'HTTPS',
+            'pathname' => '/modelstudio/budget/setPayAsYouGoQuotaRule',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'ROA',
+            'reqBodyType' => 'json',
+            'bodyType' => 'json',
+        ]);
+
+        return SetPayAsYouGoQuotaRuleResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a budget.
+     *
+     * @param request - SetPayAsYouGoQuotaRuleRequest
+     *
+     * @returns SetPayAsYouGoQuotaRuleResponse
+     *
+     * @param SetPayAsYouGoQuotaRuleRequest $request
+     *
+     * @return SetPayAsYouGoQuotaRuleResponse
+     */
+    public function setPayAsYouGoQuotaRule($request)
+    {
+        $runtime = new RuntimeOptions([]);
+        $headers = [];
+
+        return $this->setPayAsYouGoQuotaRuleWithOptions($request, $headers, $runtime);
     }
 
     /**
