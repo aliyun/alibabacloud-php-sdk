@@ -14,6 +14,11 @@ class channelScripts extends Model
     public $labelConfigs;
 
     /**
+     * @var bool
+     */
+    public $omniModel;
+
+    /**
      * @var string
      */
     public $scriptId;
@@ -29,6 +34,7 @@ class channelScripts extends Model
     public $variableConfigs;
     protected $_name = [
         'labelConfigs' => 'LabelConfigs',
+        'omniModel' => 'OmniModel',
         'scriptId' => 'ScriptId',
         'scriptName' => 'ScriptName',
         'variableConfigs' => 'VariableConfigs',
@@ -44,6 +50,10 @@ class channelScripts extends Model
         $res = [];
         if (null !== $this->labelConfigs) {
             $res['LabelConfigs'] = $this->labelConfigs;
+        }
+
+        if (null !== $this->omniModel) {
+            $res['OmniModel'] = $this->omniModel;
         }
 
         if (null !== $this->scriptId) {
@@ -71,6 +81,10 @@ class channelScripts extends Model
         $model = new self();
         if (isset($map['LabelConfigs'])) {
             $model->labelConfigs = $map['LabelConfigs'];
+        }
+
+        if (isset($map['OmniModel'])) {
+            $model->omniModel = $map['OmniModel'];
         }
 
         if (isset($map['ScriptId'])) {

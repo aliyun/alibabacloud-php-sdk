@@ -11,6 +11,11 @@ class BridgeTrialWebCallRequest extends Model
     /**
      * @var string
      */
+    public $callee;
+
+    /**
+     * @var string
+     */
     public $caller;
 
     /**
@@ -53,6 +58,7 @@ class BridgeTrialWebCallRequest extends Model
      */
     public $visitorToken;
     protected $_name = [
+        'callee' => 'Callee',
         'caller' => 'Caller',
         'deviceId' => 'DeviceId',
         'draftVersion' => 'DraftVersion',
@@ -72,6 +78,10 @@ class BridgeTrialWebCallRequest extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->callee) {
+            $res['Callee'] = $this->callee;
+        }
+
         if (null !== $this->caller) {
             $res['Caller'] = $this->caller;
         }
@@ -119,6 +129,10 @@ class BridgeTrialWebCallRequest extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['Callee'])) {
+            $model->callee = $map['Callee'];
+        }
+
         if (isset($map['Caller'])) {
             $model->caller = $map['Caller'];
         }
