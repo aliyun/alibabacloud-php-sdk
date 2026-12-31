@@ -90,6 +90,11 @@ class ipamPools extends Model
     public $ipv6Isp;
 
     /**
+     * @var string
+     */
+    public $ipv6NetworkBorderGroup;
+
+    /**
      * @var bool
      */
     public $isShared;
@@ -150,6 +155,7 @@ class ipamPools extends Model
         'ipamScopeId' => 'IpamScopeId',
         'ipamScopeType' => 'IpamScopeType',
         'ipv6Isp' => 'Ipv6Isp',
+        'ipv6NetworkBorderGroup' => 'Ipv6NetworkBorderGroup',
         'isShared' => 'IsShared',
         'ownerId' => 'OwnerId',
         'poolDepth' => 'PoolDepth',
@@ -244,6 +250,10 @@ class ipamPools extends Model
 
         if (null !== $this->ipv6Isp) {
             $res['Ipv6Isp'] = $this->ipv6Isp;
+        }
+
+        if (null !== $this->ipv6NetworkBorderGroup) {
+            $res['Ipv6NetworkBorderGroup'] = $this->ipv6NetworkBorderGroup;
         }
 
         if (null !== $this->isShared) {
@@ -369,6 +379,10 @@ class ipamPools extends Model
 
         if (isset($map['Ipv6Isp'])) {
             $model->ipv6Isp = $map['Ipv6Isp'];
+        }
+
+        if (isset($map['Ipv6NetworkBorderGroup'])) {
+            $model->ipv6NetworkBorderGroup = $map['Ipv6NetworkBorderGroup'];
         }
 
         if (isset($map['IsShared'])) {

@@ -67,6 +67,11 @@ class CreateIpamPoolRequest extends Model
     /**
      * @var string
      */
+    public $ipv6NetworkBorderGroup;
+
+    /**
+     * @var string
+     */
     public $ownerAccount;
 
     /**
@@ -120,6 +125,7 @@ class CreateIpamPoolRequest extends Model
         'ipamPoolName' => 'IpamPoolName',
         'ipamScopeId' => 'IpamScopeId',
         'ipv6Isp' => 'Ipv6Isp',
+        'ipv6NetworkBorderGroup' => 'Ipv6NetworkBorderGroup',
         'ownerAccount' => 'OwnerAccount',
         'ownerId' => 'OwnerId',
         'poolRegionId' => 'PoolRegionId',
@@ -184,6 +190,10 @@ class CreateIpamPoolRequest extends Model
 
         if (null !== $this->ipv6Isp) {
             $res['Ipv6Isp'] = $this->ipv6Isp;
+        }
+
+        if (null !== $this->ipv6NetworkBorderGroup) {
+            $res['Ipv6NetworkBorderGroup'] = $this->ipv6NetworkBorderGroup;
         }
 
         if (null !== $this->ownerAccount) {
@@ -282,6 +292,10 @@ class CreateIpamPoolRequest extends Model
 
         if (isset($map['Ipv6Isp'])) {
             $model->ipv6Isp = $map['Ipv6Isp'];
+        }
+
+        if (isset($map['Ipv6NetworkBorderGroup'])) {
+            $model->ipv6NetworkBorderGroup = $map['Ipv6NetworkBorderGroup'];
         }
 
         if (isset($map['OwnerAccount'])) {
