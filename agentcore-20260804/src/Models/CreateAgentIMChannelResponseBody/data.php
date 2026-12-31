@@ -78,6 +78,11 @@ class data extends Model
     /**
      * @var string
      */
+    public $webhookUrl;
+
+    /**
+     * @var string
+     */
     public $workspaceId;
     protected $_name = [
         'agentId' => 'agentId',
@@ -93,6 +98,7 @@ class data extends Model
         'status' => 'status',
         'statusReason' => 'statusReason',
         'updateTime' => 'updateTime',
+        'webhookUrl' => 'webhookUrl',
         'workspaceId' => 'workspaceId',
     ];
 
@@ -162,6 +168,10 @@ class data extends Model
             $res['updateTime'] = $this->updateTime;
         }
 
+        if (null !== $this->webhookUrl) {
+            $res['webhookUrl'] = $this->webhookUrl;
+        }
+
         if (null !== $this->workspaceId) {
             $res['workspaceId'] = $this->workspaceId;
         }
@@ -227,6 +237,10 @@ class data extends Model
 
         if (isset($map['updateTime'])) {
             $model->updateTime = $map['updateTime'];
+        }
+
+        if (isset($map['webhookUrl'])) {
+            $model->webhookUrl = $map['webhookUrl'];
         }
 
         if (isset($map['workspaceId'])) {

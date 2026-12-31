@@ -11,6 +11,11 @@ class channelConfig extends Model
     /**
      * @var bool
      */
+    public $groupSession;
+
+    /**
+     * @var bool
+     */
     public $showThinking;
 
     /**
@@ -18,6 +23,7 @@ class channelConfig extends Model
      */
     public $showToolCalls;
     protected $_name = [
+        'groupSession' => 'groupSession',
         'showThinking' => 'showThinking',
         'showToolCalls' => 'showToolCalls',
     ];
@@ -30,6 +36,10 @@ class channelConfig extends Model
     public function toArray($noStream = false)
     {
         $res = [];
+        if (null !== $this->groupSession) {
+            $res['groupSession'] = $this->groupSession;
+        }
+
         if (null !== $this->showThinking) {
             $res['showThinking'] = $this->showThinking;
         }
@@ -49,6 +59,10 @@ class channelConfig extends Model
     public static function fromMap($map = [])
     {
         $model = new self();
+        if (isset($map['groupSession'])) {
+            $model->groupSession = $map['groupSession'];
+        }
+
         if (isset($map['showThinking'])) {
             $model->showThinking = $map['showThinking'];
         }

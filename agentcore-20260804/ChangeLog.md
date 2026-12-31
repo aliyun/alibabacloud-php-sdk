@@ -1,3 +1,16 @@
+2026-12-31 Version: 2.16.3
+- Update API CreateAgentIMChannel: add request parameters body.channelConfig.groupSession.
+- Update API CreateAgentIMChannel: add response parameters Body.data.webhookUrl.
+- Update API CreateAgentIMChannel: add response parameters Body.data.channelConfig.groupSession.
+- Update API GetAgentIMChannel: add response parameters Body.data.webhookUrl.
+- Update API GetAgentIMChannel: add response parameters Body.data.channelConfig.groupSession.
+- Update API ListAgentIMChannels: add request parameters serviceEndpointId.
+- Update API ListAgentIMChannels: add response parameters Body.items.$.channelConfig.groupSession.
+- Update API UpdateAgentIMChannel: add request parameters body.channelConfig.groupSession.
+- Update API UpdateAgentIMChannel: add response parameters Body.data.webhookUrl.
+- Update API UpdateAgentIMChannel: add response parameters Body.data.channelConfig.groupSession.
+
+
 2026-12-29 Version: 2.16.2
 - Generated php 2026-08-04 for AgentCore.
 

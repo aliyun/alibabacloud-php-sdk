@@ -26,11 +26,17 @@ class ListAgentIMChannelsRequest extends Model
     /**
      * @var string
      */
+    public $serviceEndpointId;
+
+    /**
+     * @var string
+     */
     public $status;
     protected $_name = [
         'channelType' => 'channelType',
         'maxResults' => 'maxResults',
         'nextToken' => 'nextToken',
+        'serviceEndpointId' => 'serviceEndpointId',
         'status' => 'status',
     ];
 
@@ -52,6 +58,10 @@ class ListAgentIMChannelsRequest extends Model
 
         if (null !== $this->nextToken) {
             $res['nextToken'] = $this->nextToken;
+        }
+
+        if (null !== $this->serviceEndpointId) {
+            $res['serviceEndpointId'] = $this->serviceEndpointId;
         }
 
         if (null !== $this->status) {
@@ -79,6 +89,10 @@ class ListAgentIMChannelsRequest extends Model
 
         if (isset($map['nextToken'])) {
             $model->nextToken = $map['nextToken'];
+        }
+
+        if (isset($map['serviceEndpointId'])) {
+            $model->serviceEndpointId = $map['serviceEndpointId'];
         }
 
         if (isset($map['status'])) {

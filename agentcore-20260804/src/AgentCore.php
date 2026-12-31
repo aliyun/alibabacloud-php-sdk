@@ -585,6 +585,7 @@ use AlibabaCloud\SDK\AgentCore\V20260804\Models\VerifyWorkspaceAgenticFsMountRam
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\VerifyWorkspaceAgenticFsMountRamAuthorizationResponse;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\VerifyWorkspaceOssMountRamAuthorizationRequest;
 use AlibabaCloud\SDK\AgentCore\V20260804\Models\VerifyWorkspaceOssMountRamAuthorizationResponse;
+use Composer\InstalledVersions;
 use Darabonba\GatewayPop\Client;
 use Darabonba\OpenApi\Models\OpenApiRequest;
 use Darabonba\OpenApi\Models\Params;
@@ -596,12 +597,34 @@ class AgentCore extends OpenApiClient
     public function __construct($config)
     {
         parent::__construct($config);
+        $_endpointSource = isset($this->_endpoint) ? $this->_endpoint : null;
         $this->_productId = 'AgentCore';
         $gatewayClient = new Client();
         $this->_spi = $gatewayClient;
         $this->_endpointRule = 'regional';
         $this->checkConfig($config);
         $this->_endpoint = $this->getEndpoint('agentcore', $this->_regionId, $this->_endpointRule, $this->_network, $this->_suffix, $this->_endpointMap, $this->_endpoint);
+        if (isset($this->_attributeMap)) {
+            if (null === $this->_attributeMap->key) {
+                $this->_attributeMap->key = [];
+            }
+            $this->_attributeMap->key['productVersion'] = 'u';
+            if (class_exists('\Composer\InstalledVersions')) {
+                try {
+                    if (InstalledVersions::isInstalled('alibabacloud/agentcore-20260804')) {
+                        $this->_attributeMap->key['productVersion'] = InstalledVersions::getPrettyVersion('alibabacloud/agentcore-20260804') ?: 'u';
+                    }
+                } catch (\Exception $e) {
+                }
+            }
+            if (!isset($this->_endpoint) || !$this->_endpoint) {
+                $this->_attributeMap->key['endpointSource'] = 'u';
+            } elseif ($this->_endpoint !== $_endpointSource) {
+                $this->_attributeMap->key['endpointSource'] = 'l';
+            } else {
+                $this->_attributeMap->key['endpointSource'] = 'p';
+            }
+        }
     }
 
     /**
@@ -1035,10 +1058,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * 申请知识库资产上传地址
+     * Requests a temporary upload URL for a knowledge base asset. After you upload the file by using a PUT request, call CompleteAssetUpload to confirm the upload.
      *
      * @remarks
-     * 创建或复用资产上传会话。收到 uploadUrl 后，携带返回的 headers，用 PUT 直接上传非空文件的二进制内容，再使用 assetId 和 uploadId 调用 CompleteAssetUpload。普通平台库的文档原件上限为 150 MiB（157286400 字节），含图片的文档按文档计。独立图片、音频和视频原件上限均为 1 GiB（1073741824 字节）。覆盖已有资产须设置 overwrite=true。新结果发布前，原有结果仍可检索。
+     * Creates or reuses an asset upload session. After receiving the uploadUrl, use a PUT request with the returned headers to directly upload the binary content of a non-empty file, and then call CompleteAssetUpload with the assetId and uploadId. For standard platform libraries, the maximum size of a document original is 150 MiB (157,286,400 bytes), and documents with embedded images are counted as documents. The maximum size of standalone image, audio, and video originals is 1 GiB (1,073,741,824 bytes). To overwrite an existing asset, set overwrite to true. The original results remain retrievable until the new results are published.
      *
      * @param tmpReq - BeginAssetUploadRequest
      * @param headers - map
@@ -1094,10 +1117,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * 申请知识库资产上传地址
+     * Requests a temporary upload URL for a knowledge base asset. After you upload the file by using a PUT request, call CompleteAssetUpload to confirm the upload.
      *
      * @remarks
-     * 创建或复用资产上传会话。收到 uploadUrl 后，携带返回的 headers，用 PUT 直接上传非空文件的二进制内容，再使用 assetId 和 uploadId 调用 CompleteAssetUpload。普通平台库的文档原件上限为 150 MiB（157286400 字节），含图片的文档按文档计。独立图片、音频和视频原件上限均为 1 GiB（1073741824 字节）。覆盖已有资产须设置 overwrite=true。新结果发布前，原有结果仍可检索。
+     * Creates or reuses an asset upload session. After receiving the uploadUrl, use a PUT request with the returned headers to directly upload the binary content of a non-empty file, and then call CompleteAssetUpload with the assetId and uploadId. For standard platform libraries, the maximum size of a document original is 150 MiB (157,286,400 bytes), and documents with embedded images are counted as documents. The maximum size of standalone image, audio, and video originals is 1 GiB (1,073,741,824 bytes). To overwrite an existing asset, set overwrite to true. The original results remain retrievable until the new results are published.
      *
      * @param request - BeginAssetUploadRequest
      *
@@ -1772,10 +1795,11 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Creates an IM channel for a specified agent and binds it to a publicly accessible ServiceEndpoint.
+     * Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.
      *
      * @remarks
-     * Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (`ServiceEndpoint`) is bound. After the channel is created, you can query its configuration and status by calling [GetAgentIMChannel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel).
+     * Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
+     * When you create the channel, a publicly accessible service endpoint (`ServiceEndpoint`) is bound to it. After the channel is created, you can call [GetAgentIMChannel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel) to query its configurations and status.
      *
      * @param tmpReq - CreateAgentIMChannelRequest
      * @param headers - map
@@ -1831,10 +1855,11 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Creates an IM channel for a specified agent and binds it to a publicly accessible ServiceEndpoint.
+     * Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.
      *
      * @remarks
-     * Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (`ServiceEndpoint`) is bound. After the channel is created, you can query its configuration and status by calling [GetAgentIMChannel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel).
+     * Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
+     * When you create the channel, a publicly accessible service endpoint (`ServiceEndpoint`) is bound to it. After the channel is created, you can call [GetAgentIMChannel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel) to query its configurations and status.
      *
      * @param request - CreateAgentIMChannelRequest
      *
@@ -2732,7 +2757,7 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Integrates DingTalk, Lark, or a custom identity source into a workspace for enterprise account logon and user synchronization.
+     * Binds an external identity provider such as DingTalk, Lark, or a custom identity source to a workspace for enterprise account logon and user synchronization.
      *
      * @remarks
      * Integrates an enterprise identity source into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
@@ -2742,22 +2767,22 @@ class AgentCore extends OpenApiClient
      * | --- | --- | --- |
      * | DingTalk or Lark | The enterprise already uses DingTalk or Lark and wants to integrate enterprise accounts and the address book. | Saves the enterprise application credentials and establishes a binding for subsequent logon and address book synchronization configuration. |
      * | Custom identity source (CustomSSO) | The enterprise wants to integrate its own identity authentication and user management system. | Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration. |
-     * A user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon. SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
+     * The user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
      * ### Bind DingTalk or Lark
-     * Enter the enterprise application credentials in metadata. DingTalk requires appKey, appSecret, and corpId. Lark requires appId and appSecret.
+     * Enter the enterprise application credentials in metadata: DingTalk requires appKey, appSecret, and corpId, while Lark requires appId and appSecret.
      * Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set syncOnBind to false.
      * Subsequent address book change synchronization is controlled by syncEnabled and is disabled by default. When enabled, you must also provide encryptKey and verificationToken.
      * ### Bind a custom identity source
-     * When you create a CustomSSO binding, you only need to specify the identity source type:
+     * When creating a CustomSSO binding, you only need to specify the identity source type:
      * ```http
      * POST /workspaces/{workspaceId}/identity-providers
      * {"identityProviderType":"CustomSSO"}
      * ```
-     * This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
-     * After creation, query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). A return value of WAITING_CONFIGURATION indicates that the user pool is created and you can proceed with the integration configuration:
+     * This call only creates the user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
+     * After creation, query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). A return value of WAITING_CONFIGURATION indicates that the user pool has been created and you can proceed with the integration configuration:
      * - **Integrate enterprise account logon**: Call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) to save the SAML configuration of the enterprise identity system and enable logon as needed.
-     * - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
-     * The two processes are independent of each other. You can select one or both based on your business requirements.
+     * - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
+     * The two processes are independent of each other. You can select one or integrate both based on your business requirements.
      *
      * @param tmpReq - CreateIdentityProviderRequest
      * @param headers - map
@@ -2806,7 +2831,7 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Integrates DingTalk, Lark, or a custom identity source into a workspace for enterprise account logon and user synchronization.
+     * Binds an external identity provider such as DingTalk, Lark, or a custom identity source to a workspace for enterprise account logon and user synchronization.
      *
      * @remarks
      * Integrates an enterprise identity source into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
@@ -2816,22 +2841,22 @@ class AgentCore extends OpenApiClient
      * | --- | --- | --- |
      * | DingTalk or Lark | The enterprise already uses DingTalk or Lark and wants to integrate enterprise accounts and the address book. | Saves the enterprise application credentials and establishes a binding for subsequent logon and address book synchronization configuration. |
      * | Custom identity source (CustomSSO) | The enterprise wants to integrate its own identity authentication and user management system. | Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration. |
-     * A user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon. SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
+     * The user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
      * ### Bind DingTalk or Lark
-     * Enter the enterprise application credentials in metadata. DingTalk requires appKey, appSecret, and corpId. Lark requires appId and appSecret.
+     * Enter the enterprise application credentials in metadata: DingTalk requires appKey, appSecret, and corpId, while Lark requires appId and appSecret.
      * Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set syncOnBind to false.
      * Subsequent address book change synchronization is controlled by syncEnabled and is disabled by default. When enabled, you must also provide encryptKey and verificationToken.
      * ### Bind a custom identity source
-     * When you create a CustomSSO binding, you only need to specify the identity source type:
+     * When creating a CustomSSO binding, you only need to specify the identity source type:
      * ```http
      * POST /workspaces/{workspaceId}/identity-providers
      * {"identityProviderType":"CustomSSO"}
      * ```
-     * This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
-     * After creation, query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). A return value of WAITING_CONFIGURATION indicates that the user pool is created and you can proceed with the integration configuration:
+     * This call only creates the user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
+     * After creation, query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). A return value of WAITING_CONFIGURATION indicates that the user pool has been created and you can proceed with the integration configuration:
      * - **Integrate enterprise account logon**: Call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) to save the SAML configuration of the enterprise identity system and enable logon as needed.
-     * - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
-     * The two processes are independent of each other. You can select one or both based on your business requirements.
+     * - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
+     * The two processes are independent of each other. You can select one or integrate both based on your business requirements.
      *
      * @param request - CreateIdentityProviderRequest
      *
@@ -3126,10 +3151,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenantId and workspaceId. The creation is an asynchronous process, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+     * Creates a knowledge base in a specified workspace. The creation task runs asynchronously. You can call GetKnowledgeBase to query the progress.
      *
      * @remarks
-     * Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use standalone media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+     * Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use independent media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError fields by calling GetKnowledgeBase or ListKnowledgeBases.
      *
      * @param tmpReq - CreateKnowledgeBaseRequest
      * @param headers - map
@@ -3184,10 +3209,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenantId and workspaceId. The creation is an asynchronous process, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+     * Creates a knowledge base in a specified workspace. The creation task runs asynchronously. You can call GetKnowledgeBase to query the progress.
      *
      * @remarks
-     * Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use standalone media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+     * Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use independent media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError fields by calling GetKnowledgeBase or ListKnowledgeBases.
      *
      * @param request - CreateKnowledgeBaseRequest
      *
@@ -9374,10 +9399,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant, and retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+     * Queries the configuration and status of a knowledge base. If creation fails, you can view the cause in lastError.
      *
      * @remarks
-     * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and refer to the lastError field for the reasons for failed operations. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.
+     * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and the lastError field for the cause if it failed. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.
      *
      * @param request - GetKnowledgeBaseRequest
      * @param headers - map
@@ -9415,10 +9440,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant, and retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+     * Queries the configuration and status of a knowledge base. If creation fails, you can view the cause in lastError.
      *
      * @remarks
-     * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and refer to the lastError field for the reasons for failed operations. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.
+     * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and the lastError field for the cause if it failed. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.
      *
      * @param request - GetKnowledgeBaseRequest
      *
@@ -11416,10 +11441,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Queries the IM channels for a specified agent.
+     * Queries the IM channels of a specified agent.
      *
      * @remarks
-     * Queries the IM channels for a specified agent.
+     * Queries the IM channels of a specified agent.
      *
      * @param request - ListAgentIMChannelsRequest
      * @param headers - map
@@ -11451,6 +11476,10 @@ class AgentCore extends OpenApiClient
             @$query['nextToken'] = $request->nextToken;
         }
 
+        if (null !== $request->serviceEndpointId) {
+            @$query['serviceEndpointId'] = $request->serviceEndpointId;
+        }
+
         if (null !== $request->status) {
             @$query['status'] = $request->status;
         }
@@ -11475,10 +11504,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Queries the IM channels for a specified agent.
+     * Queries the IM channels of a specified agent.
      *
      * @remarks
-     * Queries the IM channels for a specified agent.
+     * Queries the IM channels of a specified agent.
      *
      * @param request - ListAgentIMChannelsRequest
      *
@@ -12862,10 +12891,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Performs a paged query on knowledge bases in a specified workspace of the current tenant. The paging response includes the status and lastError fields for each item, which are active for tracking the create and delete progress and identifying the cause of failed operations.
+     * Performs a paged query of knowledge bases in a specified workspace. This paging operation allows you to view the configuration and creation status of each knowledge base.
      *
      * @remarks
-     * Performs a paged query on knowledge bases in a specified workspace. You can use the status field to check the creation progress, and the lastError field to view the cause of failed operations. The paging results in the intelligent pattern do not return specific models, vector dimensions, and chunking configurations.
+     * Performs a paged query of knowledge bases in a specified workspace. This paging operation allows you to check the creation progress by using the status field and refer to lastError for the cause of a failed creation. In the intelligent pattern, specific models, vector dimensions, and chunking configurations are not returned.
      *
      * @param request - ListKnowledgeBasesRequest
      * @param headers - map
@@ -12912,10 +12941,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Performs a paged query on knowledge bases in a specified workspace of the current tenant. The paging response includes the status and lastError fields for each item, which are active for tracking the create and delete progress and identifying the cause of failed operations.
+     * Performs a paged query of knowledge bases in a specified workspace. This paging operation allows you to view the configuration and creation status of each knowledge base.
      *
      * @remarks
-     * Performs a paged query on knowledge bases in a specified workspace. You can use the status field to check the creation progress, and the lastError field to view the cause of failed operations. The paging results in the intelligent pattern do not return specific models, vector dimensions, and chunking configurations.
+     * Performs a paged query of knowledge bases in a specified workspace. This paging operation allows you to check the creation progress by using the status field and refer to lastError for the cause of a failed creation. In the intelligent pattern, specific models, vector dimensions, and chunking configurations are not returned.
      *
      * @param request - ListKnowledgeBasesRequest
      *
@@ -16318,10 +16347,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Queries published and authorized results in a specified knowledge base by using keyword, vector, or hybrid search. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. The search provides eventual consistency. Newly published results can be queried after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+     * Retrieves knowledge base content by using text, images, audio, or video, or by combining text with a media file.
      *
      * @remarks
-     * Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results can be queried. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.
+     * Performs keyword, vector, or hybrid retrieval in a knowledge base. Only published and accessible results are returned, and the actual number of results may be less than the topK value. Newly published results may require a short wait before they can be retrieved. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Retry the query later. If a 409 VersionConflict error is returned, retry the request.
      *
      * @param tmpReq - SearchKnowledgeBaseRequest
      * @param headers - map
@@ -16371,10 +16400,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Queries published and authorized results in a specified knowledge base by using keyword, vector, or hybrid search. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. The search provides eventual consistency. Newly published results can be queried after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+     * Retrieves knowledge base content by using text, images, audio, or video, or by combining text with a media file.
      *
      * @remarks
-     * Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results can be queried. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.
+     * Performs keyword, vector, or hybrid retrieval in a knowledge base. Only published and accessible results are returned, and the actual number of results may be less than the topK value. Newly published results may require a short wait before they can be retrieved. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Retry the query later. If a 409 VersionConflict error is returned, retry the request.
      *
      * @param request - SearchKnowledgeBaseRequest
      *
@@ -16796,11 +16825,11 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Updates all channel credentials for a specified IM channel. Secrets are not returned in the response.
+     * Updates the channel credentials of a specified IM channel. Secrets are not returned in the response.
      *
      * @remarks
-     * Replaces all access credentials for an IM channel to rotate keys or correct authentication configurations.
-     * Submit complete new credentials. The response does not return secrets in plaintext.
+     * Replaces the access credentials of an IM channel in full to rotate keys or correct authentication configurations.
+     * Submit the complete new credentials. The response does not return secrets in plaintext.
      *
      * @param tmpReq - UpdateAgentIMChannelCredentialRequest
      * @param headers - map
@@ -16857,11 +16886,11 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Updates all channel credentials for a specified IM channel. Secrets are not returned in the response.
+     * Updates the channel credentials of a specified IM channel. Secrets are not returned in the response.
      *
      * @remarks
-     * Replaces all access credentials for an IM channel to rotate keys or correct authentication configurations.
-     * Submit complete new credentials. The response does not return secrets in plaintext.
+     * Replaces the access credentials of an IM channel in full to rotate keys or correct authentication configurations.
+     * Submit the complete new credentials. The response does not return secrets in plaintext.
      *
      * @param request - UpdateAgentIMChannelCredentialRequest
      *
@@ -18023,10 +18052,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+     * Updates the name, description, default retrieval configuration, or chunking configuration in custom mode of a knowledge base.
      *
      * @remarks
-     * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and embedding dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.
+     * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, vector model, and dimensions cannot be modified after creation. Chunking configuration cannot be modified in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.
      *
      * @param tmpReq - UpdateKnowledgeBaseRequest
      * @param headers - map
@@ -18082,10 +18111,10 @@ class AgentCore extends OpenApiClient
     }
 
     /**
-     * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+     * Updates the name, description, default retrieval configuration, or chunking configuration in custom mode of a knowledge base.
      *
      * @remarks
-     * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and embedding dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.
+     * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, vector model, and dimensions cannot be modified after creation. Chunking configuration cannot be modified in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.
      *
      * @param request - UpdateKnowledgeBaseRequest
      *
