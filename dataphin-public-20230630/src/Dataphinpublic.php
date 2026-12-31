@@ -70,6 +70,12 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CheckProjectHasDependencyRe
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CheckResourcePermissionRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CheckResourcePermissionResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CheckResourcePermissionShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ClearKgDataRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ClearKgDataResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ClearKgDataShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ComparePipelineVersionsRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ComparePipelineVersionsResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ComparePipelineVersionsShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateAdHocFileRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateAdHocFileResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateAdHocFileShrinkRequest;
@@ -144,6 +150,9 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateKgEntityShrinkRequest
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateKgRelationRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateKgRelationResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateKgRelationShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateKgWorkspaceRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateKgWorkspaceResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateKgWorkspaceShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateNodeSupplementRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateNodeSupplementResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\CreateNodeSupplementShrinkRequest;
@@ -257,6 +266,9 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteKgEntityRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteKgEntityResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteKgRelationRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteKgRelationResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteManageTableRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteManageTableResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteManageTableShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteProjectRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteProjectResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\DeleteQualityRulesRequest;
@@ -472,6 +484,8 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetInstanceUpDownStreamResp
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetInstanceUpDownStreamShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetKgAuthorizedWorkspacesRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetKgAuthorizedWorkspacesResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetKgDataClearResultRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetKgDataClearResultResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetKgEntityRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetKgEntityResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GetKgNeighborRequest;
@@ -654,6 +668,9 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GrantDataServiceApiShrinkRe
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GrantResourcePermissionRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GrantResourcePermissionResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\GrantResourcePermissionShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\HandleApprovalTaskRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\HandleApprovalTaskResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\HandleApprovalTaskShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ImportKgSchemaRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ImportKgSchemaResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ImportKgSchemaShrinkRequest;
@@ -777,6 +794,9 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListOperationRecordShrinkRe
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListPipelinesRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListPipelinesResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListPipelinesShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListPipelineVersionsRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListPipelineVersionsResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListPipelineVersionsShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListProjectMembersRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListProjectMembersResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\ListProjectMembersShrinkRequest;
@@ -936,6 +956,9 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\PublishStandardShrinkReques
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\QueryPipelineSubmitResultRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\QueryPipelineSubmitResultResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\QueryPipelineSubmitResultShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\RefreshTableMetadataRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\RefreshTableMetadataResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\RefreshTableMetadataShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\RemoveDataServiceAppMemberRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\RemoveDataServiceAppMemberResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\RemoveDataServiceAppMemberShrinkRequest;
@@ -1024,6 +1047,9 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\SubmitQualityWatchTasksShri
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\SubmitRectifyFlowForReviewRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\SubmitRectifyFlowForReviewResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\SubmitRectifyFlowForReviewShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\SwitchBatchTaskTypeRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\SwitchBatchTaskTypeResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\SwitchBatchTaskTypeShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\SyncDepartmentRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\SyncDepartmentResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\SyncDepartmentShrinkRequest;
@@ -1136,6 +1162,9 @@ use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\UpdatePipelineByAsyncShrink
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\UpdatePipelineIncrementallyByAsyncRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\UpdatePipelineIncrementallyByAsyncResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\UpdatePipelineIncrementallyByAsyncShrinkRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\UpdatePipelineIncrementallyRequest;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\UpdatePipelineIncrementallyResponse;
+use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\UpdatePipelineIncrementallyShrinkRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\UpdatePipelineRequest;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\UpdatePipelineResponse;
 use AlibabaCloud\SDK\Dataphinpublic\V20230630\Models\UpdatePipelineShrinkRequest;
@@ -2971,6 +3000,206 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->checkResourcePermissionWithOptions($request, $runtime);
+    }
+
+    /**
+     * Clears the knowledge graph data.
+     *
+     * @param tmpReq - ClearKgDataRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ClearKgDataResponse
+     *
+     * @param ClearKgDataRequest $tmpReq
+     * @param RuntimeOptions     $runtime
+     *
+     * @return ClearKgDataResponse
+     */
+    public function clearKgDataWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ClearKgDataShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->clearCommand) {
+            $request->clearCommandShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->clearCommand, 'ClearCommand', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        $body = [];
+        if (null !== $request->clearCommandShrink) {
+            @$body['ClearCommand'] = $request->clearCommandShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ClearKgData',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ClearKgDataResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Clears the knowledge graph data.
+     *
+     * @param request - ClearKgDataRequest
+     *
+     * @returns ClearKgDataResponse
+     *
+     * @param ClearKgDataRequest $request
+     *
+     * @return ClearKgDataResponse
+     */
+    public function clearKgData($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->clearKgDataWithOptions($request, $runtime);
+    }
+
+    /**
+     * Compares the basic information, scheduling configurations, and pipeline configurations of two versions, and returns the configuration snapshots for the left and right sides along with the consistency status of each part.
+     *
+     * @remarks
+     * If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+     * To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+     * The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+     * Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.
+     * ```json
+     * {
+     *   "CompareCommand": {
+     *     "PipelineId": 12345
+     *   }
+     * }
+     * ```
+     * The corresponding response snippet.
+     * ```json
+     * {
+     *   "Data": {
+     *     "BasicInfoEqual": true,
+     *     "ScheduleConfigEqual": false,
+     *     "PipelineConfigEqual": true
+     *   }
+     * }
+     * ```
+     *
+     * @param tmpReq - ComparePipelineVersionsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ComparePipelineVersionsResponse
+     *
+     * @param ComparePipelineVersionsRequest $tmpReq
+     * @param RuntimeOptions                 $runtime
+     *
+     * @return ComparePipelineVersionsResponse
+     */
+    public function comparePipelineVersionsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ComparePipelineVersionsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->compareCommand) {
+            $request->compareCommandShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->compareCommand, 'CompareCommand', 'json');
+        }
+
+        if (null !== $tmpReq->context) {
+            $request->contextShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->context, 'Context', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        $body = [];
+        if (null !== $request->compareCommandShrink) {
+            @$body['CompareCommand'] = $request->compareCommandShrink;
+        }
+
+        if (null !== $request->contextShrink) {
+            @$body['Context'] = $request->contextShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ComparePipelineVersions',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ComparePipelineVersionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Compares the basic information, scheduling configurations, and pipeline configurations of two versions, and returns the configuration snapshots for the left and right sides along with the consistency status of each part.
+     *
+     * @remarks
+     * If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+     * To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+     * The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+     * Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.
+     * ```json
+     * {
+     *   "CompareCommand": {
+     *     "PipelineId": 12345
+     *   }
+     * }
+     * ```
+     * The corresponding response snippet.
+     * ```json
+     * {
+     *   "Data": {
+     *     "BasicInfoEqual": true,
+     *     "ScheduleConfigEqual": false,
+     *     "PipelineConfigEqual": true
+     *   }
+     * }
+     * ```
+     *
+     * @param request - ComparePipelineVersionsRequest
+     *
+     * @returns ComparePipelineVersionsResponse
+     *
+     * @param ComparePipelineVersionsRequest $request
+     *
+     * @return ComparePipelineVersionsResponse
+     */
+    public function comparePipelineVersions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->comparePipelineVersionsWithOptions($request, $runtime);
     }
 
     /**
@@ -4888,6 +5117,79 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->createKgRelationWithOptions($request, $runtime);
+    }
+
+    /**
+     * Creates a knowledge graph workspace.
+     *
+     * @param tmpReq - CreateKgWorkspaceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns CreateKgWorkspaceResponse
+     *
+     * @param CreateKgWorkspaceRequest $tmpReq
+     * @param RuntimeOptions           $runtime
+     *
+     * @return CreateKgWorkspaceResponse
+     */
+    public function createKgWorkspaceWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new CreateKgWorkspaceShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->createCommand) {
+            $request->createCommandShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->createCommand, 'CreateCommand', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        $body = [];
+        if (null !== $request->createCommandShrink) {
+            @$body['CreateCommand'] = $request->createCommandShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'CreateKgWorkspace',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return CreateKgWorkspaceResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Creates a knowledge graph workspace.
+     *
+     * @param request - CreateKgWorkspaceRequest
+     *
+     * @returns CreateKgWorkspaceResponse
+     *
+     * @param CreateKgWorkspaceRequest $request
+     *
+     * @return CreateKgWorkspaceResponse
+     */
+    public function createKgWorkspace($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->createKgWorkspaceWithOptions($request, $runtime);
     }
 
     /**
@@ -8039,6 +8341,83 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->deleteKgRelationWithOptions($request, $runtime);
+    }
+
+    /**
+     * Deletes table management synchronously.
+     *
+     * @param tmpReq - DeleteManageTableRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns DeleteManageTableResponse
+     *
+     * @param DeleteManageTableRequest $tmpReq
+     * @param RuntimeOptions           $runtime
+     *
+     * @return DeleteManageTableResponse
+     */
+    public function deleteManageTableWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new DeleteManageTableShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->deleteCommand) {
+            $request->deleteCommandShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->deleteCommand, 'DeleteCommand', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->projectId) {
+            @$query['ProjectId'] = $request->projectId;
+        }
+
+        $body = [];
+        if (null !== $request->deleteCommandShrink) {
+            @$body['DeleteCommand'] = $request->deleteCommandShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'DeleteManageTable',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return DeleteManageTableResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Deletes table management synchronously.
+     *
+     * @param request - DeleteManageTableRequest
+     *
+     * @returns DeleteManageTableResponse
+     *
+     * @param DeleteManageTableRequest $request
+     *
+     * @return DeleteManageTableResponse
+     */
+    public function deleteManageTable($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->deleteManageTableWithOptions($request, $runtime);
     }
 
     /**
@@ -14835,6 +15214,71 @@ class Dataphinpublic extends OpenApiClient
     }
 
     /**
+     * Retrieves the knowledge graph data purge results.
+     *
+     * @param request - GetKgDataClearResultRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns GetKgDataClearResultResponse
+     *
+     * @param GetKgDataClearResultRequest $request
+     * @param RuntimeOptions              $runtime
+     *
+     * @return GetKgDataClearResultResponse
+     */
+    public function getKgDataClearResultWithOptions($request, $runtime)
+    {
+        $request->validate();
+        $query = [];
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        if (null !== $request->taskId) {
+            @$query['TaskId'] = $request->taskId;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+        ]);
+        $params = new Params([
+            'action' => 'GetKgDataClearResult',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return GetKgDataClearResultResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Retrieves the knowledge graph data purge results.
+     *
+     * @param request - GetKgDataClearResultRequest
+     *
+     * @returns GetKgDataClearResultResponse
+     *
+     * @param GetKgDataClearResultRequest $request
+     *
+     * @return GetKgDataClearResultResponse
+     */
+    public function getKgDataClearResult($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->getKgDataClearResultWithOptions($request, $runtime);
+    }
+
+    /**
      * Retrieves the details of a knowledge graph entity record. Available since version 6.1.1.
      *
      * @param request - GetKgEntityRequest
@@ -20509,6 +20953,79 @@ class Dataphinpublic extends OpenApiClient
     }
 
     /**
+     * Processes an approval task by approving or rejecting it. Only approval tasks in the internal approval system are supported. For approval tasks in external approval systems such as DingTalk, Lark, or third-party systems, process them in the corresponding systems.
+     *
+     * @param tmpReq - HandleApprovalTaskRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns HandleApprovalTaskResponse
+     *
+     * @param HandleApprovalTaskRequest $tmpReq
+     * @param RuntimeOptions            $runtime
+     *
+     * @return HandleApprovalTaskResponse
+     */
+    public function handleApprovalTaskWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new HandleApprovalTaskShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->handleCommand) {
+            $request->handleCommandShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->handleCommand, 'HandleCommand', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        $body = [];
+        if (null !== $request->handleCommandShrink) {
+            @$body['HandleCommand'] = $request->handleCommandShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'HandleApprovalTask',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return HandleApprovalTaskResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Processes an approval task by approving or rejecting it. Only approval tasks in the internal approval system are supported. For approval tasks in external approval systems such as DingTalk, Lark, or third-party systems, process them in the corresponding systems.
+     *
+     * @param request - HandleApprovalTaskRequest
+     *
+     * @returns HandleApprovalTaskResponse
+     *
+     * @param HandleApprovalTaskRequest $request
+     *
+     * @return HandleApprovalTaskResponse
+     */
+    public function handleApprovalTask($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->handleApprovalTaskWithOptions($request, $runtime);
+    }
+
+    /**
      * Imports the knowledge graph model definition. Release version: v6.1.1.
      *
      * @param tmpReq - ImportKgSchemaRequest
@@ -23691,6 +24208,143 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->listOperationRecordWithOptions($request, $runtime);
+    }
+
+    /**
+     * Queries the submit records of a task by pipeline, file, or scheduling node ID, returning up to 100 records.
+     *
+     * @remarks
+     * Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+     * Use a pipeline ID to query version records.
+     * ```json
+     * {
+     *   "QueryId": {
+     *     "PipelineId": 12345
+     *   }
+     * }
+     * ```
+     * Corresponding response snippet.
+     * ```json
+     * {
+     *   "Data": {
+     *     "Versions": [
+     *       {
+     *         "Version": 8,
+     *         "Published": true
+     *       },
+     *       {
+     *         "Version": 7,
+     *         "Published": true
+     *       }
+     *     ]
+     *   }
+     * }
+     * ```
+     *
+     * @param tmpReq - ListPipelineVersionsRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns ListPipelineVersionsResponse
+     *
+     * @param ListPipelineVersionsRequest $tmpReq
+     * @param RuntimeOptions              $runtime
+     *
+     * @return ListPipelineVersionsResponse
+     */
+    public function listPipelineVersionsWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new ListPipelineVersionsShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->context) {
+            $request->contextShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->context, 'Context', 'json');
+        }
+
+        if (null !== $tmpReq->queryId) {
+            $request->queryIdShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->queryId, 'QueryId', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        $body = [];
+        if (null !== $request->contextShrink) {
+            @$body['Context'] = $request->contextShrink;
+        }
+
+        if (null !== $request->queryIdShrink) {
+            @$body['QueryId'] = $request->queryIdShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'ListPipelineVersions',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return ListPipelineVersionsResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Queries the submit records of a task by pipeline, file, or scheduling node ID, returning up to 100 records.
+     *
+     * @remarks
+     * Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+     * Use a pipeline ID to query version records.
+     * ```json
+     * {
+     *   "QueryId": {
+     *     "PipelineId": 12345
+     *   }
+     * }
+     * ```
+     * Corresponding response snippet.
+     * ```json
+     * {
+     *   "Data": {
+     *     "Versions": [
+     *       {
+     *         "Version": 8,
+     *         "Published": true
+     *       },
+     *       {
+     *         "Version": 7,
+     *         "Published": true
+     *       }
+     *     ]
+     *   }
+     * }
+     * ```
+     *
+     * @param request - ListPipelineVersionsRequest
+     *
+     * @returns ListPipelineVersionsResponse
+     *
+     * @param ListPipelineVersionsRequest $request
+     *
+     * @return ListPipelineVersionsResponse
+     */
+    public function listPipelineVersions($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->listPipelineVersionsWithOptions($request, $runtime);
     }
 
     /**
@@ -28115,6 +28769,79 @@ class Dataphinpublic extends OpenApiClient
     }
 
     /**
+     * Refreshes the metadata of a table by using manual synchronization based on the asset inventory.
+     *
+     * @param tmpReq - RefreshTableMetadataRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns RefreshTableMetadataResponse
+     *
+     * @param RefreshTableMetadataRequest $tmpReq
+     * @param RuntimeOptions              $runtime
+     *
+     * @return RefreshTableMetadataResponse
+     */
+    public function refreshTableMetadataWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new RefreshTableMetadataShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->refreshCommand) {
+            $request->refreshCommandShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->refreshCommand, 'RefreshCommand', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        $body = [];
+        if (null !== $request->refreshCommandShrink) {
+            @$body['RefreshCommand'] = $request->refreshCommandShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'RefreshTableMetadata',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return RefreshTableMetadataResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Refreshes the metadata of a table by using manual synchronization based on the asset inventory.
+     *
+     * @param request - RefreshTableMetadataRequest
+     *
+     * @returns RefreshTableMetadataResponse
+     *
+     * @param RefreshTableMetadataRequest $request
+     *
+     * @return RefreshTableMetadataResponse
+     */
+    public function refreshTableMetadata($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->refreshTableMetadataWithOptions($request, $runtime);
+    }
+
+    /**
      * Deletes a regular member from a data service application. Only the application owner can perform this operation. Available since v6.0.0.
      *
      * @param tmpReq - RemoveDataServiceAppMemberRequest
@@ -30453,6 +31180,79 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->submitRectifyFlowForReviewWithOptions($request, $runtime);
+    }
+
+    /**
+     * Switches the type of an offline task between scheduled and manual tasks (supported only for tasks in the draft state).
+     *
+     * @param tmpReq - SwitchBatchTaskTypeRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns SwitchBatchTaskTypeResponse
+     *
+     * @param SwitchBatchTaskTypeRequest $tmpReq
+     * @param RuntimeOptions             $runtime
+     *
+     * @return SwitchBatchTaskTypeResponse
+     */
+    public function switchBatchTaskTypeWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new SwitchBatchTaskTypeShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->switchCommand) {
+            $request->switchCommandShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->switchCommand, 'SwitchCommand', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        $body = [];
+        if (null !== $request->switchCommandShrink) {
+            @$body['SwitchCommand'] = $request->switchCommandShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'SwitchBatchTaskType',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return SwitchBatchTaskTypeResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Switches the type of an offline task between scheduled and manual tasks (supported only for tasks in the draft state).
+     *
+     * @param request - SwitchBatchTaskTypeRequest
+     *
+     * @returns SwitchBatchTaskTypeResponse
+     *
+     * @param SwitchBatchTaskTypeRequest $request
+     *
+     * @return SwitchBatchTaskTypeResponse
+     */
+    public function switchBatchTaskType($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->switchBatchTaskTypeWithOptions($request, $runtime);
     }
 
     /**
@@ -33433,6 +34233,245 @@ class Dataphinpublic extends OpenApiClient
         $runtime = new RuntimeOptions([]);
 
         return $this->updatePipelineByAsyncWithOptions($request, $runtime);
+    }
+
+    /**
+     * Synchronously modifies the basic information, scheduling configuration, or runtime settings of a specified task. Fields that are not provided remain unchanged. If a non-empty pipeline graph or script is provided, it replaces the entire existing configuration.
+     *
+     * @remarks
+     * Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.
+     * - In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.
+     * - Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.
+     * - Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.
+     * - In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.
+     * - When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+     * For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.
+     * ```json
+     * {"UpdateCommand":{"NodeInfo":{"PipelineId":12345},"ScheduleConfig":"{\\"cronExpression\\":\\"0 0 4 * * ?\\"}","Submit":false}}
+     * ```
+     * To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.
+     * ```json
+     * {
+     *   "UpdateCommand": {
+     *     "NodeInfo": {
+     *       "PipelineId": 12345
+     *     },
+     *     "ScheduleConfig": "{\\"rerunable\\":false}"
+     *   }
+     * }
+     * ```
+     * **Move a task and modify the scheduling time at the same time**
+     * The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.
+     * ```json
+     * {
+     *   "UpdateCommand": {
+     *     "NodeInfo": {
+     *       "PipelineId": 12345,
+     *       "Directory": "/orders"
+     *     },
+     *     "ScheduleConfig": "{\\"cronExpression\\":\\"0 0 4 * * ?\\"}",
+     *     "Submit": false
+     *   }
+     * }
+     * ```
+     * A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+     * **Construct a scheduling increment**
+     * Java callers can use the following method to generate a string that contains only one scheduling field.
+     * ```java
+     * String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+     *     .cronExpression("0 0 4 * * ?")
+     *     .build()
+     *     .toJsonString();
+     * ```
+     * **Construct steps in graph mode**
+     * The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.
+     * ```json
+     * {
+     *   "StepName": "read_orders",
+     *   "StepType": "input",
+     *   "Key": "mysqlinput",
+     *   "PluginConfig": "{\\"column\\":[{\\"name\\":\\"id\\",\\"type\\":\\"BIGINT\\"}],\\"dataSourceCategory\\":\\"DATA_SOURCE\\",\\"dsId\\":\\"123\\",\\"multiTable\\":false,\\"prefix\\":\\"orders\\",\\"tables\\":[\\"orders\\"],\\"timeZoneFrom\\":\\"datasource\\"}"
+     * }
+     * ```
+     * Java callers can use OAStepConfig.builder().stepName("read_orders").pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+     * **Combination rules for scheduling fields**
+     * The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.
+     * - To pause scheduling, pass `{"paused":true}`. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.
+     * - opsOwnerList and developOwnerList are string arrays of user IDs for O&M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.
+     * - rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.
+     * - validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.
+     * - When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.
+     * - After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.
+     * - Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+     * The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+     * The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.
+     * ```json
+     * {
+     *   "UpdateCommand": {
+     *     "NodeInfo": {
+     *       "PipelineId": 12345
+     *     },
+     *     "ScheduleConfig": "{\\"executeRerunConfig\\":{\\"followSystem\\":false,\\"customRerunTimes\\":\\"4\\"}}",
+     *     "Settings": "{\\"speed\\":{\\"concurrent\\":5}}"
+     *   }
+     * }
+     * ```
+     *
+     * @param tmpReq - UpdatePipelineIncrementallyRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     *
+     * @returns UpdatePipelineIncrementallyResponse
+     *
+     * @param UpdatePipelineIncrementallyRequest $tmpReq
+     * @param RuntimeOptions                     $runtime
+     *
+     * @return UpdatePipelineIncrementallyResponse
+     */
+    public function updatePipelineIncrementallyWithOptions($tmpReq, $runtime)
+    {
+        $tmpReq->validate();
+        $request = new UpdatePipelineIncrementallyShrinkRequest([]);
+        Utils::convert($tmpReq, $request);
+        if (null !== $tmpReq->context) {
+            $request->contextShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->context, 'Context', 'json');
+        }
+
+        if (null !== $tmpReq->updateCommand) {
+            $request->updateCommandShrink = Utils::arrayToStringWithSpecifiedStyle($tmpReq->updateCommand, 'UpdateCommand', 'json');
+        }
+
+        $query = [];
+        if (null !== $request->opTenantId) {
+            @$query['OpTenantId'] = $request->opTenantId;
+        }
+
+        if (null !== $request->opUserId) {
+            @$query['OpUserId'] = $request->opUserId;
+        }
+
+        $body = [];
+        if (null !== $request->contextShrink) {
+            @$body['Context'] = $request->contextShrink;
+        }
+
+        if (null !== $request->updateCommandShrink) {
+            @$body['UpdateCommand'] = $request->updateCommandShrink;
+        }
+
+        $req = new OpenApiRequest([
+            'query' => Utils::query($query),
+            'body' => Utils::parseToMap($body),
+        ]);
+        $params = new Params([
+            'action' => 'UpdatePipelineIncrementally',
+            'version' => '2023-06-30',
+            'protocol' => 'HTTPS',
+            'pathname' => '/',
+            'method' => 'POST',
+            'authType' => 'AK',
+            'style' => 'RPC',
+            'reqBodyType' => 'formData',
+            'bodyType' => 'json',
+        ]);
+
+        return UpdatePipelineIncrementallyResponse::fromMap($this->callApi($params, $req, $runtime));
+    }
+
+    /**
+     * Synchronously modifies the basic information, scheduling configuration, or runtime settings of a specified task. Fields that are not provided remain unchanged. If a non-empty pipeline graph or script is provided, it replaces the entire existing configuration.
+     *
+     * @remarks
+     * Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.
+     * - In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.
+     * - Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.
+     * - Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.
+     * - In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.
+     * - When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+     * For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.
+     * ```json
+     * {"UpdateCommand":{"NodeInfo":{"PipelineId":12345},"ScheduleConfig":"{\\"cronExpression\\":\\"0 0 4 * * ?\\"}","Submit":false}}
+     * ```
+     * To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.
+     * ```json
+     * {
+     *   "UpdateCommand": {
+     *     "NodeInfo": {
+     *       "PipelineId": 12345
+     *     },
+     *     "ScheduleConfig": "{\\"rerunable\\":false}"
+     *   }
+     * }
+     * ```
+     * **Move a task and modify the scheduling time at the same time**
+     * The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.
+     * ```json
+     * {
+     *   "UpdateCommand": {
+     *     "NodeInfo": {
+     *       "PipelineId": 12345,
+     *       "Directory": "/orders"
+     *     },
+     *     "ScheduleConfig": "{\\"cronExpression\\":\\"0 0 4 * * ?\\"}",
+     *     "Submit": false
+     *   }
+     * }
+     * ```
+     * A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+     * **Construct a scheduling increment**
+     * Java callers can use the following method to generate a string that contains only one scheduling field.
+     * ```java
+     * String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+     *     .cronExpression("0 0 4 * * ?")
+     *     .build()
+     *     .toJsonString();
+     * ```
+     * **Construct steps in graph mode**
+     * The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.
+     * ```json
+     * {
+     *   "StepName": "read_orders",
+     *   "StepType": "input",
+     *   "Key": "mysqlinput",
+     *   "PluginConfig": "{\\"column\\":[{\\"name\\":\\"id\\",\\"type\\":\\"BIGINT\\"}],\\"dataSourceCategory\\":\\"DATA_SOURCE\\",\\"dsId\\":\\"123\\",\\"multiTable\\":false,\\"prefix\\":\\"orders\\",\\"tables\\":[\\"orders\\"],\\"timeZoneFrom\\":\\"datasource\\"}"
+     * }
+     * ```
+     * Java callers can use OAStepConfig.builder().stepName("read_orders").pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+     * **Combination rules for scheduling fields**
+     * The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.
+     * - To pause scheduling, pass `{"paused":true}`. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.
+     * - opsOwnerList and developOwnerList are string arrays of user IDs for O&M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.
+     * - rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.
+     * - validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.
+     * - When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.
+     * - After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.
+     * - Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+     * The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+     * The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.
+     * ```json
+     * {
+     *   "UpdateCommand": {
+     *     "NodeInfo": {
+     *       "PipelineId": 12345
+     *     },
+     *     "ScheduleConfig": "{\\"executeRerunConfig\\":{\\"followSystem\\":false,\\"customRerunTimes\\":\\"4\\"}}",
+     *     "Settings": "{\\"speed\\":{\\"concurrent\\":5}}"
+     *   }
+     * }
+     * ```
+     *
+     * @param request - UpdatePipelineIncrementallyRequest
+     *
+     * @returns UpdatePipelineIncrementallyResponse
+     *
+     * @param UpdatePipelineIncrementallyRequest $request
+     *
+     * @return UpdatePipelineIncrementallyResponse
+     */
+    public function updatePipelineIncrementally($request)
+    {
+        $runtime = new RuntimeOptions([]);
+
+        return $this->updatePipelineIncrementallyWithOptions($request, $runtime);
     }
 
     /**
